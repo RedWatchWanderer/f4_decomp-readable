@@ -1,6 +1,6 @@
 // Functions of shared/pathfinding/pathing/PathingLockData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <new>
@@ -198,17 +198,12 @@ uint32_t PathingLockData_GetClassType()
 {
     uint32_t icrc;
     BSCRC32_GenerateCRC_char_ForceCaseMode(reinterpret_cast<uintptr_t>(&icrc), reinterpret_cast<uintptr_t>("PathingLockData"), BSCRC32::FORCE_CASE_NONE, 0);
-    const uint32_t value2 = icrc;
-    return value2;
+    return icrc;
 }
 
 // @f4 0x140779e50  shared/pathfinding/pathing/PathingLockData.cpp:69
 namespace ns_PathingLockData_Copy {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern char PathingLockData_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_Allocate(void*, size_t, int, bool);
 void ActorLockData_ctor_DoorLock(void*);
 void ActorLockData_operator_assign(void*, void*);
 
@@ -219,11 +214,7 @@ struct PathingLockData {
 
 void* PathingLockData_Copy(const PathingLockData* src)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    uint8_t* mem = (uint8_t*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x48, 0, false);
+    uint8_t* mem = (uint8_t*)operator new(0x48);
     uint8_t* obj;
     if (mem)
     {
@@ -293,10 +284,7 @@ struct BSPointerHandle_Actor
     uint32_t iBits;
 };
 
-struct Object
-{
-    uint64_t unk00;
-};
+struct Object;
 
 struct BSPathingStreamRead
 {
@@ -626,13 +614,7 @@ void BSTScatterTableBase_dtor_BSPathingLockData(layout::BSTScatterTableBase_unsi
 
 // @f4 0x14077abb0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PathingLockData {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingLockData_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_PathingLockData(PolymorphicObject* object, uint32_t flags)
@@ -641,12 +623,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingLockData(PolymorphicObject
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -655,13 +632,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingLockData(PolymorphicObject
 
 // @f4 0x14077ac00
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PathingLockData {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingLockData_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_PathingLockData(PolymorphicObject* object, uint32_t flags)
@@ -670,12 +641,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingLockData(PolymorphicObject
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -693,12 +659,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<PathingLockData, BSPathingLockData>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -706,10 +666,7 @@ IBSTCreator<BSPathingLockData>* BSTDerivedCreator_PathingLockData_BSPathingLockD
 {
     object->IBSTCreator<BSPathingLockData>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -717,18 +674,8 @@ IBSTCreator<BSPathingLockData>* BSTDerivedCreator_PathingLockData_BSPathingLockD
 
 // @f4 0x14077aca0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSPathingLockData {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSPathingLockData(void** self, uint32_t flags) {
@@ -751,34 +698,19 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI (IBSTCreator<BSPathingLockData> vtable slot 0, the scalar deleting destructor)
 IBSTCreator<BSPathingLockData>* IBSTCreator_BSPathingLockData_ScalarDeletingDestructor(IBSTCreator<BSPathingLockData>* creator, uint32_t flags)
 {
     creator->IBSTCreator<BSPathingLockData>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
 }   // namespace ns_IBSTCreator_BSPathingLockData_scalar_deleting_dtor
 
 // @f4 0x14077ad40
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSPathingLockData_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSPathingLockData_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -787,12 +719,7 @@ void* BSPathingLockData_scalar_deleting_dtor(PolymorphicObject* object, uint32_t
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -800,20 +727,10 @@ void* BSPathingLockData_scalar_deleting_dtor(PolymorphicObject* object, uint32_t
 
 // @f4 0x14077ad90
 namespace ns_PathingLockData_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    operator delete(memory);
 }
 
 struct ActorLockData;
@@ -860,14 +777,8 @@ PathingLockData* PathingLockData::PathingLockData_scalar_deleting_dtor(uint32_t 
 
 // @f4 0x14077ae30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PathingLockData_BSPathingLockData_Create {
-struct MemoryManager;
 struct ActorLockData;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void ActorLockData_ctor_DoorLock(ActorLockData* storage) throw();
 
 class TESActorBase;
@@ -903,11 +814,7 @@ struct PathingLockData : RefCountedPathingData
 
 PathingLockData* BSTDerivedCreator_PathingLockData_BSPathingLockData_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(PathingLockData), 0, false);
-    return new (memory) PathingLockData;
+    return new PathingLockData;
 }
 }   // namespace ns_BSTDerivedCreator_PathingLockData_BSPathingLockData_Create
 
@@ -941,9 +848,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSPathingLockData(BSTSca
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;

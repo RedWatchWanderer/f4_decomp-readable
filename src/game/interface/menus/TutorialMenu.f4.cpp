@@ -11,6 +11,7 @@
 #include "types/IUIMessageData.h"
 #include "types/TESFullName.h"
 #include "types/BGSLoadGameBuffer.h"
+#include "NewOverloads.h"
 
 // @f4 0x1412b5300  game/interface/menus/TutorialMenu.cpp:65
 #pragma push_macro("SF_INLINE")
@@ -178,15 +179,7 @@ class Movie;
 // A call from a movie into game code.  src: PC_PDB_2019 (class name and layout)
 class FunctionHandler {
 public:
-    struct Params {
-        Value* pRetVal;
-        Movie* pMovie;
-        Value* pThis;
-        Value* pArgsWithThisRef;
-        Value* pArgs;
-        unsigned int ArgCount;
-        void* pUserData;
-    };
+    struct Params;
 };
 
 }  // namespace GFx
@@ -227,29 +220,6 @@ public:
     virtual void MapCodeObjectFunctions();
 };
 
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-    // src: PC_PDB_2019 (bound name)
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 (bound name)
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: PC_PDB_2019 (cbuffer, uiinitFence)
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
-
 // The engine's string.  src: PC_PDB_2019 (class name and layout); member functions src: reasoned (the inlined code)
 template <class C, int N, class Policy>
 class BSStringT {
@@ -259,7 +229,7 @@ public:
     {
         C* string = pString;
         if (string) {
-            MemoryManager::GetSingleton().Deallocate(string, false);
+            operator delete[](string);
             pString = 0;
         }
     }
@@ -325,7 +295,7 @@ public:
 // src: PC_PDB_2019 0x1412b5300
 UI_MESSAGE_RESULTS TutorialMenu::ProcessMessage(UIMessage& arMessage)
 {
-    UI_MESSAGE_RESULTS result = UIMR_HANDLED;
+    UI_MESSAGE_RESULTS eresult = UIMR_HANDLED;
     switch (arMessage.eType) {
     case kMessage_Show:
         if (arMessage.QData() && menuObj.IsDisplayObject()) {
@@ -348,14 +318,14 @@ UI_MESSAGE_RESULTS TutorialMenu::ProcessMessage(UIMessage& arMessage)
                 menuObj.Invoke("ApplyButtonArt", 0, 0, 0);
             }
         } else {
-            result = UIMR_IGNORE;
+            eresult = UIMR_IGNORE;
         }
         break;
     default:
-        result = IMenu::ProcessMessage(arMessage);
+        eresult = IMenu::ProcessMessage(arMessage);
         break;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TutorialMenu_ProcessMessage
 #pragma pop_macro("SF_INLINE")

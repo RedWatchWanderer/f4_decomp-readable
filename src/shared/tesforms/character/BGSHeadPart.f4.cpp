@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "shared/BGSLocalizedString.h"
 #include "shared/BGSNavmeshableObject.h"
@@ -23,6 +24,8 @@
 #include "BSFixedString.h"
 
 // @f4 0x1405660a0  shared/tesforms/character/BGSHeadPart.cpp:37
+class BaseFormComponent;
+class TESForm;
 namespace ns_BGSHeadPart_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -31,31 +34,29 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESForm();
     virtual ~TESForm();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
+    virtual void InitializeData();
     // src: PC_PDB_2019 (bound name)
     void SetInitialized(bool initialized);
     uint8_t pad08[0x12];
     uint8_t formType;   // +1A
     uint8_t pad1B[5];
 };
-// A form with bounds.  src: PC_PDB_2019 (class name)
-class TESBoundObject : public TESForm {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundObject();
-    virtual ~TESBoundObject();
-    uint8_t pad20[0x48];
-};
-// A form with bounds and animations.  src: PC_PDB_2019 (class name)
-class TESBoundAnimObject : public TESBoundObject {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundAnimObject();
-    virtual ~TESBoundAnimObject();
-};
 // A form's name.  src: PC_PDB_2019 (class name and field name)
 class TESFullName : public BaseFormComponent {
 public:
     virtual ~TESFullName();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     BGSLocalizedString fullName;   // +08
 };
 // A form's model with material swaps.  src: PC_PDB_2019 (class name)
@@ -64,17 +65,16 @@ public:
     // src: PC_PDB_2019 (bound name)
     BGSModelMaterialSwap();
     virtual ~BGSModelMaterialSwap();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     uint8_t pad08[0x38];
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 class DestructibleObjectData;
-// A form's property sheet.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
-class BGSPropertySheet : public BaseFormComponent {
-public:
-    BGSPropertySheet() : properties(0) {}
-    virtual ~BGSPropertySheet();
-    void* properties;   // +08
-};
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
 // A form's terminal.  src: PC_PDB_2019 (class name)
 class BGSTerminal;
@@ -87,6 +87,10 @@ public:
     virtual ~TESModel();
     virtual uint32_t GetFormComponentType() const;
     virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
     uint8_t pad08[0x28];
 };
 // A model's morph file.  src: PC_PDB_2019 (class name)
@@ -552,10 +556,6 @@ ConcreteFormFactory<T, FORM_TYPE>::~ConcreteFormFactory()
     IFormFactory_UnregisterFormFactory(FORM_TYPE);
 }
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 // Vtable slot 0 (the scalar deleting destructor): destroys the factory and, when bit 0 of the flags is set,
 // returns its memory to the heap.
 template <class T, uint32_t FORM_TYPE>
@@ -563,10 +563,7 @@ void* ConcreteFormFactory<T, FORM_TYPE>::DeletingDestructor(uint32_t a_flags)
 {
     this->ConcreteFormFactory<T, FORM_TYPE>::~ConcreteFormFactory();
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

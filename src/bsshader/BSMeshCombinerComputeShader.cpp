@@ -1,7 +1,7 @@
 // Functions of bsshader/BSMeshCombinerComputeShader in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
@@ -9,23 +9,16 @@
 #include <new>
 
 // @f4 0x14286df30  bsshader/BSMeshCombinerComputeShader.cpp:152
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSMeshCombinerComputeShader_pMeshCombinerCS;
 extern unsigned __int64 BSMeshCombinerComputeShader_pVertexBufferCopyCS;
 extern unsigned __int64 BSMeshCombinerComputeShader_pIndexBufferOffsetCS;
 extern unsigned __int64 BSMeshCombinerComputeShader_pMergeInstancedVertexBufferCopyCS;
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 BSComputeShader_ctor(unsigned __int64, void*);
 void BSComputeShader_LoadTechniquesFromStream(unsigned __int64, unsigned __int64);
 
 void BSMeshCombinerComputeShader_InitSDM(unsigned __int64 auiArg0)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x50);
 	if (r1)
 	{
 	unsigned __int64 r2 = BSComputeShader_ctor(r1, "MeshCombinerCompute");
@@ -35,11 +28,7 @@ void BSMeshCombinerComputeShader_InitSDM(unsigned __int64 auiArg0)
 	{
 	BSMeshCombinerComputeShader_pMeshCombinerCS = 0;
 	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r4 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
+	unsigned __int64 r4 = (unsigned __int64)operator new(0x50);
 	if (r4)
 	{
 	unsigned __int64 r5 = BSComputeShader_ctor(r4, "VertexBufferCopyCS");
@@ -49,11 +38,7 @@ void BSMeshCombinerComputeShader_InitSDM(unsigned __int64 auiArg0)
 	{
 	BSMeshCombinerComputeShader_pVertexBufferCopyCS = 0;
 	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r7 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
+	unsigned __int64 r7 = (unsigned __int64)operator new(0x50);
 	if (r7)
 	{
 	unsigned __int64 r8 = BSComputeShader_ctor(r7, "IndexBufferOffsetCS");
@@ -63,11 +48,7 @@ void BSMeshCombinerComputeShader_InitSDM(unsigned __int64 auiArg0)
 	{
 	BSMeshCombinerComputeShader_pIndexBufferOffsetCS = 0;
 	}
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r10 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
+	unsigned __int64 r10 = (unsigned __int64)operator new(0x50);
 	if (r10)
 	{
 	unsigned __int64 r11 = BSComputeShader_ctor(r10, "MergeInstancedVertexBufferCopyCS");

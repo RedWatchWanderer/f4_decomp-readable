@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include "shared/DispatchObject.h"
 #include "types/BSAwardsSystemUtility.h"
+#include "NewOverloads.h"
 
 // @f4 0x14292d1e0  bssystemutilities/BSAwardsSystemUtility.cpp:22
 namespace ns_BSAwardsSystemUtility_dtor {
@@ -83,13 +84,6 @@ bool BSAwardsSystemUtility::DoGetUltimateAwardEarned() const
 
 // @f4 0x14292d280
 namespace ns_BSAwardsSystemUtility_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (BSAwardsSystemUtility, vtable slot 0 is its scalar deleting destructor)
 class BSAwardsSystemUtility
 {
@@ -103,9 +97,7 @@ void* BSAwardsSystemUtility::BSAwardsSystemUtility_scalar_deleting_dtor(unsigned
 {
 	this->BSAwardsSystemUtility::~BSAwardsSystemUtility();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }

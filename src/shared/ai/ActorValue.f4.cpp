@@ -8,6 +8,7 @@
 #include "BaseFormComponent.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "Setting.h"
 #include "shared/BGSLocalizedString.h"
@@ -125,14 +126,10 @@ struct ActorValue
                                        uint32_t auiNumDependentActorValues, ...);   // src: PDB 1.10.155
 };
 
-extern uint32_t MemoryManager_Instance_uiinitFence;                             // MemoryManager init state
-extern uint8_t MemoryManager_Instance_cbuffer[];                            // MemoryManager buffer
 extern uint32_t ActorValue_iFullCacheIndexCounter;                             // full cache index counter
 extern uint32_t ActorValue_iPermanentCacheIndexCounter;                             // permanent cache index counter
 extern const uint8_t BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];                      // allocator functor vtable
 
-extern void MemoryManager_UpdateInitState(void* buffer, void* initState);
-extern void* MemoryManager_Allocate(void* buffer, uint32_t size, uint32_t alignment, bool zeroed);
 extern ActorValueInfo* ActorValueInfo_ctor_int(void* memory, int aiOldActorValue, const char* apEditorID, int aeAVType, uint32_t auFlags);
 extern void std_function_float_cdecl_ActorValueOwner_ActorValueInfo_operator_assign(void* destination, const void* source);
 
@@ -141,10 +138,7 @@ ActorValueInfo* ActorValue::RegisterActorValue(int aiOldActorValue, const char* 
                                                uint32_t auiSortIndex, uint32_t auFlags, DerivationFunction apDerivationFunction,
                                                uint32_t auiNumDependentActorValues, ...)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ActorValueInfo* pMemory = reinterpret_cast<ActorValueInfo*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x190, 0, false));
+    ActorValueInfo* pMemory = reinterpret_cast<ActorValueInfo*>(operator new(0x190));
     ActorValueInfo* pinfo;
     if (pMemory != nullptr)
         pinfo = ActorValueInfo_ctor_int(pMemory, aiOldActorValue, apEditorID, aeAVType, auFlags);
@@ -260,21 +254,6 @@ public:
     uint8_t pad08[0x12];
     uint8_t formType;   // +1A
     uint8_t pad1B[5];
-};
-// A form with bounds.  src: PC_PDB_2019 (class name)
-class TESBoundObject : public TESForm {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundObject();
-    virtual ~TESBoundObject();
-    uint8_t pad20[0x48];
-};
-// A form with bounds and animations.  src: PC_PDB_2019 (class name)
-class TESBoundAnimObject : public TESBoundObject {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundAnimObject();
-    virtual ~TESBoundAnimObject();
 };
 // A form's name.  src: PC_PDB_2019 (class name and field name)
 class TESFullName : public BaseFormComponent {

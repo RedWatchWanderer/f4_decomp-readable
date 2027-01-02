@@ -15,6 +15,7 @@
 #include "shared/NiColorA.h"
 #include "enums/BSGraphics.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "NewOverloads.h"
 
 // @f4 0x14288bc50  bsshader/shaders/BSWaterShader.cpp:68
 namespace ns_BSWaterShader_ctor {
@@ -1210,11 +1211,6 @@ bool BSWaterShader_lambda_e6b9693b_helper_func_cdecl(void* aHandle)
 
 // @f4 0x14288ec90
 namespace ns_BSWaterShader_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // BSWaterShader (src: RTTI)
 struct BSWaterShader {
     const void* const* vtable;
@@ -1237,9 +1233,7 @@ BSWaterShader* BSWaterShader_ScalarDeletingDestructor(BSWaterShader* object, uin
     BSWaterShader_pInstance = 0;
     BSShader_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }

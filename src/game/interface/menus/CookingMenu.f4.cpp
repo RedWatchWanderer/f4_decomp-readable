@@ -32,6 +32,8 @@
 #include "types/TESConditionItem.h"
 #include "shared/TESCondition.h"
 #include "enums/BSContainer.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140b10ce0  game/interface/menus/CookingMenu.cpp:43
 namespace ns_CookingMenu_dtor {
@@ -1080,10 +1082,6 @@ public:
 
 
 
-// An object that can be placed in the world.  src: PC_PDB_2019 (class name)
-class TESBoundObject : public TESForm {
-};
-
 // The engine's dynamic array.  src: PC_PDB_2019 (class name)
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -1484,11 +1482,6 @@ struct Value
 };
 
 
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
-void MemoryManager_Deallocate(uint64_t* manager, OwnedObject* block, int aligned);
-
 class BSStringT_char_1
 {
 public:
@@ -1498,9 +1491,7 @@ public:
         char* block = pString;
         if (block)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, reinterpret_cast<OwnedObject*>(block), 0);
+            operator delete[](reinterpret_cast<OwnedObject*>(block));
             pString = 0;
         }
     }

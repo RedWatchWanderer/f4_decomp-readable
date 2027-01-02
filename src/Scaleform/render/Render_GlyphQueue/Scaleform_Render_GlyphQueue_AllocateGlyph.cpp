@@ -90,12 +90,7 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -340,12 +335,8 @@ namespace Scaleform {
 template<class T, int PageSize, class Allocator> class ListAllocBase
 {
 private:
-    struct PageType
-    {
-    };
-    struct NodeType
-    {
-    };
+    struct PageType;
+    struct NodeType;
 private:
     PageType*   FirstPage;
     PageType*   LastPage;
@@ -403,9 +394,6 @@ enum FenceType
 {
     FenceType_Vertex,
     FenceType_Fragment
-};
-class FenceImpl
-{
 };
 class Fence
 {

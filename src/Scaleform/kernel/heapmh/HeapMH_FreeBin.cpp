@@ -11,12 +11,23 @@
 #include <cstring>
 
 // @f4 0x14241cc80  Scaleform/kernel/heapmh/HeapMH_FreeBin.cpp:26
+namespace Scaleform
+{
+namespace HeapMH
+{
+struct ListBinMH
+{
+    char* Mask; // +0x0
+};
+}
+}
+
 void memset_2(char*, uint32_t, uint32_t);
 
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 char* Scaleform_HeapMH_ListBinMH_ctor(char* self)
 {
-    *reinterpret_cast<char**>(self) = 0;
+    reinterpret_cast<Scaleform::HeapMH::ListBinMH*>(self)->Mask = 0;
     memset_2((self + 0x8), 0, 0x200);
     return self;
 }

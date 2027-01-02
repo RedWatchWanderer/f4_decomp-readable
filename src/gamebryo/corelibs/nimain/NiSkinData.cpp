@@ -924,11 +924,10 @@ extern uint64_t NiMessageBox_ms_pfnMessageBox;
 
 uint64_t NiMessageBox()
 {
-    const uint64_t value1 = NiMessageBox_ms_pfnMessageBox;
-    if (value1 == 0) {
-        return value1;
+    if (NiMessageBox_ms_pfnMessageBox == 0) {
+        return NiMessageBox_ms_pfnMessageBox;
     } else {
-        return reinterpret_cast<HelperCallback141bcda90_e>(value1)();
+        return reinterpret_cast<HelperCallback141bcda90_e>(NiMessageBox_ms_pfnMessageBox)();
     }
 }
 

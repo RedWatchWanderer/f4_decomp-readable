@@ -31,6 +31,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "BSTSmartPointer.h"
 
 namespace GameScript { class SingleActorArgument; }
 namespace GameScript { class SingleObjectRefrHandleArgument; }
@@ -240,6 +241,15 @@ namespace GameScript
 
 // @f4 0x141307720  game/script/eventhandlers/BGSGameScriptFragmentEventHandler.cpp:142
 namespace ns_GameScript_FragmentEventHandler_dtor {
+namespace GameScript
+{
+struct FragmentEventHandler
+{
+    char pad0[0x60];
+    char* spVM; // +0x60
+};
+}
+
 extern char BSTEventSink_TerminalMenuItemRunEvent_vftable[];
 extern char BSTEventSink_TESPackageEvent_vftable[];
 extern char BSTEventSink_TESPerkEntryRunEvent_vftable[];
@@ -269,11 +279,11 @@ void GameScript_FragmentEventHandler_dtor(char* self)
     *reinterpret_cast<char**>((self + 0x28)) = GameScript_FragmentEventHandler_vftable_TESSceneEvent;
     *reinterpret_cast<char**>((self + 0x30)) = GameScript_FragmentEventHandler_vftable_TESScenePhaseEvent;
     *reinterpret_cast<char**>((self + 0x38)) = GameScript_FragmentEventHandler_vftable_TESTopicInfoEvent;
-    char* value1 = *reinterpret_cast<char**>((self + 0x60));
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+    char* oldVm =reinterpret_cast<GameScript::FragmentEventHandler*>(self)->spVM;
+    if (oldVm != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldVm + 0x8)));
         if (interlockedDecrement == 0) {
-            delete reinterpret_cast<BSScript::IVirtualMachine*>(value1);
+            delete reinterpret_cast<BSScript::IVirtualMachine*>(oldVm);
         }
     }
     *reinterpret_cast<char**>((self + 0x38)) = BSTEventSink_TESTopicInfoEvent_vftable;
@@ -2761,9 +2771,7 @@ struct TopicInfoEventArguments
     SpeakerObject* spSpeaker;
 };
 
-struct FunctionBase
-{
-};
+struct FunctionBase;
 
 // std::function constructor for topic-info event arguments.  // src: PDB 1.10.155
 FunctionBase* std_function_bool_cdecl_BSScrapArray_BSScript_Variable_ctor_TopicInfoEventArguments(FunctionBase* self, int allocatorTag, void* _Ax, TopicInfoEventArguments* _Func)
@@ -3378,8 +3386,8 @@ struct ScriptArrayCallbackImpl_099db766 {
 void ThreadScrapFunction_099db766_ResetAlloc(ScriptArrayCallbackFunction* function, const ScriptArrayCallbackLambda2* _Val)
 {
     ThreadScrapSTLAllocator allocator;
-    void* block = allocator.allocate(sizeof(ScriptArrayCallbackImpl_099db766));
-    function->impl = new (block) ScriptArrayCallbackImpl_099db766(*_Val);
+    void* _Vptr = allocator.allocate(sizeof(ScriptArrayCallbackImpl_099db766));
+    function->impl = new (_Vptr) ScriptArrayCallbackImpl_099db766(*_Val);
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_099db766
 
@@ -3549,8 +3557,8 @@ struct std__Func_class
 void std__Func_class::_Do_alloc(const Lambda672a9e28& _Val, BSTThreadScrapSTLAllocator<void> _Ax)
 {
     BSTThreadScrapSTLAllocator<Lambda672a9e28FuncImpl> al = _Ax;
-    Lambda672a9e28FuncImpl* ptr = al.allocate(1);
-    _Impl = ::new (ptr) Lambda672a9e28FuncImpl(_Val);
+    Lambda672a9e28FuncImpl* _Vptr = al.allocate(1);
+    _Impl = ::new (_Vptr) Lambda672a9e28FuncImpl(_Val);
 }
 }   // namespace ns_std_Func_class_Do_alloc_lambda_672a9e28
 
@@ -3760,10 +3768,7 @@ struct BSTThreadScrapSTLAllocator {
 }
 
 namespace GameScript {
-struct SingleActorArgument {
-    void* pArg;
-    void* rVM;
-};
+class SingleActorArgument;
 }
 
 struct std__Func_class {
@@ -3775,12 +3780,12 @@ struct std__Func_class {
 void std_Func_class_Do_alloc_SingleActorArgument(std__Func_class* function, GameScript::SingleActorArgument& _Val, std::BSTThreadScrapSTLAllocator<void> _Ax)
 {
     std::BSTThreadScrapSTLAllocator<void> allocator;
-    void* block = allocator.allocate(0x20);
+    void* _Vptr = allocator.allocate(0x20);
     void* result;
-    if (block) {
-        result = block;
-        *reinterpret_cast<const void**>(block) = &std_Func_impl_vftable_SingleActorArgument;
-        GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers(reinterpret_cast<uint8_t*>(block) + 8, &_Val);
+    if (_Vptr) {
+        result = _Vptr;
+        *reinterpret_cast<const void**>(_Vptr) = &std_Func_impl_vftable_SingleActorArgument;
+        GameScript_SingleActorArgument_ctor_BGSGameScriptArgumentHelpers(reinterpret_cast<uint8_t*>(_Vptr) + 8, &_Val);
     } else {
         result = 0;
     }
@@ -3859,8 +3864,8 @@ struct ScriptArrayCallbackFunction_30dce0 {
 void std_Func_class_Do_alloc_TopicInfoEventArguments(ScriptArrayCallbackFunction_30dce0* function, const TopicInfoEventArguments& _Val)
 {
     ThreadScrapSTLAllocator_30dce0 allocator;
-    void* block = allocator.allocate(sizeof(TopicInfoEventArgumentsFunctionImpl));
-    function->impl = block ? new (block) TopicInfoEventArgumentsFunctionImpl(_Val) : 0;
+    void* _Vptr = allocator.allocate(sizeof(TopicInfoEventArgumentsFunctionImpl));
+    function->impl = _Vptr ? new (_Vptr) TopicInfoEventArgumentsFunctionImpl(_Val) : 0;
 }
 }   // namespace ns_std_Func_class_Do_alloc_TopicInfoEventArguments
 
@@ -4316,10 +4321,7 @@ struct BSTThreadScrapSTLAllocator {
 }
 
 namespace GameScript {
-struct SingleActorArgument {
-    void* pArg;
-    void* rVM;
-};
+class SingleActorArgument;
 }
 
 struct std__Func_class {
@@ -4556,37 +4558,12 @@ void BSTThreadScrapFunction_dtor_bool_BSScript(std::function<void()>* callback)
 }   // namespace ns_BSTThreadScrapFunction_dtor_bool_BSScript
 
 // @f4 0x14130f470  VC/functional:515
-namespace ns_std_Func_class_dtor_BSTSmartPointer_Object {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSTSmartPointer_Object(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+template<class T0, template<class> class T1> class BSTSmartPointer;
+namespace BSScript {
+    class Object;
 }
-}   // namespace ns_std_Func_class_dtor_BSTSmartPointer_Object
+template<class T0> struct BSTSmartPointerIntrusiveRefCount;
+template std::_Func_class<bool,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x14130f570  VC/functional:239
 namespace ns_std_Func_impl_dtor_SingleActorArgument {
@@ -4772,10 +4749,10 @@ bool PackStruct(const Src& src, BSScrapArray_BSScript_Variable& arArgs) {
     MemCtx ctx(0x12);
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arArgs, 1);
     {
-        uint32_t v0 = src._Object_TheValue;
+        uint32_t theValue = src._Object_TheValue;
         Variable tmp(TypeInfo(3));
         if (BSScript_TypeInfo_GetRawType(&tmp) == BSScript::TypeInfo_RawType::INT) {
-            tmp.value = v0;
+            tmp.value = theValue;
         }
         tmp.Swap(arArgs.pBuffer[0]);
     }
@@ -7980,19 +7957,12 @@ void* std_Func_impl_Get_TopicInfoEventArguments(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_TopicInfoEventArguments
 
 // @f4 0x141311510  VC/functional:515
-class NiPointer {
-public:
-    bool std_Func_class_Local_BSTSmartPointer_Object();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool NiPointer::std_Func_class_Local_BSTSmartPointer_Object()
-{
-    return _Impl == this;
+template<class T0, template<class> class T1> class BSTSmartPointer;
+namespace BSScript {
+    class Object;
 }
+template<class T0> struct BSTSmartPointerIntrusiveRefCount;
+template bool std::_Func_class<bool,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x141311520  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_099db766 {
@@ -8821,37 +8791,12 @@ void* std_Func_impl_Target_type_TopicInfoEventArguments()
 }
 
 // @f4 0x141311e90  VC/functional:515
-namespace ns_std_Func_class_Tidy_BSTSmartPointer_Object {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSTSmartPointer_Object(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(static_cast<const void*>(block) != self);
-        self->_Impl = NULL;
-    }
+template<class T0, template<class> class T1> class BSTSmartPointer;
+namespace BSScript {
+    class Object;
 }
-}   // namespace ns_std_Func_class_Tidy_BSTSmartPointer_Object
+template<class T0> struct BSTSmartPointerIntrusiveRefCount;
+template void std::_Func_class<bool,BSTSmartPointer<BSScript::Object,BSTSmartPointerIntrusiveRefCount> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x141311ec0  bscore/bstscrapstlallocator.h:105
 namespace ns_BSTThreadScrapSTLAllocator_allocate_lambda_099db766 {

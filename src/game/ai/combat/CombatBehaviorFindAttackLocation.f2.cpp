@@ -54,6 +54,7 @@
 #include "types/BSPathingCell.h"
 #include "types/CombatPathingGoalPolicyCovered.h"
 #include "enums/BSContainer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1411081f0  game/ai/combat/CombatBehaviorFindAttackLocation.cpp:308
 namespace ns_CombatPathingGoalPolicyFindAttackLocation_GetHeuristic {
@@ -129,16 +130,15 @@ public:
 	void Release() { if (m_pObject) m_pObject->DecRefCount(); }
 	NiPointer& operator=(T* apObject)
 	{
-		if (m_pObject != apObject)
-		{
-			if (apObject)
-				apObject->IncRefCount();
-			T* pOld = m_pObject;
-			m_pObject = apObject;
-			if (pOld)
-				pOld->DecRefCount();
-		}
-		return *this;
+	    if (m_pObject != apObject) {
+	        T* pOld = m_pObject;
+	        if (apObject)
+	            apObject->IncRefCount();
+	        m_pObject = apObject;
+	        if (pOld)
+	            pOld->DecRefCount();
+	    }
+	    return *this;
 	}
 	operator T*() const { return m_pObject; }
 	T* operator->() const { return m_pObject; }
@@ -157,7 +157,7 @@ public:
 		IN_USE_BIT = 1 << (INDEX_BITS + AGE_BITS)
 	};
 
-	bool IsInUse() const { return (iBits & IN_USE_BIT) != 0; }
+	unsigned int IsInUse() const { return iBits & IN_USE_BIT; }
 	uint32_t QAge() const { return iBits & AGE_MASK; }
 
 	uint32_t iBits;
@@ -373,11 +373,7 @@ public:
 };
 extern CombatPositionMap* BSTSingletonSDMBase_pinstanceS_CombatPositionMap;
 
-class CombatThreatMap
-{
-public:
-	bool CheckLocationForThreats(BSPointerHandle<Actor> ahActor, const NiPoint3& arLocation, float afRadius, float afTime) const throw();
-};
+class CombatThreatMap;
 extern CombatThreatMap* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 
 class AITimer
@@ -869,6 +865,7 @@ AStarNode_CombatNavmeshSearchNode_BSFastNavmeshEdgeHandle *CombatNavmeshSearchT_
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyTunnel {
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
+class BSNavmesh;
 // A float-by-float copy of a point.
 inline NiPoint3 CopyPoint(const NiPoint3 &p) {
   NiPoint3 r;
@@ -1214,6 +1211,7 @@ bool CombatNavmeshSearchT<
 
 // @f4 0x141113340  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindAttackLocation_CombatPathingSearchPolicyStandard {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;

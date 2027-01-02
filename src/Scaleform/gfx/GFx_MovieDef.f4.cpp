@@ -21,7 +21,6 @@ public:
     uintptr_t HeapTypeBits;
     String(const String& src);
     void operator=(const String& src);
-    struct NoCaseHashFunctor {};
 };
 
 class StringLH : public String {
@@ -1102,11 +1101,6 @@ public:
         }
     }
 };
-class ResourceId {
-public:
-    uint32_t Id;
-    class HashOp {};
-};
 }
 
 typedef StringLH_HashNode<GFx::ResourceHandle, String::NoCaseHashFunctor> ValT;
@@ -1176,7 +1170,6 @@ public:
     uintptr_t HeapTypeBits;
     String(const String& src);
     void operator=(const String& src);
-    struct NoCaseHashFunctor {};
 };
 
 class StringLH : public String {
@@ -2255,11 +2248,6 @@ public:
             pResource->AddRef();
         }
     }
-};
-class ResourceId {
-public:
-    uint32_t Id;
-    class HashOp {};
 };
 }
 
@@ -3513,15 +3501,6 @@ namespace Scaleform
         void DoLock() { ::EnterCriticalSection(&cs); }
         void Unlock() { ::LeaveCriticalSection(&cs); }
 
-        class Locker
-        {
-        public:
-            Locker(Lock* plock) : pLock(plock) { pLock->DoLock(); }
-            ~Locker() { pLock->Unlock(); }
-
-            Lock* pLock;
-        };
-
         CRITICAL_SECTION cs;
     };
 
@@ -4063,10 +4042,7 @@ public:
 
 class LoaderImpl {
 public:
-    struct LoadStackItem {
-        MovieDefImpl* pDefImpl;
-        LoadStackItem* pNext;
-    };
+    struct LoadStackItem;
 };
 
 class ImagePacker : public RefCountNTSImpl {
@@ -4251,9 +4227,6 @@ struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
     typedef T* InterlockTPtr;
     inline static T     ExchangeAdd_NoSync(volatile T* p, T val)         { return _InterlockedExchangeAdd((InterlockTPtr)p, val); }
 };
-struct AtomicOpsRaw_8ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -4342,14 +4315,10 @@ namespace Scaleform {
 class SysAllocBase
 {
 };
-class SysAllocPaged : public SysAllocBase
-{
-};
+class SysAllocPaged;
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
+struct AllocInfo;
 }
 namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
@@ -4388,9 +4357,7 @@ public:
               HeapId(heapId), Arena(arena)
         { }
     };
-    struct LimitHandler
-    {
-    };
+    struct LimitHandler;
 protected:
     virtual ~MemoryHeap() ;
 public:
@@ -4420,7 +4387,7 @@ public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -4499,13 +4466,7 @@ public:
      void    AddRef();
      void    Release();
 };
-class RefCountVImpl : public RefCountImplCore
-{
-};
 class RefCountNTSImpl : public RefCountNTSImplCore
-{
-};
-class RefCountWeakSupportImpl : public RefCountNTSImpl
 {
 };
 template<class Base, int StatType>
@@ -4744,9 +4705,7 @@ class ResourceKey
 {
 public:
     typedef void*   KeyHandle;
-    class KeyInterface
-    {
-    };
+    class KeyInterface;
 protected:
     KeyInterface* pKeyInterface;
     KeyHandle     hKeyData;
@@ -5430,30 +5389,6 @@ namespace Scaleform
         mutable CRITICAL_SECTION cs;
     };
 
-    class LockSafe
-    {
-    public:
-        class Locker
-        {
-        public:
-            Locker(Lock* plock, bool doLock)
-            {
-                pLock = 0;
-                if (doLock)
-                {
-                    pLock = plock;
-                    pLock->DoLock();
-                }
-            }
-            ~Locker()
-            {
-                if (pLock)
-                    pLock->Unlock();
-            }
-
-            Lock* pLock;
-        };
-    };
     template <class T>
     struct ConstructorMov
     {
@@ -5902,17 +5837,10 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -5982,19 +5910,7 @@ protected:
 public:
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
-{
-};
-class RefCountWeakSupportImpl : public RefCountNTSImpl
 {
 };
 template<class Base, int StatType>
@@ -6108,11 +6024,6 @@ enum StatMovieView
       StatMV_Tessellate_Cnt
 };
 }}
-namespace Scaleform {
-class String
-{
-};
-}
 namespace Scaleform {
 template<class C>
 class FixedSizeHash
@@ -6254,9 +6165,7 @@ class TimelineDef : public CharacterDef
 };
 }}
 namespace Scaleform { namespace GFx {
-struct ResourceBindData
-{
-};
+struct ResourceBindData;
 class ResourceBinding
 {
     friend class MovieDefImpl;
@@ -6274,9 +6183,6 @@ private:
 }}
 namespace Scaleform {
 namespace GFx {
-class State :  public RefCountBase<State, Stat_Default_Mem>
-{
-};
 class StateBag : public FileTypeConstants
 {
 };
@@ -7000,10 +6906,7 @@ private:
     ResourceLibBase* pLib;
 };
 
-// src: PDB 1.10.155 (class, base)
-class ImageResource : public Resource
-{
-};
+class ImageResource;
 
 // src: PDB 1.10.155 (class, base, ResolveTextureGlyphs)
 class FontResource : public Resource
@@ -7973,9 +7876,6 @@ struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
     typedef T* InterlockTPtr;
     inline static T     ExchangeAdd_NoSync(T* p, T val)         { return _InterlockedExchangeAdd((InterlockTPtr)p, val); }
 };
-struct AtomicOpsRaw_8ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -8086,7 +7986,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -8148,9 +8048,6 @@ class RefCountImpl : public RefCountImplCore
 {
 public:
      void    Release();
-};
-class RefCountVImpl : public RefCountImplCore
-{
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
 {
@@ -9095,7 +8992,7 @@ class MemoryHeap : public ListNode<MemoryHeap>
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -9169,13 +9066,7 @@ public:
      void    AddRef();
      void    Release();
 };
-class RefCountVImpl : public RefCountImplCore
-{
-};
 class RefCountNTSImpl : public RefCountNTSImplCore
-{
-};
-class RefCountWeakSupportImpl : public RefCountNTSImpl
 {
 };
 template<class Base, int StatType>
@@ -9264,9 +9155,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;
@@ -9374,16 +9263,12 @@ class ResourceKey
 {
 public:
     typedef void*   KeyHandle;
-    class KeyInterface
-    {
-    };
+    class KeyInterface;
 protected:
     KeyInterface* pKeyInterface;
     KeyHandle     hKeyData;
 };
-class ResourceLibBase : public RefCountBase<ResourceLibBase, Stat_Default_Mem>
-{
-};
+class ResourceLibBase;
 class Resource : public NewOverrideBase<Stat_Default_Mem>
 {
 private:
@@ -9575,24 +9460,10 @@ class LogBase
 }}
 namespace Scaleform {
 namespace GFx {
-struct TagInfo
-{
-};
+struct TagInfo;
 }}
 namespace Scaleform { namespace GFx {
 typedef void (__stdcall *TagLoaderFunctionType)(LoadProcess*, const TagInfo&);
-}}
-namespace Scaleform { namespace GFx {
-class Task : public RefCountBase<Task, Stat_Default_Mem>
-{
-public:
-    enum TaskType
-    {
-        Type_Computation    = 0x00010000,
-        Type_IO             = 0x00020000,
-        Type_Mask           = 0x00FF0000,
-    };
-};
 }}
 namespace Scaleform {
 namespace GFx {
@@ -9655,9 +9526,7 @@ namespace Scaleform {
 namespace GFx {
 class DataAllocator
 {
-    struct Block
-    {
-    };
+    struct Block;
     UPInt           BytesLeft;
     Block*          pAllocations;
     MemoryHeap*     pHeap;
@@ -10033,10 +9902,6 @@ struct AtomicOpsRawBase
     struct AcquireSync {  };
     struct ReleaseSync {  };
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-    typedef LONG T;
-};
 struct AtomicOpsRaw_8ByteImpl : public AtomicOpsRawBase
 {
     typedef LONG64      T;
@@ -10128,7 +9993,7 @@ class MemoryHeap : public ListNode<MemoryHeap>
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -10208,13 +10073,7 @@ class RefCountNTSImplCore
 class RefCountImpl : public RefCountImplCore
 {
 };
-class RefCountVImpl : public RefCountImplCore
-{
-};
 class RefCountNTSImpl : public RefCountNTSImplCore
-{
-};
-class RefCountWeakSupportImpl : public RefCountNTSImpl
 {
 };
 template<class Base, int StatType>
@@ -10247,9 +10106,7 @@ public:
 class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
 {
 protected:
-    struct HandlerArray : public NewOverrideBase<Stat_Default_Mem>
-    {
-    };
+    struct HandlerArray;
     HandlerArray*      pHandlers;
 };
 class Mutex : public Waitable, public AcquireInterface
@@ -10327,9 +10184,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;
@@ -10407,11 +10262,6 @@ namespace Scaleform { namespace Render {
     {
     };
 }}
-namespace Scaleform { namespace Render {
-class Cxform
-{
-};
-}}
 namespace Scaleform {
 namespace GFx {
 using Render::RectF;
@@ -10473,9 +10323,7 @@ namespace Scaleform { namespace GFx {
 class LoadStates;
 }}
 namespace Scaleform {
-class Log : public RefCountBase<Log, Stat_Default_Mem>
-{
-};
+class Log;
 }
 namespace Scaleform {
 class FileConstants
@@ -10490,11 +10338,6 @@ namespace GFx {
     class LoadProcess;
 }
 }
-namespace Scaleform { namespace Render {
-class Font : public RefCountBase<Font, StatRender_Font_Mem>
-{
-};
-}}
 namespace Scaleform {
 namespace GFx {
 class   TaskManager;

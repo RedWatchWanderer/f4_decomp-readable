@@ -19,6 +19,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1406639d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_GamePlayFormulas_lambda_3917b636_operator_call {
@@ -229,9 +230,9 @@ extern "C" float GamePlayFormulas_GetActorWalkSpeed();
 
 float GamePlayFormulas_GetActorFlyWalkSpeed(float scalar)
 {
-    float val = GamePlayFormulas_GetActorWalkSpeed();
+    float flySpeed = GamePlayFormulas_GetActorWalkSpeed();
     float factor = fMoveFlyWalkMult_uValue_str;
-    return val * factor;
+    return flySpeed * factor;
 }
 
 // @f4 0x140663dd0  shared/formulas/GamePlayFormulas.cpp:708
@@ -241,9 +242,9 @@ extern "C" float GamePlayFormulas_GetActorRunSpeed();
 
 float GamePlayFormulas_GetActorFlyRunSpeed(float scalar)
 {
-    float val = GamePlayFormulas_GetActorRunSpeed();
+    float flySpeed = GamePlayFormulas_GetActorRunSpeed();
     float factor = fMoveFlyRunMult_uValue_str;
-    return val * factor;
+    return flySpeed * factor;
 }
 
 // @f4 0x140663e00  shared/formulas/GamePlayFormulas.cpp:584
@@ -341,10 +342,9 @@ float GamePlayFormulas::GetRepairedCondition(int aiRepairSkill, float afConditio
     lo *= fRepairScavengeMult_uValue_str;
     float range = fRepairSkillMax_uValue_str - fRepairSkillBase_uValue_str;
     float fskillCap = range * fSkill * 0.01f + fRepairSkillBase_uValue_str;
-    float fbestCondition = afCondition1 > afCondition2 ? afCondition1 : afCondition2;
+    float fbestCondition = BSMAX(afCondition1, afCondition2);
     float fresult = fRepairMin_uValue_str + fbestCondition + fskillFactor + lo;
-    if (fresult >= fskillCap)
-        fresult = fskillCap;
+    fresult = BSMIN(fresult, fskillCap);
     if (apiMinSkillNeeded) {
         int hh = (int)RoundHalfUp(fbestCondition * 100.0f);
         int rr = (int)RoundHalfUp(fresult * 100.0f);
@@ -777,18 +777,18 @@ extern float fPartialPickVeryHard_uValue_str;  // fPartialPickVeryHard
 float GamePlayFormulas_GetPartialPickAngle(float afPlayerSkill, unsigned int auiLockLevel)
 {
     float v2 = fLockpickSkillPartialPickMult_uValue_str * afPlayerSkill;
-    float v4 = v2 + fLockpickSkillPartialPickBase_uValue_str;
+    float fpartialPickSkillFactor = v2 + fLockpickSkillPartialPickBase_uValue_str;
     float f = 0.0f;
     if (auiLockLevel != 0)
     {
         switch (auiLockLevel)
         {
         case 1:
-            return fPartialPickAverage_uValue_str * v4;
+            return fPartialPickAverage_uValue_str * fpartialPickSkillFactor;
         case 2:
-            return fPartialPickHard_uValue_str * v4;
+            return fPartialPickHard_uValue_str * fpartialPickSkillFactor;
         case 3:
-            return fPartialPickVeryHard_uValue_str * v4;
+            return fPartialPickVeryHard_uValue_str * fpartialPickSkillFactor;
         default:
             break;
         }
@@ -797,7 +797,7 @@ float GamePlayFormulas_GetPartialPickAngle(float afPlayerSkill, unsigned int aui
     {
         f = fPartialPickEasy_uValue_str;
     }
-    return f * v4;
+    return f * fpartialPickSkillFactor;
 }
 
 // @f4 0x140664f20  shared/formulas/GamePlayFormulas.cpp:1507
@@ -850,7 +850,7 @@ float CalculateEnchantingPower(float afBasePower, float afEnchantingSkill)  // s
 {
     const float fskillFactor = (afEnchantingSkill * 0.01f) * (fEnchantingSkillFactor.uValue.f - 1.0f) + 1.0f;
     const float skillScale = (afEnchantingSkill - 14.0f) * (1.0f / 85.0f);
-    const float scale = skillScale > 0.01f ? skillScale : 0.01f;
+    const float scale = BSMAX(skillScale, 0.01f);
     return ((fskillFactor - 1.0f) * scale + 1.0f) * afBasePower;
 }
 }

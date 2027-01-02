@@ -9,7 +9,7 @@
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <float.h>
 #include "Setting.h"
@@ -253,14 +253,14 @@ struct NiPointer_TESObjectREFR {
       m_pObject->DecRefCount();
   }
   void Set(TESObjectREFR *value) throw() {
-    TESObjectREFR *old = m_pObject;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      m_pObject = value;
-      if (old)
-        old->DecRefCount();
-    }
+      if (m_pObject != value) {
+          TESObjectREFR *old = m_pObject;
+          if (value)
+              value->IncRefCount();
+          m_pObject = value;
+          if (old)
+              old->DecRefCount();
+      }
   }
 };
 
@@ -764,7 +764,6 @@ public:
     friend class BGSRangeFormationsSingleton;
 
 public:
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 private:
     void Regroup(BSPointerHandle<Actor> ahLeader);
@@ -950,24 +949,6 @@ namespace BSCRC32
     void GenerateCRC(unsigned int& auiCRC, unsigned int auiData, unsigned int auiSeed);
 }
 
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
 {
@@ -1003,7 +984,6 @@ public:
 class RangeFollowerInfo
 {
 public:
-    static void operator delete(void* pMemory) { MemoryManager::GetSingleton().Deallocate(pMemory, false); }
 
     AITimeStamp fExpiration;
     int iGroup;
@@ -1451,8 +1431,6 @@ public:
 
 class RangeFollowerInfo {
 public:
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     RangeFollowerInfo() : iGroup(0), fRelativeRowSpacing(0.0f), fAbsoluteRowSpacing(0.0f), fNormalizedSideOffset(1.0f) {}
 
@@ -1465,8 +1443,6 @@ public:
 
 class RangeLeaderInfo {
 public:
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     AITimeStamp fExpiration;
     BSTArray<BSPointerHandle<Actor> > FollowersA;
@@ -1761,8 +1737,6 @@ public:
 
 class RangeFollowerInfo {
 public:
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     RangeFollowerInfo() : iGroup(0), fRelativeRowSpacing(0.0f), fAbsoluteRowSpacing(0.0f), fNormalizedSideOffset(1.0f) {}
 

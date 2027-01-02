@@ -22,12 +22,6 @@
 
 // @f4 0x141cadff0  bsmain/BSValueNode.cpp:76
 namespace ns_BSValueNode_CreateClone {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 class NiCloningProcess;
 
 class BSValueNodeBase_BSNiNode_ctor
@@ -60,9 +54,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0x10, true);
+        return MemoryManager::Instance().Allocate(size, 0x10, true);
     }
 
     void v1(); void v2(); void v3(); void v4(); void v5(); void v6(); void v7(); void v8(); void v9();
@@ -327,10 +319,6 @@ bool BSValueNode::IsEqual(NiObject* apObject) {
 
 // @f4 0x141cae2c0  bsmain/BSValueNode.cpp:184
 namespace ns_BSValueNode_CreateObject {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
 class NiCloningProcess;
 
 class BSValueNodeBase_BSNiNode_ctor
@@ -363,9 +351,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0x10, true);
+        return MemoryManager::Instance().Allocate(size, 0x10, true);
     }
 
     void v1(); void v2(); void v3(); void v4(); void v5(); void v6(); void v7(); void v8(); void v9();
@@ -562,7 +548,7 @@ inline bool IsValueCharacter(char c)
 // Reads the value suffix of the node's name into +0x144 and reports whether there was one.
 bool BSValueNode_ParseNameForValue(ValueNodeView* node)
 {
-    bool found = false;
+    bool bres = false;
     const char* pValue = BSFixedString_QString(&node->m_kName);
     unsigned int length = (unsigned int)strlen(pValue);
     unsigned int uicurrPos = 1;
@@ -571,10 +557,10 @@ bool BSValueNode_ParseNameForValue(ValueNodeView* node)
     }
     pValue += length - uicurrPos + 1;
     if (*pValue) {
-        found = true;
+        bres = true;
     }
     node->iValue = atoi(pValue);
-    return found;
+    return bres;
 }
 
 // @f4 0x141cae4e0  bsmain/BSValueNode.cpp:279
@@ -668,16 +654,12 @@ void BSValueNode::BSValueNode_SetAppCulled(bool bAppCulled)
 // @f4 0x141cae580  bsmain/BSValueNode.cpp:61
 namespace ns_BSValueNode_ReserveAssociatedObject {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct NiObject {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct NiObject : public NiRefObject {};
 
 // src: PDB 1.10.155 (name)
 struct BSValueNode {
     char unknown000[0x148];
-    NiObject* spReservedObject;
+    NiPointer<NiObject> spReservedObject;
 
     void BSValueNode_ReserveAssociatedObject(NiObject* other);
 };
@@ -685,14 +667,7 @@ struct BSValueNode {
 // Takes a reference to the new object and releases the old one.
 void BSValueNode::BSValueNode_ReserveAssociatedObject(NiObject* apObject)
 {
-    NiObject* old = spReservedObject;
-    if (old != apObject) {
-        if (apObject)
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        spReservedObject = apObject;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spReservedObject = apObject;
 }
 }   // namespace ns_BSValueNode_ReserveAssociatedObject
 
@@ -976,7 +951,7 @@ struct NiBinaryStream {
     virtual void GetPosition();
     virtual void GetBufferInfo();
     virtual void DoRead();
-    virtual uint64_t Read(void* buffer, uint32_t size) = 0;  // vtable +0x30
+    virtual uint64_t DoWrite(void* buffer, uint32_t size) = 0;  // vtable +0x30
     uint64_t m_uiAbsoluteCurrentPos;
 };
 
@@ -992,7 +967,7 @@ struct NiStream {
 void NiStream::NiStreamSaveBinary_NiTFlags_unsigned_char_BSValueNode(void* value)
 {
     NiBinaryStream* s = m_pkOstr;
-    s->m_uiAbsoluteCurrentPos += s->Read(value, 1);
+    s->m_uiAbsoluteCurrentPos += s->DoWrite(value, 1);
 }
 }   // namespace ns_NiStreamSaveBinary_NiTFlags_unsigned_char_BSValueNode
 
@@ -1025,12 +1000,6 @@ void BSValueNode_dtor(BSValueNode* apThis)
 
 // @f4 0x141caea40
 namespace ns_BSValueNode_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 class NiObject
 {
 public:
@@ -1067,9 +1036,7 @@ class BSValueNode : public Base_BSNiNode_dtor
 public:
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, true);
+        MemoryManager::Instance().Deallocate(memory, true);
     }
 
     void* BSValueNode_scalar_deleting_dtor(uint32_t flags);
@@ -1105,11 +1072,11 @@ const NiRTTI* BSValueNode::GetRTTI() const
 
 // @f4 0x141caeb00  bsmain/BSValueNode.h:61
 // src: PDB 1.10.155 name BSValueNode::SetBillboardWorldZ; description (ours): sets or clears one field bit according to the requested state.
-void BSValueNode_SetBillboardWorldZ(uint8_t* fields, bool abBillboard) {
+void BSValueNode_SetBillboardWorldZ(BSValueNode* fields, bool abBillboard) {
     if (abBillboard) {
-        fields[320] |= 0x1;
+        reinterpret_cast<uint8_t&>(fields->m_uFlags) |= 0x1;
     } else {
-        fields[320] &= ~0x1;
+        reinterpret_cast<uint8_t&>(fields->m_uFlags) &= ~0x1;
     }
 }
 

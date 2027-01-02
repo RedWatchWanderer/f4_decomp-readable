@@ -40,8 +40,8 @@ extern void hkString_memCpy(uint64_t, uint64_t, uint64_t);
 
 int64_t hkbGeneratorPartitionInfo_ctor_2(int64_t self,int64_t partitionInfo)
 {
-  *(uint16_t *)&((fields::hkbGeneratorPartitionInfo *)self)->m_numBones = *(uint16_t *)(partitionInfo + 0x24);
-  *(uint16_t *)&((fields::hkbGeneratorPartitionInfo *)self)->m_numMaxPartitions = *(uint16_t *)(partitionInfo + 0x26);
+  *(uint16_t *)&((fields::hkbGeneratorPartitionInfo *)self)->m_numBones = reinterpret_cast<fields::hkbGeneratorPartitionInfo*>(partitionInfo)->m_numBones;
+  *(uint16_t *)&((fields::hkbGeneratorPartitionInfo *)self)->m_numMaxPartitions = reinterpret_cast<fields::hkbGeneratorPartitionInfo*>(partitionInfo)->m_numMaxPartitions;
   hkString_memCpy((uint64_t)(self + 0x20), (uint64_t)(partitionInfo + 0x20), (uint64_t)(4));
   hkString_memCpy((uint64_t)(self), (uint64_t)(partitionInfo), (uint64_t)(0x20));
   return self;
@@ -322,12 +322,11 @@ extern void hkbGeneratorPartitionInfo_truncatePartitionMaskToNumBones(uint64_t, 
 
 void hkbGeneratorPartitionInfo_setNumLodBones(int64_t self,uint64_t skeleton,short numLodBones)
 {
-  int value2 = (int)numLodBones;
-  short countOnes = (short)hkBitFieldBase_countOnes((uint64_t)(self), (uint32_t)(value2));
+  short countOnes = (short)hkBitFieldBase_countOnes((uint64_t)(self), (uint32_t)(numLodBones));
   if (countOnes != ((fields::hkbGeneratorPartitionInfo *)self)->m_numBones) {
     ((fields::hkbGeneratorPartitionInfo *)self)->m_numBones = countOnes;
-    hkbGeneratorPartitionInfo_truncateBoneMaskToNumBones((uint64_t)(self), (uint32_t)(value2));
-    hkbGeneratorPartitionInfo_truncatePartitionMaskToNumBones((uint64_t)(self), skeleton, (uint32_t)(value2));
+    hkbGeneratorPartitionInfo_truncateBoneMaskToNumBones((uint64_t)(self), (uint32_t)(numLodBones));
+    hkbGeneratorPartitionInfo_truncatePartitionMaskToNumBones((uint64_t)(self), skeleton, (uint32_t)(numLodBones));
   }
 }
 
@@ -407,21 +406,7 @@ typedef hkBitFieldBase<hkBitFieldStorage<hkArray<hkUint32, hkContainerHeapAlloca
 
 class hkaBone;
 
-class hkaSkeleton : public hkReferencedObject
-{
-public:
-    struct LocalFrameOnBone;
-    struct Partition;
-
-    hkStringPtr m_name;
-    hkArray<hkInt16, hkContainerHeapAllocator> m_parentIndices;
-    hkArray<hkaBone, hkContainerHeapAllocator> m_bones;
-    hkArray<hkQsTransformf, hkContainerHeapAllocator> m_referencePose;
-    hkArray<float, hkContainerHeapAllocator> m_referenceFloats;
-    hkArray<hkStringPtr, hkContainerHeapAllocator> m_floatSlots;
-    hkArray<LocalFrameOnBone, hkContainerHeapAllocator> m_localFrames;
-    hkArray<Partition, hkContainerHeapAllocator> m_partitions;
-};
+class hkaSkeleton;
 
 class hkbGeneratorPartitionInfo
 {

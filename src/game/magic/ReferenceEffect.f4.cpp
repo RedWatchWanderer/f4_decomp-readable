@@ -12,6 +12,7 @@
 #include <utility>
 #include "shared/HandleManager.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "BSHandleRefObject.h"
@@ -178,22 +179,10 @@ public:
 };
 struct ModelReferenceEffect : ReferenceEffect {
   char modelData[0xd8 - sizeof(ReferenceEffect)];
-  static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), size,
-                         0, false);
-  }
   ModelReferenceEffect(ReferenceEffectController &);
 };
 struct ShaderReferenceEffect : ReferenceEffect {
   char shaderData[0x120 - sizeof(ReferenceEffect)];
-  static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), size,
-                         0, false);
-  }
   ShaderReferenceEffect(ReferenceEffectController &);
 };
 struct EffectNode : ReferenceEffect::EffectList {
@@ -329,7 +318,7 @@ public:
             unsigned int uiAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
-            if (!rEntry.IsValid(uiAge) || spSmartPointerOut->QHandleEntryIndex() != uiIndex)
+            if (!rEntry.IsValid(uiAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiIndex)
             {
                 aHandle.SetBitwiseNull();
                 spSmartPointerOut = 0;
@@ -861,15 +850,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -1006,12 +993,7 @@ namespace ns_CreateOwnedController {
 #define LocalOwnedController OwnedController
 #define LocalOwnedCameraEffectController OwnedCameraEffectController
 
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
 extern uint32_t BSUntypedPointerHandle_21_5_hNull;  // default value copied into each new controller
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 struct OwnerRef {
     OwnerRef() : ptr(0), id(0), stamp(BSUntypedPointerHandle_21_5_hNull) // empty
@@ -1029,12 +1011,6 @@ public:
     }
     virtual ~LocalOwnedController();
 
-    static void* operator new(size_t size) // from the game heap
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-    }
     static void operator delete(void*) // never reached here
     {
     }

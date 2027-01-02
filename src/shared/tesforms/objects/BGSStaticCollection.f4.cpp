@@ -10,6 +10,7 @@
 #include "BSReadWriteLock.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiExtraData.h"
 #include "NiPointer.h"
 #include "NiRefObject.h"
@@ -37,26 +38,6 @@
 
 // @f4 0x1402fce40  shared/tesforms/objects/BGSStaticCollection.cpp:264
 namespace ns_BGSStaticCollection_InitItemImpl {
-class MemoryManager {
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-    void Deallocate(void* apMemory, bool abAligned);
-    static MemoryManager& GetSingleton();
-
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope {
@@ -160,8 +141,6 @@ class BSTHashMap {
 public:
     BSTHashMap() {}
 
-    static void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
 
     uint64_t unk00;
     BSTScatterTable_BSTScatterTableBase_dtor_BGSStaticCollection<Key, Value> table;
@@ -1403,16 +1382,9 @@ template ConcreteObjectFormFactory<BGSStaticCollection, 37, 69, 9>::ConcreteObje
 
 // @f4 0x140302000  shared/tesforms/objects/BGSStaticCollection.cpp:97
 namespace ns_BGSStaticCollection_RootFacade_ctor_uint {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 static inline void* HeapAllocate(uint64_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
+    return operator new(size);
 }
 
 class Collection_BSFadeNode_ctor {

@@ -2,6 +2,8 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "NiPoint3.h"
@@ -22,12 +24,14 @@
 #include "BSPathingLocation.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "types/BSNavmeshMath.h"
 #include "types/BSPathingSolution.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "types/NavmeshBoundsBuildObstacleOperation.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
 
 // @f4 0x142548fc0  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:57
 namespace ns_MovementPlannerAgentNavmeshBounds_ctor {
@@ -339,6 +343,12 @@ void MovementPlannerAgentNavmeshBounds_GetPathManagerAgentType(LocalBSTArray* se
 
 // @f4 0x1425493b0  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:184
 namespace ns_MovementPlannerAgentNavmeshBounds_UpdateSmallDelta {
+struct MovementPlannerAgentReturnDataSmallDelta
+{
+    char pad0[0x58];
+    void* rPolygonObstacles; // +0x58
+};
+
 struct IMovementState {
     virtual void Unused0();
     virtual void Unused1();
@@ -373,7 +383,7 @@ void MovementPlannerAgentNavmeshBounds_UpdateSmallDelta(char* base, void* unused
 {
     IMovementState* owner = *reinterpret_cast<IMovementState**>(base - 8);
     if (owner->DoGetUseVelocityObstacles()) {
-        BSTArray_AppendTo_VelocityObstacle(base + 0x40, *reinterpret_cast<void**>(arRetData + 0x58));
+        BSTArray_AppendTo_VelocityObstacle(base + 0x40, reinterpret_cast<MovementPlannerAgentReturnDataSmallDelta*>(arRetData)->rPolygonObstacles);
     }
 }
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_UpdateSmallDelta
@@ -435,16 +445,11 @@ void MovementPlannerAgentNavmeshBounds_AddRestrictionsForRepath(MovementPlannerA
 
 // @f4 0x142549710  bspathfinding/MovementPlannerAgentNavmeshBounds.cpp:519
 namespace ns_MovementPlannerAgentNavmeshBounds_ClearPath {
-struct MemoryManager;
 struct BSPathingSolution
 {
     long uiRefCount;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSPathingSolution_dtor(BSPathingSolution* bounds);
 
 // This interface is embedded in the navmesh-bounds planner.
@@ -475,9 +480,7 @@ void MovementPlannerAgentNavmeshBounds::MovementPlannerAgentNavmeshBounds_ClearP
         if (_InterlockedDecrement(&previousBounds->uiRefCount) == 0)
         {
             BSPathingSolution_dtor(previousBounds);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, previousBounds, false);
+            return MemoryManager::Instance().Deallocate(previousBounds, false);
         }
     }
 }
@@ -506,8 +509,8 @@ struct MovementPlannerAgentNavmeshBounds {
     float fNormalizedDeceleration;              // 44
     float fTimeSinceLastRequest;              // 48
     uint8_t unk04C[0xc];
-    uint8_t unk058[0x2b0];    // 58
-    uint8_t unk308[8];        // 308 (a handle)
+    uint8_t CurrentObstacles[0x2b0];    // 58
+    uint8_t spPath[8];        // 308 (a handle)
     float fNormalizedPathSpeed;             // 310
 };
 
@@ -520,8 +523,8 @@ void MovementPlannerAgentNavmeshBounds_SaveGame(MovementPlannerAgentNavmeshBound
     arStream->WriteUInt32(agent->eState);
     arStream->WriteFloat(agent->fNormalizedDeceleration);
     arStream->WriteFloat(agent->fTimeSinceLastRequest);
-    BSPathingStream_Trait_Write_VelocityObstacle(arStream, agent->unk058);
-    arStream->DoWritePathingSolution(agent->unk308);
+    BSPathingStream_Trait_Write_VelocityObstacle(arStream, agent->CurrentObstacles);
+    arStream->DoWritePathingSolution(agent->spPath);
     arStream->WriteFloat(agent->fNormalizedPathSpeed);
 }
 }   // namespace ns_MovementPlannerAgentNavmeshBounds_SaveGame
@@ -556,8 +559,8 @@ struct MovementPlannerAgentNavmeshBounds {
     float fNormalizedDeceleration;              // 44
     float fTimeSinceLastRequest;              // 48
     uint8_t unk04C[0xc];
-    uint8_t unk058[0x2b0];    // 58
-    uint8_t unk308[8];        // 308 (a handle)
+    uint8_t CurrentObstacles[0x2b0];    // 58
+    uint8_t spPath[8];        // 308 (a handle)
     float fNormalizedPathSpeed;             // 310
 };
 
@@ -574,8 +577,8 @@ void MovementPlannerAgentNavmeshBounds_LoadGame(MovementPlannerAgentNavmeshBound
     }
     arStream.ReadFloat(&agent->fNormalizedDeceleration);
     arStream.ReadFloat(&agent->fTimeSinceLastRequest);
-    BSPathingStream_Trait_Read_VelocityObstacle(&arStream, agent->unk058);
-    arStream.DoReadPathingSolution(agent->unk308);
+    BSPathingStream_Trait_Read_VelocityObstacle(&arStream, agent->CurrentObstacles);
+    arStream.DoReadPathingSolution(agent->spPath);
     if (agent->eState == 0) {
         agent->eState = 0xFFFFFFFF;
     }
@@ -1361,10 +1364,8 @@ void CheckPathAgainstPolygonFunctor::CheckPathAgainstPolygonFunctor_dtor()
 
 // @f4 0x14254a7c0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_NavmeshBoundsBuildObstacleOperation {
-struct NavmeshBoundsBuildObstacleOperation
-{
-    long uiRefCount;
-};
+struct NavmeshBoundsBuildObstacleOperation : public BSIntrusiveRefCounted
+{};
 
 void BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperation(NavmeshBoundsBuildObstacleOperation* buffer);
 
@@ -1380,9 +1381,7 @@ BufferReference& BufferReference::BSTSmartPointer_operator_assign_NavmeshBoundsB
     NavmeshBoundsBuildObstacleOperation* ptmp = buffer;
     if (apRhs != ptmp)
     {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->uiRefCount);
-        buffer = apRhs;
+        buffer = BSTSmartPointerIntrusiveRefCount<NavmeshBoundsBuildObstacleOperation>::Acquire(apRhs);
         BSTSmartPointerIntrusiveRefCount_Release_NavmeshBoundsBuildObstacleOperation(ptmp);
     }
     return *this;
@@ -1524,12 +1523,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<MovementPlannerAgentNavmeshBounds, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1537,10 +1530,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementPlannerAgentNavmeshBound
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1619,12 +1609,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<MovementPlannerAgentNavmeshBounds, MovementAgent>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1632,10 +1616,7 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementPlannerAgentNavmeshBounds_
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1643,10 +1624,6 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementPlannerAgentNavmeshBounds_
 
 // @f4 0x14254ab10
 namespace ns_MovementPlannerAgentNavmeshBounds_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void MovementPlannerAgentNavmeshBounds_dtor(void*, int);
 
 void* MovementPlannerAgentNavmeshBounds_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1654,11 +1631,7 @@ void* MovementPlannerAgentNavmeshBounds_scalar_deleting_dtor(void* apArg1, int a
     MovementPlannerAgentNavmeshBounds_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

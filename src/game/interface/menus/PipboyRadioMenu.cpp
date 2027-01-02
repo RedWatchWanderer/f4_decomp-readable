@@ -1,6 +1,6 @@
 // Functions of game/interface/menus/PipboyRadioMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -347,10 +347,6 @@ void* PipboyObject_GetPrimitiveMember_float(Owner* self, const uint64_t& key)
 }
 
 // @f4 0x140b9c020
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 struct PipboyValueChangedEvent;
 
@@ -381,10 +377,7 @@ void* ScalarDeletingDestructor(PipboyRadioMenu* object, unsigned int flags)
 {
     object->PipboyRadioMenu::~PipboyRadioMenu();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

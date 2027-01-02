@@ -41,14 +41,6 @@ uint64_t hkTrackerScanCalculator_createSnapshot(uint64_t self, uint64_t snapshot
 namespace ns_hkArray_void_hkContainerHeapAllocator_dtor_hkTrackerScanCalculator {
 // src: PC_PDB_2019 0x140060630 (twin 0x141ac1490)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 struct Elem {
@@ -96,8 +88,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkTrackerLayoutBlock_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x30);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x30);
 }
 }   // namespace ns_hkTrackerLayoutBlock_operator_new
 
@@ -110,13 +102,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

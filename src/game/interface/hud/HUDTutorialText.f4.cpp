@@ -11,6 +11,7 @@
 #include "BSTEventSink.h"
 #include "types/HUDTutorialTextEvent.h"
 #include "BSFixedString.h"
+#include "NewOverloads.h"
 
 // @f4 0x140ae0100  game/interface/hud/HUDTutorialText.cpp:29
 namespace ns_HUDTutorialText_UpdateDisplayObject {
@@ -149,26 +150,6 @@ namespace ns_BSTValueEventSink_HUDTutorialTextEvent_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x140ae0820
 // Game/Interface/HUD/HUDTutorialText.cpp
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 template <class Event>
 class BSTEventSink
 {
@@ -269,7 +250,7 @@ void* BSTValueEventSink_HUDTutorialTextEvent_scalar_deleting_dtor(BSTValueEventS
 {
     p->BSTValueEventSink<HUDTutorialTextEvent>::~BSTValueEventSink();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_BSTValueEventSink_HUDTutorialTextEvent_scalar_deleting_dtor

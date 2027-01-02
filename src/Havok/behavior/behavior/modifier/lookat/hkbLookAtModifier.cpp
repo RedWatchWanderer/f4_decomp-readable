@@ -78,24 +78,8 @@ protected:
 public:
     bool m_enable;          // +50
 };
-// A list of bones.  src: modding community (Buffout 4 PDB)
-class hkbBoneIndexArray : public hkbBindable {
-public:
-    // src: PC_PDB_2019 (bound name)
-    hkbBoneIndexArray(const hkbBoneIndexArray& other);
-    uint8_t m_boneIndices[0x10];
-};
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
 class hkbGeneratorSyncInfo;
-class hkbGenerator : public hkbNode {
-protected:
-    hkbGenerator(const hkbGenerator& other) : hkbNode(other), m_syncInfo(0) {}
-    HK_FORCE_INLINE hkbGenerator(hkbNodeType nodeType) : hkbNode(nodeType), m_syncInfo(0) {}
-public:
-    hkbGeneratorPartitionInfo m_partitionInfo;  // +50
-    hkbGeneratorSyncInfo* m_syncInfo;                           // +78
-    uint64_t pad80;
-};
 // hkVector4f zero constant (g_vectorfConstants[HK_QUADREAL_0])  // src: reasoned (four zeros)
 extern const hkVector4f g_vectorfConstants_2_m128_f32_0;
 
@@ -150,7 +134,7 @@ struct hkbLookAtModifier
     char pad08[0x48];
     unsigned char m_enable;
     char pad51[0xf];
-    unsigned char m60;
+    unsigned char m_targetWS;
     char pad61[0x75];
     unsigned char m_isTargetInsideLimitCone;
     char padd7[0x9];
@@ -176,7 +160,7 @@ void* hkbLookAtModifier_ctor(hkbLookAtModifier* apArg1, hkbLookAtModifier* mod)
     (&apArg1->m_isTargetInsideLimitCone)[0] = 0;
     apArg1->m_lookAtLastTargetWS = g_vectorfConstants_2_m128_f32_0;
     (&apArg1->m_lookAtWeight)[0] = 0;
-    hkString_memCpy(&apArg1->m60, &mod->m60, 0x76);
+    hkString_memCpy(&apArg1->m_targetWS, &mod->m_targetWS, 0x76);
     return apArg1;
 }
 }   // namespace ns_hkbLookAtModifier_ctor_2
@@ -269,6 +253,12 @@ bool hkbLookAtModifier_isValid(const hkbLookAtModifier* object, const hkbCharact
 
 // @f4 0x141eec960  Havok/behavior/behavior/modifier/lookat/hkbLookAtModifier.cpp:73
 namespace ns_hkbLookAtModifier_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbLookAtModifier_ctor(uint64_t, uint64_t);
@@ -276,7 +266,7 @@ extern void hkbLookAtModifier_ctor(uint64_t, uint64_t);
 void hkbLookAtModifier_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x100);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0x100);
   if (value1 == 0) {
     return;
   }
@@ -400,13 +390,13 @@ void hkbLookAtModifier_predictiveModify(hkbLookAtModifier* apArg1, const hkbCont
         result->m8 = (Object2*)&value2->m10;
     }
     hkbLookAtModifierUtils_modifyInternal(apArg1, context.m_character->m_setup_m_pntr->m_animationSkeleton_m_pntr, inOut, timeOffset);
-    Object* result3 = TlsGetValue(hkMonitorStream_m_instance);
-    if (result3->m8 < result3->m18)
+    Object* monitorStream = TlsGetValue(hkMonitorStream_m_instance);
+    if (monitorStream->m8 < monitorStream->m18)
     {
-        Object2* value5 = result3->m8;
-        result3->m8->m0 = "Et";
+        Object2* value5 = monitorStream->m8;
+        monitorStream->m8->m0 = "Et";
         value5->m8 = (int)__rdtsc();
-        result3->m8 = (Object2*)&value5->m10;
+        monitorStream->m8 = (Object2*)&value5->m10;
     }
 }
 }   // namespace ns_hkbLookAtModifier_predictiveModify
@@ -478,13 +468,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

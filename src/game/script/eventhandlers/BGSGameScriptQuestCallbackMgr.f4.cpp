@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "BSFixedString.h"
@@ -403,7 +404,6 @@ class WaitingOnQuestStageScripts : public BSIntrusiveRefCounted {
 public:
     WaitingOnQuestStageScripts(unsigned int auiQuestFormID) : uiQuestFormID(auiQuestFormID) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     bool AddWaitingScript(unsigned int auiStageToWaitFor, unsigned int auiStackID, BSScript::IVirtualMachine* apVM);
@@ -1890,11 +1890,6 @@ bool GameScript::QuestCallbackMgr::SaveGame(BSStorage &arkStorage) const {
 // @f4 0x14134ae70  game/script/eventhandlers/BGSGameScriptQuestCallbackMgr.cpp:871
 namespace ns_GameScript_QuestCallbackMgr_DropAllRunningData {
 extern __declspec(thread) unsigned etMemContextS;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-class MemoryManager;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 extern void BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(void *);
 extern void BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStartScripts(unsigned const &, void *);
 extern void BSTScatterTableKernel_NoOpFunctor_WaitingOnQuestStageScripts(unsigned const &, void *);
@@ -1961,10 +1956,7 @@ void QuestCallbackMgr::DropAllRunningData() {
         entry->pNext = 0;
         if (scripts && !_InterlockedDecrement(&scripts->refs)) {
           BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(scripts->callbacks);
-          if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-          MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),
-                        scripts, false);
+          MemoryManager::Instance().Deallocate(scripts, false);
         }
       }
     } else {
@@ -1991,10 +1983,7 @@ void QuestCallbackMgr::DropAllRunningData() {
         entry->pNext = 0;
         if (scripts && !_InterlockedDecrement(&scripts->refs)) {
           BSTArray_GameScript_ScriptWithStage_BSTArrayHeapAllocator_dtor(scripts->callbacks);
-          if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-          MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),
-                        scripts, false);
+          MemoryManager::Instance().Deallocate(scripts, false);
         }
       }
     } else {
@@ -2307,7 +2296,6 @@ struct ScriptWithStage;
 namespace QuestMgrInternal {
 class WaitingOnQuestStartScripts : public BSIntrusiveRefCounted {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
     void AddWaitingScript(bool abSetStageOnStart, unsigned int auiStageToSet, unsigned int auiStackID, BSScript::IVirtualMachine* apVM);
     BSTArray<ScriptWithStage, BSTArrayHeapAllocator> kScripts;
@@ -2642,7 +2630,6 @@ struct ScriptWithStage;
 namespace QuestMgrInternal {
 class WaitingOnProcessEventScripts : public BSIntrusiveRefCounted {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
     void AddWaitingScript(unsigned int auiStackID, BSScript::IVirtualMachine* apVM);
     BSTArray<ScriptWithStage, BSTArrayHeapAllocator> kScripts;
@@ -3422,7 +3409,6 @@ class WaitingOnQuestStageItemScripts : public BSIntrusiveRefCounted {
 public:
     WaitingOnQuestStageItemScripts(TESQuest* apQuest, unsigned int auiStage);
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddWaitingScript(unsigned int auiStackID, BSScript::IVirtualMachine* apVM);
@@ -3606,8 +3592,6 @@ public:
         stages.flags = 0;
     }
     ~WaitingOnQuestStageItemScripts() { BSTScatterTableBase_dtor_uint_bool(&stages.hashPolicy); }
-    // The null allocation path skips item construction.
-    static void *operator new(size_t n) throw() { return MemoryManager::Instance().Allocate(n, 0, false); }
     static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 typedef BSTSmartPointer<WaitingOnQuestStageItemScripts, BSTSmartPointerIntrusiveRefCount> ItemPointer;

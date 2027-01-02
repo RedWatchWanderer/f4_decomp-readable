@@ -105,15 +105,15 @@ const char* BSDistantTreeShaderSamplers::GetString(uint32_t auiIndex)
 
 ShaderMacro* BSDistantTreeShaderMacros_Get(uint32_t auiTechniqueID, ShaderMacro* apMacros)
 {
-    uint32_t count = 0;
+    uint32_t uicurrentMacro = 0;
     if (auiTechniqueID == 1)
     {
-        count = auiTechniqueID;
+        uicurrentMacro = auiTechniqueID;
         apMacros[0].name = "RENDER_DEPTH";
         apMacros[0].value = "";
     }
-    apMacros[count].name = 0;
-    apMacros[count].value = 0;
+    apMacros[uicurrentMacro].name = 0;
+    apMacros[uicurrentMacro].value = 0;
     return apMacros;
 }
 

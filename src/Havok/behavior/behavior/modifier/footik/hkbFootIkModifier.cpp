@@ -705,6 +705,12 @@ bool hkbFootIkModifier::isValid(const hkbCharacter* character, hkStringPtr& erro
 
 // @f4 0x141ed9520  Havok/behavior/behavior/modifier/footik/hkbFootIkModifier.cpp:75
 namespace ns_hkbFootIkModifier_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbFootIkModifier_ctor(uint64_t, uint64_t);
@@ -712,7 +718,7 @@ extern void hkbFootIkModifier_ctor(uint64_t, uint64_t);
 void hkbFootIkModifier_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xe0);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0xe0);
   if (value1 == 0) {
     return;
   }
@@ -1019,15 +1025,15 @@ void* hkbFootIkModifier_Leg_ctor(hkbFootIkModifier_Leg* apArg1, Leg* apArg2)
     apArg1->m_originalAnkleTransformMS_m_scale = apArg2->m_originalAnkleTransformMS_m_scale;
     apArg1->m_kneeAxisLS = apArg2->m_kneeAxisLS;
     apArg1->m_footEndLS = apArg2->m_footEndLS;
-    int value6 = apArg2->m_ungroundedEvent_m_id;
+    int ungroundedEventId = apArg2->m_ungroundedEvent_m_id;
     apArg1->m_ungroundedEvent_m_payload = 0;
-    apArg1->m_ungroundedEvent_m_id = value6;
+    apArg1->m_ungroundedEvent_m_id = ungroundedEventId;
     void* value8 = apArg2->m_ungroundedEvent_m_payload;
     if (apArg2->m_ungroundedEvent_m_payload != 0)
     {
-        void* value7 = apArg2->m_ungroundedEvent_m_payload;
+        void* payload = apArg2->m_ungroundedEvent_m_payload;
         HkAddReference(apArg2->m_ungroundedEvent_m_payload);
-        value8 = value7;
+        value8 = payload;
     }
     if (apArg1->m_ungroundedEvent_m_payload != 0)
     {
@@ -1152,13 +1158,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -1262,9 +1261,9 @@ void* hkbFootIkModifier_Leg_operator_assign(hkbFootIkModifier_Leg* apArg1, hkbFo
     void* value8 = apArg2->m_ungroundedEvent_m_payload;
     if (apArg2->m_ungroundedEvent_m_payload != 0)
     {
-        void* value7 = apArg2->m_ungroundedEvent_m_payload;
+        void* payload = apArg2->m_ungroundedEvent_m_payload;
         HkAddReference(apArg2->m_ungroundedEvent_m_payload);
-        value8 = value7;
+        value8 = payload;
     }
     if (apArg1->m_ungroundedEvent_m_payload != 0)
     {

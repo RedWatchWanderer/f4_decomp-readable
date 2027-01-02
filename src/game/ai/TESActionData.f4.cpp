@@ -1,7 +1,7 @@
 // Functions of game/ai/TESActionData in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -10,13 +10,16 @@
 #include "BSFixedString.h"
 
 // @f4 0x140f1e760  game/ai/TESActionData.cpp:58
+class ActionQueue;
+class ActorState;
+class BGSAnimationSequencer;
 namespace ns_TESActionData_CreateCopy {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int*);
 class ActionInput {
 public:
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 protected:
     void CopyTo(ActionInput&) const;
 public:
@@ -52,13 +55,14 @@ public:
 };
 class TESActionData : public BGSActionData {
 public:
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
     virtual BGSActionData* CreateCopy() const;
 };
 // src: PC_PDB_2019 0x140f1e760
 BGSActionData* TESActionData::CreateCopy() const {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(TESActionData), 0, false);
-    TESActionData* copy = memory ? new (memory) TESActionData : 0;
+    TESActionData* copy = new TESActionData;
     ActionInput::CopyTo(*copy);
     ActionOutput::CopyTo(copy);
     return copy;

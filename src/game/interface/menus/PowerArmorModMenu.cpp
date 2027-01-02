@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "TESForm.h"
@@ -68,6 +69,10 @@
 #include "BSTScrapHashMap.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "TESObjectREFR.h"
+#include "types/ContainerObject.h"
+#include "types/TESContainer.h"
+#include "types/TESFullName.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -115,6 +120,12 @@ bool PowerArmorModMenu_lambda_4b841932_operator_call(void* context, Entry** aHan
 
 // @f4 0x140ba2e10  game/interface/menus/PowerArmorModMenu.cpp:60
 namespace ns_PowerArmorModMenu_ctor {
+struct PowerArmorModMenu
+{
+    char pad0[0x848];
+    char bQueuedPreviewedPieceAttach; // +0x848
+};
+
 void ExamineMenu_ctor_WorkbenchMenuBase(char*, uint32_t);
 void WorkbenchMenuBase_ModChoiceData_ctor_TESBoundObject(char*, uint32_t, uint32_t, uint32_t);
 extern char PowerArmorModMenu_vftable_SWFToCodeFunctionHandler[];
@@ -127,7 +138,7 @@ char* PowerArmorModMenu_ctor(char* self, const UIMessage&)
     *reinterpret_cast<char**>(self) = PowerArmorModMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>((self + 0x10)) = PowerArmorModMenu_vftable_BSInputEventUser;
     WorkbenchMenuBase_ModChoiceData_ctor_TESBoundObject((self + 0x810), 0, 0, 0);
-    *((self + 0x848)) = 0x0;
+    reinterpret_cast<PowerArmorModMenu*>(self)->bQueuedPreviewedPieceAttach = 0x0;
     return self;
 }
 }   // namespace ns_PowerArmorModMenu_ctor
@@ -553,10 +564,8 @@ extern char* pRepairConfirmButtonLabelC;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* PowerArmorModMenu_GetBuildConfirmButtonLabel(layout::PowerArmorModMenu* self)
 {
-    uint8_t value1 = self->bRepairing;
-    if (value1 != 0) {
-        char* value2 = pRepairConfirmButtonLabelC;
-        return value2;
+    if (self->bRepairing != 0) {
+        return pRepairConfirmButtonLabelC;
     }
     return ExamineMenu_GetBuildConfirmButtonLabel();
 }
@@ -565,11 +574,6 @@ char* PowerArmorModMenu_GetBuildConfirmButtonLabel(layout::PowerArmorModMenu* se
 namespace ns_PowerArmorModMenu_GetBuildConfirmQuestion {
 // PowerArmorModMenu::GetBuildConfirmQuestion (PDB 1.10.155)
 
-
-struct TESFullName
-{
-    static const char* __cdecl GetFullName(const TESForm* form);
-};
 
 int __cdecl FormatTextBuffer(char* buffer, unsigned __int64 size, const char* format, ...);
 
@@ -720,152 +724,6 @@ bool PowerArmorModMenu::GetCanRepairSelectedItem()
 
 // @f4 0x140ba34c0  game/interface/menus/PowerArmorModMenu.cpp:176
 namespace ns_PowerArmorModMenu_GetCurrent3D {
-// PowerArmorModMenu_GetCurrent3D: calls Get3D of the object held at +0x2F8.
-// src: reasoned (name unknown)
-class TESObjectREFR {
-public:
-    virtual void Unk00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void Unk32();
-    virtual void Unk33();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual void GetFormEditorID();
-    virtual void SetFormEditorID();
-    virtual void IsParentForm();
-    virtual void IsParentFormTree();
-    virtual void IsFormTypeChild();
-    virtual void LoopingActivate();
-    virtual void Activate();
-    virtual void SetFormID();
-    virtual void GetObjectTypeName();
-    virtual void QAvailableInGame();
-    virtual void GetObjectTemplate();
-    virtual void GetPreviewTransform();
-    virtual void GetSoundTagComponent();
-    virtual void GetFilledSlots();
-    virtual void GetFilledSlotsImpl();
-    virtual void GetDesirability();
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual void Unk4C();
-    virtual void Unk4D();
-    virtual void IsTalking();
-    virtual void ForceEditorLocation();
-    virtual void Update3DPosition();
-    virtual void UpdateSoundCallBack();
-    virtual void SetDialoguewithPlayer();
-    virtual void AddDynamicIdleCRC();
-    virtual void GetPreviousDynamicIdleCRCS();
-    virtual void GetFullLODRef();
-    virtual void SetFullLODRef();
-    virtual void GetSequencer();
-    virtual void QCanUpdateSync();
-    virtual void GetAllowPromoteToPersistent();
-    virtual void DoesFloat();
-    virtual void CheckForCurrentAliasPackage();
-    virtual void GetCurrentScene();
-    virtual void SetCurrentScene();
-    virtual void UpdateInDialogue();
-    virtual void GetExclusiveBranch();
-    virtual void SetExclusiveBranch();
-    virtual void StopCurrentDialogue();
-    virtual void FadeCurrentDialogue();
-    virtual void PauseCurrentDialogue();
-    virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause();
-    virtual void GetActorCause();
-    virtual void GetActorWidthOrRefDiameter();
-    virtual void GetActorHeightOrRefBound();
-    virtual void GetStartingAngle();
-    virtual void GetStartingLocation();
-    virtual void SetStartingPosition();
-    virtual void UpdateRefLight();
-    virtual void RemoveItem();
-    virtual void AddWornOutfitImpl();
-    virtual void AddWornItem();
-    virtual void Unk70();
-    virtual void Unk71();
-    virtual void SetEquipStateLocked();
-    virtual void SendContainerChangedEvent();
-    virtual void UnequipArmorFromSlot();
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject();
-    virtual void Set3DUpdateFlag();
-    virtual void ClearAll3DUpdateFlags();
-    virtual void AdjustItemWeight();
-    virtual void AddObjecttoContainer();
-    virtual void GetLookingAtLocation();
-    virtual void GetMagicCaster();
-    virtual void GetMagicTarget();
-    virtual void IsChild();
-    virtual void GetTemplateActorBase();
-    virtual void SetTemplateActorBase();
-    virtual void GetFaceNodeSkinned();
-    virtual void GetFaceNode();
-    virtual void ClampToGround();
-    virtual void DetachHavok();
-    virtual void InitHavok();
-    virtual void Load3D();
-    virtual void Release3DRelatedData();
-    virtual void Set3D();
-    virtual void ShouldBackgroundClone();
-    virtual void IsReadyForAttach();
-    virtual void Unk8B();
-    virtual void Get3D();  // 460
-};
 
 struct PowerArmorModMenu {
     uint64_t unk00;  // 00
@@ -1505,8 +1363,7 @@ char* WorkbenchMenuBase_QCurrentModChoiceData();
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 char* PowerArmorModMenu_QCurrentModChoiceData(layout::PowerArmorModMenu* self)
 {
-    uint8_t value1 = self->bRepairing;
-    if (value1 != 0) {
+    if (self->bRepairing != 0) {
         return (reinterpret_cast<char*>(&self->RepairData));
     }
     return WorkbenchMenuBase_QCurrentModChoiceData();
@@ -1588,16 +1445,9 @@ void PowerArmorModMenu::onModSelected()
 
 // @f4 0x140ba3c30  game/interface/menus/PowerArmorModMenu.cpp:360
 namespace ns_PowerArmorModMenu_ShowBuildFailureMessage {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* apInstanceBuffer, unsigned* apuiInitFence) throw();
-extern void* MemoryManager_Allocate(MemoryManager* self, unsigned __int64 aSize, unsigned auiAlignment, bool abAlignmentRequired) throw();
-
 __forceinline void* HeapAllocate(unsigned __int64 aSize) throw()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, aSize, 0, false);
+    return operator new(aSize);
 }
 
 class ExamineMenu;
@@ -1747,25 +1597,6 @@ void PowerArmorModMenu::ShowBuildFailureMessage()
 
 // @f4 0x140ba3e20  game/interface/menus/PowerArmorModMenu.cpp:445
 namespace ns_PowerArmorModMenu_ShowCurrent3D {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence) throw();
-public:
-    void Deallocate(void* apMem, bool abAligned) throw();
-
-    static MemoryManager& GetSingleton() throw() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-};
-
-
 template <class CharT, int Size, class AllocPolicy>
 class BSStringT {
 public:
@@ -1773,7 +1604,7 @@ public:
     ~BSStringT() throw() {
         CharT* str = pString;
         if (str) {
-            MemoryManager::GetSingleton().Deallocate(str, false);
+            operator delete[](str);
         }
     }
     CharT* pString;
@@ -2259,16 +2090,12 @@ uint8_t ExtraDataList_IsBroken(ExtraDataList*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t PowerArmorModMenu_lambda_636a6957_operator_call(lambda_636a6957* self, layout::BGSInventoryItem_Stack* arStack, uint32_t aStackIndex)
 {
-    ExtraDataList* value1 = arStack->spExtra.pPtr;
-    uint8_t result2 = ExtraDataList_IsBroken(value1);
+    uint8_t result2 = ExtraDataList_IsBroken(arStack->spExtra.pPtr);
     if (result2 == 0) {
-        char* value3 = reinterpret_cast<char*>(self->equippableStack);
-        *reinterpret_cast<uint32_t*>(value3) = aStackIndex;
+        *reinterpret_cast<uint32_t*>(self->equippableStack) = aStackIndex;
     }
-    char* value5 = reinterpret_cast<char*>(self->equippableStack);
-    uint32_t value6 = *reinterpret_cast<uint32_t*>(value5);
-    bool value7 = value6 == 0xFFFFFFFF;
-    return value7;
+    uint32_t value6 = *reinterpret_cast<uint32_t*>(self->equippableStack);
+    return value6 == 0xFFFFFFFF;
 }
 }   // namespace ns_PowerArmorModMenu_lambda_636a6957_operator_call
 
@@ -2798,7 +2625,6 @@ uint32_t PowerArmorModFilter::operator()(BGSMod::Attachment::Mod* const& arInst)
 // @f4 0x140ba5c00  shared/tesforms/world/TESObjectREFR.h:1042
 namespace ns_PowerArmorModMenu_lambda_ba7a0f48_operator_call {
 struct Object;
-struct ContainerObject;
 struct BGSInventoryItem;
 struct BGSInventoryItem_Stack;
 struct TESBoundObject;
@@ -2806,13 +2632,6 @@ struct TESBoundObject;
 struct Object
 {
     BGSInventoryItem* ritem; // +0x0
-};
-
-struct ContainerObject
-{
-    int i_count; // +0x0
-    uint8_t pad4[0x4];
-    void* pObj; // +0x8
 };
 
 struct BGSInventoryItem
@@ -3112,7 +2931,7 @@ int Find_BGSMod_Attachment_Mod_BSScrapArrayAllocator_BGSMod_Attachment_Mod_Power
 namespace ns_BGSInventoryList_ForEach_lambda_6fac978e {
 
 
-struct TESBoundObject {};
+class TESBoundObject;
 struct BGSInventoryItem {
     TESBoundObject* object;
     void* spStackData;
@@ -3579,22 +3398,9 @@ struct Stack {
     uint32_t uiCount;
 };
 
-class TESBoundObject;
 struct BGSInventoryItem {
     TESBoundObject* pObject;
     Stack* spStackData;
-};
-
-struct ContainerObject {
-    uint32_t i_count;
-    uint32_t field_04;
-    TESBoundObject* pObj;
-};
-
-struct TESContainer {
-    uint64_t field_00;
-    ContainerObject** pContainerObjectsA;
-    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
@@ -4301,71 +4107,57 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
     struct { __int64 q[10]; } lframe;
     __int64 v1007;
     __int64 v1008;
-    __int64 v1009;
     layout::Template_Item* v1010;
-    __int64 v1011;
-    __int64 v1012;
-    __int64 v1026;
     __int64 threadScrapHeap;
     __declspec(align(16)) int eresult;
     unsigned int uiindex;
-    __int64 v1040;
+    __int64 buffer;
     __int64 v1041;
     __int64 v1042;
     __int64 v1043;
-    __int64 v1044;
+    __int64 size;
     __int64 v1045;
     unsigned int v1046;
     unsigned int v1047;
     unsigned int v1048;
     unsigned int v1049;
-    unsigned int v1050;
     __int64 v1051;
     unsigned int v1052;
     unsigned int v1053;
     __int64 v1054;
-    __int64 v1055;
-    __int64 v1056;
-    __int64 v1057;
     unsigned int v1062;
     layout::Template_Item* v1071;
     layout::Template_Item* parentItem;
-    __int64 v1088;
     unsigned int v1105;
     __int64 v1106;
-    unsigned int v1107;
     v1007 = (unsigned int)0;
     v1008 = (__int64)BSTScatterTableKernel_deadbeef_BGSKeyword_BSTScatterTableScrapAllocator;
-    v1009 = arFunc;
     v1010 = self;
     *(__int64*)((char*)((__int64)&lframe) + 44) = v1007;
     *(__int64*)((char*)((__int64)&lframe) + 56) = v1008;
     *(int*)((char*)((__int64)&lframe) + 52) = (int)((unsigned int)(v1007));
     if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
-        v1011 = (__int64)MemoryManager_Instance_uiinitFence;
-        v1012 = (__int64)MemoryManager_Instance_cbuffer;
-        MemoryManager_UpdateInitState(v1012, v1011);
+        MemoryManager_UpdateInitState((__int64)MemoryManager_Instance_cbuffer, (__int64)MemoryManager_Instance_uiinitFence);
     }
-    v1026 = (__int64)MemoryManager_Instance_cbuffer;
-    threadScrapHeap = MemoryManager_GetThreadScrapHeap(v1026);
+    threadScrapHeap = MemoryManager_GetThreadScrapHeap((__int64)MemoryManager_Instance_cbuffer);
     *(__int64*)((char*)((__int64)&lframe) + 72) = v1007;
     eresult = 1;
     uiindex = ((unsigned int)(v1007));
     *(__int64*)((char*)((__int64)&lframe) + 64) = threadScrapHeap;
     if (v1010 == (__int64)0) goto L140ba7225;
     LocalL:;
-    v1040 = (__int64)(v1010->pBuffer);
+    buffer = (__int64)(v1010->pBuffer);
     v1041 = (__int64)&lframe + (__int64)32;
-    *(__int64*)((char*)((__int64)&lframe) + 24) = v1009;
+    *(__int64*)((char*)((__int64)&lframe) + 24) = arFunc;
     *(__int64*)((char*)((__int64)&lframe)) = v1041;
     v1042 = ((__int64)&uiindex);
     v1043 = (__int64)&eresult;
     *(__int64*)((char*)((__int64)&lframe) + 8) = v1042;
     v1043 = (__int64)&eresult;
     *(__int64*)((char*)((__int64)&lframe) + 16) = v1043;
-    if (v1040 != (__int64)0) {
-        v1044 = (unsigned int)(static_cast<int>(v1010->uiSize));
-        v1045 = v1044 + v1040;
+    if (buffer != (__int64)0) {
+        size = (unsigned int)(static_cast<int>(v1010->uiSize));
+        v1045 = size + buffer;
         if (v1045 != (__int64)0) {
             v1046 = (unsigned int)(v1007);
             v1047 = (unsigned int)(v1007);
@@ -4374,17 +4166,15 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
             if ((unsigned char)(v1048) == (unsigned char)0) {
                 v1105 = (unsigned int)(*(int*)((char*)(v1045)));
                 v1106 = v1046;
-                v1107 = v1105 >> (unsigned char)4;
-                v1051 = v1106 + v1040;
-                v1052 = v1107 & (unsigned int)1048575;
+                v1051 = v1106 + buffer;
+                v1052 = (v1105 >> (unsigned char)4) & (unsigned int)1048575;
                 goto LType;
             }
             if ((unsigned char)(v1048) != (unsigned char)255) {
                 v1049 = (unsigned int)(*(int*)((char*)(v1045)));
                 v1047 = v1047 + (unsigned int)1;
                 v1045 = v1045 + (__int64)4;
-                v1050 = v1049 & (unsigned int)16777215;
-                v1046 = v1046 + v1050;
+                v1046 = v1046 + (v1049 & (unsigned int)16777215);
                 if (v1047 < (unsigned int)2) goto LCopy;
             }
         }
@@ -4396,10 +4186,7 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
     L140ba71d0:;
     if (v1053 < v1052) {
         v1054 = v1053;
-        v1055 = (__int64)&lframe;
-        v1056 = v1054 << (unsigned char)4;
-        v1057 = v1056 + v1051;
-        v1062 = PowerArmorModMenu_lambda_9189089c_operator_call(v1055, v1057);
+        v1062 = PowerArmorModMenu_lambda_9189089c_operator_call((__int64)&lframe, (v1054 << (unsigned char)4) + v1051);
         v1053 = v1053 + (unsigned int)1;
         if (v1062 == (unsigned int)1) goto L140ba71d0;
     }
@@ -4411,8 +4198,7 @@ void BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac(lay
         if (parentItem != (__int64)0) goto LocalL;
     }
     L140ba7225:;
-    v1088 = (__int64)&lframe + (__int64)40;
-    BSTScatterTableBase_dtor_BGSKeyword_BSTScatterTableScrapAllocator(v1088);
+    BSTScatterTableBase_dtor_BGSKeyword_BSTScatterTableScrapAllocator((__int64)&lframe + (__int64)40);
     return;
 }
 }   // namespace ns_BGSMod_Template_Item_ForEachUniqueAttachmentInHierarchy_lambda_cf9576ac
@@ -4531,18 +4317,11 @@ template BSTDefaultScrapScatterTable<BGSKeyword*, unsigned int>::TableBase::~BST
 // @f4 0x140ba7c70  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_PowerArmorModMenu {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void ExtraDataList_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void** BSTSmartPointer_operator_assign_PowerArmorModMenu(void** self, long* apRhs) {
@@ -4592,18 +4371,8 @@ template class TMenuFactory<PowerArmorModMenu, &g_pPowerArmorModMenuNameA>;
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PowerArmorModMenu {
 struct BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_PowerArmorModMenu(BSTScatterTableEntry_BGSKeyword_ptr_unsigned_int* self, uint32_t flags) {
@@ -4640,11 +4409,6 @@ void *PowerArmorModMenu::PowerArmorModMenu_scalar_deleting_dtor(unsigned int fla
 
 // @f4 0x140ba7de0
 namespace ns_RepairFailureCallback_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVICallback@ExamineConfirmMenu@@)
 class ExamineConfirmMenu {
 public:
@@ -4666,10 +4430,7 @@ void* ScalarDeletingDestructor(RepairFailureCallback* object, unsigned int flags
 {
     object->RepairFailureCallback::~RepairFailureCallback();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4693,8 +4454,7 @@ template bool BSTDefaultScrapScatterTable<BGSKeyword*, unsigned int>::TableBase:
 bool PowerArmorModMenu_GetCurrent3DLoaded(char* self)
 {
     char* result2 = reinterpret_cast<char*>(reinterpret_cast<PowerArmorModMenu*>(self)->GetCurrent3D());
-    bool value3 = result2 != 0;
-    return value3;
+    return result2 != 0;
 }
 
 // @f4 0x140ba8130  bscore/BSTScatterTable.h:236

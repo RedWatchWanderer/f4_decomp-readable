@@ -12,6 +12,7 @@
 #include "Setting.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "shared/BGSSaveLoadBuffer.h"
 #include "shared/BSPrecisionTimer.h"
@@ -556,12 +557,6 @@ void BSTArray<CombatTargetLocationData, BSTArrayHeapAllocator>::ConstructItems<u
 
 // @f4 0x14109d0f0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindTargetLocation {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, size_t flags);
-
 struct BSPathingSolution {
     int uiRefCount;
     void Release() {
@@ -577,10 +572,7 @@ void BSPathingSolution_dtor(BSPathingSolution* object);
 inline void BSPathingSolution::Destroy()
 {
     BSPathingSolution_dtor(this);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+    MemoryManager::Instance().Deallocate(this, false);
 }
 
 struct BSTSmartPointer_BSPathingSolution {

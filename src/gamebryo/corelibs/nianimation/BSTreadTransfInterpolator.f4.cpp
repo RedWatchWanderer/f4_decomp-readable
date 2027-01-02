@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stddef.h>
 #include <new>
@@ -24,14 +24,10 @@ public:
 class NiObject;
 class NiStream;
 extern void NiKeyBasedInterpolator_LoadBinary(NiKeyBasedInterpolator *self, class NiStream & kStream);
-extern void MemoryManager_UpdateInitState(char * apInstanceBuffer, unsigned int * apuiInitFence);
-extern void * MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
 extern void NiStream_LoadFixedString(NiStream *self, class BSFixedString & kString);
 extern void NiQuatTransform_LoadBinary(NiQuatTransform *self, class NiStream & kStream);
 extern class NiObject * NiStream_ResolveLinkID(NiStream *self);
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 class NiObject {
 public:
     virtual ~NiObject();
@@ -47,10 +43,6 @@ class BSTreadTransfInterpolator : public NiKeyBasedInterpolator {
     struct LinkInfo {
         LinkInfo();
         ~LinkInfo();
-        static void* operator new[](size_t size) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 0, false);
-        }
         NiQuatTransform Start, End;
         BSFixedString Name;
     };
@@ -86,27 +78,7 @@ void BSTreadTransfInterpolator::LoadBinary(NiStream& arStream)
 
 // @f4 0x141c49d90  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:48
 namespace ns_BSTreadTransfInterpolator_CreateObject {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: PC_PDB_2019 0x141b0efd0
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -144,21 +116,13 @@ public:
 NiObject* BSTreadTransfInterpolator::CreateObject()
 {
     MemoryContextScope context(0x74);
-    void* memory = GetMemoryManager().MemoryManager_Allocate(sizeof(BSTreadTransfInterpolator), 0, false);
-    if (memory) {
-        return new (memory) BSTreadTransfInterpolator;
-    }
-    return 0;
+    return new BSTreadTransfInterpolator;
 }
 }   // namespace ns_BSTreadTransfInterpolator_CreateObject
 
 // @f4 0x141c49e50  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:139
 namespace ns_BSTreadTransfInterpolator_CreateClone {
 extern __declspec(thread) uint32_t etMemContextS;
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 
 // Sets the thread's memory context for the lifetime of the scope.
 struct MemoryContextScope {
@@ -173,7 +137,6 @@ class NiRefObject {
 public:
     virtual void* DeleteThis(uint32_t flags);
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* p);
 
     uint32_t m_uiRefCount; // +0x08

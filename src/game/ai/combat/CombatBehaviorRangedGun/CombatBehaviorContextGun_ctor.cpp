@@ -25,6 +25,8 @@
 #include "shared/BGSSaveGameBuffer.h"
 #include "NiPointer.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -398,30 +400,6 @@ __declspec(noalias) bool BSPointerHandleManagerInterface_Actor_HandleManager_Get
 // The null actor handle (BSUntypedPointerHandle<21,5>::hNull).
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 
-// src: PC_PDB_2019 MemoryManager  (bsmain/memorymanager.h)
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAlignmentRequired);
-
-    static MemoryManager& GetSingleton();
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apuiInitState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: PC_PDB_2019 CombatFlagsT<T>  (game/ai/combat/combatdefs.h)
 template <class T>
 class CombatFlagsT
@@ -768,8 +746,7 @@ CombatBehaviorContextGun::CombatBehaviorContextGun(const CombatInventoryItem* ap
 
     if (pprojectile != 0)
     {
-        void* const pStorage = MemoryManager::GetSingleton().Allocate(
-            sizeof(CombatProjectileAimController), 0, false);
+        void* const pStorage = operator new(sizeof(CombatProjectileAimController));
 
         CombatProjectileAimController* pAimController;
         if (pStorage != 0)

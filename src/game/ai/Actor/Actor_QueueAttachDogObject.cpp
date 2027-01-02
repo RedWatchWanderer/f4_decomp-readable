@@ -9,7 +9,7 @@
 #include "BSExtraData.h"
 #include "BSReadWriteLock.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "NiRefObject.h"
 #include "CHUNK_ID.h"
@@ -31,12 +31,6 @@
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "BSFixedString.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140d70ba0 (function name, the parameters abFlag, abForceGreet and apTopicInfo, the locals spfurniture and spmount)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -176,27 +170,6 @@ enum MEM_CONTEXT
 // etMemContextS (src: PDB 1.10.155), the thread's present memory context; a thread-local the shared map does not name
 // etMemContextS is declared by the shared Setting header (src: PDB 1.10.155)
 
-// src: PDB 1.10.155 (member, the constructor, the destructor, Enter, Leave and their parameters)
-class AutoMemContext
-{
-public:
-    AutoMemContext(MEM_CONTEXT memContext, bool overridable, const char* apFile, int aiLine)
-    {
-        Enter(memContext, overridable, apFile, aiLine);
-    }
-    ~AutoMemContext() { Leave(); }
-
-    void Enter(MEM_CONTEXT memContext, bool, const char*, int)
-    {
-        iOldMemContext = static_cast<MEM_CONTEXT>(etMemContextS);
-        etMemContextS = memContext;
-    }
-    void Leave() { etMemContextS = iOldMemContext; }
-
-private:
-    MEM_CONTEXT iOldMemContext;
-};
-
 // src: PDB 1.10.155 (IncRef and DecRef)
 struct BSIntrusiveRefCounted
 {
@@ -317,11 +290,7 @@ namespace BSStringPool
 }
 
 
-// src: PDB 1.10.155 (member, the size, 0x18)
-struct MovementHandlerOutputDataLargeDelta
-{
-    BSTArray<BSFixedString, BSTArrayHeapAllocator> EventsA;
-};
+struct MovementHandlerOutputDataLargeDelta;
 
 class TESWorldSpace;
 struct MovementMessage;
@@ -416,12 +385,7 @@ public:
     unsigned char UpdateSelectedDownwardPass[0x20];
 };
 
-// src: PDB 1.10.155 (QueueLowMovementMessage with its parameter)
-class ProcessLists
-{
-public:
-    void QueueLowMovementMessage(Actor& arActor);
-};
+class ProcessLists;
 
 // The ProcessLists instance pointer, read at its use (src: PDB 1.10.155: pinstanceS in QInstancePtr)
 extern ProcessLists* BSTSingletonSDMBase_pinstanceS_ProcessLists;
@@ -859,13 +823,7 @@ struct PACKAGE_DATA
     unsigned short iPackageSpecificFlags;
 };
 
-// src: PDB 1.10.155 (base TESForm, member PackData; the size, 0xc8)
-class TESPackage : public TESForm
-{
-public:
-    PACKAGE_DATA PackData;   // 20
-    uint8_t unknown02c[0xc8 - 0x2c];
-};
+class TESPackage;
 
 // src: PDB 1.10.155 (class, GetTESPackage; the size, 0x30)
 class ActorPackage
@@ -909,14 +867,7 @@ public:
     uint8_t unknown048[0xe8 - 0x48];
 };
 
-// src: PDB 1.10.155 (class, ShutdownCombat; the size, 0xc8)
-class CombatController
-{
-public:
-    void ShutdownCombat();
-
-    uint8_t unknown000[0xc8];
-};
+class CombatController;
 
 // src: PDB 1.10.155 (class, base TESForm; the size, 0x68)
 class TESBoundObject : public TESForm
@@ -929,11 +880,6 @@ public:
 };
 
 // src: PC_PDB_2019 0x140315130 (QMustExitToTalk); src: PDB 1.10.155 (class, base TESBoundObject)
-class TESFurniture : public TESBoundObject
-{
-public:
-    bool QMustExitToTalk();
-};
 
 // src: PDB 1.10.155 (enumeration DIALOGUE_TYPE, the enumerator the code passes)
 enum DIALOGUE_TYPE

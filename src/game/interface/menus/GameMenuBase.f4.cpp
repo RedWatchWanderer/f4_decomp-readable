@@ -12,6 +12,7 @@
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "types/ApplyColorUpdateEvent.h"
+#include "NewOverloads.h"
 
 // @f4 0x140b324e0  game/interface/menus/GameMenuBase.cpp:23
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -80,7 +81,7 @@ public:
     uint64_t unk68;
 };
 
-class ButtonHintBar { public: virtual void Func_ButtonHintBar(); };
+class ButtonHintBar;
 struct UIShaderFXInfo { uint64_t unk00; uint64_t unk08; uint64_t unk10; uint64_t unk18; };
 
 struct UIStrings
@@ -200,40 +201,10 @@ bool GameMenuBase::CacheShaderFXQuadsForRenderer_Impl()
 
 // @f4 0x140b32c00  bsmenu/components/BSGFxObject.h:91
 namespace ns_BSGFxObject_make_unique_ptr_ButtonHintBar_BSGFxShaderFXTarget_char {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 namespace Scaleform {
 namespace GFx {
 
-// A movie.  src: PC_PDB_2019 (class name)
-class Movie {
-public:
-    // Scaleform::GFx::Movie::CreateString  src: PC_PDB_2019 (bound name)
-    void CreateString(class Value* value, const char* string);
-};
+class Movie;
 
 // A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
 class Value {
@@ -318,9 +289,6 @@ GFxValue* GetChildElement(GFxValue* parent, GFxValue& child, const char* name);
 // size src: reasoned (BSTSmallArrayHeapAllocator<0x118> holds five)
 class BSGFxObject : public GFxValue {
 public:
-    // The game's heap for its movie objects.  src: reasoned (the allocation in make_unique_ptr)
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
 
     // Makes a T from the argument and gives it to the pointer.  src: PC_PDB_2019 (bound name)
     template <class T, class A>
@@ -348,10 +316,7 @@ public:
 // movie object at +8)
 class BSGFxDisplayObject : public BSGFxObject {
 public:
-    // How a display object is created inside its parent.  src: PC_PDB_2019 (struct name); size src: reasoned
-    struct DisplayObjectInit {
-        uint8_t pad00[0x110];
-    };
+    struct DisplayObjectInit;
 
     // BSGFxDisplayObject::BSGFxDisplayObject  src: PC_PDB_2019 (bound name)
     BSGFxDisplayObject(const Scaleform::GFx::Value& value);

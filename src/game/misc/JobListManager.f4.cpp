@@ -1,7 +1,7 @@
 // Functions of game/misc/JobListManager in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "shared/BSEventFlag.h"
 #include "shared/BSTIteratorBase.h"
@@ -20,22 +20,9 @@ typedef void* HANDLE;
 extern "C" __declspec(dllimport) HANDLE __stdcall CreateEventA(void* attributes, int manualReset, int initialState, const char* name);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(HANDLE handle);
 
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-
 static inline void* HeapAllocate(uint64_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
-}
-
-static inline void HeapFree(void* memory)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+    return operator new(size);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -91,7 +78,7 @@ struct JobListOwner
             {
                 CloseHandle(old->event);
                 BSJobs_JobList_dtor(old);
-                HeapFree(old);
+                operator delete(old);
             }
             current = list;
         }

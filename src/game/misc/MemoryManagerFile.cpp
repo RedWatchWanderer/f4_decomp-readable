@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <emmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include <stdint.h>
@@ -53,8 +53,7 @@ uint32_t MemoryManagerFile_Read(MemoryManagerFile* self, char* apData, char* aSi
     uint32_t result1 = BSSystemFile_DoRead((reinterpret_cast<char*>(&self->File)), apData, aSize, &uiread);
     self->File.uiFlags &= 0x80000000;
     self->File.uiFlags |= result1;
-    uint32_t value2 = uiread;
-    return value2;
+    return uiread;
 }
 
 // @f4 0x140d55270  game/misc/MemoryManagerFile.cpp:52
@@ -67,8 +66,7 @@ uint32_t MemoryManagerFile_Write(MemoryManagerFile* self, char* apData, char* aS
     uint32_t result1 = BSSystemFile_DoWrite((reinterpret_cast<char*>(&self->File)), apData, aSize, &uiwritten);
     self->File.uiFlags &= 0x80000000;
     self->File.uiFlags |= result1;
-    uint32_t value2 = uiwritten;
-    return value2;
+    return uiwritten;
 }
 
 // @f4 0x140d552a0  game/misc/MemoryManagerFile.cpp:64
@@ -81,8 +79,7 @@ uint32_t MemoryManagerFile_Size(MemoryManagerFile* self)
     uint32_t result1 = BSSystemFile_DoGetSize((reinterpret_cast<char*>(&self->File)), &uisize);
     self->File.uiFlags &= 0x80000000;
     self->File.uiFlags |= result1;
-    uint32_t value2 = uisize;
-    return value2;
+    return uisize;
 }
 
 // @f4 0x140d552d0  game/misc/MemoryManagerFile.cpp:78
@@ -104,10 +101,6 @@ void MemoryManagerFile_Seek(Self* self, int32_t aiPos)
 }
 
 // @f4 0x140d553e0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void IMemoryManagerFile_dtor(void*, int);
 
 void* IMemoryManagerFile_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -115,20 +108,12 @@ void* IMemoryManagerFile_scalar_deleting_dtor(void* apArg1, int apArg2)
     IMemoryManagerFile_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 
 // @f4 0x140d55440
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void IMemoryManagerFileFactory_dtor(void*, int);
 
 void* IMemoryManagerFileFactory_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -136,22 +121,13 @@ void* IMemoryManagerFileFactory_scalar_deleting_dtor(void* apArg1, int apArg2)
     IMemoryManagerFileFactory_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 
 // @f4 0x140d554a0
 namespace ns_MemoryManagerFile_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
-
 struct MemoryManagerFile
 {
 	void** pVtable;
@@ -168,9 +144,7 @@ MemoryManagerFile* MemoryManagerFile_scalar_deleting_dtor(MemoryManagerFile* apT
 	IMemoryManagerFile_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -178,10 +152,6 @@ MemoryManagerFile* MemoryManagerFile_scalar_deleting_dtor(MemoryManagerFile* apT
 
 // @f4 0x140d55510
 namespace ns_MemoryManagerFileFactory_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct MemoryManagerFileFactory
 {
 	void** pVtable;
@@ -195,9 +165,7 @@ MemoryManagerFileFactory* MemoryManagerFileFactory_scalar_deleting_dtor(MemoryMa
 	IMemoryManagerFileFactory_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

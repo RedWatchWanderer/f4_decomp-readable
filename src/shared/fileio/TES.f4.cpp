@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -151,8 +152,6 @@ public:
     {
         arCell.GetDataXandY(x, y);
     }
-    void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-    void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 
     // src: PC_PDB_2019 0x1400f4420
     static void CreateGrassLoadTaskForCell(TESObjectCELL& arCell);
@@ -1951,25 +1950,6 @@ void TES::Revert(BGSLoadGameBuffer*)
 
 // @f4 0x1400fd120  shared/fileio/TES.cpp:8578
 namespace ns_TES_PreloadAddonNodes {
-class MemoryManager {
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-public:
-    static MemoryManager& GetSingleton();
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 extern __declspec(thread) uint32_t etMemContextS;
 extern __declspec(thread) uint32_t ModelLoader_uiTextureLoadLevel;
 
@@ -2112,8 +2092,7 @@ void TES::PreloadAddonNodes()
 {
     if (!spPreloadedAddonNodes) {
         MemoryContextScope scope(0x5c);
-        void* pMemory = MemoryManager::GetSingleton().Allocate(sizeof(QueuedFile), 0, false);
-        spPreloadedAddonNodes = pMemory ? new (pMemory) QueuedFile(IO_TASK_PRIORITY_VERY_LOW, 0, true) : 0;
+        spPreloadedAddonNodes = new QueuedFile(IO_TASK_PRIORITY_VERY_LOW, 0, true);
         uint32_t uiloadlevel = ModelLoader_uiTextureLoadLevel;
         BSAutoQueuedResourceCollection<TESModelDB::TESQueuedHandles> queued(IO_TASK_PRIORITY_LOW, spPreloadedAddonNodes);
         const uint32_t iaddonNodeCount = BSTSingletonSDMBase_pinstanceS_TESDataHandler->arrayAddonNodes_m_usSize;
@@ -2159,8 +2138,6 @@ class IOTask
 public:
     virtual ~IOTask();
 
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
     void IncRefCount() { _InterlockedIncrement(&iRefCount); }
     void DecRefCount()
@@ -2459,9 +2436,6 @@ class QueuedFile {
 public:
   QueuedFile(IO_TASK_PRIORITY, QueuedFile *, bool);
   virtual ~QueuedFile();
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   void QueueMe();
 
   char queueState[0x28];
@@ -4119,19 +4093,6 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 
 // @f4 0x14010a0a0  bsmain/Setting.h:1137
 namespace ns_SettingT_INIPrefSettingCollection_InitCollection {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
-
 // Collection of settings read from a file.
 template <class T>
 class SettingCollection
@@ -4178,10 +4139,6 @@ public:
     INIPrefSettingCollection() {}
     virtual ~INIPrefSettingCollection();
 
-    static void* operator new(size_t size)
-    {
-        return GetMemoryManager().Allocate(size, 0, false);
-    }
     static void operator delete(void* memory);
 };
 

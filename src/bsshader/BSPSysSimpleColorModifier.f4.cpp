@@ -1,9 +1,34 @@
 // Functions of bsshader/BSPSysSimpleColorModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiColorA.h"
 #include "types/NiCloningProcess.h"
+class BSDynamicTriShape;
+class BSFadeNode;
+class BSGeometry;
+class BSLines;
+class BSMultiBoundNode;
+class BSSegmentedTriShape;
+class BSSubIndexTriShape;
+class BSTriShape;
+class NiCloningProcess;
+class NiGeometry;
+class NiLight;
+class NiNode;
+class NiObject;
+class NiParticleSystem;
+class NiParticles;
+class NiRTTI;
+class NiSwitchNode;
+class NiTriBasedGeom;
+class NiTriShape;
+class NiTriStrips;
+class bhkBlendCollisionObject;
+class bhkLimitedHingeConstraint;
+class bhkNPCollisionObject;
+class bhkNiCollisionObject;
+class bhkRigidBody;
 
 // @f4 0x1428c6b10  bsshader/BSPSysSimpleColorModifier.cpp:260
 extern char MemoryManager_Instance_cbuffer[];
@@ -37,10 +62,6 @@ private:
 class NiObject : public NiRefObject
 {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     static void operator delete(void* memory);
 };

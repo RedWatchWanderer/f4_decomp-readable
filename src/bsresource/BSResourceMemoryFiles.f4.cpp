@@ -4,6 +4,7 @@
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSSpinLock.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
@@ -251,15 +252,9 @@ struct BSAutoWriteLockPolicy
 };
 
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int32_t* apInitState);
-
 inline void FreeMemory(void* apMemory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(apMemory, false);
+    MemoryManager::Instance().Deallocate(apMemory, false);
 }
 
 namespace BSResource
@@ -378,22 +373,6 @@ namespace BSResource
 
 // @f4 0x141b8d290  bsresource/BSResourceMemoryFiles.cpp:245
 namespace ns_BSResource_MemoryFileLocation_CreateStream {
-extern "C" void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apuiInitFence);
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
-
-
-
 struct BSTSmartPointerIntrusiveRefCount {};
 
 template <class T, class RefCountPolicy = BSTSmartPointerIntrusiveRefCount>
@@ -483,7 +462,7 @@ namespace BSResource
 
         static void operator delete(void* apMem)
         {
-            GetMemoryManager().Deallocate(apMem, false);
+            MemoryManager::Instance().Deallocate(apMem, false);
         }
 
         long uiRefCount;
@@ -520,11 +499,6 @@ namespace BSResource
             , spBuffer(apBuffer)
             , uiFilePos(0)
         {
-        }
-
-        static void* operator new(size_t auiSize)
-        {
-            return GetMemoryManager().Allocate(auiSize, 0, false);
         }
 
         BSTSmartPointer<MemoryFileBuffer, BSTSmartPointerIntrusiveRefCount> spBuffer;

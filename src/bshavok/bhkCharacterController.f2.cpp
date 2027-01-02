@@ -8,6 +8,7 @@
 #include <emmintrin.h>
 #include "shared/hknpThreadSafetyCheck.h"
 #include "hknpCollisionTypes.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141d99310  bshavok/bhkCharacterController.cpp:2494
 // src: reasoned - clamps a sensor range against a bounds component.
@@ -86,7 +87,7 @@ void BoundDistanceTracker::UpdateLODDistance(const NiPoint3& aReferencePoint, co
         float dy = aReferencePoint.y - pobject->m_kWorldBound.m_kCenter.y;
         float dz = aReferencePoint.z - pobject->m_kWorldBound.m_kCenter.z;
         float distance = sqrtf(dx * dx + dy * dy + dz * dz) - pobject->m_kWorldBound.radius;
-        fLODDistance = distance > 0.0f ? distance : 0.0f;
+        fLODDistance = BSMAX(distance, 0.0f);
     }
 }
 
@@ -640,22 +641,22 @@ void bhkCharacterController::HandleBumpedObject(const hknpCharacterObjectInterac
 struct bhkCharacterController_IntegrateStep_Struct {
     void* vtable;
     uint8_t unk08[0x150];
-    float unk158;
+    float StepInfo_m_deltaTime;
     uint8_t unk15c[0x24];
-    __m128 unk180;
+    __m128 VelocityMod;
     uint8_t unk190[0x178];
-    float unk308;
+    float fVelocityTime;
 };
 
 extern "C" void bhkCharacterController_IntegrateStep(bhkCharacterController_IntegrateStep_Struct* self)
 {
-    float value = self->unk308;
+    float value = self->fVelocityTime;
     if (value > 0.0f) {
-        value -= self->unk158;
-        self->unk308 = value;
+        value -= self->StepInfo_m_deltaTime;
+        self->fVelocityTime = value;
         if (value <= 0.0f) {
-            self->unk308 = 0.0f;
-            self->unk180 = _mm_setzero_ps();
+            self->fVelocityTime = 0.0f;
+            self->VelocityMod = _mm_setzero_ps();
         }
     }
     void** vtable = *reinterpret_cast<void***>(self);

@@ -12,7 +12,7 @@
 #include "hkPlanarPrelude.h"
 #include <cstdint>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <xmmintrin.h>
 #include <locale.h>
 #include <windows.h>
@@ -359,8 +359,7 @@ uint32_t AnimationFileManagerSingleton_ClearAllLoadedIdlesForGraphManager(uint64
     uint64_t outputValue2 = reinterpret_cast<uintptr_t>(&breturnVal);
     breturnVal = false;
     BSAnimationGraphManager_ForEachAnimationGraph_lambda_1638893e(arManagerC, reinterpret_cast<uintptr_t>(&outputValue2));
-    const uint8_t value4 = breturnVal;
-    return static_cast<uint32_t>(value4);
+    return static_cast<uint32_t>(breturnVal);
 }
 }   // namespace ns_AnimationFileManagerSingleton_ClearAllLoadedIdlesForGraphManager
 
@@ -648,7 +647,7 @@ unsigned int AnimationFileManagerSingleton_GetBindingForClipGeneratorImpl(void*,
 namespace ns_AnimationFileManagerSingleton_DeactivateDynamicClipImpl {
 // AnimationFileManagerSingleton_DeactivateDynamicClipImpl - AnimationFileManagerSingleton::DeactivateDynamicClipImpl  // src: PDB 1.10.155
 
-class hkbNode {};
+class hkbNode;
 
 class hkbBehaviorGraph {
 public:
@@ -667,7 +666,7 @@ public:
     hkbBehaviorGraph* m_rootBehavior;
 };
 
-class BShkbAnimationGraph {};
+class BShkbAnimationGraph;
 
 namespace BShkbAnimationGraphHelpers {
     BShkbAnimationGraph* GetGraphFromContext(const hkbContext& context);
@@ -1129,12 +1128,11 @@ uint32_t SendEventForLoadedIdles(uint64_t arSendEventA)
     };
     LocalHelperState1 localState1;
     localState1.value1 = arSendEventA;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arSendEventA + 0x20);
+    const uint64_t manager =reinterpret_cast<const uint64_t&>(reinterpret_cast<LoadingIdleAnimData*>(arSendEventA)->spManager);
     bool bsent = false;
     localState1.value2 = reinterpret_cast<uintptr_t>(&bsent);
-    BSAnimationGraphManager_VisitActiveGraph_lambda_24438e4e(value2, reinterpret_cast<uintptr_t>(&localState1));
-    const uint8_t value6 = bsent;
-    return static_cast<uint32_t>(value6);
+    BSAnimationGraphManager_VisitActiveGraph_lambda_24438e4e(manager, reinterpret_cast<uintptr_t>(&localState1));
+    return static_cast<uint32_t>(bsent);
 }
 }   // namespace ns_SendEventForLoadedIdles
 
@@ -1143,13 +1141,13 @@ uint64_t BShkbAnimationGraph_ReceiveRequestImpl(uint64_t, uint64_t, uint32_t);
 
 uint64_t AnimationFileManagerSingleton_lambda_24438e4e_operator_call(uint64_t self, uint64_t aspGraph)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + 0x18);
+    const uint64_t sendEventA = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t animGraph = *reinterpret_cast<const uint64_t*>(sendEventA + 0x18);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(aspGraph);
-    if (value3 != value2) {
-        return value1;
+    if (value3 != animGraph) {
+        return sendEventA;
     }
-    const uint64_t callResult1 = BShkbAnimationGraph_ReceiveRequestImpl(value2, value1, 0);
+    const uint64_t callResult1 = BShkbAnimationGraph_ReceiveRequestImpl(animGraph, sendEventA, 0);
     const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint8_t*>(value5) = static_cast<uint8_t>(callResult1);
     return callResult1;
@@ -1884,7 +1882,7 @@ struct BSTSmartPointer_BSAnimationGraphManager;
 struct LoadingIdleAnimData
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char AnimationFilename; // +0x8
     uint8_t pad9[0x7];
     void* IdleHandle; // +0x10
     BShkbAnimationGraph* spAnimGraph; // +0x18
@@ -1919,7 +1917,7 @@ void BSFixedString_ctor_2(void*, void*);
 void* LoadingIdleAnimData_ctor_BSFixedString(LoadingIdleAnimData* apArg1, void* arEventName, void* arAnimationFilename, BSResource_RHandleType* arIdleHandle, BSTSmartPointer_BShkbAnimationGraph* aspAnimationGraph, BSTSmartPointer_BSAnimationGraphManager* aspManager)
 {
     BSFixedString_ctor_2(apArg1, arEventName);
-    BSFixedString_ctor_2(&apArg1->m8, arAnimationFilename);
+    BSFixedString_ctor_2(&apArg1->AnimationFilename, arAnimationFilename);
     void* value = arIdleHandle->pEntry;
     arIdleHandle->pEntry = 0;
     apArg1->IdleHandle = value;
@@ -2301,11 +2299,6 @@ void hkRefPtr_hkbAnimationBindingWithTriggers_operator_assign_AnimationFileManag
 namespace ns_AnimationFileManagerSingleton_scalar_deleting_dtor {
 class AnimationFileManagerSingleton;
 extern AnimationFileManagerSingleton* BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton;
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 class IAnimationClipLoaderSingleton {
 public:
@@ -2317,14 +2310,6 @@ public:
     ~AnimationFileManagerSingleton() throw()
     {
         BSTSingletonSDMBase_pinstanceS_AnimationFileManagerSingleton = 0;
-    }
-
-    static void operator delete(void* memory)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
     }
 
     void* AnimationFileManagerSingleton_scalar_deleting_dtor(uint32_t flags);
@@ -2342,13 +2327,6 @@ void* AnimationFileManagerSingleton::AnimationFileManagerSingleton_scalar_deleti
 
 // @f4 0x1416aa640
 namespace ns_IAnimationClipLoaderSingleton_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (IAnimationClipLoaderSingleton, vtable slot 0 is its scalar deleting destructor)
 class IAnimationClipLoaderSingleton
 {
@@ -2362,9 +2340,7 @@ void* IAnimationClipLoaderSingleton::IAnimationClipLoaderSingleton_scalar_deleti
 {
 	this->IAnimationClipLoaderSingleton::~IAnimationClipLoaderSingleton();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2372,44 +2348,28 @@ void* IAnimationClipLoaderSingleton::IAnimationClipLoaderSingleton_scalar_deleti
 
 // @f4 0x1416aa690
 namespace ns_LoadedIdleAnimData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void LoadedIdleAnimData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* LoadedIdleAnimData_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     LoadedIdleAnimData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 }   // namespace ns_LoadedIdleAnimData_scalar_deleting_dtor
 
 // @f4 0x1416aa6f0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void LoadingIdleAnimData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* LoadingIdleAnimData_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     LoadingIdleAnimData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

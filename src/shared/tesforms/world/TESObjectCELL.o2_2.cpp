@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <string.h>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiPtrElem.h"
 #include "shared/NiRefObj.h"
 #include "shared/Page.h"
@@ -222,20 +222,8 @@ struct hknpCollisionQuery
 	hknpQueryFilterData m_filterData;
 	unsigned char m_levelOfDetail;
 };
-struct hknpPointQuery : public hknpCollisionQuery
-{
-	hkVector4f m_point;
-	hkPadSpu<float> m_maxDistance;
-};
-struct hknpMaterialIdBaseDiscriminant
-{
-};
-class hknpCollisionQueryCollector : public hkBaseObject
-{
-public:
-	int m_hints;
-	hkSimdFloat32 m_earlyOutThreshold;
-};
+struct hknpPointQuery;
+class hknpCollisionQueryCollector;
 extern const hkVector4f xmm_3f8000003f8000003f8000003f800000;
 struct hknpShapeQueryInfo
 {
@@ -1250,7 +1238,7 @@ struct NiRefObject;
 
 struct Object
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* sp3D; // +0x0
 };
 
 struct NiRefObject
@@ -1276,15 +1264,14 @@ void atexit_CELLJobs_AnimatedRefJobDataA()
         if (CELLJobs_AnimatedRefJobDataA_iSize != 0)
         {
             void* value = CELLJobs_AnimatedRefJobDataA;
-            int value2 = CELLJobs_AnimatedRefJobDataA_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)CELLJobs_AnimatedRefJobDataA_iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->sp3D != 0)
                 {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value5 = cur->sp3D;
+                    long count0 = _InterlockedDecrement((long*)&cur->sp3D->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->DeleteThis();
@@ -1363,13 +1350,9 @@ struct Node {
     void* unk10;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern Node* checkedcells;
 extern void* checkedcells_m_pkTail;
 extern uint32_t checkedcells_at_10;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
 void atexit_TESObjectCELL_EnumReferencesCloseToPointFromInterior_checkedcells()
 {
@@ -1379,9 +1362,7 @@ void atexit_TESObjectCELL_EnumReferencesCloseToPointFromInterior_checkedcells()
         Node* node = next;
         next = next->next;
         node->unk10 = 0;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(node, false);
+        operator delete(node);
     }
     checkedcells_at_10 = 0;
     checkedcells = 0;

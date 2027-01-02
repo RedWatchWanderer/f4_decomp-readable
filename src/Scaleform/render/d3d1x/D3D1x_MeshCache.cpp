@@ -815,8 +815,8 @@ uint8_t Scaleform_Render_D3D1x_MeshBufferSet_Alloc(uint64_t self, uint64_t size,
     if (callResult1 == 0xffffffffffffffffULL) {
         return 0;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + ((callResult1 >> 0x18) * 8));
+    const uint64_t buffers = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(buffers + ((callResult1 >> 0x18) * 8));
     *reinterpret_cast<uint64_t*>(pbuffer) = value3;
     *reinterpret_cast<uint64_t*>(poffset) = (static_cast<uint64_t>((static_cast<uint32_t>(callResult1) & 0xffffff)) << 4);
     return 1;
@@ -874,12 +874,7 @@ namespace Scaleform
     {
         class MeshBase;
 
-        struct VertexFormat
-        {
-            unsigned Size;
-            void* pElements;
-            void* pSysFormat;
-        };
+        struct VertexFormat;
 
         // src: PDB 1.10.155 (enum)
         enum FenceType
@@ -938,14 +933,7 @@ namespace Scaleform
                 Mesh_Destroyed = 2
             };
 
-            // src: PDB 1.10.155 (struct)
-            struct MeshBaseContent
-            {
-                void* pData;
-                unsigned __int64 Size;
-                unsigned __int64 StrideSize;
-                unsigned HashKey;
-            };
+            struct MeshBaseContent;
 
             unsigned char unknownField010[0x40];
             Fence* GPUFence;                            // +0x50
@@ -1549,7 +1537,7 @@ namespace Scaleform
 
                 MemoryHeap* pHeap;
                 char pad10[0x38 - 0x10];
-                UPInt StagingBufferSize;
+                UPInt Params_LRUTailSize;
                 char pad40[0x60 - 0x40];
                 MeshStagingBuffer StagingBuffer;
                 MeshCacheListSet CacheList;
@@ -1568,7 +1556,7 @@ namespace Scaleform
                 destroyBuffers(MeshBuffer::AT_Chunk);
                 ChunkBuffers.Clear();
                 StagingBuffer.Reset();
-                StagingBuffer.Initialize(pHeap, StagingBufferSize);
+                StagingBuffer.Initialize(pHeap, Params_LRUTailSize);
             }
         }
     }
@@ -1663,7 +1651,6 @@ void Scaleform_Render_D3D1x_MeshBufferSet_DestroyBuffer(uint64_t self, uint64_t 
     const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint64_t*>(value7 + (value6 * 8)) = 0;
     if (static_cast<uint8_t>(static_cast<uint32_t>(deleteBuffer)) != 0) {
-        const uint64_t value9 = *reinterpret_cast<const uint64_t*>(pbuffer);
         delete reinterpret_cast<MeshBuffer*>(pbuffer);
         return;
     }
@@ -2686,15 +2673,32 @@ void* Scaleform_Render_D3D1x_MeshBuffer_Lock(MeshBuffer* owner, LockList* locked
 }   // namespace ns_Scaleform_Render_D3D1x_MeshBuffer_Lock
 
 // @f4 0x142338b10  Scaleform/render/d3d1x/D3D1x_MeshCache.cpp:353
+namespace Scaleform
+{
+namespace Render
+{
+namespace D3D1x
+{
+struct MeshCache
+{
+    char pad0[0x1E0];
+    uint8_t Locked; // +0x1E0
+    char pad1E1[0x7];
+    unsigned __int64 VBSizeEvictedInLock; // +0x1E8
+};
+}
+}
+}
+
 uint8_t Scaleform_Render_D3D1x_MeshCache_LockBuffers(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    *reinterpret_cast<uint8_t*>(self + 0x1e0) = 1;
-    *reinterpret_cast<uint64_t*>(self + 0x1e8) = 0;
-    if (value1 == 0) {
+    const uint64_t rqCaches = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    reinterpret_cast<Scaleform::Render::D3D1x::MeshCache*>(self)->Locked = 1;
+    reinterpret_cast<Scaleform::Render::D3D1x::MeshCache*>(self)->VBSizeEvictedInLock = 0;
+    if (rqCaches == 0) {
         return 1;
     }
-    *reinterpret_cast<uint32_t*>(value1 + 0x10) = (*reinterpret_cast<const uint32_t*>(value1 + 0x10) | 1);
+    *reinterpret_cast<uint32_t*>(rqCaches + 0x10) = (*reinterpret_cast<const uint32_t*>(rqCaches + 0x10) | 1);
     return 1;
 }
 

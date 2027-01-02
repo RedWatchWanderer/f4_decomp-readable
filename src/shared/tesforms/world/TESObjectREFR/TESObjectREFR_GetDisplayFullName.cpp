@@ -1,6 +1,6 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #define BSUNTYPEDPOINTERHANDLE_SPECIAL_MEMBERS
 #include "TESObjectREFR.h"
 #include "BSReadWriteLock.h"
@@ -67,7 +67,6 @@ class ExtraTextDisplayData : public BSExtraData {
   public:
     char displayData[0x48 - 0x18];
     ExtraTextDisplayData();
-    static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     const BSFixedStringCS &GetDisplayName(TESBoundObject *);
 };
 class ExtraDataList {
@@ -130,8 +129,6 @@ struct ContainerVisitor {
     BGSInventoryItem &ritem;
     FindTextDataFunctor &arFunctor;
 };
-// The container iteration call takes both captured references in a single argument.
-namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 extern BSContainer::ForEachResult TESContainer_ForEachContainerObject_lambda_d1d17f16(TESContainer *, const ContainerVisitor &);
 extern BaseFormComponent *TESForm_GetFormComponent_2(TESForm *, unsigned);
 extern const char *TESFullName_GetFullName_TESForm(const TESForm *);

@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 enum ChunkID
 {
@@ -21,17 +21,6 @@ public:
     uint32_t m_actualChunkSize;   // 2b8
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // UpdateInitState: creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
-
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: symbol map (the game's global array operator)
 void* operator new[](size_t size);
 
@@ -41,13 +30,7 @@ class TESRegionObjectList;
 class TESRegionObject
 {
 public:
-    // src: symbol map (TESRegionObject::REGION_OBJECT_FILE_DATA)
-    struct REGION_OBJECT_FILE_DATA
-    {
-        uint32_t m_object;          // 00
-        int16_t m_parentIndex;      // 04
-        uint8_t pad06[0x34 - 0x06];
-    };
+    struct REGION_OBJECT_FILE_DATA;
 
     // src: symbol map (TESRegionObject::REGION_OBJECT_FILE_DATA_OLD)
     struct REGION_OBJECT_FILE_DATA_OLD
@@ -203,7 +186,7 @@ bool TESRegionDataObjects::LoadRegionDataObjectsOld(TESFile* apFile)
         } else {
             parent = 0;
         }
-        void* memory = GetMemoryManager().Allocate(sizeof(TESRegionObject), 0, false);
+        void* memory = operator new(sizeof(TESRegionObject));
         TESRegionObject* object = memory ? static_cast<TESRegionObject*>(memory)->TESRegionObject_ctor_REGION_OBJECT_FILE_DATA_OLD(parent, &data[i]) : 0;
         objects[i] = object;
         if (object && object->GetObjectA()) {
@@ -219,7 +202,7 @@ bool TESRegionDataObjects::LoadRegionDataObjectsOld(TESFile* apFile)
             objects[i] = 0;
         }
     }
-    GetMemoryManager().Deallocate(data, false);
-    GetMemoryManager().Deallocate(objects, false);
+    operator delete[](data);
+    operator delete[](objects);
     return true;
 }

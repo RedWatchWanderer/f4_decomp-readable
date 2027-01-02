@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "BSFixedString.h"
 #include <string.h>
@@ -186,11 +187,7 @@ protected:
 template <class K, class V>
 class BSTHashMap {
 public:
-    struct Entry {
-        K key;
-        V value;
-        Entry* pNext;
-    };
+    struct Entry;
     static bool IsEndOrValid(const Entry* p, const Entry* e) { return p >= e || p->pNext != 0; }
     unsigned int size() const { return uiCapacity - uiFree; }
 
@@ -313,10 +310,6 @@ class Unknown_Object;
 int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSTArrayBase_dtor(BSTArrayBase* base);
@@ -330,10 +323,7 @@ public:
         Unknown_Object* held = object;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            MemoryManager::Instance().Deallocate(held, false);
         }
     }
 
@@ -774,10 +764,6 @@ void BSScript_Object_IncRef(Unknown_Object* object);
 int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class Unknown_Ref {
 public:
@@ -792,10 +778,7 @@ public:
         Unknown_Object* held = object;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            MemoryManager::Instance().Deallocate(held, false);
         }
     }
 
@@ -1114,10 +1097,6 @@ class Object;
 int BSScript_Object_DecRef(BSScript::Object* object);
 void BSScript_Object_dtor(BSScript::Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Files the thread's allocations under another memory context while it lives.
 struct ContextScope {
     ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
@@ -1221,10 +1200,7 @@ void EventRegistrationObjectList::HandleEvent(BSScript::IVirtualMachine* aVM, Un
                 entry->next = 0;
                 if (held && !BSScript_Object_DecRef(held)) {
                     BSScript_Object_dtor(held);
-                    if (MemoryManager_Instance_uiinitFence != 2) {
-                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    }
-                    MemoryManager_Instance_cbuffer.Deallocate(held, false);
+                    MemoryManager::Instance().Deallocate(held, false);
                 }
             }
             ++entry;
@@ -1247,10 +1223,6 @@ void BSScript_Object_IncRef(Unknown_Object* object);
 int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -1265,10 +1237,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -1660,7 +1629,6 @@ namespace GameScript
 		public:
 			EventRegistrationObjectList() {}
 			~EventRegistrationObjectList() { BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&Registrations.kTable, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true); }
-			void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 			void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(apPtr, false); }
 
 			void AddRegistration(const BSTSmartPointer<BSScript::Object>& apObject) { BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4(&Registrations.kTable, apObject, apObject); }
@@ -2010,7 +1978,6 @@ namespace GameScript
 		public:
 			EventRegistrationObjectList() {}
 			~EventRegistrationObjectList() { BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&Registrations.kTable, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true); }
-			void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 			void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(apPtr, false); }
 
 			void AddRegistration(const BSTSmartPointer<BSScript::Object>& apObject) { BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4(&Registrations.kTable, apObject, apObject); }
@@ -2981,7 +2948,6 @@ class EventRegistrationObjectList {
 public:
     EventRegistrationObjectList() : uiRefCount(0) {}
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     bool Load(const BSScript::IVMSaveLoadInterface& arSaveLoadInterface, const BSScript::IHandleReaderWriter& arHandleReaderWriter,

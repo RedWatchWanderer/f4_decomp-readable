@@ -26,6 +26,7 @@
 #include <stddef.h>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include <windows.h>
 #include <xmmintrin.h>
@@ -80,6 +81,7 @@
 #include "BSScrapArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140490160  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESWorldSpace_lambda_3917b636_operator_call {
@@ -289,19 +291,8 @@ extern "C" {
 void TESWorldSpace_ClearPortalGraph(void*);
 void BSTScatterTableBase_dtor_BSPointerHandle_BSMultiBoundNode(void*);
 void BSTScatterTableBase_dtor_BSMultiBoundNode_BSPointerHandle(void*);
-void MemoryManager_UpdateInitState(void*, uint32_t*);
-void MemoryManager_Deallocate(void*, void*, bool);
 void BSTArrayHeapAllocator_Deallocate(void*);
 
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-}
-
-static inline void* GetMemMgr() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
 }
 
 struct BSPortalGraph {
@@ -316,9 +307,6 @@ struct ScatterHolder1 {
     ~ScatterHolder1() {
         BSTScatterTableBase_dtor_BSPointerHandle_BSMultiBoundNode(&table);
     }
-    void operator delete(void* p) {
-        MemoryManager_Deallocate(GetMemMgr(), p, false);
-    }
 };
 
 struct ScatterHolder2 {
@@ -326,9 +314,6 @@ struct ScatterHolder2 {
     uint64_t table;
     ~ScatterHolder2() {
         BSTScatterTableBase_dtor_BSMultiBoundNode_BSPointerHandle(&table);
-    }
-    void operator delete(void* p) {
-        MemoryManager_Deallocate(GetMemMgr(), p, false);
     }
 };
 
@@ -377,11 +362,11 @@ extern "C" void TESWorldSpace_ClearData(TESWorldSpace* self) {
     }
 
     void* b1 = self->pLvlDataCellA;
-    MemoryManager_Deallocate(GetMemMgr(), b1, false);
+    operator delete[](b1);
     self->pLvlDataCellA = 0;
 
     void* b2 = self->pMaxHeightData;
-    MemoryManager_Deallocate(GetMemMgr(), b2, false);
+    operator delete[](b2);
     self->pMaxHeightData = 0;
 
     self->TeleportDoorCache.Release();
@@ -783,7 +768,7 @@ class TESFile;
 struct TESWorldSpace_OFFSET_DATA{unsigned*pCellFileOffsets;void*pCellFileSizes;float OffsetMinCoords_x,OffsetMinCoords_y,OffsetMaxCoords_x,OffsetMaxCoords_y;unsigned iFileOffset;};
 inline int Coordinate(float value){float integer=(float)(int)value;return(int)(value-integer>=0.f?integer:integer-1.f)>>12;}
 class TESWorldSpace{public:TESWorldSpace_OFFSET_DATA*TESWorldSpace_GetOffsetData(TESFile*);int GetIndexForCellCoord(TESFile*,int,int);void AdjustCellOffsets(TESFile*,int);};
-void TESWorldSpace::AdjustCellOffsets(TESFile*apFile,int aiDelta){TESWorldSpace_OFFSET_DATA*pdata=TESWorldSpace_GetOffsetData(apFile);if(pdata&&pdata->pCellFileOffsets&&aiDelta){int iminX=Coordinate(pdata->OffsetMinCoords_x),iminY=Coordinate(pdata->OffsetMinCoords_y),imaxX=Coordinate(pdata->OffsetMaxCoords_x),imaxY=Coordinate(pdata->OffsetMaxCoords_y);for(int x=iminX;x<=imaxX;++x){for(int iy=iminY;iy<=imaxY;++iy){int index=GetIndexForCellCoord(apFile,x,iy);if(index<0)continue;unsigned offset=pdata->pCellFileOffsets[index];if(offset)pdata->pCellFileOffsets[index]=offset+aiDelta;}}}}
+void TESWorldSpace::AdjustCellOffsets(TESFile*apFile,int aiDelta){TESWorldSpace_OFFSET_DATA*pdata=TESWorldSpace_GetOffsetData(apFile);if(pdata&&pdata->pCellFileOffsets&&aiDelta){int iminX=Coordinate(pdata->OffsetMinCoords_x),iminY=Coordinate(pdata->OffsetMinCoords_y),imaxX=Coordinate(pdata->OffsetMaxCoords_x),imaxY=Coordinate(pdata->OffsetMaxCoords_y);for(int ix=iminX;ix<=imaxX;++ix){for(int iy=iminY;iy<=imaxY;++iy){int iindex=GetIndexForCellCoord(apFile,ix,iy);if(iindex<0)continue;unsigned offset=pdata->pCellFileOffsets[iindex];if(offset)pdata->pCellFileOffsets[iindex]=offset+aiDelta;}}}}
 }   // namespace ns_TESWorldSpace_AdjustCellOffsets
 
 // @f4 0x1404924d0  shared/tesforms/world/TESWorldSpace.cpp:1841
@@ -830,14 +815,10 @@ bool TESWorldSpace::TESWorldSpace_FindInFileFast(TESFile* apFile)
 
 // @f4 0x140492cc0  shared/tesforms/world/TESWorldSpace.cpp:2109
 namespace ns_TESWorldSpace_FreeLoadedWorldData {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* TESWorldSpace_GetSkyCell(void* self);
 extern "C" bool TES_IsCellLoaded(void* self, void* ptr, uint32_t flags);
 extern "C" void TESDataHandler_UnloadCell_TESObjectCELL(void* self, void* cell);
 
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" void* tes;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
@@ -849,10 +830,7 @@ struct TESWorldSpace {
 extern "C" void TESWorldSpace_FreeLoadedWorldData(TESWorldSpace* self)
 {
     void* rdi = self->pMaxHeightData;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rdi, false);
+    operator delete[](rdi);
     self->pMaxHeightData = nullptr;
     void* pskycell = TESWorldSpace_GetSkyCell(self);
     if (pskycell != nullptr) {
@@ -1142,11 +1120,19 @@ bool TESWorldSpace::CantTravelFrom() const
 
 // @f4 0x140493180  shared/tesforms/world/TESWorldSpace.cpp:2399
 // src: PDB 1.10.155 name TESWorldSpace::SetCantTravelFrom; description (ours): sets or clears one field bit according to the requested state.
+struct TESWorldSpace
+{
+    char pad0[0x88];
+    unsigned char cFlags; // +0x88
+    char pad89[0x3];
+    unsigned char cWorldFlags; // +0x8C
+};
+
 void TESWorldSpace_SetCantTravelFrom(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[136] |= 0x2;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags |= 0x2;
     } else {
-        fields[136] &= ~0x2;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags &= ~0x2;
     }
 }
 
@@ -1204,9 +1190,9 @@ bool TESWorldSpace::TESWorldSpace_PlayerFollowersCantWarpHere() const
 // src: PDB 1.10.155 name TESWorldSpace::SetPlayerFollowersCantWarpHere; description (ours): sets or clears one field bit according to the requested state.
 void TESWorldSpace_SetPlayerFollowersCantWarpHere(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[140] |= 0x1;
+        reinterpret_cast<TESWorldSpace*>(fields)->cWorldFlags |= 0x1;
     } else {
-        fields[140] &= ~0x1;
+        reinterpret_cast<TESWorldSpace*>(fields)->cWorldFlags &= ~0x1;
     }
 }
 
@@ -1370,9 +1356,9 @@ bool TESWorldSpace::GetNoLODWater() const
 // src: PDB 1.10.155 name TESWorldSpace::SetNoLODWater; description (ours): sets or clears one field bit according to the requested state.
 void TESWorldSpace_SetNoLODWater(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[136] |= 0x8;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags |= 0x8;
     } else {
-        fields[136] &= ~0x8;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags &= ~0x8;
     }
 }
 
@@ -1397,9 +1383,9 @@ uint32_t TESWorldSpace::TESWorldSpace_GetNoLand() const
 // src: PDB 1.10.155 name TESWorldSpace::SetNoLand; description (ours): sets or clears one field bit according to the requested state.
 void TESWorldSpace_SetNoLand(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[136] |= 0x10;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags |= 0x10;
     } else {
-        fields[136] &= ~0x10;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags &= ~0x10;
     }
 }
 
@@ -1424,9 +1410,9 @@ uint32_t TESWorldSpace::TESWorldSpace_GetNoSky() const
 // src: PDB 1.10.155 name TESWorldSpace::SetNoSky; description (ours): sets or clears one field bit according to the requested state.
 void TESWorldSpace_SetNoSky(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[136] |= 0x20;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags |= 0x20;
     } else {
-        fields[136] &= ~0x20;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags &= ~0x20;
     }
 }
 
@@ -1440,9 +1426,9 @@ uint32_t TESWorldSpace_GetNoGrass(const layout::TESWorldSpace* fields) {
 // src: PDB 1.10.155 name TESWorldSpace::SetNoGrass; description (ours): sets or clears one field bit according to the requested state.
 void TESWorldSpace_SetNoGrass(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[136] |= 0x80;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags |= 0x80;
     } else {
-        fields[136] &= ~0x80;
+        reinterpret_cast<TESWorldSpace*>(fields)->cFlags &= ~0x80;
     }
 }
 
@@ -2646,14 +2632,8 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 inline void *allocate(size_t size, unsigned alignment = 0) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, alignment, alignment != 0);
+  return MemoryManager::Instance().Allocate(size, alignment, alignment != 0);
 }
 
 struct NiRefObject {
@@ -2978,8 +2958,8 @@ struct Arg3;
 
 struct Localm38
 {
-	float f0;
-	float f4;
+	float x;
+	float y;
 	float f8;
 	unsigned int uc;
 	unsigned __int64 u10;
@@ -3004,17 +2984,17 @@ void TESWorldSpace_ForEachDragonLandZone_FindClosestLandingZoneFunctor(float, vo
 void TESWorldSpace_FindClosestLandingZones(void*, NiPoint3* arLocation, Arg2* arpClosestLandMarker, Arg3* arpClosestCrashMarker)
 {
 	Localm38 functor;
-	float v0 = arLocation->x;
-	float v1 = arLocation->y;
+	float locationX = arLocation->x;
+	float locationY = arLocation->y;
 	functor.uc = 0x7f7fffff;
 	functor.u10 = 0;
 	functor.u18 = 0x7f7fffff;
 	functor.u20 = 0;
-	functor.f0 = v0;
-	float v2 = arLocation->z;
-	functor.f4 = v1;
-	functor.f8 = v2;
-	TESWorldSpace_ForEachDragonLandZone_FindClosestLandingZoneFunctor(v2, &functor);
+	functor.x = locationX;
+	float locationZ = arLocation->z;
+	functor.y = locationY;
+	functor.f8 = locationZ;
+	TESWorldSpace_ForEachDragonLandZone_FindClosestLandingZoneFunctor(locationZ, &functor);
 	arpClosestLandMarker->u0 = functor.u10;
 	unsigned __int64 u202 = functor.u20;
 	arpClosestCrashMarker->u0 = u202;
@@ -3128,15 +3108,6 @@ struct AllocContext
 	int32_t saved;
 };
 
-struct MemoryManager
-{
-	void UpdateInitState(int32_t* a_state);
-	void* Allocate(uint64_t a_size, uint32_t a_alignment, bool a_aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 struct TESObjectCELL
 {
 	TESObjectCELL* TESObjectCELL_ctor();
@@ -3170,9 +3141,7 @@ TESObjectCELL* TESWorldSpace::TESWorldSpace_CreatePersistentCell()
 {
 	AllocContext context(103);
 	if (!pPersistentCell) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
-		void* memory = MemoryManager_Instance_cbuffer.Allocate(0xF0, 0, false);
+		void* memory = operator new(0xF0);
 		TESObjectCELL* pnewCell = memory ? static_cast<TESObjectCELL*>(memory)->TESObjectCELL_ctor() : 0;
 		pnewCell->TESObjectCELL_SetPersistentCell(true);
 		pnewCell->TESObjectCELL_CreateCellData();
@@ -3620,47 +3589,54 @@ public:
     template <class Functor>
     bool SetAt(Entry* apEntries, uint32_t auiHash, const Key& arKey, const Value& arValue, Functor& arFunctor)
     {
-        if (!apEntries)
-            return false;
-        Entry* entry = &apEntries[auiHash & (this->m_capacity - 1)];
-        if (!entry->next) {
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
-            --this->m_freeCount;
-            return true;
-        }
-        Entry* iter = entry;
-        do {
-            if (iter->key == arKey) {
-                iter->value = arValue;
-                return true;
+        bool result = false;
+        if (apEntries) {
+            Entry* head = &apEntries[auiHash & (this->m_capacity - 1)];
+            if (!head->next) {
+                Entry* const next = this->m_sentinel;
+                head->key = arKey;
+                head->value = arValue;
+                head->next = next;
+                --this->m_freeCount;
+                result = true;
+            } else {
+                Entry* entry = head;
+                do {
+                    if (entry->key == arKey) {
+                        entry->value = arValue;
+                        result = true;
+                    } else {
+                        entry = entry->next;
+                    }
+                } while (!result && entry != this->m_sentinel);
+                if (!result) {
+                    entry = GetNewEntry(apEntries);
+                    if (entry) {
+                        Entry* home = &apEntries[this->CalcHash(head->key) & (this->m_capacity - 1)];
+                        if (head == home) {
+                            // the slot holds the head of this key's own chain: the new entry becomes its second
+                            Entry* const next = head->next;
+                            entry->key = arKey;
+                            entry->value = arValue;
+                            entry->next = next;
+                            head->next = entry;
+                        } else {
+                            // the slot holds an entry of another chain: that one moves to the free slot
+                            while (home->next != head)
+                                home = home->next;
+                            memcpy_s(entry, sizeof(Entry), head, sizeof(Entry));
+                            home->next = entry;
+                            Entry* const next = this->m_sentinel;
+                            head->key = arKey;
+                            head->value = arValue;
+                            head->next = next;
+                        }
+                        result = true;
+                    }
+                }
             }
-            iter = iter->next;
-        } while (iter != this->m_sentinel);
-        Entry* free = GetNewEntry(apEntries);
-        if (!free)
-            return false;
-        Entry* home = &apEntries[this->CalcHash(entry->key) & (this->m_capacity - 1)];
-        if (entry == home) {
-            Entry* next = entry->next;
-            free->key = arKey;
-            free->value = arValue;
-            free->next = next;
-            entry->next = free;
-        } else {
-            Entry* prev = home;
-            while (prev->next != entry)
-                prev = prev->next;
-            memcpy_s(free, sizeof(Entry), entry, sizeof(Entry));
-            prev->next = free;
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
         }
-        return true;
+        return result;
     }
 };
 
@@ -4096,11 +4072,6 @@ void TESWorldSpace::CalcCurrentVisitableDims(short &auiOutMinX, short &auiOutMin
 
 // @f4 0x1404972a0  shared/tesforms/world/TESWorldSpace.cpp:4681
 namespace ns_TESWorldSpace_ReleaseLowResMaxHeightData {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct TESWorldSpace {
     uint8_t unk00[0x2c8];
     void* pMaxHeightData;
@@ -4109,10 +4080,7 @@ struct TESWorldSpace {
 extern "C" void TESWorldSpace_ReleaseLowResMaxHeightData(TESWorldSpace* self)
 {
     void* p = self->pMaxHeightData;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    operator delete[](p);
     self->pMaxHeightData = nullptr;
 }
 }   // namespace ns_TESWorldSpace_ReleaseLowResMaxHeightData
@@ -4582,7 +4550,7 @@ unsigned int TESWorldSpace::GetDefaultLevelForCell(int aX, int aY) const
         const unsigned short level = pPlayer->GetLevel();
         const float scaled = (float)level * scale;
         const unsigned int scaledLevel = (unsigned int)(__int64)scaled;
-        result = scaledLevel > 1u ? scaledLevel : 1u;
+        result = BSMAX(scaledLevel, 1u);
     }
 done:
     return result;
@@ -4630,9 +4598,7 @@ private:
 
 class TESWorldSpace {
 public:
-	struct OFFSET_DATA {
-		uint8_t _opaque[1];
-	};
+	struct OFFSET_DATA;
 
 protected:
 	OFFSET_DATA* GetOffsetData(TESFile* apFile);
@@ -4667,23 +4633,23 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 uint64_t TESWorldSpace_lambda_93906626_operator_call(uint64_t self,uint64_t parameter0,layout::BSSimpleList_TESObjectREFR* apList)
 
 {
-  layout::BSSimpleList_TESObjectREFR* value1;
-  layout::BSSimpleList_TESObjectREFR* value2;
+  layout::BSSimpleList_TESObjectREFR* newListNext;
+  layout::BSSimpleList_TESObjectREFR* oldListNext;
 
   if (apList != 0) {
-    value1 = apList->m_pkNext;
-    while (value1 != 0) {
-      value1 = apList->m_pkNext->m_pkNext;
+    newListNext = apList->m_pkNext;
+    while (newListNext != 0) {
+      newListNext = apList->m_pkNext->m_pkNext;
       apList->m_pkNext->m_pkNext = nullptr;
-      value2 = apList->m_pkNext;
-      if (value2 != 0) {
-        BSSimpleList_TESObjectREFR_dtor((uint64_t)(value2));
+      oldListNext = apList->m_pkNext;
+      if (oldListNext != 0) {
+        BSSimpleList_TESObjectREFR_dtor((uint64_t)(oldListNext));
         if (MemoryManager_Instance_uiinitFence != 2) {
           MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
         }
-        MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value2),(uint64_t)(0));
+        MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(oldListNext),(uint64_t)(0));
       }
-      apList->m_pkNext = value1;
+      apList->m_pkNext = newListNext;
     }
     apList->m_item = nullptr;
     BSSimpleList_TESObjectREFR_dtor((uint64_t)(apList));
@@ -5302,10 +5268,10 @@ struct TESWorldSpace {
 
     // Locks the perch table spinlock and iterates occupied perch entries with the perch visitor functor.
     // src: PC_PDB_2019 0x140499130
-    void ForEachPerch(void* functor);
+    void ForEachDragonLandZone(void* functor);
 };
 
-void TESWorldSpace::ForEachPerch(void* aFunc) {
+void TESWorldSpace::ForEachDragonLandZone(void* aFunc) {
     AutoSpinLock guard(&TESWorldSpace_PersistentDataLock);
     void* functor = aFunc;
     PerchIter it(FixedPersistentRefMap_pTable, FixedPersistentRefMap_uiSize);
@@ -5480,26 +5446,7 @@ void TESDataHandler::ForEachFormOfType(int aeType, void* arFunc)
 
 // @f4 0x1404993f0  shared/fileio/TESDataHandler.h:384
 namespace ns_TESDataHandler_ForEachFormOfType_PutWorldFullLODRefsInSkyFunc {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -5915,10 +5862,6 @@ template void BSTDefaultScatterTable<unsigned int, BGSLocation*>::TableBase::Kil
 
 // @f4 0x140499bc0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_lambda_93906626 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
 struct BSTScatterTableEntry {
     uint32_t Key;
     uint32_t unk04;
@@ -5953,10 +5896,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_lambda_93906626(SlotList
         }
         if (abFreeMemory) {
             void* memory = pTable;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+            ourFree(memory);
             uiSize = 0;
             pTable = 0;
         }
@@ -5971,31 +5911,6 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_lambda_93906626(SlotList
 // @f4 0x140499c80  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_int_TESObjectCELL_BSContainer {
 struct BSTScatterTableDefaultKVStorage {};
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 
 // src: PC_PDB_2019
 template <class Key>
@@ -6013,7 +5928,7 @@ struct BSTScatterTableEntry {
 // src: PC_PDB_2019
 template <class Entry>
 struct BSTScatterTableHeapAllocator {
-    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+    void Deallocate(Entry* block) { ourFree(block); }
 
     uint64_t unk00;
 };
@@ -6114,10 +6029,6 @@ struct BSTScatterTableBase {
 };
 
 extern void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor(void* object);
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(void* heap, void* state);
-extern void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Releases the data of every entry in a container and optionally the entry storage.
 void BSTScatterTableBase_KillTable_BSTArray_NiPointer_TESObjectREFR_BSContainer(BSTScatterTableBase* container, int aFunctor, bool abFreeMemory)
@@ -6133,9 +6044,7 @@ void BSTScatterTableBase_KillTable_BSTArray_NiPointer_TESObjectREFR_BSContainer(
                     void* data = entry->Value;
                     if (data) {
                         BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor(data);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, data, false);
+                        operator delete(data);
                     }
                     entry->pNext = 0;
                 }
@@ -6144,9 +6053,7 @@ void BSTScatterTableBase_KillTable_BSTArray_NiPointer_TESObjectREFR_BSContainer(
         }
         if (abFreeMemory) {
             void* storage = container->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
+            ourFree(storage);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -6555,18 +6462,12 @@ uint64_t NiTMapBase_dtor_TESWorldSpace(layout::NiTMapBase_DFALL_NiTMapItem_TESFi
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_TESWorldSpace);
     NiTMapBase_RemoveAll_TESWorldSpace();
-    const uint64_t value3 = reinterpret_cast<uint64_t>(self->m_ppkHashTable);
-    return NiFree_NiMemoryDefines(value3);
+    return NiFree_NiMemoryDefines(reinterpret_cast<uint64_t>(self->m_ppkHashTable));
 }
 }   // namespace ns_NiTMapBase_dtor_TESWorldSpace
 
 // @f4 0x14049b570  shared/tesforms/world/TESWorldSpace.h:728
 namespace ns_TESWorldSpace_OFFSET_DATA_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct OFFSET_DATA {
     void* pCellFileOffsets;
     void* pCellFileSizes;
@@ -6575,15 +6476,9 @@ struct OFFSET_DATA {
 extern "C" void TESWorldSpace_OFFSET_DATA_dtor(OFFSET_DATA* self)
 {
     void* rdi = self->pCellFileOffsets;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rdi, false);
+    operator delete[](rdi);
     void* rbx = self->pCellFileSizes;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+    operator delete[](rbx);
 }
 }   // namespace ns_TESWorldSpace_OFFSET_DATA_dtor
 
@@ -6679,10 +6574,6 @@ int32_t BSContainer_HashMapDeleter_int_TESObjectCELL_operator_call(void* unused1
 // @f4 0x14049b930  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_operator_call_NiPointer {
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor(void* entry);
 
 // Releases the entry back to the cache after tearing it down.
@@ -6690,9 +6581,7 @@ int BSContainer_HashMapDeleter_operator_call_NiPointer(void* a, void* b, void* a
 {
     if (apItem) {
         BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor(apItem);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, 0);
+        operator delete(apItem);
     }
     return BSContainer::Continue;
 }
@@ -7072,25 +6961,15 @@ int PutWorldFullLODRefsInSkyFunc_operator_call(void*, CheckTarget* apForm)
 // @f4 0x14049bde0
 namespace ns_BSTArray_scalar_deleting_dtor_NiPointer_TESObjectREFR {
 struct EntryArray;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor(EntryArray* array);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 EntryArray* BSTArray_scalar_deleting_dtor_NiPointer_TESObjectREFR(EntryArray* array, uint32_t flags)
 {
     BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor(array);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, array, false);
+        operator delete(array);
     }
     return array;
 }
@@ -7098,10 +6977,6 @@ EntryArray* BSTArray_scalar_deleting_dtor_NiPointer_TESObjectREFR(EntryArray* ar
 
 // @f4 0x14049be40
 namespace ns_BSTHashMap_int_TESObjectCELL_BSTDefaultScatterTable_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTScatterTableBase_dtor_int_TESObjectCELL(void*, int);
 
 void* BSTHashMap_int_TESObjectCELL_BSTDefaultScatterTable_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -7109,11 +6984,7 @@ void* BSTHashMap_int_TESObjectCELL_BSTDefaultScatterTable_scalar_deleting_dtor(v
     BSTScatterTableBase_dtor_int_TESObjectCELL((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7121,10 +6992,6 @@ void* BSTHashMap_int_TESObjectCELL_BSTDefaultScatterTable_scalar_deleting_dtor(v
 
 // @f4 0x14049bea0
 namespace ns_BSTHashMap_scalar_deleting_dtor_BSMultiBoundNode_TESObjectREFR {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTScatterTableBase_dtor_BSMultiBoundNode_BSPointerHandle(void*, int);
 
 void* BSTHashMap_scalar_deleting_dtor_BSMultiBoundNode_TESObjectREFR(void* apArg1, int apArg2)
@@ -7132,11 +6999,7 @@ void* BSTHashMap_scalar_deleting_dtor_BSMultiBoundNode_TESObjectREFR(void* apArg
     BSTScatterTableBase_dtor_BSMultiBoundNode_BSPointerHandle((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7144,10 +7007,6 @@ void* BSTHashMap_scalar_deleting_dtor_BSMultiBoundNode_TESObjectREFR(void* apArg
 
 // @f4 0x14049bf00
 namespace ns_BSTHashMap_scalar_deleting_dtor_TESObjectREFR_NiPointer {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTScatterTableBase_dtor_BSPointerHandle_BSMultiBoundNode(void*, int);
 
 void* BSTHashMap_scalar_deleting_dtor_TESObjectREFR_NiPointer(void* apArg1, int apArg2)
@@ -7155,11 +7014,7 @@ void* BSTHashMap_scalar_deleting_dtor_TESObjectREFR_NiPointer(void* apArg1, int 
     BSTScatterTableBase_dtor_BSPointerHandle_BSMultiBoundNode((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -7167,26 +7022,6 @@ void* BSTHashMap_scalar_deleting_dtor_TESObjectREFR_NiPointer(void* apArg1, int 
 
 // @f4 0x14049bf60
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_int_TESObjectCELL {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<int, TESObjectCELL*>: one slot of the hash table.
 struct BSTScatterTableEntry_int_TESObjectCELL_ptr {
     uint32_t Key;
@@ -7202,7 +7037,7 @@ BSTScatterTableEntry_int_TESObjectCELL_ptr* BSTScatterTableEntry_int_TESObjectCE
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7210,26 +7045,6 @@ BSTScatterTableEntry_int_TESObjectCELL_ptr* BSTScatterTableEntry_int_TESObjectCE
 
 // @f4 0x14049bfb0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSSimpleList_TESObjectREFR {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, BSSimpleList<TESObjectREFR*>*>: one slot of the hash table.
 struct BSTScatterTableEntry {
     uint32_t Key;
@@ -7245,7 +7060,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7253,26 +7068,6 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 
 // @f4 0x14049c000
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTArray_NiPointer {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, BSTArray<NiPointer<TESObjectREFR>,BSTArrayHeapAllocator>*>: one slot of the hash table.
 struct BSTScatterTableEntry {
     uint32_t Key;
@@ -7288,7 +7083,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7296,26 +7091,6 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 
 // @f4 0x14049c050
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSLocation_BSTScatterTableDefaultKVStorage {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, BGSLocation*>: one slot of the hash table.
 struct BSTScatterTableEntry_unsigned_int_BGSLocation_ptr {
     uint32_t Key;
@@ -7331,7 +7106,7 @@ BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* BSTScatterTableEntry_unsigned
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -7340,10 +7115,6 @@ BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* BSTScatterTableEntry_unsigned
 // @f4 0x14049c0a0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESWorldSpace_74_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -7365,10 +7136,7 @@ ConcreteFormFactory<TESWorldSpace, 74>* ConcreteFormFactory_TESWorldSpace_74_sca
 {
     object->ConcreteFormFactory<TESWorldSpace, 74>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7381,10 +7149,6 @@ void NiTMapBase_RemoveAll_TESWorldSpace(void* map);
 void NiFree_NiMemoryDefines(void* storage);
 extern const void* const NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_vftable[];
 extern const void* const NiTMapBase_vftable_TESWorldSpace[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI NiTMapTESFileTESWorldSpaceOFFSET_DATA; REASONED destroys the object and conditionally releases its storage.
 void* DeleteNiTMapTESFileTESWorldSpaceOFFSET_DATA(void* object, uint32_t flags) {
@@ -7394,10 +7158,7 @@ void* DeleteNiTMapTESFileTESWorldSpaceOFFSET_DATA(void* object, uint32_t flags) 
     NiTMapBase_RemoveAll_TESWorldSpace(object);
     NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7408,10 +7169,6 @@ namespace ns_NiTMapBase_scalar_deleting_dtor_TESWorldSpace {
 void NiTMapBase_RemoveAll_TESWorldSpace(void* map);
 void NiFree_NiMemoryDefines(void* storage);
 extern const void* const NiTMapBase_vftable_TESWorldSpace[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI NiTMapBaseDFALLNiTMapItemTESFileTESWorldSpaceOFFSET_DATATESFileTESWorldSpaceOFFSET_DATA; REASONED destroys the object and conditionally releases its storage.
 void* DeleteNiTMapBaseDFALLNiTMapItemTESFileTESWorldSpaceOFFSET_DATATESFileTESWorldSpaceOFFSET_DATA(layout::NiTMapBase_DFALL_NiTMapItem_TESFile* object, uint32_t flags) {
@@ -7419,10 +7176,7 @@ void* DeleteNiTMapBaseDFALLNiTMapItemTESFileTESWorldSpaceOFFSET_DATATESFileTESWo
     NiTMapBase_RemoveAll_TESWorldSpace(object);
     NiFree_NiMemoryDefines(object->m_ppkHashTable);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -7430,13 +7184,7 @@ void* DeleteNiTMapBaseDFALLNiTMapItemTESFileTESWorldSpaceOFFSET_DATATESFileTESWo
 
 // @f4 0x14049c200
 namespace ns_BGSTerrainManager_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSTerrainManager_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSTerrainManager_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -7444,9 +7192,7 @@ void* BGSTerrainManager_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSTerrainManager_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -7454,13 +7200,7 @@ void* BGSTerrainManager_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x14049c260
 namespace ns_TESWorldSpace_OFFSET_DATA_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESWorldSpace_OFFSET_DATA_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESWorldSpace_OFFSET_DATA_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -7468,9 +7208,7 @@ void* TESWorldSpace_OFFSET_DATA_scalar_deleting_dtor(void* object, uint32_t flag
     TESWorldSpace_OFFSET_DATA_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -7478,13 +7216,7 @@ void* TESWorldSpace_OFFSET_DATA_scalar_deleting_dtor(void* object, uint32_t flag
 
 // @f4 0x14049c2c0
 namespace ns_TESWorldSpace_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESWorldSpace_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESWorldSpace_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -7492,9 +7224,7 @@ void* TESWorldSpace_scalar_deleting_dtor(void* object, uint32_t flags)
     TESWorldSpace_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -7577,41 +7307,30 @@ template BSTScatterTableEntry<unsigned int, BGSLocation*, BSTScatterTableDefault
 
 // @f4 0x14049c510  gamebryo/corelibs/nimain/nitdefaultallocator.h:30
 namespace ns_DFALL_NiTMapItem_TESFile_TESWorldSpace_OFFSET_DATA_Allocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* DFALL_NiTMapItem_TESFile_TESWorldSpace_OFFSET_DATA_Allocate()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 24, 0, false);
+    return operator new(24);
 }
 }   // namespace ns_DFALL_NiTMapItem_TESFile_TESWorldSpace_OFFSET_DATA_Allocate
 
 // @f4 0x14049c690  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_Clear {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_Clear(bool abFreeMemory)
+void BSTArray::BSTArray_WorldSkyCellSaveData_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -7666,14 +7385,9 @@ template void BSTDefaultScatterTable<unsigned int, BGSLocation*>::TableKernel::C
 
 // @f4 0x14049c7e0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESWorldSpace_74_Create {
-class MemoryManager;
 class TESWorldSpace;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESWorldSpace* TESWorldSpace_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -7690,12 +7404,9 @@ public:
 TESWorldSpace* ConcreteFormFactory<TESWorldSpace, static_cast<ENUM_FORM_ID>(74)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x2d0;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESWorldSpace_ctor(storage);
     }
@@ -7717,30 +7428,14 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BG
 
 // @f4 0x14049c930  gamebryo/corelibs/nimain/nitdefaultallocator.h:34
 namespace ns_DFALL_NiTMapItem_TESFile_TESWorldSpace_OFFSET_DATA_Deallocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void DFALL_NiTMapItem_TESFile_TESWorldSpace_OFFSET_DATA_Deallocate(void*, void* p)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    operator delete(p);
 }
 }   // namespace ns_DFALL_NiTMapItem_TESFile_TESWorldSpace_OFFSET_DATA_Deallocate
 
 // @f4 0x14049c970  gamebryo/corelibs/nimain/nitmap.inl:33
 namespace ns_NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 struct NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct
 {
     uint64_t m_pkNext;
@@ -7751,10 +7446,7 @@ struct NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct
 extern "C" void NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem(void* self, NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct* pkItem)
 {
     pkItem->m_val = 0;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkItem, false);
+    operator delete(pkItem);
 }
 }   // namespace ns_NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem
 
@@ -8006,20 +7698,9 @@ unsigned int NiTMapBase_KeyToHashIndex_TESWorldSpace(layout::NiTMapBase_DFALL_Ni
 
 // @f4 0x14049d5f0  gamebryo/corelibs/nimain/nitmap.inl:26
 namespace ns_NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_NewItem {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_NewItem()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 24, 0, false);
+    return operator new(24);
 }
 }   // namespace ns_NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_NewItem
 

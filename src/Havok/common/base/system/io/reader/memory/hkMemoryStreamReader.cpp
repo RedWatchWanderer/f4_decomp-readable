@@ -11,6 +11,12 @@
 
 // @f4 0x141935880  Havok/common/base/system/io/reader/memory/hkMemoryStreamReader.cpp:29
 namespace ns_hkMemoryStreamReader_dtor {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    void* m_heap; // +0x58
+};
+
 extern const void* const hkMemoryStreamReader_vftable[];
 extern const void* const hkBaseObject_vftable[];
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -35,7 +41,7 @@ void hkMemoryStreamReader_dtor(hkMemoryStreamReader* reader)
     {
         void* buffer = (void*)reader->m_buf;
         void* tls = imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        hkMemoryRouter_easyFree(*(void**)((char*)tls + 0x58), buffer);
+        hkMemoryRouter_easyFree(reinterpret_cast<hkMemoryRouter*>(tls)->m_heap, buffer);
     }
 
     reader->vtable = hkBaseObject_vftable;
@@ -48,16 +54,16 @@ extern void hkString_memCpy(uint64_t, uint64_t, uint32_t);
 int hkMemoryStreamReader_read(int64_t self,uint64_t buf,int nbytes)
 {
   int bufCurrent = ((fields::hkMemoryStreamReader *)self)->m_bufSize - ((fields::hkMemoryStreamReader *)self)->m_bufCurrent;
-  int value2 = nbytes;
+  int result = nbytes;
   if (bufCurrent < nbytes) {
-    value2 = bufCurrent;
+    result = bufCurrent;
   }
-  hkString_memCpy(buf, (uint64_t)((int64_t)((fields::hkMemoryStreamReader *)self)->m_bufCurrent + *(int64_t *)&((fields::hkMemoryStreamReader *)self)->m_buf), (uint32_t)(value2));
-  ((fields::hkMemoryStreamReader *)self)->m_bufCurrent += value2;
-  if ((value2 == 0) && (nbytes != 0)) {
+  hkString_memCpy(buf, (uint64_t)((int64_t)((fields::hkMemoryStreamReader *)self)->m_bufCurrent + *(int64_t *)&((fields::hkMemoryStreamReader *)self)->m_buf), (uint32_t)(result));
+  ((fields::hkMemoryStreamReader *)self)->m_bufCurrent += result;
+  if ((result == 0) && (nbytes != 0)) {
     *(uint8_t *)&((fields::hkMemoryStreamReader *)self)->m_hitEof_m_bool = 1;
   }
-  return value2;
+  return result;
 }
 
 // @f4 0x141935960  Havok/common/base/system/io/reader/memory/hkMemoryStreamReader.cpp:49

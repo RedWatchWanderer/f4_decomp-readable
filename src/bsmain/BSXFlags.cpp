@@ -4,7 +4,7 @@
 #include "NiTransform.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "Setting.h"
 #include "types/NiRTTI.h"
@@ -62,11 +62,11 @@ void BSXFlags_SaveBinary(void)
 }
 
 // @f4 0x141cadd70  bsmain/BSXFlags.cpp:124
-void NiIntegerExtraData_IsEqual();
+bool NiIntegerExtraData_IsEqual();
 
-void BSXFlags_IsEqual(void)
+bool BSXFlags_IsEqual(void)
 {
-    NiIntegerExtraData_IsEqual();
+    return NiIntegerExtraData_IsEqual();
 }
 
 // @f4 0x141cadd80  bsmain/BSXFlags.cpp:135
@@ -100,19 +100,19 @@ Object* BSXFlags_CreateObject()
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    Object* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
-    Object* value6;
-    if (result2 != 0)
+    Object* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
+    Object* result;
+    if (memory != 0)
     {
-        NiExtraData_ctor(result2);
-        result2->m0 = BSXFlags_vftable;
-        result2->m18 = 0;
-        NiExtraData_SetName(result2, BSXFlags_TagS);
-        value6 = result2;
+        NiExtraData_ctor(memory);
+        memory->m0 = BSXFlags_vftable;
+        memory->m18 = 0;
+        NiExtraData_SetName(memory, BSXFlags_TagS);
+        result = memory;
     }
     else
     {
-        value6 = 0;
+        result = 0;
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -120,8 +120,8 @@ Object* BSXFlags_CreateObject()
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    NiExtraData_SetName(value6, BSFixedString_QEmptyString_empty);
-    return value6;
+    NiExtraData_SetName(result, BSFixedString_QEmptyString_empty);
+    return result;
 }
 }   // namespace ns_BSXFlags_CreateObject
 
@@ -238,13 +238,6 @@ NiIntegerExtraData* NiIntegerExtraData_ctor(NiIntegerExtraData* apThis, int iVal
 
 // @f4 0x141cadf70
 namespace ns_BSXFlags_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void NiExtraData_dtor(void* object);
 
@@ -261,9 +254,7 @@ void* NiIntegerExtraData::BSXFlags_scalar_deleting_dtor(unsigned int flags)
 {
 	this->NiIntegerExtraData::~NiIntegerExtraData();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }

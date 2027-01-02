@@ -861,7 +861,7 @@ public:
 
 struct ConditionCheckParams
 {
-    TESObjectREFR* pTargetRef;
+    TESObjectREFR* pActionRef;
 };
 
 // the item visitor: tests each worn item's biped slots against the slot
@@ -889,7 +889,7 @@ bool Script::WornCoversBipedSlotConditionFunction(ConditionCheckParams& arParams
     uint32_t uiSlot = (uint32_t)(uintptr_t)apParam1;
     // the result is cleared as a 32-bit integer zero: a float store lets the compiler hoist the read of the params above it
     *(uint32_t*)&afReturnValue = 0;
-    TESObjectREFR* pRef = arParams.pTargetRef;
+    TESObjectREFR* pRef = arParams.pActionRef;
     Actor* pActor = pRef ? pRef->AsActor() : 0;
     if (pActor)
     {
@@ -1395,15 +1395,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }

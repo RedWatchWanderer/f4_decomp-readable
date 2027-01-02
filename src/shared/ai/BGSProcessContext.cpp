@@ -3,7 +3,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/EntryManager.h"
 #include "shared/ManagedObject.h"
 #include "shared/OwnerStandIn.h"
@@ -162,6 +162,12 @@ void BGSVisitProceduresProcess::BGSVisitProceduresProcess_Visit(IProcedure* apPr
 
 // @f4 0x140716e10  shared/ai/BGSProcessContext.cpp:78
 namespace ns_BGSVisitProceduresInitActorLocation_dtor {
+struct BGSVisitProceduresInitActorLocation
+{
+    char pad0[0x8];
+    uint64_t pInitialLocation; // +0x8
+};
+
 typedef void (*StoredCallback2)(uint64_t, uint64_t);
 extern uint8_t IVisitProcedures_vftable[];
 extern uint8_t BGSVisitProceduresInitActorLocation_vftable[];
@@ -175,17 +181,17 @@ void BGSVisitProceduresInitActorLocation_dtor(uint64_t *self)
   uint64_t iAIWorldLocation;
   int64_t *iAIWorldLocation2;
 
-  int64_t *value1 = (int64_t *)self[1];
+  int64_t *oldInitialLocation = (int64_t *)reinterpret_cast<BGSVisitProceduresInitActorLocation*>(self)->pInitialLocation;
   *self = (uint64_t)BGSVisitProceduresInitActorLocation_vftable;
-  if (value1 != nullptr) {
-    value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(value1)->QType());
+  if (oldInitialLocation != nullptr) {
+    value2 = reinterpret_cast<uint64_t>(&reinterpret_cast<IAIWorldLocation*>(oldInitialLocation)->QType());
     iAIWorldLocation = BSTSingletonImplicit_QInstance_IAIWorldLocation();
     iAIWorldLocation2 = (int64_t *)BSTFactoryManager_GetFactory_IAIWorldLocation(iAIWorldLocation,value2);
     if (iAIWorldLocation2 != nullptr) {
-      reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(value1));
+      reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(iAIWorldLocation2)->Destroy(reinterpret_cast<const IAIWorldLocation*>(oldInitialLocation));
     }
   }
-  self[1] = 0;
+  reinterpret_cast<BGSVisitProceduresInitActorLocation*>(self)->pInitialLocation = 0;
   *self = (uint64_t)IVisitProcedures_vftable;
 }
 }   // namespace ns_BGSVisitProceduresInitActorLocation_dtor
@@ -246,23 +252,23 @@ void BGSVisitProceduresInitActorLocation::SetInitialLocation(IAIWorldLocation co
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t * a1 = (uint8_t *)apLoc;
-    int64_t *v1;
+    int64_t *oldInitialLocation;
     uint64_t *p_Var2;
     int64_t *v4;
-    uint64_t v5;
+    uint64_t newInitialLocation;
 
     if (a1 != nullptr) {
-        v1 = *(int64_t **)(self + 8);
-        if (v1 != nullptr) {
-            p_Var2 = (uint64_t *)(uint64_t)(&((IAIWorldLocation *)v1)->QType());
+        oldInitialLocation = *(int64_t **)(self + 8);
+        if (oldInitialLocation != nullptr) {
+            p_Var2 = (uint64_t *)(uint64_t)(&((IAIWorldLocation *)oldInitialLocation)->QType());
             v4 = (int64_t *)(((uint8_t *)(ScatterTableFindValue((Owner *)(BSTSingletonImplicit_QInstance_IAIWorldLocation()), *(unsigned __int64 const *)(p_Var2)))));
             if (v4 != nullptr) {
-                reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(v4)->Destroy(reinterpret_cast<const IAIWorldLocation*>(v1));
+                reinterpret_cast<IBSTCreator<IAIWorldLocation>*>(v4)->Destroy(reinterpret_cast<const IAIWorldLocation*>(oldInitialLocation));
             }
         }
-        v5 = (uint64_t)((IAIWorldLocation *)a1)->Clone();
+        newInitialLocation = (uint64_t)((IAIWorldLocation *)a1)->Clone();
         self[0x21] = (uint8_t)0x1;
-        *(uint64_t *)(self + 8) = v5;
+        *(uint64_t *)(self + 8) = newInitialLocation;
     }
 }
 }   // namespace ns_BGSVisitProceduresInitActorLocation_SetInitialLocation
@@ -519,6 +525,12 @@ void BGSProcessContext_SetNodeFailed(UnkObject* self) {
 }
 
 // @f4 0x140717110  shared/ai/BGSProcessContext.cpp:149
+struct BGSVisitProceduresGetSandboxExecState
+{
+    char pad0[0x8];
+    uint64_t pResult; // +0x8
+};
+
 class DispatchInterface_16 {
 public:
     virtual void ReservedSlot0() = 0;
@@ -554,8 +566,7 @@ void BGSVisitProceduresGetSandboxExecState_Visit(uint64_t self, uint64_t apProce
     if (static_cast<uint8_t>(callResult1) == 0) {
         return;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value3;
+    reinterpret_cast<BGSVisitProceduresGetSandboxExecState*>(self)->pResult = *reinterpret_cast<const uint64_t*>(arContext + 0x8);
 }
 
 // @f4 0x140717160  bsmain/BSQueuedResourceCollection.h:216
@@ -658,13 +669,7 @@ bool BGSProcessContext_lambda_476cef33_helper_func_cdecl(ManagedObject* const& o
 
 // @f4 0x1407173a0
 namespace ns_BGSVisitProceduresCheckGuardWarnTarget_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IVisitProcedures_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSVisitProceduresCheckGuardWarnTarget_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -673,12 +678,7 @@ void* BGSVisitProceduresCheckGuardWarnTarget_scalar_deleting_dtor(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -687,22 +687,14 @@ void* BGSVisitProceduresCheckGuardWarnTarget_scalar_deleting_dtor(PolymorphicObj
 
 // @f4 0x1407173f0
 namespace ns_BGSVisitProceduresInitActorLocation_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSVisitProceduresInitActorLocation_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSVisitProceduresInitActorLocation_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSVisitProceduresInitActorLocation_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

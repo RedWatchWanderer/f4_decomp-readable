@@ -5,6 +5,7 @@
 #include <string.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
@@ -40,6 +41,7 @@
 #include "types/NiStream.h"
 #include "NiRefObject.h"
 #include "BSTScatterTable.h"
+#include "NiPointer.h"
 
 // @f4 0x141b94990  gamebryo/corelibs/nimain/NiObject.cpp:150
 namespace ns_NiObject_CreateClone {
@@ -910,34 +912,14 @@ ConstructedObject* DeepCopyStream_ctor(ConstructedObject* object)
 }   // namespace ns_DeepCopyStream_ctor
 
 // @f4 0x141b954b0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiObject_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<NiObject>& NiPointer<NiObject>::operator=(const NiPointer<NiObject>&);
+
 
 // @f4 0x141b95520
 namespace ns_NiPointer_NiObject_vector_deleting_dtor {
 // src: PC_PDB_2019 0x14282c700
 
-extern "C" char MemoryManager_Instance_cbuffer[];        // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence
-
-struct NiTexture
-{
-    void** vtbl;
-    volatile long m_uiRefCount;
-};
+class NiTexture;
 
 struct NiPointer
 {
@@ -954,9 +936,7 @@ public:
 
     static void FreeBlock(void* block)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(block, false);
+        ::MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -990,11 +970,6 @@ void* NiPointer_NiObject_vector_deleting_dtor(NiPointer* self, unsigned int flag
 
 // @f4 0x141b95610
 namespace ns_DeepCopyStream_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class DeepCopyStream;
 
 void NiStream_dtor(DeepCopyStream* object);  // DeepCopyStream's destructor
@@ -1005,10 +980,7 @@ void* ScalarDeletingDestructor(DeepCopyStream* object, unsigned int flags)
 {
     NiStream_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1018,10 +990,6 @@ void* ScalarDeletingDestructor(DeepCopyStream* object, unsigned int flags)
 namespace ns_NiObject_scalar_deleting_dtor {
 extern char NiRefObject_vftable;
 extern long NiRefObject_ms_uiObjects;
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
 class NiObject {
@@ -1036,10 +1004,7 @@ NiObject* NiObject::NiObject_scalar_deleting_dtor(int flags)
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
     return this;
 }
@@ -1064,11 +1029,6 @@ struct ArrayHeader {
     int field_04;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
-
 // Releases every reference held in a counted array of objects and frees the array block.
 void NiTNewInterface_NiPointer_NiObject_Deallocate(NiRefObject** items)
 {
@@ -1084,9 +1044,7 @@ void NiTNewInterface_NiPointer_NiObject_Deallocate(NiRefObject** items)
                     object->DeleteThis();
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, header, false);
+        operator delete[](header);
     }
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiObject_Deallocate
@@ -1149,9 +1107,9 @@ BSTScatterTableEntry_NiObject_ptr_NiObject_ptr* BSTScatterTableKernel::GetNewEnt
 {
     BSTScatterTableEntry_NiObject_ptr_NiObject_ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -1187,9 +1145,9 @@ BSTScatterTableEntry_NiObject_ptr_bool* BSTScatterTableKernel::GetNewEntry(BSTSc
 {
     BSTScatterTableEntry_NiObject_ptr_bool* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -1216,11 +1174,11 @@ struct DeepCopyStream {
 extern "C" bool DeepCopyStream_LoadHeader(DeepCopyStream* self)
 {
     void* obj = self->m_pkIstr;
-    uint32_t value;
+    uint32_t uiObjects;
     typedef uint64_t(__fastcall* LocalFn)(void*, uint32_t*, uint32_t);
-    uint64_t result = reinterpret_cast<NiBinaryStream*>(obj)->DoRead(&value, 4);
+    uint64_t result = reinterpret_cast<NiBinaryStream*>(obj)->DoRead(&uiObjects, 4);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(obj) + 8) += result;
-    NiTLargeArray_SetSize(self->field318, value);
+    NiTLargeArray_SetSize(self->field318, uiObjects);
     return true;
 }
 }   // namespace ns_DeepCopyStream_LoadHeader
@@ -1229,33 +1187,6 @@ extern "C" bool DeepCopyStream_LoadHeader(DeepCopyStream* self)
 namespace ns_BSTScatterTableBase_Rehash_NiObject_BSTScatterTableHeapAllocator_256 {
 struct BSTScatterTableDefaultKVStorage {};
 // Grows a heap-allocated scatter table to twice its size and moves every used entry into the new block.
-
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // src: PC_PDB_2019
 namespace BSCRC32 {
@@ -1289,9 +1220,9 @@ template <class Entry>
 struct BSTScatterTableHeapAllocator {
     Entry* Allocate(uint32_t count)
     {
-        return static_cast<Entry*>(MemoryManager::Instance().Allocate(count * sizeof(Entry), 0, false));
+        return static_cast<Entry*>(ourMalloc(count * sizeof(Entry)));
     }
-    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+    void Deallocate(Entry* block) { ourFree(block); }
 
     uint64_t unk00;
     Entry* entries;
@@ -1384,10 +1315,8 @@ template void BSTScatterTable<NiObject*, bool, BSTScatterTableDefaultKVStorage, 
 
 void DeepCopyStream_SaveHeader(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x32c);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x3a0);
-    uint32_t outputValue1 = value1;
-    reinterpret_cast<NiBinaryStream*>(value2)->Write(&outputValue1, 4);
+    uint32_t outputValue1 = *reinterpret_cast<const uint32_t*>(self + 0x32c);
+    reinterpret_cast<NiBinaryStream*>(*reinterpret_cast<const uint64_t*>(self + 0x3a0))->Write(&outputValue1, 4);
 }
 
 // @f4 0x141b95e70  bscore/BSTScatterTable.h:370

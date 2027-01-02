@@ -3354,11 +3354,23 @@ uint64_t Scaleform_GFx_ResourceLib_ResourceSlot_GetError(UnkObject* obj)
 }
 
 // @f4 0x142128870  Scaleform/gfx/GFx_Resource.cpp:515
+namespace Scaleform
+{
+namespace GFx
+{
+struct ResourceFileInfo
+{
+    char pad0[0x20];
+    uint64_t FileName; // +0x20
+};
+}
+}
+
 extern uint64_t Scaleform_String_BernsteinHashFunction(uint64_t, uint64_t, uint64_t);
 
 uint64_t Scaleform_GFx_ResourceFileInfo_GetHashCode(int64_t self)
 {
-  uint64_t *value2 = (uint64_t *)(*(uint64_t *)(self + 0x20) & 0xfffffffffffffffc);
+  uint64_t *value2 = (uint64_t *)(reinterpret_cast<Scaleform::GFx::ResourceFileInfo*>(self)->FileName & 0xfffffffffffffffc);
   uint64_t bernsteinHashFunction = Scaleform_String_BernsteinHashFunction((uint64_t)((int64_t)value2 + 0xc), *value2 & 0x7fffffffffffffff, (uint64_t)(0x1505));
   return bernsteinHashFunction ^ (int64_t)*(int *)(self + 0x10);
 }
@@ -3959,12 +3971,6 @@ public:
     static uint64_t __cdecl BernsteinHashFunction(const void* pdataIn, uint64_t size, uint64_t seed);
     static uint64_t __cdecl BernsteinHashFunctionCIS(const void* pdataIn, uint64_t size, uint64_t seed);
 
-    struct NoCaseHashFunctor {
-        __forceinline uint64_t operator()(const String& s) const {
-            StringDataDesc* d = s.GetData();
-            return String::BernsteinHashFunctionCIS(d->Data, d->Size & 0x7fffffffffffffffULL, 5381);
-        }
-    };
 };
 
 class StringLH : public String {};
@@ -4085,7 +4091,7 @@ private:
 };
 
 namespace GFx {
-class Resource {};
+class Resource;
 class ResourceLib {
 public:
     struct ResourcePtrHashFunc {

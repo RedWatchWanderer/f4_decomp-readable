@@ -3,6 +3,7 @@
 #include "types/TESObjectCELL.h"
 #include "NiAVObject.h"
 #include "types/BSTempEffectWeaponBlood.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1407392b0  shared/tempeffects/BSTempEffectWeaponBlood.cpp:133
 namespace ns_BSTempEffectWeaponBlood_SetBlood {
@@ -28,11 +29,7 @@ struct BSTempEffectWeaponBlood {
 
 // Sets the fade amount (clamped to 0..1).
 void BSTempEffectWeaponBlood::BSTempEffectWeaponBlood_SetBlood(float afStrength, bool abResetLifetime) {
-    if (afStrength > 1.0f) {
-        afStrength = 1.0f;
-    } else if (!(afStrength >= 0.0f)) {
-        afStrength = 0.0f;
-    }
+    BSClamp(afStrength, 0.0f, 1.0f);
     if (abResetLifetime || afStrength < fBloodAmount) {
         fBloodAmount = afStrength;
         BSShaderUtil_SetWeaponBloodAmount(spWeapon, afStrength);
@@ -88,18 +85,6 @@ struct NiObjectBase {
     unsigned int nRefCount;
     unsigned int nReserved;
 };
-
-struct BSTempEffect {
-    NiObjectBase base;
-    float fLifetime;          // 0x10
-    TESObjectCELL* pCell;              // 0x18
-    float fAge;               // 0x20
-    bool bInitialized;        // 0x24
-    unsigned char pad1[3];
-    unsigned int uiEffectID;  // 0x28
-    unsigned int pad2;        // 0x2c
-};
-
 
 // BSTempEffectWeaponBlood::Update  // src: PDB 1.10.155
 char BSTempEffectWeaponBlood_Update(BSTempEffectWeaponBlood* pThis, float afTimeDelta)

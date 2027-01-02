@@ -182,6 +182,7 @@ class ValueConstIterator;
 
 #endif // JSON_FORWARDS_H_INCLUDED
 #endif // if !defined(JSON_IS_AMALGAMATION)
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include <string>
 #include <vector>
 #include <exception>
@@ -713,14 +714,7 @@ private:
   Value& resolveReference(const char* key);
   Value& resolveReference(const char* key, const char* end);
 
-  struct CommentInfo {
-    CommentInfo();
-    ~CommentInfo();
-
-    void setComment(const char* text, size_t len);
-
-    char* comment_;
-  };
+  struct CommentInfo;
 
   // struct MemberNamesTransform
   //{
@@ -1826,6 +1820,7 @@ JSON_API std::ostream& operator<<(std::ostream&, const Value& root);
 #include <algorithm> // min()
 #include <iomanip>
 #include <float.h>
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x1414861a0
 template void std::allocator<Json::Reader::StructuredError>::construct<Json::Reader::StructuredError, Json::Reader::StructuredError>(Json::Reader::StructuredError*, Json::Reader::StructuredError&&);

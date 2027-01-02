@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nimain/NiSkinPartition in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -308,10 +309,10 @@ void NiSkinPartition_Partition_dtor(Partition* apArg1)
     }
     if (apArg1->spSegmentData != 0)
     {
-        BSGeometrySegmentData* value10 = apArg1->spSegmentData;
+        BSGeometrySegmentData* oldSegmentData = apArg1->spSegmentData;
         if (_InterlockedDecrement((long*)&apArg1->spSegmentData->m_uiRefCount) == 0)
         {
-            value10->DeleteThis();
+            oldSegmentData->DeleteThis();
         }
     }
 }
@@ -616,17 +617,11 @@ NiSkinPartition* NiSkinPartition_ctor(NiSkinPartition* apThis)
 
 // @f4 0x141bcba70  gamebryo/corelibs/nimain/NiSkinPartition.cpp:1129
 namespace ns_NiSkinPartition_dtor {
-extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;extern void* NiSkinPartition_vftable[];extern void* NiRefObject_vftable[];extern long NiRefObject_ms_uiObjects;struct Header{int count;int unknown;};struct Element{void* pRendererData;void* uiVertexDesc;void* spSegmentData;void* m_pusBones;void* m_pfWeights;void* m_pusVertexMap;void* m_pucBonePalette;void* m_pusTriList;void* m_pusStripLengths;void* field48;void* field50;void NiSkinPartition_Partition_dtor();};struct NiSkinPartition{void* vtable;void* field08;void* field10;Element* m_pkPartitions;void NiSkinPartition_dtor();};void NiSkinPartition::NiSkinPartition_dtor(){vtable=NiSkinPartition_vftable;Element* data=m_pkPartitions;if(data){Header* header=reinterpret_cast<Header*>(data)-1;int count=header->count;Element* end=data+count;for(--count;count>=0;--count)(--end)->NiSkinPartition_Partition_dtor();if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(header,false);}vtable=NiRefObject_vftable;_InterlockedDecrement(&NiRefObject_ms_uiObjects);}
+extern void* NiSkinPartition_vftable[];extern void* NiRefObject_vftable[];extern long NiRefObject_ms_uiObjects;struct Header{int count;int unknown;};struct Element{void* pRendererData;void* uiVertexDesc;void* spSegmentData;void* m_pusBones;void* m_pfWeights;void* m_pusVertexMap;void* m_pucBonePalette;void* m_pusTriList;void* m_pusStripLengths;void* field48;void* field50;void NiSkinPartition_Partition_dtor();};struct NiSkinPartition{void* vtable;void* field08;void* field10;Element* m_pkPartitions;void NiSkinPartition_dtor();};void NiSkinPartition::NiSkinPartition_dtor(){vtable=NiSkinPartition_vftable;Element* data=m_pkPartitions;if(data){Header* header=reinterpret_cast<Header*>(data)-1;int count=header->count;Element* end=data+count;for(--count;count>=0;--count)(--end)->NiSkinPartition_Partition_dtor();operator delete[](header);}vtable=NiRefObject_vftable;_InterlockedDecrement(&NiRefObject_ms_uiObjects);}
 }   // namespace ns_NiSkinPartition_dtor
 
 // @f4 0x141bcbb20  gamebryo/corelibs/nimain/NiSkinPartition.cpp:2067
 namespace ns_NiSkinPartition_ReplacePartitions {
-// The game's shared allocator state and scrap heap.  src: modding community
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-extern "C" void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern "C" void MemoryManager_Deallocate(void* manager, void* block, uint32_t flags);
 extern "C" void NiSkinPartition_Partition_dtor(void* element);
 
 // One element of the managed array; only its stride is known here.  src: 0x58-byte stride in the destructor loop
@@ -659,9 +654,7 @@ void NiSkinPartition::ReplacePartitions(Partition* pkPartitions, unsigned int ui
         while (--n >= 0) {
             NiSkinPartition_Partition_dtor(--end);
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
+        operator delete[](block);
     }
     m_uiPartitions = uiPartitions;
     m_pkPartitions = pkPartitions;
@@ -949,8 +942,8 @@ bool NiSkinPartition_BoneSet_ContainsVertex(BoneSet* sorted, VertexInteractions*
         uint64_t offset = b;
         do
         {
-            uint16_t key = *(uint16_t*)((char*)kVertex->m_pBase + offset);
-            if (!bsearch(&key, sorted->m_pBase, sorted->m_uiUsed, sizeof(uint16_t), NiSkinPartition_BoneSet_CompareBones))
+            uint16_t usBone = *(uint16_t*)((char*)kVertex->m_pBase + offset);
+            if (!bsearch(&usBone, sorted->m_pBase, sorted->m_uiUsed, sizeof(uint16_t), NiSkinPartition_BoneSet_CompareBones))
                 return false;
             ++b;
             offset += sizeof(Interaction);
@@ -1155,17 +1148,9 @@ void NiStreamSaveBinary<uint8_t>(NiStream& arStream, uint8_t* apValue, uint32_t 
 
 // @f4 0x141bcc4c0
 namespace ns_NiSkinPartition_Partition_vector_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 inline void ReleaseMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct Partition
@@ -1209,10 +1194,6 @@ void* Partition::NiSkinPartition_Partition_vector_deleting_dtor(unsigned deletio
 
 // @f4 0x141bcc5b0
 struct Object;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void NiSkinPartition_dtor(Object* object);
 void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
@@ -1223,9 +1204,7 @@ Object* NiSkinPartition_scalar_deleting_dtor(Object* object, uint32_t flags)
     NiSkinPartition_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1355,24 +1334,24 @@ extern "C" void NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc(
     if (uiNewSize == self->m_uiAlloced) {
         return;
     }
-    uint16_t* rdi;
+    uint16_t* pNewBase;
     uint32_t i;
     if (uiNewSize != 0) {
-        rdi = static_cast<uint16_t*>(NiMalloc_uint64(static_cast<uint64_t>(uiNewSize) * 2));
+        pNewBase = static_cast<uint16_t*>(NiMalloc_uint64(static_cast<uint64_t>(uiNewSize) * 2));
         i = 0;
         if (self->m_uiUsed > 0) {
             do {
                 uint32_t idx = i;
                 ++i;
-                rdi[idx] = self->m_pBase[idx];
+                pNewBase[idx] = self->m_pBase[idx];
             } while (i < self->m_uiUsed);
         }
     } else {
         i = 0;
-        rdi = nullptr;
+        pNewBase = nullptr;
     }
     NiFree_NiMemoryDefines(self->m_pBase);
-    self->m_pBase = rdi;
+    self->m_pBase = pNewBase;
     self->m_uiAlloced = uiNewSize;
 }
 }   // namespace ns_NiTSet_unsigned_short_NiTMallocInterface_unsigned_short_Realloc

@@ -20,6 +20,7 @@
 #include "shared/PipboyDataGroup.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0> class BSTEventSink;
@@ -308,13 +309,9 @@ struct PipboyDataGroup
     unsigned char PipboyDataMutex[0x28]; // +0x60
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char PipboyDataGroup_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" __declspec(dllimport) void* __stdcall DeleteCriticalSection(void*);
 void* BSTEventSource_PipboyValueChangedEvent_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* PipboyDataGroup_scalar_deleting_dtor(PipboyDataGroup* apArg1, int apArg2)
 {
@@ -323,11 +320,7 @@ void* PipboyDataGroup_scalar_deleting_dtor(PipboyDataGroup* apArg1, int apArg2)
     BSTEventSource_PipboyValueChangedEvent_dtor(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

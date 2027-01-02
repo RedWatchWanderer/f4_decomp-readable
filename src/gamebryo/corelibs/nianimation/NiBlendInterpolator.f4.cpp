@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiBlendInterpolator in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <float.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -32,10 +32,6 @@ struct NiStream {
     NiBinaryStream* m_pkIstr;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int*);
-
 void NiInterpolator_LoadBinary(NiInterpolator* object, NiStream& stream);
 
 struct InterpArrayItem {
@@ -47,11 +43,6 @@ struct InterpArrayItem {
     InterpArrayItem() : m_spInterpolator(0), m_fWeight(0), m_fNormalizedWeight(0),
         m_cPriority(0), m_fEaseSpinner(0), m_fUpdateTime(-FLT_MAX) {}
     ~InterpArrayItem();
-    static void* operator new[](size_t bytes) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(bytes, 0, false);
-    }
 };
 void NiBlendInterpolator_InterpArrayItem_LoadBinary(InterpArrayItem*, NiStream&);
 NiInterpolator* NiStream_ResolveLinkID(NiStream*);
@@ -93,23 +84,6 @@ void NiBlendInterpolator::LoadBinary(NiStream& kStream)
 
 // @f4 0x141c2a960  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:50
 namespace ns_NiBlendInterpolator_ctor_bool {
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-    void Deallocate(void* apMemory, bool abAligned);
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
-
 class NiInterpolator {
 public:
     virtual ~NiInterpolator();
@@ -152,8 +126,6 @@ public:
     public:
         InterpArrayItem() : m_spInterpolator(0), m_fWeight(0.0f), m_fNormalizedWeight(0.0f), m_cPriority(0),
             m_fEaseSpinner(0.0f), m_fUpdateTime(-3.402823466e+38f) {}
-        static void* operator new[](size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
-        static void operator delete[](void* p) { MemoryManager::GetSingleton().Deallocate(p, false); }
 
         NiPointer<NiInterpolator> m_spInterpolator;
         float m_fWeight;
@@ -205,15 +177,7 @@ namespace ns_NiBlendInterpolator_ReallocateArrays {
 class NiMemObject
 {
 public:
-    static void* operator new[](size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
-    static void operator delete[](void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 

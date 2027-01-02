@@ -311,16 +311,6 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arSmartPointer);
 };
 
-class BGSActionData {
-public:
-    virtual ~BGSActionData();
-    virtual void GetActorState();
-    virtual void GetActionQueue();
-    virtual void GetAnimationSequencer();
-    virtual BGSActionData* Clone() const;
-    virtual bool DoIt();
-};
-
 class TESActionData : public BGSActionData {};
 
 class RefrInteraction {
@@ -404,8 +394,8 @@ public:
             pObject->DecRefCount();
     }
     NiPointer& operator=(T* apObject) {
-        T* pOld = pObject;
-        if (pOld != apObject) {
+        if (pObject != apObject) {
+            T* pOld = pObject;
             if (apObject)
                 _InterlockedIncrement(&apObject->uiRefCount);
             pObject = apObject;
@@ -1411,17 +1401,17 @@ SyncQueueObj::SYNC_STATUS MountInteraction::SyncWithMount(const NiPointer<Actor>
 {
     SyncQueueObj::SYNC_STATUS eStatus = SyncQueueObj::SYNC_FAIL;
     if (arspActor && arspMount) {
-        NiAVObject* pMount3D = arspMount->Get3D();
-        NiAVObject* pActor3D = arspActor->Get3D();
-        if (!pMount3D || !pActor3D) {
+        NiAVObject* pmount3d = arspMount->Get3D();
+        NiAVObject* pactor3d = arspActor->Get3D();
+        if (!pmount3d || !pactor3d) {
             eStatus = SyncQueueObj::SYNC_WAIT;
         } else {
-            unsigned int uiGroup = arspMount->GetCollisionFilter().usGroup;
+            unsigned int uigroup = arspMount->GetCollisionFilter().usGroup;
             arspMount->pExtraList->SetInteraction(BSTSmartPointer<RefrInteraction>(this));
-            if (uiGroup)
-                bhkUtilFunctions::SetLayerAndGroup(pActor3D, L_BIPED_NO_CC, uiGroup);
-            NiAVObject* pSaddle = BSUtilities::GetObjectByName(pMount3D, FixedStrings_strHorseSaddleNode, true, true);
-            if (pSaddle && TESObjectREFRSync::Add(arspActor, arspMount, pSaddle, NiTransform_IDENTITY, false))
+            if (uigroup)
+                bhkUtilFunctions::SetLayerAndGroup(pactor3d, L_BIPED_NO_CC, uigroup);
+            NiAVObject* pmountSaddle = BSUtilities::GetObjectByName(pmount3d, FixedStrings_strHorseSaddleNode, true, true);
+            if (pmountSaddle && TESObjectREFRSync::Add(arspActor, arspMount, pmountSaddle, NiTransform_IDENTITY, false))
                 eStatus = CopyGraphs(arspActor, arspMount);
         }
     }
@@ -1448,10 +1438,6 @@ namespace ns_MountInteraction_EndMountState {
 // Only the members this function needs. Base lists and offsets are from the PC_PDB_2019 layouts
 // (TESObjectREFR, Actor, NiAVObject, MountInteraction); member names marked "guess" are reasoned.
 
-struct __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-};
-
 template <class T>
 class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
@@ -1476,37 +1462,12 @@ class BSPointerHandle : public Handle
 {
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;   // +08
-};
-
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
-
-
-
 class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
 class TESBoundObject;
-
-struct OBJ_REFR
-{
-    NiPoint3A Angle;                    // +00 guess
-    NiPoint3A Location;                 // +10 guess
-    TESBoundObject* pObjectReference;   // +20 guess
-};
 
 class LOADED_REF_DATA;
 class BGSInventoryList;

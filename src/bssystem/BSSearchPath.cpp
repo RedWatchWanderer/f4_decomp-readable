@@ -1,7 +1,7 @@
 // Functions of bssystem/BSSearchPath in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <winsock2.h>
 #include <ws2tcpip.h>
 #include <stdint.h>
@@ -38,8 +38,6 @@ bool BSSearchPath_Access(const BSSearchPath*)
 
 // @f4 0x141b672a0  bssystem/BSSearchPath.cpp:72
 namespace ns_BSSearchPath_GetBSSearchPath {
-struct MemoryManager;
-
 struct NiSearchPath
 {
     const void* vtable;
@@ -48,20 +46,14 @@ struct NiSearchPath
     char m_acReferencePath[260];
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* BSSearchPath_vftable;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 NiSearchPath* NiSearchPath_ctor(NiSearchPath* path);
 
 NiSearchPath* BSSearchPath_GetBSSearchPath()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     NiSearchPath* path = static_cast<NiSearchPath*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiSearchPath), 0, false));
+        operator new(sizeof(NiSearchPath)));
     if (path)
     {
         NiSearchPath_ctor(path);
@@ -87,10 +79,6 @@ ConstructedObject* BSSearchPath_ctor(ConstructedObject* object)
 }
 
 // @f4 0x141b67350
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class BSSearchPath;
 
@@ -102,10 +90,7 @@ void* ScalarDeletingDestructor(BSSearchPath* object, unsigned int flags)
 {
     NiSearchPath_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

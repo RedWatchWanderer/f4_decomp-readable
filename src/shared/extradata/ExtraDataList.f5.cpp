@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/ExtraDataList.h"
 #include "enums/EXTRA_DATA_TYPE.h"
 
@@ -52,7 +53,6 @@ public:
         Data_fVolumetricLightIntensity = ExtraLightDataStruct_fDefaultVolumetricLightIntensity;
     }
     virtual ~ExtraLightData() throw();
-    static void* operator new(size_t size) throw() { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     __forceinline bool IsDefault() const throw()
     {
@@ -247,29 +247,8 @@ struct MemoryContextTracker {
 
 class BSExtraData;
 
-class MemoryManager {
-    friend class BSExtraData;
-
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
-// The memory manager's storage and its initialisation fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-
 class BSExtraData {
 public:
-    static void* operator new(size_t auiSize)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     BSExtraData() : pNext(0), usFlags(0), cEtype(0) {}
@@ -345,11 +324,6 @@ public:
         : BSExtraData(0x94)
         , fWeight(1.0f)
     {
-    }
-
-    void* operator new(size_t aSize)
-    {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
     }
 
     virtual ~ExtraHeadTrackingWeight();

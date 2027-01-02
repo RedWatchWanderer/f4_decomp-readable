@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "types/BSRenderPass.h"
 #include "enums/BATCHRENDERER_CREATION_MODE.h"
@@ -302,9 +302,6 @@ namespace ns_BSBatchRenderer_GeometryGroup_RegisterPass {
 // src: PC_PDB_2019 0x1428805c0
 
 extern "C" __declspec(thread) int etMemContextS;
-extern "C" char MemoryManager_Instance_cbuffer[];          // the memory manager's storage
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation state
-extern "C" void MemoryManager_UpdateInitState(char* apManager, unsigned int* apState);   // MemoryManager::UpdateInitState
 
 struct MemoryContextScope
 {
@@ -325,12 +322,6 @@ public:
     explicit BSBatchRenderer(unsigned int auiInitialSize);
     void RegisterPassGeometryGroup(BSRenderPass* apPass, GEOMETRY_GROUP_ENUM aeGroup, bool abAppendPass);
 
-    void* operator new(size_t auiSize)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(auiSize, 0, false);
-    }
     void operator delete(void* apMem);
 
     class GeometryGroup;

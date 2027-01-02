@@ -5,7 +5,7 @@
 #include "Actor.h"
 #include "AIProcess.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "types/BSNavmeshInfo.h"
@@ -87,8 +87,6 @@ class BSPathingLockData : public BSIntrusiveRefCount
 {
 public:
     virtual ~BSPathingLockData();
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 class PathingLockData : public BSPathingLockData
 {
@@ -101,8 +99,6 @@ class IMovementParameters : public BSIntrusiveRefCount
 {
 public:
     virtual ~IMovementParameters();
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 class MovementParameters : public IMovementParameters
 {

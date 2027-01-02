@@ -7,7 +7,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <new>
@@ -28,6 +28,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class Event> class BSTValueRequestEvent;
@@ -790,12 +791,6 @@ void LocalEventSource::BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_dt
 
 // @f4 0x140a2f870
 namespace ns_BSTEventSink_ExperienceMeterDisplayEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class ExperienceMeterDisplayEvent;
 
 // src: RTTI (BSTEventSink<ExperienceMeterDisplayEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -813,9 +808,7 @@ void* BSTEventSink<ExperienceMeterDisplayEvent>::BSTEventSink_ExperienceMeterDis
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -823,12 +816,6 @@ void* BSTEventSink<ExperienceMeterDisplayEvent>::BSTEventSink_ExperienceMeterDis
 
 // @f4 0x140a2f8c0
 namespace ns_BSTValueEventSink_ExperienceMeterDisplayEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
 class BSTEventSink {
@@ -878,10 +865,7 @@ BSTValueEventSink<ExperienceMeterDisplayEvent>* BSTValueEventSink_ExperienceMete
 {
     sink->BSTValueEventSink<ExperienceMeterDisplayEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -891,12 +875,6 @@ BSTValueEventSink<ExperienceMeterDisplayEvent>* BSTValueEventSink_ExperienceMete
 namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_ExperienceMeterDisplayEvent {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent;
@@ -920,11 +898,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExperienceMeterDisplayEvent = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -933,13 +907,9 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
 // @f4 0x140a2f9c0
 namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ExperienceMeterDisplayEvent {
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent;
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
 
 void BSTEventSource_ExperienceMeterDisplayEvent_dtor(void* registration);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Deleting destructor: tears down the registration, clears the global
 // instance pointer and frees the object when bit 0 of flags is set.
@@ -949,10 +919,7 @@ void* BSTGlobalEvent_EventSource_scalar_deleting_dtor_ExperienceMeterDisplayEven
     object->vtable = &BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent = 0;
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -961,21 +928,13 @@ void* BSTGlobalEvent_EventSource_scalar_deleting_dtor_ExperienceMeterDisplayEven
 // @f4 0x140a2fa30
 namespace ns_HUDExperienceMeter_scalar_deleting_dtor {
 void HUDExperienceMeter_dtor(void* object);
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 
 // Original: HUDExperienceMeter::scalar deleting destructor. src: reasoned name (scalar deleting destructor: runs the destructor, then returns the block to the pool)
 void* PooledObject_DeletingDestructor(void* object, unsigned int flags)
 {
     HUDExperienceMeter_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1398,7 +1357,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -1406,10 +1364,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent >::
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_ExperienceMeterDisplayEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<ExperienceMeterDisplayEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ExperienceMeterDisplayEvent_ProcessEvent

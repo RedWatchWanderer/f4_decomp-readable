@@ -24,6 +24,8 @@
 #include "types/NiProperty.h"
 #include "types/TESModel.h"
 #include "types/NiShadeProperty.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1404b18c0  shared/tesforms/gameplay/BGSMaterialObject.cpp:68
 namespace ns_BGSMaterialObject_Load {
@@ -175,24 +177,14 @@ public:
     static void GlobalFree(void* apMemory);
 };
 
-// The memory manager and its init state.  src: f4decomp_symbols.json
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 inline void* MemoryManager::GlobalAllocate(size_t auiSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(auiSize, 0, false);
+    return operator new[](auiSize);
 }
 
 inline void MemoryManager::GlobalFree(void* apMemory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(apMemory, false);
+    operator delete[](apMemory);
 }
 
 namespace BGSMod {

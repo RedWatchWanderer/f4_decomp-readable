@@ -22,6 +22,7 @@
 #include "types/BSPathingStreamWrite.h"
 #include "layout/BSTArray_BSPathingGoal.h"
 #include "BSTArray.inl"
+#include "NewOverloads.h"
 
 // @f4 0x140793d20  shared/pathfinding/searches/PathingRequestFlyHover.cpp:33
 namespace ns_PathingRequestFlyHover_ctor_2 {
@@ -790,13 +791,7 @@ BSPathingGoal* BSPathingGoal_operator_assign(BSPathingGoal* apThis, Arg1* arGoal
 
 // @f4 0x140794730
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PathingRequestFlyHover {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingRequest_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestFlyHover(PolymorphicObject* object, uint32_t flags)
@@ -805,12 +800,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestFlyHover(Polymorphi
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -819,13 +809,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestFlyHover(Polymorphi
 
 // @f4 0x140794780
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PathingRequestFlyHover {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingRequest_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestFlyHover(PolymorphicObject* object, uint32_t flags)
@@ -834,12 +818,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestFlyHover(Polymorphi
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -848,13 +827,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestFlyHover(Polymorphi
 
 // @f4 0x1407947d0
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestFlyHover {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingRequest_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestFlyHover(PolymorphicObject* object, uint32_t flags)
@@ -863,12 +836,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -885,12 +853,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<PathingRequestFlyHover, BSPathingRequest>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -898,20 +860,13 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestFlyHover_BSPathin
 {
     object->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
 
 // @f4 0x140794870
 namespace ns_BSPathingGoal_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPathingLocation_dtor(void*);
 
 void* BSPathingGoal_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -919,11 +874,7 @@ void* BSPathingGoal_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathingLocation_dtor((char*)apArg1 + 0x10);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -931,12 +882,6 @@ void* BSPathingGoal_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1407948d0
 namespace ns_PathingRequestFlyHover_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 class Member_BSTArray_BSPathingGoal_BSTArrayHeapAllocator_dtor
 {
 public:
@@ -956,12 +901,6 @@ public:
 class Owner : public Base_PathingRequest_dtor
 {
 public:
-    static void operator delete(void* memory)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
-    }
 
     void* PathingRequestFlyHover_scalar_deleting_dtor(uint32_t flags);
 

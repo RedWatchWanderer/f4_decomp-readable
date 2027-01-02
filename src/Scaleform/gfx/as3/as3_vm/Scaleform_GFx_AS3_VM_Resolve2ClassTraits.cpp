@@ -386,17 +386,7 @@ struct TypeInfo
     const TypeInfo** Implements;
 };
 
-struct ThunkInfo
-{
-    void* Method;
-    const TypeInfo** ArgType;
-    const char* Name;
-    const char* NamespaceName;
-    const TypeInfo* GetResultType() const
-    {
-        return ArgType[0];
-    }
-};
+struct ThunkInfo;
 
 } } } // namespace Scaleform::GFx::AS3 (reopened below)
 

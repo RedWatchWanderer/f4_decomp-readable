@@ -4,7 +4,7 @@
 #include <new>
 #include "NiPoint3.h"
 #include <stdio.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14025e360  shared/nvflex/Debris.cpp:502
 namespace ns_NVFlex_InitDebris {
@@ -116,18 +116,9 @@ public:
   NiPoint3 m_kLocal_m_Translate;
 };
 struct FlexExtAsset;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
-static inline MemoryManager *GetMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
 static inline char *AllocatePath(size_t bytes) {
   return static_cast<char *>(
-      MemoryManager_Allocate(GetMemoryManager(), bytes, 0, false));
+      operator new[](bytes));
 }
 struct ModelEntry {
   char entryState[0x20];
@@ -205,8 +196,7 @@ DebrisTemplate *LoadDebris(const char *path, float scale,
     mesh->m_kLocal_m_Translate.y = 0;
     mesh->m_kLocal_m_Translate.z = 0;
     mesh->m_kLocal_m_Rotate = NiMatrix3_IDENTITY;
-    DebrisTemplate *debris = new (MemoryManager_Allocate(
-        GetMemoryManager(), sizeof(DebrisTemplate), 0, false)) DebrisTemplate;
+    DebrisTemplate *debris = new DebrisTemplate;
     debris->asset = asset;
     debris->scale = scale;
     debris->path = AllocatePath(strlen(path) + 1);

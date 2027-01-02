@@ -211,12 +211,8 @@ template<class T, int PageSize, class Allocator> class ListAllocBase
 {
 public:
 private:
-  struct PageType
-  {
-  };
-  struct NodeType
-  {
-  };
+  struct PageType;
+  struct NodeType;
 protected:
 public:
 private:
@@ -263,6 +259,7 @@ public:
     UByte   Blue;
     UByte   Green;
     UByte   Red;
+    UByte   Alpha;
   };
   union
   {
@@ -276,7 +273,7 @@ public:
   inline void            GetRGBAFloat (float *pr, float *pg, float *pb, float *pa) const;
   inline void            GetRGBAFloat (float *prgba) const;
   inline void            GetAlphaFloat(float *pa) const;
-  inline UByte           GetAlpha() const        ;
+  inline UByte           GetAlpha() const        { return Channels.Alpha; }
   inline UByte           GetRed  () const        { return Channels.Red;  }
   inline UByte           GetGreen() const        { return Channels.Green; }
   inline UByte           GetBlue () const        { return Channels.Blue; }
@@ -356,9 +353,7 @@ template<class C, int ItemsPerPage>
 class PagedItemBuffer
 {
 public:
-  struct Page
-  {
-  };
+  struct Page;
 private:
   Page*   pPages;
   Page*   pLast;
@@ -495,10 +490,7 @@ private:
 typedef Matrix4x4<float>    Matrix4F;
 }}
 namespace Scaleform { namespace Render {
-class Cxform
-{
-public:
-};
+class Cxform;
 }}
 namespace Scaleform { namespace Render {
 namespace MatrixPoolImpl {
@@ -509,10 +501,7 @@ namespace MatrixPoolImpl {
 namespace Scaleform { namespace Render {
 class TextureManager;
 class HAL;
-class ThreadCommandQueue
-{
-public:
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform { namespace Render {
 typedef Size<UInt32> ImageSize;
@@ -1262,6 +1251,7 @@ struct UniformVar
   short         ShadowOffset;
   unsigned char ElementSize;
   short         Size;
+  unsigned char ElementCount;
   unsigned char BatchSize;
 };
 struct BatchVar
@@ -1298,8 +1288,8 @@ struct ShaderDesc
     ST_TexTGTexTGEAlpha = 545,
     ST_TexTGVertex = 1025,
     ST_TexTGVertexEAlpha = 1057,
-    ST_Vertex = 65537,
-    ST_VertexEAlpha = 65569,
+    ST_Vertex = 32769,
+    ST_VertexEAlpha = 32801,
     ST_Solid = 131072,
     ST_Text = 133120,
     ST_TexUV = 135168

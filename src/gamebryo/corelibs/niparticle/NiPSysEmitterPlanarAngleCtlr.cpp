@@ -4,6 +4,7 @@
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c71130  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleCtlr.cpp:61
 namespace ns_NiPSysEmitterPlanarAngleCtlr_CreateClone {
@@ -12,13 +13,9 @@ namespace ns_NiPSysEmitterPlanarAngleCtlr_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 void NiPSysModifierFloatCtlr_ctor(void* self);
 void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysEmitterPlanarAngleCtlr_vftable;  // NiPSysEmitterPlanarAngleCtlr vtable
 
 
@@ -38,9 +35,7 @@ struct NiPSysEmitterPlanarAngleCtlr
 NiObject* NiPSysEmitterPlanarAngleCtlr_CreateClone(NiPSysEmitterPlanarAngleCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysEmitterPlanarAngleCtlr_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysEmitterPlanarAngleCtlr), 0, false);
+	void* memory = operator new(sizeof(NiPSysEmitterPlanarAngleCtlr));
 	NiPSysEmitterPlanarAngleCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -87,28 +82,28 @@ void NiPSysEmitterPlanarAngleCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c71250  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleCtlr.cpp:96
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysEmitterPlanarAngleCtlr_IsEqual(void)
+bool NiPSysEmitterPlanarAngleCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c71310  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleCtlr.cpp:25
 namespace ns_NiPSysEmitterPlanarAngleCtlr_ctor_char {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPSysEmitterPlanarAngleCtlr.  src: RTTI
 extern const void* const NiPSysEmitterPlanarAngleCtlr_vftable[];
 
-struct CombatInventoryItem {
+struct NiPSysEmitterPlanarAngleCtlr {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysEmitterPlanarAngleCtlr_ctor_char(const char* pcModifierName);
+    NiPSysEmitterPlanarAngleCtlr* NiPSysEmitterPlanarAngleCtlr_ctor_char(const char* pcModifierName);
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item, const char*);
+void NiPSysModifierFloatCtlr_ctor_char(NiPSysEmitterPlanarAngleCtlr* self, const char*);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysEmitterPlanarAngleCtlr_ctor_char(const char* pcModifierName)
+// src: RTTI - NiPSysEmitterPlanarAngleCtlr constructor.
+NiPSysEmitterPlanarAngleCtlr* NiPSysEmitterPlanarAngleCtlr::NiPSysEmitterPlanarAngleCtlr_ctor_char(const char* pcModifierName)
 {
     NiPSysModifierFloatCtlr_ctor_char(this, pcModifierName);
     vftable = NiPSysEmitterPlanarAngleCtlr_vftable;
@@ -118,19 +113,19 @@ CombatInventoryItem* CombatInventoryItem::NiPSysEmitterPlanarAngleCtlr_ctor_char
 
 // @f4 0x141c71340  gamebryo/corelibs/niparticle/NiPSysEmitterPlanarAngleCtlr.cpp:29
 namespace ns_NiPSysEmitterPlanarAngleCtlr_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPSysEmitterPlanarAngleCtlr.  src: RTTI
 extern const void* const NiPSysEmitterPlanarAngleCtlr_vftable[];
 
-struct CombatInventoryItem {
+struct NiPSysEmitterPlanarAngleCtlr {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysEmitterPlanarAngleCtlr_ctor();
+    NiPSysEmitterPlanarAngleCtlr* NiPSysEmitterPlanarAngleCtlr_ctor();
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor(CombatInventoryItem* item);
+void NiPSysModifierFloatCtlr_ctor(NiPSysEmitterPlanarAngleCtlr* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysEmitterPlanarAngleCtlr_ctor()
+// src: RTTI - NiPSysEmitterPlanarAngleCtlr constructor.
+NiPSysEmitterPlanarAngleCtlr* NiPSysEmitterPlanarAngleCtlr::NiPSysEmitterPlanarAngleCtlr_ctor()
 {
     NiPSysModifierFloatCtlr_ctor(this);
     vftable = NiPSysEmitterPlanarAngleCtlr_vftable;
@@ -272,10 +267,6 @@ void NiPSysEmitterPlanarAngleCtlr_dtor(void)
 }
 
 // @f4 0x141c71450
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifierCtlr_dtor(void*, int);
 
 void* NiPSysEmitterPlanarAngleCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -283,11 +274,7 @@ void* NiPSysEmitterPlanarAngleCtlr_scalar_deleting_dtor(void* apArg1, int apArg2
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

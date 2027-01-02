@@ -17,6 +17,8 @@
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14144d420  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -633,12 +635,7 @@ struct ParameterList {
   unsigned short totalCount;
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int etMemContextS;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *) throw();
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, size_t, bool) throw();
 
 namespace BSScript {
 struct StaticFunctionTag;
@@ -669,9 +666,7 @@ struct NativeFunctionBase {
   const char *sDocString;
   NativeFunctionBase() {}
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
   static void operator delete(void *);
   NativeFunctionBase(const char *name, const char *object, bool isStatic,
@@ -970,10 +965,6 @@ BGSSoundDescriptorFormLatentNativeFunction1::BGSSoundDescriptorFormLatentNativeF
 
 // @f4 0x14144e280
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundDescriptorForm_TESObjectREFR {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundDescriptorForm_TESObjectREFR(void* apArg1, int apArg2)
@@ -981,21 +972,13 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundDescriptorForm_TESOb
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 }   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundDescriptorForm_TESObjectREFR
 
 // @f4 0x14144e2e0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundDescriptorForm_bool(void* apArg1, int apArg2)
@@ -1003,23 +986,13 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundDescriptorForm_bool(
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 
 // @f4 0x14144e340
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_BGSBGSSoundDescriptorFormBindings {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct NativeFunction;
 void BSScript_NF_util_NativeFunctionBase_dtor(NativeFunction* function);
 
@@ -1033,9 +1006,7 @@ NativeFunction* NativeFunction::BSScript_NativeFunction2_scalar_deleting_dtor_BG
     BSScript_NF_util_NativeFunctionBase_dtor(this);
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1043,10 +1014,6 @@ NativeFunction* NativeFunction::BSScript_NativeFunction2_scalar_deleting_dtor_BG
 
 // @f4 0x14144e3a0
 namespace ns_BSScript_NativeLatentFunction1_scalar_deleting_dtor_BGSSoundDescriptorForm {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeLatentFunction1_scalar_deleting_dtor_BGSSoundDescriptorForm(void* apArg1, int apArg2)
@@ -1054,11 +1021,7 @@ void* BSScript_NativeLatentFunction1_scalar_deleting_dtor_BGSSoundDescriptorForm
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

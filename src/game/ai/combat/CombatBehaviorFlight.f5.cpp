@@ -29,6 +29,8 @@
 #include "types/BSNavmeshInfo.h"
 #include "types/CombatPath.h"
 #include "NiPoint3.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14114f0c0  game/ai/combat/CombatBehaviorFlight.cpp:251
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -85,16 +87,6 @@ private:
     NiPointer(const NiPointer&);
 };
 
-
-// src: PC_PDB_2019 NiPoint3A  (gamebryo/corelibs/nimain/nipoint3.h)
-// The sixteen byte aligned point.
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-public:
-    NiPoint3A() { }
-    NiPoint3A(float afX, float afY, float afZ) : NiPoint3(afX, afY, afZ) { }
-    ~NiPoint3A() { }
-};
 
 // The invalid point every pathing goal starts out aimed at, and the one a face target that only
 // names an angle carries.
@@ -427,31 +419,6 @@ __forceinline void BSTArray<BSPathingGoal, BSScrapArrayAllocator>::DestroyItems(
         } while (--uiLeft);
     }
 }
-
-// src: PC_PDB_2019 MemoryManager  (bsmain/memorymanager.h)
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAlignmentRequired);
-
-    static MemoryManager& GetSingleton();
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apuiInitState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Instance_cbuffer;
-}
-
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
 class CombatObject : public NiRefObject
@@ -787,8 +754,7 @@ void CombatBehaviorHover::Enter()
         spPath = CombatPathUtilities::CreateHoverPath(attacker, destinationArray, 5);
         spPath->Start();
 
-        void* const pStorage = MemoryManager::GetSingleton().Allocate(
-            sizeof(CombatTrackTargetAimController), 0, false);
+        void* const pStorage = operator new(sizeof(CombatTrackTargetAimController));
 
         CombatTrackTargetAimController* pAimController;
         if (pStorage != 0)

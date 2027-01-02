@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x1404e31f0
 // Shared/TESForms/Gameplay/TESScript.cpp
@@ -21,21 +22,6 @@ public:
                                  BSSimpleList<ScriptVariable*>* pCopyToList,
                                  Script* apUnused);
 };
-
-extern "C"
-{
-    void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apInitState);
-    void* MemoryManager_Allocate(char* apBuffer, unsigned long long auiSize, unsigned int auiAlign, bool abUnknown);
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-}
-
-inline void* operator new(size_t auiSize)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, auiSize, 0, false);
-}
 
 // Allocates one list node holding the copied variable, or returns null.
 inline BSSimpleList<ScriptVariable*>* NewListNode(ScriptVariable* apCopy)

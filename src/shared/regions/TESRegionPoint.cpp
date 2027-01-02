@@ -3,7 +3,7 @@
 #include "TESForm.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 
 // @f4 0x140296780  shared/regions/TESRegionPoint.cpp:21
@@ -24,9 +24,15 @@ Record* ClearRecordFields(Record* record)
 // @f4 0x140296790  shared/regions/TESRegionPoint.cpp:30
 namespace ns_TESRegionPoint_ctor_2 {
 // src: REASONED copies the observed fields in order.
+struct TESRegionPoint
+{
+    uint32_t Point_x; // +0x0
+    uint32_t Point_y; // +0x4
+};
+
 uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* aRP) {
-    dest[0] = aRP[0];
-    dest[1] = aRP[1];
+    reinterpret_cast<TESRegionPoint*>(dest)->Point_x = aRP[0];
+    reinterpret_cast<TESRegionPoint*>(dest)->Point_y = aRP[1];
     return dest;
 }
 }   // namespace ns_TESRegionPoint_ctor_2
@@ -51,9 +57,15 @@ Object& Object::TESRegionPoint_ctor_NiPoint2(const Object& aNP2)
 // @f4 0x1402967c0  shared/regions/TESRegionPoint.cpp:47
 namespace ns_TESRegionPoint_ctor_NiPoint3 {
 // src: REASONED copies the observed fields in order.
+struct TESRegionPoint
+{
+    uint32_t Point_x; // +0x0
+    uint32_t Point_y; // +0x4
+};
+
 uint32_t* CopyDword0To0And4To4(uint32_t* dest, const uint32_t* aNP3) {
-    dest[0] = aNP3[0];
-    dest[1] = aNP3[1];
+    reinterpret_cast<TESRegionPoint*>(dest)->Point_x = aNP3[0];
+    reinterpret_cast<TESRegionPoint*>(dest)->Point_y = aNP3[1];
     return dest;
 }
 }   // namespace ns_TESRegionPoint_ctor_NiPoint3
@@ -311,14 +323,9 @@ bool TESRegionPoint_operator_ne_NiPoint3(V2* a, V2* aNP3)
 }   // namespace ns_TESRegionPoint_operator_ne_NiPoint3
 
 // @f4 0x140296ab0  shared/regions/TESRegionPoint.cpp:183
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
 
 static inline void* HeapAllocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct IdPair {
@@ -349,9 +356,9 @@ float TESRegionPoint::GetDistanceSquared(const TESRegionPoint* apOther) const
 {
     if (!apOther)
         return -1.0f;
-    float dx = Point_x - apOther->Point_x;
+    float fxDiff = Point_x - apOther->Point_x;
     float fyDiff = Point_y - apOther->Point_y;
-    return fyDiff * fyDiff + dx * dx;
+    return fyDiff * fyDiff + fxDiff * fxDiff;
 }
 
 // @f4 0x140296c10  shared/regions/TESRegionPoint.cpp:260

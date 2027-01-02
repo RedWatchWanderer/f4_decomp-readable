@@ -11,6 +11,7 @@
 #include "shared/ValueChainNode.h"
 #include "BaseFormComponent.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "types/TESFaction.h"
 #include "types/GROUP_REACTION.h"
@@ -134,17 +135,10 @@ namespace ns_TESReactionForm_CopyComponent {
 
 
 extern __declspec(thread) int32_t etMemContextS;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 inline void* AllocateReactionMemory(size_t bytes)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+    return operator new(bytes);
 }
 
 struct BSSimpleList_GROUP_REACTION_ptr
@@ -338,7 +332,7 @@ struct TESReactionForm
 // the object that has it. Returns 0 when nothing qualifies.
 int32_t TESReactionForm::TESReactionForm_GetLowestReaction(void** retForm, bool (*apfnFilter)(void* object, void* aiFilterData), void* aiFilterData)
 {
-    int32_t best = 0x7FFFFFFF;
+    int32_t retVal = 0x7FFFFFFF;
     for (BSSimpleList_GROUP_REACTION_ptr* pList = &m_reactionList; pList; pList = pList->m_pkNext)
     {
         GROUP_REACTION* fr = pList->m_item;
@@ -346,17 +340,17 @@ int32_t TESReactionForm::TESReactionForm_GetLowestReaction(void** retForm, bool 
             break;
         if (!apfnFilter || apfnFilter(fr->pForm, aiFilterData))
         {
-            if (fr->iReaction < best)
+            if (fr->iReaction < retVal)
             {
-                best = fr->iReaction;
+                retVal = fr->iReaction;
                 if (retForm)
                     *retForm = fr->pForm;
             }
         }
     }
-    if (best == 0x7FFFFFFF)
+    if (retVal == 0x7FFFFFFF)
         return 0;
-    return best;
+    return retVal;
 }
 }   // namespace ns_TESReactionForm_GetLowestReaction
 
@@ -855,9 +849,7 @@ void BSSimpleList_GROUP_REACTION_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_GROUP_REACTION_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -866,10 +858,6 @@ void BSSimpleList_GROUP_REACTION_dtor(ListNode* list)
 
 // @f4 0x140166190
 namespace ns_BSSimpleList_GROUP_REACTION_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 extern void BSSimpleList_GROUP_REACTION_RemoveAll(void*, int, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
@@ -884,10 +872,7 @@ Cls* Cls::BSSimpleList_GROUP_REACTION_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_GROUP_REACTION_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
     return this;
 }
@@ -898,12 +883,6 @@ namespace ns_TESReactionForm_scalar_deleting_dtor {
 // TESReactionForm_scalar_deleting_dtor: TESReactionForm, virtual function slot 0 (the deleting destructor). Clears
 // the reactions, destroys the reaction list, unwinds to BaseFormComponent, then returns the
 // object to its pool when bit 0 of a_flags asks for it.
-
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
 struct ReactionList;
 
@@ -945,10 +924,7 @@ TESReactionForm* TESReactionForm::TESReactionForm_scalar_deleting_dtor(unsigned 
 {
     this->TESReactionForm::~TESReactionForm();
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
     return this;
 }
@@ -956,12 +932,6 @@ TESReactionForm* TESReactionForm::TESReactionForm_scalar_deleting_dtor(unsigned 
 
 // @f4 0x140166270  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_GROUP_REACTION_AddHead {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
 void BSSimpleList_GROUP_REACTION_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
                    void* apArg)
@@ -978,10 +948,7 @@ void BSSimpleList_GROUP_REACTION_AddHead(ValueChainNode* head, void** item, Valu
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -993,18 +960,10 @@ void BSSimpleList_GROUP_REACTION_AddHead(ValueChainNode* head, void** item, Valu
 // @f4 0x140166310  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_GROUP_REACTION_AddTail {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 // Allocates from the game heap, setting the heap up first if needed.
 inline void* GameHeapAlloc(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return operator new(size);
 }
 
 // Singly linked list whose head node is stored inline (BSSimpleList).
@@ -1121,18 +1080,10 @@ void BSSimpleList_GROUP_REACTION_Remove(BSSimpleList_GROUP_REACTION_ptr* list, v
 // @f4 0x140166560  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_GROUP_REACTION_RemoveAll {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    operator delete(memory);
 }
 
 // Singly linked list node; the list head is a node too.
@@ -1190,11 +1141,6 @@ struct NodePool;
 typedef void (*NodeCallback)(BSSimpleList_GROUP_REACTION_ptr* node, void* context);
 
 void BSSimpleList_GROUP_REACTION_RemoveAll(BSSimpleList_GROUP_REACTION_ptr* node, int arg1, int arg2);
-void MemoryManager_UpdateInitState(NodePool* pool, int* initState);
-void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
-
-extern NodePool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_GROUP_REACTION_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
@@ -1212,9 +1158,7 @@ void BSSimpleList_GROUP_REACTION_RemoveHead(ItemList* list, NodeCallback apDeall
         else
         {
             BSSimpleList_GROUP_REACTION_RemoveAll(pkNext, 0, 0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
+            operator delete(pkNext);
         }
     }
     else

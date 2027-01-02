@@ -3,7 +3,7 @@
 #include <DirectXMath.h>
 #include <math.h>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "types/BSShaderMaterial.h"
@@ -749,11 +749,6 @@ bool BSEffectShader_lambda_ec22a14b_helper_func_cdecl(void* aHandle)
 
 // @f4 0x142888c20
 namespace ns_BSEffectShader_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // BSEffectShader (src: RTTI)
 struct BSEffectShader {
     const void* const* vtable;
@@ -776,9 +771,7 @@ BSEffectShader* BSEffectShader_ScalarDeletingDestructor(BSEffectShader* object, 
     BSEffectShader_pInstance = 0;
     BSShader_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }

@@ -520,11 +520,11 @@ bool PackageLocation::IsRefAtLocation(AIWorldLocationContext& arContext, TESObje
                     {
                         if (eLocType == PLT_LOC_ALIAS)
                         {
-                            BGSLocation* pLoc = arContext.pQuest->GetAliasedLoc(uiAliasID);
-                            if (pLoc)
+                            BGSLocation* ploc = arContext.pQuest->GetAliasedLoc(uiAliasID);
+                            if (ploc)
                             {
                                 // Q14: the game copies the marker handle into a temporary before the lookup (no named local in the PDB)
-                                BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR>(pLoc->hWorldLocMarker), spref);
+                                BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(BSPointerHandle<TESObjectREFR>(ploc->hWorldLocMarker), spref);
                             }
                         }
                         else if (eLocType == PLT_REF_ALIAS)
@@ -559,7 +559,7 @@ bool PackageLocation::IsRefAtLocation(AIWorldLocationContext& arContext, TESObje
         case PLT_EDITOR_CELL:
             {
                 NiPoint3 point;
-                TESObjectCELL* pCell = 0;
+                TESObjectCELL* pcell = 0;
                 TESWorldSpace* pWorld = 0;
                 switch (eLocType)
                 {
@@ -570,7 +570,7 @@ bool PackageLocation::IsRefAtLocation(AIWorldLocationContext& arContext, TESObje
                         if (pActor)
                             pActor->RememberPackageStartLocation();
                         point = rUser.GetPackageStartLocationCoord();
-                        pCell = rUser.GetPackageStartLocationInteriorCell();
+                        pcell = rUser.GetPackageStartLocationInteriorCell();
                         pWorld = rUser.GetPackageStartLocationWorld();
                     }
                     break;
@@ -582,17 +582,17 @@ bool PackageLocation::IsRefAtLocation(AIWorldLocationContext& arContext, TESObje
                         if (arContext.rUser.GetEditorLocation(point, angle, pform, 0) && pform)
                         {
                             if (pform->cFormType == 0x3f)
-                                pCell = static_cast<TESObjectCELL*>(pform);
+                                pcell = static_cast<TESObjectCELL*>(pform);
                             else
                                 pWorld = static_cast<TESWorldSpace*>(pform);
                         }
                     }
                     break;
                 }
-                if (eLocType == PLT_EDITOR_CELL && pCell && pCell->IsInterior())
-                    bresult = apThatRef->pParentCell == pCell;
-                else if (pCell || pWorld)
-                    bresult = BGSAIWorldLocationUtils::IsRefAtLocationPoint(*apThatRef, point, pCell, pWorld, static_cast<float>(GetRadius()));
+                if (eLocType == PLT_EDITOR_CELL && pcell && pcell->IsInterior())
+                    bresult = apThatRef->pParentCell == pcell;
+                else if (pcell || pWorld)
+                    bresult = BGSAIWorldLocationUtils::IsRefAtLocationPoint(*apThatRef, point, pcell, pWorld, static_cast<float>(GetRadius()));
             }
             break;
         case PLT_CELL:
@@ -619,8 +619,7 @@ public:
     virtual void DeleteThis();
     void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
     void DecRefCount() {
-        unsigned newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
-        if ((newRefCount & 0x3ff) == 0)
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&refCount)) & 0x3ff) == 0)
             DeleteThis();
     }
     unsigned refCount;
@@ -634,7 +633,7 @@ public:
     TESObjectCELL* pParentCell;
 };
 
-class TESQuest : public TESForm {};
+class TESQuest;
 
 class TESPackage : public TESForm {
 public:
@@ -658,8 +657,8 @@ struct SmartPtr {
     __forceinline SmartPtr(const unsigned* ahHandle) : m_pObject(0) { ResolveHandle(ahHandle, *this); }
     ~SmartPtr() { if (m_pObject) m_pObject->DecRefCount(); }
     void Set(TESObjectREFR* value) {
-        TESObjectREFR* old = m_pObject;
-        if (old != value) {
+        if (m_pObject != value) {
+            TESObjectREFR* old = m_pObject;
             if (value)
                 value->IncRefCount();
             m_pObject = value;

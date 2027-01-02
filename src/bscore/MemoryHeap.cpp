@@ -6,7 +6,7 @@
 #include "BSSpinLock.h"
 #include <Windows.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/HeapBlock.h"
 
 // @f4 0x141b1a1d0  bscore/MemoryHeap.cpp:57
@@ -525,10 +525,6 @@ namespace ns_MemoryHeap_scalar_deleting_dtor {
 extern "C" void* MemoryHeap_vftable;
 extern "C" void AbstractHeap_DeleteHeap(void* self);
 extern "C" void AbstractHeap_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct MemoryHeap {
     void* vtable;
@@ -543,10 +539,7 @@ extern "C" MemoryHeap* MemoryHeap_scalar_deleting_dtor(MemoryHeap* self, int fla
     self->bDeletingHeap = 1;
     AbstractHeap_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -557,10 +550,6 @@ namespace ns_UnitTestMemoryHeap_scalar_deleting_dtor {
 extern "C" void* MemoryHeap_vftable;
 extern "C" void AbstractHeap_DeleteHeap(void* self);
 extern "C" void AbstractHeap_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct UnitTestMemoryHeap {
     void* vtable;
@@ -575,10 +564,7 @@ extern "C" UnitTestMemoryHeap* UnitTestMemoryHeap_scalar_deleting_dtor(UnitTestM
     self->bDeletingHeap = 1;
     AbstractHeap_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }

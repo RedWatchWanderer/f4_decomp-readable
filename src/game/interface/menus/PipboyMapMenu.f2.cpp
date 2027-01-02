@@ -127,14 +127,8 @@ public:
     static void operator delete(void*) throw();
 };
 class NiTexture;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char*, unsigned*) throw();
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool) throw();
 inline void LocalMapRenderer::operator delete(void* p) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 extern void* LocalMapPostRendered_QEventSource() throw();
 extern void BSTEventSource_LocalMapPostRendered_Event_Notify(void*, const LocalMapBounds&) throw();

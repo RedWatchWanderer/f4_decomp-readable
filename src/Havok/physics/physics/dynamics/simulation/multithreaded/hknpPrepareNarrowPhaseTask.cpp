@@ -68,14 +68,14 @@ public:
     }
 };
 
-struct hknpSolveTaskContext
+struct hknpCollideTaskContext
 {
     const int m_threadIndex;
     hkMonitorStream& m_monitorStream;
-    hknpSolveTaskContext();
+    hknpCollideTaskContext();
 };
 
-hknpSolveTaskContext::hknpSolveTaskContext()
+hknpCollideTaskContext::hknpCollideTaskContext()
     : m_threadIndex(static_cast<int>(reinterpret_cast<intptr_t>(imp_TlsGetValue(hkThreadNumber)))),
       m_monitorStream(*static_cast<hkMonitorStream*>(imp_TlsGetValue(hkMonitorStream_m_instance)))
 {
@@ -92,8 +92,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpSolverData_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x160);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x160);
 }
 }   // namespace ns_hknpSolverData_operator_new
 

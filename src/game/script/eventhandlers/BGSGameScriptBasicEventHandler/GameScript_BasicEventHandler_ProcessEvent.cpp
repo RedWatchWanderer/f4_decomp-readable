@@ -498,9 +498,7 @@ namespace BSScript
 
 namespace GameScript
 {
-    class HandlePolicy : public BSScript::IObjectHandlePolicy
-    {
-    };
+    class HandlePolicy;
 
     class BasicEventHandler;
 }

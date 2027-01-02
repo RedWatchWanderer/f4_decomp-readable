@@ -4,7 +4,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include <string.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <ctype.h>
 #include "BSTArray.h"
@@ -168,15 +168,6 @@ bool BSTScatterTableKernel::SetAt(BSTScatterTableEntry_BSResource_ID_unsigned_in
 namespace ns_AppResourceCaching_Manager_AddESMOp {
 // src: PC_PDB_2019 0x140d0ea10
 
-extern "C" char MemoryManager_Instance_cbuffer;
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-
-__forceinline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *(MemoryManager*)&MemoryManager_Instance_cbuffer;
-}
-
 struct BSTSmartPointerIntrusiveRefCount {};
 
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
@@ -208,18 +199,13 @@ public:
 namespace BSResource {
     unsigned int QPathSeparator();
 
-    class Location {
-    public:
-        void* pVTable;
-        bool bMounted;
-    };
+    class Location;
 
     namespace CacheDrive {
         class Op {
         public:
             Op(const BSFixedString& arName, Location& arLocation);
             virtual ~Op();
-            void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
 
             long uiRefCount;
         };
@@ -228,7 +214,6 @@ namespace BSResource {
         public:
             Task(const char* apName);
             virtual ~Task();
-            void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
             void AddOp(const BSTSmartPointer<Op>& arspOp, unsigned int auiPriority);
 
             long uiRefCount;
@@ -363,11 +348,7 @@ namespace BSResource {
 
     unsigned int QPathSeparator();
 
-    class Location {
-    public:
-        virtual ~Location();
-        bool bMounted;
-    };
+    class Location;
 
     class ICacheDriveOp : public BSIntrusiveRefCounted {
     public:
@@ -380,12 +361,6 @@ namespace BSResource {
             Op(const BSFixedString& arPath, Location& arLocation);
             virtual ~Op();
 
-            static void* operator new(size_t auiSize) {
-                return MemoryManager::Instance().Allocate(auiSize, 0, false);
-            }
-            static void operator delete(void* apMem) {
-                MemoryManager::Instance().Deallocate(apMem, false);
-            }
 
             unsigned __int64 uiFileSize;
             BSFixedString Path;
@@ -401,12 +376,6 @@ namespace BSResource {
             virtual ~Task();
             Task(const char* apCleanFilesList);
 
-            static void* operator new(size_t auiSize) {
-                return MemoryManager::Instance().Allocate(auiSize, 0, false);
-            }
-            static void operator delete(void* apMem) {
-                MemoryManager::Instance().Deallocate(apMem, false);
-            }
 
             void AddOp(
                 const BSTSmartPointer<Op, BSTSmartPointerIntrusiveRefCount>& arOp,

@@ -1,11 +1,10 @@
 #include "f4_common.h"
 #include <intrin.h>
+#include "NewOverloads.h"
 
 // Papyrus ObjectReference native (name is context only). Builds a deferred functor holding the
 // object's handle, the stack id and a counted VM reference, and queues it with the VM singleton.
 
-extern char MemoryManager_Instance_cbuffer;      // memory manager heap
-extern uint32_t MemoryManager_Instance_uiinitFence;  // memory manager init state
 extern void *BSTSingletonSDMBase_pinstanceS_GameVM;     // VM singleton pointer
 
 inline void *operator new(size_t, void *p) { return p; }
@@ -25,8 +24,6 @@ struct RefCountedPtr {
     }
 };
 
-void MemoryManager_UpdateInitState(char *memoryManager, uint32_t *initState);
-void *MemoryManager_Allocate(void *memoryManager, uint64_t size, uint32_t align, bool aligned);
 uint32_t *TESObjectREFR_GetHandle(void *object, uint32_t *handleStorage);
 
 namespace GameScript {
@@ -68,10 +65,7 @@ bool GameVM_QueuePostRenderCall(void *gameVM, GameScript::DelayFunctor **pending
 // Papyrus native body: returns the result of queueing the functor.
 bool GameScript_latentMem_ObjectReference_ForceRemoveRagdollFromWorld(RefCounted *apVM, uint32_t auiStackID, void *apSelf)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void *raw = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
+    void *raw = operator new(0x28);
     GameScript::DelayFunctor *functor;
     if (raw != 0) {
         uint32_t handleStorage;

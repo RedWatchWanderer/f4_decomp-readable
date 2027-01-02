@@ -1,29 +1,6 @@
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
-inline void __cdecl operator delete(void* pMemory)
-{
-    MemoryManager::GetSingleton().Deallocate(pMemory, false);
-}
+#include "NewOverloads.h"
 
 
 namespace std

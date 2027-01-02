@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "shared/PolymorphicObject.h"
+#include "NewOverloads.h"
 
 // @f4 0x14028c480  shared/regions/TESRegionData.cpp:24
 template<class T> struct W { T v; W() : v(0) {} W(T x) : v(x) {} };
@@ -93,13 +94,7 @@ bool TESRegionData_SetPriority(Record* record, unsigned char acPriority)
 }
 
 // @f4 0x14028c530
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char TESRegionData_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESRegionData_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -108,12 +103,7 @@ void* TESRegionData_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;

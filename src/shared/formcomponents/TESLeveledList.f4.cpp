@@ -20,6 +20,7 @@
 #include "shared/BGSLocalizedString.h"
 #include "shared/BGSPreloadable.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 #include "types/ContainerItemExtra.h"
 #include "types/BGSKeyword.h"
@@ -46,12 +47,6 @@
 // @f4 0x14015bb10  shared/formcomponents/TESLeveledList.cpp:311
 namespace ns_TESLeveledList_AddLeveledObject {
 extern __declspec(thread) unsigned etMemContextS;
-struct MemoryManager {
-  void UpdateInitState(unsigned *);
-  void *Allocate(size_t, size_t, bool);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 struct MemoryScope {
   unsigned previous;
   MemoryScope() : previous(etMemContextS) { etMemContextS = 98; }
@@ -64,11 +59,6 @@ struct LEVELED_OBJECT {
   signed char cChanceNone;
   LEVELED_OBJECT() : pForm(0), pItemExtra(0), sCount(1), sLevel(1), cChanceNone(0) {}
   ~LEVELED_OBJECT();
-  static void *operator new[](size_t bytes) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(bytes, 0, false);
-  }
   void LEVELED_OBJECT_vector_deleting_dtor(unsigned);
 };
 // src: reasoned from leveled entries and script-added slot maintenance.
@@ -139,32 +129,6 @@ LEVELED_OBJECT *TESLeveledList::InsertLeveledEntry(unsigned short asLevel,
 namespace ns_TESLeveledList_RemoveArrayIndices {
 // Removes the entries at the given indices from a leveled list, moving the kept entries into a new array.
 
-// The engine heap.  src: PC_PDB_2019 (MemoryManager)
-class MemoryManager {
-public:
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 // Files the thread's allocations under another memory context while it lives.
 struct ContextScope {
     ContextScope(uint32_t value) : saved(etMemContextS) { etMemContextS = value; }
@@ -190,10 +154,8 @@ struct LEVELED_OBJECT {
         delete pItemExtra;
     }
 
-    static void* operator new[](size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
-    static void operator delete[](void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     TESForm* pForm;
     ContainerItemExtra* pItemExtra;
@@ -486,17 +448,6 @@ public:
 };
 
 
-class TESTexture : public BaseFormComponent
-{
-public:
-    BSFixedString TextureName;
-};
-
-class TESIcon : public TESTexture
-{
-public:
-};
-
 class TESEnchantableForm : public BaseFormComponent
 {
 public:
@@ -613,8 +564,6 @@ namespace ns_TESLeveledList_CopyComponent {
 class TESGlobal;
 
 // src: PC_PDB_2019 0x141b0f450
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 
 // src: PC_PDB_2019 0x14007e920, field names describe the ownership and condition data.
@@ -623,10 +572,6 @@ public:
     ContainerItemExtra() throw();
     void Copy(const ContainerItemExtra* source);
     bool IsDefault() const;
-
-    static void* operator new(size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
 private:
     TESForm* pOwnerForm;
@@ -641,10 +586,6 @@ private:
 struct LEVELED_OBJECT {
     LEVELED_OBJECT() throw() : pForm(nullptr), pItemExtra(nullptr), sCount(1), sLevel(1), cChanceNone(0) {}
     ~LEVELED_OBJECT();
-
-    static void* operator new[](size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     TESForm* pForm;
     ContainerItemExtra* pItemExtra;
@@ -1107,17 +1048,7 @@ void TESLeveledList::InitComponent(TESForm* apOwner)
 // @f4 0x14015d1e0  shared/formcomponents/TESLeveledList.cpp:222
 namespace ns_TESLeveledList_RemoveAllScriptAddedLeveledObjects {
 struct LEVELED_OBJECT;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, size_t aSize, unsigned auiAlignment, bool abAlignmentRequired);
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired);
 extern void *LEVELED_OBJECT_vector_deleting_dtor(LEVELED_OBJECT *self, unsigned flags);
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-inline MemoryManager *GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryScope {
     unsigned previous;
@@ -1132,9 +1063,6 @@ struct LEVELED_OBJECT {
     unsigned char cChanceNone;
     LEVELED_OBJECT() : pForm(0), pItemExtra(0), sCount(1), sLevel(1), cChanceNone(0) {}
     ~LEVELED_OBJECT();
-    static void *operator new[](size_t size) throw() {
-        return MemoryManager_Allocate(GetMemoryManager(), size, 0, false);
-    }
 
 };
 class TESLeveledList {
@@ -1177,7 +1105,7 @@ void TESLeveledList::RemoveAllScriptAddedLeveledObjects() {
     }
     ucScriptListCount = 0;
     LEVELED_OBJECT **scriptEntries = pScriptAddedListA;
-    MemoryManager_Deallocate(GetMemoryManager(), scriptEntries, false);
+    operator delete[](scriptEntries);
     pScriptAddedListA = 0;
 }
 }   // namespace ns_TESLeveledList_RemoveAllScriptAddedLeveledObjects

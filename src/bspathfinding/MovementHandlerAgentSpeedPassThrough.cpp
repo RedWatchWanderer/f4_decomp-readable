@@ -6,6 +6,8 @@
 #include "shared/MovementAgent.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "types/MovementHandlerAgentUpdateDataSmallDelta.h"
+#include "NewOverloads.h"
 
 // @f4 0x142547a30  bspathfinding/MovementHandlerAgentSpeedPassThrough.cpp:24
 namespace ns_MovementHandlerAgentSpeedPassThrough_ctor {
@@ -75,7 +77,7 @@ class MovementHandlerAgentSpeedPassThrough;
 // 32-bit value at +0x90 of the context's first record into +0x20 of its second record.
 void MovementHandlerAgentSpeedPassThrough_UpdateSmallDelta(MovementHandlerAgentSpeedPassThrough* object, char** context)
 {
-    *reinterpret_cast<unsigned int*>(context[1] + 0x20) = *reinterpret_cast<unsigned int*>(context[0] + 0x90);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*&>(reinterpret_cast<MovementHandlerAgentUpdateDataSmallDelta*>(context)->rOutputDataSoFar) + 0x20) = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*&>(reinterpret_cast<MovementHandlerAgentUpdateDataSmallDelta*>(context)->rUpdateData) + 0x90);
 }
 
 // @f4 0x142547b70  bspathfinding/MovementHandlerAgentSpeedPassThrough.cpp:73
@@ -120,12 +122,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<MovementHandlerAgentSpeedPassThrough, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -133,10 +129,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementHandlerAgentSpeedPassThr
 {
     object->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -151,20 +144,12 @@ struct IBSTCreator
     virtual ~IBSTCreator() {}
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 IBSTCreator<MovementAgent>* AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentSpeedPassThrough(IBSTCreator<MovementAgent>* creator, unsigned int flags)
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -234,10 +219,6 @@ void* IBSTCreator<MovementAgent>::BSTDerivedCreator_scalar_deleting_dtor_Movemen
 
 // @f4 0x142547e40
 namespace ns_MovementHandlerAgentSpeedPassThrough_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void MovementHandlerAgent_dtor(void*, int);
 
 void* MovementHandlerAgentSpeedPassThrough_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -245,11 +226,7 @@ void* MovementHandlerAgentSpeedPassThrough_scalar_deleting_dtor(void* apArg1, in
     MovementHandlerAgent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -257,12 +234,6 @@ void* MovementHandlerAgentSpeedPassThrough_scalar_deleting_dtor(void* apArg1, in
 
 // @f4 0x142547ea0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentSpeedPassThrough {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 // src: RTTI vtable ??_7MovementHandlerAgentSpeedPassThrough@@6B@
 extern const void* const MovementHandlerAgentSpeedPassThrough_vftable_MovementAgent[];
 // src: RTTI vtable ??_7MovementHandlerAgentSpeedPassThrough@@6BIMovementHandlerAgent@@@
@@ -281,9 +252,7 @@ void MovementHandlerAgent_ctor(MovementHandlerAgentSpeedPassThrough* object);
 // src: RTTI (allocates and constructs a MovementHandlerAgentSpeedPassThrough)
 MovementHandlerAgentSpeedPassThrough* CreateMovementHandlerAgentSpeedPassThrough()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MovementHandlerAgentSpeedPassThrough* object = static_cast<MovementHandlerAgentSpeedPassThrough*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MovementHandlerAgentSpeedPassThrough), 0, false));
+    MovementHandlerAgentSpeedPassThrough* object = static_cast<MovementHandlerAgentSpeedPassThrough*>(operator new(sizeof(MovementHandlerAgentSpeedPassThrough)));
     if (object) {
         MovementHandlerAgent_ctor(object);
         object->vtable = MovementHandlerAgentSpeedPassThrough_vftable_MovementAgent;

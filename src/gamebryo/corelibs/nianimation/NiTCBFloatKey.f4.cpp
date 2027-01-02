@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiTCBFloatKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <type_traits>
 #include <new>
 #include "NiPoint3.h"
@@ -8,11 +8,6 @@
 
 // @f4 0x141c52340  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:206
 namespace ns_NiTCBFloatKey_CreateFromStream {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern long MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, long* state);
-
-
 // src: RTTI
 class NiStream {
 public:
@@ -30,12 +25,6 @@ struct TCBFloatKey {
     TCBFloatKey() throw() : time(-1.0f) {}
     ~TCBFloatKey() {}
 
-    static void* operator new[](size_t size) throw()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
-    }
     static void operator delete[](void* memory, size_t size);
 
     float time;
@@ -66,21 +55,8 @@ TCBFloatKey* NiTCBFloatKey_CreateFromStream(NiStream& stream, uint32_t uiNumKeys
 
 // @f4 0x141c526a0  gamebryo/corelibs/nianimation/NiTCBFloatKey.cpp:81
 // src: PDB 1.10.155 name NiTCBFloatKey::CreateArray.
-extern "C" {
-    extern uint32_t MemoryManager_Instance_uiinitFence;
-    extern uint8_t MemoryManager_Instance_cbuffer[];
-    void MemoryManager_UpdateInitState(void* mm, uint32_t* flag);
-}
 
 struct Elem {
-    void* operator new[](size_t bytes)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(bytes, 0, false);
-    }
-
     void operator delete[](void*) {}
 
     uint32_t value;

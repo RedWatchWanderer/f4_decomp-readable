@@ -17,6 +17,7 @@
 #include "types/TESObjectCELL.h"
 #include "shared/BGSSaveLoadBuffer.h"
 #include "layout/BGSSaveGameBuffer.h"
+#include "NewOverloads.h"
 
 // @f4 0x140007d40  shared/ai/BGSAIWorldLocationPointRadius.cpp:51
 namespace ns_BGSAIWorldLocationPointRadius_ctor {
@@ -740,13 +741,7 @@ void AppendFloat(layout::BGSSaveGameBuffer* buffer, float aData)
 
 // @f4 0x140008780
 namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSAIWorldLocationPointRadius {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSAIWorldLocation_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSAIWorldLocationPointRadius(void* object, uint32_t flags)
@@ -754,9 +749,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSAIWorldLocationPointRadius(void* obje
     BGSAIWorldLocation_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -764,13 +757,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSAIWorldLocationPointRadius(void* obje
 
 // @f4 0x1400087e0
 namespace ns_BGSAIWorldLocationPointRadius_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSAIWorldLocation_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSAIWorldLocationPointRadius_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -778,9 +765,7 @@ void* BGSAIWorldLocationPointRadius_scalar_deleting_dtor(void* object, uint32_t 
     BGSAIWorldLocation_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }

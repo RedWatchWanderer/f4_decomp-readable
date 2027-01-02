@@ -241,10 +241,7 @@ public:
   }
 };
 namespace Text {
-class StyledText {
-public:
-  size_t GetLength() const;
-};
+class StyledText;
 struct HighlightDesc {
   size_t StartPos, Length;
   __int64 Offset;

@@ -141,11 +141,6 @@ namespace ns_hkbFootIkDriver_alignWorldFromModelUpWithGroundNormal {
 class hkbContext;
 class hkbFootIkDriver;
 
-struct hkbFootIkDriverInfo {
-  char m_pad[0x42];
-  hkBool m_useNarrowQuadrupedNormal;
-};
-
 struct hkbCharacterData {
   char m_pad[0x40];
   hkVector4f m_modelUpMS;

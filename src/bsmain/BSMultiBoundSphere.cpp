@@ -2,6 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include "NiPoint3.h"
@@ -84,7 +85,7 @@ struct Object
 {
 	char pad00[0x18];
 	Member18_Object k18;
-	unsigned int u24;
+	unsigned int Radius;
 };
 
 void BSMultiBoundShape_CopyMembers();
@@ -93,7 +94,7 @@ void BSMultiBoundSphere_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	BSMultiBoundShape_CopyMembers();
 	apArg1->SetCenter(&apThis->k18);
-	unsigned int u242 = apThis->u24;
+	unsigned int u242 = apThis->Radius;
 	apArg1->Radius = u242;
 }
 
@@ -200,13 +201,8 @@ namespace ns_BSMultiBoundSphere_CreateObject {
 // installed by the placement construction.
 
 extern "C" {
-    void MemoryManager_UpdateInitState(void* heap, void* state);       // lazy heap initialiser
-    void* MemoryManager_Allocate(void* heap, uint32_t size, uint32_t alignment, uint32_t flags); // heap allocate
     void BSMultiBoundShape_ctor(void* object);                  // BSMultiBoundShape ctor
 }
-
-extern int32_t MemoryManager_Instance_uiinitFence;      // heap initialisation state
-extern uint8_t MemoryManager_Instance_cbuffer[];    // the heap descriptor
 
 struct BSMultiBoundSphere {
     virtual void GetRTTI() const;  // declared in the game; only the vtable is needed here
@@ -216,10 +212,7 @@ struct BSMultiBoundSphere {
 // src: RTTI / reasoned name - factory that allocates and constructs a BSMultiBoundSphere
 BSMultiBoundSphere* CreateBSMultiBoundSphere()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* block = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28u, 0u, 0u);
+    void* block = operator new(0x28u);
     if (block) {
         BSMultiBoundShape_ctor(block);
         new (block) BSMultiBoundSphere();
@@ -231,19 +224,19 @@ BSMultiBoundSphere* CreateBSMultiBoundSphere()
 
 // @f4 0x141cc7520  bsmain/BSMultiBoundSphere.cpp:31
 namespace ns_BSMultiBoundSphere_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of BSMultiBoundSphere.  src: RTTI
 extern const void* const BSMultiBoundSphere_vftable[];
 
-struct CombatInventoryItem {
+struct BSMultiBoundSphere {
     const void* const* vftable;
 
-    CombatInventoryItem* BSMultiBoundSphere_ctor();
+    BSMultiBoundSphere* BSMultiBoundSphere_ctor();
 };
 // Base class constructor.
-void BSMultiBoundShape_ctor(CombatInventoryItem* item);
+void BSMultiBoundShape_ctor(BSMultiBoundSphere* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSMultiBoundSphere_ctor()
+// src: RTTI - BSMultiBoundSphere constructor.
+BSMultiBoundSphere* BSMultiBoundSphere::BSMultiBoundSphere_ctor()
 {
     BSMultiBoundShape_ctor(this);
     vftable = BSMultiBoundSphere_vftable;
@@ -377,9 +370,6 @@ bool BSMultiBoundSphere::MoveToWorld(const NiTransform& akWorld)
 
 // @f4 0x141cc7a60  bsmain/BSMultiBoundSphere.cpp:146
 namespace ns_CreateNS_BSMultiBoundSphere_Create {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 // Vtable of the behaviour-tree node class.
 extern char BSMultiBoundSphere_vftable;
 
@@ -388,19 +378,12 @@ struct NiObject {
     const void* vtable;
 };
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint32_t size, uint32_t alignment, bool aligned);
 void BSMultiBoundShape_ctor(NiObject* node);
 
 // Allocates a 0x28-byte node, runs the base initialiser on it and installs the node's vtable.
 NiObject* CreateNS_BSMultiBoundSphere_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-
-    NiObject* node = static_cast<NiObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, false));
+    NiObject* node = static_cast<NiObject*>(MemoryManager::Instance().Allocate(0x28, 0, false));
     if (node != 0)
     {
         BSMultiBoundShape_ctor(node);

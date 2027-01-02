@@ -1,6 +1,6 @@
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 
 
@@ -114,11 +114,6 @@ public:
     ExtraRadioRepeater()
         : BSExtraData(kRadioRepeater), fInnerRadius(0.0f), fOuterRadius(0.0f), bUnlimitedRange(false)
     {
-    }
-
-    static void* operator new(size_t aSize) throw()
-    {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
     }
 
     void SetTransmitter(const BSPointerHandle<TESObjectREFR>& arHandle, bool abUnlimitedRange,

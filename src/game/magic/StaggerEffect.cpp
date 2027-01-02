@@ -1,6 +1,7 @@
 // Functions of game/magic/StaggerEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <new>
 #include <intrin.h>
@@ -247,10 +248,7 @@ void* ScalarDeletingDestructor(StaggerEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

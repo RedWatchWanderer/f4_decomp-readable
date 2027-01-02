@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <intrin.h>
 #include <string.h>
@@ -79,8 +80,6 @@ struct ILoader {
 
 class CompiledScriptLoader : public ILoader {
 public:
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     CompiledScriptLoader(ErrorLogger& arErrorHandler, bool abLoadDebugInfo, bool abLoadDocStrings)
         : rErrorHandler(arErrorHandler), ucFileMajorVersion(0), ucFileMinorVersion(0), ucLoadFlags(0)
@@ -365,7 +364,7 @@ class IStore
     virtual unsigned Write(size_t, const void *) = 0;
     virtual void StoreSlot6() = 0;
     virtual void StoreSlot7() = 0;
-    virtual const BSFixedString &GetName() const = 0;
+    virtual const BSFixedString &StoreName() const = 0;
     template <class T> bool ReadValue(T &value) const
     {
         T temp;
@@ -495,7 +494,7 @@ bool CompiledScriptLoader::ReadUserFlagInfo(Object *arUnlinkedClass)
     unsigned short count = 0;
     if (!pScriptStore->ReadValue(count))
     {
-        const char *source = BSFixedString_QString(&pScriptStore->GetName());
+        const char *source = BSFixedString_QString(&pScriptStore->StoreName());
         Logger *logger = this->rErrorHandler;
         BSScript_ErrorLogger_PostCachedError_char(logger,
                       BSScript::Internal::CachedErrorMessageImpl<const char *>(
@@ -508,7 +507,7 @@ bool CompiledScriptLoader::ReadUserFlagInfo(Object *arUnlinkedClass)
         BSFixedString sname;
         if (!BSScript_Internal_ReadableStringTable_ReadString(&stringTable, pScriptStore, &sname))
         {
-            const char *source = BSFixedString_QString(&pScriptStore->GetName());
+            const char *source = BSFixedString_QString(&pScriptStore->StoreName());
             Logger *logger = this->rErrorHandler;
             BSScript_ErrorLogger_PostCachedError_char(logger,
                           BSScript::Internal::CachedErrorMessageImpl<const char *>(
@@ -521,7 +520,7 @@ bool CompiledScriptLoader::ReadUserFlagInfo(Object *arUnlinkedClass)
             unsigned char index;
             if (!pScriptStore->ReadValue(index))
             {
-                const char *source = BSFixedString_QString(&pScriptStore->GetName());
+                const char *source = BSFixedString_QString(&pScriptStore->StoreName());
                 Logger *logger = this->rErrorHandler;
                 BSScript_ErrorLogger_PostCachedError_char(logger,
                               BSScript::Internal::CachedErrorMessageImpl<const char *>(
@@ -593,7 +592,7 @@ public:
   virtual unsigned Write(size_t, const void *) = 0;
   virtual void StoreSlot6() = 0;
   virtual void StoreSlot7() = 0;
-  virtual const BSFixedString &GetName() const = 0;
+  virtual const BSFixedString &StoreName() const = 0;
   template <class T> bool ReadValue(T &value) const {
     T temp;
     if (Read(sizeof(T), &temp))
@@ -659,7 +658,7 @@ bool CompiledScriptLoader::FindObject(UnlinkedTypes::Object &arUnlinkedClass,
   bool bobjValid = true;
   unsigned short count = 0;
   if (!pScriptStore->ReadValue(count)) {
-    const char *source = BSFixedString_QString(&pScriptStore->GetName());
+    const char *source = BSFixedString_QString(&pScriptStore->StoreName());
     ErrorLogger &logger = rErrorHandler;
     BSScript_ErrorLogger_PostCachedError_char(&logger,
                   Internal::CachedErrorMessageImpl<const char *>(
@@ -671,7 +670,7 @@ bool CompiledScriptLoader::FindObject(UnlinkedTypes::Object &arUnlinkedClass,
   for (int uicurObject = 0; bobjValid && !bfoundObject && uicurObject < count; ++uicurObject) {
     BSScript_UnlinkedTypes_Object_ClearClassInfo(&arUnlinkedClass);
     if (!BSScript_Internal_ReadableStringTable_ReadString(&StringTable, pScriptStore, &arUnlinkedClass.sName)) {
-      const char *source = BSFixedString_QString(&pScriptStore->GetName());
+      const char *source = BSFixedString_QString(&pScriptStore->StoreName());
       ErrorLogger &logger = rErrorHandler;
       BSScript_ErrorLogger_PostCachedError_char(&logger,
                     Internal::CachedErrorMessageImpl<const char *>(
@@ -682,7 +681,7 @@ bool CompiledScriptLoader::FindObject(UnlinkedTypes::Object &arUnlinkedClass,
     if (bobjValid) {
       int size;
       if (!pScriptStore->ReadValue(size)) {
-        const char *source = BSFixedString_QString(&pScriptStore->GetName());
+        const char *source = BSFixedString_QString(&pScriptStore->StoreName());
         ErrorLogger &logger = rErrorHandler;
         BSScript_ErrorLogger_PostCachedError_char(&logger,
                       Internal::CachedErrorMessageImpl<const char *>(
@@ -698,7 +697,7 @@ bool CompiledScriptLoader::FindObject(UnlinkedTypes::Object &arUnlinkedClass,
     }
   }
   if (bobjValid && !bfoundObject) {
-    const char *source = BSFixedString_QString(&pScriptStore->GetName());
+    const char *source = BSFixedString_QString(&pScriptStore->StoreName());
     NameCapture capture = {asObjectName};
     ErrorLogger &logger = rErrorHandler;
     MissingNameMessage error(capture);
@@ -761,7 +760,7 @@ public:
   virtual unsigned Write(size_t, const void *) = 0;
   virtual void StoreSlot6() = 0;
   virtual void StoreSlot7() = 0;
-  virtual const BSFixedString &GetName() const = 0;
+  virtual const BSFixedString &StoreName() const = 0;
   template <class T> bool ReadValue(T &value) const {
     T temp;
     if (Read(sizeof(T), &temp))
@@ -815,7 +814,7 @@ bool CompiledScriptLoader::ReadVariable(BSFixedString &arsName,
                                         BSFixedString &arsDocString) {
   bool bvarValid = true;
   if (!BSScript_Internal_ReadableStringTable_ReadString(&StringTable, pScriptStore, &arsName)) {
-    const char *source = BSFixedString_QString(&pScriptStore->GetName());
+    const char *source = BSFixedString_QString(&pScriptStore->StoreName());
     ErrorLogger &logger = rErrorHandler;
     BSScript_ErrorLogger_PostCachedError_char(&logger,
                   Internal::CachedErrorMessageImpl<const char *>(
@@ -823,7 +822,7 @@ bool CompiledScriptLoader::ReadVariable(BSFixedString &arsName,
                   source, ::BSScript::ErrorLogger::ERR_FATAL);
     bvarValid = false;
   } else if (!BSScript_Internal_ReadableStringTable_ReadString(&StringTable, pScriptStore, &arVar.sType)) {
-    const char *source = BSFixedString_QString(&pScriptStore->GetName());
+    const char *source = BSFixedString_QString(&pScriptStore->StoreName());
     ErrorLogger &logger = rErrorHandler;
     BSScript_ErrorLogger_PostCachedError_char(&logger,
                   Internal::CachedErrorMessageImpl<const char *>(
@@ -835,7 +834,7 @@ bool CompiledScriptLoader::ReadVariable(BSFixedString &arsName,
     if (pScriptStore->ReadValue(flags)) {
       arVar.uiUserFlags = flags;
       if (!BSScript_ByteCode_Argument_ReadFromStorage(&arInitialValue, &StringTable, pScriptStore)) {
-        const char *source = BSFixedString_QString(&pScriptStore->GetName());
+        const char *source = BSFixedString_QString(&pScriptStore->StoreName());
         ErrorLogger &logger = rErrorHandler;
         BSScript_ErrorLogger_PostCachedError_char(&logger,
                       Internal::CachedErrorMessageImpl<const char *>(
@@ -844,7 +843,7 @@ bool CompiledScriptLoader::ReadVariable(BSFixedString &arsName,
         bvarValid = false;
       }
     } else {
-      const char *source = BSFixedString_QString(&pScriptStore->GetName());
+      const char *source = BSFixedString_QString(&pScriptStore->StoreName());
       ErrorLogger &logger = rErrorHandler;
       BSScript_ErrorLogger_PostCachedError_char(&logger,
                     Internal::CachedErrorMessageImpl<const char *>(
@@ -858,7 +857,7 @@ bool CompiledScriptLoader::ReadVariable(BSFixedString &arsName,
     if (ucFileMajorVersion >= 3 && (ucFileMajorVersion != 3 || ucFileMinorVersion >= 3)) {
       unsigned char ucconstFlag = 0;
       if (!pScriptStore->ReadValue(ucconstFlag)) {
-        const char *source = BSFixedString_QString(&pScriptStore->GetName());
+        const char *source = BSFixedString_QString(&pScriptStore->StoreName());
         BSScript_ErrorLogger_PostError_char_46(&rErrorHandler,
                       "Error reading variable const flag from store.", source, ::BSScript::ErrorLogger::ERR_FATAL);
         bvarValid = false;
@@ -866,7 +865,7 @@ bool CompiledScriptLoader::ReadVariable(BSFixedString &arsName,
       arVar.bIsConst = ucconstFlag != 0;
     }
     if (bvarValid && abHasDocString && !BSScript_CompiledScriptLoader_ReadDocString(this, &arsDocString)) {
-      const char *source = BSFixedString_QString(&pScriptStore->GetName());
+      const char *source = BSFixedString_QString(&pScriptStore->StoreName());
       BSScript_ErrorLogger_PostError_char_46(&rErrorHandler,
                     "Error reading variable doc string from store.", source, ::BSScript::ErrorLogger::ERR_FATAL);
       return false;
@@ -879,33 +878,11 @@ bool CompiledScriptLoader::ReadVariable(BSFixedString &arsName,
 
 // @f4 0x142723bb0  bsscript/BSScriptCompiledScriptLoader.cpp:1339
 namespace ns_BSScript_CompiledScriptLoader_ReadFunctionData {
-// MemoryManager::GetSingleton's storage and its initialization fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 // The vtables of BSScript::Internal::CachedErrorMessageImpl<lambda> for the two messages of this function.  src: RTTI
 // The closure types' names hash the original source path, so the vtables are stored by address.
 extern const void* BSScript_Internal_CachedErrorMessageImpl_lambda_2581fa4f_vftable[];
 extern const void* BSScript_Internal_CachedErrorMessageImpl_lambda_48fabceb_vftable[];
 
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    ScrapHeap* GetThreadScrapHeap();
-
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
 
 template <class T>
 class BSTSmartPointer
@@ -925,13 +902,7 @@ namespace BSScript
 {
 class CompiledScriptLoader;
 
-class ICachedErrorMessage
-{
-public:
-    ICachedErrorMessage();
-    virtual ~ICachedErrorMessage();
-    virtual void GetErrorMsg(BSFixedString& arMessage) const = 0;
-};
+class ICachedErrorMessage;
 
 class ErrorLogger
 {
@@ -1024,7 +995,7 @@ public:
 
     static void* operator new(size_t stSize)
     {
-        ScrapHeap* pHeap = MemoryManager::GetSingleton().GetThreadScrapHeap();
+        ScrapHeap* pHeap = MemoryManager::Instance().GetThreadScrapHeap();
         ScrapHeap** ppBlock = static_cast<ScrapHeap**>(pHeap->Allocate(stSize + sizeof(ScrapHeap*), 8));
         if (ppBlock)
         {

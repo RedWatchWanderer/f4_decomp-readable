@@ -266,14 +266,14 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 struct SmallBuffer {
     void* data;
-    uint32_t field08;
+    uint32_t m_nodes_m_size;
     int32_t count;
 };
 
 SmallBuffer* hkcdStaticTree_Tree_hkcdStaticTree_DynamicStorage6_scalar_deleting_dtor(SmallBuffer* buffer)
 {
     int32_t count = buffer->count;
-    buffer->field08 = 0;
+    buffer->m_nodes_m_size = 0;
     if (count >= 0)
     {
         uint32_t bytes = static_cast<uint32_t>(count & 0x3fffffff) * 6;
@@ -469,8 +469,8 @@ DefaultTreeStorage5* hkcdStaticTree_DefaultTreeStorage5_scalar_deleting_dtor(Def
     apArg1->m_nodes_m_capacityAndFlags = 0x80000000;
     if ((apArg2 & 1) != 0)
     {
-        Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(apArg1, 0x30);
+        Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, 0x30);
     }
     return apArg1;
 }

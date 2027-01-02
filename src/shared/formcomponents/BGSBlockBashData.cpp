@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
@@ -453,11 +453,6 @@ void TBO_InstanceData::BGSBlockBashData_ModBlockBashMaterial(const Mod& arMod, T
 // @f4 0x140139150
 #pragma push_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 namespace ns_BGSBlockBashData_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef BaseFormComponent_DESTRUCTOR_DECLARED
 #define BaseFormComponent_DESTRUCTOR_DECLARED
 class BaseFormComponent {
@@ -470,10 +465,7 @@ BaseFormComponent* BGSBlockBashData_scalar_deleting_dtor(BaseFormComponent* obje
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }

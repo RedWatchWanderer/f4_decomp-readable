@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
@@ -46,26 +47,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 namespace BSCRC32 {
     void GenerateCRC(uint32_t& auiCRC, unsigned __int64 auiData, uint32_t auiStart);
 }
-
-class MemoryManager {
-public:
-    static MemoryManager& Instance();
-    void Deallocate(void* apBlock, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>
@@ -3053,7 +3034,7 @@ public:
     virtual void GetSize();
     virtual void GetPosition();
     virtual void Seek();
-    virtual int Query(uint32_t id, void** out);     // 0x20
+    virtual int Read(uint32_t id, void** out);     // 0x20
 };
 
 class IHandleReaderWriter
@@ -3073,7 +3054,7 @@ bool BSScript_ObjectBindPolicy_ReadObjectHandle(BSStorage* akStorage, IHandleRea
     {
         void* value;
         void* object = 0;
-        int hr = akStorage->Query(8, &value);
+        int hr = akStorage->Read(8, &value);
         if (hr == 0)
             object = value;
         *arhHandle = object;
@@ -3220,10 +3201,7 @@ template <class T, class RefManager>
 class BSTSmartPointer;
 
 namespace BSScript {
-// src: PC_PDB_2019 (class name)
-struct IHandleReaderWriter {
-    virtual ~IHandleReaderWriter();
-};
+struct IHandleReaderWriter;
 
 // src: PC_PDB_2019 (class name)
 class BoundScript {
@@ -3668,9 +3646,7 @@ namespace BSScript {
         };
     };
 
-    struct IHandleReaderWriter {
-        virtual ~IHandleReaderWriter();
-    };
+    struct IHandleReaderWriter;
 
     class BoundScript {
     public:
@@ -3715,7 +3691,7 @@ namespace BSScript {
 
     // src: PC_PDB_2019 0x1426e5db0
     bool ObjectBindPolicy::ReadSingleValue(TypeInfo::RawType aeValueType, const IHandleReaderWriter& aHandleReaderWriter, unsigned short ausHandleVersion, const BSStorage& aStorage, BoundScript::SimpleValue& arValue) {
-        bool bSuccess = true;
+        bool bretVal = true;
         if (aeValueType >= TypeInfo::kNone && aeValueType <= TypeInfo::STRUCT) {
             switch (aeValueType) {
                 case TypeInfo::kNone:
@@ -3723,55 +3699,55 @@ namespace BSScript {
                     break;
                 case TypeInfo::INT: {
                     int ival = 0;
-                    bSuccess = (aStorage.Read(ival) == BSStorageDefs::kNone);
+                    bretVal = (aStorage.Read(ival) == BSStorageDefs::kNone);
                     arValue.FromInt(ival);
                     break;
                 }
                 case TypeInfo::FLOAT: {
                     float fval = 0.0f;
-                    bSuccess = (aStorage.Read(fval) == BSStorageDefs::kNone);
+                    bretVal = (aStorage.Read(fval) == BSStorageDefs::kNone);
                     arValue.FromFloat(fval);
                     break;
                 }
                 case TypeInfo::OBJECT: {
                     uint64_t hval;
-                    bSuccess = ReadObjectHandle(aStorage, aHandleReaderWriter, ausHandleVersion, hval);
+                    bretVal = ReadObjectHandle(aStorage, aHandleReaderWriter, ausHandleVersion, hval);
                     arValue.FromObjectHandle(hval);
                     break;
                 }
                 case TypeInfo::STRING: {
                     BSFixedString sval(BSFixedString::QEmptyString());
-                    bSuccess = ReadString(aStorage, sval);
+                    bretVal = ReadString(aStorage, sval);
                     arValue.FromString(sval);
                     break;
                 }
                 case TypeInfo::BOOL: {
                     uint8_t bval = 0;
-                    bSuccess = (aStorage.Read(bval) == BSStorageDefs::kNone);
+                    bretVal = (aStorage.Read(bval) == BSStorageDefs::kNone);
                     arValue.FromBool(bval != 0);
                     break;
                 }
                 case TypeInfo::STRUCT: {
                     uint32_t uiCount = 0;
-                    bSuccess = (aStorage.Read(uiCount) == BSStorageDefs::kNone);
+                    bretVal = (aStorage.Read(uiCount) == BSStorageDefs::kNone);
                     BSTScrapHashMap<BSFixedString, BoundScript::SimpleValue> elements(uiCount);
                     BSFixedString selementName;
                     BoundScript::SimpleValue elementValue;
-                    for (uint32_t uicurElement = 0; bSuccess && uicurElement < uiCount; ++uicurElement) {
-                        bSuccess = ReadPropertyValue(aStorage, aHandleReaderWriter, ausHandleVersion, selementName, elementValue);
+                    for (uint32_t uicurElement = 0; bretVal && uicurElement < uiCount; ++uicurElement) {
+                        bretVal = ReadPropertyValue(aStorage, aHandleReaderWriter, ausHandleVersion, selementName, elementValue);
                         elements.SetAt(selementName, elementValue);
                     }
                     arValue.FromStruct(elements);
                     break;
                 }
                 default:
-                    bSuccess = false;
+                    bretVal = false;
                     break;
             }
         } else {
-            bSuccess = false;
+            bretVal = false;
         }
-        return bSuccess;
+        return bretVal;
     }
 }
 }   // namespace ns_BSScript_ObjectBindPolicy_ReadSingleValue
@@ -4458,7 +4434,18 @@ template void BoundScriptTable::ForEachImpl<BSScript::ObjBindPolicyInternal::Cop
 
 // @f4 0x1426e7a30  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_ClearBoundInfoFunctor {
-class MemoryManager;
+namespace BSScript
+{
+namespace ObjBindPolicyInternal
+{
+struct ClearBoundInfoFunctor
+{
+    char pad0[0x8];
+    unsigned __int64 kEmptyHandle; // +0x8
+};
+}
+}
+
 namespace BSScript {
 class BoundScript;
 }
@@ -4469,16 +4456,7 @@ public:
     void ClearProperties();
 };
 }
-class MemoryManager {
-    friend void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *a1,bool a2);
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 
 void BSFixedString_dtor(uint8_t *);
@@ -4494,7 +4472,7 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
     int interlockedDecrement;
     int64_t v3;
     uint8_t *this_00;
-    uint8_t *v4;
+    uint8_t *oldTable;
     unsigned int uisize;
 
     int64_t *v6 = *(int64_t **)(self + 0x20);
@@ -4505,7 +4483,7 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
                 --uisize;
                 if (v6[3] != 0) {
                     v3 = *v6;
-                    if (v3 != *(int64_t *)(aFunctor + 8)) {
+                    if (v3 != reinterpret_cast<BSScript::ObjBindPolicyInternal::ClearBoundInfoFunctor*>(aFunctor)->kEmptyHandle) {
                         MemoryContextScope ctx0(0x16);
                         (*(::BSScript::IVMObjectBindInterface **)aFunctor)->RemoveAllBoundObjects(v3);
                     }
@@ -4518,10 +4496,7 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
                         if (interlockedDecrement == 0) {
                             ((BSScript::BoundScript *)(this_00))->ClearProperties();
                             BSFixedString_dtor(this_00 + 8);
-                            if (MemoryManager_Instance_uiinitFence != 2) {
-                                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-                            }
-                            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
+                            MemoryManager::Instance().Deallocate((void *)(this_00), false);
                         }
                         }
                     }
@@ -4530,11 +4505,8 @@ void BSTScatterTableBase_KillTable_ClearBoundInfoFunctor(uint8_t *self,uint8_t *
             }
         }
         if (abFreeMemory) {
-            v4 = *(uint8_t **)(self + 0x20);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v4), false);
+            oldTable = *(uint8_t **)(self + 0x20);
+            ourFree((void *)(oldTable));
             *(uint32_t *)(self + 4) = 0;
             *(uint64_t *)(self + 0x20) = 0;
         }

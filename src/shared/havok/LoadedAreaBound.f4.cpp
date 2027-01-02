@@ -74,15 +74,9 @@ struct MemoryContextScope {
     ~MemoryContextScope() { etMemContextS = previous; }
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* apInstanceBuffer, unsigned int* apuiInitFence);
-
 static inline void* AllocateFromManager(unsigned __int64 size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 class bhkWorld;
@@ -875,11 +869,6 @@ struct hknpBody {
 };
 struct hknpBodyId {
     unsigned m_value;
-};
-class hknpThreadSafetyCheck {
-  public:
-    void acquireReadAccess();
-    void releaseReadAccess();
 };
 class hknpMotionManager;
 struct hknpBodyManager {

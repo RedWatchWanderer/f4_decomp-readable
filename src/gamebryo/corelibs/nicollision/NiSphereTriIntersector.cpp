@@ -3,7 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiBoundingVolume.h"
 #include "types/NiSphereBV.h"
 #include "NiPoint3.h"
@@ -190,10 +190,6 @@ void NiSphereTriIntersector::ComputeContactInformation(const NiPoint3& kV0, cons
 }   // namespace ns_NiSphereTriIntersector_ComputeContactInformation
 
 // @f4 0x141c02ae0
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class NiSphereTriIntersector;
 
@@ -205,10 +201,7 @@ void* ScalarDeletingDestructor(NiSphereTriIntersector* object, unsigned int flag
 {
     NiIntersector_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

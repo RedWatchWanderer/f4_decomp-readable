@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include "BSSpinLock.h"
 #include "shared/PolymorphicObject.h"
@@ -117,20 +117,14 @@ struct GrassObject {
 };
 
 extern "C" {
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* TESRegionGrassObject_vftable[];
-void MemoryManager_UpdateInitState(char* name, uint32_t* state);
-void* MemoryManager_Allocate(char* manager, uint64_t size, uint32_t alignment, bool aligned);
 }
 
 void* TESRegionGrassObject_Copy(RegionSource* source, void* existing)
 {
     if (existing)
         return existing;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    GrassObject* obj = (GrassObject*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x18, 0, false);
+    GrassObject* obj = (GrassObject*)operator new(0x18);
     if (obj) {
         void* second = source->GetParentTexture();
         void* first = source->GetObjectA();
@@ -150,8 +144,7 @@ uint32_t TESRegionGrassObject_ValidObject(layout::TESGrass* apObject)
     if (apObject == 0) {
         return TESRegionGrassObject::RGOV_INVALID_GENERAL;
     }
-    const uint32_t value1 = apObject->iFormFlags;
-    if ((static_cast<uint8_t>((value1 >> 5)) & 1) != 0) {
+    if ((static_cast<uint8_t>((apObject->iFormFlags >> 5)) & 1) != 0) {
         return TESRegionGrassObject::RGOV_INVALID_DELETED;
     }
     const uint64_t callResult1 = BSFixedString_QLength((reinterpret_cast<uint64_t>(&apObject->cModel)));
@@ -199,13 +192,7 @@ bool TESRegionGrassObject_lambda_ce8513ff_helper_func_cdecl(void** handle)
 
 // @f4 0x140291450
 namespace ns_TESRegionGrassObject_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char TESRegionObjectBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESRegionGrassObject_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -214,12 +201,7 @@ void* TESRegionGrassObject_scalar_deleting_dtor(PolymorphicObject* object, uint3
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -228,13 +210,7 @@ void* TESRegionGrassObject_scalar_deleting_dtor(PolymorphicObject* object, uint3
 
 // @f4 0x1402914a0
 namespace ns_TESRegionObjectBase_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char TESRegionObjectBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESRegionObjectBase_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -243,12 +219,7 @@ void* TESRegionObjectBase_scalar_deleting_dtor(PolymorphicObject* object, uint32
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;

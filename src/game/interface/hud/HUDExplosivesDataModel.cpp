@@ -18,7 +18,7 @@
 #include "TESObjectREFR.h"
 #include "shared/BSPointerHandleManagerInterface.h"
 #include "shared/ReadWriteLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTEventSource.h"
 #include "shared/BSTValueRequestEvent.h"
 #include "types/HUDExplosiveIndicatorData.h"
@@ -29,6 +29,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class ExplosiveIndicatorResultEvent;
@@ -138,7 +139,7 @@ extern "C" void* HUDExplosivesDataModel_vftable;
 struct HUDExplosivesDataModel {
     void* vftable;
     uint8_t unk08[0x30];
-    uint8_t unk38[0x8];
+    uint8_t ValidHUDModes[0x8];
 };
 
 extern "C" void* HUDExplosivesDataModel_ctor(HUDExplosivesDataModel* self)
@@ -146,7 +147,7 @@ extern "C" void* HUDExplosivesDataModel_ctor(HUDExplosivesDataModel* self)
     self->vftable = &HUDExplosivesDataModel_vftable;
     BSTValueEventSource_ExplosiveIndicatorResultEvent_ctor(&self->unk08);
     void* r = nsHUDModes_QExplosiveIndicatorsModesA();
-    HUDModes_ctor(&self->unk38, r);
+    HUDModes_ctor(&self->ValidHUDModes, r);
     void* ev = BSTSingletonSDMBase_pinstanceS_HUDModeEvent;
     if (ev == nullptr) {
         ev = BSTGlobalEvent_EventSource_HUDModeEvent_ctor(&BSTSingletonSDMOpStaticBuffer_cBuffer_HUDModeEvent, static_cast<uint8_t*>(BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) + 0x10);
@@ -1610,18 +1611,11 @@ void HUDExplosiveIndicatorDataArray_dtor(HUDExplosiveIndicatorDataArray* self)
 
 // @f4 0x140a331c0
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTEventSink_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_ExplosiveIndicatorResultEvent(void** self, uint32_t flags) {
@@ -1634,22 +1628,14 @@ void* BSTEventSink_scalar_deleting_dtor_ExplosiveIndicatorResultEvent(void** sel
 
 // @f4 0x140a33210
 namespace ns_BSTValueEventSource_ExplosiveIndicatorResultEvent_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTValueEventSource_ExplosiveIndicatorResultEvent_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTValueEventSource_ExplosiveIndicatorResultEvent_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSTValueEventSource_ExplosiveIndicatorResultEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1658,18 +1644,10 @@ void* BSTValueEventSource_ExplosiveIndicatorResultEvent_scalar_deleting_dtor(voi
 // @f4 0x140a33270
 namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_ExplosiveIndicatorResultEvent {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    operator delete(memory);
 }
 
 class BSTGlobalEvent
@@ -1719,10 +1697,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ExplosiveIndicatorR
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_ExplosiveIndicatorResultEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfExplosiveIndicatorResultEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfExplosiveIndicatorResultEvent(void* object, uint32_t flags) {
@@ -1730,10 +1704,7 @@ void* DeleteEventSourceOfExplosiveIndicatorResultEvent(void* object, uint32_t fl
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1741,13 +1712,8 @@ void* DeleteEventSourceOfExplosiveIndicatorResultEvent(void* object, uint32_t fl
 
 // @f4 0x140a33350
 namespace ns_HUDExplosiveIndicatorDataArray_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct HUDExplosiveIndicatorDataArray {
@@ -1766,9 +1732,7 @@ void* HUDExplosiveIndicatorDataArray_scalar_deleting_dtor(HUDExplosiveIndicatorD
     BSTArrayBase_dtor(&object->ActiveExplosivesA_iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1776,22 +1740,14 @@ void* HUDExplosiveIndicatorDataArray_scalar_deleting_dtor(HUDExplosiveIndicatorD
 
 // @f4 0x140a333d0
 namespace ns_HUDExplosivesDataModel_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDExplosivesDataModel_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDExplosivesDataModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDExplosivesDataModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2313,7 +2269,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_global;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -2321,10 +2276,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveI
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_global) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_global->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ExplosiveIndicatorResultEvent_global = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ExplosiveIndicatorResultEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ExplosiveIndicatorResultEvent
@@ -2373,7 +2325,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ExplosiveIndicatorResultEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent_global;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -2381,10 +2332,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ExplosiveIndicatorResultEvent >
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent_global) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent_global->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_ExplosiveIndicatorResultEvent_global = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<ExplosiveIndicatorResultEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ExplosiveIndicatorResultEvent_ProcessEvent

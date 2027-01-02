@@ -33,6 +33,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
+#include "shared/bscoremath.h"
 
 // @f4 0x14065c0c0  shared/formulas/AiFormulas.cpp:1039
 namespace ns_AiFormulas_GetDetectionDistance {
@@ -261,17 +262,17 @@ struct WorldSpace
 
 bool TESObjectREFR::AiFormulas_GetInDetectionExterior()
 {
-    bool result = true;
+    bool bexterior = true;
     if (pParentCell)
     {
-        result = !pParentCell->loaded3D;
+        bexterior = !pParentCell->loaded3D;
     }
-    if (result)
+    if (bexterior)
     {
         WorldSpace* pworld = (WorldSpace*)GetWorldspace();
-        result = !pworld || !pworld->pLightingTemplate;
+        bexterior = !pworld || !pworld->pLightingTemplate;
     }
-    return result;
+    return bexterior;
 }
 }   // namespace ns_AiFormulas_GetInDetectionExterior
 
@@ -512,8 +513,7 @@ int AiFormulas_ComputePickpocketSuccess(float first, float afTargetSkill, uint32
     if (aPlacingItem)
         value *= fPickPocketPlaceChanceMult_uValue_str;
 
-    value = value > fPickPocketMaxChance_uValue_str ? fPickPocketMaxChance_uValue_str
-          : (value >= fPickPocketMinChance_uValue_str ? value : fPickPocketMinChance_uValue_str);
+    BSClamp(value, fPickPocketMinChance_uValue_str, fPickPocketMaxChance_uValue_str);
 
     int truncated = static_cast<int>(value);
     int adjusted = truncated + (value - static_cast<float>(truncated) >= 0.5f ? 1 : 0);
@@ -913,17 +913,17 @@ public:
 };
 unsigned int AiFormulas::GetIntelligenceLevel(unsigned int auiIntelligenceValue)
 {
-    unsigned int level = 0;
+    unsigned int eresult = 0;
     unsigned int i = 3;
     IntelligenceThreshold** entry = &pActorIntelligenceArray_3;
     do {
-        if (level != 0) return level;
+        if (eresult != 0) return eresult;
         IntelligenceThreshold* p = *entry;
-        if (auiIntelligenceValue >= p->threshold) level = i;
+        if (auiIntelligenceValue >= p->threshold) eresult = i;
         --entry;
         --i;
     } while (i != 0);
-    return level;
+    return eresult;
 }
 }   // namespace ns_AiFormulas_GetIntelligenceLevel
 

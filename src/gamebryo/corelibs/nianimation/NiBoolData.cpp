@@ -7,6 +7,10 @@
 #include "types/NiStream.h"
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c33500  gamebryo/corelibs/nianimation/NiBoolData.cpp:103
 namespace ns_NiBoolData_LoadBinary {
@@ -194,19 +198,19 @@ bool NiFloatData::Equals(NiFloatData* pkObject)
         return false;
     }
     KeyCompare pfnEqualFunc = NiAnimationKey_ms_equals_30[m_eRequestType];
-    unsigned int iKeyIndex = 0;
+    unsigned int ui = 0;
     if (m_uiNumKeys > 0)
     {
         do
         {
-            void* a = (char*)pkObject->m_pKeyArray + (unsigned int)m_ucKeyDataSize * iKeyIndex;
-            void* n = (char*)m_pKeyArray + (unsigned int)m_ucKeyDataSize * iKeyIndex;
+            void* a = (char*)pkObject->m_pKeyArray + (unsigned int)m_ucKeyDataSize * ui;
+            void* n = (char*)m_pKeyArray + (unsigned int)m_ucKeyDataSize * ui;
             if (!pfnEqualFunc(n, a))
             {
                 return false;
             }
-            ++iKeyIndex;
-        } while (iKeyIndex < m_uiNumKeys);
+            ++ui;
+        } while (ui < m_uiNumKeys);
     }
     return true;
 }
@@ -276,16 +280,14 @@ uint64_t NiAnimationKey_GuaranteeKeyAtStartAndEnd(uint32_t, uint32_t, uint64_t, 
 
 void NiBoolData_GuaranteeKeysAtStartAndEnd(uint64_t self, float fStartTime, float fEndTime)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x10);
-    if (value1 <= 0) {
+    const uint32_t numKeys = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    if (numKeys <= 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x20);
-    uint64_t pkKeys = value2;
+    uint64_t pkKeys = *reinterpret_cast<const uint64_t*>(self + 0x18);
     NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::BOOLKEY, value3, reinterpret_cast<uintptr_t>(&pkKeys), self + 0x10, fStartTime, fEndTime);
-    const uint64_t value6 = pkKeys;
-    *reinterpret_cast<uint64_t*>(self + 0x18) = value6;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = pkKeys;
 }
 
 // @f4 0x141c339b0  gamebryo/corelibs/nianimation/NiBoolData.cpp:74
@@ -350,30 +352,30 @@ void NiBoolData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_NiB
     }
     if (m_uiNumKeys != 0)
     {
-        int value2 = m_uiNumKeys;
+        int numKeys = m_uiNumKeys;
         void* value3 = m_pkKeys;
         int value4 = m_eType;
         (&pkNewKeys)[0] = 0;
         (&uiNewNumKeys)[0] = 0;
-        NiAnimationKey_CopySequence(NiAnimationKey::BOOLKEY, value4, value3, value2, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
+        NiAnimationKey_CopySequence(NiAnimationKey::BOOLKEY, value4, value3, numKeys, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
         NiBoolData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m_eType);
     }
     if (apArg4->m_pObject != (void*)value8)
     {
-        Object5* value10 = apArg4->m_pObject;
+        Object5* ptmp = apArg4->m_pObject;
         if (value8 != 0)
         {
             void* value9 = apArg4->m_pObject;
             _InterlockedIncrement((long*)&value8->m_uiRefCount);
-            value10 = (Object5*)value9;
+            ptmp = (Object5*)value9;
         }
         (&apArg4->m_pObject)[0] = (Object5*)value8;
-        if (value10 != 0)
+        if (ptmp != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
+            long count0 = _InterlockedDecrement((long*)&ptmp->m_uiRefCount);
             if (count0 == 0)
             {
-                value10->DeleteThis();
+                ptmp->DeleteThis();
             }
         }
     }
@@ -430,26 +432,18 @@ NiBoolData::NiBoolData() throw()
 }
 
 // @f4 0x141c33b70  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiBoolData_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_NiBoolData_operator_assign {
+// Only the counted base of the class matters here.
+class NiBoolData : public NiRefObject {};
+}   // namespace ns_NiPointer_NiBoolData_operator_assign
+template NiPointer<ns_NiPointer_NiBoolData_operator_assign::NiBoolData>&
+    NiPointer<ns_NiPointer_NiBoolData_operator_assign::NiBoolData>::operator=(
+        const NiPointer<ns_NiPointer_NiBoolData_operator_assign::NiBoolData>&);
+
 
 // @f4 0x141c33bc0
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 
 void* NiBoolKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
@@ -458,21 +452,13 @@ void* NiBoolKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     {
         if ((apArg2 & 1) != 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (void*)((uintptr_t)apArg1 - 4), 0);
+            MemoryManager::Instance().Deallocate((void*)((uintptr_t)apArg1 - 4), false);
         }
         return (void*)((uintptr_t)apArg1 - 4);
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -480,7 +466,6 @@ void* NiBoolKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 // @f4 0x141c33c50
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiBoolData_dtor(void*, int);
 
@@ -489,11 +474,7 @@ void* NiBoolData_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiBoolData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

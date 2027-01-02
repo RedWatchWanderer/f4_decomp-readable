@@ -2,6 +2,9 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define HK_DISABLE_MATH_CONSTRUCTORS
 #define NIREFOBJECT_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
 #include "NiBound.h"
@@ -83,6 +86,8 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_NiProperty.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
+#include "types/BSCubeMapCamera.h"
 
 // @f4 0x1407db450  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -206,7 +211,7 @@ public:
         _InterlockedIncrement((long*)&NiRefObject_ms_uiObjects);
     }
     virtual ~NiRefObject() throw() {}
-    virtual void DeleteThis() throw() {}
+    virtual void DeleteThis() throw();
 
     uint32_t m_uiRefCount;
 };
@@ -378,20 +383,35 @@ void TESWaterObject::TESWaterObject_dtor()
 
 // @f4 0x1407db760  shared/water/TESWater.cpp:303
 namespace ns_TESWaterObject_SetPosition {
+struct TESWaterObject
+{
+    char pad0[0x1C];
+    uint32_t kWaterPlane_m_fConstant; // +0x1C
+    char pad20[0x18];
+    uint64_t spWaterReflections; // +0x38
+    char pad40[0x8];
+    uint64_t spWaterDisplacement; // +0x48
+};
+
+struct NiPoint3
+{
+    char pad0[0x8];
+    uint32_t z; // +0x8
+};
+
 uint64_t TESWaterDisplacement_SetPosition(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void TESWaterObject_SetPosition(uint64_t self, uint64_t arPos, uint64_t arg3, uint64_t arg4)
 {
-    const uint32_t value101 = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = value101;
-    const uint64_t value221 = *reinterpret_cast<const uint64_t*>(self + 0x48);
-    if (value221 != 0) {
-        TESWaterDisplacement_SetPosition(value221, arPos, arg3, arg4);
+    TESWaterObject* pTESWaterObject = reinterpret_cast<TESWaterObject*>(self);
+    pTESWaterObject->kWaterPlane_m_fConstant = reinterpret_cast<NiPoint3*>(arPos)->z;
+    const uint64_t waterDisplacement = pTESWaterObject->spWaterDisplacement;
+    if (waterDisplacement != 0) {
+        TESWaterDisplacement_SetPosition(waterDisplacement, arPos, arg3, arg4);
     }
-    const uint64_t value361 = *reinterpret_cast<const uint64_t*>(self + 0x38);
-    if (value361 != 0) {
-        const uint32_t value451 = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
-        *reinterpret_cast<uint32_t*>(value361 + 0x20) = value451;
+    const uint64_t waterReflections = pTESWaterObject->spWaterReflections;
+    if (waterReflections != 0) {
+        *reinterpret_cast<uint32_t*>(waterReflections + 0x20) = reinterpret_cast<NiPoint3*>(arPos)->z;
     }
 }
 }   // namespace ns_TESWaterObject_SetPosition
@@ -453,7 +473,7 @@ struct TESWaterDisplacement
 struct Object2
 {
     uint8_t pad0[0x88];
-    NiNode* m88; // +0x88
+    NiNode* spWaterRoot; // +0x88
 };
 
 struct NiNode
@@ -546,7 +566,7 @@ void* TESWaterDisplacement_dtor(TESWaterDisplacement* apArg1)
     apArg1->m0 = TESWaterDisplacement_vftable;
     if (BSTSingletonSDMBase_pinstanceS_TESWaterSystem != 0)
     {
-        BSTSingletonSDMBase_pinstanceS_TESWaterSystem->m88->DetachChild(apArg1->spDisplacementGeometry);
+        BSTSingletonSDMBase_pinstanceS_TESWaterSystem->spWaterRoot->DetachChild(apArg1->spDisplacementGeometry);
     }
     if (apArg1->spDisplacementGeometry != 0)
     {
@@ -560,18 +580,18 @@ void* TESWaterDisplacement_dtor(TESWaterDisplacement* apArg1)
     }
     if (apArg1->spDisplacementGeometry != 0)
     {
-        NiAVObject* value4 = apArg1->spDisplacementGeometry;
+        NiAVObject* oldDisplacementGeometry = apArg1->spDisplacementGeometry;
         if (_InterlockedDecrement((long*)&apArg1->spDisplacementGeometry->m_uiRefCount) == 0)
         {
-            value4->DeleteThis();
+            oldDisplacementGeometry->DeleteThis();
         }
     }
     if (apArg1->spWaterMaterial != 0)
     {
-        BSWaterShaderMaterial* value6 = apArg1->spWaterMaterial;
+        BSWaterShaderMaterial* waterMaterial = apArg1->spWaterMaterial;
         if (_InterlockedDecrement((long*)&apArg1->spWaterMaterial->uiRefCount) == 0)
         {
-            value6->vf0(1);
+            waterMaterial->vf0(1);
         }
     }
     apArg1->m0 = NiRefObject_vftable;
@@ -813,26 +833,11 @@ TESWaterNormals::~TESWaterNormals() {
 
 // @f4 0x1407dd080  shared/water/TESWater.cpp:267
 namespace ns_TESWaterSystem_dtor {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-  static MemoryManager &GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-  }
-  void Deallocate(void *mem, bool alignmentRequired) throw();
-
-protected:
-  static void UpdateInitState(char *storage, unsigned *state) throw();
-};
-
 class BSFixedString {
 public:
   ~BSFixedString() throw();
   static void operator delete(void *mem) {
-    MemoryManager::GetSingleton().Deallocate(mem, false);
+    MemoryManager::Instance().Deallocate(mem, false);
   }
   const char *pData;
 };
@@ -1730,7 +1735,7 @@ public:
     BSMultiBound* multiBound;
 };
 
-class BSMultiBoundRoom : public BSMultiBoundNode {};
+class BSMultiBoundRoom;
 
 class NiCullingProcess {
 public:
@@ -1896,7 +1901,7 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* apWaterObject, const
         pworldSpace = tes->GetWorldSpace();
     }
 
-    bool visible;
+    bool bvisible;
     if (pfadenode && (tes->pInteriorCell || (pworldSpace && (pworldSpace->cFlags & TESWorldSpace::kNoSky)))) {
         if (pfadenode->m_pkParent) {
             BSPortalGraphEntry* pgentry = appMain->GetCameraPortalGraphEntry();
@@ -1924,7 +1929,7 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* apWaterObject, const
                 int puisaveActive[256];
                 if (apWaterObject->MultiBoundShapeA.size > 0) {
                     uint32_t index = 0;
-                    visible = false;
+                    bvisible = false;
                     do {
                         pcf->GetActivePlaneState(puisaveActive, 256);
                         BSMultiBoundShape* shape = apWaterObject->MultiBoundShapeA[index];
@@ -1934,43 +1939,43 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* apWaterObject, const
                             bmbvis = pcf->ProcessMultiBound(reinterpret_cast<TreeContext*>(shape));
                         }
                         shape->kCullResult = bmbvis ? BSMultiBoundShape::kVisible : BSMultiBoundShape::kCulled;
-                        visible |= bmbvis;
+                        bvisible |= bmbvis;
                         pcf->SetActivePlaneState(puisaveActive, 256);
                         apCullingProcess->activePlaneState = uicullingplanes;
-                    } while (++index < apWaterObject->MultiBoundShapeA.size && !visible);
+                    } while (++index < apWaterObject->MultiBoundShapeA.size && !bvisible);
                 } else {
                     pcf->GetActivePlaneState(puisaveActive, 256);
                     const uint32_t uicullingplanes = apCullingProcess->activePlaneState;
                     if (!pcf->includesBaseFrustum && !apCullingProcess->TestBaseVisibility(pavobj->m_kWorldBound)) {
                         goto culled;
                     }
-                    visible = true;
+                    bvisible = true;
                     if (!pcf->Process(pavobj)) {
                     culled:
-                        visible = false;
+                        bvisible = false;
                     }
                     pcf->SetActivePlaneState(puisaveActive, 256);
                     apCullingProcess->activePlaneState = uicullingplanes;
                 }
             } else {
-                visible = false;
+                bvisible = false;
             }
         } else {
-            visible = false;
-            for (uint32_t index = 0; index < apWaterObject->MultiBoundShapeA.size && !visible; ++index) {
+            bvisible = false;
+            for (uint32_t index = 0; index < apWaterObject->MultiBoundShapeA.size && !bvisible; ++index) {
                 BSMultiBoundShape* shape = apWaterObject->MultiBoundShapeA[index];
-                visible = apCullingProcess->TestBaseVisibility(*shape);
-                shape->kCullResult = visible ? BSMultiBoundShape::kVisible : BSMultiBoundShape::kCulled;
+                bvisible = apCullingProcess->TestBaseVisibility(*shape);
+                shape->kCullResult = bvisible ? BSMultiBoundShape::kVisible : BSMultiBoundShape::kCulled;
             }
         }
         if (pmbnode) {
-            pmbnode->multiBound->spShape->kCullResult = visible ? BSMultiBoundShape::kVisible : BSMultiBoundShape::kCulled;
+            pmbnode->multiBound->spShape->kCullResult = bvisible ? BSMultiBoundShape::kVisible : BSMultiBoundShape::kCulled;
         }
     } else {
         ShadowSceneNode* pssn = BSShaderManager_St;
         if (!(pavobj->m_uFlags & NiAVObject::kAppCulled) && passesFade && pavobj->m_pkParent &&
             pavobj->m_pkParent->GetRTTI() == &BSMultiBoundNode_ms_RTTI) {
-            visible = true;
+            bvisible = true;
             if (apWaterObject->MultiBoundShapeA.size > 0) {
                 if (pmbnode) {
                     pmbnode->multiBound->spShape->kCullResult = BSMultiBoundShape::kCulled;
@@ -1980,30 +1985,30 @@ bool TESWaterSystem::ComputeWaterVisibility(TESWaterObject* apWaterObject, const
                     shape->kCullResult = BSMultiBoundShape::kUntested;
                     pssn->UpdateMultiboundVisibility(shape, arViewPoint, *apCullingProcess);
                     if (shape->kCullResult == BSMultiBoundShape::kVisible) {
-                        visible = BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(arViewPoint, *apCullingProcess, shape);
-                        if (visible) {
+                        bvisible = BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(arViewPoint, *apCullingProcess, shape);
+                        if (bvisible) {
                             if (pmbnode) {
                                 pmbnode->multiBound->spShape->kCullResult = BSMultiBoundShape::kVisible;
                             }
                             break;
                         }
                     } else {
-                        visible = false;
+                        bvisible = false;
                     }
                 }
             } else if (pmbnode) {
                 pmbnode->multiBound->spShape->kCullResult = BSMultiBoundShape::kUntested;
                 pssn->UpdateMultiboundVisibility(pmbnode, arViewPoint, *apCullingProcess);
-                visible = IsWaterObjectVisible(apWaterObject->spWaterObject);
-                if (visible) {
-                    visible = BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(arViewPoint, *apCullingProcess, pmbnode->multiBound);
+                bvisible = IsWaterObjectVisible(apWaterObject->spWaterObject);
+                if (bvisible) {
+                    bvisible = BSShaderUtil::GetMultiBoundVisibleAgainstActiveOccluders(arViewPoint, *apCullingProcess, pmbnode->multiBound);
                 }
             }
         } else {
-            visible = false;
+            bvisible = false;
         }
     }
-    return visible;
+    return bvisible;
 }
 }   // namespace ns_TESWaterSystem_ComputeWaterVisibility
 
@@ -2104,7 +2109,7 @@ TESWaterNormals* TESWaterSystem::FindWaterNormals(const TESWaterForm* value)
 namespace ns_TESWaterSystem_AddLODWater {
 class NiAVObject;
 class TESWaterSystem;
-struct ExtraData;
+struct BSMultiBoundNode;
 struct Handler;
 struct Queue;
 
@@ -2123,7 +2128,7 @@ struct TESWorldSpace
 };
 
 bool TESWorldSpace_GetNoLODWater(TESWorldSpace* target);
-void NiAVObject_Update(ExtraData* extra, NiUpdateData* data);
+void NiAVObject_Update(BSMultiBoundNode* self, NiUpdateData* data);
 
 struct VTableBase
 {
@@ -2189,7 +2194,7 @@ struct VTableBase
 
 struct NiNode : VTableBase
 {
-    virtual void AttachChild(ExtraData* extra, bool flag) = 0;
+    virtual void AttachChild(BSMultiBoundNode* extra, bool flag) = 0;
 };
 
 struct TESObjectACTI : VTableBase
@@ -2229,10 +2234,10 @@ TESWaterReflections* TESWaterSystem_FindWaterReflectionSkyOnly(void* output);
 
 extern Queue* BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
 
-void BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(Queue* queue, ExtraData* extra);
+void BSPrecomputedVisibility_MultiCellVisibilityData_RegisterDynamicObject(Queue* queue, BSMultiBoundNode* ap3D);
 void TESWaterSystem_EnableWaterSystem(void* output);
 
-void TESWaterSystem_AddLODWater(TESWaterSystem* output, NiAVObject* apLODWater, TESWorldSpace* apWorldSpace, NiNode* apWaterLODRoot, ExtraData* apBound, bool abLODWaterHeight)
+void TESWaterSystem_AddLODWater(TESWaterSystem* output, NiAVObject* apLODWater, TESWorldSpace* apWorldSpace, NiNode* apWaterLODRoot, BSMultiBoundNode* apBound, bool abLODWaterHeight)
 {
     if (!apWorldSpace)
         return;
@@ -2373,57 +2378,6 @@ void TESWaterSystem_RemoveLODWater(TESWaterSystem* a, NiAVObject* apLODWater, Ni
 namespace ns_TESWaterSystem_EnableWaterSystem {
 extern uint8_t BSWaterShaderProperty_bEnabled;
 extern uint8_t TESWaterSystem_bUseWater_uValue_str;
-
-class NiAVObject
-{
-public:
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void unknown010();
-    virtual void unknown018();
-    virtual void unknown020();
-    virtual void unknown028();
-    virtual void unknown030();
-    virtual void unknown038();
-    virtual void unknown040();
-    virtual void unknown048();
-    virtual void unknown050();
-    virtual void unknown058();
-    virtual void unknown060();
-    virtual void unknown068();
-    virtual void unknown070();
-    virtual void unknown078();
-    virtual void unknown080();
-    virtual void unknown088();
-    virtual void unknown090();
-    virtual void unknown098();
-    virtual void unknown0a0();
-    virtual void unknown0a8();
-    virtual void unknown0b0();
-    virtual void unknown0b8();
-    virtual void unknown0c0();
-    virtual void unknown0c8();
-    virtual void unknown0d0();
-    virtual void unknown0d8();
-    virtual void unknown0e0();
-    virtual void unknown0e8();
-    virtual void unknown0f0();
-    virtual void unknown0f8();
-    virtual void unknown100();
-    virtual void unknown108();
-    virtual void unknown110();
-    virtual void unknown118();
-    virtual void unknown120();
-    virtual void unknown128();
-    virtual void unknown130();
-    virtual void unknown138();
-    virtual void unknown140();
-    virtual void unknown148();
-    virtual void unknown150();
-    virtual void unknown158();
-    virtual void unknown160();
-    virtual void SetAppCulled(uint32_t);
-};
 
 struct TESWaterObject
 {
@@ -2745,15 +2699,6 @@ void TESWaterSystem::ResetAllStencilBits()
 
 // @f4 0x1407e0b70  shared/water/TESWater.cpp:2099
 namespace ns_TESWaterSystem_CreateDisplacementGeometry {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *apInstanceBuffer,
-                          unsigned *apuiInitFence) throw();
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
-                           unsigned auiAlignment,
-                           bool abAlignmentRequired) throw();
-
-
 class NiCloningProcess;
 class NiObject : public NiRefObject {};
 extern NiObject *NiObject_Clone_NiCloningProcess(NiObject *self, NiCloningProcess &kCloning) throw();
@@ -2778,9 +2723,7 @@ public:
   char waterData[0xc0 - 0x78];
   BSWaterShaderProperty() throw();
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 
@@ -3635,11 +3578,6 @@ struct hknpCollisionQuery {
     hkUint8 m_pad19[7];                        // 0x19
 };
 
-struct hknpShapeKeyPath {
-    hkUint32 m_key;  // 0x00
-    hkInt32 m_size;  // 0x04
-};
-
 class hknpBody {
 public:
     hkTransformf m_transform;                 // 0x00
@@ -3685,7 +3623,7 @@ public:
 struct hknpShapeCastQuery : public hknpCollisionQuery {
     const hknpConvexShape* m_shape;           // 0x20
     hkUint8 m_pad28[0x18];                    // 0x28
-    hkVector4f m_ray;                         // 0x40
+    hkVector4f m_ray_m_direction;                         // 0x40
     hkUint8 m_pad50[0x10];                    // 0x50
     hkFloat32 m_maxExtraPenetration;          // 0x60
     hkFloat32 m_startFraction;                // 0x64
@@ -4128,7 +4066,7 @@ void hknpCastShapeFuncs_castShapeConvex_TESWater(
             hitFound = true;
             break;
         }
-        curBToA.getTranslation() = query.m_ray;
+        curBToA.getTranslation() = query.m_ray_m_direction;
         hkSimdFloat32 proj = curBToA.getTranslation().dot3(hitNormal);
         if (proj >= zero) {
             break;
@@ -4175,11 +4113,9 @@ uint8_t MovePlane(layout::BSGeometry* apGeometry, uint64_t arPos)
 {
     const uint64_t pprop = reinterpret_cast<uint64_t>(apGeometry->spProperties[1].m_pObject);
     if (pprop != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pprop);
         const uint64_t callResult1 = reinterpret_cast<NiObject*>(pprop)->GetRTTI();
         if (callResult1 == reinterpret_cast<uintptr_t>(BSWaterShaderProperty_ms_RTTI)) {
-            const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
-            *reinterpret_cast<uint32_t*>(pprop + 0x84) = value4;
+            *reinterpret_cast<uint32_t*>(pprop + 0x84) = *reinterpret_cast<const uint32_t*>(arPos + 0x8);
             return 1;
         }
         return 0;
@@ -4348,10 +4284,10 @@ struct ReflectionFace
 int SortCubeMapSides(const void* left, const void* right)
 {
     const float fp1 = static_cast<const ReflectionFace*>(left)->priority;
-    const float rightPriority = static_cast<const ReflectionFace*>(right)->priority;
-    if (!(fp1 >= rightPriority))
+    const float fp2 = static_cast<const ReflectionFace*>(right)->priority;
+    if (!(fp1 >= fp2))
         return -1;
-    return fp1 > rightPriority;
+    return fp1 > fp2;
 }
 
 // @f4 0x1407e2dd0  bsmain/BSQueuedResourceCollection.h:216
@@ -4491,23 +4427,23 @@ int DoAddWater_operator_call(DoAddWater* visitor, TraversalNode* node);
 int BSVisit_TraverseScenegraphAVObjects_DoAddWater(TraversalNode* apAVObject, DoAddWater* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = DoAddWater_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = DoAddWater_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_DoAddWater(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_DoAddWater(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_DoAddWater
 
@@ -4521,23 +4457,23 @@ int DoRemoveWater_operator_call(DoRemoveWater* visitor, TraversalNode* node);
 int BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(TraversalNode* apAVObject, DoRemoveWater* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = DoRemoveWater_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = DoRemoveWater_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_DoRemoveWater(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_DoRemoveWater
 
@@ -4648,19 +4584,6 @@ public:
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;  // 120
 };
 
-
-// src: RTTI (BSShaderMaterial)
-class BSShaderMaterial : public BSIntrusiveRefCounted {
-public:
-    virtual ~BSShaderMaterial();
-
-    uint32_t unk0C;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-};
 
 // src: RTTI (BSWaterShaderMaterial)
 class BSWaterShaderMaterial : public BSShaderMaterial {
@@ -5133,8 +5056,7 @@ uint64_t NiTMapBase_dtor_Actor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiTMapBase_vftable_Actor);
     NiTMapBase_RemoveAll_Actor();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    return NiFree_NiMemoryDefines(value3);
+    return NiFree_NiMemoryDefines(*reinterpret_cast<const uint64_t*>(self + 0x10));
 }
 }   // namespace ns_NiTMapBase_dtor_Actor
 
@@ -5238,205 +5160,44 @@ void DestroyNiTPointerMap_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_Wadi
 
 // @f4 0x1407e3eb0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSWaterShaderMaterial {
-struct BSWaterShaderMaterial
+struct BSWaterShaderMaterial : public BSIntrusiveRefCounted
 {
 	virtual ~BSWaterShaderMaterial();
-	long uiRefCount;
 };
-
-BSWaterShaderMaterial** BSTSmartPointer_operator_assign_BSWaterShaderMaterial(BSWaterShaderMaterial** apThis, BSWaterShaderMaterial* apRhs)
-{
-	BSWaterShaderMaterial* ptmp = *apThis;
-	if (apRhs != ptmp)
-	{
-		if (apRhs)
-			_InterlockedIncrement(&apRhs->uiRefCount);
-		*apThis = apRhs;
-		if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
-			delete ptmp;
-	}
-	return apThis;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_BSWaterShaderMaterial
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSWaterShaderMaterial::BSWaterShaderMaterial, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSWaterShaderMaterial::BSWaterShaderMaterial, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_BSWaterShaderMaterial::BSWaterShaderMaterial*);
 
 // @f4 0x1407e3ef0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSCubeMapCamera_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSCubeMapCamera>& NiPointer<BSCubeMapCamera>::operator=(BSCubeMapCamera*);
 
-struct NiPointer_BSCubeMapCamera {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSCubeMapCamera* NiPointer_BSCubeMapCamera_operator_assign(NiPointer_BSCubeMapCamera* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSCubeMapCamera_operator_assign
 
 // @f4 0x1407e3f30  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_TESWaterDisplacement_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<TESWaterDisplacement>&
+    NiPointer<TESWaterDisplacement>::operator=(const NiPointer<TESWaterDisplacement>&);
+
 
 // @f4 0x1407e3f70  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_TESWaterDisplacement_operator_assign_2 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<TESWaterDisplacement>& NiPointer<TESWaterDisplacement>::operator=(TESWaterDisplacement*);
 
-struct NiPointer_TESWaterDisplacement {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_TESWaterDisplacement* NiPointer_TESWaterDisplacement_operator_assign_2(NiPointer_TESWaterDisplacement* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_TESWaterDisplacement_operator_assign_2
 
 // @f4 0x1407e3fb0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_TESWaterNormals_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<TESWaterNormals>& NiPointer<TESWaterNormals>::operator=(const NiPointer<TESWaterNormals>&);
+
 
 // @f4 0x1407e3ff0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_TESWaterNormals_operator_assign_2(OwnedRef** destination, OwnedRef* apObject) {
-    auto next = apObject;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<TESWaterNormals>& NiPointer<TESWaterNormals>::operator=(TESWaterNormals*);
+
 
 // @f4 0x1407e4030  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_TESWaterReflections_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<TESWaterReflections>&
+    NiPointer<TESWaterReflections>::operator=(const NiPointer<TESWaterReflections>&);
+
 
 // @f4 0x1407e4070  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_TESWaterReflections_operator_assign_2 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<TESWaterReflections>& NiPointer<TESWaterReflections>::operator=(TESWaterReflections*);
 
-struct NiPointer_TESWaterReflections {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_TESWaterReflections* NiPointer_TESWaterReflections_operator_assign_2(NiPointer_TESWaterReflections* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_TESWaterReflections_operator_assign_2
 
 // @f4 0x1407e4270  shared/water/TESWater.cpp:962
 namespace ns_DoAddWater_operator_call {
@@ -5555,17 +5316,13 @@ uint32_t DoRemoveWater_operator_call(uint64_t arg1, uint64_t apAVObject)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(apAVObject)->IsTriShape();
     if (callResult1 != 0) {
-        const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
-        const uint64_t callResult2 = TESWaterSystem_RemoveWater(value3, callResult1);
+        const uint64_t callResult2 = TESWaterSystem_RemoveWater(BSTSingletonSDMBase_pinstanceS_TESWaterSystem, callResult1);
         return BSVisit::Continue;
     }
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apAVObject);
     const uint64_t callResult2 = reinterpret_cast<NiObject*>(apAVObject)->IsNode();
-    const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_BGSWaterAudio;
-    const uint64_t callResult3 = BGSWaterAudio_IsSoundNode(value5, callResult2);
+    const uint64_t callResult3 = BGSWaterAudio_IsSoundNode(BSTSingletonSDMBase_pinstanceS_BGSWaterAudio, callResult2);
     if (static_cast<uint8_t>(callResult3) != 0) {
-        const uint64_t value7 = BSTSingletonSDMBase_pinstanceS_BGSWaterAudio;
-        BGSWaterAudio_UnRegisterWaterAudioEmitter(value7, callResult2);
+        BGSWaterAudio_UnRegisterWaterAudioEmitter(BSTSingletonSDMBase_pinstanceS_BGSWaterAudio, callResult2);
         return BSVisit::Continue;
     }
     return BSVisit::Continue;
@@ -5586,15 +5343,6 @@ public:
 	long m_uiRefCount;  // 08
 };
 
-struct MemoryManager
-{
-	void MemoryManager_UpdateInitState(int32_t* a_state);
-	void MemoryManager_Deallocate(void* a_memory, bool a_aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 struct NiPointer_TESWaterDisplacement
 {
 	NiPointer_TESWaterDisplacement* NiPointer_TESWaterDisplacement_scalar_deleting_dtor(uint32_t a_flags);
@@ -5608,9 +5356,7 @@ NiPointer_TESWaterDisplacement* NiPointer_TESWaterDisplacement::NiPointer_TESWat
 	if (held && _InterlockedDecrement(&held->m_uiRefCount) == 0)
 		held->DeleteThis();
 	if (a_flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -5618,13 +5364,6 @@ NiPointer_TESWaterDisplacement* NiPointer_TESWaterDisplacement::NiPointer_TESWat
 
 // @f4 0x1407e4460
 namespace ns_NiPointer_TESWaterNormals_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
 struct TESWaterNormals {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -5645,9 +5384,7 @@ NiPointer_TESWaterNormals* NiPointer_TESWaterNormals_scalar_deleting_dtor(NiPoin
     }
 
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
 
     return holder;
@@ -5656,13 +5393,6 @@ NiPointer_TESWaterNormals* NiPointer_TESWaterNormals_scalar_deleting_dtor(NiPoin
 
 // @f4 0x1407e44d0
 namespace ns_NiPointer_TESWaterObject_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
 struct TESWaterObject {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -5683,9 +5413,7 @@ NiPointer_TESWaterObject* NiPointer_TESWaterObject_scalar_deleting_dtor(NiPointe
     }
 
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
 
     return holder;
@@ -5694,13 +5422,6 @@ NiPointer_TESWaterObject* NiPointer_TESWaterObject_scalar_deleting_dtor(NiPointe
 
 // @f4 0x1407e4540
 namespace ns_NiPointer_TESWaterReflections_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
 struct TESWaterReflections {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -5721,9 +5442,7 @@ NiPointer_TESWaterReflections* NiPointer_TESWaterReflections_scalar_deleting_dto
     }
 
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+        MemoryManager::Instance().Deallocate(holder, false);
     }
 
     return holder;
@@ -5747,15 +5466,6 @@ class BSPointerHandle;  // src: RTTI
 template <class T>
 class NiTPointerAllocator;  // src: RTTI
 
-struct MemoryManager
-{
-	void MemoryManager_UpdateInitState(int32_t* a_state);
-	void MemoryManager_Deallocate(void* a_memory, bool a_aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void NiFree_NiMemoryDefines(void* a_memory);  // NiFree
 
 template <class Allocator, class Key, class Value>
@@ -5772,9 +5482,7 @@ public:
 
 	static void operator delete(void* a_memory)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(a_memory, false);
+		MemoryManager::Instance().Deallocate(a_memory, false);
 	}
 
 	void NiTMapBase_RemoveAll_Actor();  // RemoveAll
@@ -5802,13 +5510,9 @@ struct NiTPointerMap
     void* m_ppkHashTable; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiTMapBase_vftable_Actor[];
 extern unsigned char NiTPointerMap_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* NiTMapBase_RemoveAll_Actor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*);
 
 void* NiTPointerMap_scalar_deleting_dtor(NiTPointerMap* apArg1, int apArg2)
@@ -5820,11 +5524,7 @@ void* NiTPointerMap_scalar_deleting_dtor(NiTPointerMap* apArg1, int apArg2)
     NiFree_NiMemoryDefines(apArg1->m_ppkHashTable);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -5832,13 +5532,7 @@ void* NiTPointerMap_scalar_deleting_dtor(NiTPointerMap* apArg1, int apArg2)
 
 // @f4 0x1407e46a0
 namespace ns_BGSWaterAudio_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSWaterAudio_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSWaterAudio_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -5846,9 +5540,7 @@ void* BGSWaterAudio_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSWaterAudio_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5856,13 +5548,7 @@ void* BGSWaterAudio_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1407e4700
 namespace ns_TESWaterDisplacement_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESWaterDisplacement_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESWaterDisplacement_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -5870,9 +5556,7 @@ void* TESWaterDisplacement_scalar_deleting_dtor(void* object, uint32_t flags)
     TESWaterDisplacement_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5880,13 +5564,7 @@ void* TESWaterDisplacement_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1407e4760
 namespace ns_TESWaterNormals_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESWaterNormals_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESWaterNormals_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -5894,9 +5572,7 @@ void* TESWaterNormals_scalar_deleting_dtor(void* object, uint32_t flags)
     TESWaterNormals_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5904,13 +5580,7 @@ void* TESWaterNormals_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1407e47c0
 namespace ns_TESWaterObject_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESWaterObject_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESWaterObject_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -5918,9 +5588,7 @@ void* TESWaterObject_scalar_deleting_dtor(void* object, uint32_t flags)
     TESWaterObject_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5928,13 +5596,7 @@ void* TESWaterObject_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1407e4820
 namespace ns_TESWaterReflections_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESWaterReflections_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESWaterReflections_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -5942,9 +5604,7 @@ void* TESWaterReflections_scalar_deleting_dtor(void* object, uint32_t flags)
     TESWaterReflections_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -5952,20 +5612,11 @@ void* TESWaterReflections_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x1407e4880
 namespace ns_WadingWaterData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* WadingWaterData_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -6407,8 +6058,7 @@ uint8_t NiTMapBase_GetAt_BSPointerHandle(NiTMapBase* self,layout::BSPointerHandl
     if ((char)value3 != '\0') break;
     value1 = (uint64_t *)*value1;
   }
-  uint64_t value2 = value1[2];
-  *val = value2;
+  *val = value1[2];
   return (1);
 }
 }   // namespace ns_NiTMapBase_GetAt_BSPointerHandle

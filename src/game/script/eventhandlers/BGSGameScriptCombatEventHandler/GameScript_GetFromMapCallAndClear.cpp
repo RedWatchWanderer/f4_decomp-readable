@@ -3,7 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 
 #include <intrin.h>
@@ -23,12 +23,6 @@ struct BSIntrusiveRefCounted
 {
     volatile long lRefCount;
 };
-
-// the game's delete (kept copy 0x140003110): the block goes back to the memory manager
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 // the reference count policy of BSTSmartPointer: the object carries the count itself
 template <class T>

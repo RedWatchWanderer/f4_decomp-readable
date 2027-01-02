@@ -6,15 +6,12 @@
 #include <new>
 #include "shared/BSPathingLockData.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSNavmeshInfo.h"
 #include "types/ScrapHeap.h"
 #include "enums/BSPathing_DOOR_LOCK_DISPOSITION.h"
 
 // @f4 0x142515140  bspathfinding/BSPrecomputedNavmeshInfoPath.cpp:47
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *);
 extern void BSTArrayBase_ctor(BSTArrayBase *);
 extern void BSTArrayBase_dtor(BSTArrayBase *);
@@ -31,11 +28,6 @@ public:
   PathArray() {
     BSTArrayHeapAllocator_ctor(this);
     BSTArrayBase_ctor(this);
-  }
-  void *operator new(size_t bytes) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
   }
   T &operator[](unsigned i) { return static_cast<T *>(data)[i]; }
   __forceinline void Resize(unsigned n) {

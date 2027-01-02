@@ -6,10 +6,7 @@ namespace DirectX {
 #define F16S_MASK 0x8000
 #define F16EM_MASK 0x7fff
 #define F16MAX 0x7bff
-class HDRColorA {
-public:
-    float r, g, b, a;
-};
+class HDRColorA;
 class INTColor {
 public:
     int r, g, b;

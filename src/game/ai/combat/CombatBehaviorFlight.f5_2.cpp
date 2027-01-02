@@ -6,17 +6,12 @@
 #include <intrin.h>
 #include <new>
 #include <float.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "shared/HandleManager.h"
 
 // @f4 0x141150d00  game/ai/combat/CombatBehaviorFlight.cpp:862
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, size_t aSize,
-                           unsigned auiAlignment, bool abAlignmentRequired);
 
 struct CombatPathFlag {
   __int64 iFlags;
@@ -89,14 +84,14 @@ public:
       m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -203,11 +198,6 @@ class CombatDisableActionController : public NiRefObject {
 public:
   void *actionState;
   CombatDisableActionController(Actor *);
-  static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate((MemoryManager *)MemoryManager_Instance_cbuffer, size, 0, false);
-  }
 };
 extern CombatPath *CombatPathUtilities_CreateLandingPath(Actor *, TESObjectREFR *, int,
                                  CombatFlagsT<__int64>);

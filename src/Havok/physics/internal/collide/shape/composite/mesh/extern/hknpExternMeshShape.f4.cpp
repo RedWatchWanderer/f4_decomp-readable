@@ -292,10 +292,6 @@ struct hkcdSimdTree {
     char bounds[112];
     __m128 lx, hx;
   };
-  struct LeafCollector {
-    virtual ~LeafCollector() {}
-    virtual void unk00(const unsigned *, int) = 0;
-  };
   int m_storage;
   Node *m_nodes;
 };
@@ -383,10 +379,6 @@ struct hkcdSimdTree {
   struct Node {
     char bounds[112];
     __m128 lx, hx;
-  };
-  struct LeafCollector {
-    virtual ~LeafCollector() {}
-    virtual void addLeaves(const unsigned *, int) = 0;
   };
   int m_storage;
   Node *m_nodes;

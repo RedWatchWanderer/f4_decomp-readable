@@ -1,6 +1,7 @@
 // Functions of game/misc/Main in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <time.h>
 #include <windows.h>
@@ -25,6 +26,7 @@
 #include "NiRefObject.h"
 #include "types/PlayerCharacter.h"
 #include "Actor.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140d360a0  game/misc/Main.cpp:9316
 namespace ns_Main_StartUp {
@@ -39,16 +41,9 @@ extern __declspec(thread) int etMemContextS;
 void* BSTSingletonImplicit_StageEventSource_QInstance();
 void BSTEventSource_MainStatus_StageEvent_Notify(void* p, int* a);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* mm, int* state);
-
 static inline void* HeapAlloc_FUN(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct ContextSave {
@@ -217,7 +212,7 @@ extern IOManager* pIOManager;
 
 struct Flags940_FUN {
     char unk000[0x940];
-    bool unk940;
+    bool kQueuedTargetLoc_bIsValid;
 };
 extern Flags940_FUN* pPlayer;
 extern bool bPipboyCompanionEnabled_uValue_str;
@@ -665,7 +660,7 @@ bool Main_StartUp()
         SendState(2);
 
         if (HasText(sStartingCell_uValue_str) || (HasText(sStartingWorld_uValue_str) && HasText(sStartingCellX_uValue_str) && HasText(sStartingCellY_uValue_str))) {
-            if (!pPlayer->unk940) {
+            if (!pPlayer->kQueuedTargetLoc_bIsValid) {
                 void* pstartcell = 0;
                 startGame = Main_InitStartCell(&pstartcell);
                 if (!startGame) {
@@ -818,8 +813,6 @@ struct Provider {
 
 extern EngineGlobals* BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern uint8_t BSGraphics_gRenderer;
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern void* BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;
 extern uint8_t BSGraphics_gRenderTargetManager;
 extern void* BSTSingletonSDMBase_pinstanceS_MenuControls;
@@ -860,7 +853,6 @@ void BSGraphics_Renderer_ResetState(void* renderer);
 void BSGraphics_RenderTargetManager_SetCurrentRenderTarget(void* targets, int target, int index, int mode);
 void BSGraphics_RenderTargetManager_SetCurrentDepthStencilTarget(void* targets, int target, int index, int depth, bool flag);
 bool MenuControls_IsScreenshotQueued(void* manager);
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
 
 void ScrapHeap_SetKeepPages(void* scrapHeap);
 void HUDMenuUtils_CacheWorldToScreenMatrix(NiCamera* context);
@@ -914,9 +906,7 @@ void Main::Swap()
     bool bscreenshot = MenuControls_IsScreenshotQueued(BSTSingletonSDMBase_pinstanceS_MenuControls);
     if (Main_bGameSystemsShouldUpdate && pPlayer && pPlayer->vtable->unk460(pPlayer) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ScrapHeap_SetKeepPages(reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->GetThreadScrapHeap());
+        ScrapHeap_SetKeepPages(MemoryManager::Instance().GetThreadScrapHeap());
         HUDMenuUtils_CacheWorldToScreenMatrix(Main_spWorldRoot->unk140);
         FloatTriple* tint = PlayerCamera_QCameraEquals(BSTSingletonSDMBase_pinstanceS_PlayerCamera, 0) ? &pPlayer->color : &NiPoint3_ZERO;
         NiTransform_PlayerAdjust = tint->x;
@@ -1023,7 +1013,6 @@ void Main::PostSwapProcess()
 	float fupdateTime = appTimer_fDelta;
 	EyeTrackingService_UpdateEyeTracking(fupdateTime);
 	unsigned __int64 update = PendingHeadTrackQueue_Update(fupdateTime);
-	unsigned __int64 v1 = update;
 	NonMorphFaceManagement_Update(fupdateTime);
 	}
 	}
@@ -1057,24 +1046,8 @@ struct ContextScope
     uint32_t old;
 };
 
-class ScrapHeap;
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap();
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* heap, int* initState);
 void ScrapHeap_SetKeepPages(ScrapHeap* heap);
 void ScrapHeap_ClearKeepPages(ScrapHeap* heap);
-
-static inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return &MemoryManager_Instance_cbuffer;
-}
 
 struct UI
 {
@@ -1707,12 +1680,12 @@ void Main::OnIdle()
     if (BSTSingletonSDMBase_pinstanceS_TESDataHandler)
         BSPlatform_BSBethesdaPlatform_Update(BSTSingletonSDMBase_pinstanceS_BSPlatform);
 
-    Main_OnIdle_UpdateHighActorsArraySorted(this, fMaxFocusShadowMapDistance_uValue_str > fMaxActorVegetationCollisionDistance_uValue_str ? fMaxFocusShadowMapDistance_uValue_str : fMaxActorVegetationCollisionDistance_uValue_str);
+    Main_OnIdle_UpdateHighActorsArraySorted(this, BSMAX(fMaxFocusShadowMapDistance_uValue_str, fMaxActorVegetationCollisionDistance_uValue_str));
     Main_Swap(this);
 
     bool bAIThreadsWereRunning = JobListManager_CheckState(JobListManager::RS_NONE);
     JobListManager_WaitForThreads();
-    ScrapHeap_SetKeepPages(GetMemoryManager()->GetThreadScrapHeap());
+    ScrapHeap_SetKeepPages(MemoryManager::Instance().GetThreadScrapHeap());
 
     if (!bAIThreadsWereRunning)
     {
@@ -1767,7 +1740,7 @@ void Main::OnIdle()
             BSFaceGenNiNode_UpdateAllChildrenMorphData(reinterpret_cast<PlayerCharacter*>(pPlayer)->GetFaceNodeSkinned(), true);
     }
 
-    ScrapHeap_ClearKeepPages(GetMemoryManager()->GetThreadScrapHeap());
+    ScrapHeap_ClearKeepPages(MemoryManager::Instance().GetThreadScrapHeap());
     Script_ClearOptimizations();
     ScriptLocals_ClearOptimizations();
 
@@ -1784,6 +1757,12 @@ void Main::OnIdle()
 // @f4 0x140d3c120  game/misc/Main.cpp:4428
 // Main_LaunchVisibilityQueries: 201 bytes.
 // src: reasoned name (unknown; placeholder accepted, flagged Q9)
+
+struct SceneGraph
+{
+    char pad0[0x140];
+    void* spCamera; // +0x140
+};
 
 extern "C" {
 float PlayerCamera_GetAdjustedWorldFOV(void* self);
@@ -1829,7 +1808,7 @@ extern "C" void Main_LaunchVisibilityQueries() {
         if (bFreezeFrameTargetCopied != 0) return;
     L95:
         if (UI_UseFreezeFrameDuringGamePause(BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer)) return;
-        BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQuery(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, *(void**)((char*)Main_spWorldRoot + 0x140));
+        BSPrecomputedVisibility_MultiCellVisibilityData_LaunchQuery(BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData, reinterpret_cast<SceneGraph*>(Main_spWorldRoot)->spCamera);
     }
 }
 
@@ -2096,57 +2075,29 @@ void* Main_MenuRootCamera3D() { return ((Obj*)Main_sp3DMenuRoot)->m_v; }
 
 // @f4 0x140d3c710  game/misc/Main.cpp:6833
 namespace ns_Main_FreeMenuRootNode {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
 
-extern NiRefObject* Main_spMenuRoot;
+extern NiPointer<NiRefObject> Main_spMenuRoot;
 
 void Main_FreeMenuRootNode()
 {
-	NiRefObject* pObject = Main_spMenuRoot;
-	if (pObject)
-	{
-		Main_spMenuRoot = 0;
-		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-			pObject->DeleteThis();
-	}
+	Main_spMenuRoot = 0;
 }
 }   // namespace ns_Main_FreeMenuRootNode
 
 // @f4 0x140d3c740  game/misc/Main.cpp:6828
 namespace ns_Main_FreeMenuRootNode3D {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
 
-extern NiRefObject* Main_sp3DMenuRoot;
+extern NiPointer<NiRefObject> Main_sp3DMenuRoot;
 
 void Main_FreeMenuRootNode3D()
 {
-	NiRefObject* pObject = Main_sp3DMenuRoot;
-	if (pObject)
-	{
-		Main_sp3DMenuRoot = 0;
-		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-			pObject->DeleteThis();
-	}
+	Main_sp3DMenuRoot = 0;
 }
 }   // namespace ns_Main_FreeMenuRootNode3D
 
 // @f4 0x140d3c770  game/misc/Main.cpp:6822
 namespace ns_Main_CreateMenuRootNode {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t a, bool b);
 extern "C" void* SceneGraph_ctor(void* self, const char* name, bool a, uint32_t b);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* Main_spMenuRoot;
 
 struct RefCounted {
@@ -2156,10 +2107,7 @@ struct RefCounted {
 
 extern "C" void Main_CreateMenuRootNode()
 {
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* obj = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x170, 0x10, true);
+    void* obj = MemoryManager::Instance().Allocate(0x170, 0x10, true);
     if (obj != nullptr) {
         obj = SceneGraph_ctor(obj, "Menu", true, 0);
     }
@@ -2532,10 +2480,9 @@ char* DrawWorld_QGeometryListCullingProcess(void*);
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 char* Main_GetCameraRootMultiBound(Main* self)
 {
-    char* result1 = DrawWorld_QGeometryListCullingProcess(self);
-    char* value2 = *reinterpret_cast<char**>((result1 + 0x150));
-    char* value3 = *reinterpret_cast<char**>((value2 + 0x30));
-    return value3;
+    char* geometryListCullingProcess = DrawWorld_QGeometryListCullingProcess(self);
+    char* value2 = *reinterpret_cast<char**>((geometryListCullingProcess + 0x150));
+    return *reinterpret_cast<char**>((value2 + 0x30));
 }
 }   // namespace ns_Main_GetCameraRootMultiBound
 
@@ -3180,9 +3127,7 @@ extern char* Main_spWorldRoot;
 uint32_t InitTESThread_ThreadProc(InitTESThread* self)
 {
     BSGraphics_Renderer_SetContext(BSGraphics_gRenderer, 0);
-    char* value2 = Main_spWorldRoot;
-    char* value3 = appMain;
-    Main_InitTES(value3, value2);
+    Main_InitTES(appMain, Main_spWorldRoot);
     self->bThreadIsActive = false;
     BSThread_Exit(reinterpret_cast<char*>(self), 0);
     return 0;

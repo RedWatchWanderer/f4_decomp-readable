@@ -17,10 +17,6 @@
 
 // @f4 0x141f5c0c0  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshShape.cpp:87
 namespace ns_hkMemoryMeshShape_ctor_hkFinishLoadedObjectFlag {
-struct hkStringPtr
-{
-	char m_stringAndFlag[0x8];
-};
 
 struct hkMemoryMeshShape
 {
@@ -112,10 +108,10 @@ void hkMemoryMeshShape_unlockSection(const hkMemoryMeshShape* apArg1, const hkMe
     if (section.m_material != 0)
     {
         void* value = (uint8_t*)apArg1->m_sections_m_data + ((__int64)section.m_sectionIndex * 0x38);
-        void* value2 = section.m_material;
+        void* material = section.m_material;
         HkAddReference(section.m_material);
         value3 = (Object3*)value;
-        value4 = value2;
+        value4 = material;
     }
     if (value3->m8 != 0)
     {
@@ -656,13 +652,13 @@ void* hkMemoryMeshShape::getMesh() const
 }   // namespace ns_hkMemoryMeshShape_getName
 
 // @f4 0x141f5cce0  Havok/common/geometryutilities/mesh/hkMeshShape.h:277
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hkMeshShape virtual slot 7: returns zero.
+class hkMeshShape {
 public:
     virtual int hkMeshShape_getName();
 };
 
-int BGSActionData::hkMeshShape_getName() {
+int hkMeshShape::hkMeshShape_getName() {
     return 0;
 }
 

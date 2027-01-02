@@ -138,9 +138,7 @@ public:
     unsigned m_time0, m_time1;
     __forceinline void setTime() throw() { m_time0 = static_cast<unsigned>(__rdtsc()); }
   };
-  struct TimerBeginListCommand : public TimerCommand {
-    const char *m_nameOfFirstSplit;
-  };
+  struct TimerBeginListCommand;
   static __forceinline hkMonitorStream &getInstance() throw() {
     return *static_cast<hkMonitorStream *>(TlsGetValue(hkMonitorStream_m_instance));
   }
@@ -156,7 +154,7 @@ private:
 #define TIMER_LIST(NAME1, NAME2) { hkMonitorStream &mStream = hkMonitorStream::getInstance(); if (mStream.memoryAvailable()) { hkMonitorStream::TimerBeginListCommand *__restrict h = reinterpret_cast<hkMonitorStream::TimerBeginListCommand *>(mStream.getEnd()); h->m_commandAndMonitor = NAME1; h->m_nameOfFirstSplit = NAME2; h->setTime(); mStream.setEnd((char *)(h + 1)); } }
 
 class hkbNode;
-class hkbEventPayload : public hkReferencedObject {};
+class hkbEventPayload;
 class hkbSymbolIdMap : public hkReferencedObject {
 public:
   virtual int getExternal(int) const;
@@ -166,7 +164,7 @@ struct hkbEvent {
   hkbEventPayload *m_payload;
   hkbNode *m_sender;
 };
-class hkbEventQueue {};
+class hkbEventQueue;
 class hkbBehaviorGraph {
 public:
   char m_graphData[240];
@@ -479,6 +477,12 @@ void hkbEvaluateExpressionModifier::precompute(const hkbContext &context) throw(
 
 // @f4 0x141ed15b0  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.cpp:87
 namespace ns_hkbEvaluateExpressionModifier_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbEvaluateExpressionModifier_ctor(uint64_t, uint64_t);
@@ -486,7 +490,7 @@ extern void hkbEvaluateExpressionModifier_ctor(uint64_t, uint64_t);
 void hkbEvaluateExpressionModifier_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x78);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0x78);
   if (value1 == 0) {
     return;
   }
@@ -649,6 +653,12 @@ void hkbEvaluateExpressionModifier::setInternalStateUser(const hkbContext& conte
 }   // namespace ns_hkbEvaluateExpressionModifier_setInternalStateUser
 
 // @f4 0x141ed1a30  Havok/behavior/behavior/modifier/evaluateexpression/hkbEvaluateExpressionModifier.cpp:373
+struct hkbBehaviorGraphStringData
+{
+    char pad0[0x18];
+    int m_eventNames_m_size; // +0x18
+};
+
 extern uint64_t hkString_strCmp(uint64_t, uint64_t);
 
 int hkbEvaluateExpressionModifier_getEventId(int64_t behavior,uint64_t name)
@@ -658,8 +668,8 @@ int hkbEvaluateExpressionModifier_getEventId(int64_t behavior,uint64_t name)
   int index = 0;
   int64_t value1 = *(int64_t *)(*(int64_t *)&((fields::hkbBehaviorGraph *)behavior)->m_data_m_pntr + 0x68);
   int64_t index2 = 0;
-  int64_t value4 = (int64_t)*(int *)(value1 + 0x18);
-  if (0 < value4) {
+  int64_t eventNamesSize = (int64_t)reinterpret_cast<hkbBehaviorGraphStringData*>(value1)->m_eventNames_m_size;
+  if (0 < eventNamesSize) {
     do {
       strCmp = (int)hkString_strCmp(name, *(uint64_t *)(*(int64_t *)(value1 + 0x10) + index2 * 8) &
                                     0xfffffffffffffffe);
@@ -668,7 +678,7 @@ int hkbEvaluateExpressionModifier_getEventId(int64_t behavior,uint64_t name)
       }
       ++index2;
       ++index;
-    } while (index2 < value4);
+    } while (index2 < eventNamesSize);
   }
   return -1;
 }
@@ -937,13 +947,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -966,13 +969,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

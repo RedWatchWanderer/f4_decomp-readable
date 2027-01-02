@@ -8,26 +8,48 @@
 #include "types/BSFastNavmeshTriLocation.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BSNavmeshInfo.h"
+#include "NewOverloads.h"
 
 // @f4 0x14078d3c0  shared/pathfinding/searches/NavMeshSearchSLPoint.cpp:36
 namespace ns_NavMeshSearchSLPoint_ctor {
+struct PathingRequestSafeStraightLine
+{
+    char pad0[0x8C];
+    float Goal_fGoalRadius; // +0x8C
+    char pad90[0xE8];
+    float fMinDistance; // +0x178
+    float fMaxDistance; // +0x17C
+};
+
+struct NavMeshSearchSLPoint
+{
+    char pad0[0x1E0];
+    uint64_t rCurrentRequest; // +0x1E0
+    uint64_t rBadNodes; // +0x1E8
+    uint64_t rHighLevelSolution; // +0x1F0
+    float fMinValidRadius; // +0x1F8
+    float fMaxValidRadius; // +0x1FC
+};
+
 uint64_t BSNavmeshSearch_ctor();
 
 extern unsigned char NavMeshSearchSLPoint_vftable[];
 
 uint64_t NavMeshSearchSLPoint_ctor(uint64_t self, uint64_t arRequest, uint64_t arHighLevelSolution, uint64_t arBadNodeArray)
 {
+    NavMeshSearchSLPoint* pThis = reinterpret_cast<NavMeshSearchSLPoint*>(self);
+    PathingRequestSafeStraightLine* pPathingRequestSafeStraightLine = reinterpret_cast<PathingRequestSafeStraightLine*>(arRequest);
     BSNavmeshSearch_ctor();
-    *reinterpret_cast<uint64_t*>(self + 0x1e0) = arRequest;
-    *reinterpret_cast<uint64_t*>(self + 0x1e8) = arBadNodeArray;
-    *reinterpret_cast<uint64_t*>(self + 0x1f0) = arHighLevelSolution;
+    pThis->rCurrentRequest = arRequest;
+    pThis->rBadNodes = arBadNodeArray;
+    pThis->rHighLevelSolution = arHighLevelSolution;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NavMeshSearchSLPoint_vftable);
-    const float value6 = *reinterpret_cast<const float*>(arRequest + 0x178);
-    const float value7 = *reinterpret_cast<const float*>(arRequest + 0x8c);
-    *reinterpret_cast<float*>(self + 0x1f8) = (value6 + value7);
-    const float value9 = *reinterpret_cast<const float*>(arRequest + 0x17c);
-    const float value10 = *reinterpret_cast<const float*>(arRequest + 0x8c);
-    *reinterpret_cast<float*>(self + 0x1fc) = (value9 + value10);
+    const float minDistance = pPathingRequestSafeStraightLine->fMinDistance;
+    const float value7 = pPathingRequestSafeStraightLine->Goal_fGoalRadius;
+    pThis->fMinValidRadius = (minDistance + value7);
+    const float maxDistance = pPathingRequestSafeStraightLine->fMaxDistance;
+    const float value10 = pPathingRequestSafeStraightLine->Goal_fGoalRadius;
+    pThis->fMaxValidRadius = (maxDistance + value10);
     return self;
 }
 }   // namespace ns_NavMeshSearchSLPoint_ctor
@@ -124,13 +146,6 @@ bool NavMeshSearchSLPoint::BuildPathToSafeStraightLine(BSFastNavmeshTriLocation&
 
 // @f4 0x14078e500
 namespace ns_NavMeshSearchSLPoint_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void BSNavmeshSearch_dtor(void* object);
 
@@ -147,9 +162,7 @@ void* NavMeshSearchSLPoint::NavMeshSearchSLPoint_scalar_deleting_dtor(unsigned i
 {
 	this->NavMeshSearchSLPoint::~NavMeshSearchSLPoint();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }

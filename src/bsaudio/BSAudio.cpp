@@ -1,7 +1,7 @@
 // Functions of bsaudio/BSAudio in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -190,10 +190,6 @@ unsigned __int64* BSAudioMonitor_Receiver_ctor(unsigned __int64* destination, un
 }
 
 // @f4 0x141aee4e0
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: RTTI (.?AVBSAudio@@)
 class BSAudio {
@@ -207,10 +203,7 @@ void* ScalarDeletingDestructor(BSAudio* object, unsigned int flags)
 {
     object->BSAudio::~BSAudio();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

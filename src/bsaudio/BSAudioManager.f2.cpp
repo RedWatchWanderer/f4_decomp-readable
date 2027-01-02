@@ -8,6 +8,7 @@
 #include "types/BSAudioListener.h"
 #include "types/BSAudio.h"
 #include "enums/BSContainer.h"
+#include "MemoryManager.h"
 
 // @f4 0x141accf10  bsaudio/BSAudioManager.cpp:2450
 // A three-component vector.  src: reasoned name
@@ -206,11 +207,6 @@ int BSAudioManager_lambda_003f823b_operator_call(const Lambda* self, unsigned in
 }
 
 // @f4 0x141ad4580  bsaudio/BSAudioManager.cpp:2167
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 
 struct AudioFade {
   long references;
@@ -220,9 +216,7 @@ struct AudioFade {
   bool frequency() const { return type == 2 || type == 5; }
   void release() {
     if (!_InterlockedDecrement(&references)) {
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-      MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+      MemoryManager::Instance().Deallocate(this, false);
     }
   }
 };

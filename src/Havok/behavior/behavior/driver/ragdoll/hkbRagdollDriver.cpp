@@ -135,43 +135,9 @@ public:
 	hkBool m_allBonesKeyframed;
 	hkBool m_lastDriveHadPoweredRagdoll;
 };
-class hkbCharacter : public hkReferencedObject
-{
-public:
-	hkArray<hkbCharacter *,hkContainerHeapAllocator> m_nearbyCharacters;
-	unsigned __int64 m_userData;
-	short m_currentLod;
-	short m_numTracksInLod;
-	hkbGeneratorOutput* m_generatorOutput;
-	hkStringPtr m_name;
-	hkRefPtr<hkbRagdollDriver> m_ragdollDriver;
-	hkRefPtr<hkbRagdollInterface> m_ragdollInterface;
-	hkRefPtr<hkbCharacterControllerDriver> m_characterControllerDriver;
-	hkRefPtr<hkbFootIkDriver> m_footIkDriver;
-	hkRefPtr<hkbHandIkDriver> m_handIkDriver;
-	hkRefPtr<hkbDockingDriver> m_dockingDriver;
-	hkRefPtr<hkReferencedObject> m_aiControlDriver;
-	hkRefPtr<hkbCharacterSetup> m_setup;
-	hkRefPtr<hkbBehaviorGraph> m_behaviorGraph;
-	hkRefPtr<hkbProjectData> m_projectData;
-	hkRefPtr<hkbAnimationBindingSet> m_animationBindingSet;
-	hkbSpatialQueryInterface* m_spatialQueryInterface;
-	hkbWorld* m_world;
-	hkArray<hkaBoneAttachment *,hkContainerHeapAllocator> m_boneAttachments;
-	hkbEventQueue* m_eventQueue;
-	void* m_characterLuaState;
-	hkbProjectAssetManager* m_assetManager;
-	int m_capabilities;
-	int m_effectiveCapabilities;
-};
-class hkbRagdollInterface : public hkReferencedObject
-{
-public:
-};
-class hkbRagdollController : public hkReferencedObject
-{
-public:
-};
+class hkbCharacter;
+class hkbRagdollInterface;
+class hkbRagdollController;
 hkbRagdollDriver::hkbRagdollDriver(hkbCharacter * owner, bool autoAddRemoveRagdoll) throw()
     : hkReferencedObject(),
       m_ragdollBlendOutTime(0.0f),
@@ -250,7 +216,7 @@ public:
 struct Result3
 {
 	char pad00[0x58];
-	unsigned __int64 u58;
+	unsigned __int64 m_heap;
 };
 
 extern unsigned int hkMemoryRouter_s_memoryRouter;
@@ -279,7 +245,7 @@ void hkbRagdollDriver_dtor(hkbRagdollDriver* apThis)
 	if (u902)
 	{
 	Result3* r3 = (Result3*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-	hkMemoryRouter_easyFree(r3->u58, u902);
+	hkMemoryRouter_easyFree(r3->m_heap, u902);
 	apThis->m_ragdollPoseHiResLocal = 0;
 	}
 	hkMapBase_clearAndDeallocate_uint64(&apThis->k58, hkContainerHeapAllocator_s_alloc);
@@ -885,13 +851,15 @@ extern const float hkbRagdollDriver_m_fPhysicsToAnimationScaleS;
 
 void hkbRagdollDriver_scaleTransf(bool abToPhysics, __m128* arUnscaledTransfC, __m128* arScaledTransf)
 {
+    hkQsTransformf* pHkQsTransformf = reinterpret_cast<hkQsTransformf*>(arScaledTransf);
+    hkQsTransformf* pHkQsTransformf2 = reinterpret_cast<hkQsTransformf*>(arUnscaledTransfC);
     float scale = abToPhysics != 0 ? hkbRagdollDriver_m_fAnimationToPhysicsScaleS : hkbRagdollDriver_m_fPhysicsToAnimationScaleS;
-    arScaledTransf[0] = arUnscaledTransfC[0];
-    arScaledTransf[1] = arUnscaledTransfC[1];
-    __m128 third = arUnscaledTransfC[2];
-    __m128 scaled = _mm_mul_ps(_mm_set1_ps(scale), arScaledTransf[0]);
-    arScaledTransf[2] = third;
-    arScaledTransf[0] = scaled;
+    reinterpret_cast<__m128&>(pHkQsTransformf->m_translation) = reinterpret_cast<__m128&>(pHkQsTransformf2->m_translation);
+    reinterpret_cast<__m128&>(pHkQsTransformf->m_rotation) = reinterpret_cast<__m128&>(pHkQsTransformf2->m_rotation);
+    __m128 third = reinterpret_cast<__m128&>(pHkQsTransformf2->m_scale);
+    __m128 scaled = _mm_mul_ps(_mm_set1_ps(scale), reinterpret_cast<__m128&>(pHkQsTransformf->m_translation));
+    reinterpret_cast<__m128&>(pHkQsTransformf->m_scale) = third;
+    reinterpret_cast<__m128&>(pHkQsTransformf->m_translation) = scaled;
 }
 }   // namespace ns_hkbRagdollDriver_scaleTransf
 
@@ -1045,6 +1013,12 @@ void hkbRagdollDriver::mapHighResPoseLocalToLowResPoseWorld(const hkQsTransformf
 
 // @f4 0x141700da0  Havok/behavior/behavior/driver/ragdoll/hkbRagdollDriver.cpp:1933
 namespace ns_hkbRagdollDriver_discardRagdollPoseWS {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    void* m_heap; // +0x58
+};
+
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(uint32_t dwTlsIndex);
 extern "C" void hkMemoryRouter_easyFree(void* self, void* ptr);
 extern "C" uint32_t hkMemoryRouter_s_memoryRouter;
@@ -1060,7 +1034,7 @@ extern "C" void hkbRagdollDriver_discardRagdollPoseWS(hkbRagdollDriver* self)
     void* ptr = self->m_ragdollPoseWS;
     if (ptr != nullptr) {
         void* tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        hkMemoryRouter_easyFree(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(tls) + 0x58), ptr);
+        hkMemoryRouter_easyFree(reinterpret_cast<hkMemoryRouter*>(tls)->m_heap, ptr);
         self->m_ragdollPoseWS = nullptr;
     }
 }
@@ -1073,27 +1047,27 @@ extern "C" void hkbContext_unmarkPhysicsForWrite(void* self);
 
 struct Cls {
     uint8_t unk00[0x1c];
-    uint8_t unk1c;
+    uint8_t m_autoAddRemoveRagdollToWorld;
     uint8_t unk1d[0x53];
-    void* unk70;
+    void* m_ragdollInterface;
     uint8_t unk78[0x3c];
-    uint8_t unk_b4;
+    uint8_t m_firstGenerateAfterRagdollIsAddedToWorld;
 };
 
 extern "C" void hkbRagdollDriver_addRagdollToWorld(Cls* self, void* arg)
 {
-    if (self->unk_b4 != 0) {
-        if (self->unk1c != 0) {
-            if (!reinterpret_cast<hkbRagdollInterface*>(self->unk70)->isInWorld()) {
+    if (self->m_firstGenerateAfterRagdollIsAddedToWorld != 0) {
+        if (self->m_autoAddRemoveRagdollToWorld != 0) {
+            if (!reinterpret_cast<hkbRagdollInterface*>(self->m_ragdollInterface)->isInWorld()) {
                 hkbContext_markPhysicsForWrite(arg);
                 void* r = hkbContext_getPhysicsInterface(arg);
-                void** vtbl2 = *reinterpret_cast<void***>(self->unk70);
+                void** vtbl2 = *reinterpret_cast<void***>(self->m_ragdollInterface);
                 void* out;
-                reinterpret_cast<void(*)(void*, void**, void*)>(vtbl2[0x14])(self->unk70, &out, r);
+                reinterpret_cast<void(*)(void*, void**, void*)>(vtbl2[0x14])(self->m_ragdollInterface, &out, r);
                 hkbContext_unmarkPhysicsForWrite(arg);
             }
         }
-        self->unk_b4 = 0;
+        self->m_firstGenerateAfterRagdollIsAddedToWorld = 0;
     }
 }
 
@@ -1184,12 +1158,6 @@ namespace ns_hkAllocateChunk_hkQsTransformf {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-class hkMemoryAllocator {
-public:
-    virtual void Slot00();
-    virtual void* blockAlloc(unsigned int size);
-};
 
 struct ThreadContext {
     char unk00[0x58];
@@ -1325,13 +1293,6 @@ namespace ns_hkDeallocateChunk_hkQsTransformf {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;
-
-class hkMemoryAllocator {
-public:
-    virtual void Slot00();
-    virtual void blockAlloc();
-    virtual void blockFree(void* block, unsigned int size);
-};
 
 struct ThreadContext {
     char unk00[0x58];

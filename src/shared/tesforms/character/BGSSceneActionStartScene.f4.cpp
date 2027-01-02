@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "NiPoint3.h"
@@ -87,20 +88,13 @@ public:
   bool GetChunkData(void *, unsigned);
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 class MemoryManager {
 protected:
   static void UpdateInitState(char *, unsigned *);
   void *Allocate(unsigned __int64 aSize, unsigned auiAlignment, bool abAlignmentRequired);
 
 public:
-  static MemoryManager *GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-  }
-  static void *Allocate(unsigned __int64 aSize) { return GetSingleton()->Allocate(aSize, 0, false); }
+  static void *Allocate(unsigned __int64 aSize) { return operator new(aSize); }
 };
 
 class TESCondition {

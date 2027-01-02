@@ -685,14 +685,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // src: PDB 1.10.155 (name)
-    unsigned uiBufferSize;  // name inferred from buffer growth
-    unsigned uiSize;  // name inferred from stack allocation
-};
-
 template <class T, class U>
 struct BSTTuple
 {
@@ -844,14 +836,14 @@ public:
       m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {

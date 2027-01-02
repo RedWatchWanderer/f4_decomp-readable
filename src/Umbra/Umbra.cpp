@@ -1081,7 +1081,7 @@ struct Object2
 struct StackObj20
 {
     float m0;
-    float m4;
+    float m_0_1;
     float m8;
     float mc;
     float m10;
@@ -1102,7 +1102,7 @@ Object2 Umbra_operator_mul_Matrix4x3(Object* apArg1, void* apArg2)
     float value = apArg1->m4;
     tmp.m0 = apArg1->m0;
     float value2 = apArg1->m8;
-    tmp.m4 = value;
+    tmp.m_0_1 = value;
     float value3 = apArg1->mc;
     tmp.m8 = value2;
     float value4 = apArg1->m10;
@@ -1125,7 +1125,7 @@ Object2 Umbra_operator_mul_Matrix4x3(Object* apArg1, void* apArg2)
     Umbra_Matrix4x3_operator_mul_assign(&tmp, apArg2);
     Object2 result;
     result.m0 = tmp.m0;
-    result.m4 = tmp.m4;
+    result.m4 = tmp.m_0_1;
     result.m8 = tmp.m8;
     result.mc = tmp.mc;
     result.m10 = tmp.m10;
@@ -1144,34 +1144,35 @@ Object2 Umbra_operator_mul_Matrix4x3(Object* apArg1, void* apArg2)
 }   // namespace ns_Umbra_operator_mul_Matrix4x3
 
 // @f4 0x1428f79f0
+namespace Umbra
+{
+struct Matrix4x4
+{
+    uint32_t m_0_0; // +0x0
+    char pad4[0xC];
+    uint32_t m_1_0; // +0x10
+    char pad14[0xC];
+    uint32_t m_2_0; // +0x20
+};
+}
+
 uint64_t Umbra_Matrix4x4_operator_mul_assign(uint64_t, uint64_t);
 
 uint64_t Umbra_operator_mul_Matrix4x3_Matrix4x4(uint64_t arg1, uint64_t arg2, uint64_t arg3)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(arg2);
-    *reinterpret_cast<uint32_t*>(arg1) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x4) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
-    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(arg2 + 0x10);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = value9;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x14) = value11;
-    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = value13;
-    const uint32_t value15 = *reinterpret_cast<const uint32_t*>(arg2 + 0x1c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x1c) = value15;
-    const uint32_t value17 = *reinterpret_cast<const uint32_t*>(arg2 + 0x20);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = value17;
-    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(arg2 + 0x24);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = value19;
-    const uint32_t value21 = *reinterpret_cast<const uint32_t*>(arg2 + 0x28);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x28) = value21;
-    const uint32_t value23 = *reinterpret_cast<const uint32_t*>(arg2 + 0x2c);
-    *reinterpret_cast<uint32_t*>(arg1 + 0x2c) = value23;
+    Umbra::Matrix4x4* pMatrix4x4 = reinterpret_cast<Umbra::Matrix4x4*>(arg2);
+    *reinterpret_cast<uint32_t*>(arg1) = pMatrix4x4->m_0_0;
+    *reinterpret_cast<uint32_t*>(arg1 + 0x4) = *reinterpret_cast<const uint32_t*>(arg2 + 0x4);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x8) = *reinterpret_cast<const uint32_t*>(arg2 + 0x8);
+    *reinterpret_cast<uint32_t*>(arg1 + 0xc) = *reinterpret_cast<const uint32_t*>(arg2 + 0xc);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x10) = pMatrix4x4->m_1_0;
+    *reinterpret_cast<uint32_t*>(arg1 + 0x14) = *reinterpret_cast<const uint32_t*>(arg2 + 0x14);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x18) = *reinterpret_cast<const uint32_t*>(arg2 + 0x18);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x1c) = *reinterpret_cast<const uint32_t*>(arg2 + 0x1c);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x20) = pMatrix4x4->m_2_0;
+    *reinterpret_cast<uint32_t*>(arg1 + 0x24) = *reinterpret_cast<const uint32_t*>(arg2 + 0x24);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x28) = *reinterpret_cast<const uint32_t*>(arg2 + 0x28);
+    *reinterpret_cast<uint32_t*>(arg1 + 0x2c) = *reinterpret_cast<const uint32_t*>(arg2 + 0x2c);
     *reinterpret_cast<uint32_t*>(arg1 + 0x3c) = 0x3f800000;
     *reinterpret_cast<uint64_t*>(arg1 + 0x30) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(arg1 + 0x38) = 0;
@@ -1593,14 +1594,10 @@ uint64_t Umbra_Thread_scalar_deleting_dtor(uint64_t arg1, uint32_t arg2)
         if (value401 != 0) {
             DeleteCriticalSection(reinterpret_cast<CRITICAL_SECTION*>(value401));
             const uint64_t value551 = *reinterpret_cast<const uint64_t*>(value151 + 0x28);
-            const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value151 + 0x30);
-            const uint64_t value631 = *reinterpret_cast<const uint64_t*>(value551);
-            reinterpret_cast<DispatchInterface_42*>(value551)->Invoke(value591);
+            reinterpret_cast<DispatchInterface_42*>(value551)->Invoke(*reinterpret_cast<const uint64_t*>(value151 + 0x30));
         }
         const uint64_t value691 = *reinterpret_cast<const uint64_t*>(arg1);
-        const uint64_t value721 = *reinterpret_cast<const uint64_t*>(arg1 + 0x8);
-        const uint64_t value761 = *reinterpret_cast<const uint64_t*>(value691);
-        reinterpret_cast<DispatchInterface_4f*>(value691)->Invoke(value721);
+        reinterpret_cast<DispatchInterface_4f*>(value691)->Invoke(*reinterpret_cast<const uint64_t*>(arg1 + 0x8));
     }
     if ((static_cast<uint8_t>(arg2) & 1) != 0) {
         operator_delete_BGSAIWorldLocation(arg1);

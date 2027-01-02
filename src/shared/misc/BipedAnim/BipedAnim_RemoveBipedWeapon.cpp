@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiObject.h"
 #include "NiRefObject.h"
@@ -16,12 +16,6 @@
 // src: PC_PDB_2019 0x1401c03e0 (function name, parameter names, local names)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
 // and template arguments of the stand-in types; untouched ranges are gaps named by their offset)
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 class TESObjectREFR;
 class HandleManager;
@@ -147,12 +141,7 @@ class TESObject : public TESForm
 {
 };
 
-// src: PDB 1.10.155 (base; the size, 0x68)
-class TESBoundObject : public TESObject
-{
-public:
-    unsigned char pad_020[0x48];
-};
+class TESBoundObject;
 
 // src: PDB 1.10.155 (bases, virtual slots 74 to 140 with their parameters (overload pairs in descending slot order),
 // GetObjectReference, the member it reads; the size, 0x110)
@@ -252,7 +241,7 @@ public:
             const unsigned int uiEntryAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
             spSmartPointerOut = static_cast<TESObjectREFR*>(rentry.spPointer.getPtr());
-            if (!rentry.IsValid(uiEntryAge) || spSmartPointerOut->QHandleEntryIndex() != uiEntryIndex)
+            if (!rentry.IsValid(uiEntryAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
             {
                 aHandle = 0;
                 spSmartPointerOut = 0;
@@ -287,14 +276,6 @@ namespace BSVisit
         SkipChildren = 2
     };
 }
-
-// src: PDB 1.10.155 (members)
-class NiRTTI
-{
-private:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
 
 template <class T>
 class NiTNewInterface;

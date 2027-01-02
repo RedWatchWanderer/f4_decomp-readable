@@ -4,7 +4,7 @@
 #include <stdlib.h>
 #include "BSHandleRefObject.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "shared/BSInputEventUser.h"
 #include "shared/SWFToCodeFunctionHandler.h"
@@ -16,6 +16,7 @@
 #include "types/MouseMoveEvent.h"
 #include "types/CharacterEvent.h"
 #include "types/BSInputEventSingleUser.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140b3c000  game/interface/menus/LooksMenu.cpp:2656
 namespace ns_LooksInputRepeatHandler_HandleEvent {
@@ -137,7 +138,7 @@ struct LooksInputRepeatHandler : public BSInputEventUser
 
 void LooksInputRepeatHandler::HandleEvent(const ButtonEvent* apEvent)
 {
-    float fNow = (float)appTimer_uiLastTime * 0.001f;
+    float fnow = (float)appTimer_uiLastTime * 0.001f;
 
     int iIndex = 0;
     // interned strings: equal entries are the same pointer (the PDB's BSFixedString has no operator==)
@@ -157,13 +158,13 @@ void LooksInputRepeatHandler::HandleEvent(const ButtonEvent* apEvent)
         && pLastEventA[iIndex]->pData != apEvent->strUserEvent.pData)
     {
         pLastEventA[iIndex] = &apEvent->strUserEvent;
-        RepeatTimerA[iIndex] = fNow + fLongRepeatRate;
+        RepeatTimerA[iIndex] = fnow + fLongRepeatRate;
         return;
     }
 
-    if (apEvent->fValue != 0.0f && apEvent->fHeldDownSecs >= 0.0f && fNow > RepeatTimerA[iIndex])
+    if (apEvent->fValue != 0.0f && apEvent->fHeldDownSecs >= 0.0f && fnow > RepeatTimerA[iIndex])
     {
-        RepeatTimerA[iIndex] = fNow + fShortRepeatRate;
+        RepeatTimerA[iIndex] = fnow + fShortRepeatRate;
         ProcessInputEventA[iIndex] = true;
         apEvent->SetHandled_Stop();
     }
@@ -187,10 +188,6 @@ namespace BSStringPool { class Entry; }
 
 // The engine's global deallocation, through its memory manager
 // src: PC_PDB_2019 0x140003110 (the parameter apPtr)
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PDB 1.10.155 (class, members, the constructors, the destructor and the assignment)
 class BSFixedString
@@ -727,15 +724,6 @@ public:
 
 // src: PDB 1.10.155 (function template BSClamp and its parameters aVal, aMin and aMax): the value is held between the
 // bounds, the upper bound tested first
-template <class TNumber>
-inline void BSClamp(TNumber& aVal, TNumber aMin, TNumber aMax)
-{
-    if (aVal > aMax)
-        aVal = aMax;
-    else if (aVal < aMin)
-        aVal = aMin;
-}
-
 // src: PDB 1.10.155 (class, the virtual destructor, the nested enumeration HANDLED_RESULT and its enumerators,
 // SetHandled_Stop, member eHandled): SetHandled_Stop is a const member, so the state it writes is mutable
 class InputEvent
@@ -767,15 +755,6 @@ class IDEvent : public InputEvent
 class MouseMoveEvent : public IDEvent
 {
     unsigned char unknown038[0x8];
-};
-
-// src: PDB 1.10.155 (class, the input processing, member)
-class BSInputEventReceiver
-{
-protected:
-    virtual void PerformInputProcessing(const InputEvent*) = 0;
-
-    unsigned int uiCurrInputTimeCount;
 };
 
 class KinectEvent;

@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -96,23 +97,6 @@ enum ChunkID
 };
 
 
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap();                                   // GetThreadScrapHeap
-};
-
-void MemoryManager_UpdateInitState(MemoryManager* apInstance, uint32_t* apState);     // UpdateInitState: creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                                   // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                        // its initialization state (2 = ready)
-
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class TESFile
 {
 public:
@@ -190,7 +174,7 @@ bool BGSDefaultObjectManager::Load(TESFile* apFile)
         if (chunk == CHUNK_DNAM) {
             const uint32_t uifilesize = apFile->m_actualChunkSize;
             const uint32_t count = uifilesize / sizeof(DefaultObjectEntry);
-            DefaultObjectEntry* pdataarray = (DefaultObjectEntry*)GetMemoryManager().GetThreadScrapHeap()->Allocate(uifilesize, 8);
+            DefaultObjectEntry* pdataarray = (DefaultObjectEntry*)MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uifilesize, 8);
             apFile->GetChunkData(pdataarray, uifilesize);
             for (uint32_t i = 0; i < count; ++i) {
                 const uint32_t key = pdataarray[i].uniqueID;
@@ -216,7 +200,7 @@ bool BGSDefaultObjectManager::Load(TESFile* apFile)
                     }
                 }
             }
-            GetMemoryManager().GetThreadScrapHeap()->Deallocate(pdataarray);
+            MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(pdataarray);
         }
         if (!apFile->NextChunk())
             break;
@@ -522,20 +506,13 @@ template BSTEventSource<DefaultObjectsReadyEvent::Event>::~BSTEventSource();
 namespace ns_BGSDefaultObjectManager_scalar_deleting_dtor {
 extern const void* const BGSDefaultObjectManager_vftable[];
 void TESForm_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BGSDefaultObjectManager; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBGSDefaultObjectManager(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BGSDefaultObjectManager_vftable;
     TESForm_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }

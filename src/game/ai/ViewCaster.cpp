@@ -24,7 +24,7 @@
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <utility>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include <type_traits>
@@ -62,6 +62,7 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "Actor.h"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class ViewCasterUpdateEvent;
@@ -578,10 +579,7 @@ public:
 	static NiPoint3 GetAngleToProjectedPoint(NiPoint3, NiPoint3);
 };
 
-class ViewCaster {
-public:
-	bool TargetPositionIsWithinCommandCone(const NiPoint3& arCameraPos, const NiPoint3& arTargetPosition);
-};
+class ViewCaster;
 
 extern PlayerCharacter* pPlayer;
 extern PlayerCamera* BSTSingletonSDMBase_pinstanceS_PlayerCamera;
@@ -1344,11 +1342,6 @@ struct hknpCollisionQuery {
     hkUint8 m_pad19[7];                        // 0x19
 };
 
-struct hknpShapeKeyPath {
-    hkUint32 m_key;  // 0x00
-    hkInt32 m_size;  // 0x04
-};
-
 class hknpBody {
 public:
     hkTransformf m_transform;                 // 0x00
@@ -1394,7 +1387,7 @@ public:
 struct hknpShapeCastQuery : public hknpCollisionQuery {
     const hknpConvexShape* m_shape;           // 0x20
     hkUint8 m_pad28[0x18];                    // 0x28
-    hkVector4f m_ray;                         // 0x40
+    hkVector4f m_ray_m_direction;                         // 0x40
     hkUint8 m_pad50[0x10];                    // 0x50
     hkFloat32 m_maxExtraPenetration;          // 0x60
     hkFloat32 m_startFraction;                // 0x64
@@ -1837,7 +1830,7 @@ void hknpCastShapeFuncs_castShapeConvex_ViewCaster(
             hitFound = true;
             break;
         }
-        curBToA.getTranslation() = query.m_ray;
+        curBToA.getTranslation() = query.m_ray_m_direction;
         hkSimdFloat32 proj = curBToA.getTranslation().dot3(hitNormal);
         if (proj >= zero) {
             break;
@@ -2873,18 +2866,11 @@ bool ArrayEqualFunctor_operator_call_BSTEventSink_ViewCasterUpdateEvent(void* ap
 
 // @f4 0x1409e3b20
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTEventSink_BSTValueRequestEvent_ViewCasterUpdateEvent_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_ViewCasterUpdateEvent(void** self, uint32_t flags) {
@@ -2897,10 +2883,6 @@ void* BSTEventSink_scalar_deleting_dtor_ViewCasterUpdateEvent(void** self, uint3
 
 // @f4 0x1409e3b70
 namespace ns_BSTValueEventSource_ViewCasterUpdateEvent_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
 class ViewCasterUpdateEvent;
 
 struct EventSourceOwner
@@ -2910,8 +2892,6 @@ struct EventSourceOwner
 };
 extern EventSourceOwner* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
 void BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_UnregisterSink(void* sinkList, void* sink) throw();
 
 
@@ -2938,7 +2918,7 @@ public:
     bool hasValue;
 
     virtual ~BSTValueEventSource();
-    virtual void ProcessEvent(const BSTValueRequestEvent<T>& event) {}
+    virtual void ProcessEvent(const BSTValueRequestEvent<T>& event);
 };
 
 void BSTValueEventSource_ViewCasterUpdateEvent_ClearValue(void* source) throw();
@@ -2966,9 +2946,7 @@ BSTValueEventSource<ViewCasterUpdateEvent>* BSTValueEventSource_ViewCasterUpdate
     source->BSTValueEventSource<ViewCasterUpdateEvent>::~BSTValueEventSource();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, source, false);
+        operator delete(source);
     }
     return source;
 }
@@ -2979,10 +2957,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ViewCasterUpdateEve
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_ViewCasterUpdateEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTGlobalEventEventSourceBSTValueRequestEventViewCasterUpdateEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventViewCasterUpdateEvent(void* object, uint32_t flags) {
@@ -2990,10 +2964,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventViewCasterUpdateEvent(v
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3004,10 +2975,6 @@ namespace ns_BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_scalar_deleting_dt
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_ViewCasterUpdateEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfViewCasterUpdateEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfViewCasterUpdateEvent(void* object, uint32_t flags) {
@@ -3015,10 +2982,7 @@ void* DeleteEventSourceOfViewCasterUpdateEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3026,11 +2990,6 @@ void* DeleteEventSourceOfViewCasterUpdateEvent(void* object, uint32_t flags) {
 
 // @f4 0x1409e3cf0
 namespace ns_ViewCasterUpdateData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // Original: ViewCasterUpdateData::scalar deleting destructor. src: reasoned name. A heap object whose only non-trivial member is an optional value with its flag at +0x30.
 struct ViewCasterUpdateData {
     char unk00[0x30];
@@ -3045,10 +3004,7 @@ ViewCasterUpdateData* ViewCasterUpdateData_scalar_deleting_dtor(ViewCasterUpdate
         holder->eActorLifeState_hasValue = false;
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -3397,7 +3353,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCasterUpdateEvent> >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3405,10 +3360,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCaster
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ViewCasterUpdateEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ViewCasterUpdateEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ViewCasterUpdateEvent
@@ -3457,7 +3409,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ViewCasterUpdateEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3465,10 +3416,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ViewCasterUpdateEvent >::Proces
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_ViewCasterUpdateEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<ViewCasterUpdateEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ViewCasterUpdateEvent_ProcessEvent
@@ -3590,10 +3538,9 @@ void BSTOptional_NiPoint3_SetValue(BSTOptional_NiPoint3* self, const NiPoint3* v
 // @f4 0x1409e4da0  bscore/BSTOptional.h:258
 void BSTOptional_ACTOR_LIFE_STATE_SetValue_ViewCaster(uint64_t self, uint64_t arValue)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x4);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arValue);
-    *reinterpret_cast<uint32_t*>(self) = value2;
-    if (value1 != 0) {
+    const uint8_t oldHasValue = *reinterpret_cast<const uint8_t*>(self + 0x4);
+    *reinterpret_cast<uint32_t*>(self) = *reinterpret_cast<const uint32_t*>(arValue);
+    if (oldHasValue != 0) {
         return;
     }
     *reinterpret_cast<uint8_t*>(self + 0x4) = 1;

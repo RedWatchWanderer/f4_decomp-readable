@@ -10,6 +10,7 @@
 #include "fields/hkbBehaviorGraph.h"
 #include "types/hkClass.h"
 #include "hkbGeneratorOutput.h"
+#include "hkbContext.h"
 
 // @f4 0x141743750  Havok/common/base/container/array/hkArrayUtil.inl:66
 namespace ns_hkArrayUtil_destruct_hkRefVariant {
@@ -215,8 +216,8 @@ extern void hkMemoryRouter_easyFree(uint64_t, uint64_t);
 
 void hkDeallocate_float(uint64_t ptr)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  hkMemoryRouter_easyFree(*(uint64_t *)(value1 + 0x58), ptr);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkMemoryRouter_easyFree(*(uint64_t *)(memoryRouter + 0x58), ptr);
 }
 }   // namespace ns_hkDeallocate_float
 
@@ -435,10 +436,10 @@ struct hkArray_hkbNodeInfo_ptr
 struct Object3
 {
     uint8_t pad0[0x8];
-    hkbGenerator* m8;
+    hkbGenerator* m_nodeClone;
     void* m10;
     uint8_t pad18[0x24];
-    int8_t m3c;
+    int8_t m_flags;
 };
 
 class hkbCharacter;
@@ -484,7 +485,7 @@ struct hkbGenerator
 struct Object6
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58;
+    hkMemoryAllocator* m_heap;
 };
 
 struct hkMemoryAllocator
@@ -518,9 +519,9 @@ void hkbBehaviorGraph::updateSyncOnActiveNodesImplementation(hkbContext* context
     for (int index = 0; index < count; ++index)
     {
         Object3* node = (Object3*)((void**)m_activeNodes->m_data)[index];
-        if (((uint8_t)(((uint32_t)node->m3c) >> 1) & 1) != 0)
+        if (((uint8_t)(((uint32_t)node->m_flags) >> 1) & 1) != 0)
         {
-            hkbGenerator* clone = node->m8;
+            hkbGenerator* clone = node->m_nodeClone;
             if (clone->isValid(context->m_character, &errorString) != 0)
             {
                 context->m_behavior = node->m10;
@@ -531,7 +532,7 @@ void hkbBehaviorGraph::updateSyncOnActiveNodesImplementation(hkbContext* context
                 if (clone->m_syncInfo == 0)
                 {
                     Object6* tls = (Object6*)imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                    void* allocated = tls->m58->blockAlloc(0xa8);
+                    void* allocated = tls->m_heap->blockAlloc(0xa8);
                     void* syncInfo = allocated;
                     if (allocated != 0)
                     {
@@ -558,6 +559,14 @@ void hkbBehaviorGraph::updateSyncOnActiveNodesImplementation(hkbContext* context
 
 // @f4 0x141743e10  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:2192
 namespace ns_hkbBehaviorGraph_updateSyncOnActiveNodesImplementation_0 {
+struct hkbNodeInfo
+{
+    char pad0[0x8];
+    int64_t* m_nodeClone; // +0x8
+    char pad10[0x2C];
+    char m_flags; // +0x3C
+};
+
 uint8_t hkStringPtr_ctor(uint8_t *);
 void hkStringPtr_dtor(uint8_t *);
 inline bool bit_1(uint32_t f) { return (f >> 1) & 1; }
@@ -566,16 +575,16 @@ void hkbBehaviorGraph_updateSyncOnActiveNodesImplementation_0(uint8_t *self,uint
 {
     int64_t v2;
     int64_t *v3;
-    int64_t v4;
+    int64_t i;
     uint64_t home_8;
 
     hkStringPtr_ctor((uint8_t *)(&home_8));
     int v1 = *(int *)(*(int64_t *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes + 8);
-    for (v4 = 0; v4 < v1; ++v4) {
-        v2 = *(int64_t *)(**(int64_t * *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes + v4 * 8);
-        if (bit_1((uint32_t)(int)*(char *)(v2 + 0x3c))) {
-            v3 = *(int64_t **)(v2 + 8);
-            *(uint64_t *)(context + 0x10) = *(uint64_t *)(v2 + 0x10);
+    for (i = 0; i < v1; ++i) {
+        v2 = *(int64_t *)(**(int64_t * *)&((fields::hkbBehaviorGraph *)self)->m_activeNodes + i * 8);
+        if (bit_1((uint32_t)(int)reinterpret_cast<hkbNodeInfo*>(v2)->m_flags)) {
+            v3 = reinterpret_cast<hkbNodeInfo*>(v2)->m_nodeClone;
+            reinterpret_cast<uint64_t&>(reinterpret_cast<hkbContext*>(context)->m_behavior) = *(uint64_t *)(v2 + 0x10);
             (*(void (**)(int64_t *, uint8_t *))(*v3 + 200))(v3,context);
         }
     }

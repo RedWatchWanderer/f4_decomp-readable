@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -73,11 +74,6 @@ int IMemoryStore_TryAllocateImpl(const ScrapHeap*)
 
 // @f4 0x141b1e010
 namespace ns_IMemoryStore_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVIMemoryStoreBase@@)
 class IMemoryStoreBase {
 public:
@@ -96,10 +92,7 @@ void* ScalarDeletingDestructor(IMemoryStore* object, unsigned int flags)
 {
     object->IMemoryStore::~IMemoryStore();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -107,11 +100,6 @@ void* ScalarDeletingDestructor(IMemoryStore* object, unsigned int flags)
 
 // @f4 0x141b1e060
 namespace ns_IMemoryStoreBase_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVIMemoryStoreBase@@)
 class IMemoryStoreBase {
 public:
@@ -124,10 +112,7 @@ void* ScalarDeletingDestructor(IMemoryStoreBase* object, unsigned int flags)
 {
     object->IMemoryStoreBase::~IMemoryStoreBase();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

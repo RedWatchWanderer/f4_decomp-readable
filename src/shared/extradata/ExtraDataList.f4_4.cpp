@@ -7,30 +7,11 @@
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "types/RoomRefData.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140091220  shared/extradata/ExtraDataList.cpp:10144
 namespace ns_ExtraDataList_SetOcclusionPlaneLinkedRefData {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
@@ -53,7 +34,6 @@ public:
     explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;
@@ -114,44 +94,13 @@ private:
     uint32_t uiPrevious;
 };
 
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager singleton storage
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager init fence (2 = initialised)
-
-// src: PC_PDB_2019 (class and member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-    class ScrapHeap* GetThreadScrapHeap();
-
-    // Temporary scrap-heap allocation released when it goes out of scope.
-    class AutoScrapBuffer {
-    public:
-        AutoScrapBuffer(size_t size, size_t alignment);
-        ~AutoScrapBuffer();
-
-        void* pData;
-    };
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // src: PC_PDB_2019 (class name)
 class BSExtraData {
 public:
     BSExtraData() : pNext(nullptr) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
+    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;
@@ -252,27 +201,6 @@ void ExtraDataList::RemoveRoomLinkedRoomRef(BSPointerHandle_TESObjectREFR ahRef)
 
 // @f4 0x140091c30  shared/extradata/ExtraDataList.cpp:10253
 namespace ns_ExtraDataList_SetRoomImageSpace {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
@@ -297,8 +225,6 @@ struct RoomRefData {
     {
     }
 
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
-    static void operator delete(void* pvMem) { MemoryManager::GetSingleton().Deallocate(pvMem, false); }
 
     uint32_t uiUnk00;
     void* pUnk08;
@@ -314,7 +240,6 @@ class BSExtraData {
 public:
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;
@@ -359,27 +284,6 @@ void ExtraDataList::SetRoomImageSpace(TESImageSpace* apImageSpace)
 
 // @f4 0x140091ee0  shared/extradata/ExtraDataList.cpp:10224
 namespace ns_ExtraDataList_SetRoomLinkedRefData {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
@@ -400,7 +304,6 @@ class BSExtraData {
 public:
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;

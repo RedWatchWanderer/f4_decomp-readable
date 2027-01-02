@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nicollision/NiBoxBV in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <new>
@@ -8,6 +8,7 @@
 #include "shared/NiBoundingVolume.h"
 #include "fields/NiBoxBV.h"
 #include "types/NiBox.h"
+#include "types/NiBoxBV.h"
 
 // @f4 0x141be24a0  gamebryo/corelibs/nicollision/NiBoxBV.cpp:2042
 namespace ns_NiBoxBV_CreateFromStream {
@@ -49,9 +50,6 @@ public:
 
 class NiBoundingVolume {
 public:
-    static void* operator new(size_t auiSize) {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
 
     virtual void LoadBinary(NiStream& kStream);
 };
@@ -117,34 +115,35 @@ extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
 extern uint8_t NiBoxBV_vftable[];
 
-uint64_t NiBoxBV_ctor_NiPoint3(uint8_t* self, uint8_t* kExtent, uint8_t* kCenter, uint8_t* kXAvis, uint64_t kYAvis, uint64_t kZAxis)
+uint64_t NiBoxBV_ctor_NiPoint3(uint8_t* self, NiPoint3* kExtent, NiPoint3* kCenter, NiPoint3* kXAvis, NiPoint3* kYAvis, NiPoint3* kZAxis)
 {
+    NiBoxBV* pThis = reinterpret_cast<NiBoxBV*>(self);
     *(uint64_t*)(self) = (uint64_t)NiBoxBV_vftable;
     ((fields::NiBoxBV *)self)->m_kBox_m_kCenter_x = NiPoint3_ZERO;
     ((fields::NiBoxBV *)self)->m_kBox_m_kCenter_y = NiPoint3_ZERO_y;
-    ((float*)(self + 0x10))[0] = NiPoint3_ZERO_z;
+    (&pThis->m_kBox.m_kCenter.z)[0] = NiPoint3_ZERO_z;
     *(uint64_t*)(self + 0x14) = (uint64_t)0;
     *(uint64_t*)(self + 0x1c) = (uint64_t)0;
     *(uint64_t*)(self + 0x24) = (uint64_t)0;
     *(uint64_t*)(self + 0x2c) = (uint64_t)0;
-    *(uint32_t*)(self + 0x34) = 0;
+    reinterpret_cast<uint32_t&>(pThis->m_kBox.m_akAxis[2].z) = 0;
     ((uint64_t*)(self + 0x38))[0] = (uint64_t)0;
-    *(uint32_t*)(self + 0x40) = 0;
-    *(uint32_t *)&((fields::NiBoxBV *)self)->m_kBox_m_kCenter_x = *(uint32_t*)(kCenter);
-    *(uint32_t *)&((fields::NiBoxBV *)self)->m_kBox_m_kCenter_y = *(uint32_t*)(kCenter + 0x4);
-    *(uint32_t *)&((fields::NiBoxBV *)self)->m_kBox_m_kCenter_z = *(uint32_t*)(kCenter + 0x8);
-    *(uint32_t*)(self + 0x38) = *(uint32_t*)(kExtent);
-    *(uint32_t*)(self + 0x3c) = *(uint32_t*)(kExtent + 0x4);
-    *(uint32_t*)(self + 0x40) = *(uint32_t*)(kExtent + 0x8);
-    *(uint32_t*)(self + 0x14) = *(uint32_t*)(kXAvis);
-    *(uint32_t*)(self + 0x18) = *(uint32_t*)(kXAvis + 0x4);
-    *(uint32_t*)(self + 0x1c) = *(uint32_t*)(kXAvis + 0x8);
-    *(uint32_t*)(self + 0x20) = *(uint32_t*)((uint8_t*)kYAvis);
-    *(uint32_t*)(self + 0x24) = *(uint32_t*)((uint8_t*)kYAvis + 0x4);
-    *(uint32_t*)(self + 0x28) = *(uint32_t*)((uint8_t*)kYAvis + 0x8);
-    *(uint32_t*)(self + 0x2c) = *(uint32_t*)((uint8_t*)kZAxis);
-    *(uint32_t*)(self + 0x30) = *(uint32_t*)((uint8_t*)kZAxis + 0x4);
-    *(uint32_t*)(self + 0x34) = *(uint32_t*)((uint8_t*)kZAxis + 0x8);
+    reinterpret_cast<uint32_t&>(pThis->m_kBox.m_afExtent[2]) = 0;
+    *(uint32_t *)&((fields::NiBoxBV *)self)->m_kBox_m_kCenter_x = reinterpret_cast<uint32_t&>(kCenter->x);
+    *(uint32_t *)&((fields::NiBoxBV *)self)->m_kBox_m_kCenter_y = reinterpret_cast<uint32_t&>(kCenter->y);
+    *(uint32_t *)&((fields::NiBoxBV *)self)->m_kBox_m_kCenter_z = reinterpret_cast<uint32_t&>(kCenter->z);
+    reinterpret_cast<uint32_t&>(pThis->m_kBox.m_afExtent[0]) = reinterpret_cast<uint32_t&>(kExtent->x);
+    reinterpret_cast<uint32_t&>(pThis->m_kBox.m_afExtent[1]) = reinterpret_cast<uint32_t&>(kExtent->y);
+    reinterpret_cast<uint32_t&>(pThis->m_kBox.m_afExtent[2]) = reinterpret_cast<uint32_t&>(kExtent->z);
+    reinterpret_cast<uint32_t&>(pThis->m_kBox.m_akAxis[0].x) = reinterpret_cast<uint32_t&>(kXAvis->x);
+    reinterpret_cast<uint32_t&>(pThis->m_kBox.m_akAxis[0].y) = reinterpret_cast<uint32_t&>(kXAvis->y);
+    reinterpret_cast<uint32_t&>(pThis->m_kBox.m_akAxis[0].z) = reinterpret_cast<uint32_t&>(kXAvis->z);
+    reinterpret_cast<uint32_t&>(pThis->m_kBox.m_akAxis[1].x) = reinterpret_cast<uint32_t&>(kYAvis->x);
+    reinterpret_cast<uint32_t&>(pThis->m_kBox.m_akAxis[1].y) = reinterpret_cast<uint32_t&>(kYAvis->y);
+    reinterpret_cast<uint32_t&>(pThis->m_kBox.m_akAxis[1].z) = reinterpret_cast<uint32_t&>(kYAvis->z);
+    reinterpret_cast<uint32_t&>(pThis->m_kBox.m_akAxis[2].x) = reinterpret_cast<uint32_t&>(kZAxis->x);
+    reinterpret_cast<uint32_t&>(pThis->m_kBox.m_akAxis[2].y) = reinterpret_cast<uint32_t&>(kZAxis->y);
+    reinterpret_cast<uint32_t&>(pThis->m_kBox.m_akAxis[2].z) = reinterpret_cast<uint32_t&>(kZAxis->z);
     return (uint64_t)self;
 }
 }   // namespace ns_NiBoxBV_ctor_NiPoint3
@@ -234,19 +233,12 @@ void NiBoxBV::Copy(const NiBoundingVolume *kABV)
 }   // namespace ns_NiBoxBV_Copy
 
 // @f4 0x141be2a40  gamebryo/corelibs/nicollision/NiBoxBV.cpp:2031
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiBoxBV_ctor(void*, void*);
 
 void NiBoxBV_Clone(void* object)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 72, 0, 0);
+    void* result = operator new(72);
     if (result != 0) {
         NiBoxBV_ctor(result, object);
     }
@@ -582,8 +574,7 @@ NiSegment* NiSegment_ctor(NiSegment* apThis)
 	apThis->m_kOrigin_y = NiPoint3_ZERO_y;
 	apThis->m_kOrigin_z = NiPoint3_ZERO_z;
 	apThis->m_kDirection_x = NiPoint3_ZERO;
-	float v0 = NiPoint3_ZERO_y;
-	apThis->m_kDirection_y = v0;
+	apThis->m_kDirection_y = NiPoint3_ZERO_y;
 	apThis->m_kDirection_z = NiPoint3_ZERO_z;
 	return apThis;
 }
@@ -704,12 +695,6 @@ Object* NiBox_operator_assign(Object* apThis, Arg1* apArg1)
 
 // @f4 0x141bec6a0
 namespace ns_NiBoundingVolume_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (NiBoundingVolume, vtable slot 0 is its scalar deleting destructor)
 class NiBoundingVolume
 {
@@ -723,9 +708,7 @@ void* NiBoundingVolume::NiBoundingVolume_scalar_deleting_dtor(unsigned int flags
 {
 	this->NiBoundingVolume::~NiBoundingVolume();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -734,11 +717,6 @@ void* NiBoundingVolume::NiBoundingVolume_scalar_deleting_dtor(unsigned int flags
 // @f4 0x141bec6f0
 namespace ns_NiBoxBV_scalar_deleting_dtor {
 extern const unsigned char NiBoundingVolume_vftable[];  // NiBoundingVolume vftable
-extern unsigned char MemoryManager_Instance_cbuffer[];        // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;           // MemoryManager initFence
-
-extern void MemoryManager_UpdateInitState(void *cbuffer, void *initFence);      // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_Deallocate(void *cbuffer, void *ptr, bool zero); // MemoryManager::Deallocate  // src: PDB 1.10.155
 
 // NiBoxBV::`scalar deleting destructor'  // src: PDB 1.10.155
 void *NiBoxBV_ScalarDeletingDestructor(void *thisPtr, int shouldDeallocate)
@@ -747,9 +725,7 @@ void *NiBoxBV_ScalarDeletingDestructor(void *thisPtr, int shouldDeallocate)
 
     if (shouldDeallocate & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -757,25 +733,6 @@ void *NiBoxBV_ScalarDeletingDestructor(void *thisPtr, int shouldDeallocate)
 
 // @f4 0x141bec740  gamebryo/corelibs/nicollision/NiBoxBV.inl:28
 namespace ns_NiBoxBV_Create {
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton();
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class NiPoint3 {
 public:
     NiPoint3(const NiPoint3& point) : x(point.x), y(point.y), z(point.z) {}
@@ -844,8 +801,7 @@ private:
 // src: PC_PDB_2019 0x141bec740
 NiBoundingVolume* NiBoxBV::Create() const
 {
-    void* storage = MemoryManager::GetSingleton().Allocate(sizeof(NiBoxBV), 0, false);
-    return storage ? new (storage) NiBoxBV : 0;
+    return new NiBoxBV;
 }
 }   // namespace ns_NiBoxBV_Create
 

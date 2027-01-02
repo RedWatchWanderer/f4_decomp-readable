@@ -8,6 +8,7 @@
 #include "shared/ScrapBuffer.h"
 #include "shared/NiColor.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "NewOverloads.h"
 
 // @f4 0x140373960  shared/tesforms/world/BGSGodRays.cpp:32
 namespace ns_BGSGodRays_ctor {
@@ -316,9 +317,6 @@ void BGSGodRays_ClearData(BGSGodRays* apArg1)
 
 // @f4 0x140373c20  shared/tesforms/world/BGSGodRays.cpp:89
 namespace ns_BGSGodRays_GodRaysData_LoadFrom {
-struct NiColor {
-    float r, g, b;
-};
 
 struct GodRaysData {
     NiColor ColorAir, ColorBack, ColorFwd;
@@ -417,10 +415,6 @@ ConcreteFormFactory<BGSGodRays, 157>::~ConcreteFormFactory()
 // @f4 0x140374180
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSGodRays_157_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -442,10 +436,7 @@ ConcreteFormFactory<BGSGodRays, 157>* ConcreteFormFactory_BGSGodRays_157_scalar_
 {
     object->ConcreteFormFactory<BGSGodRays, 157>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -455,10 +446,6 @@ ConcreteFormFactory<BGSGodRays, 157>* ConcreteFormFactory_BGSGodRays_157_scalar_
 // @f4 0x1403741f0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSGodRays_157_125_6_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -480,10 +467,7 @@ ConcreteFormFactory<BGSGodRays, 157>* ConcreteObjectFormFactory_BGSGodRays_157_1
 {
     object->ConcreteFormFactory<BGSGodRays, 157>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -492,20 +476,13 @@ ConcreteFormFactory<BGSGodRays, 157>* ConcreteObjectFormFactory_BGSGodRays_157_1
 
 // @f4 0x140374260
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BGSGodRays_vftable[];
 void BGSGodRays_GodRaysData_Clear(void* ptr);
 void TESForm_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BGSGodRays_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -567,14 +544,8 @@ void BGSGodRays::GodRaysData::Clear()
 
 // @f4 0x140374390  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSGodRays_157_Create {
-struct MemoryManager;
 struct BGSGodRays;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 BGSGodRays* BGSGodRays_ctor(void* storage);
 
 struct GodRaysFactory
@@ -584,11 +555,8 @@ struct GodRaysFactory
 
 BGSGodRays* GodRaysFactory::ConcreteFormFactory_BGSGodRays_157_Create() const
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t godRaysSize = 0x60;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, godRaysSize, 0, false);
+    void* storage = operator new(godRaysSize);
     return storage ? BGSGodRays_ctor(storage) : 0;
 }
 }   // namespace ns_ConcreteFormFactory_BGSGodRays_157_Create

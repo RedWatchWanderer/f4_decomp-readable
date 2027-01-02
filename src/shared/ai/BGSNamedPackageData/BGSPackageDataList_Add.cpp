@@ -1,21 +1,7 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/IPackageData.h"
 
-void MemoryManager_UpdateInitState(MemoryManager* apInstance, uint32_t* apState);     // UpdateInitState: creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                                   // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                        // its initialization state (2 = ready)
-
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
-// The game's global array operators, inlined.  src: symbol map (??_U, ??_V)
-inline void* operator new[](size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-inline void operator delete[](void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
 
 
 // src: PC_PDB_2019

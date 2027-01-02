@@ -12,6 +12,7 @@
 #include "Setting.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "types/GameScript_DelayFunctor.h"
+#include <functional>
 
 namespace BSScript { class IVirtualMachine; }
 
@@ -1793,19 +1794,8 @@ void* std_Func_impl_Get_lambda_d82ec403(UnkObject* self) {
 }   // namespace ns_std_Func_impl_Get_lambda_d82ec403
 
 // @f4 0x141445c40  VC/functional:515
-class NiPointer {
-public:
-    bool std_Func_class_Local_ExtraDataList();
-
-    void* vtable;
-    uint8_t pad8[0x10];
-    void* _Impl;
-};
-
-bool NiPointer::std_Func_class_Local_ExtraDataList()
-{
-    return _Impl == this;
-}
+class ExtraDataList;
+template bool std::_Func_class<void,ExtraDataList &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Local(void) const;
 
 // @f4 0x141445c50  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_08aeb2b6 {

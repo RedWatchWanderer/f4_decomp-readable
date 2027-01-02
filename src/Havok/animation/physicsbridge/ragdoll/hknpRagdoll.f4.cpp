@@ -11,18 +11,10 @@
 #include "types/hkLocalFrame.h"
 #include "shared/hknpBodyIdDiscriminant.h"
 #include "shared/hknpMaterialIdDiscriminant.h"
+#include "types/hknpActivationBehavior.h"
 
 // @f4 0x1418db4d0  Havok/animation/physicsbridge/ragdoll/hknpRagdoll.cpp:53
 namespace ns_hknpRagdollData_copyPhysicsSystemData {
-class hkMemoryAllocator
-{
-  public:
-    virtual ~hkMemoryAllocator();
-    virtual void *blockAlloc(int) = 0;
-    virtual void blockFree(void *, int) = 0;
-    virtual void *bufAlloc(int &) = 0;
-    virtual void bufFree(void *, int) = 0;
-};
 struct hkContainerHeapAllocator
 {
     struct Allocator;
@@ -67,7 +59,6 @@ template <> struct hkIsPodType<short>
 {
     typedef hkTrait::TraitBool<true> type;
 };
-class hkMatrix4f;
 template <> struct hkIsPodType<hkMatrix4f>
 {
     typedef hkTrait::TraitBool<true> type;
@@ -356,13 +347,6 @@ template <class T, class Allocator = hkContainerHeapAllocator> class hkArray : p
     }
 };
 
-class hkStringPtr
-{
-  public:
-    const char *m_stringAndFlag;
-    ~hkStringPtr();
-    hkStringPtr &operator=(const hkStringPtr &);
-};
 class __declspec(align(16)) hkVector4f
 {
   public:
@@ -372,11 +356,6 @@ class __declspec(align(16)) hkVector4f
         m_quad = other.m_quad;
         return *this;
     }
-};
-class hkQuaternionf
-{
-  public:
-    hkVector4f m_vec;
 };
 class hknpMotionPropertiesIdBaseDiscriminant
 {
@@ -400,7 +379,6 @@ struct hknpMaterialId
 {
     unsigned short m_value;
 };
-class hknpShape;
 class hkLocalFrame : public hkReferencedObject
 {
 };
@@ -411,15 +389,6 @@ class hkaSkeleton : public hkReferencedObject
 {
 };
 
-class hknpMaterial
-{
-  public:
-    hkStringPtr m_name;
-    // The remaining parameters are handled by the out-of-line copy operations.
-    unsigned char m_materialParameters[72];
-    hknpMaterial(const hknpMaterial &);
-    hknpMaterial &operator=(const hknpMaterial &);
-};
 class hknpMotionProperties
 {
   public:
@@ -653,14 +622,6 @@ public:
   hkArray<hkaBone> m_bones;
   hkArray<hkQsTransformf> m_referencePose;
 };
-class hkaSkeletonUtils {
-public:
-  static void getModelSpaceScale(const hkaSkeleton &, const hkQsTransformf *,
-                                 int, hkVector4f &);
-};
-struct hknpActivationBehavior {
-  enum Enum { ZERO_VELOCITY_THRESHOLD, ACTIVATE };
-};
 struct hknpWorld {
   void setBodyTransform(hknpBodyId, const hkTransformf &, hknpActivationBehavior::Enum);
   void setBodyLinearVelocity(hknpBodyId, const hkVector4f &);
@@ -719,10 +680,6 @@ void hknpRagdoll::setPoseModelSpace(const hkQsTransformf *poseModelSpaceIn,
 namespace ns_hkArrayUtil_constructWithArray_hknpBodyCinfo {
 
 
-
-class hkLocalFrame : public hkReferencedObject
-{
-};
 
 typedef unsigned char hknpBodyQualityId;
 typedef unsigned short hknpMaterialId;
@@ -784,30 +741,6 @@ void hkArrayUtil::constructWithArray<hknpBodyCinfo>(
 namespace ns_hkArray_hknpBodyCinfo_hkContainerHeapAllocator_operator_assign {
 typedef uint8_t hkUint8;
 typedef uint32_t hkUint32;
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-    hkStringPtr(const hkStringPtr& strRef);
-    ~hkStringPtr();
-    hkStringPtr& operator=(const hkStringPtr& string);
-
-    const char* m_stringAndFlag;
-};
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-
-    __m128 m_quad;
-};
-class hkQuaternionf
-{
-public:
-    void operator=(const hkQuaternionf& q) { m_vec = q.m_vec; }
-
-    hkVector4f m_vec;
-};
 typedef hkFlags<int, hkUint32> hknpCollisionFlags;
 struct hknpBodyCinfo
 {

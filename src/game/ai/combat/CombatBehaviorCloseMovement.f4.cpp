@@ -12,6 +12,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <float.h>
 #include <new>
@@ -427,7 +428,7 @@ public:
 		IN_USE_BIT = 1 << (INDEX_BITS + AGE_BITS)
 	};
 
-	bool IsInUse() const { return (iBits & IN_USE_BIT) != 0; }
+	unsigned int IsInUse() const { return iBits & IN_USE_BIT; }
 	uint32_t QAge() const { return iBits & AGE_MASK; }
 
 	uint32_t iBits;
@@ -2050,14 +2051,14 @@ public:
       ptr->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
-      ptr = value;
-      if (old)
-        old->Release();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
+          ptr = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -2402,10 +2403,6 @@ namespace ns_CombatBehaviorTreeCloseMovement_Initialize {
 // CombatBehaviorTreeCloseMovement, virtual function slot 0: builds the close-range movement behavior tree.
 // src: RTTI (node, expression and behavior class names), strings in the executable (node names)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-
 class BSFixedString {
 public:
     BSFixedString(const char* text) throw();
@@ -2431,9 +2428,7 @@ public:
     virtual void Unk00();
 
     void* operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     BSFixedString name;
@@ -2874,8 +2869,6 @@ public:
     volatile long uiRefCount;
 };
 
-class CombatObject : public CombatRefBase {};
-class CombatSharedObject : public CombatRefBase {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
 class CombatObjectT {

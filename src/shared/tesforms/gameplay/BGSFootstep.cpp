@@ -10,6 +10,7 @@
 #include "shared/IFormFactory.h"
 #include "types/BGSImpactDataSet.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "NewOverloads.h"
 
 // @f4 0x1404a9f80  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -69,10 +70,6 @@ uint32_t Callback::BGSFootstep_lambda_8070c6ed_operator_call(void* a_key, Item* 
 
 // @f4 0x1404aa020  shared/tesforms/gameplay/BGSFootstep.cpp:27
 namespace ns_BGSFootstep_ctor {
-struct BSFixedString
-{
-	char pData[0x8];
-};
 
 struct BGSFootstep
 {
@@ -237,10 +234,7 @@ ConcreteFormFactory<BGSFootstep, 114>::~ConcreteFormFactory()
 
 // @f4 0x1404aa470
 namespace ns_BGSFootstep_dtor {
-struct BGSFootstep {
-    uint8_t pad0[0x20];
-    uintptr_t vtable;
-};
+class BGSFootstep;
 
 void BSFixedString_dtor(BGSFootstep* obj);
 void TESForm_dtor(BGSFootstep* obj);
@@ -255,10 +249,6 @@ void BGSFootstep_dtor(BGSFootstep* obj)
 // @f4 0x1404aa490
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSFootstep_114_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -280,10 +270,7 @@ ConcreteFormFactory<BGSFootstep, 114>* ConcreteFormFactory_BGSFootstep_114_scala
 {
     object->ConcreteFormFactory<BGSFootstep, 114>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -293,10 +280,6 @@ ConcreteFormFactory<BGSFootstep, 114>* ConcreteFormFactory_BGSFootstep_114_scala
 // @f4 0x1404aa500
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSFootstep_114_73_6_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -318,10 +301,7 @@ ConcreteFormFactory<BGSFootstep, 114>* ConcreteObjectFormFactory_BGSFootstep_114
 {
     object->ConcreteFormFactory<BGSFootstep, 114>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -330,19 +310,12 @@ ConcreteFormFactory<BGSFootstep, 114>* ConcreteObjectFormFactory_BGSFootstep_114
 
 // @f4 0x1404aa570
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void BSFixedString_dtor(void* ptr);
 void TESForm_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BGSFootstep_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
@@ -357,24 +330,6 @@ void* BGSFootstep_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
 // @f4 0x1404aa5e0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSFootstep_114_Create {
 // src: the import's mangled name
-class MemoryManager
-{
-public:
-    void* Allocate(uint64_t size, uint32_t alignment, bool aligned);
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 extern void* BGSFootstep_vftable[]; // ??_7BGSFootstep@@6B@
 
@@ -413,8 +368,7 @@ public:
 // The form factory's create function: allocates and constructs a BGSFootstep.
 BGSFootstep* ConcreteFormFactory_BGSFootstep_114_Create()
 {
-    void* memory = MemoryManager::GetSingleton().Allocate(sizeof(BGSFootstep), 0, false);
-    return new (memory) BGSFootstep();
+    return new BGSFootstep();
 }
 }   // namespace ns_ConcreteFormFactory_BGSFootstep_114_Create
 

@@ -11,6 +11,7 @@
 #include "NiPoint3.h"
 #include <math.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "Setting.h"
 #include "TESForm.h"
@@ -835,7 +836,6 @@ class CombatPathingTweener : public NiRefObject
 {
 public:
     CombatPathingTweener(Actor* apActor, const NiPoint3& arLocation, float afHeading, float afTime, float afEndTime);
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 
     unsigned char pad_0010[0x20];
 };
@@ -1238,11 +1238,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -1592,27 +1591,6 @@ namespace ns_CombatCoverLocation_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x14101b030
 // Game/AI/Combat/CombatCoverUtilities.cpp: CombatCoverLocation::`scalar deleting destructor'
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-// The global memory manager and its initialization state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class CombatCoverLocation;
 
 class CombatCoverMap
@@ -1676,19 +1654,13 @@ void* CombatCoverLocation_scalar_deleting_dtor(CombatCoverLocation* pLocation, u
 {
     pLocation->CombatCoverLocation::~CombatCoverLocation();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(pLocation, false);
+        operator delete(pLocation);
     return pLocation;
 }
 }   // namespace ns_CombatCoverLocation_scalar_deleting_dtor
 
 // @f4 0x14101c6b0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindCover {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, size_t flags);
-
 struct BSPathingSolution {
     int uiRefCount;
     void Release() {
@@ -1704,10 +1676,7 @@ void BSPathingSolution_dtor(BSPathingSolution* object);
 inline void BSPathingSolution::Destroy()
 {
     BSPathingSolution_dtor(this);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+    MemoryManager::Instance().Deallocate(this, false);
 }
 
 struct BSTSmartPointer_BSPathingSolution {
@@ -1770,12 +1739,6 @@ bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindCover(O
 
 // @f4 0x14101cce0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatCoverUtilities {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-
 class __declspec(novtable) CombatObjectBase {
 public:
     virtual ~CombatObjectBase();
@@ -1852,21 +1815,13 @@ public:
 template<>
 // src: PC_PDB_2019 0x14101cce0
 CombatObjectBase* BSTDerivedCreator<SharedPath, CombatObjectBase>::Create() const {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(SharedPath), 0, false);
+    void* storage = operator new(sizeof(SharedPath));
     return new (storage) SharedPath;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatPathT_CombatSharedPathT_CombatCoveredPath_CombatCoverUtilities
 
 // @f4 0x14101d0d0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatCoverSearchDebugData_CombatObjectBase_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-
 extern long NiRefObject_ms_uiObjects;
 
 class NiRefObject {
@@ -1929,10 +1884,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x14101d0d0
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Derived), 0, false);
+    void* storage = operator new(sizeof(Derived));
     return new (storage) Derived;
 }
 

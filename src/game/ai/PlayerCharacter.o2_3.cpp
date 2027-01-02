@@ -46,6 +46,8 @@
 #include "BSTScatterTable.h"
 #include "BSTScrapHashMap.h"
 #include "BSTHashMap.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140eee710  bscore/bstevent.h:131
 namespace DaysJailed { struct Event; }
@@ -930,10 +932,6 @@ template void BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>::Remov
 // @f4 0x140ef4140  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_Crime_RemoveHead {
 extern "C" void BSSimpleList_Crime_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct Node {
     Node* next;
@@ -957,10 +955,7 @@ extern "C" void BSSimpleList_Crime_RemoveHead(BSSimpleList_Crime_ptr* self, void
             return;
         }
         BSSimpleList_Crime_dtor(pkNext);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, false);
+        operator delete(pkNext);
         return;
     }
     self->m_item = nullptr;

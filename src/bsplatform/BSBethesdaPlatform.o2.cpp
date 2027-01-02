@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include <stdlib.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <functional>
 #include <utility>
 #include "BSTArray.h"
@@ -340,10 +340,6 @@ void BSPlatform::BSBethesdaPlatform::Initialize(bool abEditor, int aiIssuerId)
 
 // @f4 0x142572740  bsplatform/BSBethesdaPlatform.cpp:258
 namespace ns_BSPlatform_BSBethesdaPlatform_Shutdown {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* manager, void* state);
-
 struct BSBethesdaPlatform {
     uint8_t unk00[0xa0];
     void* pAccountManager;
@@ -386,37 +382,25 @@ void BSBethesdaPlatform::Shutdown()
     void* coreServices = this->pCoreServicesManager;
     if (coreServices) {
         BSPlatform_BSCoreServicesManager_dtor(coreServices);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(coreServices, false);
+        operator delete(coreServices);
     }
     void* contentManager = this->pCreationClubManager;
     this->pCoreServicesManager = 0;
     if (contentManager) {
         BSPlatform_BSCreationClubManager_dtor(contentManager);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(contentManager, false);
+        operator delete(contentManager);
     }
     void* modsManager = this->pModsManager;
     this->pCreationClubManager = 0;
     if (modsManager) {
         BSPlatform_BSModsManager_dtor(modsManager);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(modsManager, false);
+        operator delete(modsManager);
     }
     void* accountManager = this->pAccountManager;
     this->pModsManager = 0;
     if (accountManager) {
         BSPlatform_BSBNetAccountManager_dtor(accountManager);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(accountManager, false);
+        operator delete(accountManager);
     }
     this->pAccountManager = 0;
 }
@@ -3543,19 +3527,19 @@ void BSPlatform::BSBethesdaPlatform::LogClientErrorToBNet(Logger::ClientModule a
 }   // namespace ns_BSPlatform_BSBethesdaPlatform_LogClientErrorToBNet
 
 // @f4 0x142576d70  bsplatform/BSBethesdaPlatform.cpp:3498
-void BSPlatform_GetBNetResultString();
+const char* BSPlatform_GetBNetResultString();
 
-void BSPlatform_BSBethesdaPlatform_GetBNetResultString(void)
+const char* BSPlatform_BSBethesdaPlatform_GetBNetResultString(void)
 {
-    BSPlatform_GetBNetResultString();
+    return BSPlatform_GetBNetResultString();
 }
 
 // @f4 0x142576d80  bsplatform/BSBethesdaPlatform.cpp:3508
-void BSPlatform_GetBNetResultUserMessage();
+const char* BSPlatform_GetBNetResultUserMessage();
 
-void BSPlatform_BSBethesdaPlatform_GetBNetResultUserMessage(void)
+const char* BSPlatform_BSBethesdaPlatform_GetBNetResultUserMessage(void)
 {
-    BSPlatform_GetBNetResultUserMessage();
+    return BSPlatform_GetBNetResultUserMessage();
 }
 
 // @f4 0x142576d90  bsplatform/BSBethesdaPlatform.cpp:3539
@@ -3705,14 +3689,7 @@ struct BSCriticalSectionLock {
 
 namespace BSPlatform {
 
-class BSAsyncRequestBase {
-public:
-    virtual ~BSAsyncRequestBase();
-    uint8_t asyncProxy[32];
-    __int64 iCreateTime;
-    uint64_t sName;
-    unsigned int uNameCrc32;
-};
+class BSAsyncRequestBase;
 
 class BSBethesdaPlatform : public BSTSingletonSDM<BSBethesdaPlatform, BSTSingletonSDMOpStaticBuffer> {
 public:

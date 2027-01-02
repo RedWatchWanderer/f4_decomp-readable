@@ -54,6 +54,7 @@
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/BGSMessageIcon.h"
 #include "types/BGSPickupPutdownSounds.h"
+#include "NewOverloads.h"
 
 // @f4 0x14034a9d0  shared/tesforms/objects/TESObjectWEAP.cpp:2510
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -230,7 +231,7 @@ public:
     virtual void pad_vfunc_160();
     virtual void pad_vfunc_161();
     virtual void pad_vfunc_162();
-    virtual const BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>& GetBiped() const;   // slot 163 (+0x518)
+    virtual const BSTSmartPointer<BipedAnim, ::BSTSmartPointerIntrusiveRefCount>& GetCurrentBiped() const;   // slot 163 (+0x518)
     virtual void pad_vfunc_164();
     virtual void pad_vfunc_165();
     virtual void pad_vfunc_166();
@@ -425,7 +426,7 @@ void TESObjectWEAP::EjectShellCasing(
     AIProcess* pactorAIProcess = pactor ? pactor->GetCurrentProcess() : nullptr;
     if (pactorAIProcess)
     {
-        pWeaponBone = pactorAIProcess->GetWeaponBone(*pactor, pactor->GetBiped(), aEquipIndex);
+        pWeaponBone = pactorAIProcess->GetWeaponBone(*pactor, pactor->GetCurrentBiped(), aEquipIndex);
     }
 
     bool bfoundCasingConnect = false;
@@ -1803,20 +1804,11 @@ bool FillWeaponAnimationTimes(TESObjectWEAP& arWeapon)
 
 // @f4 0x14034e270  shared/tesforms/objects/TESObjectWEAP.cpp:442
 namespace ns_WeaponUtils_FillInstanceAnimationTimes {
-struct MemoryManager;
-
 extern __declspec(thread) int32_t etMemContextS; // current allocation context of this thread
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 inline void* Allocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return operator new(size);
 }
 
 // Remembers the thread's allocation context while another one is active.
@@ -2036,19 +2028,6 @@ class TESObjectREFR
 public:
     char cBases[0x50];                  // TESForm .. IAnimationGraphManagerHolder
     IKeywordFormBase KeywordBase;       // +0x50
-};
-
-class TESModel : public BaseFormComponent
-{
-public:
-    virtual unsigned int GetFormComponentType() const;   // slot 1
-    virtual void InitializeDataComponent();               // slot 2
-    virtual void ClearDataComponent();                    // slot 3
-    virtual void InitComponent(TESForm* apForm);          // slot 4
-    virtual void CopyComponent(BaseFormComponent* apComponent, TESForm* apForm);   // slot 5
-    virtual void CopyComponent(BaseFormComponent* apComponent);                    // slot 6
-    virtual const char* GetModel();                       // slot 7
-    char cData[0x28];
 };
 
 class TESRace : public TESForm

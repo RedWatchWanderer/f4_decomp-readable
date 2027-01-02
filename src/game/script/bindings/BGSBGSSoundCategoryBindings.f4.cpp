@@ -4,14 +4,11 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
+#include "NewOverloads.h"
 
 // @f4 0x1413b7a70  game/script/bindings/BGSBGSSoundCategoryBindings.cpp:115
 namespace ns_GameScript_BindBGSSoundCategoryToScript {
 struct ObjectPool;
-void MemoryManager_UpdateInitState(ObjectPool*,int32_t*);
-void* MemoryManager_Allocate(ObjectPool*, uint64_t, uint32_t, bool);
-extern ObjectPool MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 // The thread's current memory context.
 extern __declspec(thread) int32_t etMemContextS;
@@ -28,9 +25,7 @@ void GameScript_mem_SoundCategory_SetFrequency(BGSSoundCategory*, float);
 // Allocates from the default heap, initializing the memory manager first if needed.
 inline void* Allocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return operator new(size);
 }
 
 // Switches the thread's memory context and remembers the previous one.

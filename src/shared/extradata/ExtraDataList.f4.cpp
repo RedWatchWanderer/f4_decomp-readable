@@ -8,6 +8,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -65,8 +66,6 @@
 // @f4 0x140080160  shared/extradata/ExtraDataList.cpp:413
 namespace ns_BaseExtraList_RemoveAll {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
@@ -75,8 +74,6 @@ struct ScopedMemoryContext
 
     uint32_t saved;
 };
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 struct BSExtraData
 {
@@ -110,9 +107,7 @@ void BaseExtraList::RemoveAll(bool abDelete)
     ppTail = this;
     if (buffer)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(buffer, false);
+        operator delete[](buffer);
         pFlags = 0;
     }
 }
@@ -153,20 +148,20 @@ void BaseExtraList::RemoveAllDefault(bool abDelete)
 {
     ScopedMemoryContext scope(0x5e);
     BSExtraData** ppiter = &pHead;
-    while (BSExtraData* pExtra = *ppiter) {
-        unsigned char ucType = pExtra->cEtype;
+    while (BSExtraData* pwork = *ppiter) {
+        unsigned char ucType = pwork->cEtype;
         switch (ucType) {
         case 0x10: case 0x2d: case 0x37: case 0x4e: case 0x51: case 0x53: case 0x61:
         case 0x6d: case 0x74: case 0x75: case 0x77: case 0x79: case 0x80: case 0x91:
         case 0xa2: case 0xa5: case 0xaa: case 0xad: case 0xd4:
-            ppiter = &pExtra->pNext;
+            ppiter = &pwork->pNext;
             break;
         default:
-            if (&pExtra->pNext == ppTail)
+            if (&pwork->pNext == ppTail)
                 ppTail = ppiter;
-            *ppiter = pExtra->pNext;
+            *ppiter = pwork->pNext;
             if (abDelete)
-                delete pExtra;
+                delete pwork;
             if (pFlags) {
                 unsigned int uiIndex = ucType >> 3;
                 if (uiIndex < 0x1b)
@@ -2034,28 +2029,6 @@ private:
     uint32_t uiPrevious;
 };
 
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
-
 template <class T>
 struct BSAutoWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
@@ -2071,7 +2044,6 @@ class BSExtraData {
 public:
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;  // 08
@@ -2167,9 +2139,6 @@ public:
     explicit BSExtraData(unsigned char aeType) : pNext(0), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    // Extra data comes from the engine heap.
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-    static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
     BSExtraData*   pNext;     // 0x08
     unsigned short usFlags;   // 0x10
@@ -2257,20 +2226,6 @@ struct MemoryContextTracker {
 
 class BSExtraData;
 
-class MemoryManager {
-    friend class BSExtraData;
-
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
-// The memory manager's storage and its initialisation fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 // Set while the thread is loading a save game.
 extern __declspec(thread) bool TESDataHandler_bSaveLoad;
 
@@ -2292,12 +2247,6 @@ public:
 
 class BSExtraData {
 public:
-    static void* operator new(size_t auiSize)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     explicit BSExtraData(uint8_t aucType) : pNext(0), usFlags(0), cEtype(aucType) {}
@@ -2363,28 +2312,6 @@ private:
     uint32_t uiPrevious;
 };
 
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
-
 template <class T>
 struct BSAutoWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
@@ -2401,7 +2328,6 @@ public:
     explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;  // 08
@@ -2484,28 +2410,6 @@ private:
     uint32_t uiPrevious;
 };
 
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
-
 template <class T>
 struct BSAutoWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
@@ -2522,7 +2426,6 @@ public:
     explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;  // 08
@@ -2595,28 +2498,8 @@ void ExtraDataList::SetCanNotWear(bool abCantWear)
 
 // @f4 0x140086fb0  shared/extradata/ExtraDataList.cpp:6808
 namespace ns_ExtraDataList_SetCount {
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
-
 // The thread's current memory context id (a field of the thread-local block).
 extern __declspec(thread) uint32_t etMemContextS;
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(size_t aSize, unsigned int aAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
 
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
@@ -2633,7 +2516,6 @@ class BSExtraData
 public:
     virtual ~BSExtraData();
 
-    static void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
 };
 
 // src: PC_PDB_2019 (ExtraCount)
@@ -2684,23 +2566,13 @@ void ExtraDataList::SetCount(short aiCount)
 // @f4 0x140087090  shared/extradata/ExtraDataList.cpp:6826
 namespace ns_ExtraDataList_SetTimeLeft {
 class ExtraDataList;
-class MemoryManager;
 class ExtraDataList {
 public:
     BSExtraData * AddExtra(BSExtraData *);
     BSExtraData * GetExtraData(unsigned char) const;
     void SetTimeLeft(float afTimeLeft);
 };
-class MemoryManager {
-    friend class ExtraDataList;
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 
 uint64_t ExtraTimeLeft_ctor(uint8_t *, float);
@@ -2718,17 +2590,14 @@ void ExtraDataList::SetTimeLeft(float afTimeLeft)
     uint8_t *this_00;
 
     MemoryContextScope ctx0(0x5e);
-    uint8_t *v3 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData('\'')));
-    if (v3 != nullptr) {
-        *(float *)(v3 + 0x18) = afTimeLeft;
+    uint8_t *extraData = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData('\'')));
+    if (extraData != nullptr) {
+        *(float *)(extraData + 0x18) = afTimeLeft;
     }
     else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        this_00 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
-        v3 = nullptr;
-        ((ExtraDataList *)(self))->AddExtra((BSExtraData *)((this_00 != nullptr ? (uint8_t *)ExtraTimeLeft_ctor(this_00,afTimeLeft) : v3)));
+        this_00 = ((uint8_t *)(operator new(0x20)));
+        extraData = nullptr;
+        ((ExtraDataList *)(self))->AddExtra((BSExtraData *)((this_00 != nullptr ? (uint8_t *)ExtraTimeLeft_ctor(this_00,afTimeLeft) : extraData)));
     }
 }
 }   // namespace ns_ExtraDataList_SetTimeLeft
@@ -2736,7 +2605,6 @@ void ExtraDataList::SetTimeLeft(float afTimeLeft)
 // @f4 0x140087230  shared/extradata/ExtraDataList.cpp:6851
 namespace ns_ExtraDataList_SetSoul {
 class ExtraDataList;
-class MemoryManager;
 enum SOUL_LEVEL {};
 class ExtraDataList {
 public:
@@ -2744,16 +2612,7 @@ public:
     BSExtraData * GetExtraData(unsigned char) const;
     void SetSoul(SOUL_LEVEL aeVal);
 };
-class MemoryManager {
-    friend class ExtraDataList;
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 
 uint64_t ExtraSoul_ctor(uint8_t *, uint32_t);
@@ -2772,17 +2631,14 @@ void ExtraDataList::SetSoul(SOUL_LEVEL aeVal)
     uint8_t *this_00;
 
     MemoryContextScope ctx0(0x5e);
-    uint8_t *v2 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_SOUL)));
-    if (v2 != nullptr) {
-        v2[0x18] = ((uint8_t)(a1));
+    uint8_t *extraData = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_SOUL)));
+    if (extraData != nullptr) {
+        extraData[0x18] = ((uint8_t)(a1));
     }
     else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        this_00 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x20, 0, false)));
-        v2 = nullptr;
-        ((ExtraDataList *)(self))->AddExtra((BSExtraData *)((this_00 != nullptr ? (uint8_t *)ExtraSoul_ctor(this_00,a1) : v2)));
+        this_00 = ((uint8_t *)(operator new(0x20)));
+        extraData = nullptr;
+        ((ExtraDataList *)(self))->AddExtra((BSExtraData *)((this_00 != nullptr ? (uint8_t *)ExtraSoul_ctor(this_00,a1) : extraData)));
     }
 }
 }   // namespace ns_ExtraDataList_SetSoul
@@ -2880,31 +2736,10 @@ struct MemoryContextTracker {
 
 class BSExtraData;
 
-class MemoryManager {
-    friend class BSExtraData;
-
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
-// The memory manager's storage and its initialisation fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-
 class TESWorldSpace;
 
 class BSExtraData {
 public:
-    static void* operator new(size_t auiSize)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     virtual ~BSExtraData();
@@ -2961,8 +2796,6 @@ class ExtraPlayerCrimeList : public BSExtraData
 public:
     ExtraPlayerCrimeList(Crime* pCrime);
 
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pv) { MemoryManager::Instance().Deallocate(pv, false); }
 
     BSSimpleList<Crime*>* pList;
 };
@@ -2993,8 +2826,6 @@ struct SimpleListNode : public BSSimpleList<T>
         this->m_pkNext = 0;
     }
 
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pv) { MemoryManager::Instance().Deallocate(pv, false); }
 };
 
 template <class T>
@@ -3220,28 +3051,6 @@ private:
     uint32_t uiPrevious;
 };
 
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
-
 template <class T>
 struct BSAutoWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
@@ -3257,7 +3066,6 @@ class BSExtraData {
 public:
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;  // 08
@@ -3728,31 +3536,6 @@ void* ExtraDataList::ExtraDataList_CreateInstanceData(TESBoundObject* apObject, 
 
 // @f4 0x14008a4c0  shared/extradata/ExtraDataList.cpp:17210
 namespace ns_ExtraDataList_SetInstanceData {
-// The engine heap.  src: PC_PDB_2019 (MemoryManager)
-class MemoryManager {
-public:
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
-
 // Reference-count policy of BSTSmartPointer.  src: PC_PDB_2019
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T>
@@ -3887,35 +3670,15 @@ void ExtraDataList::SetInstanceData(TBO_InstanceData* apInstanceData, const TESB
         extra->instanceData = apInstanceData;
         extra->baseObject = apBaseObject;
     } else {
-        ExtraData.AddExtra(new (MemoryManager::Instance().Allocate(sizeof(ExtraInstanceData), 0, false)) ExtraInstanceData(apBaseObject, apInstanceData));
+        ExtraData.AddExtra(new ExtraInstanceData(apBaseObject, apInstanceData));
     }
 }
 }   // namespace ns_ExtraDataList_SetInstanceData
 
 // @f4 0x14008abd0  shared/extradata/ExtraDataList.cpp:6040
 namespace ns_ExtraDataList_SetOriginalReferenceExtra {
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
-
 // The thread's current memory context id (a field of the thread-local block).
 extern __declspec(thread) uint32_t etMemContextS;
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(size_t aSize, unsigned int aAlignment, bool abAligned) throw();
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence) throw();
-};
 
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
@@ -3955,8 +3718,6 @@ class BSExtraData
 public:
     BSExtraData(EXTRA_DATA_TYPE aeType) : pNext(0), usFlags(0), cEtype((unsigned char)aeType) {}
     virtual ~BSExtraData();
-
-    static void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
 
     BSExtraData* pNext;         // 08
     unsigned short usFlags;     // 10
@@ -4028,8 +3789,6 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRef
 class ExtraEnableStateChildren : public BSExtraData {
 public:
     ExtraEnableStateChildren();
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
     BSSimpleList<ObjectRefHandle> kChildren;
 };
@@ -4037,8 +3796,6 @@ public:
 template <class T>
 struct SimpleListNode {
     SimpleListNode(const T& arItem) : m_item(arItem), m_pkNext(0) {}
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
     T m_item;
     BSSimpleList<T>* m_pkNext;
@@ -4153,8 +3910,6 @@ void ExtraDataList_RemoveEnableStateChild(uint8_t *self,layout::BSPointerHandle_
 namespace ns_ExtraDataList_SetAttachRef {
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
-    extern char MemoryManager_Instance_cbuffer[];
-    extern uint32_t MemoryManager_Instance_uiinitFence;
 }
 
 struct ScopedContextGuard {
@@ -4178,28 +3933,9 @@ public:
 };
 
 
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-
-public:
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-};
-
 class BSExtraData {
 public:
     virtual ~BSExtraData() {}
-
-    static void* operator new(size_t size) {
-        return MemoryManager::GetSingleton()->Allocate(size, 0, false);
-    }
 
     BSExtraData(uint8_t aType) : pNext(0), pad10(0), cEtype(aType) {}
 
@@ -4259,20 +3995,6 @@ struct MemoryContextTracker {
 
 class BSExtraData;
 
-class MemoryManager {
-    friend class BSExtraData;
-
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
-// The memory manager's storage and its initialisation fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 class NiPoint4 {
 public:
     NiPoint4& operator=(const NiPoint4& arPt)
@@ -4311,12 +4033,6 @@ public:
 
 class BSExtraData {
 public:
-    static void* operator new(size_t auiSize)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     explicit BSExtraData(uint8_t aucType) : pNext(0), usFlags(0), cEtype(aucType) {}
@@ -4578,7 +4294,6 @@ class BSExtraData
 {
 public:
     virtual ~BSExtraData();
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
 
     BSExtraData* pNext;
     unsigned short usFlags;
@@ -4854,24 +4569,6 @@ void ExtraDataList::RemoveActivateParent(TESObjectREFR* apRef)
 
 // @f4 0x1400900d0  shared/extradata/ExtraDataList.cpp:11047
 namespace ns_ExtraDataList_SetAcousticParent {
-class MemoryManager {
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-public:
-    static MemoryManager& GetSingleton();
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 // The memory context of the calling thread: allocations are tagged with it.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -4942,8 +4639,7 @@ void ExtraDataList::SetAcousticParent(BSPointerHandle<TESObjectREFR> aParentSpac
     if (!aParentSpace.IsNull()) {
         ExtraAcousticParent* pextra = static_cast<ExtraAcousticParent*>(GetByType(kAcousticParent));
         if (!pextra) {
-            void* pMemory = MemoryManager::GetSingleton().Allocate(sizeof(ExtraAcousticParent), 0, false);
-            pextra = pMemory ? new (pMemory) ExtraAcousticParent : 0;
+            pextra = new ExtraAcousticParent;
             AddExtra(pextra);
         }
         pextra->ParentSpace.uiHandle = aParentSpace.uiHandle;
@@ -4965,28 +4661,6 @@ private:
     uint32_t uiPrevious;
 };
 
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
-
 template <class T>
 struct BSAutoWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
@@ -5003,7 +4677,6 @@ public:
     explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;  // 08
@@ -5099,20 +4772,6 @@ struct MemoryContextTracker {
 
 class BSExtraData;
 
-class MemoryManager {
-    friend class BSExtraData;
-
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
-// The memory manager's storage and its initialisation fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 // NiPoint3::ZERO
 extern const NiPoint3 NiPoint3_ZERO;
 
@@ -5120,12 +4779,6 @@ class BGSLocation;
 
 class BSExtraData {
 public:
-    static void* operator new(size_t auiSize)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 
     BSExtraData() : pNext(0), usFlags(0), cEtype(0) {}
@@ -5460,8 +5113,6 @@ public:
     void AddRoomLinkedRoomRef(ObjectRefHandle ahRef);
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer; // src: PC_PDB_2019 (cbuffer).
-extern unsigned int MemoryManager_Instance_uiinitFence; // src: PC_PDB_2019 (uiinitFence).
 extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
 
@@ -5516,7 +5167,7 @@ void ExtraDataList::AddRoomLinkedRoomRef(ObjectRefHandle ahRef)
             if (rooms->m_item.value == 0) {
                 rooms->m_item = ahRef;
             } else {
-                RoomLink* next = static_cast<RoomLink*>(MemoryManager::Instance().Allocate(sizeof(RoomLink), 0, false));
+                RoomLink* next = static_cast<RoomLink*>(operator new(sizeof(RoomLink)));
                 if (next) {
                     new (next) RoomLink;
                     next->m_item = rooms->m_item;
@@ -5535,28 +5186,8 @@ void ExtraDataList::AddRoomLinkedRoomRef(ObjectRefHandle ahRef)
 
 // @f4 0x140091af0  shared/extradata/ExtraDataList.cpp:10271
 namespace ns_ExtraDataList_SetRoomLightingTemplate {
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
-
 // The thread's current memory context id (a field of the thread-local block).
 extern __declspec(thread) uint32_t etMemContextS;
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(size_t aSize, unsigned int aAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
 
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
@@ -5573,7 +5204,6 @@ class BSExtraData
 public:
     virtual ~BSExtraData();
 
-    static void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
 };
 
 class BGSLightingTemplate;
@@ -5586,8 +5216,6 @@ struct RoomRefData
         : iRoomCount(0), pRooms(0), iPortalCount(0), pPortals(0), bInitialized(false), pLightingTemplate(0), pOcclusion(0)
     {
     }
-
-    static void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
 
     unsigned int iRoomCount;                    // 00
     void* pRooms;                               // 08
@@ -5756,9 +5384,6 @@ public:
   unsigned char cEtype;
   explicit BSExtraData(unsigned char type)
       : pNext(0), usFlags(0), cEtype(type) {}
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 class BaseExtraList {
 public:
@@ -5789,9 +5414,6 @@ template <class T> struct ListNode : BSSimpleList<T> {
   explicit ListNode(const T &item) {
     this->m_item = item;
     this->m_pkNext = 0;
-  }
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 class ExtraLitWaterRefs : public BSExtraData {
@@ -5851,8 +5473,6 @@ class ExtraSayTopicInfoOnceADay : public BSExtraData
 public:
     ExtraSayTopicInfoOnceADay(SayOnceTopicInfos* pInfos);
 
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pv) { MemoryManager::Instance().Deallocate(pv, false); }
 
     BSSimpleList<SayOnceTopicInfos*>* pList;
 };
@@ -5883,8 +5503,6 @@ struct SimpleListNode : public BSSimpleList<T>
         this->m_pkNext = 0;
     }
 
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pv) { MemoryManager::Instance().Deallocate(pv, false); }
 };
 
 template <class T>
@@ -5946,28 +5564,6 @@ private:
     uint32_t uiPrevious;
 };
 
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
-
 template <class T>
 struct BSAutoWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
@@ -5983,7 +5579,6 @@ class BSExtraData {
 public:
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;  // 08
@@ -6220,10 +5815,6 @@ public:
     NiRefObject* object;   // 0x18
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 struct ExtraDataList {
     BSExtraData* GetByType(unsigned char type);
     void ExtraDataList_AddExtra(BSExtraData* extra);
@@ -6250,10 +5841,7 @@ void ExtraDataList::ExtraDataList_SetCell3D(NiRefObject* object)
                 }
             }
         } else {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(ExtraCell3D), 0, false);
-            ExtraCell3D* created = memory ? new (memory) ExtraCell3D(object) : 0;
+            ExtraCell3D* created = new ExtraCell3D(object);
             ExtraDataList_AddExtra(created);
         }
     } else {
@@ -6286,8 +5874,6 @@ NiNode* ExtraDataList::GetCell3D()
 // @f4 0x140094e80  shared/extradata/ExtraDataList.cpp:7554
 namespace ns_ExtraDataList_SetbhkWorld {
 extern __declspec(thread) int etMemContextS;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 
 struct bhkWorld
 {
@@ -6325,8 +5911,6 @@ struct ExtraDataList
     void ExtraDataList_SetbhkWorld(bhkWorld* apWorld);
 };
 
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
 ExtraHavok* ExtraHavok_ctor(void* memory, bhkWorld* apWorld);
 ExtraHavok* ExtraDataList_GetExtraData(ExtraDataList* list, uint8_t type);
 uint8_t ExtraDataList_RemoveExtra_uchar(ExtraDataList* list, uint8_t type);
@@ -6355,9 +5939,7 @@ void ExtraDataList::ExtraDataList_SetbhkWorld(bhkWorld* apWorld)
         }
         else
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(ExtraHavok), 0, 0);
+            void* memory = operator new(sizeof(ExtraHavok));
             ExtraHavok* created = memory ? ExtraHavok_ctor(memory, apWorld) : 0;
             ExtraDataList_AddExtra(this, created);
         }
@@ -6408,11 +5990,6 @@ bhkWorld* ExtraDataList::GetbhkWorld() const
 
 // @f4 0x140095130  shared/extradata/ExtraDataList.cpp:7604
 namespace ns_ExtraDataList_GetCellHfCollision {
-// src: PDB 1.10.155 (base)
-// src: PDB 1.10.155 (base)
-class bhkWorld : public NiObject
-{
-};
 
 // src: PDB 1.10.155 (base)
 class CellHfCollision : public NiRefObject
@@ -6446,8 +6023,6 @@ CellHfCollision* ExtraDataList::GetCellHfCollision() const
 // @f4 0x1400951e0  shared/extradata/ExtraDataList.cpp:7613
 namespace ns_ExtraDataList_SetRegionList {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext_1400951e0
 {
@@ -6456,9 +6031,6 @@ struct ScopedMemoryContext_1400951e0
 
     uint32_t saved;
 };
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 
 class ExtraRegionList : public BSExtraData
 {
@@ -6493,10 +6065,7 @@ void ExtraDataList::SetRegionList(TESRegionList* apList)
         }
         else
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x20, 0, false);
-            extra = memory ? new (memory) ExtraRegionList(apList) : 0;
+            extra = new ExtraRegionList(apList);
             AddExtra(extra);
         }
     }
@@ -6510,8 +6079,6 @@ void ExtraDataList::SetRegionList(TESRegionList* apList)
 // @f4 0x140095ab0  shared/extradata/ExtraDataList.cpp:11719
 namespace ns_ExtraDataList_SetSavedAnimation {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext_140095ab0
 {
@@ -6520,8 +6087,6 @@ struct ScopedMemoryContext_140095ab0
 
     uint32_t saved;
 };
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 void SaveGameWarning(const char* fmt, ...);
 
@@ -6568,10 +6133,7 @@ void ExtraDataList::SetSavedAnimation(const BGSLoadGameSubBuffer& arBuffer)
     }
     else
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x20, 0, false);
-        pextra = memory ? new (memory) ExtraSavedAnimation() : 0;
+        pextra = new ExtraSavedAnimation();
         AddExtra(pextra);
     }
     pextra->buffer = arBuffer.Buffer;
@@ -6624,11 +6186,6 @@ const NiPoint3& ExtraDataList::SetStartingLocation(TESObjectREFR* apObject, cons
 
 // @f4 0x140096550  shared/extradata/ExtraDataList.cpp:7385
 namespace ns_ExtraDataList_SetAction {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 struct BSExtraData
 {
     uint8_t pad00[0x12];
@@ -6708,9 +6265,7 @@ void ExtraDataList::SetAction(uint32_t aeType)
     }
     else if (aeType != OBJECT_ACTION_USE_DEFAULT)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x28, 0, false);
+        void* memory = operator new(0x28);
         extra = memory ? new (memory) ExtraAction((uint8_t)(aeType | 1)) : 0;
         ExtraDataList_AddExtra(this, extra);
     }
@@ -6738,25 +6293,6 @@ public:
     uint8_t eAction;
     TESObjectREFR* pActionRef;
 };
-
-class MemoryManager {
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-public:
-    static MemoryManager& GetSingleton();
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 
 class BSAutoWriteLock {
 public:
@@ -6800,7 +6336,7 @@ void ExtraDataList::ClearAction(OBJECT_ACTION aeType) {
         } else
             action->eAction = static_cast<uint8_t>(newAction);
     } else if (aeType == OBJECT_ACTION_USE_DEFAULT) {
-        void* memory = MemoryManager::GetSingleton().Allocate(sizeof(ExtraAction), 0, false);
+        void* memory = operator new(sizeof(ExtraAction));
         AddExtra(memory ? new (memory) ExtraAction(0) : 0);
     }
 }
@@ -6808,27 +6344,6 @@ void ExtraDataList::ClearAction(OBJECT_ACTION aeType) {
 
 // @f4 0x1400969c0  shared/extradata/ExtraDataList.cpp:7464
 namespace ns_ExtraDataList_SetActionAndRef {
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(size_t aSize, unsigned int aAlignment, bool abAligned) throw();
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence) throw();
-};
-
-
 // src: PC_PDB_2019 (BSAutoWriteLock)
 class BSAutoWriteLock
 {
@@ -6850,7 +6365,6 @@ class BSExtraData
 public:
     virtual ~BSExtraData();
 
-    static void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
     static void operator delete(void* apMemory);
 
     BSExtraData* pNext;         // 08
@@ -6930,9 +6444,6 @@ void ExtraDataList::SetActionAndRef(OBJECT_ACTION aeType, TESObjectREFR* apRefIn
 
 // @f4 0x140096c10  shared/extradata/ExtraDataList.cpp:14489
 namespace ns_ExtraDataList_AddFactionChangesExtra {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 struct BSExtraData;
 
 class ExtraDataList {
@@ -6943,7 +6454,6 @@ public:
 
 extern "C" {
 BSExtraData* ExtraDataList_AddExtra(ExtraDataList* list, BSExtraData* extra);
-void MemoryManager_UpdateInitState(char* buffer, unsigned int* fence);
 void* ExtraFactionChanges_ctor_ExtraDataObjects(void* object);
 }
 
@@ -6961,10 +6471,7 @@ void ExtraDataList::AddFactionChangesExtra()
     ContextGuard guard;
 
     if (!GetByType(EXTRA_FACTION_CHANGES)) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-
-        BSExtraData* extra = reinterpret_cast<BSExtraData*>(MemoryManager_Instance_cbuffer.Allocate(0x40, 0, false));
+        BSExtraData* extra = reinterpret_cast<BSExtraData*>(operator new(0x40));
         if (extra)
             extra = reinterpret_cast<BSExtraData*>(ExtraFactionChanges_ctor_ExtraDataObjects(extra));
         ExtraDataList_AddExtra(this, extra);
@@ -7008,9 +6515,6 @@ class BSExtraData
 public:
     virtual ~BSExtraData();
 
-    // Extra data comes from the engine heap.
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-    static void operator delete(void* pvMem) { MemoryManager::Instance().Deallocate(pvMem, false); }
 
     BSExtraData*   pNext;     // 0x08
     unsigned short usFlags;   // 0x10
@@ -7074,28 +6578,6 @@ private:
     uint32_t uiPrevious;
 };
 
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
-
 template <class T>
 struct BSAutoWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
@@ -7112,7 +6594,6 @@ public:
     explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;  // 08
@@ -7206,28 +6687,8 @@ void ExtraDataList::SetActorCauseExtra(ActorCause* apActorCause)
 
 // @f4 0x1400974c0  shared/extradata/ExtraDataList.cpp:14680
 namespace ns_ExtraDataList_SetAmmoCount {
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
-
 // The thread's current memory context id (a field of the thread-local block).
 extern __declspec(thread) uint32_t etMemContextS;
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(size_t aSize, unsigned int aAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
 
 // Sets the thread's memory context for a scope.  Reasoned name.
 struct MemoryContextScope
@@ -7250,8 +6711,6 @@ class BSExtraData
 public:
     BSExtraData(EXTRA_DATA_TYPE aeType) : pNext(0), usFlags(0), cEtype((unsigned char)aeType) {}
     virtual ~BSExtraData();
-
-    static void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
 
     BSExtraData* pNext;         // 08
     unsigned short usFlags;     // 10
@@ -7309,28 +6768,6 @@ private:
     uint32_t uiPrevious;
 };
 
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
-
 template <class T>
 struct BSAutoWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
@@ -7346,7 +6783,6 @@ class BSExtraData {
 public:
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;  // 08
@@ -7545,28 +6981,6 @@ private:
     uint32_t uiPrevious;
 };
 
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
-
 template <class T>
 struct BSAutoWriteLockPolicy {
     static void Lock(T& lock) { lock.LockForWrite(); }
@@ -7583,7 +6997,6 @@ public:
     explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;  // 08
@@ -7706,11 +7119,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -7992,11 +7404,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -8159,15 +7570,9 @@ bool ExtraDataList::HasAlias() const
 
 // @f4 0x140099210  shared/extradata/ExtraDataList.cpp:16189
 namespace ns_ExtraDataList_GetGrassHandleArray {
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-
 static inline void* HeapAllocate(uint64_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+    return operator new(size);
 }
 
 
@@ -8218,23 +7623,13 @@ namespace ns_ExtraDataList_SetAddGrassTask {
 typedef uint64_t vfunc_t(...);
 
 class ExtraDataList;
-class MemoryManager;
 void ExtraDataList_SetAddGrassTask(uint8_t *self,uint8_t *a1);
 class ExtraDataList {
 public:
     BSExtraData * AddExtra(BSExtraData *);
     BSExtraData * GetExtraData(unsigned char) const;
 };
-class MemoryManager {
-    friend void ExtraDataList_SetAddGrassTask(uint8_t *self,uint8_t *a1);
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 
 uint64_t ExtraCellGrassData_ctor(uint8_t *);
@@ -8256,16 +7651,12 @@ inline uint32_t decref_28(uint8_t * v1, uint8_t * v3)
 
 void ExtraDataList_SetAddGrassTask(uint8_t *self,uint8_t *apTask)
 {
-    uint8_t *v1;
     uint8_t *this_00;
 
     MemoryContextScope ctx0(0x20);
     uint8_t *v4 = ((uint8_t *)(((ExtraDataList *)(self))->GetExtraData(EXTRA_CELL_GRASS_DATA)));
     if (v4 == nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        this_00 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x38, 0, false)));
+        this_00 = ((uint8_t *)(operator new(0x38)));
         if (this_00 != nullptr) {
             v4 = (uint8_t *)ExtraCellGrassData_ctor(this_00);
         }
@@ -8281,8 +7672,7 @@ void ExtraDataList_SetAddGrassTask(uint8_t *self,uint8_t *apTask)
         }
         *(uint8_t **)(v4 + 0x30) = apTask;
         if (v3 != nullptr) {
-            v1 = v3 + 0x30;
-            decref_28(v1, v3);
+            decref_28(v3 + 0x30, v3);
         }
     }
 }
@@ -8352,18 +7742,6 @@ struct MemoryContextScope {
 
 class ExtraInteraction;
 
-class MemoryManager {
-    friend class ExtraInteraction;
-
-protected:
-    static void UpdateInitState(char* a_manager, uint32_t* a_state);
-
-public:
-    void* Allocate(unsigned __int64 a_size, uint32_t a_alignment, bool a_aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern BSSpinLock ExtraInteraction_Lock;
 
 class RefrInteraction;
@@ -8376,13 +7754,6 @@ class BSExtraData {};
 class ExtraInteraction : public BSExtraData {
 public:
     explicit ExtraInteraction(const InteractionPtr& a_interaction);
-    void* operator new(size_t a_size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
-    }
     void operator delete(void* a_memory);
 
     uint8_t unk[0x30];
@@ -8582,16 +7953,12 @@ struct ExtraDataList {
     void SetBendableSplineInfo(const float* scale, const float* radius, const NiPoint3* position, const uint8_t* mode);
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char BSExtraData_vftable;
 
 ExtraBendableSplineParams* ExtraDataList_GetExtraData(ExtraDataList* owner, uint8_t type);
 void ExtraDataList_AddExtra(ExtraDataList* owner, ExtraBendableSplineParams* data);
 ExtraBendableSplineParams* ExtraBendableSplineParams_ctor(void* memory);
 bool ExtraBendableSplineParams_IsDefault(ExtraBendableSplineParams* data);
-void MemoryManager_UpdateInitState(void* heap, void* flag);
-void* MemoryManager_Allocate(void* heap, uint32_t size, uint32_t alignment, bool aligned);
 void BSReadWriteLock_LockForWrite(void* lock);
 void BSReadWriteLock_UnlockWrite(void* lock);
 BSExtraData* BaseExtraList_UnlinkExtra(void* table, uint8_t type);
@@ -8622,8 +7989,7 @@ void ExtraDataList::SetBendableSplineInfo(const float* apThickness, const float*
         }
         if (apDetachedEnd) temp.data.Data_bEndDetached = *apDetachedEnd;
         if (!ExtraBendableSplineParams_IsDefault(&temp.data)) {
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
+            void* memory = operator new(0x30);
             pextra = memory ? ExtraBendableSplineParams_ctor(memory) : 0;
             ExtraDataList_AddExtra(this, pextra);
         }
@@ -8672,7 +8038,7 @@ struct BSTSmartPointerIntrusiveRefCount
     static void Release(T* pPtr)
     {
         if (pPtr && pPtr->DecRef() == 0)
-            MemoryManager::Instance().Deallocate(pPtr, false);
+            operator delete(pPtr);
     }
 };
 
@@ -8783,37 +8149,11 @@ void ExtraDataList::RemoveIgnoredAttractionKeyword(const BGSKeyword* apKeyword)
 
 // @f4 0x1400a1cb0  shared/extradata/ExtraDataList.cpp:17727
 namespace ns_ExtraDataList_SetFXPickNodes {
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t uiSize, unsigned int uiAlignment, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 class NiNode;
 
 class NiCollisionObject;
 
 // Only the parts of the scene graph classes this function reads.
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();                  // name is a guess
-
-    unsigned int uiRefCount;
-};
 
 class NiObject : public NiRefObject
 {
@@ -8831,8 +8171,6 @@ public:
     uint64_t uiUnknown20;   // meaning unknown
 };
 
-struct NiPoint4 { float x, y, z, w; };   // field names are guesses
-struct NiTransform { NiMatrix3 m_Rotate; NiPoint3 m_Translate; float m_fScale; };
 
 class NiAVObject : public NiObjectNET
 {
@@ -8943,7 +8281,6 @@ public:
 class ExtraFXPickNodes : public BSExtraData
 {
 public:
-    static void* operator new(size_t uiSize) { return MemoryManager::GetSingleton().Allocate(uiSize, 0, false); }
 
     ExtraFXPickNodes();
 
@@ -9236,22 +8573,6 @@ RoomHandle GetMasterRoomRecurse(ExtraDataList& arEList, BSTScrapSet<RoomHandle>&
 
 // @f4 0x1400a28f0  shared/extradata/ExtraDataList.cpp:10449
 namespace ns_GetOrCreateRoomRefData {
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* mem, uint32_t* state);
-public:
-    void* Allocate(uint64_t size, uint32_t align, bool aligned);
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-};
-
 struct RoomRefList {
     uint32_t item;
     uint32_t pad04;
@@ -9275,9 +8596,6 @@ public:
         , pLightingTemplate(nullptr)
         , pImageSpace(nullptr) {}
 
-    static void* operator new(size_t sz) {
-        return MemoryManager::GetSingleton()->Allocate(sz, 0, false);
-    }
 };
 
 
@@ -9287,9 +8605,6 @@ public:
 
     ExtraRoomRefData(RoomRefData* d);
 
-    static void* operator new(size_t sz) {
-        return MemoryManager::GetSingleton()->Allocate(sz, 0, false);
-    }
 };
 
 class ExtraDataList {
@@ -10601,15 +9916,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }

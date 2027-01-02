@@ -12,6 +12,7 @@
 #include <math.h>
 #include "shared/NiColorA.h"
 #include "types/NiParticleInfo.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141c6f230  gamebryo/corelibs/niparticle/NiPSysDragModifier.cpp:208
 namespace ns_NiPSysDragModifier_IsEqual {
@@ -182,8 +183,7 @@ bool NiPSysDragModifier::Update(float fTime, NiPSysData *pkData, NiPoint3 *apVer
             float fTimeDelta = fTime - pkCurrentParticle.m_fLastUpdate;
             float fDist = kDelta.Length();
             float fPercentage = m_fPercentage;
-            if (fTimeDelta < 0.0f)
-                fTimeDelta = 0.0f;
+            fTimeDelta = BSMAX(0.0f, fTimeDelta);
             fTimeDelta *= 30.00002861f;
             if (fDist > m_fRange) {
                 if (fDist >= m_fFalloff)

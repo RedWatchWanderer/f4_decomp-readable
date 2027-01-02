@@ -5,33 +5,21 @@
 #include "types/BGSEntryPointFunctionData.h"
 #include "types/BGSPerk.h"
 #include "enums/PERK_ENTRY_TYPE.h"
-
-extern int MemoryManager_Instance_uiinitFence;   // MemoryManager::FlagsMemoryManager
-extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(char* a_state, int* a_flags);
-void* MemoryManager_Allocate(void* a_manager, unsigned __int64 a_size, unsigned int a_alignment, bool a_zero);
-
-void* operator new(size_t a_size)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, a_size, 0, false);
-}
+#include "NewOverloads.h"
 
 class BGSPerkEntry
 {
 public:
     BGSPerkEntry() : unk08(0) {}
 
-    virtual void CheckConditionFilters() {}
-    virtual void GetFunction() {}
-    virtual void GetFunctionData() {}
-    virtual void Unk_03() {}
-    virtual void GetType() {}
+    virtual void CheckConditionFilters();
+    virtual void GetFunction();
+    virtual void GetFunctionData();
+    virtual void Unk_03();
+    virtual void GetType();
     virtual void ClearData() {}
-    virtual void InitItem() {}
-    virtual void Load() {}
+    virtual void InitItem();
+    virtual void Load();
     virtual void SetConditionParams() {}
     virtual void Initialize(void* a_arg) {}
     virtual ~BGSPerkEntry() {}

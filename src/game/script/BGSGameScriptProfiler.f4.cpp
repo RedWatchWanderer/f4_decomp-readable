@@ -4,6 +4,7 @@
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <ctype.h>
 #include <new>
@@ -35,7 +36,6 @@ class BSLog
 public:
     ~BSLog();
 
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 // src: PC_PDB_2019 (struct BSTTuple<T1, T2>)
@@ -410,7 +410,7 @@ void GameScript::Profiler::RegisterStackForProfile(unsigned int auiStackID)
         SanitizeLogName(slogNameBuffer, 36);
 
         const size_t logSize = 88;
-        void* storage = MemoryManager::Instance().Allocate(logSize, 0, false);
+        void* storage = operator new(logSize);
         plog = storage ? new (storage) BSLog(slogNameBuffer, "Logs/Script/Profiling", false, 4, 2048) : nullptr;
         BSLog* const newLog = plog;
         kWatchedStacks.SetAt(auiStackID, plog, stackID);
@@ -667,24 +667,6 @@ void GameScript::Profiler::UnregisterStackRootForProfile(const BSFixedString& aS
 namespace ns_GameScript_Profiler_RegisterScriptForProfile {
 extern int FormatTextBuffer(char* apBuffer, size_t aBufferSize, const char* apFormat, ...);
 
-extern "C" {
-    extern char MemoryManager_Instance_cbuffer;
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-}
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apInstance, unsigned int* apState);
-public:
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t aSize, unsigned int aAlign, bool abAligned);
-};
-
 namespace BSCRC32 {
     void GenerateCRC(unsigned int& arCRC, uint64_t aData, unsigned int aInitial);
 }
@@ -692,10 +674,6 @@ namespace BSCRC32 {
 class BSLog {
 public:
     uint64_t m_fields[11];
-
-    static void* operator new(size_t aSize) {
-        return MemoryManager::GetSingleton()->Allocate(aSize, 0, false);
-    }
 
     BSLog(const char* apName, const char* apDir, bool abAppend, unsigned int auiFlags, unsigned int auiBufferSize);
 };
@@ -1244,11 +1222,7 @@ void GameScript::Profiler::UnregisterScriptForProfile(const BSFixedString& asScr
     BSLog* plog;
     if (kWatchedScripts.GetValue(*rpName, plog))
     {
-        if (plog)
-        {
-            plog->~BSLog();
-            MemoryManager::Instance().Deallocate(plog, false);
-        }
+        delete plog;
         kWatchedScripts.Remove(*rpName);
     }
 }
@@ -1962,7 +1936,7 @@ public:
             if (p && p->DecRef() == 0)
             {
                 p->~T();
-                MemoryManager::Instance().Deallocate(p, false);
+                ourFree(p);
             }
         }
 

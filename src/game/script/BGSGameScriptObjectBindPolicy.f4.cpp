@@ -9,6 +9,7 @@
 #include "Setting.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <memory>
 #include <new>
 #include "NiRefObject.h"
@@ -1576,10 +1577,7 @@ public:
     volatile long iRefCount;
     BSFixedString sClassName;
 };
-struct IHandleReaderWriter
-{
-    virtual ~IHandleReaderWriter();
-};
+struct IHandleReaderWriter;
 }
 
 template <class T, class RefCount = BSTSmartPointerIntrusiveRefCount>
@@ -2008,12 +2006,6 @@ void GameScript::ObjectBindPolicy::ReadPackageFragmentExtraInfo(unsigned int aui
 
 // @f4 0x14131ece0  game/script/BGSGameScriptObjectBindPolicy.cpp:1506
 namespace ns_GameScript_ObjectBindPolicy_ReadPerkFragmentExtraInfo {
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
-
 // src: PC_PDB_2019 0x14131ece0 (GameScript::ObjectBindPolicy::ReadPerkFragmentExtraInfo; the name, the parameters
 // and the locals sobjectName, sfunctionName, sautoFragmentObj and pfragmentScript)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts and virtual
@@ -2203,15 +2195,7 @@ namespace BSScript
 
 namespace BSScript
 {
-    // src: PDB 1.10.155 (struct, the virtual functions with their parameters)
-    struct IHandleReaderWriter
-    {
-        virtual ~IHandleReaderWriter();
-        virtual unsigned short GetHandleVersion() const = 0;
-        virtual bool WriteHandle(BSStorage& akStorage, unsigned __int64 auiHandle) const = 0;
-        virtual bool ReadHandle(const BSStorage& akStorage, unsigned __int64& auiHandle) const = 0;
-        virtual bool ReadHandleNoRemap(const BSStorage& akStorage, unsigned __int64& auiHandle) const = 0;
-    };
+    struct IHandleReaderWriter;
 }
 
 namespace GameScript
@@ -3455,9 +3439,6 @@ Variable TypeTraits<BSTSmartPointer<Struct, BSTSmartPointerIntrusiveRefCount> >:
 
 // @f4 0x141325100  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSScript_BoundScript {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
 class ScrapHeap;
 class BSScrapArrayAllocator {
 public:
@@ -3478,9 +3459,7 @@ class BoundScript : public BSIntrusiveRefCounted {
 public:
     ~BoundScript() { BSScript_BoundScript_ClearProperties(this); }
     static void operator delete(void* ptr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(ptr, false);
+        MemoryManager::Instance().Deallocate(ptr, false);
     }
 };
 }

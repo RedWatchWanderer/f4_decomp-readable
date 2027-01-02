@@ -34,7 +34,7 @@ public:
         }
     };
 
-    class AddObjectListener {};
+    class AddObjectListener;
 
     virtual ~hkPackfileWriter();
     virtual void setContents(const void* data, const hkClass& klass, AddObjectListener* listener);

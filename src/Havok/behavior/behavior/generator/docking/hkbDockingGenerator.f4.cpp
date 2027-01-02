@@ -59,20 +59,6 @@ public:
     const char* m_name;     // +38
     uint8_t pad40[0x10];
 };
-// A node that changes the pose or the character.  src: modding community (Buffout 4 PDB)
-class hkbModifier : public hkbNode {
-protected:
-    hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
-public:
-    bool m_enable;          // +50
-};
-// A list of bones.  src: modding community (Buffout 4 PDB)
-class hkbBoneIndexArray : public hkbBindable {
-public:
-    // src: PC_PDB_2019 (bound name)
-    hkbBoneIndexArray(const hkbBoneIndexArray& other);
-    uint8_t m_boneIndices[0x10];
-};
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
 class hkbGeneratorSyncInfo;
 class hkbGenerator : public hkbNode {
@@ -170,20 +156,6 @@ public:
     uint64_t m_userData;    // +30
     const char* m_name;     // +38
     uint8_t pad40[0x10];
-};
-// A node that changes the pose or the character.  src: modding community (Buffout 4 PDB)
-class hkbModifier : public hkbNode {
-protected:
-    hkbModifier(const hkbModifier& other) : hkbNode(other), m_enable(other.m_enable) {}
-public:
-    bool m_enable;          // +50
-};
-// A list of bones.  src: modding community (Buffout 4 PDB)
-class hkbBoneIndexArray : public hkbBindable {
-public:
-    // src: PC_PDB_2019 (bound name)
-    hkbBoneIndexArray(const hkbBoneIndexArray& other);
-    uint8_t m_boneIndices[0x10];
 };
 // A node that makes a pose.  src: modding community (Buffout 4 PDB)
 class hkbGeneratorSyncInfo;
@@ -315,9 +287,8 @@ class hkbNode : public hkbBindable
 public:
     enum GetChildrenFlagBits
     {
-        FLAG_ACTIVE_ONLY = 0x1,
-        FLAG_GENERATORS_ONLY = 0x2,
-        FLAG_IGNORE_REFERENCED_BEHAVIORS = 0x4
+        FLAG_ACTIVE_ONLY = 1,
+        FLAG_GENERATORS_ONLY = 4
     };
     typedef int GetChildrenFlags;
 
@@ -425,7 +396,7 @@ hkbClipGenerator* hkbDockingGenerator::findFirstLeafWardClip(const hkbContext& c
 
     if (nodeClone == nullptr || nodeClone->getType() != HKB_NODE_TYPE_CLIP_GENERATOR)
     {
-        const hkbNode::GetChildrenFlags flags = hkbNode::FLAG_ACTIVE_ONLY | hkbNode::FLAG_IGNORE_REFERENCED_BEHAVIORS;
+        const hkbNode::GetChildrenFlags flags = hkbNode::FLAG_ACTIVE_ONLY | hkbNode::FLAG_GENERATORS_ONLY;
         int maxChildren = nodeClone->getMaxNumChildren(flags);
         hkLocalArray<hkbNodeChildInfo> childInfos(maxChildren);
         hkbNode::ChildrenInfo children(childInfos);

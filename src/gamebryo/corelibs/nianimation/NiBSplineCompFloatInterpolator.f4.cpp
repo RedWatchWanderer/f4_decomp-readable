@@ -6,7 +6,7 @@
 #include <cfloat>
 #include "NiPoint3.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiBSplineData.h"
@@ -17,8 +17,6 @@
 // @f4 0x141c370d0  gamebryo/corelibs/nianimation/NiBSplineCompFloatInterpolator.cpp:125
 namespace ns_NiBSplineCompFloatInterpolator_CreateClone {
 extern __declspec(thread) int32_t etMemContextS;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 struct AllocContext
 {
@@ -62,11 +60,6 @@ public:
             m_afCompScalars[i] = FLT_MAX;
     }
 
-    static void* operator new(size_t aSize)
-    {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
-
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
 
     void CopyMembers(NiBSplineCompFloatInterpolator* pkDest, NiCloningProcess& kCloning)
@@ -93,19 +86,7 @@ NiObject* NiBSplineCompFloatInterpolator::CreateClone(NiCloningProcess& kCloning
 
 // @f4 0x141c37330  gamebryo/corelibs/nianimation/NiBSplineCompFloatInterpolator.cpp:143
 namespace ns_NiBSplineCompFloatInterpolator_CreateObject {
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern __declspec(thread) unsigned int etMemContextS;
-class MemoryManager {
-public:
-    static MemoryManager* GetInstance() {
-        if (MemoryManager_Instance_uiinitFence != 2) UpdateInitState(MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(uint64_t size,unsigned int alignment,bool aligned);
-protected:
-    static void UpdateInitState(char*,unsigned int*);
-};
 class ScopedMemoryContext {
 public:
     ScopedMemoryContext(unsigned int value) : saved(etMemContextS) { etMemContextS=value; }
@@ -129,7 +110,6 @@ public:
 // src: PC_PDB_2019 0x141c37330
 NiObject* NiBSplineCompFloatInterpolator::CreateObject() {
     ScopedMemoryContext context(0x74);
-    void* storage=MemoryManager::GetInstance()->Allocate(sizeof(NiBSplineCompFloatInterpolator),0,false);
-    return storage ? new(storage) NiBSplineCompFloatInterpolator : 0;
+    return new NiBSplineCompFloatInterpolator;
 }
 }   // namespace ns_NiBSplineCompFloatInterpolator_CreateObject

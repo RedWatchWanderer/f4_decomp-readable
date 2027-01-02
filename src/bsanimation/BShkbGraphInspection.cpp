@@ -34,6 +34,7 @@
 #include "types/hkbVariableValueSet.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "BSTArray.inl"
+#include "fields/hkbStateMachine.h"
 
 // @f4 0x14172a9b0  bsanimation/BShkbGraphInspection.cpp:464
 // Always false (a trivial override).
@@ -269,10 +270,10 @@ bool SearchAllStateMachineChildrenFunctor::operator()(const hkbContext& arContex
     }
     for (int i = 0; i < inumStates; ++i) {
         hkbStateMachine::StateInfo* rstateInfo = arStateMachine.m_states_m_data[i];
-        hkbGenerator* generator = CheckStateInfo(arStateMachine, i);
-        if (generator) {
+        hkbGenerator* pstateGenerator = CheckStateInfo(arStateMachine, i);
+        if (pstateGenerator) {
             StateRecursionData data;
-            data.pStateGenerator = generator;
+            data.pStateGenerator = pstateGenerator;
             data.pLocalBehavior = plocalBehavior;
             data.iStateIDToActivate = rstateInfo->m_stateId;
             data.usUserData = arRecursionParams.usUserData;
@@ -289,8 +290,8 @@ bool SearchAllStateMachineChildrenFunctor::operator()(const hkbContext& arContex
 uint64_t BShkbUtils_SearchAllStateMachineChildrenFunctor_CheckStateInfo(uint64_t self,int64_t arStateMachine,int aStateIndex)
 {
   uint64_t result = 0;
-  if ((aStateIndex >= 0) && (aStateIndex < *(int *)(arStateMachine + 0xd8))) {
-    result = *(uint64_t *)(*(int64_t *)(*(int64_t *)(arStateMachine + 0xd0) + (int64_t)aStateIndex * 8) + 0x58);
+  if ((aStateIndex >= 0) && (aStateIndex < reinterpret_cast<fields::hkbStateMachine*>(arStateMachine)->m_states_m_size)) {
+    result = *(uint64_t *)(*(int64_t *)(reinterpret_cast<int64_t&>(reinterpret_cast<fields::hkbStateMachine*>(arStateMachine)->m_states_m_data) + (int64_t)aStateIndex * 8) + 0x58);
   }
   return result;
 }
@@ -487,16 +488,9 @@ bool BShkbUtils_GraphInspection(const Query* arConfig, WorldObject* arCharacter,
 
 // @f4 0x14172b210  bsanimation/BShkbGraphInspection.cpp:67
 namespace ns_FindClipInStateMachine {
-struct hkbGenerator
-{
-    char data[8];
-};
+class hkbGenerator;
 
-class hkbNode
-{
-public:
-    char data[8];
-};
+class hkbNode;
 
 struct hkbBehaviorGraph;
 

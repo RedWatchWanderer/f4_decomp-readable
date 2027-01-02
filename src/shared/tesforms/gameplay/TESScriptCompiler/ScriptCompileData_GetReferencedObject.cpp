@@ -3,22 +3,13 @@
 #include <string.h>
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BaseFormComponent.h"
 #include "TESFileContainer.h"
 #include "shared/DynamicMemoryManagementPol.h"
 #include "ENUM_FORM_ID.h"
 
-// src: PC_PDB_2019 (the game's global operator delete, 0x140003110)
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
-
 // src: PC_PDB_2019 0x1400030d0
-inline void* operator new(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
 
 // TESForm.h provides the field layout; the static lookup is in the symbol map.
 class TESForm : public BaseFormComponent

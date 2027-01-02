@@ -38,6 +38,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTCreateFactory.h"
+#include "NewOverloads.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x1406e6e70  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -254,12 +256,20 @@ extern "C" uint64_t      autoRegBGSProcedureKeepAnEyeOn;
 extern "C" uint32_t      S14_BGSProcedureKeepAnEyeOn;
 extern "C" void          atexit_BGSProcedureKeepAnEyeOn_InitSDM_autoRegBGSProcedureKeepAnEyeOn();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -329,13 +339,10 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, layout::BGSProcessContex
         __int64 fifth;
     } spref;
     __int64 ptr3;
-    TESQuest* value2;
+    TESQuest* quest;
     __int64 value3;
-    __int64 value4;
     __int64 ptr4;
-    __int64 value5;
     __int64 end;
-    __int64 value7;
     __int64 cursor;
     __int64 ptr5;
     int value8;
@@ -351,21 +358,18 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, layout::BGSProcessContex
     __int64 value15;
     __int64 ptr9;
     layout::BGSProcessParams* ptr = reinterpret_cast<layout::BGSProcessParams*>(obj->rParams);
-    Actor* ptr2 = ptr->rProcessingActor;
-    if (((unsigned char)(ptr2->iFormFlags >> 11) & 1) == 0 && ptr->eProcessLevel == 0) {
+    Actor* processingActor = ptr->rProcessingActor;
+    if (((unsigned char)(processingActor->iFormFlags >> 11) & 1) == 0 && ptr->eProcessLevel == 0) {
         ptr3 = nullcast_down8(BGSProcedureBase_ParameterArray_GetParam_2(value + 8, 0, ptr->PackageData));
-        value2 = reinterpret_cast<layout::BGSProcessParams*>(obj->rParams)->pQuest;
-        spref.fourth = reinterpret_cast<__int64>(ptr2);
-        spref.fifth = reinterpret_cast<__int64>(value2);
+        quest = reinterpret_cast<layout::BGSProcessParams*>(obj->rParams)->pQuest;
+        spref.fourth = reinterpret_cast<__int64>(processingActor);
+        spref.fifth = reinterpret_cast<__int64>(quest);
         if (ptr3 != 0) {
             value3 = ((Callback)*(__int64*)((char*)*(__int64*)ptr3 + 0x58))(ptr3);
-            value4 = value3;
             if (value3 != 0) {
                 ptr4 = ObjectListIterInterface_Begin(value3, (__int64)&spref.third);
-                value5 = (__int64)&end;
-                value7 = value4;
                 cursor = *(__int64*)ptr4;
-                ObjectListIterInterface_End(value7, value5);
+                ObjectListIterInterface_End(value3, (__int64)&end);
                 if (cursor == end) return;
                 do {
                     ptr5 = *(__int64*)(cursor + 0x30);
@@ -376,7 +380,7 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, layout::BGSProcessContex
                     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(fourth2, value10);
                     ptr6 = spref.first;
                     if (ptr6 != 0) {
-                        value11 = *(unsigned char*)(ptr6 + 0x1a) == 65 ? ptr6 : 0;
+                        value11 = reinterpret_cast<TESObjectREFR*>(ptr6)->cFormType == 65 ? ptr6 : 0;
                         if (value11 != 0) {
                             cursor = BGSProcedureKeepAnEyeOn_ConsiderPursuingActor(value, value11, obj) != 0 ? end : cursor;
                         }
@@ -395,7 +399,7 @@ void BGSProcedureKeepAnEyeOn_ProcessHigh(__int64 value, layout::BGSProcessContex
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(fourth3, second2);
             ptr8 = spref.second;
             if (ptr8 != 0) {
-                value15 = *(unsigned char*)(ptr8 + 0x1a) == 65 ? ptr8 : 0;
+                value15 = reinterpret_cast<TESObjectREFR*>(ptr8)->cFormType == 65 ? ptr8 : 0;
                 if (value15 != 0) {
                     BGSProcedureKeepAnEyeOn_ConsiderPursuingActor(value, value15, obj);
                 }
@@ -1535,14 +1539,8 @@ BGSProcedureKeepAnEyeOn::BGSProcedureKeepAnEyeOn()
 
 // @f4 0x1406e7f20
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureKeepAnEyeOn {
-// MemoryManager::Instance's inline storage for its allocation bookkeeping.
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 // IBSTCreator<IProcedure>::`vftable'.
 extern const unsigned char IBSTCreator_IProcedure_vftable[];
-
-void MemoryManager_Deallocate(unsigned char* buffer, void* ptr, bool freeBlock); // MemoryManager::Deallocate
-void MemoryManager_UpdateInitState(unsigned char* buffer, unsigned* initFence);      // MemoryManager::UpdateInitState
 
 struct AutoRegisterCreator
 {
@@ -1555,9 +1553,7 @@ AutoRegisterCreator* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureKeepAn
     creator->vftable = IBSTCreator_IProcedure_vftable;
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1565,13 +1561,7 @@ AutoRegisterCreator* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureKeepAn
 
 // @f4 0x1406e7f70
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureKeepAnEyeOn {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_IProcedure_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureKeepAnEyeOn(PolymorphicObject* object, uint32_t flags)
@@ -1580,12 +1570,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureKeepAnEyeOn(Polymorph
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -1594,22 +1579,14 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureKeepAnEyeOn(Polymorph
 
 // @f4 0x1406e7fc0
 namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureKeepAnEyeOnParamTypes {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSProcedureBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureKeepAnEyeOnParamTypes(void* apArg1, int apArg2)
 {
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1626,12 +1603,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<BGSProcedureKeepAnEyeOn, IProcedure>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1639,10 +1610,7 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureKeepAnEyeOn_ScalarDeletin
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1650,13 +1618,6 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureKeepAnEyeOn_ScalarDeletin
 
 // @f4 0x1406e8070
 namespace ns_BGSProcedureKeepAnEyeOn_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void BGSProcedureBase_dtor(void* object);
 
@@ -1673,9 +1634,7 @@ void* BGSProcedureKeepAnEyeOn::BGSProcedureKeepAnEyeOn_scalar_deleting_dtor(unsi
 {
 	this->BGSProcedureKeepAnEyeOn::~BGSProcedureKeepAnEyeOn();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }

@@ -20,6 +20,12 @@
 
 // @f4 0x1419e0750  Havok/physics/internal/dynamics/solver/scheduler/hknpSolverScheduler.cpp:491
 namespace ns_hknpSolverSchedulerTask_process {
+struct hknpSolverStepInfo
+{
+    char pad0[0x10];
+    __int64 m_simulationContext; // +0x10
+};
+
 typedef __int64 (*Callback)(int);
 extern __int64 imp_TlsGetValue;
 extern int hkMonitorStream_m_instance;
@@ -34,48 +40,46 @@ void hknpSolverSchedulerTask_process(__int64 obj)
     __int64 ptr8;
     __int64 value = ((Callback)imp_TlsGetValue)((int)(unsigned int)hkThreadNumber);
     unsigned int value2 = hkMonitorStream_m_instance;
-    __int64 value3 = value;
     __int64 ptr = ((Callback)imp_TlsGetValue)((int)value2);
-    __int64 ptr2 = ptr;
-    if ((int)(unsigned int)value3 > 0) {
+    if ((int)(unsigned int)value > 0) {
         ptr3 = *(__int64*)(ptr + 8);
         if ((unsigned __int64)ptr3 < (unsigned __int64)*(__int64*)(ptr + 0x18)) {
             *(__int64*)ptr3 = (__int64)"TtPhysics";
             *(int*)(ptr3 + 8) = (unsigned int)__rdtsc();
-            *(__int64*)(ptr2 + 8) = ptr3 + 16;
+            *(__int64*)(ptr + 8) = ptr3 + 16;
         }
-        ptr4 = *(__int64*)(ptr2 + 8);
-        if ((unsigned __int64)ptr4 < (unsigned __int64)*(__int64*)(ptr2 + 0x18)) {
+        ptr4 = *(__int64*)(ptr + 8);
+        if ((unsigned __int64)ptr4 < (unsigned __int64)*(__int64*)(ptr + 0x18)) {
             *(__int64*)ptr4 = (__int64)"TtSolve";
             *(int*)(ptr4 + 8) = (unsigned int)__rdtsc();
-            *(__int64*)(ptr2 + 8) = ptr4 + 16;
+            *(__int64*)(ptr + 8) = ptr4 + 16;
         }
     }
     __int64 ptr5 = *(__int64 *)&((fields::hknpSolverSchedulerTask *)obj)->m_solverStepInfo;
-    hknpSolverScheduler_executeTask((__int64)(int)value3 * 992 + (*(__int64*)(ptr5 + 0x10) + 16), ptr5, (unsigned int)((fields::hknpSolverSchedulerTask *)obj)->m_subStep, (unsigned int)((fields::hknpSolverSchedulerTask *)obj)->m_microStep, (int)value3, obj + 24);
+    hknpSolverScheduler_executeTask((__int64)(int)value * 992 + (reinterpret_cast<hknpSolverStepInfo*>(ptr5)->m_simulationContext + 16), ptr5, (unsigned int)((fields::hknpSolverSchedulerTask *)obj)->m_subStep, (unsigned int)((fields::hknpSolverSchedulerTask *)obj)->m_microStep, (int)value, obj + 24);
     __int64 ptr6 = *(__int64 *)&((fields::hknpSolverSchedulerTask *)obj)->m_solverStepInfo;
-    unsigned int value4 = ((fields::hknpSolverSchedulerTask *)obj)->m_microStep;
+    unsigned int oldMicroStep = ((fields::hknpSolverSchedulerTask *)obj)->m_microStep;
     __int64 result = (unsigned int)*(int*)((char*)*(__int64*)(ptr6 + 0x28) + 0xbc) - 1;
-    if (value4 == (unsigned int)result) {
+    if (oldMicroStep == (unsigned int)result) {
         ((fields::hknpSolverSchedulerTask *)obj)->m_subStep += (unsigned char)1;
         ((fields::hknpSolverSchedulerTask *)obj)->m_microStep = 0;
     } else {
-        ((fields::hknpSolverSchedulerTask *)obj)->m_microStep = (unsigned char)((unsigned char)value4 + 1);
+        ((fields::hknpSolverSchedulerTask *)obj)->m_microStep = (unsigned char)((unsigned char)oldMicroStep + 1);
     }
-    if ((int)(unsigned int)value3 > 0) {
-        ptr7 = *(__int64*)(ptr2 + 8);
-        if ((unsigned __int64)ptr7 < (unsigned __int64)*(__int64*)(ptr2 + 0x18)) {
+    if ((int)(unsigned int)value > 0) {
+        ptr7 = *(__int64*)(ptr + 8);
+        if ((unsigned __int64)ptr7 < (unsigned __int64)*(__int64*)(ptr + 0x18)) {
             *(__int64*)ptr7 = (__int64)"Et";
             *(int*)(ptr7 + 8) = (unsigned int)__rdtsc();
             result = ptr7 + 16;
-            *(__int64*)(ptr2 + 8) = result;
+            *(__int64*)(ptr + 8) = result;
         }
-        ptr8 = *(__int64*)(ptr2 + 8);
-        if ((unsigned __int64)ptr8 < (unsigned __int64)*(__int64*)(ptr2 + 0x18)) {
+        ptr8 = *(__int64*)(ptr + 8);
+        if ((unsigned __int64)ptr8 < (unsigned __int64)*(__int64*)(ptr + 0x18)) {
             *(__int64*)ptr8 = (__int64)"Et";
             *(int*)(ptr8 + 8) = (unsigned int)__rdtsc();
             result = ptr8 + 16;
-            *(__int64*)(ptr2 + 8) = result;
+            *(__int64*)(ptr + 8) = result;
         }
     }
 }

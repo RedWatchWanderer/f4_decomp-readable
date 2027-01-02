@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSFixedString.h"
 #include "NiPoint3.h"
@@ -29,6 +29,7 @@
 #include "hkcdRay.h"
 #include "types/hknpRayCastQuery.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x140834e20  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AttractionObjectLOS_lambda_3917b636_operator_call {
@@ -135,9 +136,7 @@ void AttractionObjectLOSManager_dtor(AttractionObjectLOSManager* apThis)
 {
 	AttractionObjectLOSManager_Clear();
 	unsigned __int64 k382 = BSTArray_dtor_AttractionObjectLOSUtils(&apThis->k38);
-	unsigned __int64 v0 = k382;
 	unsigned __int64 k102 = BSTScatterTableBase_dtor_AttractionObjectLOSUtils(&apThis->k10);
-	unsigned __int64 v1 = k102;
 	BSTSingletonSDMBase_pinstanceS_AttractionObjectLOSManager = 0;
 }
 }   // namespace ns_AttractionObjectLOSManager_dtor
@@ -530,18 +529,6 @@ bool BSTScatterTableKernel::Get(BSTScatterTableEntry* apTable, unsigned int auiH
 
 // @f4 0x140835f60  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_AttractionObjectLOSUtils {
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the memory manager
-extern int MemoryManager_Instance_uiinitFence;            // its initialisation state (2 once set up)
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
-// The memory manager, set up on first use.
-inline MemoryManager& GetMemoryManager()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Instance_cbuffer;
-}
-
 // A reference-counted object (count at +8) that deletes itself through its second virtual.
 class NiRefObject
 {
@@ -616,7 +603,7 @@ void HashMap::BSTScatterTableBase_KillTable_AttractionObjectLOSUtils(void (*aFun
 		if (abFreeMemory)
 		{
 			BSTScatterTableEntry* entries = m_entries;
-			GetMemoryManager().Deallocate(entries, false);
+			ourFree(entries);
 			m_capacity = 0;
 			m_entries = 0;
 		}
@@ -801,11 +788,6 @@ void BSTArray_NiPointer_AttractionObjectLOSUtils_CacheEntry::BSTArray_dtor_Attra
 namespace ns_BSTScatterTableBase_dtor_AttractionObjectLOSUtils {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 class NiRefObject
 {
 public:
@@ -855,9 +837,7 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_AttractionObjectLOSUtils() th
             ++entry;
         }
         void* block = pTable;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(block, false);
+        ourFree(block);
         uiSize = 0;
         uiFree = 0;
         pTable = 0;
@@ -873,69 +853,29 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_AttractionObjectLOSUtils() th
 }   // namespace ns_BSTScatterTableBase_dtor_AttractionObjectLOSUtils
 
 // @f4 0x1408367d0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign {
+// Only the counted base of the class matters here.
+namespace AttractionObjectLOSUtils { class CacheEntry : public NiRefObject {}; }
+}   // namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign
+template NiPointer<ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign::AttractionObjectLOSUtils::CacheEntry>&
+    NiPointer<ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign::AttractionObjectLOSUtils::CacheEntry>::operator=(
+        const NiPointer<ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign::AttractionObjectLOSUtils::CacheEntry>&);
+
 
 // @f4 0x140836810  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2 {
-// src: modding community (NiRefObject: virtual destructor, DeleteThis at slot 1, reference count at +8)
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;  // 08
-};
-
-// src: modding community (NiPointer: one counted reference)
-struct NiPointer {
-    NiRefObject* m_pObject;
-};
-
-// src: reasoned name (NiPointer<T>::operator=(T*), one instance of the template). Takes a reference to other,
-// stores it and drops the old reference, deleting the old object when it was the last.
-NiPointer* NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2(NiPointer* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-    if (ptmp != apObject) {
-        if (apObject) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return self;
-}
+// Only the counted base of the class matters here.
+namespace AttractionObjectLOSUtils { class CacheEntry : public NiRefObject {}; }
 }   // namespace ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2
+template NiPointer<ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2::AttractionObjectLOSUtils::CacheEntry>&
+    NiPointer<ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2::AttractionObjectLOSUtils::CacheEntry>::operator=(
+        ns_NiPointer_AttractionObjectLOSUtils_CacheEntry_operator_assign_2::AttractionObjectLOSUtils::CacheEntry*);
+
 
 // @f4 0x1408368a0
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_AttractionObjectLOSUtils(void** self, uint32_t flags) {
@@ -966,11 +906,6 @@ struct NiPointer {
     NiRefObject* m_pObject;
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // Original: NiPointer<AttractionObjectLOSUtils::CacheEntry>::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one counted reference,
 // written out). Drops the reference, deleting the object when it was the last, and returns the holder's memory to
 // the engine heap when bit 0 of flags is set.
@@ -981,10 +916,7 @@ NiPointer* NiPointer_AttractionObjectLOSUtils_CacheEntry_scalar_deleting_dtor(Ni
         object->DeleteThis();
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -994,10 +926,6 @@ NiPointer* NiPointer_AttractionObjectLOSUtils_CacheEntry_scalar_deleting_dtor(Ni
 namespace ns_AttractionObjectLOSUtils_CacheEntry_scalar_deleting_dtor {
 extern char NiRefObject_vftable;
 extern long NiRefObject_ms_uiObjects;
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
 class CacheEntry {
@@ -1012,10 +940,7 @@ CacheEntry* CacheEntry::AttractionObjectLOSUtils_CacheEntry_scalar_deleting_dtor
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
     return this;
 }
@@ -1023,22 +948,12 @@ CacheEntry* CacheEntry::AttractionObjectLOSUtils_CacheEntry_scalar_deleting_dtor
 
 // @f4 0x1408369f0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_AttractionObjectLOSUtils {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_AttractionObjectLOSUtils(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_AttractionObjectLOSUtils
 
@@ -1085,20 +1000,9 @@ void BSTArray_NiPointer_AttractionObjectLOSUtils_CacheEntry::BSTArray_Clear_Attr
 
 // @f4 0x140836b20  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_AttractionObjectLOSUtils {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_AttractionObjectLOSUtils(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_AttractionObjectLOSUtils
 
@@ -1259,9 +1163,9 @@ UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* UInt64NiPointerAttracti
 {
     UInt64NiPointerAttractionObjectLOSUtils_CacheEntryEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -1418,30 +1322,16 @@ void* BSTScatterTableEntry_QValue_AttractionObjectLOSUtils(MemberOwner8* owner)
 // @f4 0x140836f00  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_AttractionObjectLOSUtils {
 // src: modding community
-struct MemoryManager;
 // src: reasoned
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 // src: reasoned
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 // src: reasoned
-extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 // src: reasoned
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: modding community
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -1472,11 +1362,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_AttractionObjectLOSUtils() {
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager_Allocate(
-            MemoryManager::GetSingleton(),
-            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
+        ourMalloc(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry)));
     capacity = uinewsize;
     freeCount = uinewsize;
     entries = newEntries;
@@ -1502,7 +1388,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_AttractionObjectLOSUtils() {
             }
             ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_AttractionObjectLOSUtils

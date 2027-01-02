@@ -6,29 +6,9 @@
 #include "shared/BSShader.h"
 #include "types/ImageSpaceTexture.h"
 #include "types/ImageSpaceEffectParam.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428d4ea0  bsshader/ImageSpaceEffectMap.cpp:33
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-};
-
-
-
 
 class ImageSpaceManager;
 
@@ -36,7 +16,6 @@ class ImageSpaceManager;
 class ImageSpaceShaderParam : public ImageSpaceEffectParam
 {
 public:
-    void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
 
     ImageSpaceShaderParam();
     void ResizeConstantGroup(int32_t aiVertexCount, int32_t aiPixelCount);

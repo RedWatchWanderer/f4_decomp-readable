@@ -1,19 +1,22 @@
-// BSPackedTaskQueue: class
-// src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
+// BSPackedTaskQueue: class, a queue of packed tasks and the function that carries them out
+// src: PDB 1.10.155 type record (members, member functions). Declarations only.
 #pragma once
 #include "f4_common.h"
+#include "shared/BSTCommonScrapHeapMessageQueue.h"
+#include "types/BSPackedTask.h"
 
-struct BSPackedTask;
+class ScrapHeap;
+
 class BSPackedTaskQueue
 {
 public:
-    bool Process();
-
-    __declspec(align(8)) uint8_t Queue[0x28];   // BSTCommonScrapHeapMessageQueue<BSPackedTask>, 0x0
-    void *pUnpackFunc;   // function *, 0x28
-
-public:
-    // src: PC_PDB_2019 (the methods that the source calls)
+    BSPackedTaskQueue(ScrapHeap *, void (*)(const BSPackedTask &));
+    ~BSPackedTaskQueue();
     bool Enqueue(const BSPackedTask &);
+    bool Process();
     void Kill();
+    bool QEmpty() const;
+
+    BSTCommonScrapHeapMessageQueue<BSPackedTask> Queue;   // 0x0
+    void (*pUnpackFunc)(const BSPackedTask &);   // 0x28
 };   // 0x30

@@ -65,14 +65,16 @@ extern void hkbNode_ctor(void);
 
 uint64_t * hkbGetHandleOnBoneModifier_ctor(uint64_t *self,int64_t mod)
 {
+  fields::hkbGetHandleOnBoneModifier* pThis = reinterpret_cast<fields::hkbGetHandleOnBoneModifier*>(self);
+  fields::hkbGetHandleOnBoneModifier* pHkbGetHandleOnBoneModifier = reinterpret_cast<fields::hkbGetHandleOnBoneModifier*>(mod);
   hkbNode_ctor();
   *self = reinterpret_cast<uint64_t>(hkbModifier_vftable);
   *(uint8_t *)(self + 10) = *(uint8_t *)(mod + 0x50);
   *self = reinterpret_cast<uint64_t>(hkbGetHandleOnBoneModifier_vftable);
   self[0xb] = 0;
   hkStringPtr_ctor_2((uint64_t)(self + 0xc), (uint64_t)(mod + 0x60));
-  *(uint16_t *)(self + 0xd) = *(uint16_t *)(mod + 0x68);
-  *(uint16_t *)&((fields::hkbGetHandleOnBoneModifier *)self)->m_animationBoneIndex = *(uint16_t *)(mod + 0x6a);
+  pThis->m_ragdollBoneIndex = pHkbGetHandleOnBoneModifier->m_ragdollBoneIndex;
+  *(uint16_t *)&((fields::hkbGetHandleOnBoneModifier *)self)->m_animationBoneIndex = pHkbGetHandleOnBoneModifier->m_animationBoneIndex;
   return self;
 }
 
@@ -386,7 +388,7 @@ uint8_t hkbGetHandleOnBoneModifier_isValid(int64_t self,uint64_t character,uint6
   int64_t findBindingByMemberPath;
   bool value3;
   bool value4;
-  uint8_t value5;
+  uint8_t result;
 
   int64_t value1 = *(int64_t *)&((fields::hkbGetHandleOnBoneModifier *)self)->m_variableBindingSet_m_pntr;
   if (((fields::hkbGetHandleOnBoneModifier *)self)->m_ragdollBoneIndex < 0) {
@@ -413,16 +415,22 @@ done:
   }
   if ((value3) && (value4)) {
     hkStringPtr_operator_assign_char(errorString, (uint64_t)("The animation and the ragdoll bone cannot both be set."));
-    value5 = 0;
+    result = 0;
   }
   else {
-    value5 = 1;
+    result = 1;
   }
-  return value5;
+  return result;
 }
 
 // @f4 0x141ede000  Havok/behavior/behavior/modifier/gethandleonbone/hkbGetHandleOnBoneModifier.cpp:165
 namespace ns_hkbGetHandleOnBoneModifier_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbGetHandleOnBoneModifier_ctor(uint64_t, uint64_t);
@@ -430,7 +438,7 @@ extern void hkbGetHandleOnBoneModifier_ctor(uint64_t, uint64_t);
 void hkbGetHandleOnBoneModifier_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x70);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0x70);
   if (value1 == 0) {
     return;
   }

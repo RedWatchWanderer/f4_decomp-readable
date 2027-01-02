@@ -9,6 +9,7 @@
 #include "shared/ScriptObjectRef.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "layout/BSTSmartPointer_IVirtualMachine.h"
+#include "NewOverloads.h"
 
 namespace BSScript { class IVirtualMachine; }
 
@@ -114,7 +115,7 @@ struct CachedErrorMessageStorage {
 // src: RTTI (??_7?$CachedErrorMessageImpl@PEBD@Internal@BSScript@@6B@)
 template <typename T>
 struct CachedErrorMessageImpl : ICachedErrorMessage {
-    virtual void GetMessage() {}
+    virtual void GetMessage();
     CachedErrorMessageImpl(T text) : message(text) {}
     T message;
     CachedErrorMessageStorage storage;
@@ -249,12 +250,6 @@ void BSScript_Internal_CachedErrorMessageImpl_char_ptr::BSScript_Internal_Cached
 
 // @f4 0x1412c7c10
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_char_scalar_deleting_dtor_BGSBGSInstanceNamingRulesBindings {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct BSScript_Internal_CachedErrorMessageImpl_char_ptr {
     const void* const* vtable;
@@ -273,10 +268,7 @@ BSScript_Internal_CachedErrorMessageImpl_char_ptr* BSScript_Internal_CachedError
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -285,23 +277,15 @@ BSScript_Internal_CachedErrorMessageImpl_char_ptr* BSScript_Internal_CachedError
 // @f4 0x1412c7c80
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSInstanceNamingRules {
 struct Resource;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSScript_NF_util_NativeFunctionBase_dtor(Resource* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 Resource* BSScript_NativeFunction1_scalar_deleting_dtor_BGSInstanceNamingRules(Resource* resource, uint32_t destructionFlags)
 {
     BSScript_NF_util_NativeFunctionBase_dtor(resource);
     if (destructionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, resource, false);
+        operator delete(resource);
     }
     return resource;
 }
@@ -518,18 +502,14 @@ extern uint32_t BSFixedString_QEmptyString_local_static_guard;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSScript_Internal_CachedErrorMessageImpl_char_GetErrorMsg_BGSBGSInstanceNamingRulesBindings(char* self, char* arMessage)
 {
-    uint32_t value1 = BSFixedString_QEmptyString_local_static_guard;
-    if ((value1 & 1) == 0) {
-        uint32_t value2 = value1 | 1;
-        BSFixedString_QEmptyString_local_static_guard = value2;
+    if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0) {
+        BSFixedString_QEmptyString_local_static_guard = BSFixedString_QEmptyString_local_static_guard | 1;
         BSFixedString_ctor_char(&BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    char* value6 = BSFixedString_QEmptyString_empty;
-    char* value7 = *reinterpret_cast<char**>((self + 0x10));
-    if (value7 == value6) {
-        char* value8 = *reinterpret_cast<char**>((self + 0x8));
-        BSFixedString_operator_shl((self + 0x10), value8);
+    char* cachedValue = *reinterpret_cast<char**>((self + 0x10));
+    if (cachedValue == BSFixedString_QEmptyString_empty) {
+        BSFixedString_operator_shl((self + 0x10), *reinterpret_cast<char**>((self + 0x8)));
     }
     BSFixedString_operator_assign(arMessage, (self + 0x10));
 }

@@ -5,6 +5,7 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <atomic>
 #include "BSSpinLock.h"
@@ -36,18 +37,11 @@ namespace BSResource { struct ID; }
 // @f4 0x141c9cb60  bsmain/BSMaterialDB.cpp:99
 namespace ns_BSMaterialDB_DBTraits_Destroy {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void BSShaderData_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void BSMaterialDB_DBTraits_Destroy(void** arpMaterialData) {
@@ -150,8 +144,8 @@ enum ErrorCode { RC_OK = 0, RC_NOT_FOUND = 6 };
 struct ID
 {
     uint32_t uiFile;
-    uint32_t uiDir;
     uint32_t uiExt;
+    uint32_t uiDir;
 };
 }
 
@@ -179,7 +173,7 @@ extern void (*BSResource_IEntryDB_QRequestQueuedCB_instance)();
 BSResource::ErrorCode BSMaterialDB::Request(const BSResource::ID& arNameID, RHandle& arResult, bool aAllowSearch, uint32_t aPriority)
 {
     DBTraits::ArgsType args;
-    args.IsEffectMaterial = arNameID.uiDir == BSMaterialDB_MaterialIDBGEM_uiExt;
+    args.IsEffectMaterial = arNameID.uiExt == BSMaterialDB_MaterialIDBGEM_uiExt;
     BSResource::ErrorCode eResult = BSResource_EntryDBBase_Request_BSMaterialDB_char_ID_BSShaderData((MaterialEntryDB*)(BSTSingletonSDMBase_pinstanceS_BSMaterialDB + 0x100), 0, arNameID, arResult, aAllowSearch, aPriority, args);
     if (eResult == BSResource::RC_NOT_FOUND)
         BSResource_IEntryDB_QRequestQueuedCB_instance();
@@ -790,11 +784,20 @@ bool BSMaterialDB_QueuedHandles_TryCompleteTask(BSMaterialDB_QueuedHandles* self
 }   // namespace ns_BSMaterialDB_QueuedHandles_TryCompleteTask
 
 // @f4 0x141c9d800  bsmain/BSMaterialDB.cpp:37
+namespace BSMaterialDB
+{
+struct NameContext
+{
+    char pad0[0x108];
+    void* pName; // +0x108
+};
+}
+
 void* BSResource_PrepareName(void* apBuffer, int aiSize, const char* apName, const char* apPrefix);
 
 void* BSMaterialDB_NameContext_ctor(char* apThis, const char* apNameText)
 {
-	*reinterpret_cast<void**>(apThis + 0x108) = BSResource_PrepareName(apThis, 0x104, apNameText, "materials\\");
+	reinterpret_cast<BSMaterialDB::NameContext*>(apThis)->pName = BSResource_PrepareName(apThis, 0x104, apNameText, "materials\\");
 	return apThis;
 }
 
@@ -904,11 +907,7 @@ struct ShaderEntry;
 struct BSResource_REntryCache;
 
 extern ShaderEntry BSResource_REntryCache_deadbeef_BSShaderData;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 
-void MemoryManager_UpdateInitState(void* manager, uint32_t* initFence);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 void* BSResource_DAP_Allocate(uint32_t size);
 void BSResource_DAP_Deallocate(void* memory);
 void BSResource_EntryBase_ctor_BSResourceEntryDB(ShaderEntry* entry, const ID& id);
@@ -950,13 +949,6 @@ struct BSTAtomicValue {
     }
     void Decrement() { _InterlockedDecrement(&value); }
 };
-
-inline void* MemoryAllocate(size_t size)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
-}
 
 struct SpinWait {
     uint32_t uiCount;
@@ -1077,7 +1069,7 @@ ShaderEntry* BSResource_REntryCache::BSResource_REntryCache_Acquire_BSShaderData
                 if (pOld && pOld != &BSResource_REntryCache_deadbeef_BSShaderData)
                     InsertEntry(ppNewTable, uiNewSize, pOld);
             }
-            void* pMemory = MemoryAllocate(sizeof(ShaderEntry));
+            void* pMemory = operator new(sizeof(ShaderEntry));
             pEntry = pMemory ? static_cast<ShaderEntry*>(pMemory)->Construct(arID) : 0;
             arFunctor(*pEntry);
             InsertEntry(ppNewTable, uiNewSize, pEntry);
@@ -1099,9 +1091,6 @@ ShaderEntry* BSResource_REntryCache::BSResource_REntryCache_Acquire_BSShaderData
 // @f4 0x141c9dde0  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_lambda_c4e56dbc {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
@@ -1149,11 +1138,6 @@ public:
   unsigned UserFlags;
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
-  static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
-  }
 };
 struct DAP {};
 template <class S, class A, class Policy, unsigned Count>
@@ -1558,7 +1542,7 @@ struct Object
     void* field2;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -1571,7 +1555,7 @@ void* BSTObjectArena_ctor_BSShaderData(void* apArg1)
     obj->field4 = nullptr;
     obj->field1 = nullptr;
     obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -1601,8 +1585,8 @@ void BSResource_EntryBase_ctor_BSResourceEntryDB(void*, const BSResource::ID&);
 struct Object
 {
     uint8_t pad0[0x18];
-    void* field1;
-    void* field2;
+    void* pNext;
+    void* Data;
     int32_t field3;
 };
 
@@ -1610,8 +1594,8 @@ void* BSResource_Entry_ctor_BSShaderData(void* apArg1, const BSResource::ID& arN
 {
     BSResource_EntryBase_ctor_BSResourceEntryDB(apArg1, arNameID);
     Object* obj = static_cast<Object*>(apArg1);
-    obj->field1 = nullptr;
-    obj->field2 = nullptr;
+    obj->pNext = nullptr;
+    obj->Data = nullptr;
     obj->field3 = 0;
     return apArg1;
 }
@@ -2502,11 +2486,6 @@ namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB_2 {
 // src: PC_PDB_2019 0x141c9f300
 // BSQueuedResourceCollection<BSResource::EntryDB<BSMaterialDB::DBTraits>,2>::`scalar deleting destructor'
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState) throw();
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned) throw();
 void BSTArray_Clear_BSMaterialDB_48(void* state, bool flag) throw();
 void BSTArrayBase_dtor(void* array) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(void* subObject) throw();
@@ -2563,9 +2542,7 @@ struct QueuedCollection : QueuedFile, PostFlushNotify {
 };
 
 static inline void HeapFree(void* block) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // Destroys the queued collection and, when asked, returns its memory to the heap.
@@ -2578,10 +2555,6 @@ QueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB_2
 }   // namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSMaterialDB_2
 
 // @f4 0x141c9f390
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSResource_EntryDB_BSMaterialDB_DBTraits_dtor(void*, int);
 
 void* BSResource_EntryDB_BSMaterialDB_DBTraits_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2589,33 +2562,21 @@ void* BSResource_EntryDB_BSMaterialDB_DBTraits_scalar_deleting_dtor(void* apArg1
     BSResource_EntryDB_BSMaterialDB_DBTraits_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 
 // @f4 0x141c9f3f0
 namespace ns_BSShaderData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSShaderData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSShaderData_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSShaderData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2638,12 +2599,8 @@ struct ReleaseQueue
 bool BSResource_EntryDBBaseUtil_ReleaseEntryAction(RefObject* obj);
 void BSResource_EntryQueue_Push_BSShaderData(ReleaseQueue* queue, RefObject* obj);
 void BSFixedString_dtor(BSFixedString* member);
-void MemoryManager_UpdateInitState(ObjectPool* pool, int* state);
-void MemoryManager_Deallocate(ObjectPool* pool, void* mem, int flags);
 
 extern ReleaseManager* BSTSingletonSDMBase_pinstanceS_BSMaterialDB;
-extern ObjectPool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 struct BSQueuedResourceCollection_HandleEntry
 {
@@ -2672,9 +2629,7 @@ BSQueuedResourceCollection_HandleEntry* BSQueuedResourceCollection_HandleEntry::
     }
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
     return this;
 }
@@ -2694,12 +2649,6 @@ void QueuedFile_dtor(QueueBase* base) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(LockBase* lock) throw();
 void BSTArray_Clear_BSMaterialDB_48(HandleArray* array, bool freeMemory) throw();
 void BSTArrayBase_dtor(ArrayBase* base) throw();
-
-// The engine's heap.  Original: BSMaterialDB::QueuedHandles::scalar deleting destructor. src: reasoned name
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned) throw();
 
 // src: RTTI QueuedFile
 struct QueueBase {
@@ -2749,9 +2698,7 @@ QueuedHandles* BSMaterialDB_QueuedHandles_scalar_deleting_dtor(QueuedHandles* se
 {
     self->~QueuedHandles();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3631,18 +3578,12 @@ struct HeapObject {
     uint32_t field_28;
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(char* heap, int* state);
-void* MemoryManager_Allocate(char* heap, size_t size, uint32_t alignment, bool flag);
 void BSResource_EntryBase_ctor_BSResourceEntryDB(HeapObject* object, void* argument);
 
 // Allocates a heap object, initialises its base and clears its trailing fields.
 HeapObject* BSResource_REntryCache_Create_BSShaderData(void* owner, void* arID)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    HeapObject* object = static_cast<HeapObject*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(HeapObject), 0, false));
+    HeapObject* object = static_cast<HeapObject*>(operator new(sizeof(HeapObject)));
     if (object) {
         BSResource_EntryBase_ctor_BSResourceEntryDB(object, arID);
         object->field_18 = 0;
@@ -4019,8 +3960,7 @@ void BSResource_RHandleType_operator_assign_BSShaderData(Arg1*, unsigned int);
 
 void BSResource_EntryDB_BSMaterialDB_DBTraits_Forget(unsigned __int64 auiArg0, Arg1* arHandle)
 {
-	unsigned __int64 v0 = arHandle->u0;
-	BSResource_REntryCache_Remove_BSShaderData(auiArg0 + 0x180, v0);
+	BSResource_REntryCache_Remove_BSShaderData(auiArg0 + 0x180, arHandle->u0);
 	BSResource_RHandleType_operator_assign_BSShaderData(arHandle, 0);
 }
 }   // namespace ns_BSResource_EntryDB_BSMaterialDB_DBTraits_Forget
@@ -4684,18 +4624,18 @@ struct EntryTexture
 // src: PC_PDB_2019 0x141ca15b0
 EntryTexture* EntryTexture::BSResource_Entry_ReplicateIfAvailable_BSShaderData()
 {
-    EntryTexture* pResult = 0;
+    EntryTexture* presult = 0;
     unsigned int oldCtrl = uiCtrl.value;
     unsigned int state = oldCtrl & STATE_MASK;
-    while (!pResult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
+    while (!presult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
     {
         unsigned int uiPrev = uiCtrl.CompareExchange(oldCtrl, oldCtrl + 1);
         if (uiPrev == oldCtrl)
-            pResult = this;
+            presult = this;
         oldCtrl = uiPrev;
         state = oldCtrl & STATE_MASK;
     }
-    return pResult;
+    return presult;
 }
 }   // namespace ns_BSResource_Entry_ReplicateIfAvailable_BSShaderData
 

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSTArray.h"
 #include <float.h>
@@ -258,8 +258,8 @@ struct CombatViewController {
     float ViewLocation_y;
     float ViewLocation_z;
     uint8_t unk1c[0xc];
-    uint8_t unk28[4];
-    uint8_t unk2c[4];
+    uint8_t ePriority[4];
+    uint8_t Flags[4];
 };
 
 struct BGSSaveGameBuffer {
@@ -284,8 +284,8 @@ extern "C" void CombatViewController_SaveGame(CombatViewController* self, BGSSav
     *reinterpret_cast<float*>(dst + 4) = f1;
     *reinterpret_cast<float*>(dst + 8) = f2;
     apSaveGameBuffer->iBufferPosition = newSize;
-    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, self->unk28, 4, 4, 0);
-    CombatFlagsT_int_SaveGame(self->unk2c, apSaveGameBuffer);
+    BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, self->ePriority, 4, 4, 0);
+    CombatFlagsT_int_SaveGame(self->Flags, apSaveGameBuffer);
 }
 }   // namespace ns_CombatViewController_SaveGame
 
@@ -299,8 +299,8 @@ struct CombatViewController {
     uint8_t unk00[0x10];
     uint8_t unk10[0x10];
     CombatController* pCombatController;
-    uint8_t unk28[4];
-    uint8_t unk2c[4];
+    uint8_t ePriority[4];
+    uint8_t Flags[4];
 };
 
 extern "C" void CombatViewController_LoadGame(CombatViewController* self, BGSLoadGameBuffer* apLoadGameBuffer)
@@ -308,8 +308,8 @@ extern "C" void CombatViewController_LoadGame(CombatViewController* self, BGSLoa
     CombatObjectT_LoadGame_CombatObject(self);
     self->pCombatController = nullptr;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self->unk10, 12, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self->unk28, 4, 4);
-    CombatFlagsT_int_LoadGame(self->unk2c, apLoadGameBuffer);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self->ePriority, 4, 4);
+    CombatFlagsT_int_LoadGame(self->Flags, apLoadGameBuffer);
 }
 }   // namespace ns_CombatViewController_LoadGame
 
@@ -1258,12 +1258,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<CombatViewControllerGlance, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1271,10 +1265,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatViewControllerGlance_BS
 {
     object->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1291,12 +1282,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<CombatViewControllerPath, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1304,10 +1289,7 @@ IBSTCreator<CombatObjectBase>* AutoRegisterCreator_CombatViewControllerPath_Scal
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1448,12 +1430,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<CombatViewControllerGlance, CombatObjectBase>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1461,10 +1437,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatViewControllerGlance_Scal
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1519,12 +1492,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<CombatViewControllerStandard, CombatObjectBase>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1532,10 +1499,7 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatViewControllerStandard_Sc
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1555,13 +1519,9 @@ struct CombatViewController
 };
 
 extern const void* CombatViewController_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void CombatController_RemoveViewController(CombatViewManager* manager, CombatViewController* controller);
 void CombatObjectBase_dtor(CombatViewController* controller);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 CombatViewController* CombatViewController_scalar_deleting_dtor(CombatViewController* controller, uint32_t flags)
 {
@@ -1572,9 +1532,7 @@ CombatViewController* CombatViewController_scalar_deleting_dtor(CombatViewContro
     CombatObjectBase_dtor(controller);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, controller, false);
+        operator delete(controller);
     }
     return controller;
 }
@@ -1590,13 +1548,9 @@ struct CombatViewController {
 };
 
 extern void* CombatViewController_vftable;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 void CombatController_RemoveViewController(void* child, void* self);
 void CombatObjectBase_dtor(void* self);
-void MemoryManager_UpdateInitState(void* lock, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, unsigned int alignment);
 
 // Deleting destructor: restores the vtable, releases the child and the base part, then frees the object.
 // src: RTTI CombatViewController, vtable at the address stored here
@@ -1607,9 +1561,7 @@ void* CombatViewController_DeleteThis(CombatViewController* self, unsigned int f
         CombatController_RemoveViewController(self->pCombatController, self);
     CombatObjectBase_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        operator delete(self);
     }
     return self;
 }
@@ -1617,11 +1569,7 @@ void* CombatViewController_DeleteThis(CombatViewController* self, unsigned int f
 
 // @f4 0x1409bdb00
 namespace ns_CombatViewControllerPath_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern uint32_t CombatEventT_CombatPathStateChangeEvent_uiEventID;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
 
 struct EventHandle
 {
@@ -1662,12 +1610,6 @@ public:
 class CombatViewControllerPath : public CombatViewController
 {
 public:
-    static void operator delete(void* memory)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
-    }
 
     virtual ~CombatViewControllerPath() throw()
     {
@@ -1695,10 +1637,6 @@ void* CombatViewControllerPath::CombatViewControllerPath_scalar_deleting_dtor(ui
 extern "C" void* CombatViewController_vftable;
 extern "C" void CombatController_RemoveViewController(void* self, void* obj);
 extern "C" void CombatObjectBase_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" int MemoryManager_Instance_cbuffer;
 
 extern "C" CombatViewController* CombatViewControllerStandard_scalar_deleting_dtor(CombatViewController* self, int flags)
 {
@@ -1708,10 +1646,7 @@ extern "C" CombatViewController* CombatViewControllerStandard_scalar_deleting_dt
     }
     CombatObjectBase_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -1724,10 +1659,6 @@ void CombatViewController_ClearCombatController(layout::CombatViewController* se
 
 // @f4 0x1409bdc40  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatViewControllerGlance_CombatObjectBase_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Live NiRefObject count.
 extern long NiRefObject_ms_uiObjects;
 
@@ -1797,21 +1728,13 @@ struct BSTDerivedCreator : public IBSTCreator<Base> {
 // src: RTTI (BSTDerivedCreator<CombatViewControllerGlance, CombatObjectBase> vtable, slot 1)
 template <>
 CombatViewControllerGlance* BSTDerivedCreator<CombatViewControllerGlance, CombatObjectBase>::Create() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(CombatViewControllerGlance), 0, false);
-    return memory ? new (memory) CombatViewControllerGlance() : 0;
+    return new CombatViewControllerGlance();
 }
 }   // namespace ns_BSTDerivedCreator_CombatViewControllerGlance_CombatObjectBase_Create
 
 // @f4 0x1409bdcc0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatViewControllerPath_CombatObjectBase_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern long NiRefObject_ms_uiObjects;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 class NiRefObject
 {
@@ -1856,37 +1779,13 @@ private:
 
 CombatViewControllerPath* BSTDerivedCreator_CombatViewControllerPath_CombatObjectBase_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CombatViewControllerPath), 0, false);
-    return memory ? new (memory) CombatViewControllerPath() : 0;
+    return new CombatViewControllerPath();
 }
 }   // namespace ns_BSTDerivedCreator_CombatViewControllerPath_CombatObjectBase_Create
 
 // @f4 0x1409bdd40  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatViewControllerStandard_CombatObjectBase_Create {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -1933,8 +1832,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatViewControllerStandard, CombatObjectBase>::Create()
 {
-    void* memory = GetMemoryManager().MemoryManager_Allocate(0x30, 0, false);  // sizeof(CombatViewControllerStandard)
-    return memory ? new (memory) CombatViewControllerStandard : 0;
+    return new CombatViewControllerStandard;
 }
 }   // namespace ns_BSTDerivedCreator_CombatViewControllerStandard_CombatObjectBase_Create
 

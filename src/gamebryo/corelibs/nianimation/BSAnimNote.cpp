@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiBinaryStream.h"
 #include "shared/VirtualObject.h"
 #include "types/NiStream.h"
@@ -210,22 +210,12 @@ struct BSAnimNotes
     uint16_t usNumNotes;     // 18
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 void NiObject_LoadBinary(void*,Stream*);
 void NiStream_ReadLinkID(NiStream* stream);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
 struct ArrayItem
 {
     void* value;
-    static void* operator new[](size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-    }
 };
 
 static inline void ReadBytes(NiStream* stream, void* buffer, uint32_t size)
@@ -418,11 +408,11 @@ void SaveBinary(BSAnimNotes* notes, NiStream& arStream)
 }   // namespace ns_BSAnimNotes_SaveBinary
 
 // @f4 0x141c480c0  gamebryo/corelibs/nianimation/BSAnimNote.cpp:292
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void BSAnimNotes_IsEqual(void)
+bool BSAnimNotes_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 
 // @f4 0x141c480d0  gamebryo/corelibs/nianimation/BSAnimNote.cpp:165
@@ -542,11 +532,7 @@ BSAnimNotes* BSAnimNotes_ctor(BSAnimNotes* apThis)
 
 // @f4 0x141c481f0  gamebryo/corelibs/nianimation/BSAnimNote.cpp:179
 namespace ns_BSAnimNotes_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern volatile long NiRefObject_ms_uiObjects;   // live NiRefObject count
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 // src: RTTI (vtable ??_7NiRefObject@@6B@)
 class NiRefObject
@@ -583,9 +569,7 @@ BSAnimNotes::~BSAnimNotes() throw()
             delete note;
     }
     BSAnimNote** data = NoteA;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(data, false);
+    operator delete[](data);
 }
 }   // namespace ns_BSAnimNotes_dtor
 
@@ -674,9 +658,9 @@ void NiBinaryStreamSave_BSAnimNote_AnimNoteType(NiBinaryStream& os, uint32_t* pV
 
 // @f4 0x141c48320  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_BSAnimNote_AnimNoteType {
-void NiStreamLoadBinary_BSAnimNote_AnimNoteType(char* kStream, void* value)
+void NiStreamLoadBinary_BSAnimNote_AnimNoteType(NiStream* kStream, void* value)
 {
-	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
+	NiBinaryStream* pStream = kStream->m_pkIstr;
 	pStream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_BSAnimNote_AnimNoteType
@@ -700,7 +684,6 @@ void NiStreamSaveBinary_BSAnimNote_AnimNoteType(NiStream* kStream, void* context
 // @f4 0x141c48380
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSAnimNotes_dtor(void*, int);
 
@@ -709,11 +692,7 @@ void* BSAnimNotes_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSAnimNotes_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

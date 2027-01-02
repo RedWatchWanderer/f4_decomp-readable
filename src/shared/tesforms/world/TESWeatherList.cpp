@@ -8,6 +8,8 @@
 #include <stdint.h>
 #include "types/TESWeather.h"
 #include "types/TESWeatherList.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14048f3c0  shared/tesforms/world/TESWeatherList.cpp:39
 extern "C" {
@@ -221,27 +223,18 @@ extern unsigned MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
 extern void *MemoryManager_Allocate(MemoryManager *self, size_t aSize,
                            unsigned auiAlignment, bool abAlignmentRequired);
-extern void MemoryManager_Deallocate(MemoryManager *self, void *memory, bool aligned);
 extern bool TESFile_GetChunkData_uint(TESFile *self, void *apData, unsigned auiMaxSize);
 extern TESFile *TESForm_GetFile(const TESForm *self, int index);
 extern void TESForm_AddCompileIndex(unsigned &id, TESFile *file);
 extern TESForm *TESForm_GetFormByNumericID(unsigned id);
 class MemoryManager {
 public:
-  static MemoryManager *GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-  }
 };
 struct WeatherEntry {
   TESWeather *pWeather;
   unsigned uiChance;
   TESGlobal *pChanceVar;
   WeatherEntry() : pWeather(0), uiChance(0), pChanceVar(0) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager_Allocate(MemoryManager::GetSingleton(), size, 0, false);
-  }
 };
 struct WeatherListNode : BSSimpleList<WeatherEntry *> {
   explicit WeatherListNode(WeatherEntry *const &item) {
@@ -315,7 +308,7 @@ void TESWeatherList::LoadWeatherListChunk(TESWeatherList *apWeatherList,
       }
     }
     BSSimpleList_WeatherEntry_Sort(apWeatherList, TESWeatherList_SortCompare);
-    MemoryManager_Deallocate(MemoryManager::GetSingleton(), tmpArray, false);
+    operator delete[](tmpArray);
   }
 }
 }   // namespace ns_TESWeatherList_LoadWeatherListChunk
@@ -373,12 +366,6 @@ TESWeather* TESForm_DefaultFormIDResolver_TESWeather_operator_call(Context* cont
 
 // @f4 0x14048fbc0  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_WeatherEntry_AddTail {
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
 // BSSimpleList<T*> node: the item and the next node.
 struct BSSimpleList_WeatherEntry_ptr {
     explicit BSSimpleList_WeatherEntry_ptr(void* const& value)
@@ -413,11 +400,7 @@ void BSSimpleList_WeatherEntry_ptr::BSSimpleList_WeatherEntry_AddTail(void* cons
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_WeatherEntry_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_WeatherEntry_ptr));
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_WeatherEntry_ptr(item) : NULL;
         return;
     }
@@ -434,7 +417,7 @@ struct WeatherEntry;
 // src: PC_PDB_2019 0x14048fc90
 void BSSimpleList_WeatherEntry_BubbleSort(BSSimpleList<WeatherEntry*>* apThis, int (*apCompareFn)(WeatherEntry*, WeatherEntry*))
 {
-    BSSimpleList<WeatherEntry*>* pPrev = 0;
+    BSSimpleList<WeatherEntry*>* pSecond = 0;
     BSSimpleList<WeatherEntry*>* pFirst = apThis;
 
     if (!apThis)
@@ -452,18 +435,18 @@ void BSSimpleList_WeatherEntry_BubbleSort(BSSimpleList<WeatherEntry*>* apThis, i
             break;
         bSwappedItems = false;
         while (pFirst) {
-            if (pPrev) {
+            if (pSecond) {
                 WeatherEntry* pFirstItem = pFirst->m_item;
-                WeatherEntry* pSecondItem = pPrev->m_item;
+                WeatherEntry* pSecondItem = pSecond->m_item;
                 if (apCompareFn(pSecondItem, pFirstItem) > 0) {
                     if (pSecondItem)
                         pFirst->m_item = pSecondItem;
                     if (pFirstItem)
-                        pPrev->m_item = pFirstItem;
+                        pSecond->m_item = pFirstItem;
                     bSwappedItems = true;
                 }
             }
-            pPrev = pFirst;
+            pSecond = pFirst;
             pFirst = pFirst->m_pkNext;
         }
         --uiCount;
@@ -477,16 +460,16 @@ struct WeatherEntry;
 void BSSimpleList_WeatherEntry_ShellSort(void* self, WeatherEntry** apArray, int (*apCompareFn)(WeatherEntry*, WeatherEntry*), int aiCount)
 {
     int iright = aiCount - 1;
-    int h = 1;
-    while (h <= iright / 9)
-        h = 3 * h + 1;
-    for (; h > 0; h /= 3) {
-        for (int i = h; i <= iright; i++) {
+    int igap = 1;
+    while (igap <= iright / 9)
+        igap = 3 * igap + 1;
+    for (; igap > 0; igap /= 3) {
+        for (int i = igap; i <= iright; i++) {
             WeatherEntry* pswap = apArray[i];
             int j = i;
-            while (j >= h && apCompareFn(pswap, apArray[j - h]) < 0) {
-                apArray[j] = apArray[j - h];
-                j -= h;
+            while (j >= igap && apCompareFn(pswap, apArray[j - igap]) < 0) {
+                apArray[j] = apArray[j - igap];
+                j -= igap;
             }
             apArray[j] = pswap;
         }
@@ -508,15 +491,9 @@ struct WeatherEntry;
 typedef int (*WeatherEntryCompare)(WeatherEntry*, WeatherEntry*);
 typedef BSSimpleList<WeatherEntry*> WeatherList;
 
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 void BSSimpleList_WeatherEntry_RemoveAll(WeatherList* apList, void (*apFn)(WeatherList*, void*), void* apArg);
 void BSSimpleList_WeatherEntry_BubbleSort(WeatherList* apList, WeatherEntryCompare apCompareFn);
 void BSSimpleList_WeatherEntry_ShellSort(WeatherList* apList, WeatherEntry** apArray, WeatherEntryCompare apCompareFn, int aCount);
-void* MemoryManager_Allocate(void* apManager, unsigned __int64 aSize, unsigned int aAlign, bool abFlag);
-void MemoryManager_Deallocate(void* apManager, void* apBlock, bool abFlag);
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
 void MemoryManager_AutoScrapBuffer_ctor_uint64(void** apBuffer, unsigned __int64 aSize, unsigned __int64 aAlign);
 void MemoryManager_AutoScrapBuffer_dtor(void** apBuffer);
 
@@ -552,9 +529,7 @@ void BSSimpleList_WeatherEntry_Sort(WeatherList* apList, WeatherEntryCompare apC
             WeatherList* pOld = apList->m_pkNext;
             if (pOld) {
                 BSSimpleList_WeatherEntry_RemoveAll(pOld, nullptr, nullptr);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pOld, false);
+                operator delete(pOld);
             }
             apList->m_pkNext = pNext;
         }
@@ -564,9 +539,7 @@ void BSSimpleList_WeatherEntry_Sort(WeatherList* apList, WeatherEntryCompare apC
         pNode = apList;
         for (i = 0; i < count; ++i) {
             if (i > 0) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                pNode = (WeatherList*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+                pNode = (WeatherList*)operator new(0x10);
                 if (!pNode) {
                     pNode = nullptr;
                 } else {

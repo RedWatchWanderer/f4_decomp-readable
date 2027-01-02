@@ -6,6 +6,7 @@
 #include "TESForm.h"
 #include "BaseFormComponent.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
@@ -604,19 +605,6 @@ public:
     bool Set(const char* apSource, size_t aLength);
 };
 
-class MemoryManager {
-    friend class TESBipedModelForm;
-
-protected:
-    static void UpdateInitState(char* apManager, uint32_t* apFence);
-
-public:
-    void Deallocate(void* apBlock, bool aThreadSafe);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 class TESBipedModelForm {
 public:
     static void CalcFemaleFilename(const char* apMaleFilename,
@@ -649,9 +637,7 @@ void TESBipedModelForm::CalcFemaleFilename(
         }
 
         if (oldString != aOutFemaleFilename.pString && oldString) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(oldString, false);
+            MemoryManager::Instance().Deallocate(oldString, false);
         }
     }
 
@@ -777,13 +763,8 @@ VtableObject* TESModelRDT_ctor(VtableObject* object)
 }   // namespace ns_TESModelRDT_ctor
 
 // @f4 0x14014e0b0
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void TESBipedModelForm_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESBipedModelForm_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -791,22 +772,14 @@ void* TESBipedModelForm_scalar_deleting_dtor(void* object, uint32_t flags)
     TESBipedModelForm_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
 
 // @f4 0x14014e110
 namespace ns_TESModelRDT_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESModel_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESModelRDT_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -814,9 +787,7 @@ void* TESModelRDT_scalar_deleting_dtor(void* object, uint32_t flags)
     TESModel_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }

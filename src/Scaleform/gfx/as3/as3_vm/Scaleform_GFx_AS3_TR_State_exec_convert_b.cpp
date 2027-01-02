@@ -197,28 +197,6 @@ namespace Scaleform
         char* ValueStr;
     };
 
-    class LongFormatter : public Formatter, public String::InitStruct, public NumericBase
-    {
-    public:
-        LongFormatter(unsigned long val);
-        LongFormatter(long val);
-
-        virtual void Convert();
-        UPInt Scaleform_LongFormatter_GetSize() const;
-
-        void SetBase(unsigned base) { Base = base; }
-        void SetBigLetters(bool v) { BigLetters = v; }
-        // returns the formatted text; the out-of-line helper has no symbol-map name
-        StringDataPtr Scaleform_LongFormatter_GetResult() const;
-        const char* ToCStr() const { return ValueStr; }
-
-        unsigned int Base : 5;
-        const bool SignedValue : 1;
-        bool IsLongLong : 1;
-        const __int64 Value;
-        char Buff[29];
-    };
-
     namespace GFx
     {
         class ASStringManager;

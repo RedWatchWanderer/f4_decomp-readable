@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include <memory>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <new>
 #include <stdlib.h>
@@ -229,11 +230,7 @@ class NiTLargeArray {
 // src: modding community (Gamebryo pointer map layout)
 template <class Key, class Value>
 class NiTPointerMap {
-    struct Item {
-        Item* next;
-        Key key;
-        Value value;
-    };
+    struct Item;
 
     virtual ~NiTPointerMap();
 
@@ -643,14 +640,11 @@ namespace ns_NiStream_SDMInit {
 // src: PC_PDB_2019 0x141bba480
 
 extern "C" {
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
     extern void* NiStream_ms_pkLoaders;
     extern void* NiStream_ms_pkPostProcessFunctions;
     extern unsigned char NiStream_bUseDefaultPath;
 }
 
-void MemoryManager_UpdateInitState(char* cbuffer, unsigned int* fence);
 void* NiMalloc(size_t size);
 
 
@@ -661,11 +655,6 @@ typedef void (__cdecl *LoadFn)(NiStream&, NiObject*);
 
 class NiMemObject {
 public:
-    static void* operator new(size_t uiSize) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(uiSize, 0, false);
-    }
 };
 
 template <class T>
@@ -1223,7 +1212,7 @@ public:
     virtual bool IsKeysEqual(K key1, K key2) const = 0;
     virtual void SetValue(NiTMapItem* pkItem, K key, V val) = 0;
     virtual void ClearValue(NiTMapItem* pkItem) = 0;
-    virtual void Reserved() {}
+    virtual void Reserved();
     virtual void DeleteItem(NiTMapItem* pkItem) = 0;
 
     void RemoveAll()
@@ -1310,7 +1299,7 @@ public:
     virtual void SetValue(NiTMapItem* pkItem, K key, V val) { pkItem->m_key = key; pkItem->m_val = val; }
     virtual void ClearValue(NiTMapItem*) {}
     NiTMapItem* NewItem() { return (NiTMapItem*)this->m_kAllocator.Allocate(); }
-    virtual void DeleteItem(NiTMapItem*) {}
+    virtual void DeleteItem(NiTMapItem*);
 };
 
 template <class Base, class V>
@@ -1349,7 +1338,7 @@ public:
             pkItem->m_key = pcKey;
         pkItem->m_val = val;
     }
-    virtual void ClearValue(NiTMapItem*) {}
+    virtual void ClearValue(NiTMapItem*);
 
     void SetAt(const char* pcKey, V val)
     {
@@ -1397,7 +1386,7 @@ public:
     virtual void P29(); virtual void P30(); virtual void P31(); virtual void P32();
     virtual void P33();
     virtual bool IsStreamedAsPointer() const;
-    virtual const NiRTTI* GetRTTI() const;
+    virtual const NiRTTI* GetStreamableRTTI() const;
 };
 
 class NiBinaryStream
@@ -1442,7 +1431,7 @@ void NiStream::SaveRTTI()
     unsigned short usVal;
     for (i = 0; i < m_kObjects_m_uiSize; i++)
     {
-        const char* pcRTTI = m_kObjects_m_pBase[i]->GetRTTI()->m_pcName;
+        const char* pcRTTI = m_kObjects_m_pBase[i]->GetStreamableRTTI()->m_pcName;
         unsigned short usRTTI;
         if (!kRTTIMap.GetAt(pcRTTI, usRTTI))
             kRTTIMap.SetAt(pcRTTI, (unsigned short)kRTTIMap.GetCount());
@@ -1472,7 +1461,7 @@ void NiStream::SaveRTTI()
     {
         NiObject* pkObject = m_kObjects_m_pBase[i];
         unsigned short usRTTI;
-        kRTTIMap.GetAt(pkObject->GetRTTI()->m_pcName, usRTTI);
+        kRTTIMap.GetAt(pkObject->GetStreamableRTTI()->m_pcName, usRTTI);
         if (pkObject->IsStreamedAsPointer())
             usRTTI |= 0x8000;
         NiStreamSaveBinary(*m_pkOstr, usRTTI);
@@ -1785,38 +1774,12 @@ void NiStream::UpdateObjectGroups()
 namespace ns_NiTNewInterface_BSFixedString_Allocate {
 // Allocates an array of empty fixed strings on the engine heap.
 
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    // Returns the heap, setting it up on first use.  src: reasoned name
-    static MemoryManager& Get();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(uint64_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Get()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 // A pooled, reference-counted string.  src: PC_PDB_2019
 class BSFixedString {
 public:
     BSFixedString();
     ~BSFixedString();
 
-    static void* operator new[](size_t size) { return MemoryManager::Get().Allocate(size, 0, false); }
     static void operator delete[](void* block);
 
     const char* pData;
@@ -1864,27 +1827,6 @@ namespace ns_NiTLargeArray_BSFixedString_NiTNewInterface_BSFixedString_SetSize {
 // src: PC_PDB_2019 0x141bbf6d0
 // Gamebryo/CoreLibs/NiMain/NiStream.cpp (template instantiated here)
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-// The global memory manager and its initialization state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class BSFixedString
 {
 public:
@@ -1893,8 +1835,6 @@ public:
     BSFixedString& operator=(const BSFixedString& kString);
     BSFixedString& operator=(BSFixedString&& kString);
     bool operator!=(const BSFixedString& kString) const { return pString != kString.pString; }
-
-    static void operator delete[](void* pvMem) { MemoryManager::GetSingleton().Deallocate(pvMem, false); }
 
     const char* pString;
 };

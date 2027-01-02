@@ -57,11 +57,6 @@ public:
     BSTArrayHeapAllocator_dtor(this);
   }
 };
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem,
-                          bool abAlignmentRequired);
 class EditorID {
 public:
   char *text;
@@ -69,9 +64,7 @@ public:
   ~EditorID() {
     char *old = text;
     if (old) {
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-      MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), old,
+      MemoryManager::Instance().Deallocate(old,
                     false);
       text = 0;
     }

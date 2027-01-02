@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <atomic>
 #include <intrin.h>
@@ -13,6 +13,7 @@
 #include "shared/NiColorA.h"
 #include "types/NiParticleInfo.h"
 #include "shared/NiBinaryStream.h"
+#include "types/NiStream.h"
 
 // @f4 0x141c637d0  gamebryo/corelibs/niparticle/NiPSysData.cpp:133
 namespace ns_NiPSysData_CreateClone {
@@ -37,13 +38,8 @@ struct NiPSysData
 
 extern void* NiPSysData_vftable;  // NiPSysData vtable
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 void NiParticlesData_ctor(void* memory);
 void NiPSysData_CopyMembers(void* self, void* clone, void* cloning);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_NiPSysData_CreateClone
 {
@@ -55,9 +51,7 @@ struct ContextSave_NiPSysData_CreateClone
 NiObject* NiPSysData_CreateClone(NiPSysData* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysData_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysData), 0, false);
+	void* memory = operator new(sizeof(NiPSysData));
 	NiPSysData* clone;
 	if (memory) {
 		NiParticlesData_ctor(memory);
@@ -99,22 +93,16 @@ void NiPSysData_SaveBinary(int64_t self,int64_t kStream)
   uint8_t bHasRotationSpeeds [8];
   NiParticlesData_SaveBinary();
   bHasRotationSpeeds[0] = *(int64_t *)&((fields::NiPSysData *)self)->m_pfRotationSpeeds != 0;
-  int64_t *value1 = *(int64_t **)(kStream + 0x3a0);
-  int64_t value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(bHasRotationSpeeds), (uint64_t)(1));
-  value1[1] += value2;
+  int64_t *ostr = reinterpret_cast<int64_t *&>(reinterpret_cast<NiStream*>(kStream)->m_pkOstr);
+  int64_t value2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(reinterpret_cast<const void*>(bHasRotationSpeeds), (uint64_t)(1));
+  ostr[1] += value2;
 }
 }   // namespace ns_NiPSysData_SaveBinary
 
 // @f4 0x141c640b0  gamebryo/corelibs/niparticle/NiPSysData.cpp:266
 namespace ns_NiPSysData_CreateObject {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-
 static inline void* HeapAllocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return operator new(size);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -188,12 +176,12 @@ extern void NiParticlesData_dtor(uint64_t);
 
 void NiPSysData_dtor(NiPSysData* self)
 {
-  NiParticleInfo* value1 = self->m_pkParticleInfo;
+  NiParticleInfo* oldParticleInfo = self->m_pkParticleInfo;
   *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uint64_t>(NiPSysData_vftable);
   if (MemoryManager_Instance_uiinitFence != 2) {
     MemoryManager_UpdateInitState((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(&MemoryManager_Instance_uiinitFence));
   }
-  MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(value1), (uint64_t)(0));
+  MemoryManager_Deallocate((uint64_t)(MemoryManager_Instance_cbuffer), (uint64_t)(oldParticleInfo), (uint64_t)(0));
   NiFree_NiMemoryDefines((uint64_t)(self->m_pfRotationSpeeds));
   NiParticlesData_dtor((uint64_t)(self));
 }
@@ -210,18 +198,10 @@ struct NiPSysData
     void Replace(unsigned __int64 auiArg1);
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-
 void NiPSysData::Replace(unsigned __int64 pkParticleInfo)
 {
 	unsigned __int64 u902 = m_pkParticleInfo;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u902, false);
+	operator delete[]((void*)u902);
 	m_pkParticleInfo = pkParticleInfo;
 }
 }   // namespace ns_NiPSysData_Replace
@@ -231,8 +211,7 @@ uint64_t NiFree_NiMemoryDefines(uint64_t);
 
 void NiPSysData_ReplaceRotationSpeeds(uint64_t self, uint64_t pfRotationSpeeds)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x98);
-    NiFree_NiMemoryDefines(value1);
+    NiFree_NiMemoryDefines(*reinterpret_cast<const uint64_t*>(self + 0x98));
     *reinterpret_cast<uint64_t*>(self + 0x98) = pfRotationSpeeds;
 }
 
@@ -473,9 +452,7 @@ NiPSysData* NiPSysData_scalar_deleting_dtor(NiPSysData* self, int flags)
     NiPSysData_dtor(self);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }

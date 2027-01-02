@@ -12,19 +12,19 @@ extern "C" __declspec(dllimport) void __stdcall bnet_impl_detail_ToValue_ctor_he
 
 struct Object
 {
-    void* field1;
-    void* field2;
-    void* field3;
+    void* m_url_m_dynamicBuffer__Myfirst;
+    void* m_url_m_dynamicBuffer__Mylast;
+    void* m_url_m_dynamicBuffer__Myend;
 };
 
 void bnet_MediaImageFile_dtor(Object* apArg1)
 {
-    void* ptr = apArg1->field1;
+    void* ptr = apArg1->m_url_m_dynamicBuffer__Myfirst;
     if (ptr) {
         bnet_impl_detail_ToValue_ctor_helper(ptr);
-        apArg1->field1 = nullptr;
-        apArg1->field2 = nullptr;
-        apArg1->field3 = nullptr;
+        apArg1->m_url_m_dynamicBuffer__Myfirst = nullptr;
+        apArg1->m_url_m_dynamicBuffer__Mylast = nullptr;
+        apArg1->m_url_m_dynamicBuffer__Myend = nullptr;
     }
 }
 }   // namespace ns_bnet_MediaImageFile_dtor
@@ -51,10 +51,10 @@ struct Object
 	char pad00[0x150];
 	unsigned int u150;
 	char pad154[0x4];
-	unsigned __int64 u158;
+	unsigned __int64 m_fileSize;
 	unsigned int u160;
 	char pad164[0x4];
-	unsigned __int64 u168;
+	unsigned __int64 m_width;
 	unsigned __int64 u170;
 };
 
@@ -64,9 +64,9 @@ Object* bnet_MediaImageFile_ctor(Object* apThis, Arg1* apArg1)
 {
 	bnet_impl_detail_FixedString_ctor_char_300();
 	apThis->u150 = apArg1->u150;
-	apThis->u158 = apArg1->u158;
+	apThis->m_fileSize = apArg1->u158;
 	apThis->u160 = apArg1->u160;
-	apThis->u168 = apArg1->u168;
+	apThis->m_width = apArg1->u168;
 	apThis->u170 = apArg1->u170;
 	return apThis;
 }

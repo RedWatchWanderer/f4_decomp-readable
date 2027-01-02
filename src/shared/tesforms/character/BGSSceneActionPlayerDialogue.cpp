@@ -24,7 +24,7 @@
 #include "types/TESTopicInfo.h"
 #include "types/BGSSceneActionConversationBase.h"
 #include "types/ExtraDataList.h"
-#include "types/MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/BSContainer.h"
 #include "enums/DIALOGUE_TYPE.h"
 #include "enums/SCENE_ACTION_TYPE.h"
@@ -366,7 +366,6 @@ extern Type_145aa4388* pPlayer;
 
 void BGSSceneActionPlayerDialogue_SetInput(BGSSceneActionPlayerDialogue* apThis)
 {
-	Type_145aa4388* v0 = pPlayer;
 	apThis->ePlayerInput = pPlayer->ud3c;
 }
 }   // namespace ns_BGSSceneActionPlayerDialogue_SetInput
@@ -502,7 +501,6 @@ void BGSSceneActionPlayerDialogue_Revert(BGSSceneActionPlayerDialogue* apThis)
 	apThis->iFlags &= 0xfdffbfff;
 	apThis->pTopic = 0;
 	unsigned __int64 revert = BGSSceneAction_Revert();
-	unsigned __int64 v0 = revert;
 	apThis->ue0 = 4;
 	apThis->pCurrentTopic = 0;
 }
@@ -530,15 +528,15 @@ public:
       pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) throw() {
-    T *pold = pObject;
-    if (pold != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      pObject = apObject;
-      if (pold)
-        pold->DecRefCount();
-    }
-    return *this;
+      if (pObject != apObject) {
+          T *pold = pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          pObject = apObject;
+          if (pold)
+              pold->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return pObject; }
   T *operator->() const { return pObject; }
@@ -929,10 +927,6 @@ int BGSSceneActionPlayerDialogue_lambda_c43562b3_operator_call(Target** slot)
 // @f4 0x1402c6520  shared/tesforms/character/BGSSceneActionPlayerDialogue.cpp:928
 namespace ns_EvaluateSpeechChallengeText {
 class TESTopicInfo;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired) throw();
 
 template <class Char, int Max, class Policy> class BSStringT : public Policy {
 public:
@@ -940,9 +934,7 @@ public:
   ~BSStringT() throw() {
     Char *mem = pString;
     if (mem) {
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-      MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, mem, false);
+      operator delete[](mem);
     }
   }
   Char *pString;
@@ -969,15 +961,15 @@ public:
       pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) throw() {
-    T *pold = pObject;
-    if (pold != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      pObject = apObject;
-      if (pold)
-        pold->DecRefCount();
-    }
-    return *this;
+      if (pObject != apObject) {
+          T *pold = pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          pObject = apObject;
+          if (pold)
+              pold->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const throw() { return pObject; }
   T *operator->() const throw() { return pObject; }
@@ -1381,11 +1373,7 @@ struct BGSSceneActionPlayerDialogue
     int iHeadTrackTargetA_iSize; // +0x78
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BGSSceneAction_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, BGSSceneActionPlayerDialogue*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -1402,11 +1390,7 @@ BGSSceneActionPlayerDialogue* BGSSceneActionPlayerDialogue_scalar_deleting_dtor(
     apArg1->m0 = BGSSceneAction_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

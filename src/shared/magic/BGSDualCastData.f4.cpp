@@ -1,17 +1,12 @@
 // Functions of shared/magic/BGSDualCastData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BGSImpactDataSet.h"
 #include "types/TESEffectShader.h"
 
 // @f4 0x14006c280  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSDualCastData_133_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
 class TESFileArray;
 class __declspec(novtable) TESForm {
 public:
@@ -64,9 +59,6 @@ public:
 template<>
 // src: PC_PDB_2019 0x14006c280
 TESForm* ConcreteFormFactory<BGSDualCastData, 133>::Create() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BGSDualCastData), 0, false);
-    return new (storage) BGSDualCastData;
+    return new BGSDualCastData;
 }
 }   // namespace ns_ConcreteFormFactory_BGSDualCastData_133_Create

@@ -216,7 +216,6 @@ void Scaleform_Render_Rasterizer_Clear(Rasterizer* apThis)
 	apThis->SortedYs_Size = 0;
 	apThis->SortedYs_Array = 0;
 	unsigned __int64 r0 = Scaleform_Render_LinearHeap_ClearAndRelease(&apThis->k8);
-	unsigned __int64 v0 = r0;
 	apThis->CurrCell_x = 0x7fffffff;
 	apThis->u29c = 0x7fffffff;
 	apThis->CurrCell_Area = 0;
@@ -624,7 +623,6 @@ unsigned __int64 Scaleform_Render_Rasterizer_setGamma(Rasterizer*, unsigned int,
 void Rasterizer::SetGamma1(float g)
 {
 	unsigned __int64 setGamma = Scaleform_Render_Rasterizer_setGamma(this, 0, g);
-	unsigned __int64 v0 = setGamma;
 	Gamma1 = g;
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_SetGamma1
@@ -645,7 +643,6 @@ unsigned __int64 Scaleform_Render_Rasterizer_setGamma(Rasterizer*, unsigned int,
 void Rasterizer::SetGamma2(float g)
 {
 	unsigned __int64 setGamma = Scaleform_Render_Rasterizer_setGamma(this, 1, g);
-	unsigned __int64 v0 = setGamma;
 	Gamma2 = g;
 }
 }   // namespace ns_Scaleform_Render_Rasterizer_SetGamma2
@@ -856,9 +853,9 @@ struct Arg1
 {
 	unsigned __int64 u0;
 	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned int M_1_0;
 	unsigned __int64 u14;
-	unsigned int u1c;
+	unsigned int M_1_3;
 };
 #pragma pack(pop)
 
@@ -867,8 +864,8 @@ Arg1* Scaleform_Render_Rasterizer_StretchTo(void*, Arg1* apArg1)
 	apArg1->u0 = 0x3f800000;
 	apArg1->u14 = 0x3f800000;
 	apArg1->u8 = 0;
-	apArg1->u10 = 0;
-	apArg1->u1c = 0;
+	apArg1->M_1_0 = 0;
+	apArg1->M_1_3 = 0;
 	return apArg1;
 }
 

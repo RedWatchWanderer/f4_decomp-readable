@@ -1,6 +1,6 @@
 // Functions of game/script/bindings/BGSTESPackageBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 
 // @f4 0x141447d70  game/script/bindings/BGSTESPackageBindings.cpp:48
@@ -114,10 +114,6 @@ namespace BSScript {
     class NativeFunction0 : public NF_util::NativeFunctionBase {
     public:
         typedef TRet (*FuncPtr)(IVirtualMachine*, uint32_t, TClass*);
-
-        static void* operator new(size_t auiSize) {
-            return MemoryManager::Instance().Allocate(auiSize, 0, false);
-        }
 
         NativeFunction0(const char* apFuncName, const char* apClassName, FuncPtr apFunc,
                         const BSTSmartPointer<IVirtualMachine, BSTSmartPointerIntrusiveRefCount>& arVM);

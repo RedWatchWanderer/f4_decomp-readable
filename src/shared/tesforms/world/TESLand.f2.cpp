@@ -292,11 +292,6 @@ struct AllocContextScope {
     }
 };
 
-struct hkMemoryAllocator {
-    virtual void VFunc00() = 0;
-    virtual void* blockAlloc(int32_t numBytes) = 0;
-};
-
 struct hkMemoryRouter {
     uint64_t unk00;
     uint64_t m_stack_m_impl;
@@ -313,10 +308,10 @@ struct hkMemoryRouter {
 };
 
 struct hkReferencedObject {
-    virtual void VFunc00() {}
+    virtual void VFunc00();
     virtual void VFunc08() {}
-    virtual void getClassType() {}
-    virtual void DeleteThisAndDeallocate() {}
+    virtual void getClassType();
+    virtual void DeleteThisAndDeallocate();
 
     union {
         struct {

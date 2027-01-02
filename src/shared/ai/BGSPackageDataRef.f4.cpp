@@ -15,6 +15,7 @@
 #include "types/IAITarget.h"
 #include "types/IPackageDataAIWorldLocationHandle.h"
 #include "TESObjectREFR.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406b13b0  shared/ai/BGSPackageDataRef.cpp:168
 namespace ns_BGSPackageDataRef_GetObjectA {
@@ -483,23 +484,6 @@ public:
     const char* data;
 };
 
-class MemoryManager {
-public:
-    void* Allocate(uint64_t size, uint32_t alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* manager, uint32_t* state);
-
-    friend class PackageTarget;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-
-
-
-
 // A BSFixedString whose low two pointer bits carry flags.
 struct BSFixedStringAndFlags {
     uint64_t raw;
@@ -525,12 +509,6 @@ public:
     void* data;
     uint32_t iValue;
 
-    static void* operator new(size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
-    }
     static void operator delete(void* memory);
 };
 

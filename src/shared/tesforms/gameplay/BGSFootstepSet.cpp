@@ -19,6 +19,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "types/BGSFootstepSet.h"
 #include "BSTArray.inl"
+#include "NewOverloads.h"
 
 // @f4 0x1404aa6d0  shared/tesforms/gameplay/BGSFootstepSet.cpp:25
 namespace ns_BGSFootstepSet_ctor {
@@ -170,68 +171,48 @@ __int64 RTDynamicCast(__int64, int, __int64, __int64, int);
 int BGSFootstepSet_lambda_37a9c433_operator_call(__int64 self, __int64 apEntryStep)
 {
     struct { __int64 q[2]; } lframe;
-    __int64 v1003;
     __int64 v1004;
     __int64 v1005;
     int v_lh0;
-    unsigned int v1006;
     __int64 file;
-    __int64 v1020;
-    __int64 v1021;
-    unsigned int v1035;
     __int64 formByNumericID;
-    __int64 v1049;
     __int64 v1050;
-    unsigned int v1051;
-    __int64 v1052;
 
-    __int64 v1066;
+    __int64 initArray;
     __int64 v1067;
     __int64 v1068;
     unsigned int v1069;
-    __int64 v1070;
-    unsigned int v1071;
     unsigned int addUninitialized;
     __int64 v1085;
     __int64 v1086;
     __int64 v1087;
     unsigned int v1088;
     __int64 t19;
-    v1003 = self;
     v1004 = *(__int64*)((char*)(self) + 8);
     v1005 = apEntryStep;
     v_lh0 = (int)((unsigned int)(apEntryStep));
     __int64 v1057;
     if ((unsigned int)(apEntryStep) != (unsigned int)0) {
         if (v1004 != (__int64)0) {
-            v1006 = (unsigned int)(-1);
-            file = TESForm_GetFile(v1004, (int)(v1006));
-            v1020 = (__int64)&v_lh0;
-            v1021 = file;
-            TESForm_AddCompileIndex(v1020, v1021);
-            v1035 = (unsigned int)(v_lh0);
-            formByNumericID = TESForm_GetFormByNumericID((int)(v1035));
-            v1049 = (__int64)BGSFootstep_RTTI_Type_Descriptor;
+            file = TESForm_GetFile(v1004, (int)(-1));
+            TESForm_AddCompileIndex((__int64)&v_lh0, file);
+            formByNumericID = TESForm_GetFormByNumericID((int)(v_lh0));
             v1050 = (__int64)TESForm_RTTI_Type_Descriptor;
-            v1051 = (unsigned int)0;
-            v1052 = formByNumericID;
-            v1057 = RTDynamicCast(v1052, (int)(v1051), v1050, v1049, 0);
+            v1057 = RTDynamicCast(formByNumericID, (int)(0), v1050, (__int64)BGSFootstep_RTTI_Type_Descriptor, 0);
             v1005 = v1057;
             if (v1057 == (__int64)0) goto LocalL;
         }
     }
-    v1066 = *(__int64*)((char*)(v1003));
+    initArray = *(__int64*)((char*)(self));
     v1067 = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     v1068 = (__int64)&lframe;
-    v1069 = (unsigned int)(*(int*)((char*)(v1066) + 8));
-    v1070 = v1066 + (__int64)16;
-    v1071 = (unsigned int)(8);
+    v1069 = (unsigned int)(*(int*)((char*)(initArray) + 8));
     *(__int64*)((char*)((__int64)&lframe)) = v1067;
-    *(__int64*)((char*)((__int64)&lframe) + 8) = v1066;
-    addUninitialized = BSTArrayBase_AddUninitialized(v1070, v1068, (int)(v1069), (int)(v1071));
+    *(__int64*)((char*)((__int64)&lframe) + 8) = initArray;
+    addUninitialized = BSTArrayBase_AddUninitialized(initArray + (__int64)16, v1068, (int)(v1069), (int)(8));
     if (addUninitialized != (unsigned int)(-1)) {
         v1085 = addUninitialized;
-        v1086 = *(__int64*)((char*)(v1066));
+        v1086 = *(__int64*)((char*)(initArray));
         t19 = v1085 << 3;
         v1087 = v1086 + t19;
         v1088 = (unsigned int)(1);
@@ -503,10 +484,6 @@ BGSFootstep* TESForm_DefaultFormIDResolver_BGSFootstep_operator_call(Context* co
 // @f4 0x1404ab3e0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSFootstepSet_115_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -528,10 +505,7 @@ ConcreteFormFactory<BGSFootstepSet, 115>* ConcreteFormFactory_BGSFootstepSet_115
 {
     object->ConcreteFormFactory<BGSFootstepSet, 115>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -541,10 +515,6 @@ ConcreteFormFactory<BGSFootstepSet, 115>* ConcreteFormFactory_BGSFootstepSet_115
 // @f4 0x1404ab450
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSFootstepSet_115_74_6_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -566,10 +536,7 @@ ConcreteFormFactory<BGSFootstepSet, 115>* ConcreteObjectFormFactory_BGSFootstepS
 {
     object->ConcreteFormFactory<BGSFootstepSet, 115>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -578,13 +545,7 @@ ConcreteFormFactory<BGSFootstepSet, 115>* ConcreteObjectFormFactory_BGSFootstepS
 
 // @f4 0x1404ab4c0
 namespace ns_BGSFootstepSet_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSFootstepSet_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSFootstepSet_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -592,9 +553,7 @@ void* BGSFootstepSet_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSFootstepSet_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -611,14 +570,9 @@ template void BSTArray<BGSFootstep*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1404ab5f0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSFootstepSet_115_Create {
-class MemoryManager;
 class BGSFootstepSet;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSFootstepSet* BGSFootstepSet_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -635,12 +589,9 @@ public:
 BGSFootstepSet* ConcreteFormFactory<BGSFootstepSet, static_cast<ENUM_FORM_ID>(115)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x98;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSFootstepSet_ctor(storage);
     }

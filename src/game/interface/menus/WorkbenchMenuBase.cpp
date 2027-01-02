@@ -35,6 +35,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "shared/BSTTuple.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
 
 // @f4 0x140be9ff0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_WorkbenchMenuBase_lambda_3917b636_operator_call {
@@ -113,17 +114,17 @@ struct WorkbenchMenuBase
     uint8_t pad8[0x8];
     void* m10; // +0x10
     uint8_t pad18[0x38];
-    unsigned char m50; // +0x50
+    unsigned char MenuName; // +0x50
     uint8_t pad51[0x8f];
     TESObjectREFR* spSharedContainerRef_m_pObject; // +0xe0
     Object9* spWorkbenchContainerRef_m_pObject; // +0xe8
-    unsigned char mf0; // +0xf0
+    unsigned char SharedContainersA; // +0xf0
     uint8_t padf1[0x1f];
-    unsigned char m110; // +0x110
+    unsigned char _3DModelManager; // +0x110
     uint8_t pad111[0x13f];
-    unsigned char m250; // +0x250
+    unsigned char OptimizedAutoBuildInv; // +0x250
     uint8_t pad251[0x7f];
-    unsigned char m2d0; // +0x2d0
+    unsigned char ModChoiceArray; // +0x2d0
     uint8_t pad2d1[0x22];
     unsigned char VATSWasEnabled; // +0x2f3
     uint8_t pad2f4[0x4];
@@ -141,9 +142,9 @@ struct WorkbenchMenuBase
 struct Object3
 {
     uint8_t pad0[0x18];
-    Object4* m18; // +0x18
+    Object4* pEffectList_m_pBase; // +0x18
     uint8_t pad20[0x190];
-    int m1b0; // +0x1b0
+    int ForceNoBokehDepthOfField; // +0x1b0
 };
 
 struct Object4
@@ -206,11 +207,9 @@ struct Object12
 
 
 extern Object3* ImageSpaceManager_pInstance;
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char WorkbenchMenuBase_vftable_SWFToCodeFunctionHandler[];
 extern unsigned char WorkbenchMenuBase_vftable_BSInputEventUser[];
 extern unsigned char TextureManagerDoDetachedDegrades;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char bMotionBlurActive;
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern void* BSTSingletonSDMBase_pinstanceS_ControlMap;
@@ -229,8 +228,6 @@ void* WorkbenchMenuBase_ShutdownMenu(WorkbenchMenuBase*);
 void* DeferredDeleter_Add_BSPointerHandle(void*);
 void* Inventory3DManager_dtor(void*);
 void* UIUtils_PlayMenuSound_char(const char*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -254,11 +251,7 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
         if (count0 == 0)
         {
             ExtraDataList_dtor(value2);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
+            MemoryManager::Instance().Deallocate(value2, false);
         }
         value6 = value2;
     }
@@ -266,16 +259,13 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
     ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_BASIC_MENU_NAV);
     ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_THUMB_NAV);
     ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents::ICI_VIRT_CONTROLLER);
-    void* result9 = HUDMode_QInspectMode();
-    SendHUDMessage_PopHudMode(result9);
-    void* value13 = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-    void* result11 = InterfaceStrings_QVignetteMenu();
-    UIMessageQueue_AddMessage(value13, result11, UIMT_HIDE);
-    void* result13 = BSFixedString_QString(&apThis->m50);
-    void* result14 = TESImageSpaceModifier_GetInspectIMod(result13);
+    SendHUDMessage_PopHudMode(HUDMode_QInspectMode());
+    void* uiMessageQueue = BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
+    UIMessageQueue_AddMessage(uiMessageQueue, InterfaceStrings_QVignetteMenu(), UIMT_HIDE);
+    void* result14 = TESImageSpaceModifier_GetInspectIMod(BSFixedString_QString(&apThis->MenuName));
     ImageSpaceModifierInstanceForm_Stop_TESImageSpaceModifier(result14);
-    ImageSpaceManager_pInstance->m18->m50->m8 = bMotionBlurActive;
-    --ImageSpaceManager_pInstance->m1b0;
+    ImageSpaceManager_pInstance->pEffectList_m_pBase->m50->m8 = bMotionBlurActive;
+    --ImageSpaceManager_pInstance->ForceNoBokehDepthOfField;
     if (apThis->VATSWasEnabled != 0)
     {
         VatsEffectControl_Enable(0, 0);
@@ -299,26 +289,22 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
     BSTArrayHeapAllocator_dtor(&apThis->QueuedCraftingComponentsA_pBuffer);
     if (apThis->spdbItem3DGeometry_m_pObject != 0)
     {
-        NiNode* value28 = apThis->spdbItem3DGeometry_m_pObject;
+        NiNode* oldSpdbItem3DGeometry = apThis->spdbItem3DGeometry_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spdbItem3DGeometry_m_pObject->m_uiRefCount) == 0)
         {
-            value28->DeleteThis();
+            oldSpdbItem3DGeometry->DeleteThis();
         }
     }
     void* value34 = apThis->spRecipeExtraDataList_pPtr;
     if (apThis->spRecipeExtraDataList_pPtr != 0)
     {
-        void* value30 = apThis->spRecipeExtraDataList_pPtr;
+        void* oldRecipeExtraDataList = apThis->spRecipeExtraDataList_pPtr;
         if (_InterlockedDecrement((long*)&apThis->spRecipeExtraDataList_pPtr->uiRefCount) == 0)
         {
-            ExtraDataList_dtor(value30);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value30, 0);
+            ExtraDataList_dtor(oldRecipeExtraDataList);
+            MemoryManager::Instance().Deallocate(oldRecipeExtraDataList, false);
         }
-        value34 = value30;
+        value34 = oldRecipeExtraDataList;
     }
     if (apThis->spWorkbenchRef_m_pObject != 0)
     {
@@ -329,10 +315,10 @@ void WorkbenchMenuBase_dtor(WorkbenchMenuBase* apThis)
             sub->DeleteThis();
         }
     }
-    BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_dtor(&apThis->m2d0);
-    BGSInventoryList_dtor(&apThis->m250);
-    Inventory3DManager_dtor(&apThis->m110);
-    BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor(&apThis->mf0);
+    BSTArray_WorkbenchMenuBase_ModChoiceData_BSTArrayHeapAllocator_dtor(&apThis->ModChoiceArray);
+    BGSInventoryList_dtor(&apThis->OptimizedAutoBuildInv);
+    Inventory3DManager_dtor(&apThis->_3DModelManager);
+    BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_dtor(&apThis->SharedContainersA);
     if (apThis->spWorkbenchContainerRef_m_pObject != 0)
     {
         NiRefObject* sub2 = (NiRefObject*)&apThis->spWorkbenchContainerRef_m_pObject->m20;
@@ -716,16 +702,13 @@ void BSTArray_CopyTo_BGSPerk(char*, char*);
 char* WorkbenchMenuBase_ModChoiceData_operator_assign(char* arg0, char* arCopy)
 {
     if (arg0 != arCopy) {
-        char* value1 = *reinterpret_cast<char**>(arCopy);
-        *reinterpret_cast<char**>(((arg0 + 0x10) - 0x10)) = value1;
-        char* value2 = *reinterpret_cast<char**>((arCopy + 0x8));
-        *reinterpret_cast<char**>(((arg0 + 0x10) - 0x8)) = value2;
+        *reinterpret_cast<char**>(((arg0 + 0x10) - 0x10)) = *reinterpret_cast<char**>(arCopy);
+        *reinterpret_cast<char**>(((arg0 + 0x10) - 0x8)) = *reinterpret_cast<char**>((arCopy + 0x8));
         uint8_t value3 = *((arCopy + 0x30));
         *(((arg0 + 0x10) + 0x20)) = value3;
         uint8_t value4 = *((arCopy + 0x31));
         *(((arg0 + 0x10) + 0x21)) = value4;
-        char* value5 = *reinterpret_cast<char**>((arCopy + 0x10));
-        BGSTypedFormValuePair_Copy((arg0 + 0x10), value5);
+        BGSTypedFormValuePair_Copy((arg0 + 0x10), *reinterpret_cast<char**>((arCopy + 0x10)));
         BSTArray_CopyTo_BGSPerk((arCopy + 0x18), (arg0 + 0x18));
     }
     return arg0;
@@ -1179,11 +1162,11 @@ bool WorkbenchMenuBase_GetWorkbenchHasInventory(const CookingMenu*)
 // @f4 0x140bec310  game/interface/menus/WorkbenchMenuBase.cpp:514
 uint64_t WorkbenchMenuBase_QCurrentModChoiceData(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x2e8);
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x2e0);
-    if (!(value1 >= value2)) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x2d0);
-        return ((static_cast<uint64_t>(value1) * 0x38) + value3);
+    const uint32_t modChoiceIndex = *reinterpret_cast<const uint32_t*>(self + 0x2e8);
+    const uint32_t modChoiceArraySize = *reinterpret_cast<const uint32_t*>(self + 0x2e0);
+    if (!(modChoiceIndex >= modChoiceArraySize)) {
+        const uint64_t modChoiceArrayBuffer = *reinterpret_cast<const uint64_t*>(self + 0x2d0);
+        return ((static_cast<uint64_t>(modChoiceIndex) * 0x38) + modChoiceArrayBuffer);
     }
     return static_cast<uint64_t>(0);
 }
@@ -1364,11 +1347,10 @@ void BGSInventoryList_AddItem_ExtraDataList(char*, char*, uint16_t, char*, uint1
 uint32_t WorkbenchMenuBase_lambda_7a9d09f8_operator_call(char* self, char* arItemPair)
 {
     char* value1 = *reinterpret_cast<char**>((self + 0x8));
-    uint16_t value2 = *reinterpret_cast<uint16_t*>((arItemPair + 0x8));
     char* value3 = *reinterpret_cast<char**>(arItemPair);
     char* value4 = *reinterpret_cast<char**>((value1 + 0x300));
     char* value5 = *reinterpret_cast<char**>(self);
-    BGSInventoryList_AddItem_ExtraDataList(value5, value3, value2, value4, 0);
+    BGSInventoryList_AddItem_ExtraDataList(value5, value3, *reinterpret_cast<uint16_t*>((arItemPair + 0x8)), value4, 0);
     return BSContainer::Continue;
 }
 }   // namespace ns_WorkbenchMenuBase_lambda_7a9d09f8_operator_call

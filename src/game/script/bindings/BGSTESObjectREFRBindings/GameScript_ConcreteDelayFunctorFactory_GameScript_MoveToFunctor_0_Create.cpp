@@ -2,7 +2,7 @@
 // code uses.
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 
@@ -10,10 +10,6 @@
 
 // src: PDB 1.10.155 (the game's global new over the memory manager, its parameter), after the game's own copy
 // (0x1400030d0)
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 // src: PDB 1.10.155 (member, the constructor, IncRef and DecRef); the count changed atomically
 struct BSIntrusiveRefCounted

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <xmmintrin.h>
 #include "TESObjectREFR.h"
@@ -27,6 +27,7 @@
 #include "types/BSFixedStringCS.h"
 #include "enums/BSContainer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1405583c0  bsmain/Setting.h:704
 struct MaskResponder14b5 {
@@ -272,15 +273,6 @@ public:
     uint8_t pad18[0x20 - 0x18];
 };
 
-
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    uint8_t pad08[0x10 - 0x08];
-};
 
 class TESFullName
 {
@@ -914,8 +906,8 @@ void TESShout::Rumble(VariationID aeVariation)
         break;
     }
 
-    fbigMotorFrequency = (fbigMotorFrequency > 1.0f) ? 1.0f : ((0.0f <= fbigMotorFrequency) ? fbigMotorFrequency : 0.0f);
-    fsmallMotorFrequency = (fsmallMotorFrequency > 1.0f) ? 1.0f : ((0.0f <= fsmallMotorFrequency) ? fsmallMotorFrequency : 0.0f);
+    BSClamp(fbigMotorFrequency, 0.0f, 1.0f);
+    BSClamp(fsmallMotorFrequency, 0.0f, 1.0f);
 
     if (fbigMotorFrequency > 0.0f && fbigMotorDuration > 0.0f)
         Rumble::AddDiscreteRumble(Rumble::BIG_MOTOR, fbigMotorFrequency, fbigMotorDuration);
@@ -1231,11 +1223,6 @@ ConcreteFormFactory<TESShout, 123>::ConcreteFormFactory(const char* name)
 
 // @f4 0x140559560
 namespace ns_ConcreteFormFactory_TESShout_123_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for TESShout (form type 0x7b).
 struct TESShoutFormFactory {
     const void* vtable;
@@ -1252,9 +1239,7 @@ TESShoutFormFactory* TESShoutFormFactory_DeletingDestructor(TESShoutFormFactory*
     IFormFactory_UnregisterFormFactory(0x7b);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        operator delete(factory);
     }
     return factory;
 }
@@ -1262,11 +1247,6 @@ TESShoutFormFactory* TESShoutFormFactory_DeletingDestructor(TESShoutFormFactory*
 
 // @f4 0x1405595d0
 namespace ns_ConcreteObjectFormFactory_TESShout_123_79_9_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for TESShout (form type 0x7b).
 struct TESShoutFormFactory {
     const void* vtable;
@@ -1283,9 +1263,7 @@ TESShoutFormFactory* ConcreteObjectFormFactory_TESShout_ScalarDeletingDestructor
     IFormFactory_UnregisterFormFactory(0x7b);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        operator delete(factory);
     }
     return factory;
 }
@@ -1293,12 +1271,6 @@ TESShoutFormFactory* ConcreteObjectFormFactory_TESShout_ScalarDeletingDestructor
 
 // @f4 0x140559640
 namespace ns_TESShout_scalar_deleting_dtor {
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" int MemoryManager_Instance_uiinitFence;
-
-// Prepares the memory manager before its first use.  Original: TESShout::scalar deleting destructor. src: reasoned name
-extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
-
 // The vtables the shout's subobjects point at.  src: RTTI
 extern "C" char TESShout_vftable_TESForm[];  // ??_7TESShout@@6B@
 extern "C" char TESShout_vftable_TESFullName[];  // ??_7TESShout@@6BTESFullName@@@
@@ -1346,9 +1318,7 @@ void* TESShout_scalar_deleting_dtor(TESShout* self, unsigned int flags)
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(self, false);
+        operator delete(self);
     }
 
     return self;
@@ -1357,27 +1327,6 @@ void* TESShout_scalar_deleting_dtor(TESShout* self, unsigned int flags)
 
 // @f4 0x1405596f0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESShout_123_Create {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
-
 // TESShout: a form class (0xB0 bytes).
 class TESShout {
 public:
@@ -1395,7 +1344,7 @@ public:
 // Allocates and constructs a new TESShout.
 TESForm* TESShoutFormFactory::Create()
 {
-    void* memory = GetMemoryManager().MemoryManager_Allocate(0xB0, 0, false);  // sizeof(TESShout)
+    void* memory = operator new(0xB0);  // sizeof(TESShout)
     if (memory) {
         return static_cast<TESShout*>(memory)->TESShout_ctor();
     }
@@ -1493,14 +1442,14 @@ struct TESWordOfPower
 {
     uint8_t pad0[0x30];
     void* Translation; // +0x30
-    void GetTranslation();
+    const char* GetTranslation();
 };
 
-void BGSLocalizedString_QString(void*);
+const char* BGSLocalizedString_QString(void*);
 
-void TESWordOfPower::GetTranslation()
+const char* TESWordOfPower::GetTranslation()
 {
-    BGSLocalizedString_QString(&Translation);
+    return BGSLocalizedString_QString(&Translation);
 }
 }   // namespace ns_TESWordOfPower_GetTranslation
 

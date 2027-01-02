@@ -1,4 +1,7 @@
 // Functions of game/ai/Actor_Interaction in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -22,6 +25,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSTSmartPointer_RefrInteraction.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x140e0ea00  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_Actor_Interaction_lambda_3917b636_operator_call {
@@ -338,7 +343,7 @@ struct RefrInteraction
     virtual ~RefrInteraction();
     virtual void QueuedSync() throw();
     virtual void GetTargetActorHandle() throw();
-    virtual int GetType() const throw();
+    virtual int QInteractMethod() const throw();
     volatile long uiRefCount;
 
 };
@@ -393,7 +398,7 @@ Actor* Actor::Actor_GetControllingActor_Actor_Interaction() throw()
 {
     NiPointer spmount;
     BSTSmartPointer spinteraction;
-    if (TESObjectREFR_GetInteraction(this, spinteraction) && spinteraction && spinteraction->GetType() != 1)
+    if (TESObjectREFR_GetInteraction(this, spinteraction) && spinteraction && spinteraction->QInteractMethod() != 1)
         RefrInteraction_GetTargetAsActor(spinteraction.pPtr, spmount);
     return spmount ? spmount : this;
 }
@@ -504,7 +509,7 @@ extern BSSpinLock ExtraInteraction_Lock;
 
 struct TESObjectREFR {
     virtual void Dummy0();
-    virtual bool Query(void* key, uint32_t flags);      // slot 1
+    virtual bool HasKeyword(void* key, uint32_t flags);      // slot 1
 };
 
 struct Node {
@@ -532,7 +537,7 @@ bool Actor::Actor_IsSeatOccupied(void* apSeatKeyword) {
     bool boccupied = false;
     if (apSeatKeyword) {
         void* key = InteractionUtils_GetPassengerMountKeyword(this);
-        if (provider.Query(key, 0)) {
+        if (provider.HasKeyword(key, 0)) {
             Capture capture = { &apSeatKeyword, &boccupied };
             Node* node = PassengerInteraction_GetInteractionExtra(this);
             if (node) {
@@ -893,26 +898,14 @@ void __fastcall ForEachPassengerInteraction(const void* arMount, const void* arF
 }
 
 // @f4 0x140e105b0  bssystem/BSTSmartPointer.h:175
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* pPtr;
-
-    RefPtr* BSTSmartPointer_operator_assign_Actor_Interaction(RefObject* other);
+struct RefrInteraction : public BSIntrusiveRefCounted
+{
+    virtual ~RefrInteraction();
 };
 
-// Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_Actor_Interaction(RefObject* other)
-{
-    RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+template const BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<RefrInteraction, BSTSmartPointerIntrusiveRefCount>::operator=(RefrInteraction*);
+
 
 // @f4 0x140e105f0  game/ai/camera/PlayerCamera.h:105
 extern "C" void* PlayerCamera_PopState(void* param);

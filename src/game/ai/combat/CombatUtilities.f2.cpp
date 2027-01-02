@@ -57,6 +57,7 @@
 #include "types/TESObjectCELL.h"
 #include "enums/BSContainer.h"
 #include "enums/WEAPON_TYPE.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1410aebd0  game/ai/combat/CombatUtilities.cpp:864
 namespace ns_CombatUtilities_GetAngleToTarget {
@@ -275,19 +276,19 @@ NiPoint3 CombatUtilities::GetProjectedPointForTarget(NiPoint3 aStartLocation, Ni
     }
     return kResult;
   }
-  float fAngle = 0.0f;
+  float fangleX = 0.0f;
   for (int i = 0; i < inumIterations; ++i) {
     NiPoint3 projectedVector = kResult - aStartLocation;
     float fDeltaXY = projectedVector.XYLength();
     float fDeltaZ = projectedVector.z;
     if (fDeltaZ > 8192.0f || fDeltaXY < 1.0f || fDeltaXY > 8192.0f)
       break;
-    fAngle = CombatUtilities_FindAngleOfProjectile(fDeltaXY, fDeltaZ, afProjectileSpeed, afProjectileGravity, abHighArc);
-    float fTime = fDeltaXY / (cosf(fAngle) * afProjectileSpeed);
+    fangleX = CombatUtilities_FindAngleOfProjectile(fDeltaXY, fDeltaZ, afProjectileSpeed, afProjectileGravity, abHighArc);
+    float fTime = fDeltaXY / (cosf(fangleX) * afProjectileSpeed);
     kResult = aTargetLocation + aTargetVelocity * fTime;
   }
   float fDeltaXY = (kResult - aStartLocation).XYLength();
-  kResult.z = aStartLocation.z + fDeltaXY * tanf(fAngle);
+  kResult.z = aStartLocation.z + fDeltaXY * tanf(fangleX);
   return kResult;
 }
 }   // namespace ns_CombatUtilities_GetProjectedPointForTarget
@@ -311,13 +312,13 @@ float CombatUtilities_FindAngleOfProjectile(float afDeltaXY, float afDeltaZ, flo
     {
         float root = sqrtf(frootInterior);
         float inv = 1.0f / gx;
-        float lowSlope = (fspeedSquared - root) * inv;
+        float froot1 = (fspeedSquared - root) * inv;
         float froot2 = (root + fspeedSquared) * inv;
         float fchosenRoot;
         if (abLargeRoot)
-            fchosenRoot = lowSlope > froot2 ? lowSlope : froot2;
+            fchosenRoot = froot1 > froot2 ? froot1 : froot2;
         else
-            fchosenRoot = lowSlope < froot2 ? lowSlope : froot2;
+            fchosenRoot = froot1 < froot2 ? froot1 : froot2;
         return atanf(fchosenRoot);
     }
     return DEG_45_CombatUtilities;
@@ -1028,14 +1029,14 @@ static __forceinline float AngleDifference(float afDifference) {
 bool CombatUtilities::IsTargetWithinFiringArc(Actor* apAttacker, const NiPoint3& arReleaseLocation, const NiPoint3& arTargetLocation, float afArcAngle, float afLookingAngle) {
     NiPoint3 rot = GetAngleToProjectedPoint(arReleaseLocation, arTargetLocation);
     if (afArcAngle < TWOPI_CombatUtilities) {
-        float heading = apAttacker->GetAimHeading();
-        if (AngleDifference(NormalizeAngle(rot.z) - heading) > afArcAngle * 0.5f) {
+        float fheading = apAttacker->GetAimHeading();
+        if (AngleDifference(NormalizeAngle(rot.z) - fheading) > afArcAngle * 0.5f) {
             return false;
         }
     }
     if (afLookingAngle < TWOPI_CombatUtilities) {
-        float looking = apAttacker->GetAimLooking();
-        if (AngleDifference(NormalizeAngle(rot.x) - looking) > afLookingAngle * 0.5f) {
+        float flooking = apAttacker->GetAimLooking();
+        if (AngleDifference(NormalizeAngle(rot.x) - flooking) > afLookingAngle * 0.5f) {
             return false;
         }
     }
@@ -2377,7 +2378,7 @@ void CombatUtilities::CalculateItemRanges(Actor *apAttacker,
     }
   }
   float limit = arRange.fMaxRange - fCombatRangeSize_uValue_str;
-  limit = limit > 0.f ? limit : 0.f;
+  limit = BSMAX(limit, 0.f);
   arRange.fMinRange = arRange.fMinRange < limit ? arRange.fMinRange : limit;
 }
 }   // namespace ns_CombatUtilities_CalculateItemRanges
@@ -2387,12 +2388,7 @@ namespace ns_CombatUtilities_CalculateItemAccurateRange {
 extern "C" void CombatUtilities_CalculateItemRanges(void* self, void* a, void* out);
 extern "C" float CombatAIFormulas_CalcRangedGunAccurateRange(void* self, void* a, void* b);
 
-struct Actor {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-    uint8_t unk1b[0x2cf - 0x1b];
-    uint8_t unk2cf;
-};
+class Actor;
 
 extern "C" float CombatUtilities_CalculateItemAccurateRange(Actor* arAttacker, void* apTarget, void** b)
 {
@@ -2420,13 +2416,13 @@ done:
 
 // @f4 0x1410b8640  game/ai/combat/CombatUtilities.cpp:3357
 namespace ns_CombatUtilities_CalculateMovementAngle {
-struct NiPoint2 {
+struct NiPoint3 {
     float x;
     float y;
 
-    NiPoint2(float x, float y) : x(x), y(y) {}
-    NiPoint2 operator-(const NiPoint2& other) const { return NiPoint2(x - other.x, y - other.y); }
-    float Dot(const NiPoint2& other) const { return x * other.x + y * other.y; }
+    NiPoint3(float x, float y) : x(x), y(y) {}
+    NiPoint3 operator-(const NiPoint3& other) const { return NiPoint3(x - other.x, y - other.y); }
+    float Dot(const NiPoint3& other) const { return x * other.x + y * other.y; }
     float Length() const { return sqrtf(x * x + y * y); }
     void Unitize()
     {
@@ -2443,10 +2439,10 @@ struct NiPoint2 {
 };
 
 // src: reasoned name (angle at origin between the directions to the two points, in radians)
-float AngleBetween2D(const NiPoint2& arLocation, const NiPoint2& arDestination, const NiPoint2& arReferenceLocation)
+float AngleBetween2D(const NiPoint3& arLocation, const NiPoint3& arDestination, const NiPoint3& arReferenceLocation)
 {
-    NiPoint2 referenceVec = arReferenceLocation - arLocation;
-    NiPoint2 directionVec = arDestination - arLocation;
+    NiPoint3 referenceVec = arReferenceLocation - arLocation;
+    NiPoint3 directionVec = arDestination - arLocation;
     directionVec.Unitize();
     referenceVec.Unitize();
     float cosine = directionVec.Dot(referenceVec);
@@ -2470,10 +2466,9 @@ extern "C" {
 
 extern "C" bool CombatUtilities_CheckMovementAngle(float afMovementAngle, float afMaxAngle)
 {
-    float v0 = afMovementAngle;
-    if (v0 <= DEG_90_CombatUtilities)
+    if (afMovementAngle <= DEG_90_CombatUtilities)
     {
-        if (afMaxAngle > v0)
+        if (afMaxAngle > afMovementAngle)
         {
             return true;
         }
@@ -2486,7 +2481,7 @@ extern "C" bool CombatUtilities_CheckMovementAngle(float afMovementAngle, float 
     {
         float pi = 3.1415927f;
         float diff = pi - afMaxAngle;
-        if (v0 > diff)
+        if (afMovementAngle > diff)
         {
             return true;
         }
@@ -2530,10 +2525,7 @@ void CombatUtilities_GetAimAnglesFromVector(const NiPoint3& arVector, float& arf
     }
     arfVerticalAngle = -fPitch;
 
-    if (arfHorizontalAngle > 3.14159265f)
-        arfHorizontalAngle = fmodf(arfHorizontalAngle - -3.1415927f, 6.2831855f) - 3.14159265f;
-    else if (arfHorizontalAngle < -3.1415927f)
-        arfHorizontalAngle = fmodf(arfHorizontalAngle - -3.1415927f, 6.2831855f) + 3.14159265f;
+    BSWrap(arfHorizontalAngle, -3.1415927f, 3.14159265f);
 }
 }   // namespace ns_CombatUtilities_GetAimAnglesFromVector
 
@@ -2975,8 +2967,8 @@ typedef uint64_t code_t(...);
 struct LambdaClosure
 {
     uint64_t field0; // +0x0
-    uint64_t field8; // +0x8
-    uint64_t field10; // +0x10
+    uint64_t arRangeFunctor; // +0x8
+    uint64_t frange; // +0x10
 
     uint64_t CombatUtilities_lambda_dc037346_operator_call(uint64_t apArg2);
 };
@@ -2989,15 +2981,15 @@ uint64_t LambdaClosure::CombatUtilities_lambda_dc037346_operator_call(uint64_t a
     LambdaClosure& self = *this;
     char enabled = (char)CombatUtilities_IsOffensiveItem(arEquippedItem);
     if (enabled != 0) {
-        uint64_t* __restrict actorPtr = ((uint64_t**)self.field8)[0];
+        uint64_t* __restrict actorPtr = ((uint64_t**)self.arRangeFunctor)[0];
         __declspec(align(8)) uint64_t rangeBits = 0;
         CombatUtilities_CalculateItemRanges(*(0 + actorPtr), arEquippedItem, (CombatRange*)&rangeBits, 0);
-        float value = *(float*)self.field10;
+        float value = *(float*)self.frange;
         float limit = *(float*)((uint8_t*)&rangeBits + 4);
         if (value <= limit) {
             value = limit;
         }
-        *(float*)self.field10 = value;
+        *(float*)self.frange = value;
     }
     return BSContainer::Continue;
 }

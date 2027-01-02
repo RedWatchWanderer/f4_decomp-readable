@@ -12,7 +12,7 @@
 #include "shared/PapyrusVariable.h"
 #include "shared/ScriptObjectRef.h"
 #include "shared/Sink.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
@@ -154,8 +154,7 @@ void GameScript_mem_Keyword_SendStoryEvent(IVirtualMachine* apVM, int auiStackID
     {
         unsigned char scriptEvent[12];
         BGSScriptEvent_ctor(scriptEvent, arg3, arg4, apArg5, apArg6, apArg7, arg5);
-        void* result2 = BSTSingletonImplicit_BGSStoryEventManager_QInstance();
-        BGSStoryEventManager_AddEvent(result2, BGSScriptEvent_uiIndex, scriptEvent);
+        BGSStoryEventManager_AddEvent(BSTSingletonImplicit_BGSStoryEventManager_QInstance(), BGSScriptEvent_uiIndex, scriptEvent);
         return;
     }
     else
@@ -333,10 +332,6 @@ BGSKeywordLatentNativeFunction5::BGSKeywordLatentNativeFunction5(const char* asN
 
 // @f4 0x1413a8d80
 namespace ns_BSScript_NativeFunction5_scalar_deleting_dtor_BGSKeyword_BGSLocation_TESObjectREFR {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction5_scalar_deleting_dtor_BGSKeyword_BGSLocation_TESObjectREFR(void* apArg1, int apArg2)
@@ -344,11 +339,7 @@ void* BSScript_NativeFunction5_scalar_deleting_dtor_BGSKeyword_BGSLocation_TESOb
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -356,12 +347,6 @@ void* BSScript_NativeFunction5_scalar_deleting_dtor_BGSKeyword_BGSLocation_TESOb
 
 // @f4 0x1413a8de0
 namespace ns_BSScript_NativeFunction5_scalar_deleting_dtor_BGSKeyword_bool_BGSLocation {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct ManagedObject
 {
     void BSScript_NF_util_NativeFunctionBase_dtor();
@@ -372,19 +357,13 @@ ManagedObject* BSScript_NativeFunction5_scalar_deleting_dtor_BGSKeyword_bool_BGS
     object->BSScript_NF_util_NativeFunctionBase_dtor();
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
 }   // namespace ns_BSScript_NativeFunction5_scalar_deleting_dtor_BGSKeyword_bool_BGSLocation
 
 // @f4 0x1413a8e40
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeLatentFunction5_scalar_deleting_dtor_BGSKeyword(void* apArg1, int apArg2)
@@ -392,11 +371,7 @@ void* BSScript_NativeLatentFunction5_scalar_deleting_dtor_BGSKeyword(void* apArg
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

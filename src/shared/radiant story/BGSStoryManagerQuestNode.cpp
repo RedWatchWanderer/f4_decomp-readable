@@ -31,6 +31,7 @@
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "NewOverloads.h"
 
 // @f4 0x1407f4ec0  shared/radiant story/BGSStoryManagerQuestNode.cpp:51
 namespace ns_BGSStoryManagerQuestNode_RemoveChild {
@@ -242,47 +243,54 @@ public:
     template <class Functor>
     bool SetAt(Entry* apEntries, uint32_t auiHash, const Key& arKey, const Value& arValue, Functor& arFunctor)
     {
-        if (!apEntries)
-            return false;
-        Entry* entry = &apEntries[auiHash & (this->m_capacity - 1)];
-        if (!entry->next) {
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
-            --this->m_freeCount;
-            return true;
-        }
-        Entry* iter = entry;
-        do {
-            if (iter->key == arKey) {
-                iter->value = arValue;
-                return true;
+        bool result = false;
+        if (apEntries) {
+            Entry* head = &apEntries[auiHash & (this->m_capacity - 1)];
+            if (!head->next) {
+                Entry* const next = this->m_sentinel;
+                head->key = arKey;
+                head->value = arValue;
+                head->next = next;
+                --this->m_freeCount;
+                result = true;
+            } else {
+                Entry* entry = head;
+                do {
+                    if (entry->key == arKey) {
+                        entry->value = arValue;
+                        result = true;
+                    } else {
+                        entry = entry->next;
+                    }
+                } while (!result && entry != this->m_sentinel);
+                if (!result) {
+                    entry = GetNewEntry(apEntries);
+                    if (entry) {
+                        Entry* home = &apEntries[this->CalcHash(head->key) & (this->m_capacity - 1)];
+                        if (head == home) {
+                            // the slot holds the head of this key's own chain: the new entry becomes its second
+                            Entry* const next = head->next;
+                            entry->key = arKey;
+                            entry->value = arValue;
+                            entry->next = next;
+                            head->next = entry;
+                        } else {
+                            // the slot holds an entry of another chain: that one moves to the free slot
+                            while (home->next != head)
+                                home = home->next;
+                            memcpy_s(entry, sizeof(Entry), head, sizeof(Entry));
+                            home->next = entry;
+                            Entry* const next = this->m_sentinel;
+                            head->key = arKey;
+                            head->value = arValue;
+                            head->next = next;
+                        }
+                        result = true;
+                    }
+                }
             }
-            iter = iter->next;
-        } while (iter != this->m_sentinel);
-        Entry* free = GetNewEntry(apEntries);
-        if (!free)
-            return false;
-        Entry* home = &apEntries[this->CalcHash(entry->key) & (this->m_capacity - 1)];
-        if (entry == home) {
-            Entry* next = entry->next;
-            free->key = arKey;
-            free->value = arValue;
-            free->next = next;
-            entry->next = free;
-        } else {
-            Entry* prev = home;
-            while (prev->next != entry)
-                prev = prev->next;
-            memcpy_s(free, sizeof(Entry), entry, sizeof(Entry));
-            prev->next = free;
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
         }
-        return true;
+        return result;
     }
 };
 
@@ -1283,6 +1291,14 @@ void BGSStoryManagerQuestNode_AcceptVisitor_Object::BGSStoryManagerQuestNode_Acc
 
 // @f4 0x1407f5fa0  shared/radiant story/BGSStoryManagerQuestNode.cpp:461
 namespace ns_BGSStoryManagerQuestNode_GetQuestsStarted {
+struct BGSStoryTeller
+{
+    char pad0[0x50];
+    unsigned int QueuedStartQuestsA_iSize; // +0x50
+    char pad54[0x2C];
+    unsigned int QueuedStopQuestsA_iSize; // +0x80
+};
+
 extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 int BGSStoryManagerQuestNode_GetQuestsStarted(int64_t self)
@@ -1307,7 +1323,7 @@ int BGSStoryManagerQuestNode_GetQuestsStarted(int64_t self)
 finish:
         value2 = 0xffffffff;
         index2 = 0;
-        if (*(uint32_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x50) != 0) {
+        if (reinterpret_cast<BGSStoryTeller*>(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller)->QueuedStartQuestsA_iSize != 0) {
           index3 = 0;
           do {
             if (value2 != 0xffffffff) goto done;
@@ -1321,7 +1337,7 @@ finish:
         }
         value2 = 0xffffffff;
         index2 = 0;
-        if (*(uint32_t *)(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller + 0x80) != 0) {
+        if (reinterpret_cast<BGSStoryTeller*>(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller)->QueuedStopQuestsA_iSize != 0) {
           index3 = 0;
           do {
             if (value2 != 0xffffffff) goto done;
@@ -1862,18 +1878,8 @@ void BGSStoryManagerQuestNode_dtor(BGSStoryManagerQuestNode* apThis)
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESQuest_BSTScatterTableDefaultKVStorage {
 struct BSTScatterTableEntry_TESQuest_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_TESQuest_ptr_unsigned_int* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TESQuest_BSTScatterTableDefaultKVStorage(BSTScatterTableEntry_TESQuest_ptr_unsigned_int* self, uint32_t flags) {
@@ -1887,11 +1893,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TESQuest_BSTScatterTableDefaultK
 
 // @f4 0x1407f7570
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESQuest_float {
-extern uint32_t MemoryManager_Instance_uiinitFence;   // pool init state
-extern uint8_t MemoryManager_Instance_cbuffer[];  // pool
-void MemoryManager_UpdateInitState(void* pool, uint32_t* initState);
-void MemoryManager_Deallocate(void* pool, void* block, uint32_t flags);
-
 struct BSTScatterTableEntry_TESQuest_ptr_float {
     ~BSTScatterTableEntry_TESQuest_ptr_float() { pNext = 0; }
 
@@ -1905,9 +1906,7 @@ BSTScatterTableEntry_TESQuest_ptr_float* BSTScatterTableEntry_scalar_deleting_dt
 {
     holder->~BSTScatterTableEntry_TESQuest_ptr_float();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, holder, 0);
+        operator delete(holder);
     }
     return holder;
 }
@@ -1916,15 +1915,9 @@ BSTScatterTableEntry_TESQuest_ptr_float* BSTScatterTableEntry_scalar_deleting_dt
 // @f4 0x1407f75c0
 namespace ns_ConcreteFormFactory_BGSStoryManagerQuestNode_117_scalar_deleting_dtor {
 class BGSStoryManagerQuestNode;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 void IFormFactory_dtor(void* factory);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 template<class Form, uint8_t FormType>
 class ConcreteFormFactory
@@ -1948,11 +1941,7 @@ StoryManagerQuestNodeFactory* StoryManagerQuestNodeFactory::ConcreteFormFactory_
     ConcreteFormFactory<BGSStoryManagerQuestNode, 0x75>::~ConcreteFormFactory();
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1960,13 +1949,7 @@ StoryManagerQuestNodeFactory* StoryManagerQuestNodeFactory::ConcreteFormFactory_
 
 // @f4 0x1407f7630
 namespace ns_BGSStoryManagerQuestNode_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSStoryManagerQuestNode_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSStoryManagerQuestNode_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1974,9 +1957,7 @@ void* BGSStoryManagerQuestNode_scalar_deleting_dtor(void* object, uint32_t flags
     BGSStoryManagerQuestNode_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1996,27 +1977,6 @@ template void BSTArray<TESQuest*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1407f7900  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSStoryManagerQuestNode_117_Create {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
-
 // BGSStoryManagerQuestNode: a form class (0xE0 bytes).
 class BGSStoryManagerQuestNode {
 public:
@@ -2034,7 +1994,7 @@ public:
 // Allocates and constructs a new BGSStoryManagerQuestNode.
 TESForm* BGSStoryManagerQuestNodeFormFactory::Create()
 {
-    void* memory = GetMemoryManager().MemoryManager_Allocate(0xE0, 0, false);  // sizeof(BGSStoryManagerQuestNode)
+    void* memory = operator new(0xE0);  // sizeof(BGSStoryManagerQuestNode)
     if (memory) {
         return static_cast<BGSStoryManagerQuestNode*>(memory)->BGSStoryManagerQuestNode_ctor();
     }
@@ -2043,11 +2003,6 @@ TESForm* BGSStoryManagerQuestNodeFormFactory::Create()
 }   // namespace ns_ConcreteFormFactory_BGSStoryManagerQuestNode_117_Create
 
 // @f4 0x1407f7950  bscore/BSTScatterTable.h:1666
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 class TESQuest;
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESQuest*, unsigned int, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<TESQuest*, unsigned int, BSTScatterTableDefaultKVStorage>*) const;
 

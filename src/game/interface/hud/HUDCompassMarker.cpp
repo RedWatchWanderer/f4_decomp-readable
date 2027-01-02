@@ -6,7 +6,7 @@
 #include "BSTEventSink.h"
 #include "Scaleform_GFx_Value.h"
 #include <memory>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <stdarg.h>
 #include <stdio.h>
@@ -589,11 +589,6 @@ template void InstantiateVtable<HUDCompassMarkerBase>();
 
 // @f4 0x140a22360
 namespace ns_HUDCompassDirectionMarker_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (HUDCompassDirectionMarker), seen only as the member destroyed at +0xb8.
 struct HUDCompassDirectionMarker {
     char unk000[0xb8];
@@ -610,10 +605,7 @@ void* HUDCompassDirectionMarker_scalar_deleting_dtor(HUDCompassDirectionMarker* 
     BSGFxDisplayObject_dtor(object->member);
     BSGFxShaderFXTarget_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -646,10 +638,6 @@ struct Object3
     virtual void* vf0(int);
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedStringCS_dtor(void*);
 void* BSGFxShaderFXTarget_dtor(void*);
 
@@ -668,11 +656,7 @@ void* HUDCompassMarker_scalar_deleting_dtor(HUDCompassMarker* apArg1, int apArg2
     BSGFxShaderFXTarget_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -680,10 +664,6 @@ void* HUDCompassMarker_scalar_deleting_dtor(HUDCompassMarker* apArg1, int apArg2
 
 // @f4 0x140a22470
 namespace ns_HUDCompassMarkerBase_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSGFxShaderFXTarget_dtor(void*, int);
 
 void* HUDCompassMarkerBase_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -691,11 +671,7 @@ void* HUDCompassMarkerBase_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSGFxShaderFXTarget_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

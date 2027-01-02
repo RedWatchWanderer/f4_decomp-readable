@@ -23,6 +23,7 @@
 #include "types/NiControllerSequence.h"
 #include "BSFixedString.h"
 #include "BSTScatterTable.h"
+#include "NewOverloads.h"
 
 // @f4 0x14080ae50  shared/animation/BGSGamebryoSequenceGeneratorHolderSingleton.cpp:28
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_ctor {
@@ -319,7 +320,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_bbf62e76(TraversalNode* apAVObjec
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
+            TraversalChildren* group = apAVObject->IsNode();
             if (group) {
                 unsigned int count = group->childCount;
                 for (; index < count && result != 1; ++index) {
@@ -457,10 +458,6 @@ void hkbEventProperty_dtor(hkbEventProperty* holder)
 namespace ns_BGSGamebryoSequenceGeneratorHolderSingleton_scalar_deleting_dtor {
 extern "C" void* IGamebryoSequenceGeneratorHolderSingleton_vftable;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 
 struct IGamebryoSequenceGeneratorHolderSingleton {
     void* vtable;
@@ -471,10 +468,7 @@ extern "C" IGamebryoSequenceGeneratorHolderSingleton* BGSGamebryoSequenceGenerat
     self->vtable = &IGamebryoSequenceGeneratorHolderSingleton_vftable;
     BSTSingletonSDMBase_pinstanceS_BGSGamebryoSequenceGeneratorHolderSingleton = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -482,13 +476,7 @@ extern "C" IGamebryoSequenceGeneratorHolderSingleton* BGSGamebryoSequenceGenerat
 
 // @f4 0x14080baa0
 namespace ns_IGamebryoSequenceGeneratorHolderSingleton_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IGamebryoSequenceGeneratorHolderSingleton_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* IGamebryoSequenceGeneratorHolderSingleton_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -497,12 +485,7 @@ void* IGamebryoSequenceGeneratorHolderSingleton_scalar_deleting_dtor(Polymorphic
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;

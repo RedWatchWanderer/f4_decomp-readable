@@ -292,6 +292,12 @@ void hkbAttachmentModifier::setAttachmentSetup(hkbAttachmentSetup* setup)
 
 // @f4 0x141ecb230  Havok/behavior/behavior/modifier/attachment/hkbAttachmentModifier.cpp:168
 namespace ns_hkbAttachmentModifier_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbAttachmentModifier_ctor(uint64_t, uint64_t);
@@ -299,7 +305,7 @@ extern void hkbAttachmentModifier_ctor(uint64_t, uint64_t);
 void hkbAttachmentModifier_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0xd0);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0xd0);
   if (value1 == 0) {
     return;
   }
@@ -622,13 +628,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -651,13 +650,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

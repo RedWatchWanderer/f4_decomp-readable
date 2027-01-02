@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/CreatorObject.h"
 #include "shared/DispatchObject.h"
 #include "shared/FactoryBase.h"
@@ -18,6 +18,7 @@
 #include "shared/BSTDerivedCreator.h"
 #include "fields/MovementTweenerAgentFixedDelta.h"
 #include "IMovementState.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1424f7ec0  bspathfinding/MovementTweenerAgentFixedDelta.cpp:53
 namespace ns_IMovementSetCorrectionData_dtor {
@@ -56,34 +57,35 @@ extern void MovementTweenerAgent_ctor(void);
 
 uint64_t * MovementTweenerAgentFixedDelta_ctor(uint64_t *self)
 {
+  fields::MovementTweenerAgentFixedDelta* pThis = reinterpret_cast<fields::MovementTweenerAgentFixedDelta*>(self);
   MovementTweenerAgent_ctor();
   *self = reinterpret_cast<uint64_t>(MovementTweenerAgentFixedDelta_vftable_MovementAgent);
   self[3] = reinterpret_cast<uint64_t>(MovementTweenerAgentFixedDelta_vftable_IMovementTweenerAgent);
   self[4] = reinterpret_cast<uint64_t>(MovementTweenerAgentFixedDelta_vftable_IMovementSetCorrectionData);
   self[5] = reinterpret_cast<uint64_t>(MovementTweenerAgentFixedDelta_vftable_IMovementQueryTweenerState);
   self[6] = 0;
-  *(float *)(self + 7) = NiPoint3_ZERO;
+  pThis->NormalizedTranslation_x = NiPoint3_ZERO;
   ((fields::MovementTweenerAgentFixedDelta *)self)->NormalizedTranslation_y = NiPoint3_ZERO_y;
-  *(float *)(self + 8) = NiPoint3_ZERO_z;
+  pThis->NormalizedTranslation_z = NiPoint3_ZERO_z;
   ((fields::MovementTweenerAgentFixedDelta *)self)->StartVelocity_x = NiPoint3_ZERO;
-  *(float *)(self + 9) = NiPoint3_ZERO_y;
+  pThis->StartVelocity_y = NiPoint3_ZERO_y;
   ((fields::MovementTweenerAgentFixedDelta *)self)->StartVelocity_z = NiPoint3_ZERO_z;
-  *(float *)(self + 10) = NiPoint3_ZERO;
+  pThis->EndVelocity_x = NiPoint3_ZERO;
   ((fields::MovementTweenerAgentFixedDelta *)self)->EndVelocity_y = NiPoint3_ZERO_y;
-  *(float *)(self + 0xb) = NiPoint3_ZERO_z;
+  pThis->EndVelocity_z = NiPoint3_ZERO_z;
   ((fields::MovementTweenerAgentFixedDelta *)self)->NormalizedRotation_x = NiPoint3_ZERO;
-  *(float *)(self + 0xc) = NiPoint3_ZERO_y;
+  pThis->NormalizedRotation_y = NiPoint3_ZERO_y;
   ((fields::MovementTweenerAgentFixedDelta *)self)->NormalizedRotation_z = NiPoint3_ZERO_z;
-  *(float *)(self + 0xd) = NiPoint3_ZERO;
+  pThis->StartRotSpeed_x = NiPoint3_ZERO;
   ((fields::MovementTweenerAgentFixedDelta *)self)->StartRotSpeed_y = NiPoint3_ZERO_y;
-  *(float *)(self + 0xe) = NiPoint3_ZERO_z;
+  pThis->StartRotSpeed_z = NiPoint3_ZERO_z;
   ((fields::MovementTweenerAgentFixedDelta *)self)->EndRotSpeed_x = NiPoint3_ZERO;
-  *(float *)(self + 0xf) = NiPoint3_ZERO_y;
+  pThis->EndRotSpeed_y = NiPoint3_ZERO_y;
   ((fields::MovementTweenerAgentFixedDelta *)self)->EndRotSpeed_z = NiPoint3_ZERO_z;
   self[0x10] = 0;
   self[0x11] = 0;
-  *(uint32_t *)(self + 0x12) = 0;
-  self[0x13] = 0;
+  reinterpret_cast<uint32_t&>(pThis->fClipTime) = 0;
+  reinterpret_cast<uint64_t&>(pThis->pRegisterInterface) = 0;
   return self;
 }
 }   // namespace ns_MovementTweenerAgentFixedDelta_ctor
@@ -120,11 +122,12 @@ extern unsigned char IMovementQueryTweenerState_TypeString[];
 
 uint64_t MovementTweenerAgentFixedDelta_dtor(uint64_t self)
 {
+    fields::MovementTweenerAgentFixedDelta* pThis = reinterpret_cast<fields::MovementTweenerAgentFixedDelta*>(self);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(MovementTweenerAgentFixedDelta_vftable_MovementAgent);
     *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(MovementTweenerAgentFixedDelta_vftable_IMovementTweenerAgent);
     *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(MovementTweenerAgentFixedDelta_vftable_IMovementSetCorrectionData);
     *reinterpret_cast<uint64_t*>(self + 0x28) = reinterpret_cast<uintptr_t>(MovementTweenerAgentFixedDelta_vftable_IMovementQueryTweenerState);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x98);
+    const uint64_t value5 = reinterpret_cast<const uint64_t&>(pThis->pRegisterInterface);
     if (value5 == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x28) = reinterpret_cast<uintptr_t>(IMovementQueryTweenerState_vftable);
         const uint64_t callResult1 = IMovementInterface_dtor(self + 0x28);
@@ -133,9 +136,9 @@ uint64_t MovementTweenerAgentFixedDelta_dtor(uint64_t self)
         return MovementTweenerAgent_dtor(self);
     }
     const uint64_t callResult1 = reinterpret_cast<IMovementControllerRegisterInterface*>(value5)->UnregisterInterface(reinterpret_cast<uintptr_t>(IMovementSetCorrectionData_TypeString));
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0x98);
+    const uint64_t value8 = reinterpret_cast<const uint64_t&>(pThis->pRegisterInterface);
     const uint64_t callResult2 = reinterpret_cast<DispatchInterface_67*>(value8)->UnregisterInterface(reinterpret_cast<uintptr_t>(IMovementQueryTweenerState_TypeString));
-    *reinterpret_cast<uint64_t*>(self + 0x98) = 0;
+    reinterpret_cast<uint64_t&>(pThis->pRegisterInterface) = 0;
     *reinterpret_cast<uint64_t*>(self + 0x28) = reinterpret_cast<uintptr_t>(IMovementQueryTweenerState_vftable);
     IMovementInterface_dtor(self + 0x28);
     *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(IMovementSetCorrectionData_vftable);
@@ -539,7 +542,7 @@ float MovementTweenerAgentFixedDelta_GetTweenerTimeRemaining(MovementTweenerAgen
     const float* fields = reinterpret_cast<const float*>(object);
     float second = fields[0x64 / 4];
     float first = fields[0x5C / 4];
-    float end = first > second ? first : second;
+    float end = BSMAX(first, second);
     float left = end - fields[2];
     if (left > 0.0f) {
         return left;
@@ -582,12 +585,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<MovementTweenerAgentFixedDelta, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -595,10 +592,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementTweenerAgentFixedDelta_S
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -676,12 +670,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<MovementTweenerAgentFixedDelta, MovementAgent>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -689,22 +677,13 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementTweenerAgentFixedDelta_Mov
 {
     object->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
 
 // @f4 0x1424f9160
 namespace ns_IMovementQueryTweenerState_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -721,9 +700,7 @@ void* IMovementQueryTweenerState::IMovementQueryTweenerState_scalar_deleting_dto
 {
 	this->IMovementQueryTweenerState::~IMovementQueryTweenerState();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -731,12 +708,6 @@ void* IMovementQueryTweenerState::IMovementQueryTweenerState_scalar_deleting_dto
 
 // @f4 0x1424f91c0
 namespace ns_IMovementSetCorrectionData_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -753,9 +724,7 @@ void* IMovementSetCorrectionData::IMovementSetCorrectionData_scalar_deleting_dto
 {
 	this->IMovementSetCorrectionData::~IMovementSetCorrectionData();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -763,10 +732,6 @@ void* IMovementSetCorrectionData::IMovementSetCorrectionData_scalar_deleting_dto
 
 // @f4 0x1424f9220
 namespace ns_MovementTweenerAgentFixedDelta_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void MovementTweenerAgentFixedDelta_dtor(void*, int);
 
 void* MovementTweenerAgentFixedDelta_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -774,11 +739,7 @@ void* MovementTweenerAgentFixedDelta_scalar_deleting_dtor(void* apArg1, int apAr
     MovementTweenerAgentFixedDelta_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

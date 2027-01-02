@@ -2,7 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 
 // src: PC_PDB_2019 0x142510f30 (function name)
@@ -12,12 +12,6 @@
 extern char MemoryManager_Instance_cbuffer[];
 extern unsigned int MemoryManager_Instance_uiinitFence;
 
-
-// The game's global array new over the memory manager.
-inline void* operator new[](unsigned __int64 aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 class BSNavmeshBounds
 {

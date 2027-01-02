@@ -27,9 +27,9 @@ void NiQuatTransform_LoadBinary(uint64_t self, NiStream* kStream)
 {
     NiPoint3_LoadBinary();
     NiQuaternion_LoadBinary(self + 0xc, kStream);
-    layout::NiBinaryStream* value3 = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141c1c000_38*>(value3)->DoRead(self + 0x1c, 4);
-    value3->m_uiAbsoluteCurrentPos = (value3->m_uiAbsoluteCurrentPos + callResult3);
+    layout::NiBinaryStream* istr = reinterpret_cast<layout::NiBinaryStream*>(kStream->m_pkIstr);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141c1c000_38*>(istr)->DoRead(self + 0x1c, 4);
+    istr->m_uiAbsoluteCurrentPos = (istr->m_uiAbsoluteCurrentPos + callResult3);
 }
 
 // @f4 0x141c1c050  gamebryo/corelibs/nianimation/NiQuatTransform.cpp:180

@@ -657,10 +657,7 @@ class hkStorageStringMap : public hkStringMap<V, Allocator>
 class hkFreeList
 {
 	public:
-		struct Element
-		{
-			Element* m_next;
-		};
+		struct Element;
 
 		struct Block
 		{
@@ -741,11 +738,7 @@ class hkDataWorldNative : public hkDataWorld
 class hkTagfileWriter : public hkReferencedObject
 {
 	public:
-		class AddDataObjectListener : public hkReferencedObject
-		{
-			public:
-				virtual hkDataObject addDataObjectCallback( const hkDataObject& object ) = 0;
-		};
+		class AddDataObjectListener;
 
 		struct Options
 		{

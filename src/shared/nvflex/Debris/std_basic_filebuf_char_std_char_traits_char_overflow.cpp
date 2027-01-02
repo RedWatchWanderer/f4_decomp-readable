@@ -1,20 +1,7 @@
 #include "f4_common.h"
 #include <stdio.h>
 #include <xstring>
-
-extern unsigned char MemoryManager_Instance_cbuffer[];	// the memory manager's instance data
-extern unsigned MemoryManager_Instance_uiinitFence;	// its initialisation state
-
-void MemoryManager_UpdateInitState(unsigned char *_Manager, unsigned *_State);	// MemoryManager::UpdateInitState
-void MemoryManager_Deallocate(unsigned char *_Manager, void *_Ptr, bool _Aligned);	// MemoryManager::Deallocate
-
-// The game's global delete: it hands the block back to the memory manager.
-void __CRTDECL operator delete(void *_Ptr) throw()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, _Ptr, false);
-}
+#include "NewOverloads.h"
 
 // The stream buffer base, the codecvt facet and the file buffer, declared the way the
 // Standard library declares them: the char instantiations live in the C++ library DLL,

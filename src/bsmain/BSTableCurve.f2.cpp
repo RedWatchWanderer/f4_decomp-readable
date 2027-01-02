@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "types/BSTableCurve.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141d09570  bsmain/BSTableCurve.cpp:135
 inline float FloatTrim(float afVal) { return static_cast<float>(static_cast<int>(afVal)); }
@@ -17,10 +18,7 @@ inline float FloatFloor(float afVal)
 // src: PC_PDB_2019 0x141d09570
 float BSTableCurve::GetSample(float afWeight) const
 {
-    if (afWeight > 1.0f)
-        afWeight = 1.0f;
-    else if (afWeight < 0.0f)
-        afWeight = 0.0f;
+    BSClamp(afWeight, 0.0f, 1.0f);
     if (afWeight == 1.0f)
         return pfTableA[uiTableSize - 1];
     const float findex = static_cast<float>(uiTableSize - 1) * afWeight;

@@ -7,6 +7,7 @@
 #include "shared/ManagedObject.h"
 #include "shared/PolymorphicObject.h"
 #include "BaseFormComponent.h"
+#include "NewOverloads.h"
 
 // @f4 0x14016a140  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESWeightForm_lambda_3917b636_operator_call {
@@ -266,13 +267,7 @@ bool TESWeightForm_lambda_c2496134_helper_func_cdecl(ManagedObject* const& aHand
 
 // @f4 0x14016a7a0
 namespace ns_TESWeightForm_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BaseFormComponent_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESWeightForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -281,12 +276,7 @@ void* TESWeightForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t fla
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;

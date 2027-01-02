@@ -15,6 +15,7 @@
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413bf3f0  game/script/bindings/BGSEnchantmentItemBindings.cpp:20
 // src: STRING "Enchantment" (the script object type name it passes); reasoned name. It forwards the type id 0x18 and
@@ -170,10 +171,6 @@ Function* BSScript_NativeFunction0_EnchantmentItem_bool_ctor(Function* object, v
 }
 
 // @f4 0x1413bf7e0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_EnchantmentItem_bool_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -181,11 +178,7 @@ void* BSScript_NativeFunction0_EnchantmentItem_bool_scalar_deleting_dtor(void* a
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

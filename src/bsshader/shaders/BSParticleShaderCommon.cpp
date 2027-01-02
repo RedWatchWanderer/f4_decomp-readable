@@ -143,36 +143,36 @@ struct ShaderMacro
 // Fills the defines of one shader variant (1 to 5) and ends the list with an empty entry; returns the list.
 ShaderMacro* BSParticleShaderMacros_Get(unsigned int auiTechniqueID, ShaderMacro* apMacros)
 {
-	unsigned int count = 0;
+	unsigned int uicurrentMacro = 0;
 	switch (auiTechniqueID)
 	{
 	case 1:
-		count = 1;
+		uicurrentMacro = 1;
 		apMacros[0].Name = "GRAYSCALE_TO_COLOR";
 		apMacros[0].Definition = "";
 		break;
 	case 2:
-		count = 1;
+		uicurrentMacro = 1;
 		apMacros[0].Name = "GRAYSCALE_TO_ALPHA";
 		apMacros[0].Definition = "";
 		break;
 	case 3:
-		apMacros[count].Name = "GRAYSCALE_TO_COLOR";
-		apMacros[count++].Definition = "";
-		apMacros[count].Name = "GRAYSCALE_TO_ALPHA";
-		apMacros[count++].Definition = "";
+		apMacros[uicurrentMacro].Name = "GRAYSCALE_TO_COLOR";
+		apMacros[uicurrentMacro++].Definition = "";
+		apMacros[uicurrentMacro].Name = "GRAYSCALE_TO_ALPHA";
+		apMacros[uicurrentMacro++].Definition = "";
 		break;
 	case 4:
-		apMacros[count++] = ShaderMacro("ENVCUBE", "");
-		apMacros[count++] = ShaderMacro("SNOW", "");
+		apMacros[uicurrentMacro++] = ShaderMacro("ENVCUBE", "");
+		apMacros[uicurrentMacro++] = ShaderMacro("SNOW", "");
 		break;
 	case 5:
-		apMacros[count++] = ShaderMacro("ENVCUBE", "");
-		apMacros[count++] = ShaderMacro("RAIN", "");
+		apMacros[uicurrentMacro++] = ShaderMacro("ENVCUBE", "");
+		apMacros[uicurrentMacro++] = ShaderMacro("RAIN", "");
 		break;
 	}
-	apMacros[count].Name = 0;
-	apMacros[count].Definition = 0;
+	apMacros[uicurrentMacro].Name = 0;
+	apMacros[uicurrentMacro].Definition = 0;
 	return apMacros;
 }
 

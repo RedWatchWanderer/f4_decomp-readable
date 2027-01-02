@@ -646,6 +646,21 @@ extern "C" Scaleform_HashsetNodeEntry* Scaleform_HashsetNodeEntry_ctor_GFx_Text_
 
 // @f4 0x1424540c0  Scaleform/kernel/sf_hash.h:1201
 namespace ns_Scaleform_HashsetNodeEntry_ctor_GFx_Text_StyleKey_Render_Style_StyleHashFunc_NodeRef {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace Text
+{
+struct StyleKey
+{
+    char pad0[0x10];
+    void* HashValue; // +0x10
+};
+}
+}
+}
+
 extern "C" void Scaleform_StringLH_CopyConstructHelper(void* self, void* src);
 
 struct Scaleform_HashsetNodeEntry {
@@ -664,7 +679,7 @@ extern "C" Scaleform_HashsetNodeEntry* Scaleform_HashsetNodeEntry_ctor_GFx_Text_
     uint32_t eax = *reinterpret_cast<uint32_t*>(rbx);
     self->Value_First_Type = eax;
     Scaleform_StringLH_CopyConstructHelper(&self->unk10[0], reinterpret_cast<uint8_t*>(rbx) + 8);
-    self->Value_First_HashValue = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rbx) + 0x10);
+    self->Value_First_HashValue = reinterpret_cast<Scaleform::GFx::Text::StyleKey*>(rbx)->HashValue;
     void* rax = keyRef[1];
     self->Value_Second = *reinterpret_cast<void**>(rax);
     return self;
@@ -913,10 +928,7 @@ extern "C" void Scaleform_Render_Text_ParagraphFormat_dtor(void* self);
 extern "C" void Scaleform_Render_Text_TextFormat_dtor(void* self);
 extern "C" void* Scaleform_Memory_pGlobalHeap;
 
-struct Style {
-    uint8_t unk00[0x50];
-    uint8_t unk50[0x10];
-};
+struct Style;
 
 extern "C" Style* Scaleform_Render_Text_Style_scalar_deleting_dtor(Style* self, uint32_t flags)
 {
@@ -943,10 +955,10 @@ void Scaleform_Hash_Add_Text(uint64_t self, layout::Text_StyleKey* key, uint64_t
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint64_t value1 = key->HashValue;
+    const uint64_t hashValue = key->HashValue;
     localState1.value2 = value;
     localState1.value1 = reinterpret_cast<uint64_t>(key);
-    Scaleform_HashSetBase_add_StyleKey(self, self, reinterpret_cast<uintptr_t>(&localState1), value1);
+    Scaleform_HashSetBase_add_StyleKey(self, self, reinterpret_cast<uintptr_t>(&localState1), hashValue);
 }
 
 // @f4 0x142454650  Scaleform/gfx/text/Text_StyleSheet.cpp:1495
@@ -1180,10 +1192,6 @@ namespace Scaleform
             UPInt Size;
             int RefCount;
             char Data[1];
-        };
-
-        struct NoCaseHashFunctor
-        {
         };
 
         ~String() { GetData()->Release(); }
@@ -2102,13 +2110,7 @@ namespace ns_Scaleform_GFx_Text_StyleManager_GetTempStyleKey {
 extern "C" void Scaleform_String_operator_assign_SF_String(void* self, void* src);
 extern "C" uint64_t Scaleform_String_BernsteinHashFunction(void* data, uint64_t len, uint32_t seed);
 
-struct StyleManager {
-    uint8_t unk00[0x10];
-    uint32_t f10;
-    uint32_t pad14;
-    uint64_t f18;
-    uint64_t f20;
-};
+struct StyleManager;
 
 extern "C" StyleManager* Scaleform_GFx_Text_StyleManager_GetTempStyleKey(StyleManager* self, uint32_t t, void* val)
 {
@@ -3263,12 +3265,7 @@ class Array {
 namespace Render {
 namespace Text {
 
-class TextFormat {
- public:
-  void SetUnderline(bool enable);
-};
-
-class Style : public TextFormat {};
+struct Style;
 
 }  // namespace Text
 }  // namespace Render
@@ -4621,7 +4618,7 @@ public:
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
     static MemoryHeap*  __stdcall GetHeapByAddress(const void* p)  ;
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -4745,9 +4742,6 @@ class RefCountImplCore
 {
 };
 class RefCountNTSImplCore
-{
-};
-class RefCountImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore

@@ -12,6 +12,7 @@
 #include "Setting.h"
 #include <stdarg.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <memory>
 #include <stdlib.h>
 #include <string.h>
@@ -1598,8 +1599,6 @@ template <class T, int A, class P>
 class BSStringT {
 public:
     BSStringT() : pString(0), sLen(0), sMaxLen(0) {}
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 
     T* pString;                // 0x0
     unsigned short sLen;      // 0x8
@@ -1888,12 +1887,6 @@ void UI::OnMenuStackChanged()
 namespace ns_UI_PerformInputProcessing {
 
 namespace Scaleform {
-class RefCountVImpl {
-public:
-    virtual ~RefCountVImpl();
-private:
-    long RefCount;
-};
 
 template <class C>
 class Ptr {

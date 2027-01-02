@@ -434,16 +434,16 @@ void TESObjectLIGH::Update(const NiPointer<NiLight>& aspLight, TESObjectREFR* ap
             ppointLight->SetAnimOffsets(foffset0, foffset1, foffset2);
 
         float fsin1 = NiSinQ(foffset0 + 1.7f);
-        float fSin1 = NiSinQ(foffset1 + 0.5f);
+        float fsin2 = NiSinQ(foffset1 + 0.5f);
         float fSin2 = NiSinQ(foffset2 + 0.3f);
 
         float fMovementAmplitude = data.fFlickerMovementAmplitude;
-        float fMovement = fMovementAmplitude * fsin1 * fSin1 * 0.5f;
+        float fMovement = fMovementAmplitude * fsin1 * fsin2 * 0.5f;
         if (!(fMovement + fMovementAmplitude > 0.0f))
             fMovement = 0.0f;
 
         NiLight* pLight = aspLight;
-        NiPoint3 kTranslate(fMovement * fsin1, fMovement * fSin1, fMovement * fSin2); // Q14: holds the flicker movement translation, kept for the bytes (1198 B either way, but without it the translation component stores come out in field order instead of the game's order; the PDB lists no such local)
+        NiPoint3 kTranslate(fMovement * fsin1, fMovement * fsin2, fMovement * fSin2); // Q14: holds the flicker movement translation, kept for the bytes (1198 B either way, but without it the translation component stores come out in field order instead of the game's order; the PDB lists no such local)
         pLight->m_kLocal.m_Translate.x = kTranslate.x;
         pLight->m_kLocal.m_Translate.y = kTranslate.y;
         pLight->m_kLocal.m_Translate.z = kTranslate.z;

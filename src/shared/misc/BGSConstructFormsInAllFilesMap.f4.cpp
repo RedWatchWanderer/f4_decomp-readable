@@ -2,7 +2,7 @@
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include <string.h>
@@ -116,7 +116,7 @@ public:
         return found;
     }
 
-    Entry* GetNewEntry();
+    Entry* GetNewEntry(Entry* table);
 
     template <class F>
     bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
@@ -133,42 +133,44 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
 {
+    bool result = false;
     if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
+        Entry* head = GetEntry(table, hash);
+        if (head->IsEmpty()) {
+            head->Construct(key, value, sentinel);
             --freeCount;
-            return true;
-        }
-
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
+            result = true;
+        } else {
+            Entry* entry = head;
+            do {
+                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
+                    functor(entry->GetValue());
+                    entry->GetValue() = value;
+                    result = true;
+                } else {
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
+            if (!result) {
+                entry = GetNewEntry(table);
+                if (entry) {
+                    Entry* home = GetEntry(table, Traits::Hasher::Hash(head->GetKey()));
+                    if (head == home) {
+                        entry->Construct(key, value, head->GetNext());
+                        head->SetNext(entry);
+                    } else {
+                        while (home->GetNext() != head)
+                            home = home->GetNext();
+                        entry->Relocate(*head);
+                        home->SetNext(entry);
+                        head->Construct(key, value, sentinel);
+                    }
+                    result = true;
+                }
             }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry();
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
         }
-        return false;
     }
-    return false;
+    return result;
 }
 
 template <class Traits>
@@ -226,8 +228,6 @@ class BGSConstructFormsMap : public BSTHashMap<unsigned int, TESForm*> {
 public:
     BGSConstructFormsMap() : BSTHashMap<unsigned int, TESForm*>(BSTScatterTableKernel_deadbeef_ConstructFormData), iFlags(0) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddForm(TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags);
 
@@ -353,7 +353,7 @@ public:
         return found;
     }
 
-    Entry* GetNewEntry();
+    Entry* GetNewEntry(Entry* table);
 
     template <class F>
     bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
@@ -370,42 +370,44 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
 {
+    bool result = false;
     if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
+        Entry* head = GetEntry(table, hash);
+        if (head->IsEmpty()) {
+            head->Construct(key, value, sentinel);
             --freeCount;
-            return true;
-        }
-
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
+            result = true;
+        } else {
+            Entry* entry = head;
+            do {
+                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
+                    functor(entry->GetValue());
+                    entry->GetValue() = value;
+                    result = true;
+                } else {
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
+            if (!result) {
+                entry = GetNewEntry(table);
+                if (entry) {
+                    Entry* home = GetEntry(table, Traits::Hasher::Hash(head->GetKey()));
+                    if (head == home) {
+                        entry->Construct(key, value, head->GetNext());
+                        head->SetNext(entry);
+                    } else {
+                        while (home->GetNext() != head)
+                            home = home->GetNext();
+                        entry->Relocate(*head);
+                        home->SetNext(entry);
+                        head->Construct(key, value, sentinel);
+                    }
+                    result = true;
+                }
             }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry();
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
         }
-        return false;
     }
-    return false;
+    return result;
 }
 
 template <class Traits>
@@ -461,8 +463,6 @@ class BGSConstructCellsMap : public BSTHashMap<unsigned int, BGSConstructFormsMa
 public:
     BGSConstructCellsMap() : BSTHashMap<unsigned int, BGSConstructFormsMap*>(BSTScatterTableKernel_deadbeef_BGSConstructFormsMap) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddCellForm(TESObjectCELL* apCell, TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags);
 };
@@ -585,7 +585,7 @@ public:
         return found;
     }
 
-    Entry* GetNewEntry();
+    Entry* GetNewEntry(Entry* table);
 
     template <class F>
     bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
@@ -602,42 +602,44 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
 {
+    bool result = false;
     if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
+        Entry* head = GetEntry(table, hash);
+        if (head->IsEmpty()) {
+            head->Construct(key, value, sentinel);
             --freeCount;
-            return true;
-        }
-
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
+            result = true;
+        } else {
+            Entry* entry = head;
+            do {
+                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
+                    functor(entry->GetValue());
+                    entry->GetValue() = value;
+                    result = true;
+                } else {
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
+            if (!result) {
+                entry = GetNewEntry(table);
+                if (entry) {
+                    Entry* home = GetEntry(table, Traits::Hasher::Hash(head->GetKey()));
+                    if (head == home) {
+                        entry->Construct(key, value, head->GetNext());
+                        head->SetNext(entry);
+                    } else {
+                        while (home->GetNext() != head)
+                            home = home->GetNext();
+                        entry->Relocate(*head);
+                        home->SetNext(entry);
+                        head->Construct(key, value, sentinel);
+                    }
+                    result = true;
+                }
             }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry();
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
         }
-        return false;
     }
-    return false;
+    return result;
 }
 
 template <class Traits>
@@ -693,8 +695,6 @@ class BGSConstructCellsMap : public BSTHashMap<unsigned int, BGSConstructFormsMa
 public:
     BGSConstructCellsMap() : BSTHashMap<unsigned int, BGSConstructFormsMap*>(BSTScatterTableKernel_deadbeef_BGSConstructFormsMap) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddCellForm(TESWorldSpace* apWorldSpace, int aiCellX, int aiCellY, TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags);
 };
@@ -818,7 +818,7 @@ public:
         return found;
     }
 
-    Entry* GetNewEntry();
+    Entry* GetNewEntry(Entry* table);
 
     template <class F>
     bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
@@ -835,42 +835,44 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
 {
+    bool result = false;
     if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
+        Entry* head = GetEntry(table, hash);
+        if (head->IsEmpty()) {
+            head->Construct(key, value, sentinel);
             --freeCount;
-            return true;
-        }
-
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
+            result = true;
+        } else {
+            Entry* entry = head;
+            do {
+                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
+                    functor(entry->GetValue());
+                    entry->GetValue() = value;
+                    result = true;
+                } else {
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
+            if (!result) {
+                entry = GetNewEntry(table);
+                if (entry) {
+                    Entry* home = GetEntry(table, Traits::Hasher::Hash(head->GetKey()));
+                    if (head == home) {
+                        entry->Construct(key, value, head->GetNext());
+                        head->SetNext(entry);
+                    } else {
+                        while (home->GetNext() != head)
+                            home = home->GetNext();
+                        entry->Relocate(*head);
+                        home->SetNext(entry);
+                        head->Construct(key, value, sentinel);
+                    }
+                    result = true;
+                }
             }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry();
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
         }
-        return false;
     }
-    return false;
+    return result;
 }
 
 template <class Traits>
@@ -998,8 +1000,6 @@ class BGSConstructCellSubBlocksMap : public BSTHashMap<unsigned int, BGSConstruc
 public:
     BGSConstructCellSubBlocksMap() : BSTHashMap<unsigned int, BGSConstructFormsMap*>(BSTScatterTableKernel_deadbeef_BGSConstructCellsMap) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddCellForm(TESObjectCELL* apCell, TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags);
 };
@@ -1136,7 +1136,7 @@ public:
         return found;
     }
 
-    Entry* GetNewEntry();
+    Entry* GetNewEntry(Entry* table);
 
     template <class F>
     bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
@@ -1153,42 +1153,44 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
 {
+    bool result = false;
     if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
+        Entry* head = GetEntry(table, hash);
+        if (head->IsEmpty()) {
+            head->Construct(key, value, sentinel);
             --freeCount;
-            return true;
-        }
-
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
+            result = true;
+        } else {
+            Entry* entry = head;
+            do {
+                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
+                    functor(entry->GetValue());
+                    entry->GetValue() = value;
+                    result = true;
+                } else {
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
+            if (!result) {
+                entry = GetNewEntry(table);
+                if (entry) {
+                    Entry* home = GetEntry(table, Traits::Hasher::Hash(head->GetKey()));
+                    if (head == home) {
+                        entry->Construct(key, value, head->GetNext());
+                        head->SetNext(entry);
+                    } else {
+                        while (home->GetNext() != head)
+                            home = home->GetNext();
+                        entry->Relocate(*head);
+                        home->SetNext(entry);
+                        head->Construct(key, value, sentinel);
+                    }
+                    result = true;
+                }
             }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry();
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
         }
-        return false;
     }
-    return false;
+    return result;
 }
 
 template <class Traits>
@@ -1318,8 +1320,6 @@ class BGSConstructCellSubBlocksMap : public BSTHashMap<unsigned int, BGSConstruc
 public:
     BGSConstructCellSubBlocksMap() : BSTHashMap<unsigned int, BGSConstructFormsMap*>(BSTScatterTableKernel_deadbeef_BGSConstructCellsMap) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddCellForm(TESWorldSpace* apWorldSpace, int aiCellX, int aiCellY, TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags);
 };
@@ -1457,7 +1457,7 @@ public:
         return found;
     }
 
-    Entry* GetNewEntry();
+    Entry* GetNewEntry(Entry* table);
 
     template <class F>
     bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
@@ -1474,42 +1474,44 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
 {
+    bool result = false;
     if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
+        Entry* head = GetEntry(table, hash);
+        if (head->IsEmpty()) {
+            head->Construct(key, value, sentinel);
             --freeCount;
-            return true;
-        }
-
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
+            result = true;
+        } else {
+            Entry* entry = head;
+            do {
+                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
+                    functor(entry->GetValue());
+                    entry->GetValue() = value;
+                    result = true;
+                } else {
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
+            if (!result) {
+                entry = GetNewEntry(table);
+                if (entry) {
+                    Entry* home = GetEntry(table, Traits::Hasher::Hash(head->GetKey()));
+                    if (head == home) {
+                        entry->Construct(key, value, head->GetNext());
+                        head->SetNext(entry);
+                    } else {
+                        while (home->GetNext() != head)
+                            home = home->GetNext();
+                        entry->Relocate(*head);
+                        home->SetNext(entry);
+                        head->Construct(key, value, sentinel);
+                    }
+                    result = true;
+                }
             }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry();
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
         }
-        return false;
     }
-    return false;
+    return result;
 }
 
 template <class Traits>
@@ -1577,8 +1579,6 @@ class BGSConstructCellBlocksMap : public BSTHashMap<unsigned int, BGSConstructFo
 public:
     BGSConstructCellBlocksMap(bool exteriors) : BSTHashMap<unsigned int, BGSConstructFormsMap*>(BSTScatterTableKernel_deadbeef_BGSConstructCellSubBlocksMap), pPersistentCell(0), bExteriors(exteriors) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddCellForm(TESObjectCELL* apCell, TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags);
 
@@ -1704,7 +1704,7 @@ public:
         return found;
     }
 
-    Entry* GetNewEntry();
+    Entry* GetNewEntry(Entry* table);
 
     template <class F>
     bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
@@ -1721,42 +1721,44 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
 {
+    bool result = false;
     if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
+        Entry* head = GetEntry(table, hash);
+        if (head->IsEmpty()) {
+            head->Construct(key, value, sentinel);
             --freeCount;
-            return true;
-        }
-
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
+            result = true;
+        } else {
+            Entry* entry = head;
+            do {
+                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
+                    functor(entry->GetValue());
+                    entry->GetValue() = value;
+                    result = true;
+                } else {
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
+            if (!result) {
+                entry = GetNewEntry(table);
+                if (entry) {
+                    Entry* home = GetEntry(table, Traits::Hasher::Hash(head->GetKey()));
+                    if (head == home) {
+                        entry->Construct(key, value, head->GetNext());
+                        head->SetNext(entry);
+                    } else {
+                        while (home->GetNext() != head)
+                            home = home->GetNext();
+                        entry->Relocate(*head);
+                        home->SetNext(entry);
+                        head->Construct(key, value, sentinel);
+                    }
+                    result = true;
+                }
             }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry();
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
         }
-        return false;
     }
-    return false;
+    return result;
 }
 
 template <class Traits>
@@ -1813,8 +1815,6 @@ class BGSConstructCellBlocksMap : public BSTHashMap<unsigned int, BGSConstructFo
 public:
     BGSConstructCellBlocksMap(bool exteriors) : BSTHashMap<unsigned int, BGSConstructFormsMap*>(BSTScatterTableKernel_deadbeef_BGSConstructCellSubBlocksMap), pPersistentCell(0), bExteriors(exteriors) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddCellForm(TESWorldSpace* apWorldSpace, int aiCellX, int aiCellY, TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags);
 
@@ -1942,7 +1942,7 @@ public:
         return found;
     }
 
-    Entry* GetNewEntry();
+    Entry* GetNewEntry(Entry* table);
 
     template <class F>
     bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
@@ -1959,42 +1959,44 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
 {
+    bool result = false;
     if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
+        Entry* head = GetEntry(table, hash);
+        if (head->IsEmpty()) {
+            head->Construct(key, value, sentinel);
             --freeCount;
-            return true;
-        }
-
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
+            result = true;
+        } else {
+            Entry* entry = head;
+            do {
+                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
+                    functor(entry->GetValue());
+                    entry->GetValue() = value;
+                    result = true;
+                } else {
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
+            if (!result) {
+                entry = GetNewEntry(table);
+                if (entry) {
+                    Entry* home = GetEntry(table, Traits::Hasher::Hash(head->GetKey()));
+                    if (head == home) {
+                        entry->Construct(key, value, head->GetNext());
+                        head->SetNext(entry);
+                    } else {
+                        while (home->GetNext() != head)
+                            home = home->GetNext();
+                        entry->Relocate(*head);
+                        home->SetNext(entry);
+                        head->Construct(key, value, sentinel);
+                    }
+                    result = true;
+                }
             }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry();
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
         }
-        return false;
     }
-    return false;
+    return result;
 }
 
 template <class Traits>
@@ -2147,8 +2149,7 @@ public:
     NiPoint3 location;
 };
 
-class TESWorldSpace : public TESForm {
-};
+class TESWorldSpace;
 
 class TESObjectCELL : public TESForm {
 public:
@@ -2820,7 +2821,7 @@ public:
         return found;
     }
 
-    Entry* GetNewEntry();
+    Entry* GetNewEntry(Entry* table);
 
     template <class F>
     bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
@@ -2837,42 +2838,44 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
 {
+    bool result = false;
     if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
+        Entry* head = GetEntry(table, hash);
+        if (head->IsEmpty()) {
+            head->Construct(key, value, sentinel);
             --freeCount;
-            return true;
-        }
-
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
+            result = true;
+        } else {
+            Entry* entry = head;
+            do {
+                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
+                    functor(entry->GetValue());
+                    entry->GetValue() = value;
+                    result = true;
+                } else {
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
+            if (!result) {
+                entry = GetNewEntry(table);
+                if (entry) {
+                    Entry* home = GetEntry(table, Traits::Hasher::Hash(head->GetKey()));
+                    if (head == home) {
+                        entry->Construct(key, value, head->GetNext());
+                        head->SetNext(entry);
+                    } else {
+                        while (home->GetNext() != head)
+                            home = home->GetNext();
+                        entry->Relocate(*head);
+                        home->SetNext(entry);
+                        head->Construct(key, value, sentinel);
+                    }
+                    result = true;
+                }
             }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry();
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
         }
-        return false;
     }
-    return false;
+    return result;
 }
 
 template <class Traits>
@@ -2959,8 +2962,6 @@ class BGSConstructFormsInFileMap : public BSTHashMap<unsigned int, BGSConstructF
 public:
     BGSConstructFormsInFileMap() : pInteriorCells(0), pWorldSpaces(0), iCount(0) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddForm(TESForm* apForm, unsigned int aiFlags);
 
@@ -3097,7 +3098,7 @@ public:
         return found;
     }
 
-    Entry* GetNewEntry();
+    Entry* GetNewEntry(Entry* table);
 
     template <class F>
     bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
@@ -3114,42 +3115,44 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
 {
+    bool result = false;
     if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
+        Entry* head = GetEntry(table, hash);
+        if (head->IsEmpty()) {
+            head->Construct(key, value, sentinel);
             --freeCount;
-            return true;
-        }
-
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
+            result = true;
+        } else {
+            Entry* entry = head;
+            do {
+                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
+                    functor(entry->GetValue());
+                    entry->GetValue() = value;
+                    result = true;
+                } else {
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
+            if (!result) {
+                entry = GetNewEntry(table);
+                if (entry) {
+                    Entry* home = GetEntry(table, Traits::Hasher::Hash(head->GetKey()));
+                    if (head == home) {
+                        entry->Construct(key, value, head->GetNext());
+                        head->SetNext(entry);
+                    } else {
+                        while (home->GetNext() != head)
+                            home = home->GetNext();
+                        entry->Relocate(*head);
+                        home->SetNext(entry);
+                        head->Construct(key, value, sentinel);
+                    }
+                    result = true;
+                }
             }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry();
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
         }
-        return false;
     }
-    return false;
+    return result;
 }
 
 template <class Traits>
@@ -3202,8 +3205,6 @@ class BGSConstructFormsInFileMap : public BSTHashMap<unsigned int, BGSConstructF
 public:
     BGSConstructFormsInFileMap() : pInteriorCells(0), pWorldSpaces(0), iCount(0) {}
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     void AddCellForm(TESObjectCELL* apCell, TESForm* apForm, unsigned int aiFormID, unsigned int aiFlags);
 

@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "Setting.h"
@@ -291,7 +292,7 @@ BGSTerrainManager::BGSTerrainManager(TESWorldSpace* apWorld)
 
     if (settings.bHasLOD) {
         unsigned char* pNodeMemory = InitChildNodeBuffer(); // Q14: holds the child-buffer memory (or null) for the fallback allocation and construction (the PDB lists no such local); 1912 B with it, 1921 B spelled through the node's allocation operator
-        pRootNode = new (pNodeMemory ? pNodeMemory : (MemoryManager::Instance().Allocate(sizeof(BGSTerrainNode), 0, false))) BGSTerrainNode(this, 0, settings.sMinX, settings.sMinY, settings.uiDimension);
+        pRootNode = new (pNodeMemory ? pNodeMemory : (operator new(sizeof(BGSTerrainNode)))) BGSTerrainNode(this, 0, settings.sMinX, settings.sMinY, settings.uiDimension);
         bHasLOD = true;
     } else {
         pRootNode = 0;
@@ -347,7 +348,7 @@ BGSTerrainManager::BGSTerrainManager(TESWorldSpace* apWorld)
     }
 
     if (!BGSTerrainManager_pUpdateManager) {
-        BGSTerrainManager_pUpdateManager = new (MemoryManager::Instance().Allocate(sizeof(BSTArray<BGSTerrainNode*>), 0, false)) BSTArray<BGSTerrainNode*>();
+        BGSTerrainManager_pUpdateManager = new (operator new(sizeof(BSTArray<BGSTerrainNode*>))) BSTArray<BGSTerrainNode*>();
     }
 }
 }   // namespace ns_BGSTerrainManager_ctor
@@ -676,10 +677,6 @@ class BSDistantObjectInstanceRenderer {
 public:
     ~BSDistantObjectInstanceRenderer();
 
-    static void operator delete(void* apMem)
-    {
-        MemoryManager::Instance().Deallocate(apMem, false);
-    }
 };
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -693,10 +690,6 @@ public:
         }
     }
 
-    static void operator delete(void* apMem)
-    {
-        MemoryManager::Instance().Deallocate(apMem, false);
-    }
 };
 
 extern NiPointer<NiAVObject> BGSTerrainManager_spTreeNode;

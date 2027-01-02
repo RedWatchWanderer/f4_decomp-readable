@@ -183,8 +183,7 @@ extern unsigned char pFormFactoriesA[];
 
 void IFormFactory_VisitFormFactories(uint64_t arVisitor)
 {
-    const uint8_t value61 = bFormFactoriesInitialized;
-    if (value61 == 0) {
+    if (bFormFactoriesInitialized == 0) {
         return;
     } else {
         uint64_t loopValue1 = static_cast<uint64_t>(1);
@@ -196,8 +195,7 @@ void IFormFactory_VisitFormFactories(uint64_t arVisitor)
             } else {
                 const uint64_t value531 = *reinterpret_cast<const uint64_t*>(loopValue3);
                 if (value531 != 0) {
-                    const uint64_t value611 = *reinterpret_cast<const uint64_t*>(arVisitor);
-                    loopValue1 = value611;
+                    loopValue1 = *reinterpret_cast<const uint64_t*>(arVisitor);
                     const uint64_t callResult671 = reinterpret_cast<IFactoryVisitor*>(arVisitor)->VisitFactory(value531);
                     loopValue1 = callResult671;
                 }
@@ -361,15 +359,13 @@ extern unsigned char pFormFactoriesA[];
 
 uint64_t TESForm_GetFormTypeName(uint8_t acFormID)
 {
-    const uint8_t value101 = bFormFactoriesInitialized;
-    if (value101 == 0) {
+    if (bFormFactoriesInitialized == 0) {
         memset_2(reinterpret_cast<uintptr_t>(pFormFactoriesA), 0, 0x4f8);
         bFormFactoriesInitialized = 1;
     }
     if (!(static_cast<uint8_t>(static_cast<uint32_t>(acFormID)) >= 0x9f)) {
         const uint64_t value601 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uintptr_t>(pFormFactoriesA) + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(static_cast<uint32_t>(acFormID)))) * 8));
         if (value601 != 0) {
-            const uint64_t value691 = *reinterpret_cast<const uint64_t*>(value601);
             return reinterpret_cast<IFormFactory*>(value601)->GetFormName();
         } else {
             return reinterpret_cast<uintptr_t>("UNKNOWN");
@@ -1846,11 +1842,11 @@ void* TESForm_GetRevertFile(PointerArrayHolder* holder)
 }
 
 // @f4 0x1401536f0  shared/formcomponents/TESForm.cpp:2112
-void TESFileContainer_GetMaster(unsigned __int64, unsigned int);
+TESFile* TESFileContainer_GetMaster(unsigned __int64, unsigned int);
 
-void TESForm_GetOwnerMaster(unsigned __int64 auiArg0)
+TESFile* TESForm_GetOwnerMaster(unsigned __int64 auiArg0)
 {
-	TESFileContainer_GetMaster(auiArg0 + 8, 0);
+	return TESFileContainer_GetMaster(auiArg0 + 8, 0);
 }
 
 // @f4 0x1401537f0  shared/formcomponents/TESForm.cpp:4554
@@ -1902,20 +1898,20 @@ extern Entry formEnumString_0_pFormString[];
 
 uint32_t TESForm_GetFormTypeFromString(const char* apFormTypeString)
 {
-    uint32_t result = 0;
+    uint32_t eresult = 0;
     if (apFormTypeString != 0)
     {
         uint32_t i = 0;
         Entry* entry = formEnumString_0_pFormString;
-        while (i < 0x9f && result == 0)
+        while (i < 0x9f && eresult == 0)
         {
             if (_stricmp(apFormTypeString, entry->name) == 0)
-                result = i;
+                eresult = i;
             ++i;
             ++entry;
         }
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_TESForm_GetFormTypeFromString
 
@@ -2420,14 +2416,14 @@ struct TESForm
 {
 	char pad00[0x14];
 	unsigned int iFormID;
-    void IsCreated();
+    bool IsCreated();
 };
 extern void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
-void TESDataHandler_IsFormIDCreated(void* apThis, unsigned int auiID);
+bool TESDataHandler_IsFormIDCreated(void* apThis, unsigned int auiID);
 
-void TESForm::IsCreated()
+bool TESForm::IsCreated()
 {
-	TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, iFormID);
+	return TESDataHandler_IsFormIDCreated(BSTSingletonSDMBase_pinstanceS_TESDataHandler, iFormID);
 }
 }   // namespace ns_TESForm_IsCreated
 
@@ -2435,9 +2431,9 @@ void TESForm::IsCreated()
 // src: PDB 1.10.155 name TESForm::SetNonOccluder; description (ours): sets or clears one field bit according to the requested state.
 void TESForm_SetNonOccluder(uint32_t* fields, bool abNonOccluder) {
     if (abNonOccluder) {
-        fields[4] |= 0x10;
+        reinterpret_cast<TESForm*>(fields)->iFormFlags |= 0x10;
     } else {
-        fields[4] &= ~0x10;
+        reinterpret_cast<TESForm*>(fields)->iFormFlags &= ~0x10;
     }
 }
 
@@ -2445,9 +2441,9 @@ void TESForm_SetNonOccluder(uint32_t* fields, bool abNonOccluder) {
 // src: PDB 1.10.155 name TESForm::SetMaster; description (ours): sets or clears one field bit according to the requested state.
 void TESForm_SetMaster(uint32_t* fields, bool abMaster) {
     if (abMaster) {
-        fields[4] |= 0x1;
+        reinterpret_cast<TESForm*>(fields)->iFormFlags |= 0x1;
     } else {
-        fields[4] &= ~0x1;
+        reinterpret_cast<TESForm*>(fields)->iFormFlags &= ~0x1;
     }
 }
 
@@ -2506,9 +2502,9 @@ void TESForm::SetDelete(bool abDeleted)
 // src: PDB 1.10.155 name TESForm::SetInitialized; description (ours): sets or clears one field bit according to the requested state.
 void TESForm_SetInitialized(uint32_t* fields, bool abInit) {
     if (abInit) {
-        fields[4] |= 0x8;
+        reinterpret_cast<TESForm*>(fields)->iFormFlags |= 0x8;
     } else {
-        fields[4] &= ~0x8;
+        reinterpret_cast<TESForm*>(fields)->iFormFlags &= ~0x8;
     }
 }
 
@@ -2871,9 +2867,9 @@ void TESForm::SetLockMultiBound(bool abVal)
 // src: PDB 1.10.155 name TESForm::SetGlobalConstant; description (ours): sets or clears one field bit according to the requested state.
 void TESForm_SetGlobalConstant(uint32_t* fields, bool abValue) {
     if (abValue) {
-        fields[4] |= 0x40;
+        reinterpret_cast<TESForm*>(fields)->iFormFlags |= 0x40;
     } else {
-        fields[4] &= ~0x40;
+        reinterpret_cast<TESForm*>(fields)->iFormFlags &= ~0x40;
     }
 }
 
@@ -3109,7 +3105,7 @@ public:
     virtual void Unk50();
     virtual void Unk58();
     virtual void Unk60();
-    virtual void Refresh(int32_t mode);
+    virtual void AddChange(int32_t mode);
 
     uint32_t unk08;
     uint32_t unk0C;
@@ -3128,7 +3124,7 @@ void TESForm_SetVATSTargetOverride(FlagOwner* owner, bool abVal)
             owner->unkBit26 = 1;
         else
             owner->unkBit26 = 0;
-        owner->Refresh(1);
+        owner->AddChange(1);
     }
 }
 
@@ -3274,10 +3270,9 @@ void BGSSoundTagComponent_Load(unsigned __int64, unsigned __int64);
 void TESForm::LoadSoundTagComponent(unsigned __int64 apFile)
 {
 	unsigned __int64 r0 = GetSoundTagComponent();
-	unsigned __int64 v0 = r0;
-	if (v0)
+	if (r0)
 	{
-	BGSSoundTagComponent_Load(v0, apFile);
+	BGSSoundTagComponent_Load(r0, apFile);
 	return;
 	}
 }
@@ -3748,14 +3743,14 @@ void TESForm::FreeFormBuffer()
     uint8_t *self = (uint8_t *)this;
     struct { uint32_t v; } w_v1;
 
-    uint8_t *v2 = TESForm_pFormBuffer;
+    uint8_t *oldFormBuffer = TESForm_pFormBuffer;
     bool v4 = MemoryManager_Instance_uiinitFence != 2;
     w_v1.v = etMemContextS;
     etMemContextS = 0x62;
     if (v4) {
         MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
     }
-    ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v2), false);
+    ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(oldFormBuffer), false);
     etMemContextS = w_v1.v;
     TESForm_pFormBuffer = nullptr;
 }
@@ -4154,18 +4149,18 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void BGSTypedFormValuePair_Clear(int64_t *arpPairs)
 
 {
-  int64_t *value1 = (int64_t *)*arpPairs;
-  if (value1 != nullptr) {
-    if (*value1 != 0) {
-      BSTArrayHeapAllocator_Deallocate((uint64_t)(value1));
-      *(uint32_t *)(value1 + 2) = 0;
+  int64_t *pairs = (int64_t *)*arpPairs;
+  if (pairs != nullptr) {
+    if (*pairs != 0) {
+      BSTArrayHeapAllocator_Deallocate((uint64_t)(pairs));
+      *(uint32_t *)(pairs + 2) = 0;
     }
-    BSTArrayBase_dtor((uint64_t)(value1 + 2));
-    BSTArrayHeapAllocator_dtor((uint64_t)(value1));
+    BSTArrayBase_dtor((uint64_t)(pairs + 2));
+    BSTArrayHeapAllocator_dtor((uint64_t)(pairs));
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(pairs),(uint64_t)(0));
     *arpPairs = 0;
     return;
   }
@@ -5096,8 +5091,8 @@ template bool BSTDefaultScatterTable<BSFixedString, TESForm*>::TableKernel::GetA
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_TESForm {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -5122,9 +5117,9 @@ void BSTScatterTableBase_KillTable_BSFixedString_TESForm(BSTScatterTableBase* co
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSFixedString_dtor(pentry);
             }
             ++pentry;
@@ -5935,16 +5930,16 @@ uint32_t BSTTupleTESFormBGSTypedFormValuePair_SharedValArray::Add(const BSTTuple
 uint64_t TESFileArray_AddNew(uint64_t);
 uint64_t TESFileArray_Add(uint64_t);
 
-void TESFileContainer_Add(uint64_t self, uint64_t apFile)
+void TESFileContainer_Add(TESFileContainer* self, uint64_t apFile)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(self->pArray);
     if (value1 != 0) {
         const uint64_t callResult1 = TESFileArray_Add(value1);
-        *reinterpret_cast<uint64_t*>(self) = callResult1;
+        reinterpret_cast<uint64_t&>(self->pArray) = callResult1;
         return;
     }
     const uint64_t callResult1 = TESFileArray_AddNew(apFile);
-    *reinterpret_cast<uint64_t*>(self) = callResult1;
+    reinterpret_cast<uint64_t&>(self->pArray) = callResult1;
 }
 
 // @f4 0x140157f40  bscore/BSTArray.inl:731
@@ -6114,8 +6109,7 @@ extern unsigned char pFormFactoriesA[];
 
 void InitializeFactories_TESForm()
 {
-    const uint8_t value1 = bFormFactoriesInitialized;
-    if (value1 != 0) {
+    if (bFormFactoriesInitialized != 0) {
         return;
     }
     memset_2(reinterpret_cast<uintptr_t>(pFormFactoriesA), 0, 0x4f8);
@@ -6380,19 +6374,25 @@ void BSTTupleTESFormBGSTypedFormValuePair_SharedValArray::BSTArray_RemoveFast_TE
 template bool BSTSet<unsigned int>::TableBase::RemoveImpl(const unsigned int&);
 
 // @f4 0x140158f20  shared/formcomponents/TESFileContainer.h:135
+struct TESFileArray
+{
+    uint64_t pElements; // +0x0
+    unsigned int uiNumElements; // +0x8
+};
+
 uint64_t TESFileArray_Remove(uint64_t, uint64_t);
 
-void TESFileContainer_RemoveLast(uint64_t self)
+void TESFileContainer_RemoveLast(TESFileContainer* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value1 = reinterpret_cast<const uint64_t&>(self->pArray);
     if (value1 == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x8);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value3 + (static_cast<uint64_t>((value2 - 1)) * 8));
+    const uint32_t numElements =reinterpret_cast<TESFileArray*>(value1)->uiNumElements;
+    const uint64_t elements =reinterpret_cast<TESFileArray*>(value1)->pElements;
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(elements + (static_cast<uint64_t>((numElements - 1)) * 8));
     const uint64_t callResult1 = TESFileArray_Remove(value1, value4);
-    *reinterpret_cast<uint64_t*>(self) = callResult1;
+    reinterpret_cast<uint64_t&>(self->pArray) = callResult1;
 }
 
 // @f4 0x140158f50  shared/formcomponents/TESFileContainer.h:143

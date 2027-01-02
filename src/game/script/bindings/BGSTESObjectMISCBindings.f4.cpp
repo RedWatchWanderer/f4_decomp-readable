@@ -16,6 +16,7 @@
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
 #include "Actor.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413fabb0  game/script/bindings/BGSTESObjectMISCBindings.cpp:27
 namespace ns_GameScript_mem_MiscObject_GetObjectComponentCount {
@@ -179,24 +180,6 @@ unsigned int GameScript_mem_MiscObject_GetObjectComponentCount(
 // @f4 0x1413fad00  game/script/bindings/BGSTESObjectMISCBindings.cpp:60
 namespace ns_GameScript_BindTESObjectMISCToScript {
 // src: the import's mangled name
-class MemoryManager
-{
-public:
-    void* Allocate(uint64_t size, uint32_t alignment, bool aligned) throw();
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state) throw();
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 extern __declspec(thread) uint32_t etMemContextS; // the calling thread's current memory context
 
@@ -242,7 +225,7 @@ public:
 void GameScript_BindTESObjectMISCToScript(IVirtualMachine** apVM)
 {
     MemoryContextScope context(0x17);
-    void* memory = MemoryManager::GetSingleton().Allocate(sizeof(NativeFunction), 0, false);
+    void* memory = operator new(sizeof(NativeFunction));
     NativeFunction* function =
         memory ? static_cast<NativeFunction*>(memory)->BSScript_NativeFunction1_TESObjectMISC_unsigned_int_BGSComponent_ctor("GetObjectComponentCount", "MiscObject", GameScript_mem_MiscObject_GetObjectComponentCount, apVM) : NULL;
     (*apVM)->BindNativeMethod(function);
@@ -614,12 +597,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {

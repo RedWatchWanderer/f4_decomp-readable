@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "shared/DispatchObject.h"
 #include "fields/NiPSysFieldModifier.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c71c40  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:61
 namespace ns_NiPSysFieldAttenuationCtlr_CreateClone {
@@ -10,13 +11,9 @@ namespace ns_NiPSysFieldAttenuationCtlr_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 void NiPSysModifierFloatCtlr_ctor(void* self);
 void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysFieldAttenuationCtlr_vftable;  // NiPSysFieldAttenuationCtlr vtable
 
 struct NiObject;
@@ -38,9 +35,7 @@ struct NiPSysFieldAttenuationCtlr
 NiObject* NiPSysFieldAttenuationCtlr_CreateClone(NiPSysFieldAttenuationCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysFieldAttenuationCtlr_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysFieldAttenuationCtlr), 0, false);
+	void* memory = operator new(sizeof(NiPSysFieldAttenuationCtlr));
 	NiPSysFieldAttenuationCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -104,28 +99,28 @@ void NiPSysFieldAttenuationCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c71d60  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:96
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysFieldAttenuationCtlr_IsEqual(void)
+bool NiPSysFieldAttenuationCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c71e20  gamebryo/corelibs/niparticle/NiPSysFieldAttenuationCtlr.cpp:25
 namespace ns_NiPSysFieldAttenuationCtlr_ctor_char {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPSysFieldAttenuationCtlr.  src: RTTI
 extern const void* const NiPSysFieldAttenuationCtlr_vftable[];
 
-struct CombatInventoryItem {
+struct NiPSysFieldAttenuationCtlr {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysFieldAttenuationCtlr_ctor_char(const char* pcModifierName);
+    NiPSysFieldAttenuationCtlr* NiPSysFieldAttenuationCtlr_ctor_char(const char* pcModifierName);
 };
 // Base class constructor.
-void NiPSysModifierFloatCtlr_ctor_char(CombatInventoryItem* item, const char*);
+void NiPSysModifierFloatCtlr_ctor_char(NiPSysFieldAttenuationCtlr* self, const char*);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysFieldAttenuationCtlr_ctor_char(const char* pcModifierName)
+// src: RTTI - NiPSysFieldAttenuationCtlr constructor.
+NiPSysFieldAttenuationCtlr* NiPSysFieldAttenuationCtlr::NiPSysFieldAttenuationCtlr_ctor_char(const char* pcModifierName)
 {
     NiPSysModifierFloatCtlr_ctor_char(this, pcModifierName);
     vftable = NiPSysFieldAttenuationCtlr_vftable;
@@ -278,22 +273,14 @@ void NiPSysFieldAttenuationCtlr_dtor(void)
 
 // @f4 0x141c71f60
 class NiPSysFieldAttenuationCtlr;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void NiPSysModifierCtlr_dtor(NiPSysFieldAttenuationCtlr* controller);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 NiPSysFieldAttenuationCtlr* NiPSysFieldAttenuationCtlr_scalar_deleting_dtor(NiPSysFieldAttenuationCtlr* controller, uint32_t flags)
 {
     NiPSysModifierCtlr_dtor(controller);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, controller, false);
+        operator delete(controller);
     }
     return controller;
 }

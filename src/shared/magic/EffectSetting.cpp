@@ -18,7 +18,8 @@
 #include "shared/TESCondition.h"
 #include "shared/TESDataHandler.h"
 #include "types/ScrapHeap.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/TESFullName.h"
 #include "types/TESEffectShader.h"
 #include "types/BGSImpactDataSet.h"
@@ -419,9 +420,7 @@ bool EffectSetting::Load(TESFile* apFile)
         case 'DDNS':
             {
                 uint32_t count = apFile->m_actualChunkSize >> 3;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                SoundPair* pairs = (SoundPair*)ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), uint64_t(count) << 4, 8);
+                SoundPair* pairs = (SoundPair*)ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), uint64_t(count) << 4, 8);
                 TESFile_GetChunkDataStructArrayStream_EffectSetting_SoundPair(apFile, pairs, count);
                 for (uint32_t i = 0; i < count; ++i) {
                     uint32_t size = EffectSounds.iSize;
@@ -437,9 +436,7 @@ bool EffectSetting::Load(TESFile* apFile)
                     if (!found)
                         BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator_Add(&EffectSounds, &pairs[i]);
                 }
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                ScrapHeap_Deallocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), pairs);
+                ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), pairs);
             }
             break;
         case 'DIDE':
@@ -1073,7 +1070,6 @@ extern char MemoryManager_Instance_cbuffer;
 
 void BSSimpleList_EffectSetting_RemoveAll(void*, void*, void*);
 void* MemoryManager_Allocate(void*, unsigned int, void*, bool);
-void MemoryManager_Deallocate(void*, void*, bool);
 void MemoryManager_UpdateInitState(void*, void*);
 
 void EffectSetting::EffectSetting_SetCounterEffects(const BSSimpleList* arCounterEffects)
@@ -1092,9 +1088,7 @@ void EffectSetting::EffectSetting_SetCounterEffects(const BSSimpleList* arCounte
             node = counterEffects.m_pkNext;
             if (node != nullptr) {
                 BSSimpleList_EffectSetting_RemoveAll(node, nullptr, nullptr);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+                operator delete(node);
             }
             counterEffects.m_pkNext = next;
         } while (next != nullptr);
@@ -1170,7 +1164,7 @@ void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 layout::EffectSetting* EffectSetting_CreateFilter()
 {
-    layout::EffectSetting* v0;
+    layout::EffectSetting* result;
     layout::EffectSetting* r1;
     if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
@@ -1178,13 +1172,13 @@ layout::EffectSetting* EffectSetting_CreateFilter()
     uint8_t* allocate = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (uint64_t)0x1b0, 0, false);
     if ((uint64_t)allocate != (uint64_t)0) {
         r1 = EffectSetting_ctor(allocate);
-        v0 = r1;
+        result = r1;
     } else {
-        v0 = nullptr;
+        result = nullptr;
     }
-    v0->data.iFlags = 0;
-    v0->data.pAssociatedSkill = nullptr;
-    return v0;
+    result->data.iFlags = 0;
+    result->data.pAssociatedSkill = nullptr;
+    return result;
 }
 }   // namespace ns_EffectSetting_CreateFilter
 
@@ -2923,11 +2917,6 @@ TaggedNode* EffectSetting_SoundPair_ctor(TaggedNode* node, int aeID, void* apSou
 
 // @f4 0x1400713e0  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_EffectSetting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_EffectSetting_dtor(ListNode* list)
 {
@@ -2937,9 +2926,7 @@ void BSSimpleList_EffectSetting_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_EffectSetting_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -3109,10 +3096,6 @@ TESObjectLIGH* LookupLightForm(void* context, const uint32_t* auiID)
 
 // @f4 0x1400716a0
 namespace ns_BSSimpleList_EffectSetting_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 extern void BSSimpleList_EffectSetting_RemoveAll(void*, int, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
@@ -3127,10 +3110,7 @@ Cls* Cls::BSSimpleList_EffectSetting_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_EffectSetting_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
     return this;
 }
@@ -3138,11 +3118,6 @@ Cls* Cls::BSSimpleList_EffectSetting_scalar_deleting_dtor(int flags)
 
 // @f4 0x140071700
 namespace ns_ConcreteFormFactory_EffectSetting_21_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for EffectSetting (form type 0x15).
 struct EffectSettingFormFactory {
     const void* vtable;
@@ -3159,9 +3134,7 @@ EffectSettingFormFactory* EffectSettingFormFactory_DeletingDestructor(EffectSett
     IFormFactory_UnregisterFormFactory(0x15);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        operator delete(factory);
     }
     return factory;
 }
@@ -3170,10 +3143,6 @@ EffectSettingFormFactory* EffectSettingFormFactory_DeletingDestructor(EffectSett
 // @f4 0x140071770
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_EffectSetting_21_67_2_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -3195,10 +3164,7 @@ ConcreteFormFactory<EffectSetting, 21>* ConcreteObjectFormFactory_EffectSetting_
 {
     object->ConcreteFormFactory<EffectSetting, 21>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3212,20 +3178,13 @@ public:
     void* EffectSetting_scalar_deleting_dtor(unsigned int flags);
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void EffectSetting_dtor(void* object);
 
 void* EffectSetting::EffectSetting_scalar_deleting_dtor(unsigned int flags)
 {
     EffectSetting_dtor(this);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3249,11 +3208,6 @@ template unsigned int BSTArray<ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapA
 // @f4 0x1400718c0  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_EffectSetting_AddHead {
 struct Effect;
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 
 struct EffectNode
 {
@@ -3265,9 +3219,7 @@ struct EffectNode
 
 inline void* AllocateEffectNode()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(EffectNode), 0, false);
+    return operator new(sizeof(EffectNode));
 }
 
 typedef EffectNode* (*MakeEffectNode)(Effect* previous, void* context);
@@ -3312,14 +3264,9 @@ template void BSTArray<ns_BSTArray_EffectSetting_SoundPair_BSTArrayHeapAllocator
 
 // @f4 0x1400719d0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_EffectSetting_21_Create {
-class MemoryManager;
 class EffectSetting;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern EffectSetting* EffectSetting_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -3335,12 +3282,9 @@ public:
 EffectSetting* ConcreteFormFactory<EffectSetting, static_cast<ENUM_FORM_ID>(21)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x1b0;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return EffectSetting_ctor(storage);
     }
@@ -3700,18 +3644,8 @@ namespace ns_BSSimpleList_EffectSetting_RemoveAll {
 class EffectSetting;
 struct BSSimpleList_EffectSetting_ptr { EffectSetting* m_item; BSSimpleList_EffectSetting_ptr* m_pkNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void BSSimpleList_EffectSetting_RemoveAll(BSSimpleList_EffectSetting_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {

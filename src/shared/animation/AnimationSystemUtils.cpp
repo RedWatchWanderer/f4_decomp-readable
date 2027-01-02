@@ -97,11 +97,23 @@ bool AnimationSystemUtils_lambda_4b841932_operator_call(void* context, Entry** a
 
 // @f4 0x1407ff7e0  shared/animation/AnimationSystemUtils.cpp:129
 // src: REASONED initializes the selected object fields to their observed default values.
+namespace AnimationSystemUtils
+{
+struct UtilsClipData
+{
+    uint64_t pClipData; // +0x0
+    uint64_t pAnimData; // +0x8
+    char pad10[0x8];
+    uint32_t fCurrentTime; // +0x18
+};
+}
+
 uint8_t* InitializeFields0And8And10And18(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
+    AnimationSystemUtils::UtilsClipData* pThis = reinterpret_cast<AnimationSystemUtils::UtilsClipData*>(fields);
+    pThis->pClipData = 0;
+    pThis->pAnimData = 0;
     *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 24) = 0;
+    pThis->fCurrentTime = 0;
     return fields;
 }
 
@@ -240,10 +252,7 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, 
     unsigned char clipGeneratorName[8];
     AnimationClipDataSingleton_AnimationClipData tmp2;
     unsigned char value7;
-    void* result3;
-    void* result4;
     unsigned char result5;
-    unsigned char result6;
     void* result = BSFixedString_ctor(clipGeneratorName, arEventName, arGraphName, arClipData);
     unsigned char result2 = AnimationEventLookupSingleton_GetClipGeneratorForEvent(arGraphName, arEventName, clipGeneratorName);
     unsigned char value9;
@@ -252,8 +261,8 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, 
         if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
         {
             BSFixedString_QEmptyString_local_static_guard |= 1;
-            result3 = BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
-            result4 = atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
+            BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
+            atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
         }
         tmp2.pClipData = 0;
         tmp2.pAnimData = 0;
@@ -263,7 +272,7 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, 
             value7 = result5;
             goto L_bb;
         }
-        result6 = BSTArray_Add_AnimationSystemUtils(arClipData, tmp2.pClipData, tmp2.pAnimData);
+        BSTArray_Add_AnimationSystemUtils(arClipData, tmp2.pClipData, tmp2.pAnimData);
         value9 = 1;
     }
     else
@@ -272,7 +281,7 @@ int AnimationSystemUtils_GetStoredClipInfoFromEvent(void* arSubGraphIdentifier, 
         L_bb: ;
         value9 = 0;
     }
-    void* result7 = BSFixedString_dtor(clipGeneratorName);
+    BSFixedString_dtor(clipGeneratorName);
     return value9;
 }
 }   // namespace ns_AnimationSystemUtils_GetStoredClipInfoFromEvent
@@ -323,8 +332,8 @@ bool AnimationSystemUtils_GetTimesForClipDataFromEvent(MeasureSource* source, Me
 // The same measurement when only the first result is wanted.
 bool AnimationSystemUtils_GetEventTimeFromClipData(MeasureSource* arClipData, MeasureTarget* arEventName, float* arfTime, bool abRelativeToCurrent)
 {
-    float unused;
-    return AnimationSystemUtils_GetTimesForClipDataFromEvent(arClipData, arEventName, arfTime, &unused, abRelativeToCurrent);
+    float funused;
+    return AnimationSystemUtils_GetTimesForClipDataFromEvent(arClipData, arEventName, arfTime, &funused, abRelativeToCurrent);
 }
 
 // @f4 0x140800520  shared/animation/AnimationSystemUtils.cpp:503
@@ -553,12 +562,7 @@ struct BoundAnimationData {  // src: PDB 1.10.155
     float Duration;
 };
 
-struct UtilsClipData {  // src: PDB 1.10.155
-    AnimationData* pClipData;
-    BoundAnimationData* pAnimData;
-    float fPlaybackSpeed;
-    char pad1[0x0C];
-};
+struct UtilsClipData;
 
 struct BSScrapArray_AnimationSystemUtils_UtilsClipData {  // src: PDB 1.10.155
     char pad0[8];
@@ -679,9 +683,7 @@ uint8_t AnimationSystemUtils_CreateAnimationClipInfoFromStoredData(uint64_t arId
     clipData.value2 = static_cast<uint64_t>(0);
     const uint64_t callResult1 = AnimationClipDataSingleton_GetClipInformation_2(value1, arIdentifier, arClipGeneratorName, arAnimationName, reinterpret_cast<uintptr_t>(&clipData));
     if (static_cast<uint8_t>(callResult1) != 0) {
-        const uint64_t value22 = clipData.value2;
-        const uint64_t value12 = clipData.value1;
-        BSTArray_Add_AnimationSystemUtils(arClipData, value12, value22);
+        BSTArray_Add_AnimationSystemUtils(arClipData, clipData.value1, clipData.value2);
         return 1;
     }
     return 0;
@@ -943,16 +945,16 @@ extern "C" NiControllerManager* NiControllerManager_GetNiControllerManager(void*
 // Checks whether any entry carries the wanted value.  src: reasoned name
 bool AnimationSystemUtils_DoesControllerManagerHaveActiveSequences(void* ar3D)
 {
-    bool found = false;
+    bool breturnVal = false;
     NiControllerManager* pmanagerC = NiControllerManager_GetNiControllerManager(ar3D);
     if (pmanagerC != 0) {
         uint32_t uisequenceCountC = pmanagerC->m_kSequenceArray_m_usSize;
-        for (uint32_t ui = 0; ui < uisequenceCountC && !found; ++ui) {
+        for (uint32_t ui = 0; ui < uisequenceCountC && !breturnVal; ++ui) {
             NiControllerSequence* psequence = pmanagerC->m_kSequenceArray_m_pBase[ui];
-            found = psequence != 0 && psequence->m_eState == 1;
+            breturnVal = psequence != 0 && psequence->m_eState == 1;
         }
     }
-    return found;
+    return breturnVal;
 }
 }   // namespace ns_AnimationSystemUtils_DoesControllerManagerHaveActiveSequences
 
@@ -1946,7 +1948,7 @@ namespace BSResource
 
 namespace BShkbHkxDBUtils
 {
-    const BSFixedString& QTXTExtension();
+    const BSFixedString& QHKXExtension();
     const BSFixedString& QHKTExtension();
 }
 
@@ -1977,7 +1979,7 @@ namespace AnimationSystemUtils
         {
         BSStaticStringT<260> hkxFile;
         hkxFile.Set(file.c_str());
-        hkxFile += BShkbHkxDBUtils::QTXTExtension().QString();
+        hkxFile += BShkbHkxDBUtils::QHKXExtension().QString();
         BSResource::ID hkxID(hkxFile.c_str());
         BShkbHkxDB::NameContext hkxName(hkxFile.c_str());
         BSResource::ID hkxContextID(hkxName.pName);
@@ -2960,11 +2962,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -2975,9 +2977,9 @@ void* BSTObjectArena_ctor_AnimationGraphData(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -3315,7 +3317,7 @@ struct Object3;
 
 struct Object
 {
-    Object2* m0; // +0x0
+    Object2* rFunctor; // +0x0
 };
 
 struct Object2
@@ -3338,7 +3340,7 @@ unsigned char AnimationClipDataSingleton_QueueSubgraphAndOffsetData(void*, void*
 // lambda, which has no name a source can spell, so the placeholder stays
 int BSTScrapSet_SetForEachConstShimFunctor_lambda_d21a29df_operator_call(Object* apArg1, void* akKey)
 {
-    Object2* value = apArg1->m0;
+    Object2* value = apArg1->rFunctor;
     if ((AnimationClipDataSingleton_ContainsSubgraphAndOffsetData(BSTSingletonSDMBase_pinstanceS_AnimationClipDataSingleton, akKey)) == 0)
     {
         int value2;
@@ -3853,13 +3855,7 @@ NiQuaternion& NiQuaternion::operator*=(NiQuaternion const& q)
 
 // @f4 0x1408060a0
 namespace ns_BGSAnimationSubGraphDataSingleton_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSAnimationSubGraphDataSingleton_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSAnimationSubGraphDataSingleton_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -3867,9 +3863,7 @@ void* BGSAnimationSubGraphDataSingleton_scalar_deleting_dtor(void* object, uint3
     BGSAnimationSubGraphDataSingleton_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -3877,11 +3871,6 @@ void* BGSAnimationSubGraphDataSingleton_scalar_deleting_dtor(void* object, uint3
 
 // @f4 0x140806100
 namespace ns_AnimationGraphData_WeightedClipData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // Original: AnimationGraphData::WeightedClipData::scalar deleting destructor. src: reasoned name. An object seen only as the parts its destructor destroys.
 struct WeightedClipData {
     char unk000[0x8];
@@ -3898,10 +3887,7 @@ void* AnimationGraphData_WeightedClipData_scalar_deleting_dtor(WeightedClipData*
     BSFixedString_dtor(object->AnimationFilename);
     BSFixedString_dtor(object->ClipGeneratorName);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }

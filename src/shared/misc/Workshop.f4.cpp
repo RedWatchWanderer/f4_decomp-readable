@@ -17,6 +17,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "TESObjectREFR.h"
 #include "BSSimpleList.h"
@@ -376,10 +377,6 @@ void Workshop::ScrapAll(unsigned int& arScrapped, unsigned int& arStored)
 
 // @f4 0x1401ee3e0  shared/misc/Workshop.cpp:15350
 namespace ns_Workshop_GetLoadedCounts {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
@@ -966,15 +963,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -1399,15 +1394,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -1601,17 +1594,15 @@ public:
   }
 
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject) {
-        apObject->IncRefCount();
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
       }
-      m_pObject = apObject;
-      if (pOld) {
-        pOld->DecRefCount();
-      }
-    }
-    return *this;
+      return *this;
   }
 
   T *operator->() const { return m_pObject; }
@@ -1920,15 +1911,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -1994,41 +1983,8 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandl
     return spSmartPointerOut.m_pObject != nullptr;
 }
 
-// The engine heap.  src: PC_PDB_2019 MemoryManager
-class MemoryManager;
-
-// The heap and its init fence.  src: PC_PDB_2019 (cbuffer, uiinitFence)
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    // Returns the heap, setting it up on first use.
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* apMemoryManager, unsigned int* apInitFence);
-};
-
 namespace Workshop {
-    // src: PC_PDB_2019 Workshop::ContextData
-    struct ContextData {
-        NiPoint3 LookPos;
-        NiPoint3 LookDir;
-        float fZAngle;
-        TESObjectCELL* pParentCell;
-        TESWorldSpace* pWorldSpace;
-    };
+    struct ContextData;
 
     // src: PC_PDB_2019 0x140213720
     bool CanStoreRef(TESObjectREFR& arRef);
@@ -2049,7 +2005,6 @@ namespace Workshop {
         // src: PC_PDB_2019 0x1402366d0
         RequestStoreCallback(TESObjectREFR& arRef, const ContextData& arContext);
 
-        static void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
         static void operator delete(void* apMem);
 
         uint64_t unk8;
@@ -2167,13 +2122,6 @@ public:
     uint32_t iFormID;
     uint16_t sInGameFormFlags;
     FormType cFormType;
-};
-
-
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* keyword, const TBO_InstanceData* instanceData) const;
 };
 
 
@@ -2393,8 +2341,6 @@ namespace PowerUtils
     {
     public:
         ~PowerGrid();
-
-        static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
         bool IsEmpty() const { return uiCapacity - uiFree == 0; }
 
@@ -2701,15 +2647,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -3363,11 +3307,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -3502,7 +3445,21 @@ struct PowerLink
 class ExtraPowerLinks : public BSExtraData
 {
 public:
-    char cPad00[0x18];
+    PowerLink* begin() const
+    {
+        PowerLink* pBegin = 0;
+        if (uiCount)
+            pBegin = pLinks;
+        return pBegin;
+    }
+    PowerLink* end() const
+    {
+        PowerLink* pEnd = 0;
+        if (uiCount)
+            pEnd = pLinks + uiCount;
+        return pEnd;
+    }
+
     PowerLink* pLinks;        // 0x18
     unsigned int uiCapacity;  // 0x20
     unsigned int uiPad24;
@@ -3525,8 +3482,9 @@ public:
         }
         if (pPowerLinks)
         {
-            const PowerLink* pEnd = pPowerLinks->uiCount ? pPowerLinks->pLinks + pPowerLinks->uiCount : 0;
-            for (const PowerLink* pLink = pPowerLinks->uiCount ? pPowerLinks->pLinks : 0; pLink != pEnd; ++pLink)
+            PowerLink* pLink = pPowerLinks->begin();
+            PowerLink* pEnd = pPowerLinks->end();
+            for (; pLink != pEnd; ++pLink)
             {
                 TESForm* pForm = TESForm::GetFormByNumericID(pLink->uiFormID);
                 if (arFunc(pForm ? static_cast<TESObjectREFR*>(pForm)->GetHandle() : BSUntypedPointerHandle_21_5_hNull, pLink->uiValue) == BSContainer::Stop)
@@ -3537,7 +3495,6 @@ public:
 
     char cPad00[0x08];
     BaseExtraList ExtraData;            // 0x08
-    char cPad09[0x20 - 0x09];
     BSReadWriteLock kExtraLock;     // 0x20
 };
 
@@ -3612,11 +3569,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -3702,28 +3658,6 @@ enum ForEachResult
 };
 }
 
-namespace SplineUtils
-{
-struct FindOtherEndpointFunc
-{
-    // Keeps the first link that is not the start point (and its value); stops once one is found.
-    BSContainer::ForEachResult operator()(const BSPointerHandle<TESObjectREFR>& ahLink, unsigned int auiValue)
-    {
-        if (!(ahLink == hEndpoint))
-        {
-            hOtherEndpoint = ahLink;
-            uiValue = auiValue;
-        }
-        return (hOtherEndpoint == BSUntypedPointerHandle_21_5_hNull) ? BSContainer::Continue : BSContainer::Stop;
-    }
-
-    BSPointerHandle<TESObjectREFR> hEndpoint;
-    BSPointerHandle<TESObjectREFR> hOtherEndpoint;
-    unsigned int uiValue;
-};
-}
-
-
 // Holds a read lock for its scope.
 class BSAutoReadLock
 {
@@ -3751,7 +3685,21 @@ struct PowerLink
 class ExtraPowerLinks : public BSExtraData
 {
 public:
-    char cPad00[0x18];
+    PowerLink* begin() const
+    {
+        PowerLink* pBegin = 0;
+        if (uiCount)
+            pBegin = pLinks;
+        return pBegin;
+    }
+    PowerLink* end() const
+    {
+        PowerLink* pEnd = 0;
+        if (uiCount)
+            pEnd = pLinks + uiCount;
+        return pEnd;
+    }
+
     PowerLink* pLinks;        // 0x18
     unsigned int uiCapacity;  // 0x20
     unsigned int uiPad24;
@@ -3774,8 +3722,9 @@ public:
         }
         if (pPowerLinks)
         {
-            const PowerLink* pEnd = pPowerLinks->uiCount ? pPowerLinks->pLinks + pPowerLinks->uiCount : 0;
-            for (const PowerLink* pLink = pPowerLinks->uiCount ? pPowerLinks->pLinks : 0; pLink != pEnd; ++pLink)
+            PowerLink* pLink = pPowerLinks->begin();
+            PowerLink* pEnd = pPowerLinks->end();
+            for (; pLink != pEnd; ++pLink)
             {
                 TESForm* pForm = TESForm::GetFormByNumericID(pLink->uiFormID);
                 if (arFunc(pForm ? static_cast<TESObjectREFR*>(pForm)->GetHandle() : BSUntypedPointerHandle_21_5_hNull, pLink->uiValue) == BSContainer::Stop)
@@ -3786,7 +3735,6 @@ public:
 
     char cPad00[0x08];
     BaseExtraList ExtraData;            // 0x08
-    char cPad09[0x20 - 0x09];
     BSReadWriteLock kExtraLock;     // 0x20
 };
 
@@ -3857,12 +3805,7 @@ namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern const void* const std_Func_impl_vftable_lambda_99b9e662;
-
-void MemoryManager_UpdateInitState(char* apHeap, unsigned int* apInitFlag);
-void* MemoryManager_Allocate(char* apHeap, size_t aSize, unsigned int aAlign, bool aAligned);
 
 struct GridScatterTable;
 struct GridSetShimFunctor;
@@ -3899,9 +3842,7 @@ struct FuncBase
 
     FuncBase(const void* ap0, const void* ap1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* pMem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(FuncImpl), 0, false);
+        void* pMem = operator new(sizeof(FuncImpl));
         if (!pMem)
             std::_Xbad_alloc();
         pImpl = ::new (pMem) FuncImpl(ap0, ap1);
@@ -4018,15 +3959,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -4280,14 +4219,12 @@ public:
 
     NiPointer& operator=(T* apObject) {
         if (m_pObject != apObject) {
-            if (apObject) {
-                apObject->IncRefCount();
-            }
             T* prev = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
             m_pObject = apObject;
-            if (prev) {
+            if (prev)
                 prev->DecRefCount();
-            }
         }
         return *this;
     }
@@ -4350,21 +4287,23 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template <class T, class Manager = HandleManager>
 class BSPointerHandleManagerInterface {
 public:
-    static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arOut) {
-        uint32_t raw = arHandle.m_handle.m_handle;
-        if (raw == 0) {
-            arOut = 0;
-            return arOut.m_pObject != 0;
+    static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arOut)
+    {
+        const unsigned int bits = arHandle.m_handle.m_handle;
+        if (bits)
+        {
+            const unsigned int index = bits & 0x1fffff;
+            const unsigned int age = bits & 0x3e00000;
+            HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+            arOut = static_cast<T*>(entry.m_object);
+            if (!(entry.m_flags & 0x4000000) || (entry.m_flags & 0x3e00000) != age || (static_cast<unsigned int>(arOut.m_pObject->m_uiRefCount) >> 11) != index)
+            {
+                arHandle.m_handle.m_handle = 0;
+                arOut = 0;
+            }
         }
-        uint32_t index = raw & 0x1fffff;
-        uint32_t age = raw & 0x3e00000;
-        HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-        T* obj = entry.m_object ? static_cast<T*>(entry.m_object) : 0;
-        arOut = obj;
-        uint32_t flags = entry.m_flags;
-        if ((flags & (1u << 26)) == 0 || (flags & 0x3e00000) != age ||
-            (arOut.m_pObject->m_uiRefCount >> 11) != index) {
-            arHandle.m_handle.m_handle = 0;
+        else
+        {
             arOut = 0;
         }
         return arOut.m_pObject != 0;
@@ -4662,8 +4601,7 @@ public:
   virtual void DeleteThis() throw();
   long m_uiRefCount;
   void Release() {
-    unsigned remaining = _InterlockedDecrement(&m_uiRefCount);
-    if (!(remaining & 1023))
+    if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0)
       DeleteThis();
   }
 };
@@ -4713,14 +4651,14 @@ public:
       _InterlockedIncrement(&m_pObject->m_uiRefCount);
   }
   void Set(T *v) {
-    T *old = m_pObject;
-    if (old != v) {
-      if (v)
-        _InterlockedIncrement(&v->m_uiRefCount);
-      m_pObject = v;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != v) {
+          T *old = m_pObject;
+          if (v)
+              _InterlockedIncrement(&v->m_uiRefCount);
+          m_pObject = v;
+          if (old)
+              old->Release();
+      }
   }
   ~NiPointer() {
     if (m_pObject)
@@ -4735,34 +4673,46 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template <class T, class M> class BSPointerHandleManagerInterface {
 public:
   typedef BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> H;
-  static bool GetSmartPointer(H &handle, NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      out.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index) {
-        handle.value = 0;
-        out.Set(0);
+  static bool GetSmartPointer(H &handle, NiPointer<T> &out)
+  {
+      const unsigned int bits = handle.value;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          out.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(out.m_pObject->m_uiRefCount) >> 11) != index)
+          {
+              handle.value = 0;
+              out.Set(0);
+          }
       }
-    } else
-      out.Set(0);
-    return out.m_pObject != 0;
+      else
+      {
+          out.Set(0);
+      }
+      return out.m_pObject != 0;
   }
-  static bool GetSmartPointer(const H &handle, NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      out.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.m_pObject->m_uiRefCount) >> 11) != index) {
-        out.Set(0);
+  static bool GetSmartPointer(const H &handle, NiPointer<T> &out)
+  {
+      const unsigned int bits = handle.value;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          out.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(out.m_pObject->m_uiRefCount) >> 11) != index)
+          {
+              out.Set(0);
+          }
       }
-    } else
-      out.Set(0);
-    return out.m_pObject != 0;
+      else
+      {
+          out.Set(0);
+      }
+      return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
@@ -5058,15 +5008,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -5501,15 +5449,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -5643,15 +5589,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *m_pObject;
@@ -7094,11 +7040,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -7214,25 +7159,6 @@ void BSTArrayBase_dtor(BSTArrayBase* apBase);
 bool BSTArrayBase_InitialReserve(BSTArrayBase* apBase, const BSTArrayBase::IAllocatorFunctor& arAllocator, unsigned int auiCount,
                    unsigned int auiItemSize);
 
-// The memory manager's storage and its initialization fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-    void* Allocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
 class TESFileArray;
 class TESForm
 {
@@ -7283,7 +7209,6 @@ typedef BSTTuple<TESBoundObject*, unsigned int> ScrapItem;
 class HeapScrapArray : public BSTArrayHeapAllocator, public BSTArrayBase
 {
 public:
-    static void* operator new(unsigned __int64 auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
     static void operator delete(void*) {}
 
     __forceinline explicit HeapScrapArray(unsigned int auiReserve)
@@ -7417,14 +7342,7 @@ int FormatTextBuffer(char* apBuffer, unsigned __int64 auiSize, const char* apFor
 namespace Workshop {
 bool FreeBuild();
 
-struct ContextData
-{
-    float LookPos[3];
-    float LookDir[3];
-    float fZAngle;
-    void* pParentCell;
-    void* pWorldSpace;
-};
+struct ContextData;
 
 class RequestScrapCallback;
 RequestScrapCallback* Workshop_RequestScrapCallback_ctor(void* apMemory, TESObjectREFR& arRef, const ContextData& arContext,
@@ -7496,9 +7414,9 @@ void Workshop::RequestScrapRef(TESObjectREFR& arRef, const ContextData& arContex
             strcpy_s(message, 260, Workshop_sWorkshopScrapPrompt_uValue_str);
     }
 
-    void* pCallbackMemory = MemoryManager::GetSingleton().Allocate(0x50, 0, false);
+    void* pCallbackMemory = operator new(0x50);
     ExamineConfirmMenu::SetConfirmCallback(pCallbackMemory ? Workshop_RequestScrapCallback_ctor(pCallbackMemory, arRef, arContext, pItems) : 0);
-    void* pDataMemory = MemoryManager::GetSingleton().Allocate(0x40, 0, false);
+    void* pDataMemory = operator new(0x40);
     ExamineConfirmMenu::InitDataScrap* pdata =
         pDataMemory ? ExamineConfirmMenu::ExamineConfirmMenu_InitDataScrap_ctor(pDataMemory, message, "$SCRAP", pname, *pItems) : 0;
     BSUIMessageData::SendUIPtrMessage(InterfaceStrings::QExamineConfirmMenu(), UIMT_SHOW, pdata);
@@ -8167,8 +8085,6 @@ namespace PowerUtils
     public:
         ~PowerGrid();
 
-        static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
-
         bool IsEmpty() const { return uiCapacity - uiFree == 0; }
 
         char cData00[0xc];
@@ -8220,26 +8136,7 @@ template void BSTArray<PowerUtils::PowerGrid*>::ConditionalRemove<lambda_7a77919
 
 // @f4 0x140221ad0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_WorkshopMenuNode {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -8291,8 +8188,6 @@ public:
 
     // Workshop::WorkshopMenuNode::Clear  // src: modding community (Buffout 4 PDB)
     void Clear();
-
-    static void operator delete(void* memory) { GetMemoryManager().Deallocate(memory, false); }
 
     uint8_t pad00[0x10];
     ChildArray children;  // src: reasoned (+0x10)
@@ -10459,14 +10354,12 @@ public:
 
     NiPointer& operator=(T* apObject) {
         if (m_pObject != apObject) {
-            if (apObject) {
-                apObject->IncRefCount();
-            }
             T* prev = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
             m_pObject = apObject;
-            if (prev) {
+            if (prev)
                 prev->DecRefCount();
-            }
         }
         return *this;
     }
@@ -10489,21 +10382,23 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template <class T, class Manager = HandleManager>
 class BSPointerHandleManagerInterface {
 public:
-    static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arOut) {
-        uint32_t raw = arHandle.m_handle.m_handle;
-        if (raw == 0) {
-            arOut = 0;
-            return arOut.m_pObject != 0;
+    static bool GetSmartPointer(BSPointerHandle<T>& arHandle, NiPointer<T>& arOut)
+    {
+        const unsigned int bits = arHandle.m_handle.m_handle;
+        if (bits)
+        {
+            const unsigned int index = bits & 0x1fffff;
+            const unsigned int age = bits & 0x3e00000;
+            HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+            arOut = static_cast<T*>(entry.m_object);
+            if (!(entry.m_flags & 0x4000000) || (entry.m_flags & 0x3e00000) != age || (static_cast<unsigned int>(arOut.m_pObject->m_uiRefCount) >> 11) != index)
+            {
+                arHandle.m_handle.m_handle = 0;
+                arOut = 0;
+            }
         }
-        uint32_t index = raw & 0x1fffff;
-        uint32_t age = raw & 0x3e00000;
-        HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-        T* obj = entry.m_object ? static_cast<T*>(entry.m_object) : 0;
-        arOut = obj;
-        uint32_t flags = entry.m_flags;
-        if ((flags & (1u << 26)) == 0 || (flags & 0x3e00000) != age ||
-            (arOut.m_pObject->m_uiRefCount >> 11) != index) {
-            arHandle.m_handle.m_handle = 0;
+        else
+        {
             arOut = 0;
         }
         return arOut.m_pObject != 0;
@@ -11280,25 +11175,6 @@ int TESObjectCELL::ForEachReference(void* aFunc)
 
 // @f4 0x14023a900  shared/misc/Workshop.cpp:2236
 namespace ns_PowerUtils_PowerGrid_dtor {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -11348,11 +11224,6 @@ class BSTSet
 {
 public:
     ~BSTSet() { BSTScatterTableBase_dtor_PowerUtils_GridConnection((BSTScatterTableBaseStub*)&uiPad08); }
-
-    void operator delete(void* apMemory)
-    {
-        MemoryManager::GetSingleton().Deallocate(apMemory, false);
-    }
 
     unsigned __int64 uiPad00;
     unsigned int uiPad08;
@@ -11450,22 +11321,9 @@ PowerUtils::PowerGrid::~PowerGrid()
 
 // @f4 0x14023af30
 namespace ns_Workshop_hknpCountIntersectingRefsCollector_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-// The engine's heap.  src: modding community (MemoryManager::GetSingleton)
-inline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
-
 // A shared pair of names.
 struct Parent {
-    static void operator delete(void* memory) { GetMemoryManager().Deallocate(memory, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     volatile long uiRefCount;
     BSFixedString ParentName;
@@ -11536,11 +11394,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -12350,7 +12207,6 @@ struct BSTDefaultScatterTable;
 template <class K, template <class> class HashPolicy>
 class BSTSet {
 public:
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     void Insert(const K& key) { table.SetAt(key, key); }
 
@@ -12530,11 +12386,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();

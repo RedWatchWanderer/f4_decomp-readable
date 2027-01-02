@@ -269,12 +269,13 @@ extern void hkStringPtr_ctor(uint64_t);
 
 uint64_t * hkMemoryResourceHandle_ctor_hkResourceHandle(uint64_t *self)
 {
-  *(uint32_t *)(self + 1) = 0xffff0001;
+  fields::hkMemoryResourceHandle* pThis = reinterpret_cast<fields::hkMemoryResourceHandle*>(self);
+  pThis->m_memSizeAndRefCount = 0xffff0001;
   *self = reinterpret_cast<uint64_t>(hkMemoryResourceHandle_vftable);
   self[2] = 0;
   hkStringPtr_ctor((uint64_t)(self + 3));
-  self[4] = 0;
-  *(uint32_t *)(self + 5) = 0;
+  reinterpret_cast<uint64_t&>(pThis->m_references_m_data) = 0;
+  pThis->m_references_m_size = 0;
   *(uint32_t *)&((fields::hkMemoryResourceHandle *)self)->m_references_m_capacityAndFlags = 0x80000000;
   return self;
 }
@@ -512,7 +513,7 @@ public:
 
 int hkMemoryResourceContainer::getNumContainers()
 {
-    return *reinterpret_cast<const int*>(reinterpret_cast<const char*>(this) + 0x38);
+    return reinterpret_cast<fields::hkMemoryResourceContainer*>(this)->m_children_m_size;
 }
 }   // namespace ns_hkMemoryResourceContainer_getNumContainers
 
@@ -1057,13 +1058,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -1087,13 +1081,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -1114,11 +1101,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkContainerResourceMap_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x20);
   }
 }
 }   // namespace ns_hkContainerResourceMap_operator_delete
@@ -1205,11 +1192,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkResourceMap_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 8);
   }
 }
 }   // namespace ns_hkResourceMap_operator_delete
@@ -1455,12 +1442,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hkResourceMap_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkResourceMap_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -1617,11 +1604,7 @@ template void hkArrayBase<hkRefPtr<hkMemoryResourceContainer> >::_pushBack(hkMem
 // @f4 0x141efa8e0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkRefPtr_hkMemoryResourceHandle_pushBack {
 // src: PC_PDB_2019 0x141efa8e0
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
+class hkMemoryAllocator;
 
 
 class hkMemoryResourceHandle : public hkReferencedObject
@@ -1832,9 +1815,6 @@ public:
 };
 
 // A reference to any referenced object (it also keeps its class, not used here).
-class hkRefVariant : public hkRefPtr<hkReferencedObject>
-{
-};
 
 namespace hkArrayUtil
 {
@@ -2004,26 +1984,26 @@ int hkArrayBase_hkRefPtr_hkMemoryResourceHandle::hkArrayBase_hkRefPtr_hkMemoryRe
 
 // @f4 0x141efaff0  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:135
 namespace ns_hkResourceContainer_getType {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hkResourceContainer virtual slot 4: returns zero.
+class hkResourceContainer {
 public:
     virtual int hkResourceContainer_getType();
 };
 
-int BGSActionData::hkResourceContainer_getType() {
+int hkResourceContainer::hkResourceContainer_getType() {
     return hkResourceBase::TYPE_RESOURCE;
 }
 }   // namespace ns_hkResourceContainer_getType
 
 // @f4 0x141efb000  Havok/common/serialize/resourcedatabase/hkResourceHandle.h:70
 namespace ns_hkResourceHandle_getType {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// hkResourceHandle virtual slot 4: returns zero.
+class hkResourceHandle {
 public:
     virtual int hkResourceHandle_getType();
 };
 
-int BGSActionData::hkResourceHandle_getType() {
+int hkResourceHandle::hkResourceHandle_getType() {
     return hkResourceBase::TYPE_RESOURCE;
 }
 }   // namespace ns_hkResourceHandle_getType

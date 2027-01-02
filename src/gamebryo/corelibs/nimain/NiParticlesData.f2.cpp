@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiBound.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <math.h>
 #include <cmath>
 #include "shared/NiBinaryStream.h"
@@ -20,13 +20,8 @@ struct NiStream
     NiBinaryStream* m_pkIstr;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* mm, int* state);
-
 static inline void* HeapAlloc(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return operator new[](size);
 }
 
 struct NiColorA

@@ -438,10 +438,10 @@ void hkbCharacter::deactivate(bool cleanupOutput)
 {
     uint8_t *self = (uint8_t *)this;
     uint8_t *this_00;
-    uint64_t *v1;
+    uint64_t *oldGeneratorOutput;
     uint8_t *v2;
     uint8_t *listeners;
-    uint8_t * v4;
+    uint8_t * memoryRouter;
     int index;
     int64_t v6;
     uint8_t context[96];
@@ -482,14 +482,14 @@ void hkbCharacter::deactivate(bool cleanupOutput)
     }
     hkReferencedObject_removeReferences(*(uint8_t ***)(self + 0xa8),*(int *)(self + 0xb0),8);
     *(uint32_t *)(self + 0xb0) = 0;
-    if ((cleanupOutput) && (v1 = *(uint64_t **)(self + 0x30), v1 != nullptr)) {
-        if (*(char *)(v1 + 1) != '\0') {
-            v2 = (uint8_t *)*v1;
-            v4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            hkMemoryRouter_easyFree(*(uint8_t **)((int64_t)v4 + 0x58),v2);
+    if ((cleanupOutput) && (oldGeneratorOutput = *(uint64_t **)(self + 0x30), oldGeneratorOutput != nullptr)) {
+        if (*(char *)(oldGeneratorOutput + 1) != '\0') {
+            v2 = (uint8_t *)*oldGeneratorOutput;
+            memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+            hkMemoryRouter_easyFree(*(uint8_t **)((int64_t)memoryRouter + 0x58),v2);
         }
-        v4 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        (*(hkMemoryAllocator **)((int64_t)v4 + 0x58))->blockFree(v1, 0x10);
+        memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        (*(hkMemoryAllocator **)((int64_t)memoryRouter + 0x58))->blockFree(oldGeneratorOutput, 0x10);
         *(uint64_t *)(self + 0x30) = 0;
     }
 }
@@ -850,6 +850,17 @@ void* hkbCharacter::getLuaState()
 
 // @f4 0x14187f0a0  Havok/behavior/behavior/character/hkbCharacter.cpp:171
 namespace ns_hkbCharacter_clearUnsupportedBits {
+struct hkbCharacterData
+{
+    char pad0[0x30];
+    int64_t m_characterControllerSetup_m_controllerCinfo; // +0x30
+    char pad38[0x60];
+    int64_t m_footIkDriverInfo; // +0x98
+    int64_t m_handIkDriverInfo; // +0xA0
+    char padA8[0x10];
+    int64_t m_mirroredSkeletonInfo; // +0xB8
+};
+
 extern void hkbCharacter_ensureDriversSupportCapabilities(uint64_t, uint64_t);
 
 void hkbCharacter_clearUnsupportedBits(int64_t self,uint32_t *capabilities,bool ensureDriverSupport)
@@ -864,16 +875,16 @@ void hkbCharacter_clearUnsupportedBits(int64_t self,uint32_t *capabilities,bool 
     *capabilities &= 0xffffffa5;
   }
   else {
-    if (*(int64_t *)(value1 + 0x30) == 0) {
+    if (reinterpret_cast<hkbCharacterData*>(value1)->m_characterControllerSetup_m_controllerCinfo == 0) {
       *capabilities &= 0xffffffef;
     }
-    if (*(int64_t *)(value1 + 0x98) == 0) {
+    if (reinterpret_cast<hkbCharacterData*>(value1)->m_footIkDriverInfo == 0) {
       *capabilities &= 0xffffffbf;
     }
-    if (*(int64_t *)(value1 + 0xa0) == 0) {
+    if (reinterpret_cast<hkbCharacterData*>(value1)->m_handIkDriverInfo == 0) {
       *capabilities &= 0xfffffff7;
     }
-    if (*(int64_t *)(value1 + 0xb8) == 0) {
+    if (reinterpret_cast<hkbCharacterData*>(value1)->m_mirroredSkeletonInfo == 0) {
       *capabilities &= 0xfffffffd;
     }
   }
@@ -1279,7 +1290,7 @@ struct OutputSetup
 {
     uint8_t pad0[0x14];
     int m_numTracks; // +0x14
-    unsigned char m18; // +0x18
+    unsigned char m_enabledTracks; // +0x18
 };
 
 struct hkbCharacter
@@ -1291,10 +1302,10 @@ struct hkbCharacter
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    Object4* m_storage_m_words_m_data; // +0x0
     int m8; // +0x8
-    int mc; // +0xc
-    int m10; // +0x10
+    int m_storage_m_words_m_capacityAndFlags; // +0xc
+    int m_storage_m_numBits; // +0x10
 };
 
 struct Object4
@@ -1311,14 +1322,14 @@ void hkbCharacter::computeOutputTracks(OutputSetup* setup) const
 {
     __int64 tmp;
     setup->m_numTracks = 0;
-    hkBitFieldBase_setSizeAndFill(&setup->m18, 0, 0 + 0x17, 0);
-    Object3* value4 = (Object3*)&setup->m18;
+    hkBitFieldBase_setSizeAndFill(&setup->m_enabledTracks, 0, 0 + 0x17, 0);
+    Object3* value4 = (Object3*)&setup->m_enabledTracks;
     if ((this->md4 & 0x80) != 0)
     {
-        Object3* sub = (Object3*)&setup->m18;
-        Object4* value3 = sub->m0;
+        Object3* sub = (Object3*)&setup->m_enabledTracks;
+        Object4* words = sub->m_storage_m_words_m_data;
         setup->m_numTracks = 0x17;
-        value3->m0 |= 0x600000;
+        words->m0 |= 0x600000;
         value4 = sub;
     }
     if ((this->md4 & 0x40) != 0)
@@ -1327,7 +1338,7 @@ void hkbCharacter::computeOutputTracks(OutputSetup* setup) const
         {
             setup->m_numTracks = 0x15;
         }
-        value4->m0->m0 |= 0x100000;
+        value4->m_storage_m_words_m_data->m0 |= 0x100000;
     }
     if ((this->md4 & 0x20) != 0)
     {
@@ -1335,7 +1346,7 @@ void hkbCharacter::computeOutputTracks(OutputSetup* setup) const
         {
             setup->m_numTracks = 0x14;
         }
-        value4->m0->m0 |= 0xfe000;
+        value4->m_storage_m_words_m_data->m0 |= 0xfe000;
     }
     if ((this->md4 & 0x10) != 0)
     {
@@ -1343,7 +1354,7 @@ void hkbCharacter::computeOutputTracks(OutputSetup* setup) const
         {
             setup->m_numTracks = 0xd;
         }
-        value4->m0->m0 |= 0x1000;
+        value4->m_storage_m_words_m_data->m0 |= 0x1000;
     }
     if ((this->md4 & 8) != 0)
     {
@@ -1351,7 +1362,7 @@ void hkbCharacter::computeOutputTracks(OutputSetup* setup) const
         {
             setup->m_numTracks = 0xc;
         }
-        value4->m0->m0 |= 0xf00;
+        value4->m_storage_m_words_m_data->m0 |= 0xf00;
     }
     if ((this->md4 & 4) != 0)
     {
@@ -1359,18 +1370,18 @@ void hkbCharacter::computeOutputTracks(OutputSetup* setup) const
         {
             setup->m_numTracks = 8;
         }
-        value4->m0->m0 |= 0x80;
+        value4->m_storage_m_words_m_data->m0 |= 0x80;
     }
     if (setup->m_numTracks == 0)
     {
         setup->m_numTracks = 7;
     }
-    value4->m0->m0 |= 0x7f;
+    value4->m_storage_m_words_m_data->m0 |= 0x7f;
     int value11 = setup->m_numTracks + 0x1f;
-    value4->m10 = setup->m_numTracks;
-    if ((value4->mc & 0x3fffffff) < (value11 >> 5))
+    value4->m_storage_m_numBits = setup->m_numTracks;
+    if ((value4->m_storage_m_words_m_capacityAndFlags & 0x3fffffff) < (value11 >> 5))
     {
-        hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, value4, ((value11 >> 5) < ((value4->mc & 0x3fffffff) + (value4->mc & 0x3fffffff)) ? (value4->mc & 0x3fffffff) + (value4->mc & 0x3fffffff) : value11 >> 5), 4);
+        hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, value4, ((value11 >> 5) < ((value4->m_storage_m_words_m_capacityAndFlags & 0x3fffffff) + (value4->m_storage_m_words_m_capacityAndFlags & 0x3fffffff)) ? (value4->m_storage_m_words_m_capacityAndFlags & 0x3fffffff) + (value4->m_storage_m_words_m_capacityAndFlags & 0x3fffffff) : value11 >> 5), 4);
     }
     value4->m8 = value11 >> 5;
 }
@@ -1482,7 +1493,7 @@ struct hkaBoneAttachment {
     uint8_t unk0c[4];
     uint8_t unk10[0x50];
     uint64_t m_attachment;
-    uint8_t unk68[8];
+    uint8_t m_name[8];
     int16_t m_boneIndex;
 };
 
@@ -1493,7 +1504,7 @@ hkaBoneAttachment* hkaBoneAttachment_ctor(hkaBoneAttachment* object)
     object->vtable = vtable;
     hkStringPtr_ctor_char(&object->unk10, 0);
     object->m_attachment = 0;
-    hkStringPtr_ctor_char(&object->unk68, 0);
+    hkStringPtr_ctor_char(&object->m_name, 0);
     object->m_boneIndex = -1;
     return object;
 }
@@ -1987,13 +1998,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -2016,13 +2020,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -2075,8 +2072,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbEventQueue_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x18);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x18);
 }
 }   // namespace ns_hkbEventQueue_operator_new
 
@@ -2089,13 +2086,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -2120,13 +2110,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -2149,13 +2132,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

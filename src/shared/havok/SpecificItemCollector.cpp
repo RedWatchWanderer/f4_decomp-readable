@@ -256,8 +256,7 @@ struct CFilter
 void SpecificItemCollector_Init(Object* apThis, CFilter* arFilter)
 {
 	apThis->fMinHitFraction = 0;
-	unsigned int v0 = arFilter->uiFilter;
-	apThis->iFilter = v0;
+	apThis->iFilter = arFilter->uiFilter;
 }
 
 // @f4 0x14063b440  bsmain/BSQueuedResourceCollection.h:216

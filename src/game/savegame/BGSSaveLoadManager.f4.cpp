@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <new>
 #include "BSTArray_inst.h"
@@ -267,12 +268,7 @@ extern void TranslatePlayerIDToPlayerNameSuffix(uint64_t, BSFixedString&);
 void BGSSaveLoadManager::Create() {
     AutoMemContext memCtx(MEM_CONTEXT_SAVELOAD);
 
-    void* pMem = MemoryManager::Instance().Allocate(sizeof(BGSSaveLoadManager), 0, false);
-    if (pMem) {
-        pSaveLoadManager = new (pMem) BGSSaveLoadManager();
-    } else {
-        pSaveLoadManager = 0;
-    }
+    pSaveLoadManager = new BGSSaveLoadManager();
 
     pSaveLoadManager->bHasSaveData =
         (BSSaveDataSystemUtility_GetCanSave(&BSSaveDataSystemUtility::QInstance()) &&
@@ -791,10 +787,6 @@ public:
 class BGSSaveLoadFile
 {
 public:
-    void* operator new(size_t aSize)
-    {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
 
     BGSSaveLoadFile(const char* apFileName, bool abWrite, uint32_t auiFlags);
     void SetSaveFileName(const char* apFileName);
@@ -892,26 +884,6 @@ bool BGSSaveLoadManager::ExecuteSystemUtilityLoad(bool abAutoLoad, bool abMostRe
 // @f4 0x140cf0ba0  game/savegame/BGSSaveLoadManager.cpp:4403
 namespace ns_BGSSaveLoadManager_CopySaveGames {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-    static MemoryManager& GetSingleton();
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
 
 int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 int BSprintf(const char* apFormat, ...);
@@ -1086,8 +1058,6 @@ class BGSSaveLoadFile
 {
 public:
     BGSSaveLoadFile(const char* apName, bool abWrite, unsigned int auiSize);
-
-    static void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
 
     uint8_t unk000[0x108];
     BSSaveDataSystemUtilityFile* pFile;
@@ -1395,9 +1365,6 @@ public:
     int iDeviceID;
     bool bLoaded, bCorrupt, NeedsSync;
 
-    static void* operator new(size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     BGSSaveLoadFileEntry(const char*, int);
     void CalculateFileTime();
 };

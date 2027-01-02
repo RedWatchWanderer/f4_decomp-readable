@@ -57,6 +57,7 @@
 #include "enums/BSContainer.h"
 #include "types/CombatPath.h"
 #include "types/CombatNavmeshSearch.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14084b830  game/ai/combat/CombatBehaviorChargingMovement.cpp:2481
 namespace ns_CombatBehaviorAnimate_Update {
@@ -68,8 +69,7 @@ public:
   virtual void DeleteThis() throw();
   long refCount;
   void Release() throw() {
-    unsigned remaining = _InterlockedDecrement(&refCount);
-    if (!(remaining & 0x3ff))
+    if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
       DeleteThis();
   }
 };
@@ -84,14 +84,14 @@ public:
       m_pObject->Release();
   }
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 
@@ -136,20 +136,26 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(
-      const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
-      NiPointer<T> &out) throw() {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      out.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
-        out.Set(0);
+        const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
+        NiPointer<T> &out) throw()
+  {
+      const unsigned int bits = handle.value;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          out.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(out.m_pObject->refCount) >> 11) != index)
+          {
+              out.Set(0);
+          }
       }
-    } else
-      out.Set(0);
-    return out.m_pObject != 0;
+      else
+      {
+          out.Set(0);
+      }
+      return out.m_pObject != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
@@ -955,7 +961,7 @@ void CombatChargingSearchData::Setup(const NiPoint3& arStartLocation, const NiPo
     fCurrentAngle = 0.0f;
     if (fStartDistance > fRange + fCombatChargingNearDistance_uValue_str)
     {
-        fChargeDistance = fChargeDistance < fStartDistance ? fChargeDistance : fStartDistance;
+        fChargeDistance = BSMIN(fChargeDistance, fStartDistance);
         fGoalAngle = CombatAIFormulas_Interpolate(fStartDistance, fCombatChargingGoalAngleFarMinDistance_uValue_str, fCombatChargingGoalAngleFarMaxDistance_uValue_str, fCombatChargingGoalAngleFarMin_uValue_str, fCombatChargingGoalAngleFarMax_uValue_str);
     }
 }
@@ -3097,7 +3103,7 @@ struct CombatSharedPathT_CombatCoveredPath {
     uint8_t unk18[0x60];
     void* spPath;
     uint8_t unk80[0x20];
-    uint8_t unk_a0[0x18];
+    uint8_t PartnerArray[0x18];
     uint32_t eInternalState;
     uint8_t unk_bc[0xc];
     float fPathLength;
@@ -3113,7 +3119,7 @@ extern "C" void CombatSharedPathT_CombatCoveredPath_UpdateQueuedPath(CombatShare
             self->fPathLength = v;
             if (v < 0.0f) {
                 void* tmp = self;
-                BSTArray_ConditionalRemove_lambda_700a7aa9(self->unk_a0, &tmp, 0);
+                BSTArray_ConditionalRemove_lambda_700a7aa9(self->PartnerArray, &tmp, 0);
             }
             CombatPath_SetState(self, self->eState);
             self->eInternalState = 8;
@@ -3143,7 +3149,7 @@ struct CombatSharedPathT_CombatPath {
     uint8_t unk18[0x28];
     void* spPath;
     uint8_t unk48[0x20];
-    uint8_t unk68[0x18];
+    uint8_t PartnerArray[0x18];
     uint32_t eInternalState;
     uint8_t unk84[0xc];
     float fPathLength;
@@ -3160,7 +3166,7 @@ extern "C" void CombatSharedPathT_CombatPath_UpdateQueuedPath(CombatSharedPathT_
             self->fPathLength = v;
             if (v < 0.0f) {
                 void* tmp2 = self;
-                BSTArray_ConditionalRemove_lambda_7ce62c09(&self->unk68, &tmp2, 0);
+                BSTArray_ConditionalRemove_lambda_7ce62c09(&self->PartnerArray, &tmp2, 0);
             }
             CombatPath_SetState(self, self->eState);
             self->eInternalState = 8;

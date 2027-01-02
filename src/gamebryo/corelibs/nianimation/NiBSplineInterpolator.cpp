@@ -3,7 +3,7 @@
 #include "NiRefObject.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include <new>
 #include "BSFixedString.h"
@@ -16,6 +16,7 @@
 #include "types/NiBSplineBasisData.h"
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
+#include "types/NiStream.h"
 
 // @f4 0x141c558f0  gamebryo/corelibs/nianimation/NiBSplineInterpolator.cpp:118
 namespace ns_NiBSplineInterpolator_CopyMembers {
@@ -104,9 +105,9 @@ void NiBSplineInterpolator::CopyMembers(Object2* pkDest, void* kCloning)
             NiBSplineBasisData* value9 = pkDest->m_spBasisData;
             if (result3 != 0)
             {
-                void* value8 = pkDest->m_spBasisData;
+                void* basisData = pkDest->m_spBasisData;
                 _InterlockedIncrement((long*)&result3->m_uiRefCount);
-                value9 = (NiBSplineBasisData*)value8;
+                value9 = (NiBSplineBasisData*)basisData;
             }
             pkDest->m_spBasisData = (NiBSplineBasisData*)result3;
             if (value9 != 0)
@@ -132,9 +133,9 @@ void NiBSplineInterpolator_LoadBinary(uint8_t* self, uint8_t* kStream)
     uint8_t* v0;
     uint8_t* v1;
     NiInterpolator_LoadBinary(self, kStream);
-    uint64_t t0 = *(uint64_t*)(kStream + 0x398);
+    uint64_t t0 = reinterpret_cast<uint64_t&>(reinterpret_cast<NiStream*>(kStream)->m_pkIstr);
     reinterpret_cast<NiBinaryStream*>(t0)->Read(reinterpret_cast<void*>(self + 0x18), 4);
-    uint64_t t3 = *(uint64_t*)(kStream + 0x398);
+    uint64_t t3 = reinterpret_cast<uint64_t&>(reinterpret_cast<NiStream*>(kStream)->m_pkIstr);
     reinterpret_cast<NiBinaryStream*>(t3)->Read(reinterpret_cast<void*>(self + 0x1c), 4);
     uint8_t* resolveLinkID = NiStream_ResolveLinkID(kStream);
     uint64_t t7 = *(uint64_t *)&((fields::NiBSplineInterpolator *)self)->m_spData_m_pObject;
@@ -398,14 +399,14 @@ uint64_t NiBSplineBasisData_GetDegree3Basis(uint64_t);
 uint32_t NiBSplineInterpolator_GetControlPointCount(int64_t *self,uint16_t usChannel)
 
 {
-  int value2;
+  int controlHandle;
   uint32_t *degree3Basis;
 
-  uint16_t value1 = reinterpret_cast<NiBSplineInterpolator*>(self)->GetChannelCount();
-  if ((usChannel < value1) && (self[4] != 0)) {
-    value2 = (int)(reinterpret_cast<NiBSplineInterpolator*>(self)->GetControlHandle(usChannel));
-    if (value2 != 0xffff) {
-      degree3Basis = (uint32_t *)NiBSplineBasisData_GetDegree3Basis((uint64_t)(self[5]));
+  uint16_t channelCount = reinterpret_cast<NiBSplineInterpolator*>(self)->GetChannelCount();
+  if ((usChannel < channelCount) && (reinterpret_cast<int64_t&>(reinterpret_cast<NiBSplineInterpolator*>(self)->m_spData) != 0)) {
+    controlHandle = (int)(reinterpret_cast<NiBSplineInterpolator*>(self)->GetControlHandle(usChannel));
+    if (controlHandle != 0xffff) {
+      degree3Basis = (uint32_t *)NiBSplineBasisData_GetDegree3Basis((uint64_t)(reinterpret_cast<int64_t&>(reinterpret_cast<NiBSplineInterpolator*>(self)->m_spBasisData)));
       return *degree3Basis;
     }
   }
@@ -654,90 +655,20 @@ struct RefCountedPtr { RefObj* m_pObject; RefCountedPtr(RefObj* apObject); };
 RefCountedPtr::RefCountedPtr(RefObj* apObject) : m_pObject(apObject) { if (m_pObject) _InterlockedIncrement(&m_pObject->m_uiRefCount); }
 
 // @f4 0x141c55f70  gamebryo/corelibs/nimain/nismartpointer.h:119
-namespace ns_NiPointer_NiBSplineBasisData_dtor {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
+template NiPointer<NiBSplineBasisData>::~NiPointer();
 
-void NiPointer_NiBSplineBasisData_dtor(NiRefObject** apObject)
-{
-	NiRefObject* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-		pObject->DeleteThis();
-}
-}   // namespace ns_NiPointer_NiBSplineBasisData_dtor
 
 // @f4 0x141c55f90  gamebryo/corelibs/nimain/nismartpointer.h:119
-namespace ns_NiPointer_NiBSplineData_dtor {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
+template NiPointer<NiBSplineData>::~NiPointer();
 
-void NiPointer_NiBSplineData_dtor(NiRefObject** apObject)
-{
-	NiRefObject* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-		pObject->DeleteThis();
-}
-}   // namespace ns_NiPointer_NiBSplineData_dtor
 
 // @f4 0x141c55fb0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiBSplineBasisData>& NiPointer<NiBSplineBasisData>::operator=(NiBSplineBasisData*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiBSplineBasisData_operator_assign(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141c55ff0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiBSplineData_operator_assign_NiBSplineInterpolator(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<NiBSplineData>& NiPointer<NiBSplineData>::operator=(const NiPointer<NiBSplineData>&);
+
 
 // @f4 0x141c56050
 namespace ns_NiBSplineInterpolator_scalar_deleting_dtor {
@@ -768,11 +699,7 @@ struct NiBSplineData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiBSplineInterpolator_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiInterpolator_dtor(void*);
 
 void* NiBSplineInterpolator_scalar_deleting_dtor(NiBSplineInterpolator* apArg1, int apArg2)
@@ -798,11 +725,7 @@ void* NiBSplineInterpolator_scalar_deleting_dtor(NiBSplineInterpolator* apArg1, 
     NiInterpolator_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

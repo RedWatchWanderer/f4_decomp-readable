@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "shared/ImageSpaceEffectParam.h"
-#include "types/MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSTriShape.h"
 #include "types/ImageSpaceTexture.h"
 
@@ -21,14 +21,14 @@ struct ImageSpaceEffectHDR {
     void* vtable;
     uint8_t bIsActive;
     uint8_t unk09[0x37];
-    uint8_t unk40[0x10];
+    uint8_t pTextures[0x10];
 };
 
 extern "C" ImageSpaceEffectHDR* ImageSpaceEffectHDR_ctor(ImageSpaceEffectHDR* self)
 {
     ImageSpaceEffect_ctor(self);
     self->vtable = &ImageSpaceEffectHDR_vftable;
-    NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&self->unk40, 3);
+    NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&self->pTextures, 3);
     self->bIsActive = (bHDRinCS_uValue_str == 0) ? 1 : 0;
     return self;
 }
@@ -80,11 +80,6 @@ extern "C" void ImageSpaceEffectHDR_dtor(ImageSpaceEffectHDR* self)
 
 // @f4 0x142868af0  bsshader/ImageSpaceEffectHDR.cpp:115
 namespace ns_ImageSpaceEffectHDR_Setup {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int* state);
-void* MemoryManager_Allocate(MemoryManager*, size_t size, unsigned alignment, bool aligned);
-
 struct ShaderPass;
 struct ShaderBase {
     char shaderState[0x118];
@@ -140,9 +135,7 @@ extern const float fDownSample1024[];
 extern const float fDownSample1024NoFiltering[];
 
 static inline ShaderPass* NewShaderPass() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x90, 0, false);
+    void* storage = operator new(0x90);
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
 
@@ -348,10 +341,6 @@ bool ImageSpaceEffectHDR::UpdateParams(ImageSpaceEffectParam*)
 }   // namespace ns_ImageSpaceEffectHDR_UpdateParams
 
 // @f4 0x142869d20
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void ImageSpaceEffectHDR_dtor(void*, int);
 
 void* ImageSpaceEffectHDR_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -359,11 +348,7 @@ void* ImageSpaceEffectHDR_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectHDR_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

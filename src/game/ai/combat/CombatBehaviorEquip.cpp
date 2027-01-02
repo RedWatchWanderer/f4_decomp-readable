@@ -317,26 +317,34 @@ bool CombatBehaviorEquipContext::CanEquipItem() const
 
 // @f4 0x141106120  game/ai/combat/CombatBehaviorEquip.cpp:68
 namespace ns_CombatBehaviorEquipContext_EquipItem {
+struct CombatBehaviorEquipContext
+{
+    char pad0[0x10];
+    uint8_t bEquipped; // +0x10
+};
+
 uint64_t CombatInventory_Equip(uint64_t, uint32_t, uint64_t);
 
 extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
 uint8_t CombatBehaviorEquipContext_EquipItem(uint64_t self)
 {
-    const uint64_t value281 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value371 = CombatBehaviorController_pCurrentThread;
-    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(value371 + 0x158);
-    const uint32_t value481 = *reinterpret_cast<const uint32_t*>(self);
+    const uint64_t value411 = *reinterpret_cast<const uint64_t*>(CombatBehaviorController_pCurrentThread + 0x158);
     const uint64_t value501 = *reinterpret_cast<const uint64_t*>(value411 + 0x68);
-    const uint64_t value541 = *reinterpret_cast<const uint64_t*>(value501 + 0x50);
-    CombatInventory_Equip(value541, value481, value281);
-    *reinterpret_cast<uint8_t*>(self + 0x10) = 1;
+    CombatInventory_Equip(*reinterpret_cast<const uint64_t*>(value501 + 0x50), *reinterpret_cast<const uint32_t*>(self), *reinterpret_cast<const uint64_t*>(self + 0x8));
+    reinterpret_cast<CombatBehaviorEquipContext*>(self)->bEquipped = 1;
     return 1;
 }
 }   // namespace ns_CombatBehaviorEquipContext_EquipItem
 
 // @f4 0x141106180  game/ai/combat/CombatBehaviorEquip.cpp:77
 namespace ns_CombatBehaviorEquipContext_GetEquipmentType {
+struct CombatBehaviorEquipContext
+{
+    char pad0[0x8];
+    uint64_t spItem; // +0x8
+};
+
 uint64_t CombatInventory_GetEquipSlot(uint64_t, uint32_t);
 uint64_t CombatInventoryItemSlot_GetSlotIndex(uint64_t, uint64_t);
 
@@ -346,14 +354,12 @@ uint32_t CombatBehaviorEquipContext_GetEquipmentType(uint64_t self)
 {
     const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     if (value61 != 0) {
-        const uint64_t value401 = CombatBehaviorController_pCurrentThread;
-        const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value401 + 0x158);
+        const uint64_t value441 = *reinterpret_cast<const uint64_t*>(CombatBehaviorController_pCurrentThread + 0x158);
         const uint64_t value511 = *reinterpret_cast<const uint64_t*>(value441 + 0x68);
         const uint64_t value551 = *reinterpret_cast<const uint64_t*>(value511 + 0x50);
-        const uint32_t value591 = *reinterpret_cast<const uint32_t*>(self);
-        const uint64_t callResult611 = CombatInventory_GetEquipSlot(value551, value591);
+        const uint64_t callResult611 = CombatInventory_GetEquipSlot(value551, *reinterpret_cast<const uint32_t*>(self));
         if (callResult611 != 0) {
-            const uint64_t value711 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+            const uint64_t value711 = reinterpret_cast<CombatBehaviorEquipContext*>(self)->spItem;
             const uint64_t callResult821 = CombatInventoryItemSlot_GetSlotIndex(value711 + 0x28, callResult611);
             if (static_cast<uint32_t>(callResult821) == 0) {
                 const uint32_t value911 = *reinterpret_cast<const uint32_t*>(value711 + 0x24);

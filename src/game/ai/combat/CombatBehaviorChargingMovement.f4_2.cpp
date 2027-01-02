@@ -38,8 +38,7 @@ public:
   virtual void DeleteThis() throw();
   long refCount;
   void Release() throw() {
-    unsigned count = _InterlockedDecrement(&refCount);
-    if (!(count & 0x3ff))
+    if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
       DeleteThis();
   }
 };
@@ -76,14 +75,14 @@ public:
       ptr->Release();
   }
   void Set(T *value) throw() {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      ptr = value;
-      if (old)
-        old->Release();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          ptr = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -106,20 +105,26 @@ class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(
-      const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &handle,
-      NiPointer<T> &out) throw() {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      out.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
-        out.Set(0);
+        const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &handle,
+        NiPointer<T> &out) throw()
+  {
+      const unsigned int bits = handle.value;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          out.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(out.ptr->refCount) >> 11) != index)
+          {
+              out.Set(0);
+          }
       }
-    } else
-      out.Set(0);
-    return out.ptr != 0;
+      else
+      {
+          out.Set(0);
+      }
+      return out.ptr != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
@@ -519,18 +524,17 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(const BSPointerHandle<T>& ahHandle, NiPointer<T>& arspObject)
     {
-        typedef BSUntypedPointerHandle<21, 5> Handle;
-        unsigned int uiHandle = ahHandle.uiHandle;
-        if (uiHandle)
+        const unsigned int bits = ahHandle.uiHandle;
+        if (bits)
         {
-            unsigned int uiIndex = uiHandle & Handle::INDEX_MASK;
-            unsigned int uiAge = uiHandle & Handle::AGE_MASK;
-            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+            const unsigned int index = bits & 0x1fffff;
+            const unsigned int age = bits & 0x3e00000;
+            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
             arspObject = static_cast<T*>(rEntry.pObject);
-            // The handle index is kept in the upper bits of the object's reference count.
-            if (!(rEntry.uiBits & Handle::IN_USE_BIT) || (rEntry.uiBits & Handle::AGE_MASK) != uiAge
-                || (arspObject->uiRefCount >> 11) != uiIndex)
+            if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3e00000) != age || (static_cast<unsigned int>(arspObject->uiRefCount) >> 11) != index)
+            {
                 arspObject = 0;
+            }
         }
         else
         {
@@ -1312,25 +1316,6 @@ float CombatBehaviorContextChargingMovement::CalcInitialStompRoarChance() const
 namespace ns_CombatSharedPathT_CombatCoveredPath_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -1416,7 +1401,7 @@ public:
     ~BSPathingSolution();
     static void operator delete(void* apMemory)
     {
-        MemoryManager::GetSingleton().Deallocate(apMemory, false);
+        MemoryManager::Instance().Deallocate(apMemory, false);
     }
 };
 
@@ -1452,7 +1437,6 @@ public:
 
 
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 
 class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }
@@ -1843,7 +1827,7 @@ public:
         return found;
     }
 
-    Entry* GetNewEntry();
+    Entry* GetNewEntry(Entry* table);
 
     template <class F>
     bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
@@ -1860,42 +1844,44 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
 {
+    bool result = false;
     if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
+        Entry* head = GetEntry(table, hash);
+        if (head->IsEmpty()) {
+            head->Construct(key, value, sentinel);
             --freeCount;
-            return true;
-        }
-
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
+            result = true;
+        } else {
+            Entry* entry = head;
+            do {
+                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
+                    functor(entry->GetValue());
+                    entry->GetValue() = value;
+                    result = true;
+                } else {
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
+            if (!result) {
+                entry = GetNewEntry(table);
+                if (entry) {
+                    Entry* home = GetEntry(table, Traits::Hasher::Hash(head->GetKey()));
+                    if (head == home) {
+                        entry->Construct(key, value, head->GetNext());
+                        head->SetNext(entry);
+                    } else {
+                        while (home->GetNext() != head)
+                            home = home->GetNext();
+                        entry->Relocate(*head);
+                        home->SetNext(entry);
+                        head->Construct(key, value, sentinel);
+                    }
+                    result = true;
+                }
             }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry();
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
         }
-        return false;
     }
-    return false;
+    return result;
 }
 
 template <class Traits>

@@ -3,7 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <stdarg.h>
@@ -82,9 +82,6 @@ struct BSPathingLOSMap
 	Member38_Object k38;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTArray_dtor_BSTSmartPointer_BSNavmesh(void*);
 void BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(void*);
 
@@ -93,11 +90,7 @@ void BSPathingLOSMap_dtor(BSPathingLOSMap* apThis)
 	unsigned __int64 u302 = apThis->pTriangleScores;
 	if (u302)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u302, false);
+	operator delete((void*)u302);
 	}
 	BSTArray_dtor_BSTSmartPointer_BSNavmesh(&apThis->k38);
 	BSTScatterTableBase_dtor_BGSAnimationSubGraphDataSingleton(&apThis->k8);
@@ -106,18 +99,12 @@ void BSPathingLOSMap_dtor(BSPathingLOSMap* apThis)
 
 // @f4 0x14251f850  bspathfinding/BSPathingLOSMap.cpp:52
 namespace ns_BSPathingLOSMap_Setup {
-class MemoryManager;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern const void *BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void *BSTArrayBase_IAllocatorFunctor_vftable[];
 extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
 extern bool BSTScatterTableKernel_SetAt_BGSAnimationSubGraphDataSingleton(void *, void *, unsigned, const unsigned &,
                           const unsigned &, void *);
 extern void BSTScatterTableBase_Rehash_BGSAnimationSubGraphDataSingleton(void *);
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 
 class BSNavmesh {
 public:
@@ -206,11 +193,6 @@ public:
   unsigned iTotalTriangleCount;
   bool Setup(const MeshArena &);
 };
-inline MemoryManager *ScoreAllocator() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
 
 // src: PC_PDB_2019 0x14251f850
 bool BSPathingLOSMap::Setup(const MeshArena &aNavMeshes) {
@@ -236,10 +218,10 @@ bool BSPathingLOSMap::Setup(const MeshArena &aNavMeshes) {
   }
   char *previous = pTriangleScores;
   if (previous)
-    MemoryManager_Deallocate(ScoreAllocator(), previous, false);
+    operator delete(previous);
   size_t count = iTotalTriangleCount;
   pTriangleScores =
-      static_cast<char *>(MemoryManager_Allocate(ScoreAllocator(), count, 0, false));
+      static_cast<char *>(operator new[](count));
   for (unsigned i = 0; i < iTotalTriangleCount; ++i)
     pTriangleScores[i] = 127;
   return true;

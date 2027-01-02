@@ -17,8 +17,7 @@ uint64_t Scaleform_ConstructAlt_TreeText(uint64_t p, uint64_t source)
 {
     uint64_t outputValue1;
     if (p != 0) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(source);
-        outputValue1 = value1;
+        outputValue1 = *reinterpret_cast<const uint64_t*>(source);
         const uint64_t callResult1 = Scaleform_Render_TreeText_NodeData_ctor_ContextImpl(p, reinterpret_cast<uintptr_t>(&outputValue1));
         return callResult1;
     }
@@ -99,8 +98,7 @@ extern unsigned char Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_
 
 uint64_t Scaleform_Render_ContextImpl_ContextData_ImplMixin_ctor_TreeText_NonlocalCloneArg(uint64_t self, uint64_t src)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(src);
-    uint64_t outputValue1 = value1;
+    uint64_t outputValue1 = *reinterpret_cast<const uint64_t*>(src);
     Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(self, reinterpret_cast<uintptr_t>(&outputValue1));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_Render_ContextImpl_ContextData_ImplMixin_vftable_TreeText);
     return self;
@@ -215,8 +213,7 @@ extern unsigned char Scaleform_Render_TreeText_NodeData_vftable[];
 
 uint64_t Scaleform_Render_TreeText_NodeData_ctor_ContextImpl(uint64_t self, uint64_t src, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value151 = *reinterpret_cast<const uint64_t*>(src);
-    uint64_t outputValue1 = value151;
+    uint64_t outputValue1 = *reinterpret_cast<const uint64_t*>(src);
     Scaleform_Render_TreeNode_NodeData_ctor_NonlocalCloneArg(self, reinterpret_cast<uintptr_t>(&outputValue1), arg3, arg4);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_Render_TreeText_NodeData_vftable);
     const uint64_t value491 = *reinterpret_cast<const uint64_t*>(src);
@@ -224,15 +221,13 @@ uint64_t Scaleform_Render_TreeText_NodeData_ctor_ContextImpl(uint64_t self, uint
     if (value521 != 0) {
         Scaleform_RefCountImpl_AddRef(value521);
     }
-    const uint64_t value691 = *reinterpret_cast<const uint64_t*>(value491 + 0x90);
-    *reinterpret_cast<uint64_t*>(self + 0x90) = value691;
+    *reinterpret_cast<uint64_t*>(self + 0x90) = *reinterpret_cast<const uint64_t*>(value491 + 0x90);
     const uint64_t value831 = *reinterpret_cast<const uint64_t*>(src);
     const uint64_t value861 = *reinterpret_cast<const uint64_t*>(value831 + 0x98);
     if (value861 != 0) {
         Scaleform_RefCountImpl_AddRef(value861);
     }
-    const uint64_t value1031 = *reinterpret_cast<const uint64_t*>(value831 + 0x98);
-    *reinterpret_cast<uint64_t*>(self + 0x98) = value1031;
+    *reinterpret_cast<uint64_t*>(self + 0x98) = *reinterpret_cast<const uint64_t*>(value831 + 0x98);
     const uint64_t value1171 = *reinterpret_cast<const uint64_t*>(src);
     const uint8_t value1251 = *reinterpret_cast<const uint8_t*>(value1171 + 0xa0);
     *reinterpret_cast<uint8_t*>(self + 0xa0) = static_cast<uint8_t>(static_cast<uint32_t>(value1251));
@@ -856,7 +851,7 @@ struct TreeText
 {
     unsigned char reserved[0x38];
 
-    enum FilterType { Filter_Blur = 1 };
+    enum FilterType { Filter_Blur = 2 };
 
     struct Filter
     {
@@ -1028,10 +1023,7 @@ struct HeapPageLookup {
     void* slots[1];
 };
 
-struct DocView {
-    uint8_t unk00[0x138];
-    uint32_t BorderColor;
-};
+struct DocView;
 
 struct HeapSlotOwner {
     uint8_t unk00[0x90];
@@ -1670,9 +1662,9 @@ void TreeText::SetLayout(unsigned __int64 b)
 {
 	Local8 kLocal8;
 	Result0* writableData = Scaleform_Render_ContextImpl_Entry_getWritableData(this, 0x400);
-	MemoryHeap* v0 = Scaleform_Memory_pGlobalHeap;
+	MemoryHeap* globalHeap = Scaleform_Memory_pGlobalHeap;
 	kLocal8.u0 = 0x4a;
-	unsigned __int64 r1 = v0->AllocAutoHeap(this, 0xc0, &kLocal8);
+	unsigned __int64 r1 = globalHeap->AllocAutoHeap(this, 0xc0, &kLocal8);
 	unsigned __int64 v1;
 	if (r1)
 	{

@@ -2,6 +2,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -158,10 +159,6 @@ int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -176,10 +173,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -273,10 +267,6 @@ void BSScript_Object_IncRef(Unknown_Object* object);
 int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class Unknown_Ref {
 public:
@@ -291,10 +281,7 @@ public:
         Unknown_Object* held = object;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -546,10 +533,6 @@ void BSScript_Object_IncRef(Unknown_Object* object);
 int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -564,10 +547,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -757,10 +737,6 @@ int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -775,10 +751,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -941,8 +914,6 @@ struct ScriptObject {
 extern HandleSource* BSScript_Object_pHandlePolicy;
 extern void* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 uint64_t BSScript_Object_GetHandle(ScriptObject* object);
 bool GameScript_CheckDetectionLOSValid(FormObject* viewer, FormObject* target, IVirtualMachine* vm, uint32_t stackId);
@@ -950,8 +921,6 @@ void GameScript_LOSEventHandler_RegisterForDetectGainLOSEvent(void* singleton, S
 void BSScript_Object_IncRef(ScriptObject* object);
 int BSScript_Object_DecRef(ScriptObject* object);
 void BSScript_Object_dtor(ScriptObject* object);
-void MemoryManager_UpdateInitState(void* manager, void* flags);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 void BSScript_ICachedErrorMessage_ctor(ErrorMessage* message);
 void BSScript_ICachedErrorMessage_dtor(ErrorMessage* message);
 void BSFixedString_ctor(char* name);
@@ -970,9 +939,7 @@ struct ScriptObjectRef {
         if (held) {
             if (BSScript_Object_DecRef(held) == 0) {
                 BSScript_Object_dtor(held);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, held, false);
+                ourFree(held);
             }
         }
     }
@@ -1107,8 +1074,6 @@ struct ScriptObject {
 extern HandleSource* BSScript_Object_pHandlePolicy;
 extern void* BSTSingletonSDMBase_pinstanceS_LOSEventHandler;
 extern char BSScript_Internal_CachedErrorMessageImpl_char_vftable;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 uint64_t BSScript_Object_GetHandle(ScriptObject* object);
 bool GameScript_CheckDetectionLOSValid(FormObject* viewer, FormObject* target, IVirtualMachine* vm, uint32_t stackId);
@@ -1116,8 +1081,6 @@ void GameScript_LOSEventHandler_RegisterForDetectLostLOSEvent(void* singleton, S
 void BSScript_Object_IncRef(ScriptObject* object);
 int BSScript_Object_DecRef(ScriptObject* object);
 void BSScript_Object_dtor(ScriptObject* object);
-void MemoryManager_UpdateInitState(void* manager, void* flags);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 void BSScript_ICachedErrorMessage_ctor(ErrorMessage* message);
 void BSScript_ICachedErrorMessage_dtor(ErrorMessage* message);
 void BSFixedString_ctor(char* name);
@@ -1136,9 +1099,7 @@ struct ScriptObjectRef {
         if (held) {
             if (BSScript_Object_DecRef(held) == 0) {
                 BSScript_Object_dtor(held);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, held, false);
+                ourFree(held);
             }
         }
     }
@@ -1302,10 +1263,6 @@ int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -1320,10 +1277,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -1509,10 +1463,6 @@ int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -1527,10 +1477,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -1700,10 +1647,6 @@ int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -1718,10 +1661,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -1898,10 +1838,6 @@ int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -1916,10 +1852,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -1979,26 +1912,6 @@ void GameScript_mem_ScriptObject_RegisterForDistanceGreaterThanEvent(IVirtualMac
 
 // @f4 0x1413d8000  game/script/bindings/BGSScriptObjectBindings.cpp:497
 namespace ns_GameScript_mem_ScriptObject_RegisterForHitEvent {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* apBlock, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
 // src: PC_PDB_2019 (BSTSmartPointerIntrusiveRefCount)
 struct BSTSmartPointerIntrusiveRefCount
 {
@@ -2030,7 +1943,7 @@ class Object
 {
 public:
     ~Object();
-    static void operator delete(void* apBlock) { MemoryManager::GetSingleton().Deallocate(apBlock, false); }
+    static void operator delete(void* apBlock) { MemoryManager::Instance().Deallocate(apBlock, false); }
 
     unsigned __int64 GetHandle() const;
     void IncRef();
@@ -2366,10 +2279,6 @@ int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -2384,10 +2293,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -2559,10 +2465,6 @@ int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -2577,10 +2479,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -2749,10 +2648,6 @@ int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -2767,10 +2662,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -2928,10 +2820,6 @@ int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -2946,10 +2834,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -3106,10 +2991,6 @@ int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -3124,10 +3005,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -3167,26 +3045,6 @@ void GameScript_mem_ScriptObject_RegisterForPlayerWait(IVirtualMachine* apVM, ui
 
 // @f4 0x1413d8d50  game/script/bindings/BGSScriptObjectBindings.cpp:712
 namespace ns_GameScript_mem_ScriptObject_RegisterForRemoteEvent {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* apBlock, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
 // src: PC_PDB_2019 (BSTSmartPointer)
 template <class T> class BSTSmartPointer
 {
@@ -3213,7 +3071,7 @@ class Object
 {
 public:
     ~Object();
-    static void operator delete(void* apBlock) { MemoryManager::GetSingleton().Deallocate(apBlock, false); }
+    static void operator delete(void* apBlock) { MemoryManager::Instance().Deallocate(apBlock, false); }
 
     unsigned __int64 GetHandle() const;
     void IncRef();
@@ -3517,10 +3375,6 @@ int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -3535,10 +3389,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -3593,10 +3444,6 @@ void BSScript_Object_IncRef(Unknown_Object* object);
 int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -3611,10 +3458,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -3689,10 +3533,6 @@ void BSScript_Object_IncRef(Unknown_Object* object);
 int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -3707,10 +3547,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -4026,10 +3863,6 @@ int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -4044,10 +3877,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -4094,10 +3924,6 @@ void BSScript_Object_IncRef(Unknown_Object* object);
 int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -4112,10 +3938,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -4143,10 +3966,6 @@ void BSScript_Object_IncRef(Unknown_Object* object);
 int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -4161,10 +3980,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -4185,18 +4001,6 @@ void GameScript_mem_ScriptObject_UnregisterForAllMenuOpenCloseEvents(void* apVM,
 
 // @f4 0x1413d9e70  game/script/bindings/BGSScriptObjectBindings.cpp:968
 namespace ns_GameScript_mem_ScriptObject_UnregisterForAllRadiationDamageEvents {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-inline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct CountedObject;
 void BSScript_Object_IncRef(CountedObject* object);
 uint32_t BSScript_Object_DecRef(CountedObject* object);
@@ -4214,7 +4018,7 @@ public:
         CountedObject* held = pPtr;
         if (held && BSScript_Object_DecRef(held) == 0) {
             BSScript_Object_dtor(held);
-            GetMemoryManager().Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -4241,10 +4045,6 @@ void BSScript_Object_IncRef(Unknown_Object* object);
 int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -4259,10 +4059,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -4389,10 +4186,6 @@ void BSScript_Object_IncRef(Unknown_Object* object);
 int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -4407,10 +4200,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -4562,10 +4352,6 @@ void BSScript_Object_IncRef(Unknown_Object* object);
 int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -4580,10 +4366,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -4730,10 +4513,6 @@ void BSScript_Object_IncRef(Unknown_Object* object);
 int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -4748,10 +4527,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -4929,10 +4705,6 @@ int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -4947,10 +4719,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -5111,10 +4880,6 @@ void BSScript_Object_IncRef(Unknown_Object* object);
 int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -5129,10 +4894,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -5171,10 +4933,6 @@ void BSScript_Object_IncRef(Unknown_Object* object);
 int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -5189,10 +4947,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -5220,10 +4975,6 @@ void BSScript_Object_IncRef(Unknown_Object* object);
 int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -5238,10 +4989,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -5269,10 +5017,6 @@ void BSScript_Object_IncRef(Unknown_Object* object);
 int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -5287,10 +5031,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -5428,10 +5169,6 @@ int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -5446,10 +5183,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -5595,10 +5329,6 @@ int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 Unknown_Type* BSScript_Object_GetHandle(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class Unknown_Ref {
 public:
@@ -5613,10 +5343,7 @@ public:
         Unknown_Object* held = object;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -6955,30 +6682,8 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
-class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-
-namespace BGSMod {
-namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
-}
-}
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;
@@ -8884,16 +8589,6 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
 class TESObjectREFR { public: enum { kTypeID = 0x40 }; };
 class TESQuest { public: enum { kTypeID = 0x4D }; };
 class TESTopic { public: enum { kTypeID = 0x4E }; };
@@ -9173,10 +8868,6 @@ void BSScript_Object_IncRef(Unknown_Object* object);
 int BSScript_Object_DecRef(Unknown_Object* object);
 void BSScript_Object_dtor(Unknown_Object* object);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // Holds a reference to an Unknown_Object.
 class BSTSmartPointer_BSScript_Object {
 public:
@@ -9185,10 +8876,7 @@ public:
         Unknown_Object* held = pPtr;
         if (held && !BSScript_Object_DecRef(held)) {
             BSScript_Object_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            ourFree(held);
         }
     }
 
@@ -9470,12 +9158,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -9920,12 +9602,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -10366,12 +10042,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -10816,12 +10486,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -11249,12 +10913,6 @@ namespace GameScript {
 struct IHandleReader {
     virtual ~IHandleReader();
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
-};
-
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
 };
 
 class RefrOrInventoryObj {
@@ -11686,12 +11344,6 @@ struct IHandleReader {
     virtual bool IsType(uint32_t auiTypeID, uint64_t auiHandle) = 0;
 };
 
-class FormOrInventoryObj {
-public:
-    TESForm* pFormOrContainer;
-    uint16_t usUniqueID;
-};
-
 class RefrOrInventoryObj {
 public:
     RefrOrInventoryObj();
@@ -12097,11 +11749,7 @@ public:
     bool bInstructionsValid;
 };
 
-class IVirtualMachine {
-public:
-    virtual ~IVirtualMachine();
-    uint32_t uiRefCount;
-};
+class IVirtualMachine;
 
 template <class T>
 struct TypeTraits;

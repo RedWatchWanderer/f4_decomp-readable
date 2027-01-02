@@ -9,6 +9,7 @@
 #include "enums/BSCRC32.h"
 #include "NiRefObject.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "NewOverloads.h"
 
 // @f4 0x142884610  bsshader/shaders/BSEffectShaderMaterial.cpp:60
 namespace ns_BSEffectShaderMaterial_ctor {
@@ -134,13 +135,13 @@ struct BSEffectShaderMaterial
     Object6* spEnvMapMask; // +0x70
     Object5* spNormalMap; // +0x78
     uint8_t pad80[0x8];
-    unsigned char m88; // +0x88
+    unsigned char strTextureFilename; // +0x88
     uint8_t pad89[0x7];
-    unsigned char m90; // +0x90
+    unsigned char strGrayscaleTextureFilename; // +0x90
     uint8_t pad91[0x7];
-    unsigned char m98; // +0x98
+    unsigned char strEnvmapFilename; // +0x98
     uint8_t pad99[0x7];
-    unsigned char ma0; // +0xa0
+    unsigned char strEnvmapMaskFilename; // +0xa0
     uint8_t pada1[0x7];
     void* strNormalFilename; // +0xa8
 };
@@ -226,48 +227,48 @@ void BSEffectShaderMaterial_dtor(BSEffectShaderMaterial* apArg1)
         }
     }
     BSFixedString_dtor(&apArg1->strNormalFilename);
-    BSFixedString_dtor(&apArg1->ma0);
-    BSFixedString_dtor(&apArg1->m98);
-    BSFixedString_dtor(&apArg1->m90);
-    BSFixedString_dtor(&apArg1->m88);
+    BSFixedString_dtor(&apArg1->strEnvmapMaskFilename);
+    BSFixedString_dtor(&apArg1->strEnvmapFilename);
+    BSFixedString_dtor(&apArg1->strGrayscaleTextureFilename);
+    BSFixedString_dtor(&apArg1->strTextureFilename);
     if (apArg1->spNormalMap != 0)
     {
-        Object5* value14 = apArg1->spNormalMap;
+        Object5* oldNormalMap = apArg1->spNormalMap;
         if (_InterlockedDecrement((long*)&apArg1->spNormalMap->m_uiRefCount) == 0)
         {
-            value14->DeleteThis();
+            oldNormalMap->DeleteThis();
         }
     }
     if (apArg1->spEnvMapMask != 0)
     {
-        Object6* value16 = apArg1->spEnvMapMask;
+        Object6* oldEnvMapMask = apArg1->spEnvMapMask;
         if (_InterlockedDecrement((long*)&apArg1->spEnvMapMask->m_uiRefCount) == 0)
         {
-            value16->DeleteThis();
+            oldEnvMapMask->DeleteThis();
         }
     }
     if (apArg1->spEnvMap != 0)
     {
-        Object4* value18 = apArg1->spEnvMap;
+        Object4* oldEnvMap = apArg1->spEnvMap;
         if (_InterlockedDecrement((long*)&apArg1->spEnvMap->m_uiRefCount) == 0)
         {
-            value18->DeleteThis();
+            oldEnvMap->DeleteThis();
         }
     }
     if (apArg1->spGrayscaleTexture != 0)
     {
-        NiRefObject* value20 = apArg1->spGrayscaleTexture;
+        NiRefObject* oldGrayscaleTexture = apArg1->spGrayscaleTexture;
         if (_InterlockedDecrement((long*)&apArg1->spGrayscaleTexture->m_uiRefCount) == 0)
         {
-            value20->DeleteThis();
+            oldGrayscaleTexture->DeleteThis();
         }
     }
     if (apArg1->spBaseTexture != 0)
     {
-        NiTexture* value22 = apArg1->spBaseTexture;
+        NiTexture* oldBaseTexture = apArg1->spBaseTexture;
         if (_InterlockedDecrement((long*)&apArg1->spBaseTexture->m_uiRefCount) == 0)
         {
-            value22->DeleteThis();
+            oldBaseTexture->DeleteThis();
         }
     }
     BSShaderMaterial_dtor(apArg1);
@@ -276,19 +277,11 @@ void BSEffectShaderMaterial_dtor(BSEffectShaderMaterial* apArg1)
 
 // @f4 0x1428848c0  bsshader/shaders/BSEffectShaderMaterial.cpp:79
 namespace ns_BSEffectShaderMaterial_Create {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSEffectShaderMaterial_ctor(void*);
 
 void BSEffectShaderMaterial_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 184, 0, 0);
+    void* result = operator new(184);
     if (result != 0) {
         BSEffectShaderMaterial_ctor(result);
     }
@@ -418,15 +411,15 @@ struct BSEffectShaderMaterial
     uint8_t pad58[0x28];
     float fSoftFalloffDepth;
     float fBaseColorScale;
-    unsigned char m88;
+    unsigned char strTextureFilename;
     uint8_t pad89[0x7];
-    unsigned char m90;
+    unsigned char strGrayscaleTextureFilename;
     uint8_t pad91[0x7];
-    unsigned char m98;
+    unsigned char strEnvmapFilename;
     uint8_t pad99[0x7];
-    unsigned char ma0;
+    unsigned char strEnvmapMaskFilename;
     uint8_t pada1[0x7];
-    unsigned char ma8;
+    unsigned char strNormalFilename;
     uint8_t pada9[0x7];
     float fEnvmapScale;
     unsigned char ucTextureClampMode;
@@ -461,17 +454,17 @@ uint32_t BSShaderMaterial_ComputeCRC32(void*);
 uint32_t BSEffectShaderMaterial_ComputeCRC32(BSEffectShaderMaterial* apArg1, uint32_t auiUnique, bool aCombining)
 {
     StackObj20 db;
-    uint32_t crc = BSShaderMaterial_ComputeCRC32(apArg1);
-    const char* text = BSFixedString_QString(&apArg1->m88);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, BSCRC32::FORCE_CASE_UPPER, crc);
-    text = BSFixedString_QString(&apArg1->m90);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, BSCRC32::FORCE_CASE_UPPER, crc);
-    text = BSFixedString_QString(&apArg1->m98);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, BSCRC32::FORCE_CASE_UPPER, crc);
-    text = BSFixedString_QString(&apArg1->ma8);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, BSCRC32::FORCE_CASE_UPPER, crc);
-    text = BSFixedString_QString(&apArg1->ma0);
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&crc, text, BSCRC32::FORCE_CASE_UPPER, crc);
+    uint32_t CRC = BSShaderMaterial_ComputeCRC32(apArg1);
+    const char* text = BSFixedString_QString(&apArg1->strTextureFilename);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, text, BSCRC32::FORCE_CASE_UPPER, CRC);
+    text = BSFixedString_QString(&apArg1->strGrayscaleTextureFilename);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, text, BSCRC32::FORCE_CASE_UPPER, CRC);
+    text = BSFixedString_QString(&apArg1->strEnvmapFilename);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, text, BSCRC32::FORCE_CASE_UPPER, CRC);
+    text = BSFixedString_QString(&apArg1->strNormalFilename);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, text, BSCRC32::FORCE_CASE_UPPER, CRC);
+    text = BSFixedString_QString(&apArg1->strEnvmapMaskFilename);
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&CRC, text, BSCRC32::FORCE_CASE_UPPER, CRC);
     uint8_t b4 = apArg1->ucTextureClampMode;
     float f3c = apArg1->kFalloffData_g;
     db.kFalloffData_r = apArg1->kFalloffData_r;
@@ -501,7 +494,7 @@ uint32_t BSEffectShaderMaterial_ComputeCRC32(BSEffectShaderMaterial* apArg1, uin
     db.fBaseColorScale = f84;
     db.fEnvmapScale = fb0;
     uint32_t result;
-    BSCRC32_GenerateCRC(&result, &db, 0x30, crc);
+    BSCRC32_GenerateCRC(&result, &db, 0x30, CRC);
     return result;
 }
 }   // namespace ns_BSEffectShaderMaterial_ComputeCRC32
@@ -631,17 +624,13 @@ void BSCRC32_GenerateCRC(uint32_t* result, const void* data, uint32_t size, uint
 // Returns the checksum of the 0x30-byte object, continuing from seed.
 uint32_t BSCRC32_CRC_BSEffectShaderMaterial(const void* aData, uint32_t aInitialValue, void* unused)
 {
-    uint32_t result;
-    BSCRC32_GenerateCRC(&result, aData, 0x30, aInitialValue);
-    return result;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC(&uiCRC, aData, 0x30, aInitialValue);
+    return uiCRC;
 }
 
 // @f4 0x142885350
 namespace ns_BSEffectShaderMaterial_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSEffectShaderMaterial_dtor(void*, int);
 
 void* BSEffectShaderMaterial_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -649,11 +638,7 @@ void* BSEffectShaderMaterial_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSEffectShaderMaterial_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

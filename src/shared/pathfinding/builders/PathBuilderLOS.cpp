@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/PolymorphicObject.h"
 #include "types/PathingRequestLOS.h"
@@ -71,13 +72,7 @@ template BSTArray<ns_BSTArray_BSFastNavmeshTriLocation_BSTArrayHeapAllocator_cto
 
 // @f4 0x1407a58b0
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestLOS {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IPathBuilderFactoryBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestLOS(PolymorphicObject* object, uint32_t flags)
@@ -86,12 +81,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestLOS(Poly
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -105,10 +95,6 @@ struct BSPathingSolution {
 };
 void BSPathingSolution_dtor(BSPathingSolution*) throw();
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
-
 struct BSTSmartPointer_BSPathingSolution {
     BSPathingSolution* pPtr;
     ~BSTSmartPointer_BSPathingSolution() throw()
@@ -116,9 +102,7 @@ struct BSTSmartPointer_BSPathingSolution {
         BSPathingSolution* v = pPtr;
         if (v && _InterlockedDecrement(&v->uiRefCount) == 0) {
             BSPathingSolution_dtor(v);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(v, false);
+            MemoryManager::Instance().Deallocate(v, false);
         }
     }
 };

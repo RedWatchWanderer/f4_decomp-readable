@@ -3,11 +3,13 @@
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 
 #include <string.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
+#include "types/BGSSaveLoadHeader.h"
 
 class DynamicMemoryManagementPol
 {
@@ -31,7 +33,7 @@ public:
     {
         if (this->pString)
         {
-            MemoryManager::Instance().Deallocate(this->pString, false);
+            operator delete[](this->pString);
         }
     }
     bool Set(const char* apString, uint64_t auiMinSize);
@@ -134,13 +136,6 @@ public:
     bool CheckModsLoaded(bool check);
 };
 
-class BGSSaveLoadHeader
-{
-public:
-    static void GetFileCreationDate(_FILETIME& fileTime);
-};
-
-class BGSSaveLoadFileEntry;
 
 namespace BSCRC32
 {

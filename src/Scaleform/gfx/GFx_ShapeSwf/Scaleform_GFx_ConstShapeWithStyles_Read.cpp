@@ -113,7 +113,7 @@ public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -138,9 +138,6 @@ public:
      void    Release();
 };
 class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -496,11 +493,6 @@ namespace Scaleform { namespace Render {
     class Matrix3x4 : public Matrix3x4Data<T>
     {
     };
-}}
-namespace Scaleform { namespace GFx {
-struct StreamContext
-{
-};
 }}
 namespace Scaleform {
 class   AcquireInterface

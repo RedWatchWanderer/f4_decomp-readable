@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "shared/HashMap.h"
 #include "shared/PoolEntry.h"
@@ -25,6 +26,15 @@
 
 // @f4 0x142515090  bspathfinding/BSPrecomputedNavmeshInfoPath.cpp:34
 namespace ns_BSPrecomputedNavmeshInfoPathMap_ctor {
+struct BSPrecomputedNavmeshInfoPathMap
+{
+    char pad0[0x2C];
+    unsigned int InfoToIndexMap_uiLastFree; // +0x2C
+    char* InfoToIndexMap_pTerminator; // +0x30
+    char pad38[0x8];
+    void* InfoToIndexMap_pTable; // +0x40
+};
+
 extern void* BSTSingletonExplicit_pInstanceS_BSPrecomputedNavmeshInfoPathMap;  // the current instance
 extern char BSTScatterTableKernel_deadbeef_BSNavmeshInfo_uint;   // the default settings
 
@@ -35,14 +45,15 @@ void BSTArrayBase_ctor(void* array);  // the array base's constructor
 // counters; returns the object.
 char* BSPrecomputedNavmeshInfoPathMap_ctor(char* object)
 {
+    BSPrecomputedNavmeshInfoPathMap* pThis = reinterpret_cast<BSPrecomputedNavmeshInfoPathMap*>(object);
     BSTSingletonExplicit_pInstanceS_BSPrecomputedNavmeshInfoPathMap = object;
     BSTArrayHeapAllocator_ctor(object);
     BSTArrayBase_ctor(object + 0x10);
     *reinterpret_cast<uint32_t*>(object + 0x24) = 0;
     *reinterpret_cast<uint32_t*>(object + 0x28) = 0;
-    *reinterpret_cast<uint32_t*>(object + 0x2C) = 0;
-    *reinterpret_cast<char**>(object + 0x30) = &BSTScatterTableKernel_deadbeef_BSNavmeshInfo_uint;
-    *reinterpret_cast<void**>(object + 0x40) = 0;
+    pThis->InfoToIndexMap_uiLastFree = 0;
+    pThis->InfoToIndexMap_pTerminator = &BSTScatterTableKernel_deadbeef_BSNavmeshInfo_uint;
+    pThis->InfoToIndexMap_pTable = 0;
     return object;
 }
 }   // namespace ns_BSPrecomputedNavmeshInfoPathMap_ctor
@@ -660,25 +671,6 @@ bool Unknown_Array::BSTArray_CopyTo_BSPrecomputedNavmeshInfoPath(Unknown_DestArr
 namespace ns_BSTArray_ForEach_BSPrecomputedNavmeshInfoPath {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the MemoryManager singleton
-extern unsigned int MemoryManager_Instance_uiinitFence;   // its initialisation state (2 = ready)
-
-class MemoryManager
-{
-public:
-	static MemoryManager& GetSingleton()
-	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		return MemoryManager_Instance_cbuffer;
-	}
-	void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-	static void UpdateInitState(char* apManager, unsigned int* apState);
-};
-
 namespace BSContainer
 {
 	enum ForEachResult
@@ -712,8 +704,6 @@ public:
 		iterator& operator++() { ++p; return *this; }
 		T& operator*() const { return *p; }
 	};
-
-	static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
 
 	~BSTArray()
 	{
@@ -958,9 +948,7 @@ bool BSPathingStreamWrite_Write_BSNavmeshInfo(BSPathingStreamWrite* object, BSTA
 
 // @f4 0x142516b90  bspathfinding/bspathingstream.h:215
 namespace ns_BSPathingStreamWrite_Write_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator {
-struct BSPathingStreamWrite {
-    void** vtable;
-};
+class BSPathingStreamWrite;
 
 struct BSTArray_BSNavmeshInfo_ptr {
     uint8_t unk00[0x10];
@@ -1079,11 +1067,6 @@ template BSTDefaultScatterTable<BSNavmeshInfo const*, unsigned int>::TableBase::
 namespace ns_BSContainer_ArrayElementDeleter_operator_call_BSNavmeshInfo {
 extern "C" void BSTArrayBase_dtor(void* base);
 extern "C" void BSTArrayHeapAllocator_dtor(void* array);
-extern "C" void MemoryManager_UpdateInitState(void* lock, void* flag);
-extern "C" void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
 
 // A heap-backed array of records.
 // src: reasoned name
@@ -1103,9 +1086,7 @@ int DestroyRecordArray(void* unused, RecordArray* apThing)
         }
         BSTArrayBase_dtor(&apThing->base);
         BSTArrayHeapAllocator_dtor(apThing);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apThing, false);
+        operator delete(apThing);
     }
     return BSContainer::Continue;
 }
@@ -1113,13 +1094,8 @@ int DestroyRecordArray(void* unused, RecordArray* apThing)
 
 // @f4 0x142517100
 namespace ns_BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_scalar_deleting_dtor_BSPrecomputedNavmeshInfoPath {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct BSTArray_BSNavmeshInfo_ptr {
@@ -1138,9 +1114,7 @@ void* BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_scalar_deleting_dtor_BSPrecom
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1148,18 +1122,8 @@ void* BSTArray_BSNavmeshInfo_BSTArrayHeapAllocator_scalar_deleting_dtor_BSPrecom
 
 // @f4 0x142517180
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshInfo_BSTScatterTableDefaultKVStorage {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshInfo_BSTScatterTableDefaultKVStorage(void** self, uint32_t flags) {
@@ -1174,18 +1138,11 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshInfo_BSTScatterTableDef
 // @f4 0x1425171d0
 namespace ns_BSPrecomputedNavmeshInfoPathMap_INavmeshInfoVisitor_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSPrecomputedNavmeshInfoPathMap_INavmeshInfoVisitor_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSPrecomputedNavmeshInfoPathMap_INavmeshInfoVisitor_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1809,24 +1766,24 @@ bool BSPathingStream::Trait<BSTHashMap<BSNavmeshInfo const*, unsigned int, BSTDe
 {
     arStream.DoWrite(arVal.uiSize - arVal.uiFree);
 
-    BSTScatterTableEntry* v5 = nullptr;
+    BSTScatterTableEntry* pentry = nullptr;
     BSTScatterTableEntry* v6 = nullptr;
     if (arVal.pTable != nullptr)
     {
-        v5 = arVal.pTable;
+        pentry = arVal.pTable;
         v6 = &arVal.pTable[arVal.uiSize];
-        while (IsEmpty(v5, v6))
-            ++v5;
+        while (IsEmpty(pentry, v6))
+            ++pentry;
     }
 
-    while (v5 != (arVal.pTable != nullptr ? &arVal.pTable[arVal.uiSize] : nullptr))
+    while (pentry != (arVal.pTable != nullptr ? &arVal.pTable[arVal.uiSize] : nullptr))
     {
         const BSNavmeshInfo* key = nullptr;
         unsigned int Value = 0;
-        if (v5 != nullptr)
+        if (pentry != nullptr)
         {
-            key = v5->Key;
-            Value = v5->Value;
+            key = pentry->Key;
+            Value = pentry->Value;
         }
         unsigned int NavMeshID = 0;
         if (key != nullptr)
@@ -1834,8 +1791,8 @@ bool BSPathingStream::Trait<BSTHashMap<BSNavmeshInfo const*, unsigned int, BSTDe
         arStream.DoWriteNumericID(NavMeshID);
         arStream.DoWrite(Value);
         do
-            ++v5;
-        while (v5 < v6 && v5->pNext == nullptr);
+            ++pentry;
+        while (pentry < v6 && pentry->pNext == nullptr);
     }
     return true;
 }

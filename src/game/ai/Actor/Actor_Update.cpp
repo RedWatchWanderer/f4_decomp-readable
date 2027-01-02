@@ -200,6 +200,10 @@ inline void** GetVtable(T* apObject)
 }
 
 #include "NiPointer.h"
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 
 template<class Handle>
 class BSPointerHandleManager
@@ -316,6 +320,9 @@ public:
     };
 
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
 protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apRef, BGSAction* apAction, TESObjectREFR* apTargetRef, Data aData);
@@ -364,6 +371,7 @@ public:
     {
     }
     virtual ~BGSActionData() {}
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 
     unsigned int uiFlags;   // 0x58
@@ -377,6 +385,10 @@ public:
         : BGSActionData(aePriority, apRef, apAction, apTargetRef, aData)
     {
     }
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 };
 
@@ -411,10 +423,7 @@ class BGSSoundDescriptorForm : public TESForm, public BSISoundDescriptor
 };
 
 
-// src: PC_PDB_2019 (ExtraDataList)
-class ExtraDataList
-{
-};
+class ExtraDataList;
 
 // src: PC_PDB_2019 (CFilter: a collision filter word, its system group in the high half)
 class CFilter
@@ -552,10 +561,7 @@ public:
     unsigned int uiTriangleCount;    // 0x38
 };
 
-// src: PC_PDB_2019 (Pathing)
-class Pathing
-{
-};
+class Pathing;
 
 // src: PC_PDB_2019 (TBO_InstanceData: its reference count at 0x8)
 class TBO_InstanceData : public BSIntrusiveRefCounted
@@ -598,10 +604,7 @@ public:
     unsigned char cCellState;
 };
 
-// src: PC_PDB_2019 (TES)
-class TES
-{
-};
+class TES;
 
 // src: PC_PDB_2019 (LOADED_REF_DATA)
 struct LOADED_REF_DATA
@@ -644,22 +647,13 @@ public:
     void EvaluateOutsideActorAction(const TESObjectREFR* apActor, ACTOR_ACTION_TYPE aeAction, bool abValue);
 };
 
-enum BIPED_OBJECT {};
 enum DIALOGUE_SUBTYPE
 {
     DIALOGUE_SUBTYPE_LEAVE_WATER_BREATH = 0x70,
 };
-enum IO_TASK_PRIORITY
-{
-    IO_TASK_PRIORITY_INVALID = 7,
-};
 enum ACTOR_SOUND_HANDLE
 {
     ACTOR_SOUND_HANDLE_VOICE = 0,
-};
-enum RESET_3D_FLAGS
-{
-    RESET_3D_MODEL = 1,
 };
 enum ArchetypePendingChangeType : char
 {
@@ -1490,7 +1484,7 @@ void Actor::Update(float afDelta)
                         && static_cast<EquippedReference*>(static_cast<TESObjectREFR*>(this))->TESObjectREFR_GetEquippedObject(
                                static_cast<BIPED_OBJECT>(this->pRace->Data_eShieldObject), static_cast<ENUM_FORM_ID>(FORM_ID_WEAPON)).pObject;
                     if (bweaponEquipped)
-                        AIProcess_Set3DUpdateFlag(this->pCurrentProcess, RESET_3D_MODEL);
+                        AIProcess_Set3DUpdateFlag(this->pCurrentProcess, RESET_MODEL);
                 }
             }
         }

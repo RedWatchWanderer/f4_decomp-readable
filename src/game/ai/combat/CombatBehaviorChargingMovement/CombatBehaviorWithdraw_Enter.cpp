@@ -15,6 +15,7 @@
 #include "shared/CombatBehaviorAction.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/CombatActorHitEvent.h"
+#include "NewOverloads.h"
 
 inline void* operator new(size_t, void* apWhere) { return apWhere; }
 inline void operator delete(void*, void*) { }
@@ -178,31 +179,6 @@ BSPointerHandleManagerInterface<T, M>::GetHandle(T* apObject)
 
     return CreateHandle(apObject);
 }
-
-// src: PC_PDB_2019 MemoryManager  (bsmain/memorymanager.h)
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAlignmentRequired);
-
-    static MemoryManager& GetSingleton();
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apuiInitState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Instance_cbuffer;
-}
-
 
 // src: PC_PDB_2019 CombatObject  (game/ai/combat/combatobject.h)
 class CombatObject : public NiRefObject
@@ -556,12 +532,7 @@ void CombatBehaviorWithdraw::Enter()
     }
     sptarget.pActor = pResolvedTarget;
 
-    void* const pStorage = MemoryManager::GetSingleton().Allocate(
-        sizeof(CombatDisableActionController), 0, false);
-
-    spDisableActionController.AssignThen(pStorage != 0
-        ? new (pStorage) CombatDisableActionController(pAttacker)
-        : 0, pResolvedTarget, sptarget);
+    spDisableActionController.AssignThen(new CombatDisableActionController(pAttacker), pResolvedTarget, sptarget);
 
     CombatBehaviorContextChargingMovement& rContext = GetContext();
     const ActorHandle hMoveTarget = BSPointerHandleManagerInterface<Actor, HandleManager>::

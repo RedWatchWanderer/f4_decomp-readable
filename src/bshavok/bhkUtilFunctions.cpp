@@ -47,6 +47,7 @@
 #include "layout/NiAVObject.h"
 #include "layout/NiPointer_NiCollisionObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BSTArray.inl"
 #include "BSTObjectArena.h"
@@ -79,18 +80,18 @@ struct hknpBSMaterialProperties {
 };
 
 hkUint16 hknpBSMaterialProperties::bhkUtilFunctions_AddTagForMaterial(int aeMat) {
-    hkUint16 found = 0xffff;
-    for (hkUint16 ui = 0; found == 0xffff && ui < m_materials.getSize(); ++ui) {
+    hkUint16 foundTag = 0xffff;
+    for (hkUint16 ui = 0; foundTag == 0xffff && ui < m_materials.getSize(); ++ui) {
         if (aeMat == m_materials[ui].m_uiMaterialCRC) {
-            found = ui;
+            foundTag = ui;
         }
     }
-    if (found == 0xffff) {
-        found = (hkUint16)m_materials.getSize();
+    if (foundTag == 0xffff) {
+        foundTag = (hkUint16)m_materials.getSize();
         hknpBSMaterial& rnewMaterial = m_materials.expandOne();
         rnewMaterial.m_uiMaterialCRC = aeMat;
     }
-    return found;
+    return foundTag;
 }
 }   // namespace ns_bhkUtilFunctions_AddTagForMaterial
 
@@ -549,10 +550,10 @@ void BSVisit_TraverseScenegraphNPCollision_lambda_b2064e20(void* apThis, bool** 
 
 bool bhkUtilFunctions_CheckForDynamicBody(void* apObject)
 {
-	bool bResult = false;
-	bool* pResult = &bResult;
+	bool bresult = false;
+	bool* pResult = &bresult;
 	BSVisit_TraverseScenegraphNPCollision_lambda_b2064e20(apObject, &pResult);
-	return bResult;
+	return bresult;
 }
 
 // @f4 0x141d8d020  bshavok/bhkUtilFunctions.cpp:715
@@ -793,11 +794,6 @@ protected:
 
 
 
-// src: PDB 1.10.155 (struct, the discriminant, the base)
-struct hknpMaterialIdBaseDiscriminant {};
-struct hknpMaterialId : hkHandle<unsigned short, 65535, hknpMaterialIdBaseDiscriminant>
-{
-};
 
 // src: PDB 1.10.155 (class, the lock calls, the size, 0x38)
 class hknpThreadSafetyCheck
@@ -867,14 +863,6 @@ struct hknpCollisionResult
     BodyInfo m_hitBodyInfo;
     hknpCollisionQueryType::Enum m_queryType;
     hkPadSpu<unsigned int> m_hitResult;
-};
-
-// src: PDB 1.10.155 (struct, the base, the size, 0x60)
-struct hknpShapeCastQueryResult : hknpCollisionResult
-{
-    __forceinline hknpBodyId getHitBodyId() const { return m_hitBodyInfo.m_bodyId; }
-    __forceinline unsigned int getHitShapeKey() const { return m_hitBodyInfo.m_shapeKey.val(); }
-    __forceinline const hkVector4f& getHitShapeContactNormal() const { return m_normal; }
 };
 
 // src: PDB 1.10.155 (struct, the base, the size, 0x60)
@@ -2544,19 +2532,11 @@ struct NiCollisionObject
     void* m_pkSceneObject;
 };
 
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-extern "C" void* MemoryManager_Allocate(void*, int, int, int);
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
 extern "C" void* bhkNPCollisionObject_ctor(void*, unsigned int, void*);
 
 int bhkUtilFunctions_lambda_78fd6051_operator_call(Object* apArg1, bhkNPCollisionObject* apColObj)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* ptr = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0);
+    void* ptr = MemoryManager::Instance().Allocate(0 + 0x30, 0, false);
     if (ptr != 0)
     {
         ptr = bhkNPCollisionObject_ctor(ptr, (unsigned int)apArg1->uicurrentBodyIdx->m0, apArg1->pnewSystem);
@@ -3347,24 +3327,23 @@ uint64_t BSTBTreePolicy_IterateNode_lambda_352b0f28(uint64_t, uint64_t);
 
 void BSTScrapSet_unsigned_int_ForEach_lambda_352b0f28(uint64_t self, uint64_t arFunctor)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t root = *reinterpret_cast<const uint64_t*>(self + 0x10);
     uint64_t outputValue1 = arFunctor;
-    if (value61 == 0) {
+    if (root == 0) {
         return;
     } else {
-        const uint32_t value251 = *reinterpret_cast<const uint32_t*>(value61 + 0x68);
-        if (value251 == 0) {
+        const uint32_t usedEntries = *reinterpret_cast<const uint32_t*>(root + 0x68);
+        if (usedEntries == 0) {
             return;
         } else {
-            uint64_t loopValue1 = value61;
-            uint64_t loopValue2 = value61 + 0x20;
-            uint32_t loopValue3 = value251;
+            uint64_t loopValue1 = root;
+            uint64_t loopValue2 = root + 0x20;
+            uint32_t loopValue3 = usedEntries;
             for (;;) {
                 const uint64_t value481 = *reinterpret_cast<const uint64_t*>(loopValue2);
                 if (value481 == 0) {
                     const uint32_t value711 = *reinterpret_cast<const uint32_t*>(loopValue1);
-                    const uint64_t value731 = outputValue1;
-                    const uint64_t callResult781 = bhkUtilFunctions_lambda_352b0f28_operator_call(value731, value711);
+                    const uint64_t callResult781 = bhkUtilFunctions_lambda_352b0f28_operator_call(outputValue1, value711);
                     if (static_cast<uint32_t>(callResult781) != 1) {
                         return;
                     } else {
@@ -3387,8 +3366,7 @@ void BSTScrapSet_unsigned_int_ForEach_lambda_352b0f28(uint64_t self, uint64_t ar
                         return;
                     } else {
                         const uint32_t value711 = *reinterpret_cast<const uint32_t*>(loopValue1);
-                        const uint64_t value731 = outputValue1;
-                        const uint64_t callResult781 = bhkUtilFunctions_lambda_352b0f28_operator_call(value731, value711);
+                        const uint64_t callResult781 = bhkUtilFunctions_lambda_352b0f28_operator_call(outputValue1, value711);
                         if (static_cast<uint32_t>(callResult781) != 1) {
                             return;
                         } else {
@@ -3641,10 +3619,7 @@ bool BSTScatterTableKernel_GetAt_MaterialData(HashTable* table, HashEntry* apTab
 namespace ns_BSTBTreePolicy_IterateNode_lambda_352b0f28 {
 int bhkUtilFunctions_lambda_352b0f28_operator_call(void* a, uint32_t b);
 
-struct Node {
-    uint32_t Entries[8];
-    Node* kids[1];
-};
+struct Node;
 
 int BSTBTreePolicy_IterateNode_lambda_352b0f28(Node* apNode, void** arFunctor)
 {
@@ -3652,13 +3627,13 @@ int BSTBTreePolicy_IterateNode_lambda_352b0f28(Node* apNode, void** arFunctor)
     int eresult = BSContainer::Continue;
     if (uientry != 0)
     {
-        Node** kid = (Node**)((uint8_t*)apNode + 0x20);
+        Node** ppcurr = (Node**)((uint8_t*)apNode + 0x20);
         uint32_t* pentry = (uint32_t*)apNode;
         do
         {
-            if (*kid)
+            if (*ppcurr)
             {
-                eresult = BSTBTreePolicy_IterateNode_lambda_352b0f28(*kid, arFunctor);
+                eresult = BSTBTreePolicy_IterateNode_lambda_352b0f28(*ppcurr, arFunctor);
                 if (eresult != BSContainer::Continue)
                     return eresult;
             }
@@ -3666,11 +3641,11 @@ int BSTBTreePolicy_IterateNode_lambda_352b0f28(Node* apNode, void** arFunctor)
             if (eresult != BSContainer::Continue)
                 return eresult;
             pentry++;
-            kid++;
+            ppcurr++;
             uientry--;
         } while (uientry != 0);
-        if (*kid)
-            eresult = BSTBTreePolicy_IterateNode_lambda_352b0f28(*kid, arFunctor);
+        if (*ppcurr)
+            eresult = BSTBTreePolicy_IterateNode_lambda_352b0f28(*ppcurr, arFunctor);
         return eresult;
     }
     return BSContainer::Continue;
@@ -3742,21 +3717,6 @@ void BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_MaterialData_ushort_bhk
 namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_a13dde30 {
 struct NiAVObject;
 struct NiNode;
-
-// Reference-counted base: the count follows the vtable and slot 1 frees the object.
-struct NiRefObject
-{
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if (_InterlockedDecrement(&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    long m_uiRefCount;
-};
 
 // The object attached to a scene object at 0x100; it points back at its owner.
 struct NiCollisionObject : NiRefObject
@@ -4049,26 +4009,26 @@ int bhkUtilFunctions_lambda_4187f77e_operator_call(Context* context, Node* node)
 int BSVisit_TraverseScenegraphNPCollision_lambda_4187f77e(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
-            result = bhkUtilFunctions_lambda_4187f77e_operator_call(visitor, pcolObj);
+            econtrol = bhkUtilFunctions_lambda_4187f77e_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     Node* item = pnode->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_4187f77e(item, visitor);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_4187f77e(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_4187f77e
 
@@ -4100,26 +4060,26 @@ int bhkUtilFunctions_lambda_55b07c92_operator_call(Context* context, Node* node)
 int BSVisit_TraverseScenegraphNPCollision_lambda_55b07c92(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
-            result = bhkUtilFunctions_lambda_55b07c92_operator_call(visitor, pcolObj);
+            econtrol = bhkUtilFunctions_lambda_55b07c92_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     Node* item = pnode->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_55b07c92(item, visitor);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_55b07c92(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_55b07c92
 
@@ -4151,26 +4111,26 @@ int bhkUtilFunctions_lambda_65a5f2f2_operator_call(Context* context, Node* node)
 int BSVisit_TraverseScenegraphNPCollision_lambda_65a5f2f2(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
-            result = bhkUtilFunctions_lambda_65a5f2f2_operator_call(visitor, pcolObj);
+            econtrol = bhkUtilFunctions_lambda_65a5f2f2_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     Node* item = pnode->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_65a5f2f2(item, visitor);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_65a5f2f2(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_65a5f2f2
 
@@ -4253,26 +4213,26 @@ int bhkUtilFunctions_lambda_93666d3a_operator_call(Context* context, Node* node)
 int BSVisit_TraverseScenegraphNPCollision_lambda_93666d3a(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
-            result = bhkUtilFunctions_lambda_93666d3a_operator_call(visitor, pcolObj);
+            econtrol = bhkUtilFunctions_lambda_93666d3a_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     Node* item = pnode->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_93666d3a(item, visitor);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_93666d3a(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_93666d3a
 
@@ -4315,7 +4275,7 @@ void** BSTObjectArena_bhkNPCollisionObject_BSTObjectArenaScrapAlloc_32_Reserve(v
 int BSVisit_TraverseScenegraphNPCollision_lambda_9472f4b7(Node* apAVObject, Context* visitor)
 {
     uint32_t i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject)
     {
         NiObject* pcolObj = apAVObject->attached;
@@ -4336,16 +4296,16 @@ int BSVisit_TraverseScenegraphNPCollision_lambda_9472f4b7(Node* apAVObject, Cont
             {
                 do
                 {
-                    if (result == 1)
+                    if (econtrol == 1)
                         break;
                     Node* child = pnode->children[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_9472f4b7(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_9472f4b7(child, visitor);
                     ++i;
                 } while (i < icount);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_9472f4b7
 
@@ -4377,26 +4337,26 @@ int bhkUtilFunctions_lambda_a6a52f4f_operator_call(Context* context, Node* node)
 int BSVisit_TraverseScenegraphNPCollision_lambda_a6a52f4f(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
-            result = bhkUtilFunctions_lambda_a6a52f4f_operator_call(visitor, pcolObj);
+            econtrol = bhkUtilFunctions_lambda_a6a52f4f_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     Node* item = pnode->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_a6a52f4f(item, visitor);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_a6a52f4f(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_a6a52f4f
 
@@ -4428,26 +4388,26 @@ int bhkUtilFunctions_lambda_b2064e20_operator_call(Context* context, Node* node)
 int BSVisit_TraverseScenegraphNPCollision_lambda_b2064e20(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
-            result = bhkUtilFunctions_lambda_b2064e20_operator_call(visitor, pcolObj);
+            econtrol = bhkUtilFunctions_lambda_b2064e20_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     Node* item = pnode->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_b2064e20(item, visitor);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_b2064e20(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_b2064e20
 
@@ -4479,26 +4439,26 @@ int bhkUtilFunctions_lambda_b4a1bce6_operator_call(Context* context, Node* node)
 int BSVisit_TraverseScenegraphNPCollision_lambda_b4a1bce6(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
-            result = bhkUtilFunctions_lambda_b4a1bce6_operator_call(visitor, pcolObj);
+            econtrol = bhkUtilFunctions_lambda_b4a1bce6_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     Node* item = pnode->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_b4a1bce6(item, visitor);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_b4a1bce6(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_b4a1bce6
 
@@ -4530,26 +4490,26 @@ int bhkUtilFunctions_lambda_cbe814fe_operator_call(Context* context, Node* node)
 int BSVisit_TraverseScenegraphNPCollision_lambda_cbe814fe(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
-            result = bhkUtilFunctions_lambda_cbe814fe_operator_call(visitor, pcolObj);
+            econtrol = bhkUtilFunctions_lambda_cbe814fe_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     Node* item = pnode->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_cbe814fe(item, visitor);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_cbe814fe(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_cbe814fe
 
@@ -4702,26 +4662,26 @@ int bhkUtilFunctions_lambda_e0993463_operator_call(Context* context, Node* node)
 int BSVisit_TraverseScenegraphNPCollision_lambda_e0993463(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
-            result = bhkUtilFunctions_lambda_e0993463_operator_call(visitor, pcolObj);
+            econtrol = bhkUtilFunctions_lambda_e0993463_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     Node* item = pnode->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_e0993463(item, visitor);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_e0993463(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_e0993463
 
@@ -4753,26 +4713,26 @@ int bhkUtilFunctions_lambda_e0a6c0a9_operator_call(Context* context, Node* node)
 int BSVisit_TraverseScenegraphNPCollision_lambda_e0a6c0a9(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
-            result = bhkUtilFunctions_lambda_e0a6c0a9_operator_call(visitor, pcolObj);
+            econtrol = bhkUtilFunctions_lambda_e0a6c0a9_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     Node* item = pnode->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_e0a6c0a9(item, visitor);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_e0a6c0a9(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_e0a6c0a9
 
@@ -4804,26 +4764,26 @@ int bhkUtilFunctions_lambda_e1fd6e01_operator_call(Context* context, Node* node)
 int BSVisit_TraverseScenegraphNPCollision_lambda_e1fd6e01(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
-            result = bhkUtilFunctions_lambda_e1fd6e01_operator_call(visitor, pcolObj);
+            econtrol = bhkUtilFunctions_lambda_e1fd6e01_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     Node* item = pnode->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_e1fd6e01(item, visitor);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_e1fd6e01(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_e1fd6e01
 
@@ -4855,33 +4815,32 @@ int bhkUtilFunctions_lambda_f19d660e_operator_call(Context* context, Node* node)
 int BSVisit_TraverseScenegraphNPCollision_lambda_f19d660e(Node* apAVObject, Context* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         Node* pcolObj = apAVObject->child;
         if (pcolObj && pcolObj->vtable->IsbhkNPCollisionObject(pcolObj)) {
-            result = bhkUtilFunctions_lambda_f19d660e_operator_call(visitor, pcolObj);
+            econtrol = bhkUtilFunctions_lambda_f19d660e_operator_call(visitor, pcolObj);
         }
-        if (result == 2) {
-            result = 0;
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
             Node* pnode = apAVObject->vtable->IsNode(apAVObject);
             if (pnode) {
                 unsigned int icount = pnode->itemCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     Node* item = pnode->items[i];
-                    result = BSVisit_TraverseScenegraphNPCollision_lambda_f19d660e(item, visitor);
+                    econtrol = BSVisit_TraverseScenegraphNPCollision_lambda_f19d660e(item, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNPCollision_lambda_f19d660e
 
 // @f4 0x141d92ff0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_bhkPhysicsSystem_ctor {
 class BhkPhysicsSystem;  // bhkPhysicsSystem
-class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -4920,7 +4879,6 @@ void* BSScrapArray_AVLevel_ctor(void* apThis, unsigned int auiReserveSize, unsig
 // @f4 0x141d93080  bscore/BSTArray.inl:56
 namespace ns_BSTArray_bhkPhysicsSystem_BSScrapArrayAllocator_ctor {
 class BhkPhysicsSystem;  // bhkPhysicsSystem
-class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -5278,10 +5236,10 @@ struct CombinedData
     void* m0;
     uint32_t Geometry_m_memSizeAndRefCount;
     uint32_t mc;
-    void* m10;
+    void* Geometry_m_vertices_m_data;
     uint32_t Geometry_m_vertices_m_size;
     uint32_t Geometry_m_vertices_m_capacityAndFlags;
-    void* m20;
+    void* Geometry_m_triangles_m_data;
     uint32_t Geometry_m_triangles_m_size;
     uint32_t Geometry_m_triangles_m_capacityAndFlags;
     void* ConvexShapesA_m_data;
@@ -5294,7 +5252,7 @@ struct CombinedData
     uint32_t MaterialMap_uiFree;
     uint32_t MaterialMap_uiLastFree;
     void* MaterialMap_pTerminator;
-    void* m60;
+    void* MaterialMap_pThreadScrapHeap;
     void* MaterialMap_pTable;
 };
 
@@ -5310,11 +5268,11 @@ CombinedData* CombinedData_ctor(CombinedData* apArg1)
     uint32_t zero = 0;
     apArg1->Geometry_m_memSizeAndRefCount = 0xffff0001;
     (&apArg1->m0)[0] = hkGeometry_vftable;
-    (&apArg1->m10)[0] = (void*)zero;
+    (&apArg1->Geometry_m_vertices_m_data)[0] = (void*)zero;
     zero = 0;
     (&apArg1->Geometry_m_vertices_m_size)[0] = zero;
     apArg1->Geometry_m_vertices_m_capacityAndFlags = 0x80000000;
-    (&apArg1->m20)[0] = (void*)zero;
+    (&apArg1->Geometry_m_triangles_m_data)[0] = (void*)zero;
     (&apArg1->Geometry_m_triangles_m_size)[0] = zero;
     auto t1 = apArg1->Geometry_m_triangles_m_capacityAndFlags;
     (*(decltype(t1)*)(0x2c + (char*)apArg1)) = 0x80000000;
@@ -5329,7 +5287,7 @@ CombinedData* CombinedData_ctor(CombinedData* apArg1)
     {
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     }
-    auto* fieldPtr1 = &apArg1->m60;
+    auto* fieldPtr1 = &apArg1->MaterialMap_pThreadScrapHeap;
     (fieldPtr1)[0] = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
     (&apArg1->MaterialMap_pTable)[0] = (void*)zero;
     return apArg1;
@@ -5538,8 +5496,8 @@ void AllocatorArray::BSTArray_AVLevel_BSScrapArrayAllocator_dtor()
 namespace ns_BSTScatterTableBase_dtor_MaterialData {
 struct Entry {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct Table {
@@ -5561,9 +5519,9 @@ void BSTScatterTableBase_dtor_MaterialData(Table* table)
     Entry* entry = table->pTable;
     if (entry) {
         for (uint32_t remaining = table->uiSize; remaining-- != 0;) {
-            if (entry->field_10) {
-                BSTScatterTableKernel_NoOpFunctor_MaterialData(entry, &entry->field_08);
-                entry->field_10 = 0;
+            if (entry->pNext) {
+                BSTScatterTableKernel_NoOpFunctor_MaterialData(entry, &entry->Value);
+                entry->pNext = 0;
             }
             ++entry;
         }
@@ -5880,18 +5838,8 @@ extern "C" int ScaleDynamicMassFunctor_operator_call(float* self, void* apObject
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_MaterialData {
 struct BSTScatterTableEntry { char pad00[0x10]; BSTScatterTableEntry* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_MaterialData(BSTScatterTableEntry* self, uint32_t flags) {
@@ -5940,12 +5888,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpCompressedMeshShapeCinfo_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hknpCompressedMeshShapeCinfo_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x38);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x38);
   }
   return argument1;
 }
@@ -5959,12 +5907,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpDefaultCompressedMeshShapeCinfo_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hknpCompressedMeshShapeCinfo_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x50);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x50);
   }
   return argument1;
 }
@@ -6313,10 +6261,10 @@ LocalBSTScatterTableEntry* MaterialScatterTableKernel::GetNewEntry(LocalBSTScatt
     LocalBSTScatterTableEntry* presult = 0;
     if (uiFree)
     {
-        unsigned int uiMask = uiSize - 1;
+        unsigned int uimask = uiSize - 1;
         do
         {
-            uiLastFree = (uiLastFree - 1) & uiMask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (apTable[uiLastFree].pNext == 0)
                 presult = &apTable[uiLastFree];
         }
@@ -6377,9 +6325,6 @@ namespace ns_BSTArray_AVLevel_BSScrapArrayAllocator_InitialSetup {
 // The array of AVLevel records that the Havok utilities build up, and the
 // scrap-heap allocator it uses.
 
-class ScrapHeap;
-
-
 namespace
 {
 // One AVLevel record: the four values of one level.
@@ -6427,7 +6372,6 @@ struct AVLevel
     void* second;
 };
 
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:

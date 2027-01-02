@@ -123,7 +123,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void* __stdcall Alloc(UPInt size)                                       { return Scaleform_Memory_pGlobalHeap->Alloc(size); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -149,9 +149,6 @@ public:
      void    Release();
 };
 class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -316,11 +313,6 @@ class ResourceWeakLib : public ResourceLibBase
 {
 };
 }}
-namespace Scaleform { namespace Render { namespace Text {
-class WordWrapHelper
-{
-};
-}}}
 namespace Scaleform {
 namespace GFx {
 class StateBag : public FileTypeConstants
@@ -855,11 +847,7 @@ extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobal
 
 namespace Scaleform {
 
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-};
+class MemoryHeap;
 
 typedef unsigned long long UPInt;
 typedef long long SPInt;
@@ -3586,7 +3574,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -3595,9 +3583,6 @@ class NewOverrideBase
 }
 namespace Scaleform {
 class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore

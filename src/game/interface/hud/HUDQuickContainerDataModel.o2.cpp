@@ -29,6 +29,8 @@
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
 #include "BSTEventSource.inl"
+#include "MemoryManager.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140aa08d0  game/interface/InventoryUserUIInterface.h:74
 namespace ns_InventoryUserUIInterfaceEntry_AddStackID {
@@ -993,11 +995,6 @@ void BSTArray<StackEntry, BSScrapArrayAllocator>::DestructItems(unsigned aiStart
 
 // @f4 0x140aa1be0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_MultiActivateManager {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct Cls {
     uint32_t flags;
     uint32_t unk04;
@@ -1033,10 +1030,7 @@ extern "C" void BSTArray_DestructItems_MultiActivateManager(Cls* self, uint32_t 
         }
         void* ptr = elem->unk00;
         if (ptr != nullptr) {
-            if (MemoryManager_Instance_uiinitFence != 2U) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+            MemoryManager::Instance().Deallocate(ptr, false);
             elem->unk00 = nullptr;
         }
         elem = reinterpret_cast<Elem*>(reinterpret_cast<uint8_t*>(elem) + 0x20);
@@ -2897,7 +2891,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<OpenContainerMenuEventData >* BSTSingletonSDMBase_pinstanceS_OpenContainerMenuEventData;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -2905,10 +2898,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<OpenContainerMenuEventData >::P
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_OpenContainerMenuEventData) {
-        BSTSingletonSDMBase_pinstanceS_OpenContainerMenuEventData->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_OpenContainerMenuEventData = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<OpenContainerMenuEventData>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_OpenContainerMenuEventData_ProcessEvent
@@ -2959,7 +2949,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<BlockPipboyOpeningEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_BlockPipboyOpeningEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -2967,10 +2956,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<BlockPipbo
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_BlockPipboyOpeningEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_BlockPipboyOpeningEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_BlockPipboyOpeningEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<BlockPipboyOpeningEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_BlockPipboyOpeningEvent
@@ -3021,7 +3007,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<IsPipboyActiveEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_IsPipboyActiveEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3029,10 +3014,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<IsPipboyAc
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_IsPipboyActiveEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_IsPipboyActiveEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_IsPipboyActiveEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<IsPipboyActiveEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_IsPipboyActiveEvent
@@ -3083,7 +3065,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<RolloverSuppressedEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_RolloverSuppressedEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3091,10 +3072,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<RolloverSu
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_RolloverSuppressedEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_RolloverSuppressedEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_RolloverSuppressedEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<RolloverSuppressedEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_RolloverSuppressedEvent
@@ -3143,7 +3121,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BlockPipboyOpeningEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_BlockPipboyOpeningEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3151,10 +3128,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BlockPipboyOpeningEvent >::Proc
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_BlockPipboyOpeningEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_BlockPipboyOpeningEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_BlockPipboyOpeningEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BlockPipboyOpeningEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_BlockPipboyOpeningEvent_ProcessEvent
@@ -3203,7 +3177,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<IsPipboyActiveEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3211,10 +3184,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<IsPipboyActiveEvent >::ProcessE
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_IsPipboyActiveEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<IsPipboyActiveEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_IsPipboyActiveEvent_ProcessEvent
@@ -3263,7 +3233,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<QuickContainerStateRequiresUpdate >* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3271,10 +3240,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<QuickContainerStateRequiresUpda
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateRequiresUpdate = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<QuickContainerStateRequiresUpdate>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_QuickContainerStateRequiresUpdate
@@ -3323,7 +3289,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<RolloverSuppressedEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_RolloverSuppressedEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3331,10 +3296,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<RolloverSuppressedEvent >::Proc
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_RolloverSuppressedEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_RolloverSuppressedEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_RolloverSuppressedEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<RolloverSuppressedEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_RolloverSuppressedEvent_ProcessEvent
@@ -3635,14 +3597,6 @@ void MultiActivateManager_ButtonInfo_operator_assign(void* self, void* other);
 extern "C" long _InterlockedIncrement(long* Addend);
 
 typedef volatile uint8_t VolatileByte;
-
-// A reference-counted payload: the counter lives at offset 8.
-struct IMultiActivateUser {
-    uint32_t unk00;
-    uint32_t unk04;
-    uint32_t uiRefCount;
-    uint32_t unk0c;
-};
 
 // The object initialized here.
 struct Record {

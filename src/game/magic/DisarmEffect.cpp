@@ -1,7 +1,7 @@
 // Functions of game/magic/DisarmEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <type_traits>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <stddef.h>
 #include <intrin.h>
@@ -278,11 +278,6 @@ CombatInventoryItem* CombatInventoryItem::DisarmEffect_ctor()
 
 // @f4 0x140c5af50
 namespace ns_DisarmEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class DisarmEffect;
 
 void ActiveEffect_dtor(DisarmEffect* object);  // DisarmEffect's destructor
@@ -293,10 +288,7 @@ void* ScalarDeletingDestructor(DisarmEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -318,10 +310,9 @@ unsigned char ActiveEffectFactory_CheckTargetLevelMagnitude(unsigned int, CheckT
 
 unsigned char DisarmEffect_CheckTarget(CheckTargetArgs* arArgs)
 {
-	unsigned __int64 v0 = arArgs->pTarget;
-	if (v0)
+	if (arArgs->pTarget)
 	{
-	unsigned __int64 ptargetActor = MagicTarget_GetTargetAsActor(v0);
+	unsigned __int64 ptargetActor = MagicTarget_GetTargetAsActor(arArgs->pTarget);
 	if (ptargetActor)
 	{
 	unsigned char canBeDisarmed = Actor_CanBeDisarmed(ptargetActor);

@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include <functional>
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <bitset>
 #include "shared/DynamicMemoryManagementPol.h"
 #include "types/BSStorage.h"
@@ -237,32 +237,45 @@ BSDownloadRequest::BSDownloadRequest(bnet::AsyncOperationProxy&& aAsyncProxy, Do
 #pragma pop_macro("_VARIADIC_MAX")
 
 // @f4 0x1425e6250  bsplatform/BSAsyncRequest.cpp:150
+namespace BSPlatform
+{
+struct BSDownloadRequest
+{
+    char pad0[0x60];
+    uint64_t upBuffer__Myptr; // +0x60
+    char pad68[0x10];
+    uint64_t upStorageOut; // +0x78
+    uint64_t sFileName_pString; // +0x80
+    unsigned short sFileName_sLen; // +0x88
+    unsigned short sFileName_sMaxLen; // +0x8A
+};
+}
+
 uint64_t BSPlatform_BSAsyncRequest_ctor_char();
 
 extern unsigned char BSPlatform_BSDownloadRequest_vftable[];
 
 uint64_t BSPlatform_BSDownloadRequest_ctor(uint64_t self, uint64_t rhs)
 {
+    BSPlatform::BSDownloadRequest* pBSDownloadRequest = reinterpret_cast<BSPlatform::BSDownloadRequest*>(self);
     BSPlatform_BSAsyncRequest_ctor_char();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSPlatform_BSDownloadRequest_vftable);
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(rhs + 0x60);
     *reinterpret_cast<uint64_t*>(rhs + 0x60) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x60) = value3;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(rhs + 0x68);
-    *reinterpret_cast<uint64_t*>(self + 0x68) = value6;
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(rhs + 0x70);
-    *reinterpret_cast<uint64_t*>(self + 0x70) = value8;
+    pBSDownloadRequest->upBuffer__Myptr = value3;
+    *reinterpret_cast<uint64_t*>(self + 0x68) = *reinterpret_cast<const uint64_t*>(rhs + 0x68);
+    *reinterpret_cast<uint64_t*>(self + 0x70) = *reinterpret_cast<const uint64_t*>(rhs + 0x70);
     const uint64_t value10 = *reinterpret_cast<const uint64_t*>(rhs + 0x78);
     *reinterpret_cast<uint64_t*>(rhs + 0x78) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x78) = value10;
-    *reinterpret_cast<uint64_t*>(self + 0x80) = static_cast<uint64_t>(0);
+    pBSDownloadRequest->upStorageOut = value10;
+    pBSDownloadRequest->sFileName_pString = static_cast<uint64_t>(0);
     const uint16_t value14 = *reinterpret_cast<const uint16_t*>(rhs + 0x88);
-    *reinterpret_cast<uint16_t*>(self + 0x88) = static_cast<uint16_t>(static_cast<uint32_t>(value14));
+    pBSDownloadRequest->sFileName_sLen = static_cast<uint16_t>(static_cast<uint32_t>(value14));
     const uint16_t value16 = *reinterpret_cast<const uint16_t*>(rhs + 0x8a);
-    *reinterpret_cast<uint16_t*>(self + 0x8a) = static_cast<uint16_t>(static_cast<uint32_t>(value16));
+    pBSDownloadRequest->sFileName_sMaxLen = static_cast<uint16_t>(static_cast<uint32_t>(value16));
     const uint64_t value18 = *reinterpret_cast<const uint64_t*>(rhs + 0x80);
     *reinterpret_cast<uint64_t*>(rhs + 0x80) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x80) = value18;
+    pBSDownloadRequest->sFileName_pString = value18;
     *reinterpret_cast<uint32_t*>(rhs + 0x88) = 0;
     *reinterpret_cast<uint64_t*>(rhs + 0x68) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(rhs + 0x70) = static_cast<uint64_t>(0);
@@ -477,19 +490,12 @@ public:
 	virtual ~BSStorage();
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPlatform_BSAsyncRequest_dtor_BSModsManager(BSUploadRequest*);
 
 void BSPlatform_BSUploadRequest_dtor(BSUploadRequest* apThis)
 {
 	unsigned __int64 u702 = apThis->upChunkBuffer;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u702, false);
+	operator delete[]((void*)u702);
 	BSStorage* p602 = apThis->upSource;
 	if (p602)
 	{
@@ -529,7 +535,7 @@ struct BSPlatform_BSAsyncRequest
     uint8_t pad31[0x7];
     int uNameCrc32;
     uint8_t pad3c[0x4];
-    unsigned char m40;
+    unsigned char callback;
 };
 
 struct std__Func_class
@@ -560,7 +566,7 @@ BSPlatform_BSAsyncRequest* BSPlatform_BSAsyncRequest_operator_assign(BSPlatform_
         BSFixedString_operator_assign_2(&apArg1->m30, &rhs->m30);
         apArg1->uNameCrc32 = rhs->uNameCrc32;
         std__Func_class* rhsCallback = (std__Func_class*)&rhs->m40;
-        std__Func_class* lhsCallback = (std__Func_class*)&apArg1->m40;
+        std__Func_class* lhsCallback = (std__Func_class*)&apArg1->callback;
         if (lhsCallback != rhsCallback)
         {
             if (lhsCallback->_Impl != 0)
@@ -703,10 +709,6 @@ extern "C" BSPlatform_BSAsyncRequestBase* BSPlatform_BSAsyncRequestBase_operator
 }   // namespace ns_BSPlatform_BSAsyncRequestBase_operator_assign
 
 // @f4 0x1425e6970
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPlatform_BSDownloadRequest_dtor(void*, int);
 
 void* BSPlatform_BSDownloadRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -714,11 +716,7 @@ void* BSPlatform_BSDownloadRequest_scalar_deleting_dtor(void* apArg1, int apArg2
     BSPlatform_BSDownloadRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

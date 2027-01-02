@@ -7,6 +7,7 @@
 #include "BSTArray.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include <new>
 #include "BSTSingletonSDM.h"
@@ -176,8 +177,8 @@ namespace ns_TESIdleManager_DestroyRootIdleArrays {
 extern void NiFree_NiMemoryDefines(void*);
 template<class T,class A>class NiTLargeArray {public:virtual ~NiTLargeArray(){NiFree_NiMemoryDefines(m_pBase);}T* m_pBase;unsigned int m_uiMaxSize,m_uiSize,filled,m_uiGrowBy;T NiFormArray_GetFormAt(unsigned int);};
 struct String {void* field0;void BSFixedString_dtor();~String(){BSFixedString_dtor();}};
-extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
-struct IDLE_ANIM_ROOT {NiTLargeArray<TESForm*,NiTMallocInterface<TESForm*>> ActionAnimA,LooseAnimA;String BehaviorGraphName;static void operator delete(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(p,false);}};
+
+struct IDLE_ANIM_ROOT {NiTLargeArray<TESForm*,NiTMallocInterface<TESForm*>> ActionAnimA,LooseAnimA;String BehaviorGraphName;};
 struct NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr {NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr* m_pkNext;unsigned __int64 m_key;IDLE_ANIM_ROOT* m_val;};
 struct BSTCaseInsensitiveStringMap_IDLE_ANIM_ROOT_ptr {virtual void slot0();virtual unsigned int Hash(unsigned __int64)const;unsigned int m_uiHashSize;NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr** m_ppkHashTable;unsigned int m_kAllocator;NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr* First()const{for(unsigned int i=0;i<m_uiHashSize;++i)if(m_ppkHashTable[i])return m_ppkHashTable[i];return 0;}void Next(NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr*& pos,IDLE_ANIM_ROOT*& value)const{NiTMapItem_char_ptr_IDLE_ANIM_ROOT_ptr* item=pos;value=item->m_val;if(item->m_pkNext){pos=item->m_pkNext;return;}unsigned int i=Hash(item->m_key);for(++i;i<m_uiHashSize;++i){item=m_ppkHashTable[i];if(item){pos=item;return;}}pos=0;}void NiTMapBase_RemoveAll_IDLE_ANIM_ROOT();};
 struct OwnedPointers:BSTArrayHeapAllocator,BSTArrayBase {TESForm** begin(){if(!size)return 0;return (TESForm**)data;}TESForm** end(){if(!size)return 0;return (TESForm**)data+size;}void Clear(){for(TESForm** p=begin(),**last=end();p!=last;++p)if(*p)delete *p;if(data){Deallocate();size=0;}}};

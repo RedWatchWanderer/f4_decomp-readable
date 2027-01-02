@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiAVObject.h"
 #include "NiPointer.h"
 #include "types/BSTriShape.h"
@@ -123,11 +123,7 @@ struct MemoryContext {
     MemoryContext() : previous(etMemContextS) { etMemContextS = 0x3b; }
     ~MemoryContext() { etMemContextS = previous; }
 };
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired);
 extern BSFadeNode *BSFadeNode_FindParentFadeNode(NiAVObject *apObject);
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 // src: PC_PDB_2019 0x140730ab0
 BSTempEffectGeometryDecal::~BSTempEffectGeometryDecal()
@@ -145,8 +141,7 @@ BSTempEffectGeometryDecal::~BSTempEffectGeometryDecal()
     }
     unsigned short *indices = pOldIndex;
     if (indices) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), indices, false);
+        operator delete[](indices);
     }
     spGeometry.reset();
     spParent.reset();

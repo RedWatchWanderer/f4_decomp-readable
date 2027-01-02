@@ -19,6 +19,8 @@
 #include "types/BSNavmeshInfo.h"
 #include "layout/BSTScatterTableBase_unsigned_int_IBSTCreator_BSPathingDoor.h"
 #include "NiPoint3.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14250e270  bspathfinding/BSNavmeshInfo.cpp:49
 namespace ns_BSNavmeshInfo_ctor {
@@ -85,34 +87,8 @@ BSNavmeshInfo::BSNavmeshInfo()
 
 // @f4 0x14250e300  bspathfinding/BSNavmeshInfo.cpp:55
 namespace ns_BSNavmeshInfo_dtor {
-struct MemoryManager
-{
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned); // frees a block
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 void BSTArrayBase_dtor(BSTArrayBase* base);               // destructor
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator); // destructor
-
-// src: modding community (NiRefObject: reference count at 0x08)
-struct BSPathingCell
-{
-    virtual ~BSPathingCell(); // slot 0, deleting destructor
-
-    volatile long uiRefCount; // 0x08
-};
 
 struct BSCompressedNavmeshBounds
 {
@@ -155,10 +131,10 @@ void BSNavmeshInfo::BSNavmeshInfo_dtor()
     if (object)
     {
         object->BSCompressedNavmeshBounds_dtor();
-        MemoryManager_Deallocate(&MemoryManager::GetSingleton(), object, false);
+        operator delete(object);
     }
     BSPathingCell* reference = spCell;
-    if (reference && _InterlockedDecrement(&reference->uiRefCount) == 0)
+    if (reference && _InterlockedDecrement((long*)&reference->uiRefCount) == 0)
     {
         delete reference;
     }
@@ -366,12 +342,6 @@ void BSNavmeshInfo_PrintDebugText(FormEntry* form, char* out, uint32_t size) {
 
 // @f4 0x14250f0d0  bspathfinding/BSNavmeshInfo.cpp:314
 namespace ns_BSNavmeshArrayLock_ctor {
-class BSNavmesh
-{
-public:
-    virtual ~BSNavmesh();
-    volatile long uiRefCount;       // 0x08
-};
 
 struct BSTSmartPointerIntrusiveRefCount {};
 
@@ -384,14 +354,14 @@ public:
     {
         T* newPtr = rhs.ptr;
         if (newPtr)
-            _InterlockedIncrement(&newPtr->uiRefCount);
+            _InterlockedIncrement((long*)&newPtr->uiRefCount);
         T* oldPtr = ptr;
         if (oldPtr != newPtr)
         {
             ptr = newPtr;
             newPtr = oldPtr;
         }
-        if (newPtr && _InterlockedDecrement(&newPtr->uiRefCount) == 0)
+        if (newPtr && _InterlockedDecrement((long*)&newPtr->uiRefCount) == 0)
             delete newPtr;
         return *this;
     }

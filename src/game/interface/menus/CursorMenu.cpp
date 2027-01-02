@@ -8,6 +8,7 @@
 #include "enums/UserEvents.h"
 #include "types/BSGFxShaderFXTarget.h"
 #include "enums/Scaleform_GFx_Movie_ScaleModeType.h"
+#include "types/CursorMenu.h"
 
 // @f4 0x14126ab10  game/interface/menus/CursorMenu.cpp:28
 namespace ns_CursorMenu_ctor {
@@ -145,11 +146,10 @@ void CursorMenu_dtor(char* self)
 {
     *reinterpret_cast<char**>(self) = CursorMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>((self + 0x10)) = CursorMenu_vftable_BSInputEventUser;
-    char* value1 = BSTSingletonSDMBase_pinstanceS_MenuCursor;
-    if (value1 != 0) {
-        MenuCursor_UnregisterCursor(value1);
+    if (BSTSingletonSDMBase_pinstanceS_MenuCursor != 0) {
+        MenuCursor_UnregisterCursor(BSTSingletonSDMBase_pinstanceS_MenuCursor);
     }
-    char* value4 = *reinterpret_cast<char**>((self + 0xE0));
+    char* value4 = reinterpret_cast<char*&>(reinterpret_cast<CursorMenu*>(self)->pCursor_mc);
     if (value4 != 0) {
         delete reinterpret_cast<BSGFxShaderFXTarget*>(value4);
     }
@@ -357,25 +357,20 @@ extern uint32_t UserEvents_QCursor_local_static_guard;
 void CursorMenu_RefreshInputContext()
 {
     for (;;) {
-        char* value1 = BSTSingletonSDMBase_pinstanceS_ControlMap;
-        uint8_t result2 = ControlMap_PopInputContext(value1, ::UserEvents::ICI_CURSOR);
+        uint8_t result2 = ControlMap_PopInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, ::UserEvents::ICI_CURSOR);
         if (result2 == 0) {
             break;
         }
         continue;
     }
-    uint32_t value3 = UserEvents_QCursor_local_static_guard;
-    if ((value3 & 1) == 0) {
-        uint32_t value4 = value3 | 1;
-        UserEvents_QCursor_local_static_guard = value4;
+    if ((UserEvents_QCursor_local_static_guard & 1) == 0) {
+        UserEvents_QCursor_local_static_guard = UserEvents_QCursor_local_static_guard | 1;
         BSFixedString_ctor_char(UserEvents_QCursor_CursorStr, "Cursor");
         atexit_atonexit(atexit_UserEvents_QCursor_CursorStr);
     }
-    char* value8 = BSTSingletonSDMBase_pinstanceS_ControlMap;
-    uint8_t result9 = ControlMap_IsEventDefined(value8, UserEvents_QCursor_CursorStr);
+    uint8_t result9 = ControlMap_IsEventDefined(BSTSingletonSDMBase_pinstanceS_ControlMap, UserEvents_QCursor_CursorStr);
     if (result9 == 0) {
-        char* value10 = BSTSingletonSDMBase_pinstanceS_ControlMap;
-        ControlMap_PushInputContext(value10, ::UserEvents::ICI_CURSOR);
+        ControlMap_PushInputContext(BSTSingletonSDMBase_pinstanceS_ControlMap, ::UserEvents::ICI_CURSOR);
     }
 }
 
@@ -384,14 +379,15 @@ uint64_t BSFixedString_operator_assign(uint64_t, uint64_t);
 
 void CursorMenu_UpdateCustomRenderer(uint64_t self, uint64_t apMessageData)
 {
+    CursorMenu* pThis = reinterpret_cast<CursorMenu*>(self);
     if (apMessageData != 0) {
         const uint32_t topMenuFlags = *reinterpret_cast<const uint32_t*>(apMessageData + 0x28);
         if ((topMenuFlags & (1u << 16)) != 0) {
             BSFixedString_operator_assign((self + 0x48), (apMessageData + 0x20));
             if ((topMenuFlags & (1u << 15)) != 0) {
-                *reinterpret_cast<uint32_t*>(self + 0x58) = (*reinterpret_cast<const uint32_t*>(self + 0x58) | 0x8000);
+                pThis->uiMenuFlags = (pThis->uiMenuFlags | 0x8000);
             } else {
-                *reinterpret_cast<uint32_t*>(self + 0x58) = (*reinterpret_cast<const uint32_t*>(self + 0x58) & 0xffff7fffu);
+                pThis->uiMenuFlags = (pThis->uiMenuFlags & 0xffff7fffu);
             }
         }
     }

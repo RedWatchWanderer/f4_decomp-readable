@@ -1,29 +1,10 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c7bd40  gamebryo/corelibs/niparticle/NiPSysVortexFieldModifier.cpp:238
 // The thread's current memory context.
 extern __declspec(thread) uint32_t etMemContextS;
-
-// MemoryManager::GetSingleton's storage and its initialization fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(uint64_t auiSize, uint32_t auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
 
 class NiPoint3
 {
@@ -46,7 +27,6 @@ extern const NiPoint3 NiPoint3_ZERO;
 class NiMemObject
 {
 public:
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 };
 

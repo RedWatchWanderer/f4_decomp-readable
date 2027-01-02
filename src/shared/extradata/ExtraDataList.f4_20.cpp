@@ -205,8 +205,8 @@ public:
     // Takes a reference to the new object before it lets go of the old one.
     NiPointer& operator=(T* apObject)
     {
-        T* const pold = m_pObject;
-        if (pold != apObject) {
+        if (m_pObject != apObject) {
+            T* pold = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
             m_pObject = apObject;
@@ -239,7 +239,7 @@ public:
             const unsigned age = aHandle.QAge();
             const HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
             aspPointer = static_cast<T*>(entry.spPointer.m_pObject);
-            if (!entry.IsValid(age) || aspPointer->QHandleEntryIndex() != index) {
+            if (!entry.IsValid(age) || (aspPointer->m_uiRefCount >> 11) != index) {
                 aHandle.SetBitwiseNull();
                 aspPointer = nullptr;
             }

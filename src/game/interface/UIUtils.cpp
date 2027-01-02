@@ -14,6 +14,7 @@
 #include <type_traits>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "shared/EntryManager.h"
 #include "shared/FixedString.h"
@@ -60,6 +61,10 @@
 #include "layout/BSTSmartPointer_ActiveEffect.h"
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
+#include "TESObjectREFR.h"
+#include "types/ContainerObject.h"
+#include "types/TESContainer.h"
+#include "types/MenuCursor.h"
 
 class UpdateHPGainFunctor;
 
@@ -417,8 +422,6 @@ struct LabelOutput;
 extern ControllerIconMap UIUtils_ButtonCodeToCharMap_at_8;
 extern InputDeviceManager* BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager;
 extern ControlMap* BSTSingletonSDMBase_pinstanceS_ControlMap;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 BSFixedStringCS* BSFixedStringCS_ctor_char(BSFixedStringCS* name, const char* text);
 BSFixedStringCS* BSFixedStringCS_ctor_2(BSFixedStringCS* name, const BSFixedStringCS* source);
@@ -437,8 +440,6 @@ void UIUtils_UpdateGamepadDependentButtonCodes(bool gamepad);
 bool BSInputDeviceManager_QUsingGamepad(InputDeviceManager* devices);
 bool ControlMap_GetButtonNameFromUserEvent(ControlMap* mappings, const BSFixedStringCS* action, int32_t device, int32_t binding, BSFixedStringCS* result);
 void BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(LabelOutput* output, const char* format, ...);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 struct std_basic_string_char {
     union {
@@ -482,9 +483,7 @@ struct std_basic_string_char {
     {
         if (_Myres >= sizeof(_Bx.local)) {
             char* storage = _Bx.heap;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
+            operator delete(storage);
         }
     }
 };
@@ -1212,7 +1211,7 @@ struct UIUtils_GetSPECIALActorValueInfoByFormID_Struct {
     uint32_t unk08;
     uint32_t unk0c;
     uint32_t unk10;
-    uint32_t unk14;
+    uint32_t iFormID;
 };
 
 extern "C" void* UIUtils_GetSPECIALActorValueInfoByFormID(uint32_t auiActorValueFormID)
@@ -1227,7 +1226,7 @@ extern "C" void* UIUtils_GetSPECIALActorValueInfoByFormID(uint32_t auiActorValue
         }
 
         UIUtils_GetSPECIALActorValueInfoByFormID_Struct* item = reinterpret_cast<UIUtils_GetSPECIALActorValueInfoByFormID_Struct*>(array[i]);
-        if (item->unk14 == auiActorValueFormID) {
+        if (item->iFormID == auiActorValueFormID) {
             idx = i;
         }
 
@@ -1245,17 +1244,17 @@ extern void* pSPECIAL_ActorValues[];
 
 int UIUtils_GetSPECIALIndex(const ActorValueInfo* apInfo)
 {
-    int result = -1;
+    int uiindex = -1;
     void** array = pSPECIAL_ActorValues;
     for (uint32_t i = 0; i < 7; ++i)
     {
-        if (result != -1)
+        if (uiindex != -1)
             break;
         if (*array == apInfo)
-            result = i;
+            uiindex = i;
         ++array;
     }
-    return result;
+    return uiindex;
 }
 }   // namespace ns_UIUtils_GetSPECIALIndex
 
@@ -1398,7 +1397,7 @@ uint8_t UIUtils_GetMouseScreenPos(uint32_t* a, uint32_t* b) {
         return 0;
     }
     void* host = BSTSingletonSDMBase_pinstanceS_MenuCursor;
-    if (*(uint32_t*)((uint8_t*)host + 0x50) > 0) {
+    if (reinterpret_cast<MenuCursor*>(host)->uiRegisteredCursors > 0) {
         *(float*)a = UIUtils_fMouseScreenX;
         *(float*)b = UIUtils_fMouseScreenY;
         return UIUtils_bMouseOverScreen;
@@ -1422,7 +1421,7 @@ uint8_t UIUtils_GetRefractionOffset(uint32_t* aX, uint32_t* aY) {
         return 0;
     }
     void* host = BSTSingletonSDMBase_pinstanceS_MenuCursor;
-    if (*(uint32_t*)((uint8_t*)host + 0x50) > 0) {
+    if (reinterpret_cast<MenuCursor*>(host)->uiRegisteredCursors > 0) {
         *(float*)aX = UIUtils_fRefractionOffsetX;
         *(float*)aY = UIUtils_fRefractionOffsetY;
         return UIUtils_bMouseOverScreen;
@@ -1542,16 +1541,14 @@ uint8_t UIUtils_ShouldShowModSlot(char*, char*, char*, char*);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t UIUtils_lambda_a7279062_operator_call(char* self, char* aKeyword)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x10));
     char* value2 = *reinterpret_cast<char**>((self + 0x8));
     char* value3 = *reinterpret_cast<char**>((value2 + 0x8));
-    uint8_t result4 = UIUtils_ShouldShowModSlot(aKeyword, value2, value3, value1);
+    uint8_t result4 = UIUtils_ShouldShowModSlot(aKeyword, value2, value3, *reinterpret_cast<char**>((self + 0x10)));
     char* value5 = *reinterpret_cast<char**>(self);
     *value5 = result4;
-    char* value6 = *reinterpret_cast<char**>(self);
-    uint8_t value7 = *value6;
-    bool value8 = value7 == 0;
-    return value8;
+    char* shouldShowASlot = *reinterpret_cast<char**>(self);
+    uint8_t value7 = *shouldShowASlot;
+    return value7 == 0;
 }
 }   // namespace ns_UIUtils_lambda_a7279062_operator_call
 
@@ -1569,7 +1566,7 @@ struct Task {
 
 struct BGSInventoryList {
     uint8_t unk00[0x58];
-    void* unk58;
+    void* DataA;
     uint8_t unk60[0x18];
     void* RWLock;
 };
@@ -1599,7 +1596,7 @@ bool PlayerHasWeapons(void* apWorkbenchRef)
     {
         void* listener = &context->RWLock;
         BSReadWriteLock_LockForRead(listener);
-        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d5ef2ffd(&context->unk58, &query);
+        BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_d5ef2ffd(&context->DataA, &query);
         if (listener)
             BSReadWriteLock_UnlockRead(listener);
     }
@@ -1629,35 +1626,26 @@ extern uint64_t pPlayer;
 
 bool UIUtils_lambda_d5ef2ffd_operator_call(lambda_d5ef2ffd* self, BGSInventoryItem* arItem)
 {
-    TESBoundObject* value101 = arItem->pObject;
-    const uint8_t value191 = value101->cFormType;
-    const uint64_t value231 = reinterpret_cast<uint64_t>(self->bhasWeap);
-    *reinterpret_cast<uint8_t*>(value231) = static_cast<uint8_t>(value191 == 0x2b);
-    const uint64_t value331 = reinterpret_cast<uint64_t>(self->bhasWeap);
-    const uint8_t value361 = *reinterpret_cast<const uint8_t*>(value331);
+    const uint8_t formType = arItem->pObject->cFormType;
+    *reinterpret_cast<uint8_t*>(self->bhasWeap) = static_cast<uint8_t>(formType == 0x2b);
+    const uint8_t value361 = *reinterpret_cast<const uint8_t*>(self->bhasWeap);
     if (value361 != 0) {
         TESBoundObject* value411 = arItem->pObject;
-        const uint64_t callResult491 = TESForm_GetFormComponent_2(reinterpret_cast<uint64_t>(value411), 0x41505041, value191 == 0x2b);
+        const uint64_t callResult491 = TESForm_GetFormComponent_2(reinterpret_cast<uint64_t>(value411), 0x41505041, formType == 0x2b);
         if (callResult491 != 0) {
             const uint32_t value591 = *reinterpret_cast<const uint32_t*>(callResult491 + 0x10);
             if (value591 != 0) {
-                const uint64_t value651 = reinterpret_cast<uint64_t>(self->apWorkbenchRef);
-                const uint64_t value691 = pPlayer;
-                const uint64_t value791 = *reinterpret_cast<const uint64_t*>(value651);
-                const uint64_t callResult851 = HasNullMods(value791, value691, arItem, callResult491);
-                const uint64_t value901 = reinterpret_cast<uint64_t>(self->bhasWeap);
-                *reinterpret_cast<uint8_t*>(value901) = static_cast<uint8_t>(callResult851);
+                const uint64_t value791 = *reinterpret_cast<const uint64_t*>(self->apWorkbenchRef);
+                const uint64_t callResult851 = HasNullMods(value791, pPlayer, arItem, callResult491);
+                *reinterpret_cast<uint8_t*>(self->bhasWeap) = static_cast<uint8_t>(callResult851);
             } else {
-                const uint64_t value971 = reinterpret_cast<uint64_t>(self->bhasWeap);
-                *reinterpret_cast<uint8_t*>(value971) = 0;
+                *reinterpret_cast<uint8_t*>(self->bhasWeap) = 0;
             }
         } else {
-            const uint64_t value971 = reinterpret_cast<uint64_t>(self->bhasWeap);
-            *reinterpret_cast<uint8_t*>(value971) = 0;
+            *reinterpret_cast<uint8_t*>(self->bhasWeap) = 0;
         }
     }
-    const uint64_t value1031 = reinterpret_cast<uint64_t>(self->bhasWeap);
-    const uint8_t value1131 = *reinterpret_cast<const uint8_t*>(value1031);
+    const uint8_t value1131 = *reinterpret_cast<const uint8_t*>(self->bhasWeap);
     bool result = value1131 == static_cast<uint8_t>(0);
     return result;
 }
@@ -2023,7 +2011,7 @@ struct BGSInventoryItem_Stack
 struct Object10
 {
     uint8_t pad0[0xb18];
-    void* mb18;
+    void* pObjectArray_351;
 };
 
 struct Object11
@@ -2049,8 +2037,7 @@ unsigned int UIUtils_lambda_bf8b45bd_operator_call(Object3* apArg1, Object* apFo
     {
         if (((uint8_t)(apForm->iFormFlags >> 5) & 1) == 0)
         {
-            void* value15 = apForm->m60;
-            if ((value15 != 0 && apForm->m60->cFormType == 0x90) && apArg1->apStack->m0 != 0)
+            if ((apForm->m60 != 0 && apForm->m60->cFormType == 0x90) && apArg1->apStack->m0 != 0)
             {
                 BGSMod_Attachment_Mod* pmod = apForm->m60;
                 void* result = BGSKeyword_GetTypedKeywordByIndex(0 + 2, apForm->m60->pAttachPoint);
@@ -2061,8 +2048,7 @@ unsigned int UIUtils_lambda_bf8b45bd_operator_call(Object3* apArg1, Object* apFo
                     if (sub->pHead != 0)
                     {
                         nsUIUtils_pModdedObject = apArg1->apItem->m0->pObject;
-                        void* result2 = BGSInventoryItem_GetInstanceData(apArg1->apItem->m0, 0);
-                        nsUIUtils_pModdedInstanceData = result2;
+                        nsUIUtils_pModdedInstanceData = BGSInventoryItem_GetInstanceData(apArg1->apItem->m0, 0);
                         ConditionCheckParams_ctor_TESForm(params, pPlayer, pPlayer, 0);
                         busable = TESCondition_IsTrueForAllButFunction(sub, params, 0x11c0);
                         nsUIUtils_pModdedObject = 0;
@@ -2071,7 +2057,7 @@ unsigned int UIUtils_lambda_bf8b45bd_operator_call(Object3* apArg1, Object* apFo
                     void* hoist0 = apArg1->apItem->m0->spStackData->spExtra;
                     unsigned char canBeUsedOnForm = BGSMod_Attachment_Mod_CanBeUsedOnForm(pmod, apArg1->apItem->m0->pObject, hoist0);
                     Object10* result6 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
-                    unsigned char isNullMod = BGSTypedKeywordValueArray_4_HasKeyword(&pmod->mb0, result6->mb18);
+                    unsigned char isNullMod = BGSTypedKeywordValueArray_4_HasKeyword(&pmod->mb0, result6->pObjectArray_351);
                     if ((busable != 0 && canBeUsedOnForm != 0) && isNullMod == 0)
                     {
                         apArg1->bretVal->m0 = 1;
@@ -2304,7 +2290,6 @@ int UIUtils_lambda_e4d29559_operator_call(Object* apArg1, Object6* apForm)
         L_63: ;
         value6 = 0;
     }
-    void* value8 = apArg1->bretVal;
     apArg1->bretVal->m0 = value6;
     if (canBeUsedOnForm != 0 && apArg1->bretVal->m0 != 0)
     {
@@ -2626,11 +2611,6 @@ bool UIUtils_lambda_ecb1a0ce_helper_func_cdecl(void* aHandle)
 // @f4 0x1412c31d0  bscore/BSTArray.inl:629
 namespace ns_BSTArray_NiPointer_TESObjectREFR_BSScrapArrayAllocator_Add_TESObjectREFR {
 // A reference-counted object the array keeps pointers to.
-struct TESObjectREFR {
-    void* dispatch;
-    uint64_t unk08[4];
-    long m_uiRefCount;
-};
 
 // The array's element: keeps its object alive for as long as it is stored.
 struct NiPointer_TESObjectREFR {
@@ -2639,7 +2619,7 @@ struct NiPointer_TESObjectREFR {
     explicit NiPointer_TESObjectREFR(TESObjectREFR* value) : m_pObject(value)
     {
         if (value)
-            _InterlockedIncrement(&value->m_uiRefCount);
+            _InterlockedIncrement((long*)&value->m_uiRefCount);
     }
 };
 
@@ -2927,11 +2907,12 @@ int BSTArray_ForEach_UpdateHPGainFunctor(ElementList* list, void* functor)
 
 // @f4 0x1412c3640  game/magic/MagicTarget.h:62
 namespace ns_ActiveEffectList_ForEach_UpdateHPGainFunctor {
-class TESObjectREFR;
+struct BSTArray;
+class ActiveEffectList;
 
-void BSTArray_ForEach_UpdateHPGainFunctor(TESObjectREFR* refr, UpdateHPGainFunctor&);
+void BSTArray_ForEach_UpdateHPGainFunctor(BSTArray* self, UpdateHPGainFunctor&);
 
-class TESObjectREFR {
+class ActiveEffectList {
 public:
     void ActiveEffectList_ForEach_UpdateHPGainFunctor(UpdateHPGainFunctor& arFunctor);
 
@@ -2939,10 +2920,10 @@ public:
     uint8_t unk18;
 };
 
-void TESObjectREFR::ActiveEffectList_ForEach_UpdateHPGainFunctor(UpdateHPGainFunctor& arFunctor)
+void ActiveEffectList::ActiveEffectList_ForEach_UpdateHPGainFunctor(UpdateHPGainFunctor& arFunctor)
 {
     unk18++;
-    BSTArray_ForEach_UpdateHPGainFunctor(this, arFunctor);
+    BSTArray_ForEach_UpdateHPGainFunctor(reinterpret_cast<BSTArray*>(this), arFunctor);
     unk18--;
 }
 }   // namespace ns_ActiveEffectList_ForEach_UpdateHPGainFunctor
@@ -2970,22 +2951,9 @@ struct Stack {
     uint32_t uiCount;
 };
 
-class TESBoundObject;
 struct BGSInventoryItem {
     TESBoundObject* pObject;
     Stack* spStackData;
-};
-
-struct ContainerObject {
-    uint32_t i_count;
-    uint32_t field_04;
-    TESBoundObject* pObj;
-};
-
-struct TESContainer {
-    uint64_t field_00;
-    ContainerObject** pContainerObjectsA;
-    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
@@ -3026,15 +2994,8 @@ uint32_t TESContainer_ForEachContainerObject_lambda_30b8e011(TESContainer* list,
 namespace ns_TESContainer_ForEachContainerObject_lambda_b99633af {
 namespace BSContainer { enum ForEachResult {Stop,Continue}; }
 template<unsigned int Bits,unsigned int Flags>class BSUntypedPointerHandle {public:unsigned int value;};
-class ExtraDataList {
-public:
- void GetUniqueID(unsigned short&,unsigned int&)const;
- BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5> > GetOriginalReference()const;
-};
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T,class Manager=BSTSmartPointerIntrusiveRefCount>class BSTSmartPointer {public:T* pPtr;T* operator->()const{return pPtr;} T* get()const{return pPtr;}};
-class TESBoundObject:public TESForm {};
-class BGSNote:public TESBoundObject {};
 class BGSInventoryItem {
 public:
  class Stack:public BSIntrusiveRefCounted {
@@ -3104,22 +3065,9 @@ struct Stack {
     uint32_t uiCount;
 };
 
-class TESBoundObject;
 struct BGSInventoryItem {
     TESBoundObject* pObject;
     Stack* spStackData;
-};
-
-struct ContainerObject {
-    uint32_t i_count;
-    uint32_t field_04;
-    TESBoundObject* pObj;
-};
-
-struct TESContainer {
-    uint64_t field_00;
-    ContainerObject** pContainerObjectsA;
-    uint32_t uiNumContainerObjects;
 };
 
 struct Holder {
@@ -3337,8 +3285,8 @@ template bool BSTDefaultScatterTable<BSFixedStringCS, char>::TableKernel::GetAt(
 namespace ns_BSTScatterTableBase_KillTable_BSFixedStringCS_char {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct BSTScatterTableBase {
@@ -3351,11 +3299,7 @@ struct BSTScatterTableBase {
     Slot* pTable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 void BSFixedStringCS_dtor(Slot* slot);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_BSFixedStringCS_char(BSTScatterTableBase* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
@@ -3363,18 +3307,16 @@ void BSTScatterTableBase_KillTable_BSFixedStringCS_char(BSTScatterTableBase* con
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSFixedStringCS_dtor(pentry);
             }
             ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+            ourFree(memory);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -3703,17 +3645,10 @@ struct MemoryPool;
 
 void BSTScatterTableKernel_NoOpFunctor_BSFixedStringCS_char(TableEntry* entry, void** value);
 void BSFixedStringCS_dtor(TableEntry* entry);
-void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
-void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);  // MemoryManager::Deallocate (src: CommonLibF4 id 1582181)
-
-extern MemoryPool MemoryManager_Instance_cbuffer;  // g_mainHeap (src: F4SE 0.6.23 GameAPI.cpp)
-extern int MemoryManager_Instance_uiinitFence;
 
 inline void FreeMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    ourFree(memory);
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
@@ -3794,7 +3729,7 @@ int32_t UpdateHPGainFunctor_operator_call(UpdateHPGainFunctor* self, layout::BST
     uint64_t v0;
     uint64_t v1;
     uint64_t t0;
-    bool tESObjectREFR;
+    bool conditionsTrue;
     uint64_t t2;
     uint64_t t3;
     bool checkConditions;
@@ -3806,8 +3741,8 @@ int32_t UpdateHPGainFunctor_operator_call(UpdateHPGainFunctor* self, layout::BST
     if (v0 != (uint64_t)0) {
         if ((uint8_t)((uint8_t)(*(uint32_t*)((uint8_t*)*(uint64_t*)((uint8_t*)v0 + 0x10) + 0x70) >> (uint8_t)0xf) & (uint8_t)0x1) == (uint8_t)0x0) {
             t0 = pPlayer;
-            tESObjectREFR = TESCondition_IsTrue_TESObjectREFR((uint8_t*)(v0 + (uint64_t)0x20), (uint8_t*)t0, (uint8_t*)t0);
-            if ((uint8_t)tESObjectREFR != (uint8_t)0x0) {
+            conditionsTrue = TESCondition_IsTrue_TESObjectREFR((uint8_t*)(v0 + (uint64_t)0x20), (uint8_t*)t0, (uint8_t*)t0);
+            if ((uint8_t)conditionsTrue != (uint8_t)0x0) {
                 t2 = pPlayer;
                 t3 = *(uint64_t*)((uint8_t*)v0 + 0x10);
                 checkConditions = EffectSetting_CheckConditions((uint8_t*)t3, (uint8_t*)t2, (uint8_t*)t2);
@@ -3830,10 +3765,6 @@ int32_t UpdateHPGainFunctor_operator_call(UpdateHPGainFunctor* self, layout::BST
 
 // @f4 0x1412c4870
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_char {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedStringCS_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_char(void* apArg1, int apArg2)
@@ -3842,11 +3773,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedStringCS_char(void* apArg
     BSFixedStringCS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3859,11 +3786,7 @@ namespace ns_MainStatusHandler_scalar_deleting_dtor_UIUtils {
 extern "C" {
     extern char MainStatusHandler_vftable_3[];
     extern char BSTEventSink_MainStatus_StageEvent_vftable[];
-    extern int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
     void MainStatus_UnregisterForStageEvents(void*);
-    void MemoryManager_UpdateInitState(void*, void*);
-    void MemoryManager_Deallocate(void*, void*, void*);
 }
 
 struct MainStatusHandler_scalar_deleting_dtor_UIUtils {
@@ -3878,19 +3801,13 @@ MainStatusHandler_scalar_deleting_dtor_UIUtils::MainStatusHandler_scalar_deletin
     MainStatus_UnregisterForStageEvents(this);
     vptr = BSTEventSink_MainStatus_StageEvent_vftable;
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 }
 }   // namespace ns_MainStatusHandler_scalar_deleting_dtor_UIUtils
 
 // @f4 0x1412c4940
 namespace ns_RobotSelectionCallback_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct Member10
 {
 	char data[0x8];
@@ -3911,9 +3828,7 @@ RobotSelectionCallback* RobotSelectionCallback_scalar_deleting_dtor(RobotSelecti
 	apThis->pVtable = IMessageBoxCallback_vftable;
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

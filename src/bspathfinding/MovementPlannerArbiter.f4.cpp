@@ -54,11 +54,7 @@ template <class T, class Alloc, unsigned int N>
 class BSTObjectArena : public Alloc
 {
 public:
-	struct Page
-	{
-		T Items[N];
-		Page* pNext;
-	};
+	struct Page;
 
 	class const_iterator
 	{

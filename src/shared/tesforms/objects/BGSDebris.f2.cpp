@@ -6,7 +6,7 @@
 #include <math.h>
 #include "TESObjectREFR.h"
 #include "NiAVObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/TESObjectCELL.h"
 #include "types/BSTempEffectParticle.h"
 #include "types/BSTempEffectDebris.h"
@@ -41,10 +41,7 @@ public:
     BSSimpleList<BGSDebrisData *> DataList;
     void SpawnDebris(TESObjectCELL *, const NiPoint3 &, unsigned, float, TESObjectREFR *) const;
 };
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern const NiPoint3 NiPoint3_ZERO;
-extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
 extern float BSRandom_FloatTwoPi();
 extern void NiMatrix3_FromEulerAnglesZXY(NiMatrix3 *, float, float, float);
 extern void BSTempEffectDebris_ctor_TESObjectCELL(void *, TESObjectCELL *, float, const char *, TESObjectREFR *,
@@ -74,9 +71,7 @@ void BGSDebris::SpawnDebris(TESObjectCELL *apCell, const NiPoint3 &arLocation,
             if (pdebrisData->flags & 1) {
                 NiMatrix3 debrisRot;
                 NiMatrix3_FromEulerAnglesZXY(&debrisRot, BSRandom_FloatTwoPi(), BSRandom_FloatTwoPi(), BSRandom_FloatTwoPi());
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                void *storage = MemoryManager_Instance_cbuffer.Allocate(72, 0, false);
+                void *storage = operator new(72);
                 if (storage)
                     BSTempEffectDebris_ctor_TESObjectCELL(storage, apCell, 90.0f, pdebrisData->filename, apSourceRef, arLocation,
                         debrisRot, NiPoint3_ZERO, NiPoint3_ZERO, afScale, false, false, false);

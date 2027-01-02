@@ -165,14 +165,14 @@ public:
       ptr->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->Release();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              value->IncRefCount();
+          ptr = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned I, unsigned A> class BSUntypedPointerHandle {
@@ -791,7 +791,7 @@ void BShkbAnimationGraph_SetVariableImpl_int(BShkbAnimationGraph*, __int64, int)
 
 unsigned char Projectile_InitializeAnimationGraphVariables(__int64 obj, layout::BSTSmartPointer_BShkbAnimationGraph* obj2)
 {
-    __int64 ptr2;
+    __int64 particles;
     float f;
     float f2;
     float f3;
@@ -799,10 +799,10 @@ unsigned char Projectile_InitializeAnimationGraphVariables(__int64 obj, layout::
     BShkbAnimationGraph_SetVariableImpl_int(obj2->pPtr, (__int64)ProjectilePowerStr, (int)*(float *)&((fields::Projectile *)obj)->eCastingSource);
     __int64 ptr = *(__int64 *)&((fields::Projectile *)obj)->spMuzzleFlashArt_m_pObject;
     if (ptr != 0) {
-        ptr2 = *(__int64 *)&((fields::Projectile *)obj)->pParticles;
+        particles = *(__int64 *)&((fields::Projectile *)obj)->pParticles;
         f = *(float *)&((fields::Projectile *)obj)->eCastingSource;
-        if (ptr2 != 0) {
-            f2 = *(float*)(ptr2 + 0xfc);
+        if (particles != 0) {
+            f2 = *(float*)(particles + 0xfc);
         } else {
             f2 = *(float*)(ptr + 0x294);
         }
@@ -1094,15 +1094,15 @@ public:
       pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) throw() {
-    T *pold = pObject;
-    if (pold != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      pObject = apObject;
-      if (pold)
-        pold->DecRefCount();
-    }
-    return *this;
+      if (pObject != apObject) {
+          T *pold = pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          pObject = apObject;
+          if (pold)
+              pold->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return pObject; }
   T *operator->() const { return pObject; }

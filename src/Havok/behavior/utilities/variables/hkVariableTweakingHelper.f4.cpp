@@ -94,19 +94,6 @@ namespace ns_hkArrayUtil_constructWithCopy_hkVariableTweakingHelper_BoolVariable
 class hkVariableTweakingHelper
 {
 public:
-    struct IntVariableInfo
-    {
-        hkStringPtr m_name;
-        int m_value;
-        hkBool m_tweakOn;
-    };
-
-    struct RealVariableInfo
-    {
-        hkStringPtr m_name;
-        float m_value;
-        hkBool m_tweakOn;
-    };
 
     struct BoolVariableInfo
     {
@@ -115,15 +102,6 @@ public:
         hkBool m_tweakOn;
     };
 
-    struct Vector4VariableInfo
-    {
-        hkStringPtr m_name;
-        float m_x;
-        float m_y;
-        float m_z;
-        float m_w;
-        hkBool m_tweakOn;
-    };
 };
 
 namespace hkTrait
@@ -167,12 +145,6 @@ public:
         hkBool m_tweakOn;
     };
 
-    struct RealVariableInfo
-    {
-        hkStringPtr m_name;
-        float m_value;
-        hkBool m_tweakOn;
-    };
 };
 namespace hkTrait
 {
@@ -208,12 +180,6 @@ namespace ns_hkArrayUtil_constructWithCopy_hkVariableTweakingHelper_RealVariable
 class hkVariableTweakingHelper
 {
 public:
-    struct IntVariableInfo
-    {
-        hkStringPtr m_name;
-        int m_value;
-        hkBool m_tweakOn;
-    };
 
     struct RealVariableInfo
     {
@@ -256,26 +222,6 @@ namespace ns_hkArrayUtil_constructWithCopy_hkVariableTweakingHelper {
 class hkVariableTweakingHelper
 {
 public:
-    struct IntVariableInfo
-    {
-        hkStringPtr m_name;
-        int m_value;
-        hkBool m_tweakOn;
-    };
-
-    struct RealVariableInfo
-    {
-        hkStringPtr m_name;
-        float m_value;
-        hkBool m_tweakOn;
-    };
-
-    struct BoolVariableInfo
-    {
-        hkStringPtr m_name;
-        hkBool m_value;
-        hkBool m_tweakOn;
-    };
 
     struct Vector4VariableInfo
     {

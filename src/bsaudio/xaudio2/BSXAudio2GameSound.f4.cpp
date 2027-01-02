@@ -3,6 +3,7 @@
 #include <new>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include "BSTEventSink.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
@@ -21,10 +22,10 @@
 // @f4 0x141afaf40  bsaudio/xaudio2/BSXAudio2GameSound.cpp:161
 namespace ns_BSXAudio2GameSound_SyncOpen {
 // src: checked FO4 clone template; target reference-counted object creation and assignment. Field defaults, base constructor/copy bindings and TLS category recovered independently.
-extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 struct Ctor_BSXAudio2DataSrc_ctor{virtual ~Ctor_BSXAudio2DataSrc_ctor();long refs;unsigned fieldC;void* f10;void* f18;void* f20;void* f28;void* f30;void* f38;void* f40;void* f48;void* f50;void* f58;void* f60;void* f68;void* f70;void* f78;void* f80;void* f88;void* f90;void* f98;void* fa0;void* fa8;void* fb0;void* fb8;void* fc0;void* fc8;void* fd0;void* fd8;Ctor_BSXAudio2DataSrc_ctor();bool BSXAudio2DataSrc_DoQueuedSyncOpen(void*);};
 struct BSXAudio2GameSound{void* f0;void* f8;void* f10;void* f18;void* f20;void* f28;void* f30;void* f38;void* f40;void* f48;void* f50;void* QueuedMessages_pHead;void* QueuedMessages_pTail;Ctor_BSXAudio2DataSrc_ctor* spSource;void* pCategory;void* pOutputModel;void* pEffectChain;void* uiLastPositionSetTime;void* f90;unsigned uiStateFlags;void BSGameSound_OpenResult(unsigned);void BSXAudio2GameSound_SyncOpen();};
-void BSXAudio2GameSound::BSXAudio2GameSound_SyncOpen(){Tag tag(0x2f);uiStateFlags|=1;if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Ctor_BSXAudio2DataSrc_ctor),0,false);Ctor_BSXAudio2DataSrc_ctor* next=memory?new(memory)Ctor_BSXAudio2DataSrc_ctor:0;Ctor_BSXAudio2DataSrc_ctor*old=spSource;if(next!=old){if(next)_InterlockedIncrement(&next->refs);spSource=next;if(old&&_InterlockedDecrement(&old->refs)==0)delete old;}BSGameSound_OpenResult(spSource->BSXAudio2DataSrc_DoQueuedSyncOpen(&f48));}
+void BSXAudio2GameSound::BSXAudio2GameSound_SyncOpen(){Tag tag(0x2f);uiStateFlags|=1;void* memory=operator new(sizeof(Ctor_BSXAudio2DataSrc_ctor));Ctor_BSXAudio2DataSrc_ctor* next=memory?new(memory)Ctor_BSXAudio2DataSrc_ctor:0;Ctor_BSXAudio2DataSrc_ctor*old=spSource;if(next!=old){if(next)_InterlockedIncrement(&next->refs);spSource=next;if(old&&_InterlockedDecrement(&old->refs)==0)delete old;}BSGameSound_OpenResult(spSource->BSXAudio2DataSrc_DoQueuedSyncOpen(&f48));}
 }   // namespace ns_BSXAudio2GameSound_SyncOpen
 
 // @f4 0x141afb020  bsaudio/xaudio2/BSXAudio2GameSound.cpp:179
@@ -47,10 +48,6 @@ public:
     BSXAudio2DataSrc();
     virtual ~BSXAudio2DataSrc();
     bool DoStartAsyncOpen(const BSResource::ID& id);
-    static void* operator new(size_t size) throw() {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
     void AddRef() { _InterlockedIncrement(&uiRefCount); }
     void Release() { if (!_InterlockedDecrement(&uiRefCount)) delete this; }
 private:
@@ -140,10 +137,6 @@ class BSXAudio2StreamState {};
 
 class BSXAudio2DataSrc : public BSXAudio2StreamState {
 public:
-  // Allocation can return null. Construction runs only on success.
-  static void *operator new(size_t bytes) throw() {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
   char streamData[0x98];
   BSXAudio2DataSrc(WaveData *source, bool useLoop);
 };
@@ -157,7 +150,6 @@ public:
 
 struct MatrixCoefficient {
   float value;
-  static void *operator new[](size_t bytes) { return MemoryManager::Instance().Allocate(bytes, 0, false); }
 };
 #pragma pack(push, 1)
 struct X3DAUDIO_DSP_SETTINGS {

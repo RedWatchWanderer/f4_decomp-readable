@@ -312,7 +312,7 @@ struct hkMemoryAllocator
 struct ThreadContext
 {
     uint8_t pad0[0x58];
-    Deleter* m58;
+    Deleter* m_heap;
 };
 
 struct Deleter
@@ -341,7 +341,7 @@ void* hkFreeListArray_hknpMotionProperties_hknpMotionPropertiesId_8_ScalarDeleti
     if ((flags & 1) != 0)
     {
         ThreadContext* context = imp_TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        context->m58->blockFree(self, 0x18);
+        context->m_heap->blockFree(self, 0x18);
     }
     return self;
 }

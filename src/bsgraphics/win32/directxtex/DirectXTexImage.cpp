@@ -171,17 +171,7 @@ enum DXGI_FORMAT
 
 void* operator_new_array(size_t size);
 
-struct Image
-{
-    size_t      width;
-    size_t      height;
-    DXGI_FORMAT format;
-    size_t      rowPitch;
-    size_t      slicePitch;
-    uint8_t*    pixels;
-
-    static void* operator new[](size_t size) { return operator_new_array(size); }
-};
+struct Image;
 
 
 struct ScratchImage
@@ -438,17 +428,7 @@ enum DXGI_FORMAT
 
 void* operator_new_array(size_t size);
 
-struct Image
-{
-    size_t      width;
-    size_t      height;
-    DXGI_FORMAT format;
-    size_t      rowPitch;
-    size_t      slicePitch;
-    uint8_t*    pixels;
-
-    static void* operator new[](size_t size) { return operator_new_array(size); }
-};
+struct Image;
 
 
 struct ScratchImage
@@ -712,17 +692,7 @@ enum DXGI_FORMAT
 
 void* operator_new_array(size_t size);
 
-struct Image
-{
-    size_t      width;
-    size_t      height;
-    DXGI_FORMAT format;
-    size_t      rowPitch;
-    size_t      slicePitch;
-    uint8_t*    pixels;
-
-    static void* operator new[](size_t size) { return operator_new_array(size); }
-};
+struct Image;
 
 
 struct ScratchImage
@@ -868,25 +838,11 @@ enum DXGI_FORMAT
 };
 
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
 static inline void GameFree(void* memory, bool aligned)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(memory, aligned);
+    MemoryManager::Instance().Deallocate(memory, aligned);
 }
-struct Image
-{
-    size_t      width;
-    size_t      height;
-    DXGI_FORMAT format;
-    size_t      rowPitch;
-    size_t      slicePitch;
-    uint8_t*    pixels;
-};
+struct Image;
 
 
 struct ScratchImage
@@ -1063,21 +1019,12 @@ struct TexMetadata
     TEX_DIMENSION dimension;
 };
 
-struct ScratchImage
-{
-    size_t      nimages;
-    size_t      size;
-    TexMetadata metadata;
-    Image*      image;
-    uint8_t*    memory;
-};
-
 void DirectX_ComputePitch(DXGI_FORMAT fmt, size_t width, size_t height, size_t& rowPitch, size_t& slicePitch, uint32_t flags); // ComputePitch
 
 void DirectX_DetermineImageArray(const TexMetadata& metadata, unsigned long cpFlags, size_t& nImages, size_t& pixelSize)
 {
-    size_t totalPixelSize = 0;
-    size_t nimages = 0;
+    size_t _pixelSize = 0;
+    size_t _nimages = 0;
 
     switch (metadata.dimension)
     {
@@ -1093,8 +1040,8 @@ void DirectX_DetermineImageArray(const TexMetadata& metadata, unsigned long cpFl
                 size_t rowPitch, slicePitch;
                 DirectX_ComputePitch(metadata.format, w, h, rowPitch, slicePitch, cpFlags);
 
-                totalPixelSize += slicePitch;
-                ++nimages;
+                _pixelSize += slicePitch;
+                ++_nimages;
 
                 if (h > 1)
                     h >>= 1;
@@ -1117,8 +1064,8 @@ void DirectX_DetermineImageArray(const TexMetadata& metadata, unsigned long cpFl
 
                 for (size_t slice = 0; slice < d; ++slice)
                 {
-                    totalPixelSize += slicePitch;
-                    ++nimages;
+                    _pixelSize += slicePitch;
+                    ++_nimages;
                 }
 
                 if (h > 1)
@@ -1135,8 +1082,8 @@ void DirectX_DetermineImageArray(const TexMetadata& metadata, unsigned long cpFl
         break;
     }
 
-    nImages = nimages;
-    pixelSize = totalPixelSize;
+    nImages = _nimages;
+    pixelSize = _pixelSize;
 }
 }   // namespace ns_DirectX_DetermineImageArray
 
@@ -1184,15 +1131,6 @@ struct TexMetadata
     uint32_t    miscFlags;
     DXGI_FORMAT format;
     TEX_DIMENSION dimension;
-};
-
-struct ScratchImage
-{
-    size_t      nimages;
-    size_t      size;
-    TexMetadata metadata;
-    Image*      image;
-    uint8_t*    memory;
 };
 
 void DirectX_ComputePitch(DXGI_FORMAT fmt, size_t width, size_t height, size_t& rowPitch, size_t& slicePitch, uint32_t flags); // ComputePitch

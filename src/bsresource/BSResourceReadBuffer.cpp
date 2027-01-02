@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <string.h>
 #include <stdint.h>
@@ -26,11 +27,6 @@ void BSResource_ReadBuffer_InitSDM()
 
 // @f4 0x141b8eea0  bsresource/BSResourceReadBuffer.cpp:157
 namespace ns_BSResource_ReadBuffer_KillSDM {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BufferDesc;
 
 extern "C" void BSResource_ReadBuffer_KillSDM()
@@ -39,10 +35,7 @@ extern "C" void BSResource_ReadBuffer_KillSDM()
     if (p != nullptr) {
         void* block = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 8);
         if (block != nullptr) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+            MemoryManager::Instance().Deallocate(block, true);
         }
         BSTSingletonSDMBase_pinstanceS_BufferDesc = nullptr;
     }
@@ -222,12 +215,7 @@ bool BSResource_ReadBuffer_Contains(const char* apPtr)
 // @f4 0x141b8f080  bscore/bstsingleton.h:173
 namespace ns_BSTSingletonSDM_BufferDesc_BSTSingletonSDMOpStaticBuffer_ctor {
 // src: reasoned; the global block at 0x145c08d50 (begin at +8, end at +0x18)
-struct Block {
-    void* unk00;      // 00
-    const char* begin;  // 08
-    void* unk10;      // 10
-    const char* end;    // 18
-};
+struct Block;
 
 extern Block* BSTSingletonSDMBase_pinstanceS_BufferDesc;
 
@@ -242,12 +230,7 @@ Block* BSTSingletonSDM_BufferDesc_BSTSingletonSDMOpStaticBuffer_ctor(Block* bloc
 // @f4 0x141b8f090  bscore/bstsingleton.h:85
 namespace ns_BSTSingletonSDMBase_ctor_BufferDesc {
 // src: reasoned; the global block at 0x145c08d50 (begin at +8, end at +0x18)
-struct Block {
-    void* unk00;      // 00
-    const char* begin;  // 08
-    void* unk10;      // 10
-    const char* end;    // 18
-};
+struct Block;
 
 extern Block* BSTSingletonSDMBase_pinstanceS_BufferDesc;
 
@@ -320,20 +303,13 @@ Pool* Pool::Init() {
 namespace ns_BufferDesc_dtor {
 struct BufferDesc { char pad00[0x8]; void* pBase; };   // the members used here
 
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BufferDesc;
 
 extern "C" void BufferDesc_dtor(BufferDesc* self)
 {
     void* ptr = self->pBase;
     if (ptr != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+        ourMemalignFree(ptr);
     }
     BSTSingletonSDMBase_pinstanceS_BufferDesc = nullptr;
 }
@@ -373,11 +349,7 @@ BufferDesc* BufferDesc_scalar_deleting_dtor(BufferDesc* apArg1, int apArg2)
     BSTSingletonSDMBase_pinstanceS_BufferDesc = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -387,20 +359,13 @@ BufferDesc* BufferDesc_scalar_deleting_dtor(BufferDesc* apArg1, int apArg2)
 namespace ns_BSTSingletonSDMOpStaticBuffer_BufferDesc_Destroy {
 struct BufferDesc { char pad00[0x8]; void* pBase; };   // the members used here
 
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BufferDesc;
 
 extern "C" void BSTSingletonSDMOpStaticBuffer_BufferDesc_Destroy(BufferDesc* apPtr)
 {
     void* ptr = apPtr->pBase;
     if (ptr != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+        MemoryManager::Instance().Deallocate(ptr, true);
     }
     BSTSingletonSDMBase_pinstanceS_BufferDesc = nullptr;
 }
@@ -436,11 +401,6 @@ void BSTSingletonSDMBase_InitSDM_BufferDesc()
 
 // @f4 0x141b8f3e0  bscore/bstsingleton.h:197
 namespace ns_BSTSingletonSDM_BufferDesc_BSTSingletonSDMOpStaticBuffer_KillSDM {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BufferDesc;
 
 extern "C" void BSTSingletonSDM_BufferDesc_BSTSingletonSDMOpStaticBuffer_KillSDM()
@@ -449,10 +409,7 @@ extern "C" void BSTSingletonSDM_BufferDesc_BSTSingletonSDMOpStaticBuffer_KillSDM
     if (p != nullptr) {
         void* block = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 8);
         if (block != nullptr) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+            MemoryManager::Instance().Deallocate(block, true);
         }
         BSTSingletonSDMBase_pinstanceS_BufferDesc = nullptr;
     }
@@ -461,11 +418,6 @@ extern "C" void BSTSingletonSDM_BufferDesc_BSTSingletonSDMOpStaticBuffer_KillSDM
 
 // @f4 0x141b8f450  bscore/bstsingleton.h:128
 namespace ns_BSTSingletonSDMBase_KillSDM_BufferDesc {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BufferDesc;
 
 extern "C" void BSTSingletonSDMBase_KillSDM_BufferDesc()
@@ -474,10 +426,7 @@ extern "C" void BSTSingletonSDMBase_KillSDM_BufferDesc()
     if (p != nullptr) {
         void* block = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 8);
         if (block != nullptr) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, true);
+            MemoryManager::Instance().Deallocate(block, true);
         }
         BSTSingletonSDMBase_pinstanceS_BufferDesc = nullptr;
     }

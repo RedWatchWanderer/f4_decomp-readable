@@ -4,6 +4,7 @@
 #include "BSFixedString.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "f4_common.h"
 #include <chrono>
 #include <functional>
@@ -97,7 +98,7 @@ extern void std_vector_bnet_Platform_bnet_impl_StdAllocator_bnet_Platform_Reserv
 extern void bnet_impl_FixedVector_CopyStaticToDynamic_Platform_10(void *, size_t);
 
 namespace bnet_std {
-struct void_t {};
+struct void_t;
 } // namespace bnet_std
 struct UpdateCallback;
 namespace BSPlatform {
@@ -195,9 +196,6 @@ class BSAsyncRequestBase {
 public:
   static __forceinline void *operator new(size_t bytes) {
     return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
   }
   virtual ~BSAsyncRequestBase();
   Operation asyncProxy;

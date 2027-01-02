@@ -8,6 +8,7 @@
 #include "BSTArray.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTObjectArenaScrapAllocBase.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
 #include "BSTSingletonSDM.h"
@@ -270,25 +271,6 @@ DynamicIdleDataSingletonHelper::DynamicIdleDataSingletonHelper():DataLock() {
 
 // @f4 0x140039320  shared/animation/DynamicIdleDataSingleton.cpp:80
 namespace ns_DynamicIdleDataSingletonHelper_dtor {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 struct ArrayStorage;
 void DestroyArrayStorage(ArrayStorage* apStorage);
 
@@ -413,18 +395,13 @@ class DynamicIdleDataSingletonHelper : public BSTSingletonSDM<DynamicIdleDataSin
 public:
     virtual ~DynamicIdleDataSingletonHelper();
 
-    struct FileInfo
-    {
-        char pad00[0x10];
-    };
-
     struct FileInfoArray
     {
         ~FileInfoArray() { DestroyArrayStorage((ArrayStorage*)this); }
 
         void operator delete(void* apMemory)
         {
-            MemoryManager::GetSingleton().Deallocate(apMemory, false);
+            MemoryManager::Instance().Deallocate(apMemory, false);
         }
 
         char pad00[0x18];
@@ -630,42 +607,44 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
 {
+    bool result = false;
     if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
+        Entry* head = GetEntry(table, hash);
+        if (head->IsEmpty()) {
+            head->Construct(key, value, sentinel);
             --freeCount;
-            return true;
-        }
-
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
+            result = true;
+        } else {
+            Entry* entry = head;
+            do {
+                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
+                    functor(entry->GetValue());
+                    entry->GetValue() = value;
+                    result = true;
+                } else {
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
+            if (!result) {
+                entry = GetNewEntry(table);
+                if (entry) {
+                    Entry* home = GetEntry(table, Traits::Hasher::Hash(head->GetKey()));
+                    if (head == home) {
+                        entry->Construct(key, value, head->GetNext());
+                        head->SetNext(entry);
+                    } else {
+                        while (home->GetNext() != head)
+                            home = home->GetNext();
+                        entry->Relocate(*head);
+                        home->SetNext(entry);
+                        head->Construct(key, value, sentinel);
+                    }
+                    result = true;
+                }
             }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry(table);
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
         }
-        return false;
     }
-    return false;
+    return result;
 }
 
 template <class Traits>
@@ -706,7 +685,6 @@ template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
     BSTArray() {}
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     uint32_t Find(const T& item) const
     {

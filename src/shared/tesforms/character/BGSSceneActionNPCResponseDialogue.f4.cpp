@@ -471,24 +471,20 @@ public:
 inline Actor *TESObjectREFR::AsActor() {
   return formType == 65 ? static_cast<Actor *>(this) : 0;
 }
-class PlayerCharacter : public Actor {
-public:
-  char playerData[0xd3c - 0x488];
-  int conversationState;
-};
+class PlayerCharacter;
 template <class T> class NiPointer {
 public:
   T *m_pObject;
   explicit NiPointer(const ObjectHandle &h);
   void Set(T *value) {
-    T *old = m_pObject;
-    if (value != old) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->release();
+      }
   }
   ~NiPointer() {
     if (m_pObject)
@@ -521,11 +517,7 @@ public:
 template <class T> NiPointer<T>::NiPointer(const ObjectHandle &h) : m_pObject(0) {
   BSPointerHandleManagerInterface<T, HandleManager>::GetSmartPointer(h, *this);
 }
-class TESTopic {
-public:
-  char header[0x32];
-  unsigned short subtype;
-};
+class TESTopic;
 extern bool BGSScene_QPlayerDialogueScene(BGSScene const *);
 class BGSScene {
 public:
@@ -596,11 +588,7 @@ public:
   virtual void EndAction(BGSScene *);
   TESTopicInfo *GetCurrentTopicInfo(BGSScene *apParentScene) const;
 };
-class TESTopicInfo {
-public:
-  char infoData[0x20];
-  TESTopic *pParentTopic;
-};
+class TESTopicInfo;
 class DialogueResponse {
 public:
   char responseData[0x3a];
@@ -798,14 +786,14 @@ public:
   T *m_pObject;
   explicit NiPointer(const ObjectHandle &h);
   void Set(T *value) {
-    T *old = m_pObject;
-    if (value != old) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->release();
+      }
   }
   ~NiPointer() {
     if (m_pObject)

@@ -1,6 +1,6 @@
 // Functions of shared/regions/TESRegionDataManager in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -14,7 +14,7 @@
 namespace ns_TESRegionDataManager_ctor {
 class TESRegionDataManager {
 public:
-    virtual void dummy() {}
+    virtual void dummy();
     uint64_t pLastLoadedRegion;
     TESRegionDataManager() : pLastLoadedRegion(0) {}
 };
@@ -36,17 +36,6 @@ struct FormTypeScope
     void Restore() { etMemContextS = m_saved; }
     uint32_t m_saved;
 };
-
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 // RDAT chunk  src: reasoned name (8 bytes; the type is passed to the factory, +4/+5 are copied by LoadHeader)
 struct RegionDataHeader
@@ -100,9 +89,7 @@ public:
     bool TESRegionDataMap_LoadRegionDataMap(TESFile* file);                            // loads the RDMP map name
 };
 
-class TESRegionDataObjects : public TESRegionData
-{
-};
+class TESRegionDataObjects;
 
 class TESRegionDataManager
 {
@@ -128,31 +115,31 @@ TESRegionData* TESRegionDataManager::CreateData(uint32_t aType)
     TESRegionData* data = 0;
     switch (aType) {
     case REGION_DATA_WEATHER_ID: {
-        void* memory = GetMemoryManager().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         if (memory)
             data = static_cast<TESRegionDataWeather*>(memory)->TESRegionDataWeather_ctor();
         break;
     }
     case REGION_DATA_MAP_ID: {
-        void* memory = GetMemoryManager().Allocate(0x18, 0, false);
+        void* memory = operator new(0x18);
         if (memory)
             data = static_cast<TESRegionDataMap*>(memory)->TESRegionDataMap_ctor();
         break;
     }
     case REGION_DATA_LANDSCAPE_ID: {
-        void* memory = GetMemoryManager().Allocate(0x18, 0, false);
+        void* memory = operator new(0x18);
         if (memory)
             data = static_cast<TESRegionDataLandscape*>(memory)->TESRegionDataLandscape_ctor();
         break;
     }
     case REGION_DATA_GRASS_ID: {
-        void* memory = GetMemoryManager().Allocate(0x18, 0, false);
+        void* memory = operator new(0x18);
         if (memory)
             data = static_cast<TESRegionDataGrass*>(memory)->TESRegionDataGrass_ctor();
         break;
     }
     case REGION_DATA_SOUND_ID: {
-        void* memory = GetMemoryManager().Allocate(0x30, 0, false);
+        void* memory = operator new(0x30);
         if (memory)
             data = static_cast<TESRegionDataSound*>(memory)->TESRegionDataSound_ctor();
         break;
@@ -297,17 +284,6 @@ struct FormTypeScope
     uint32_t m_saved;
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // RDAT chunk  src: reasoned name (8 bytes; the type is passed to the factory, +4/+5 are copied by LoadRegionData)
 struct RegionDataHeader
 {
@@ -362,9 +338,7 @@ public:
     bool TESRegionDataMap_LoadRegionDataMap(TESFile* file);                            // loads the RDMP map name
 };
 
-class TESRegionDataObjects : public TESRegionData
-{
-};
+class TESRegionDataObjects;
 
 // stand-in: BSSimpleList<TESRegionData*>
 class TESRegionDataList
@@ -374,7 +348,6 @@ public:
     {
         Node(TESRegionData* item) : m_item(item), m_next(0) {}
 
-        void* operator new(size_t size) { return GetMemoryManager().Allocate(size, 0, false); }
         void operator delete(void* memory);
 
         TESRegionData* m_item;
@@ -483,13 +456,7 @@ bool TESRegionDataManager::LoadData(TESFile* file, TESRegion* apRegion)
 }   // namespace ns_TESRegionDataManager_LoadRegionData
 
 // @f4 0x14028e5f0
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char TESRegionDataManager_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESRegionDataManager_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -498,12 +465,7 @@ void* TESRegionDataManager_scalar_deleting_dtor(PolymorphicObject* object, uint3
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;

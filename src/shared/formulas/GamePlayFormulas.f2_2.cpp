@@ -7,6 +7,7 @@
 #include "Actor.h"
 #include "types/TBO_InstanceData.h"
 #include "TESForm.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1406650e0  shared/formulas/GamePlayFormulas.cpp:1626
 extern "C" void* ExtraHealth_HealthPrefixData;
@@ -89,7 +90,7 @@ float GamePlayFormulas_CalculateItemHealthArmorBonus(float afItemHealth, Actor* 
 	void* keyword = BSTSingletonImplicit<BGSDefaultObjectManager>::QInstance().keyword;
 	if (keyword && apArmor && apArmor->keywords.HasKeyword(keyword, apData))
 		fbonus *= 2.0f;
-	return fbonus > 0.0f ? fbonus : 0.0f;
+	return BSMAX(fbonus, 0.0f);
 }
 }   // namespace ns_GamePlayFormulas_CalculateItemHealthArmorBonus
 

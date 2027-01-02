@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
@@ -24,6 +24,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "types/hknpContactSolverEvent.h"
+#include "NiPointer.h"
 
 // @f4 0x140630aa0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -155,7 +157,7 @@ class FOCollisionListener : public SingletonStandIn {
 public:
     FOCollisionListener();
 
-    virtual void update() {}
+    virtual void update();
 
     DamageStandIn DamageImpactA;
 };
@@ -188,9 +190,7 @@ void FOCollisionListener_dtor(FOCollisionListener* apThis)
 {
 	apThis->pVtable = FOCollisionListener_vftable;
 	unsigned __int64 clearDamageImpacts = FOCollisionListener_ClearDamageImpacts();
-	unsigned __int64 v0 = clearDamageImpacts;
 	unsigned __int64 k102 = BSTArray_dtor_FOCollisionListener(&apThis->k10);
-	unsigned __int64 v1 = k102;
 	BSTSingletonSDMBase_pinstanceS_FOCollisionListener = 0;
 }
 }   // namespace ns_FOCollisionListener_dtor
@@ -731,8 +731,8 @@ uint64_t ActorCause_DecRefCount(uint64_t);
 
 void FOCollisionListener_ObjectDamageImpactData_dtor(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (value1 == 0) {
+    const uint64_t oldCause = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    if (oldCause == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         if (value2 == 0) {
             return;
@@ -741,20 +741,19 @@ void FOCollisionListener_ObjectDamageImpactData_dtor(uint64_t self)
         if (atomicValue3 != 0) {
             return;
         }
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
         reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
         return;
     }
-    ActorCause_DecRefCount(value1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
-    if (value3 == 0) {
+    ActorCause_DecRefCount(oldCause);
+    const uint64_t body = *reinterpret_cast<const uint64_t*>(self);
+    if (body == 0) {
         return;
     }
-    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1;
+    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(body + 0x8)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         return;
     }
-    reinterpret_cast<NiRefObject*>(value3)->DeleteThis();
+    reinterpret_cast<NiRefObject*>(body)->DeleteThis();
 }
 }   // namespace ns_FOCollisionListener_ObjectDamageImpactData_dtor
 
@@ -887,9 +886,9 @@ struct BSTArray_FOCollisionListener_ObjectDamageImpactData
 
 struct Object2
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* spBody; // +0x0
     uint8_t pad8[0x8];
-    void* m10; // +0x10
+    void* spCause; // +0x10
 };
 
 struct NiRefObject
@@ -914,19 +913,18 @@ void BSTArray_dtor_FOCollisionListener(BSTArray_FOCollisionListener_ObjectDamage
         if (apArg1->iSize != 0)
         {
             void* value = apArg1->pBuffer;
-            int value2 = apArg1->iSize;
             Object2* cur = (Object2*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             do
             {
-                if (cur->m10 != 0)
+                if (cur->spCause != 0)
                 {
-                    ActorCause_DecRefCount(cur->m10);
+                    ActorCause_DecRefCount(cur->spCause);
                 }
-                if (cur->m0 != 0)
+                if (cur->spBody != 0)
                 {
-                    NiRefObject* value6 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value6 = cur->spBody;
+                    long count0 = _InterlockedDecrement((long*)&cur->spBody->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value6->DeleteThis();
@@ -947,39 +945,8 @@ void BSTArray_dtor_FOCollisionListener(BSTArray_FOCollisionListener_ObjectDamage
 }   // namespace ns_BSTArray_dtor_FOCollisionListener
 
 // @f4 0x140631aa0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<bhkNPCollisionObject>& NiPointer<bhkNPCollisionObject>::operator=(bhkNPCollisionObject*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_bhkNPCollisionObject_operator_assign_FOCollisionListener(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x140631b20
 namespace ns_FOCollisionListener_scalar_deleting_dtor {
@@ -992,14 +959,10 @@ struct FOCollisionListener
     unsigned char m10; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char FOCollisionListener_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_FOCollisionListener;
 void* FOCollisionListener_ClearDamageImpacts(FOCollisionListener*, int);
 void* BSTArray_dtor_FOCollisionListener(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* FOCollisionListener_scalar_deleting_dtor(FOCollisionListener* apArg1, int apArg2)
 {
@@ -1009,11 +972,7 @@ void* FOCollisionListener_scalar_deleting_dtor(FOCollisionListener* apArg1, int 
     BSTSingletonSDMBase_pinstanceS_FOCollisionListener = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1028,11 +987,6 @@ struct bhkNPCollisionObject
     long m_uiRefCount;
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* address, bool aligned);
 void ActorCause_DecRefCount(void* data);
 
 struct ObjectDamageImpactData
@@ -1057,11 +1011,7 @@ ObjectDamageImpactData* ObjectDamageImpactData::FOCollisionListener_ObjectDamage
     }
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1196,20 +1146,19 @@ namespace ns_hknpContactSolverEvent_getShapeKeyA {
 uint64_t hknpStreamContactJacobianUtil_getJacModHdr(uint64_t);
 uint64_t hknpStreamContactJacobianUtil_getJacModMfoldData(uint64_t);
 
-uint32_t hknpContactSolverEvent_getShapeKeyA(uint64_t self)
+uint32_t hknpContactSolverEvent_getShapeKeyA(hknpContactSolverEvent* self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x19);
-    if (value1 == 1) {
-        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0x18);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + ((static_cast<uint64_t>(static_cast<uint32_t>(value2)) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(value2)) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 2)) * 8) + 0x10);
+    const uint8_t contactSolverType =reinterpret_cast<const uint8_t&>(self->m_contactSolverType);
+    if (contactSolverType == 1) {
+        const uint8_t manifoldIndex =self->m_manifoldIndex;
+        const uint64_t contactJacobian =reinterpret_cast<const uint64_t&>(self->m_contactJacobian);
+        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(contactJacobian + ((static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) * 2)) * 8) + 0x10);
         return value4;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value2 = reinterpret_cast<const uint64_t&>(self->m_contactJacobian);
     const uint64_t callResult1 = hknpStreamContactJacobianUtil_getJacModHdr(value2);
     const uint64_t jm = hknpStreamContactJacobianUtil_getJacModMfoldData(callResult1);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(jm);
-    return value5;
+    return *reinterpret_cast<const uint32_t*>(jm);
 }
 }   // namespace ns_hknpContactSolverEvent_getShapeKeyA
 
@@ -1218,20 +1167,19 @@ namespace ns_hknpContactSolverEvent_getShapeKeyB {
 uint64_t hknpStreamContactJacobianUtil_getJacModHdr(uint64_t);
 uint64_t hknpStreamContactJacobianUtil_getJacModMfoldData(uint64_t);
 
-uint32_t hknpContactSolverEvent_getShapeKeyB(uint64_t self)
+uint32_t hknpContactSolverEvent_getShapeKeyB(hknpContactSolverEvent* self)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x19);
-    if (value1 == 1) {
-        const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0x18);
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + ((static_cast<uint64_t>(static_cast<uint32_t>(value2)) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(value2)) + (static_cast<uint64_t>(static_cast<uint32_t>(value2)) * 2)) * 8) + 0x14);
+    const uint8_t contactSolverType =reinterpret_cast<const uint8_t&>(self->m_contactSolverType);
+    if (contactSolverType == 1) {
+        const uint8_t manifoldIndex =self->m_manifoldIndex;
+        const uint64_t contactJacobian =reinterpret_cast<const uint64_t&>(self->m_contactJacobian);
+        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(contactJacobian + ((static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) * 2) + static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) + (static_cast<uint64_t>(static_cast<uint32_t>(manifoldIndex)) * 2)) * 8) + 0x14);
         return value4;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value2 = reinterpret_cast<const uint64_t&>(self->m_contactJacobian);
     const uint64_t callResult1 = hknpStreamContactJacobianUtil_getJacModHdr(value2);
     const uint64_t jm = hknpStreamContactJacobianUtil_getJacModMfoldData(callResult1);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(jm + 0x4);
-    return value5;
+    return *reinterpret_cast<const uint32_t*>(jm + 0x4);
 }
 }   // namespace ns_hknpContactSolverEvent_getShapeKeyB
 

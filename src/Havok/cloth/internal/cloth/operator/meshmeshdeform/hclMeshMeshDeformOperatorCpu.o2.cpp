@@ -185,14 +185,6 @@ namespace ns_meshMesDeformGeneric_SimdMeshMeshDeformOutput_SimdMeshMeshDeformOut
 #define HKMASKALIGN_SPECIAL_MEMBERS
 #define HK_MASKTOCMP_F hkVector4fComparison_maskToComparison_hclMeshMeshDeformOperatorCpu
 
-struct hclVectorBuffer
-{
-    void* m_bufferStart;
-    hkUint32 m_numElements;
-    hkUint8 m_stride;
-    hkUint32 m_flags;
-};
-
 struct hclTriangleBuffer
 {
     const void* m_bufferStart;

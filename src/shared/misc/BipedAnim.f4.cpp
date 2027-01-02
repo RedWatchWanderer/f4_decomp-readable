@@ -16,6 +16,7 @@
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "BSHandleRefObject.h"
 #include "BSIntrusiveRefCounted.h"
@@ -560,17 +561,6 @@ void BipedAnim::RunBiped3DDetach(BSPointerHandle<TESObjectREFR> ahOwner, NiAVObj
 
 // @f4 0x1401be6d0  shared/misc/BipedAnim.cpp:707
 namespace ns_BipedAnim_InitNaked {
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-
-inline MemoryManager& GetMemoryManager()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return *reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer);
-}
-
 template <uint32_t INDEX_BITS, uint32_t AGE_BITS>
 class BSUntypedPointerHandle;
 
@@ -819,7 +809,7 @@ public:
 	static void AddToBiped(const BGSObjectInstanceT<TESObjectARMO>& arArmor, TESRace* apRace, const BSTSmartPointer<BipedAnim>& arBiped, SEX aeSex, unsigned short ausRating);
 
 	uint8_t unk68[0x23e];
-	unsigned short usRating;
+	unsigned short data_usIndex;
 	uint8_t unk2a8[0x38];
 };
 
@@ -849,7 +839,7 @@ public:
 		if (_InterlockedDecrement(&uiRefCount) == 0)
 		{
 			this->~BipedAnim();
-			GetMemoryManager().Deallocate(this, false);
+			operator delete(this);
 		}
 	}
 
@@ -899,7 +889,7 @@ void BipedAnim::InitNaked(TESRace* apRace, TESObjectARMO* apSkin, SEX aeSex)
 	}
 
 	BSTSmartPointer<BipedAnim> apbipedAnim(this);
-	TESObjectARMO::AddToBiped(BGSObjectInstanceT<TESObjectARMO>(apSkin, 0), apRace, apbipedAnim, aeSex, apSkin->usRating);
+	TESObjectARMO::AddToBiped(BGSObjectInstanceT<TESObjectARMO>(apSkin, 0), apRace, apbipedAnim, aeSex, apSkin->data_usIndex);
 }
 }   // namespace ns_BipedAnim_InitNaked
 
@@ -2563,7 +2553,6 @@ class BipedAnim : public BSIntrusiveRefCounted
 {
 public:
     ~BipedAnim();
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     void LoadBipedParts();
     void RemoveAllParts();
@@ -3176,18 +3165,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-            {
-                apObject->IncRefCount();
-            }
+        if (m_pObject != apObject) {
             T* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
             m_pObject = apObject;
             if (pOld)
-            {
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -3224,27 +3208,23 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer)
     {
-        uint32_t uiHandle = arHandle.uiHandle;
-        if (uiHandle != 0)
+        const unsigned int bits = arHandle.uiHandle;
+        if (bits)
         {
-            uint32_t uiIndex = uiHandle & 0x1FFFFF;
-            uint32_t uiAge = uiHandle & 0x3E00000;
-            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-            BSHandleRefObject* pObj = rEntry.pObject;
-            arSmartPointer = pObj ? static_cast<T*>(pObj) : 0;
-            uint32_t uiEntryFlags = rEntry.uiFlags;
-            if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge)
+            const unsigned int index = bits & 0x1fffff;
+            const unsigned int age = bits & 0x3e00000;
+            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+            arSmartPointer = static_cast<T*>(rEntry.pObject);
+            if (!(rEntry.uiFlags & 0x4000000) || (rEntry.uiFlags & 0x3e00000) != age || (static_cast<unsigned int>(arSmartPointer.m_pObject->iRefCount) >> 11) != index)
             {
-                if ((static_cast<uint32_t>(arSmartPointer.m_pObject->iRefCount) >> 11) == uiIndex)
-                {
-                    return arSmartPointer != 0;
-                }
+                arHandle.uiHandle = 0;
+                arSmartPointer = 0;
             }
-            arHandle.uiHandle = 0;
-            arSmartPointer = 0;
-            return arSmartPointer != 0;
         }
-        arSmartPointer = 0;
+        else
+        {
+            arSmartPointer = 0;
+        }
         return arSmartPointer != 0;
     }
 };
@@ -4166,15 +4146,15 @@ public:
   T &operator*() const { return *m_pObject; }
   operator T *() const { return m_pObject; }
   NiPointer &operator=(T *apObject) {
-    T *pold = m_pObject;
-    if (pold != apObject) {
-      if (apObject)
-        _InterlockedIncrement(&apObject->refCount);
-      m_pObject = apObject;
-      if (pold)
-        pold->Release();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pold = m_pObject;
+          if (apObject)
+              _InterlockedIncrement(&apObject->refCount);
+          m_pObject = apObject;
+          if (pold)
+              pold->Release();
+      }
+      return *this;
   }
 };
 template <class T, class Manager> class BSPointerHandleManagerInterface {
@@ -4346,25 +4326,6 @@ public:
     T* m_pObject;
 };
 
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 class NiNode;
 class NiLight;
 class NiRTTI;
@@ -4453,7 +4414,7 @@ public:
         if (_InterlockedDecrement(&uiRefCount) == 0)
         {
             this->~BipedAnim();
-            MemoryManager::GetSingleton().Deallocate(this, false);
+            MemoryManager::Instance().Deallocate(this, false);
         }
     }
     ~BipedAnim();
@@ -4652,7 +4613,7 @@ public:
             const unsigned int uiEntryAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
             spSmartPointerOut = rentry.spPointer;
-            if (!rentry.IsValid(uiEntryAge) || spSmartPointerOut->QHandleEntryIndex() != uiEntryIndex)
+            if (!rentry.IsValid(uiEntryAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
             {
                 aHandle = 0;
                 spSmartPointerOut = 0;
@@ -4674,7 +4635,7 @@ public:
             const unsigned int uiEntryAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
             spSmartPointerOut = static_cast<TESObjectREFR*>(rentry.spPointer.getPtr());
-            if (!rentry.IsValid(uiEntryAge) || spSmartPointerOut->QHandleEntryIndex() != uiEntryIndex)
+            if (!rentry.IsValid(uiEntryAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
             {
                 spSmartPointerOut = 0;
             }
@@ -4790,12 +4751,6 @@ namespace ns_BipedAnim_ApplySkinnedObjects {
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumerator names, enumerator values, bases, layouts
 // and template arguments of the stand-in types; untouched ranges are gaps named by their offset)
 
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
-
 class TESObjectREFR;
 class HandleManager;
 
@@ -4884,7 +4839,7 @@ public:
             const unsigned int uiEntryAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
             spSmartPointerOut = static_cast<TESObjectREFR*>(rentry.spPointer.getPtr());
-            if (!rentry.IsValid(uiEntryAge) || spSmartPointerOut->QHandleEntryIndex() != uiEntryIndex)
+            if (!rentry.IsValid(uiEntryAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
             {
                 aHandle = 0;
                 spSmartPointerOut = 0;
@@ -4920,13 +4875,7 @@ namespace BSVisit
     };
 }
 
-// src: PDB 1.10.155 (members)
-class NiRTTI
-{
-private:
-    const char* m_pcName;
-    const NiRTTI* m_pkBaseRTTI;
-};
+class NiRTTI;
 
 template <class T>
 class NiTNewInterface;
@@ -5248,15 +5197,6 @@ class BGSTextureSet;
 class TESObjectARMA;
 class ModelReferenceEffect;
 class WeaponAnimationGraphManagerHolder;
-
-// src: PDB 1.10.155 (base, the virtual destructor)
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
-public:
-    virtual ~TBO_InstanceData();
-};
-
-
 
 namespace BSModelDB
 {
@@ -7392,26 +7332,7 @@ int BipedAnim_lambda_91cfe80c_operator_call(Closure* self, NiAVObject*& apBone)
 
 // @f4 0x1401c66a0  shared/misc/BGSInventoryItem.h:256
 namespace ns_BGSInventoryItem_ForEachStack_FindEquippedExtraDataFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -7554,11 +7475,6 @@ public:
         UpdateAttachRootOverride();
     }
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
     virtual ~OwnedController();
 
 protected:
@@ -7590,11 +7506,6 @@ class ModelReferenceEffect : public ReferenceEffect
 {
 public:
     ModelReferenceEffect(ReferenceEffectController& arController);
-
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
     char pad_48[0xd8 - 0x48];
 };

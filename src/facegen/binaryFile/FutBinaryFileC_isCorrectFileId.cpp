@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <string>
 #include <vector>
+#include "MemoryManager.h"
 
 enum FutErrorCodeE { FileReadError = 1, FileOpenError = 4 };
 void futSetLastError(FutErrorCodeE, std::string);
@@ -20,17 +21,10 @@ struct FutFileHandle {
     ~FutFileHandle() { if (fPtr) fclose(fPtr); }
 };
 
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(char* cbuffer, unsigned int* fence);
-extern "C" void MemoryManager_Deallocate(char* cbuffer, void* ptr, bool aligned);
-
 inline void operator delete(void* ptr) throw()
 {
     if (ptr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, false);
+        MemoryManager::Instance().Deallocate(ptr, false);
     }
 }
 

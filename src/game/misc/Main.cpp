@@ -388,22 +388,22 @@ template void BSTArray<BSPointerHandle<Explosion,BSUntypedPointerHandle<21,5>>, 
 
 // @f4 0x140d4b5d0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTPoint2 {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_BSTPoint2(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_BSTPoint2(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_BSTPoint2(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -551,12 +551,6 @@ struct BSTList
     BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pList;
 };
 
-void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
-void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);
-
-extern MemoryPool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void BSTList_Clear_BGSImpactManager(BSTList* owner)
 {
     if (owner->pList != NULL)
@@ -565,9 +559,7 @@ void BSTList_Clear_BGSImpactManager(BSTList* owner)
         while (pcurrent != owner->pList)
         {
             BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pnext = pcurrent->pNext;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pcurrent, 0);
+            MemoryManager::Instance().Deallocate(pcurrent, false);
             pcurrent = pnext;
         }
         owner->pList->pPrev = owner->pList;
@@ -588,11 +580,7 @@ struct Object;
 struct BSTBTreePolicy;
 struct Object3;
 
-struct Object
-{
-    uint8_t pad0[0x120];
-    uint8_t m120;
-};
+struct Object;
 
 struct BSTBTreePolicy
 {
@@ -771,10 +759,7 @@ void FileFinder::Close()
     void* value = FileFinder_pFinder;
     if (value != 0) {
         FileFinder_dtor(value);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+        MemoryManager::Instance().Deallocate(value, false);
     }
 }
 
@@ -797,12 +782,7 @@ template <class K, class V>
 class BSTHashMap
 {
 public:
-    struct Entry
-    {
-        K key;
-        V value;
-        Entry* pNext;
-    };
+    struct Entry;
 
     explicit BSTHashMap(const uint32_t* apSentinel) : uiCapacity(0), uiFree(0), uiGood(0), pSentinel(apSentinel), pEntries(0) {}
 
@@ -1186,19 +1166,10 @@ void BSTSingletonSDMOpStaticBuffer_SubtitleManager_Destroy(SubtitleManager* apPt
 
 // @f4 0x140d4cb00  bscore/bstlist.inl:1077
 namespace ns_BSTList_DestroyList_BGSImpactManager {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void BSTList_DestroyList_BGSImpactManager(layout::BSTList_CollisionSoundHistoryItem* apArg1)
 {
     void* lValue = apArg1->pList;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, lValue, 0);
+    MemoryManager::Instance().Deallocate(lValue, false);
     apArg1->pList = nullptr;
 }
 }   // namespace ns_BSTList_DestroyList_BGSImpactManager
@@ -1332,19 +1303,12 @@ void BSTArray_SubtitleInfo::BSTArray_SubtitleInfo_BSTArrayHeapAllocator_Destruct
 
 // @f4 0x140d4cce0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSInputEnableLayer {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-
 class BSInputEnableLayer {
 public:
     unsigned DecRef();
 
     static void operator delete(void* ptr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+        MemoryManager::Instance().Deallocate(ptr, false);
     }
 };
 
@@ -1747,10 +1711,6 @@ void BSSearchPath_InitCallback()
 
 // @f4 0x140d4d290  bsmain/Setting.h:1137
 namespace ns_SettingT_RegSettingCollection_InitCollection {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, bool a, bool b);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 extern "C" void* SettingT_RegSettingCollection_pCollection;
 extern "C" uint8_t RegSettingCollection_vftable[];
 
@@ -1768,11 +1728,8 @@ extern "C" void SettingT_RegSettingCollection_InitCollection()
     if (SettingT_RegSettingCollection_pCollection != nullptr) {
         return;
     }
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
     RegSettingCollection* obj = static_cast<RegSettingCollection*>(
-        MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x128, false, false));
+        MemoryManager::Instance().Allocate(0x128, false, false));
     if (obj != nullptr) {
         obj->pHandle = nullptr;
         obj->unk08 = 0;
@@ -3895,13 +3852,11 @@ extern void* imp_WaitForSingleObject;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool InitGameDataThread_IsActive()
 {
-    char* value1 = InitGameDataThread_pInstance;
-    if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((value1 + 0x50));
+    if (InitGameDataThread_pInstance != 0) {
+        char* value2 = *reinterpret_cast<char**>((InitGameDataThread_pInstance + 0x50));
         uint32_t result3 = reinterpret_cast<uint32_t (*)(char*, uint32_t)>(imp_WaitForSingleObject)(value2, 0);
         if (result3 == 0) {
-            char* value4 = InitGameDataThread_pInstance;
-            BSThread_Close(value4);
+            BSThread_Close(InitGameDataThread_pInstance);
             return false;
         }
         return true;
@@ -6520,10 +6475,10 @@ extern char* BSTSingletonSDMBase_pinstanceS_SubtitleManager;
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void BSTSingletonSDMBase_KillSDM_SubtitleManager()
 {
-    char* value1 = BSTSingletonSDMBase_pinstanceS_SubtitleManager;
-    if (value1 != 0) {
-        BSTValueEventSource_HUDSubtitleDisplayEvent_dtor((value1 + 0x28));
-        BSTArray_SubtitleInfo_BSTArrayHeapAllocator_dtor((value1 + 0x8));
+    char* subtitleManager = BSTSingletonSDMBase_pinstanceS_SubtitleManager;
+    if (subtitleManager != 0) {
+        BSTValueEventSource_HUDSubtitleDisplayEvent_dtor((subtitleManager + 0x28));
+        BSTArray_SubtitleInfo_BSTArrayHeapAllocator_dtor((subtitleManager + 0x8));
         BSTSingletonSDMBase_pinstanceS_SubtitleManager = 0;
     }
 }
@@ -6553,7 +6508,6 @@ void BSTSingletonSDMBase_KillSDM_UI_BSTSingletonSDMOpStaticBuffer()
 {
     char* value1 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(value1);
         (*reinterpret_cast<void (***)(char*, uint32_t)>(value1))[1](value1, 0);
         BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer = 0;
     }
@@ -7269,7 +7223,7 @@ struct PositionPlayerEvent {
 struct Unknown_Handler {
     uint64_t unk00;
     uint16_t unk08;
-    bool unk0a;
+    bool bSendMessages;
 };
 
 extern Unknown_Handler* BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler;
@@ -7285,9 +7239,9 @@ BSEventNotifyControl CharacterCollisionMessagePlayerAdapter::ProcessEvent(const 
 {
     Unknown_ContextScope scope(0x47);
     if (arEvent.eType == ::PositionPlayerEvent::PRE_POSITION_PLAYER) {
-        BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler->unk0a = false;
+        BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler->bSendMessages = false;
     } else if (arEvent.eType == ::PositionPlayerEvent::POST_POSITION_PLAYER) {
-        BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler->unk0a = true;
+        BSTSingletonSDMBase_pinstanceS_CharacterCollisionHandler->bSendMessages = true;
     }
     return Continue;
 }
@@ -8091,12 +8045,8 @@ template void* BSTObjectArena<BSPointerHandle<Actor, BSUntypedPointerHandle<21, 
 // @f4 0x140d53350  game/misc/Main.cpp:1314
 namespace ns_InitGameDataThread_Start {
 extern __declspec(thread) uint32_t etMemContextS;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern void* InitGameDataThread_pInstance;
 extern const void* const InitGameDataThread_vftable[];
-extern void MemoryManager_UpdateInitState(void* pool, int* initFlag) throw();
-extern void* MemoryManager_Allocate(void* pool, size_t size, uint32_t alignment, bool aligned) throw();
 extern void BSThread_ctor(void* thread) throw();
 extern bool BSThread_Initialize(void* thread, uint32_t stackSize, const char* name) throw();
 
@@ -8119,9 +8069,7 @@ void InitGameDataThread_Start()
     SavedContext context;
     context.saved = etMemContextS;
     etMemContextS = 0x56;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    LocalInitGameDataThread* thread = (LocalInitGameDataThread*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(LocalInitGameDataThread), 0, false);
+    LocalInitGameDataThread* thread = (LocalInitGameDataThread*)MemoryManager::Instance().Allocate(sizeof(LocalInitGameDataThread), 0, false);
     if (thread) {
         BSThread_ctor(thread);
         thread->vtable = InitGameDataThread_vftable;
@@ -8138,11 +8086,6 @@ void InitGameDataThread_Start()
 // @f4 0x140d53420  game/misc/Main.cpp:1120
 namespace ns_VMInitThread_Start {
 extern "C" __declspec(dllimport) void* __stdcall CreateEventA(void* attributes, int manualReset, int initialState, const char* name);
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // VMInitThread (anonymous namespace) vtable.  src: RTTI
 extern const void* VMInitThread_vftable[];
@@ -8170,9 +8113,7 @@ extern InitThread* VMInitThread_pInstance;
 // Creates the VM initialisation thread and starts it.
 void VMInitThread_Start()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(InitThread), 0, false);
+    void* memory = MemoryManager::Instance().Allocate(sizeof(InitThread), 0, false);
     InitThread* thread;
     if (memory)
     {
@@ -8516,15 +8457,11 @@ extern void* imp_WaitForSingleObjectEx;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 bool VMInitThread_WaitEnd(char* arg0, uint32_t arg1)
 {
-    char* value1 = VMInitThread_pInstance;
-    if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>((value1 + 0x50));
-        uint32_t value3 = arg1 | 0xffffffff;
-        reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value2, value3, 0);
-        char* value5 = VMInitThread_pInstance;
-        if (value5 != 0) {
-            char* value6 = *reinterpret_cast<char**>(value5);
-            (*reinterpret_cast<void (***)(char*, uint32_t)>(value5))[0](value5, 1);
+    if (VMInitThread_pInstance != 0) {
+        char* value2 = *reinterpret_cast<char**>((VMInitThread_pInstance + 0x50));
+        reinterpret_cast<void (*)(char*, uint32_t, uint32_t)>(imp_WaitForSingleObjectEx)(value2, arg1 | 0xffffffff, 0);
+        if (VMInitThread_pInstance != 0) {
+            (*reinterpret_cast<void (***)(char*, uint32_t)>(VMInitThread_pInstance))[0](VMInitThread_pInstance, 1);
         }
         VMInitThread_pInstance = 0;
     }

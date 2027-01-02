@@ -22,16 +22,10 @@
 #include "types/NiNode.h"
 #include "types/NiCamera.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1400178d0  shared/ai/BGSProcedureRange.cpp:1434
 namespace ns_BGSProcedureRange_UpdateSpeed {
-class IMovementState {
-public:
-  virtual ~IMovementState() throw();
-  virtual unsigned DoGetNumericID() const throw();
-  virtual void DoGetPathingLocation(void *arLocation) const throw();
-  virtual void DoGetLocation(NiPoint3 &arLocation) const throw();
-};
 
 class Actor {
 public:
@@ -763,7 +757,7 @@ float CalculateRangingSpeed(RangeActor *arActor, RangeActor *arLeader, float aDe
   } else {
     result = larger(ftargetSpeed, profile.playerMinimum);
   }
-  return result > 1.0f ? result : 1.0f;
+  return BSMAX(result, 1.0f);
 }
 }   // namespace ns_CalculateRangingSpeed
 
@@ -836,10 +830,10 @@ void NiPoint3::Unitize()
 {
     float length = sqrtf(x * x + y * y + z * z);
     if (length > 0.000001f) {
-        float inverse = 1.0f / length;
-        x *= inverse;
-        y *= inverse;
-        z *= inverse;
+        float fRecip = 1.0f / length;
+        x *= fRecip;
+        y *= fRecip;
+        z *= fRecip;
     } else {
         x = 0.0f;
         y = 0.0f;

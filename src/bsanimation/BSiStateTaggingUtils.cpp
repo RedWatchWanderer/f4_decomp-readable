@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/EntryManager.h"
 #include "shared/HandleOwner.h"
 #include "shared/ManagedObject.h"
@@ -199,11 +199,6 @@ void iStateTaggingFunctor_operator_call(uint64_t arg1, uint64_t arg2, uint64_t a
 
 // @f4 0x1418b12b0
 namespace ns_iStateTaggingFunctor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVGraphInspectionFunctor@BShkbUtils@@)
 namespace BShkbUtils {
     class GraphInspectionFunctor {
@@ -232,10 +227,7 @@ void* ScalarDeletingDestructor(iStateTaggingFunctor* object, unsigned int flags)
 {
     object->iStateTaggingFunctor::~iStateTaggingFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

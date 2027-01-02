@@ -15,6 +15,7 @@
 #include "BSScrapArray.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -242,19 +243,6 @@ enum BackgroundColorTypes {
 };
 
 
-// A movie object the game holds.  src: PC_PDB_2019 (class name)
-class BSGFxObject {
-public:
-    // Makes a T from the arguments and gives it to the pointer.  src: PC_PDB_2019 (bound names)
-    template <class T, class A>
-    static void make_unique_ptr(std::unique_ptr<T>& pointer, A& argument);
-    template <class T, class A, class B>
-    static void make_unique_ptr(std::unique_ptr<T>& pointer, A& argument1, B& argument2);
-    // Makes a T, held through its base.  src: PC_PDB_2019 (bound name)
-    template <class T, class Base, class A>
-    static void make_unique_ptr(std::unique_ptr<Base>& pointer, A& argument);
-};
-
 // A BSTArray of pointers.  src: PC_PDB_2019 (class name BSTArray)
 template <class T>
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -297,12 +285,7 @@ enum UI_MESSAGE_TYPE {
     kMessage_Reshow = 2,
     kMessage_Hide = 3,
 };
-// The queue of messages to the menus.  src: PC_PDB_2019 (class name)
-class UIMessageQueue {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
-};
+class UIMessageQueue;
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -722,7 +705,7 @@ public:
     ~DynamicMemoryManagementPol() {
         char* p = this->pData;
         if (p) {
-            MemoryManager::Instance().Deallocate(p, false);
+            operator delete[](p);
             this->pData = 0;
         }
     }
@@ -1084,7 +1067,7 @@ public:
     {
         char* buffer = pString;
         if (buffer)
-            MemoryManager::Instance().Deallocate(buffer, false);
+            operator delete[](buffer);
     }
     const char* c_str() const { return pString ? pString : ""; }
     char* pString;
@@ -1510,9 +1493,6 @@ private:
 };
 }
 }
-
-class BSGFxFunctionHandler : public Scaleform::GFx::FunctionHandler {};
-
 
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
 {
@@ -2397,13 +2377,9 @@ struct ArrayFunctor
     void* allocator;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern unsigned char BSTArrayBase_IAllocatorFunctor_vftable;
 
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 void BSScrapArrayAllocator_Deallocate(NiAVObject*);
 char* BSstristr_TESDataHandler(char*, const char*);
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, void*, int);
@@ -2431,9 +2407,7 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
                 char* p = elem->pString;
                 if (p != 0)
                 {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, 0);
+                    MemoryManager::Instance().Deallocate(p, false);
                     elem->pString = zero;
                 }
                 ++elem;
@@ -2446,13 +2420,13 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
 
     uint64_t subLen = strlen(apSubString);
 
-    char* match = BSstristr_TESDataHandler(plastString, apSubString);
-    if (match != 0)
+    char* pstring = BSstristr_TESDataHandler(plastString, apSubString);
+    if (pstring != 0)
     {
         uint32_t offset = static_cast<uint32_t>(subLen);
         do
         {
-            *match = 0;
+            *pstring = 0;
             if (abAllowEmptyFields || *plastString != 0)
             {
                 int zero = 0;
@@ -2486,17 +2460,15 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
                     char* data = value.pString;
                     if (data != 0)
                     {
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, data, 0);
+                        operator delete[](data);
                         value.pString = 0;
                     }
                 }
             }
 
-            plastString = match + offset;
-            match = BSstristr_TESDataHandler(plastString, apSubString);
-        } while (match != 0);
+            plastString = pstring + offset;
+            pstring = BSstristr_TESDataHandler(plastString, apSubString);
+        } while (pstring != 0);
     }
 
     if (abAllowEmptyFields || *plastString != 0)
@@ -2530,9 +2502,7 @@ void BSStringUtilities_SplitString_BSScrapArrayAllocator(char* apString, const c
             char* data = value.pString;
             if (data != 0)
             {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, data, 0);
+                operator delete[](data);
                 value.pString = 0;
             }
         }

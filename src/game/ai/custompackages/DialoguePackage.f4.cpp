@@ -219,7 +219,7 @@ public:
     virtual void unresolved_vfunc_171();
     virtual void unresolved_vfunc_172();
     virtual void unresolved_vfunc_173();
-    virtual void PauseCurrentDialogue(bool abPause) throw();   // slot 174 (+0x570) (name assumed)
+    virtual void SetActionComplete(bool abPause) throw();   // slot 174 (+0x570) (name assumed)
 
     void IncRefCount() { kHandleRefObject.IncRefCount(); }
     void DecRefCount() { kHandleRefObject.DecRefCount(); }
@@ -299,7 +299,7 @@ DialoguePackage::DialoguePackage(BSPointerHandle<Actor> ahAct, BSPointerHandle<A
     NiPointer<TESObjectREFR> spact;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(BSPointerHandle<TESObjectREFR>(ahAct), spact);
     if (spact)
-        spact->PauseCurrentDialogue(false);
+        spact->SetActionComplete(false);
     bCreatedPack = abCreated;
     bActorHeadTrack = true;
     hGenericSecondLoc = BSPointerHandle<TESObjectREFR>();
@@ -320,8 +320,8 @@ public:
             pObject->DecRefCount();
     }
     NiPointer& operator=(T* apObject) {
-        T* pOld = pObject;
-        if (pOld != apObject) {
+        if (pObject != apObject) {
+            T* pOld = pObject;
             if (apObject)
                 apObject->IncRefCount();
             pObject = apObject;

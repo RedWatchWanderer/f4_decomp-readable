@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "Setting.h"
 #include "fields/BSRenderPass.h"
@@ -103,16 +104,13 @@ namespace ns_BSRenderPass_dtor {
 // src: PC_PDB_2019 0x14287d350 (declaration types; members are read and written at byte offsets)
 
 extern uint64_t pLightArrayCacheAlloc;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t MemoryManager_Instance_uiinitFence[];
 extern uint8_t BSGraphics_gRenderer[];
-void MemoryManager_Deallocate(uint8_t*, uint8_t*, bool);
-void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 void BSGraphics_Renderer_CleanupCommandBuffer(uint8_t*, uint8_t*);
 void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(uint8_t*, uint8_t*);
 
 void BSRenderPass_dtor(uint8_t* self)
 {
+    fields::BSRenderPass* pThis = reinterpret_cast<fields::BSRenderPass*>(self);
     uint64_t v0;
     uint64_t v1;
     uint64_t t2;
@@ -122,31 +120,25 @@ void BSRenderPass_dtor(uint8_t* self)
         if (((fields::BSRenderPass *)self)->ucNumLights <= (uint8_t)0x4) {
             BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics((uint8_t*)pLightArrayCacheAlloc, (uint8_t*)t0);
         } else {
-            if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t0, false);
+            operator delete[]((uint8_t*)t0);
         }
         v0 = t0;
     } else {
         v0 = (uint64_t)0;
     }
-    uint64_t t1 = *(uint64_t*)(self);
+    uint64_t t1 = reinterpret_cast<uint64_t&>(pThis->pCommandBuffer);
     *(uint64_t *)&((fields::BSRenderPass *)self)->ppSceneLights = (uint64_t)0;
     ((fields::BSRenderPass *)self)->ucExtraParam = (uint8_t)0x0;
     if (t1 != (uint64_t)0) {
         BSGraphics_Renderer_CleanupCommandBuffer(BSGraphics_gRenderer, (uint8_t*)t1);
-        t2 = *(uint64_t*)(self);
-        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t2, false);
+        t2 = reinterpret_cast<uint64_t&>(pThis->pCommandBuffer);
+        operator delete[]((uint8_t*)t2);
         v1 = t2;
     } else {
         v1 = v0;
     }
     uint64_t t3 = *(uint64_t *)&((fields::BSRenderPass *)self)->pDebrisInstanceGroupPass_m_pObject;
-    *(uint64_t*)(self) = (uint64_t)0;
+    reinterpret_cast<uint64_t&>(pThis->pCommandBuffer) = (uint64_t)0;
     if (t3 != (uint64_t)0) {
         ((NiRefObject *)t3)->DecRefCount();
     }
@@ -187,12 +179,8 @@ void BSRenderPass::Set(uint64_t source, uint64_t value, uint64_t data, uint32_t 
 
 // @f4 0x14287d480  bsshader/BSRenderPass.cpp:203
 namespace ns_BSRenderPass_SetLights {
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
 extern void* pLightArrayCacheAlloc;         // small block pool for short light lists
 
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
 void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(void* pool, void* block);
 
 class BSLight;
@@ -224,9 +212,7 @@ void BSRenderPass::SetLights(unsigned char aucNumLights, BSLight** appSceneLight
         }
         else
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, sceneLights, false);
+            MemoryManager::Instance().Deallocate(sceneLights, false);
         }
         ppSceneLights = 0;
     }
@@ -419,24 +405,13 @@ void BSRenderPass_EnableBatchAllocMode(bool abEnable)
 
 // @f4 0x14287d7b0  bsshader/BSRenderPass.cpp:56
 namespace ns_AllocateLightArray {
-void* MemoryManager_Allocate(void* pool, size_t size, size_t alignment, int flags);
-void MemoryManager_UpdateInitState(void* pool, void* flag);
 void* BSSmallBlockAllocatorUtil_TLockingUserPool_Allocate_32_BSGraphics(void* heap);
 
 extern void* pLightArrayCacheAlloc;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 struct PoolSlot {
     void* value;
 
-    static void* operator new[](size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, 0);
-    }
 };
 
 // Returns a shared small-array block for counts up to four, otherwise allocates count pointer slots from the pool.
@@ -451,12 +426,8 @@ void* AllocateLightArray(unsigned int aCount)
 
 // @f4 0x14287d830  bsshader/BSRenderPass.cpp:71
 namespace ns_DeallocateLightArray {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* pLightArrayCacheAlloc;
 
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(void*, void*);
 
 void DeallocateLightArray(void* appLights, uint32_t aCount)
@@ -465,10 +436,7 @@ void DeallocateLightArray(void* appLights, uint32_t aCount)
         BSSmallBlockAllocatorUtil_TLockingUserPool_Deallocate_32_BSGraphics(pLightArrayCacheAlloc, appLights);
         return;
     }
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, appLights, 0);
+    operator delete[](appLights);
 }
 }   // namespace ns_DeallocateLightArray
 

@@ -12,7 +12,7 @@
 #include "shared/BGSOpenCloseForm.h"
 #include "shared/FormFactoryBase.h"
 #include "shared/TESMagicTargetForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BGSModelMaterialSwap.h"
 #include "types/DestructibleObjectData.h"
 #include "types/BGSDestructibleObjectForm.h"
@@ -40,21 +40,6 @@ public:
     uint8_t pad08[0x12];
     uint8_t formType;   // +1A
     uint8_t pad1B[5];
-};
-// A form with bounds.  src: PC_PDB_2019 (class name)
-class TESBoundObject : public TESForm {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundObject();
-    virtual ~TESBoundObject();
-    uint8_t pad20[0x48];
-};
-// A form with bounds and animations.  src: PC_PDB_2019 (class name)
-class TESBoundAnimObject : public TESBoundObject {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundAnimObject();
-    virtual ~TESBoundAnimObject();
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
@@ -110,16 +95,6 @@ TESClimate::TESClimate()
 
 // @f4 0x140398c40  shared/tesforms/world/TESClimate.cpp:193
 namespace ns_TESClimate_MakeDefault {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
-
-static inline MemoryManager &GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class TESForm;
 class TESFileArray;
 class TESForm : public BaseFormComponent {
@@ -151,16 +126,12 @@ struct WeatherEntry {
     TESWeather *pWeather;
     unsigned uiChance;
     TESGlobal *pChanceVar;
-    void *operator new(size_t size) throw() { return GetMemoryManager().Allocate(size, 0, false); }
-    void operator delete(void *ptr) { GetMemoryManager().Deallocate(ptr, false); }
     WeatherEntry() : pWeather(0), uiChance(0), pChanceVar(0) {}
 };
 typedef BSSimpleList<WeatherEntry *> WeatherList;
 extern void BSSimpleList_WeatherEntry_RemoveAll(WeatherList *, void *, void *);
 struct WeatherNode : WeatherList {
     ~WeatherNode() { BSSimpleList_WeatherEntry_RemoveAll(this, 0, 0); }
-    void operator delete(void *p) { GetMemoryManager().Deallocate(p, false); }
-    void *operator new(size_t size) throw() { return GetMemoryManager().Allocate(size, 0, false); }
     explicit WeatherNode(WeatherEntry *entry) {
         m_item = entry;
         m_pkNext = 0;

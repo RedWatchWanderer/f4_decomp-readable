@@ -42,6 +42,7 @@
 #include "layout/OBJ_REFR.h"
 #include "layout/TESObjectREFR.h"
 #include "BSTArray.inl"
+#include "NewOverloads.h"
 
 struct ObjectListValidTargetFunctor;
 
@@ -406,9 +407,9 @@ public:
 
 bool ObjectListItem_IsValidTarget(uint64_t self, uint64_t arTargContext, layout::TESObjectREFR* apRef)
 {
-    TESBoundObject* value2 = apRef->data.pObjectReference;
+    TESBoundObject* objectReference = apRef->data.pObjectReference;
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_10*>(self)->GetObjectA();
-    return reinterpret_cast<uint64_t>(value2) == callResult1;
+    return reinterpret_cast<uint64_t>(objectReference) == callResult1;
 }
 
 // @f4 0x1406ae8a0  shared/ai/BGSPackageDataObjectList.cpp:267
@@ -791,27 +792,32 @@ void ObjectListItem_InitLoadGame()
 }
 
 // @f4 0x1406aed70  shared/ai/BGSPackageDataObjectList.cpp:339
+struct ObjectListIterInterface
+{
+    void* ObjList; // +0x0
+};
+
 struct SourceObject
 {
     uint8_t unk00[0x20];
-    uint64_t unk20;
+    uint64_t Array_pBuffer;
     uint32_t unk28;
     uint32_t unk2c;
-    uint32_t unk30;
+    uint32_t Array_iSize;
 };
 
 extern "C" uint64_t* ObjectListIterInterface_Begin(ContainerObject* self, uint64_t* dest)
 {
     ContainerObject* pSelf = self;
-    SourceObject* pObj = (SourceObject*)*(void**)pSelf;
+    SourceObject* pObj = (SourceObject*)reinterpret_cast<ObjectListIterInterface*>(pSelf)->ObjList;
 
-    if (pObj->unk30 == 0)
+    if (pObj->Array_iSize == 0)
     {
         *dest = 0;
     }
     else
     {
-        uint64_t val = pObj->unk20;
+        uint64_t val = pObj->Array_pBuffer;
         *dest = val;
     }
     return dest;
@@ -1085,7 +1091,7 @@ struct SubStruct
     uint64_t unk10;
     uint64_t unk18;
     uint32_t unk20;
-    uint32_t unk24;
+    uint32_t uiAcquireType;
 };
 
 extern "C" int32_t BGSPackageDataObjectList_GetAcquireType(TargetStruct* self)
@@ -1096,7 +1102,7 @@ extern "C" int32_t BGSPackageDataObjectList_GetAcquireType(TargetStruct* self)
     }
 
     SubStruct* sub = (SubStruct*)self->Array_pBuffer;
-    return (int32_t)sub->unk24;
+    return (int32_t)sub->uiAcquireType;
 }
 
 // @f4 0x1406af430  shared/ai/BGSPackageDataObjectList.cpp:544
@@ -2126,6 +2132,12 @@ void BSTArray_ObjectListItem_BSTArrayHeapAllocator_dtor(BSTArray_ObjectListItem*
 
 // @f4 0x1406b0630  shared/ai/BGSPackageDataObjectList.h:168
 namespace ns_BGSPackageDataObjectList_dtor {
+struct BGSPackageDataObjectList
+{
+    char pad0[0x10];
+    unsigned __int64 NameAndFlags; // +0x10
+};
+
 uint64_t BSTArray_ObjectListItem_BSTArrayHeapAllocator_dtor(uint64_t);
 uint64_t BSFixedString_dtor(uint64_t);
 
@@ -2141,7 +2153,7 @@ uint64_t BGSPackageDataObjectList_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>((self + 0x20) - 0x20) = reinterpret_cast<uintptr_t>(BGSPackageDataObjectList_vftable_IAIWorldLocationHandle);
     *reinterpret_cast<uint64_t*>((self + 0x20) - 0x18) = reinterpret_cast<uintptr_t>(BGSPackageDataObjectList_vftable_IPackageData);
     BSTArray_ObjectListItem_BSTArrayHeapAllocator_dtor((self + 0x20));
-    *reinterpret_cast<uint64_t*>(self + 0x10) = (*reinterpret_cast<const uint64_t*>(self + 0x10) & 0xfffffffffffffffcULL);
+    reinterpret_cast<BGSPackageDataObjectList*>(self)->NameAndFlags = (reinterpret_cast<BGSPackageDataObjectList*>(self)->NameAndFlags & 0xfffffffffffffffcULL);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IAITarget_vftable_IAIWorldLocationHandle);
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(BGSNamedPackageData_IAITarget_vftable_IPackageData);
     BSFixedString_dtor(self + 0x10);
@@ -2208,12 +2220,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<BGSPackageDataObjectList, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -2221,10 +2227,7 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataObjectList_ScalarDe
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2241,12 +2244,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataObjectList, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -2254,10 +2251,7 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataO
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2273,35 +2267,20 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI (BSTDerivedCreator<BGSPackageDataObjectList, IPackageData> vtable slot 0,
 // the scalar deleting destructor; the derived destructor is empty, so only the IBSTCreator vtable store remains)
 IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataObjectList_ScalarDeletingDestructor(IBSTCreator<IPackageData>* creator, uint32_t flags)
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
 
 // @f4 0x1406b08b0
 namespace ns_BGSPackageDataObjectList_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSPackageDataObjectList_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSPackageDataObjectList_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2309,9 +2288,7 @@ void* BGSPackageDataObjectList_scalar_deleting_dtor(void* object, uint32_t flags
     BGSPackageDataObjectList_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -2336,15 +2313,11 @@ struct ObjectListItem
 };
 
 extern float fAIDistanceRadiusMinLocation_uValue_str;
-extern int MemoryManager_Instance_uiinitFence;
 extern int BSUntypedPointerHandle_21_5_hNull;
 extern unsigned char IPackageData_vftable[];
 extern unsigned char IAIWorldLocationHandle_vftable[];
 extern unsigned char ObjectListItem_vftable_IAIWorldLocationHandle[];
 extern unsigned char ObjectListItem_vftable_IPackageData[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* ObjectListItem_scalar_deleting_dtor(ObjectListItem* apArg1, unsigned char apArg2)
 {
@@ -2360,11 +2333,7 @@ void* ObjectListItem_scalar_deleting_dtor(ObjectListItem* apArg1, unsigned char 
     apArg1->m0 = IAIWorldLocationHandle_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

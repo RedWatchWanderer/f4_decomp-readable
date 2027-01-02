@@ -29,6 +29,9 @@
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
 #include "BSTEventSource.inl"
+#include "NiAVObject.h"
+#include "fields/IOManager.h"
+#include "MemoryManager.h"
 
 // @f4 0x14010a5f0  bscore/BSTArray.inl:1024
 template bool BSTArray<TESObjectCELL*, BSTArrayHeapAllocator>::InsertUninitialized(unsigned int);
@@ -179,13 +182,9 @@ void BSTSingletonSDMBase_KillSDM_TESWaterSystem()
 namespace ns_BGSDefaultObject_KillSDM {
 extern "C" {
 extern BSTArrayHeapAllocator* BGSDefaultObject_pAllObjectsA;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BSTArrayBase_dtor(BSTArrayBase* array);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
-void MemoryManager_Deallocate(void* heap, void* block, uint32_t flags);
 }
 
 // src: reasoned name
@@ -201,10 +200,7 @@ void DestroyGlobalHeapArray()
         BSTArrayBase_dtor(reinterpret_cast<BSTArrayBase*>(allocator + 1));
         BSTArrayHeapAllocator_dtor(allocator);
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocator, 0);
+        MemoryManager::Instance().Deallocate(allocator, false);
         BGSDefaultObject_pAllObjectsA = 0;
     }
 }
@@ -324,8 +320,8 @@ uint64_t IOManager_Pause(uint64_t);
 uint8_t IOManager_PauseIfNotInIOManagerThread(uint64_t self)
 {
     const uint32_t callResult1 = static_cast<uint32_t>(GetCurrentThreadId());
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x1420);
-    if (callResult1 != value2) {
+    const uint32_t ioManagerThreadID =reinterpret_cast<fields::IOManager*>(self)->iIOManagerThreadID;
+    if (callResult1 != ioManagerThreadID) {
         IOManager_Pause(self);
         return 1;
     }
@@ -340,10 +336,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -740,13 +733,9 @@ template void BSTEventSource<LoadingStatusChanged::Event>::RegisterSink(BSTEvent
 namespace ns_BSResource_EntryDBBase_ReleaseEntry_BGSBtoDB {
 extern "C" {
 extern char BSResource_REntryCache_deadbeef_BGSDistantObjectBlock;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 bool __fastcall BGSBtoDB_DBTraits_IsReleasable(void* entry, void* data);
 void __fastcall BGSBtoDB_DBTraits_Destroy(void* data);
 void __fastcall BSResource_EntryBase_dtor(void* entry);
-void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void __fastcall MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
 void __fastcall BSResource_EntryQueue_Push_BGSDistantObjectBlock(void* queue, void* entry);
 }
 
@@ -828,10 +817,7 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
         BGSBtoDB_DBTraits_Destroy(apEntry->Data);
         if (apEntry) {
             BSResource_EntryBase_dtor(apEntry);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apEntry, false);
+            MemoryManager::Instance().Deallocate(apEntry, false);
         }
     } else {
         BSResource_EntryQueue_Push_BGSDistantObjectBlock(&ReleaseQueue_Buckets[(auiStep - 1) & 0x7f], apEntry);
@@ -844,35 +830,20 @@ void EntryDBBase::ReleaseEntry(Entry* apEntry, uint32_t auiStep) {
 // @f4 0x14010c390  bsresource/BSResourceEntryDB.h:588
 namespace ns_BSResource_EntryDBBase_ReleaseEntry_BGSBtrDB {
 // src: reasoned
-struct MemoryManager;
 // src: reasoned
 struct DeferredQueue;
 // src: reasoned
 struct EntrySubObject {};
 
 // src: reasoned
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 // src: reasoned
-extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 
 // src: RTTI
-struct MemoryManager {
-    // src: reasoned
-    static MemoryManager* GetSingleton();
-};
 
 // src: reasoned
-extern "C" MemoryManager MemoryManager_Instance_cbuffer_address;
 // src: reasoned
-extern "C" uint32_t MemoryManager_Instance_uiinitFence_address;
 
 // src: reasoned
-MemoryManager* MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence_address != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer_address, &MemoryManager_Instance_uiinitFence_address);
-    }
-    return &MemoryManager_Instance_cbuffer_address;
-}
 
 // src: RTTI
 struct BSTAtomicValue {
@@ -973,7 +944,7 @@ void BSResource_EntryDBBase::BSResource_EntryDBBase_ReleaseEntry_BGSBtrDB(BSReso
             BGSBtrDB_DBTraits_Destroy(&apEntry->subObj);
             if (apEntry) {
                 BSResource_EntryBase_dtor(apEntry);
-                MemoryManager_Deallocate(MemoryManager::GetSingleton(), apEntry, false);
+                MemoryManager::Instance().Deallocate(apEntry, false);
             }
             return;
         }
@@ -1031,11 +1002,7 @@ struct ItemQueue {
 };
 
 struct HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer_address;
-extern int MemoryManager_Instance_uiinitFence_address;
 extern BSResource_Entry BSResource_REntryCache_deadbeef_BGSDistantTreeBlock;
-void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
-void MemoryManager_Deallocate(HeapManager* heap, void* memory, bool aligned);
 bool BGSBttDB_DBTraits_IsReleasable(BSResource_Entry* item, ItemHandle* handle);
 void BGSBttDB_DBTraits_Destroy(ItemHandle* handle);
 void BSResource_EntryBase_dtor(BSResource_Entry* item);
@@ -1108,9 +1075,7 @@ void BSResource_EntryDBBase::BSResource_EntryDBBase_ReleaseEntry_BGSBttDB(BSReso
             BGSBttDB_DBTraits_Destroy(&apEntry->Data);
             if (apEntry) {
                 BSResource_EntryBase_dtor(apEntry);
-                if (MemoryManager_Instance_uiinitFence_address != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer_address, &MemoryManager_Instance_uiinitFence_address);
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer_address, apEntry, false);
+                MemoryManager::Instance().Deallocate(apEntry, false);
             }
             return;
         }
@@ -1386,17 +1351,9 @@ void BSTIntrusiveRBTree_StreamRequest_StreamRequestKey_Remove(TaggedRBNode* node
 
 // @f4 0x14010caf0  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_NiPointer_ImageSpaceModifierInstance_RemoveAll {
-extern char MemoryManager_Instance_cbuffer_address;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence_address;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 inline void Free(void* p)
 {
-    if (MemoryManager_Instance_uiinitFence_address != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer_address, &MemoryManager_Instance_uiinitFence_address);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer_address, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
@@ -2146,9 +2103,9 @@ namespace ns_NiAVObject_SetWorldBoundChange {
 // src: REASONED sets or clears one field bit according to the requested state.
 void SetQwordBitAt108Mask40000000(uint64_t* fields, bool abBit) {
     if (abBit) {
-        fields[33] |= 0x40000000;
+        reinterpret_cast<uint64_t&>(reinterpret_cast<NiAVObject*>(fields)->m_uFlags) |= 0x40000000;
     } else {
-        fields[33] &= ~0x40000000;
+        reinterpret_cast<uint64_t&>(reinterpret_cast<NiAVObject*>(fields)->m_uFlags) &= ~0x40000000;
     }
 }
 }   // namespace ns_NiAVObject_SetWorldBoundChange

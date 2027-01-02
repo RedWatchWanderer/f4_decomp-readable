@@ -10,6 +10,7 @@
 #include <cstdint>
 #include "SEX.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 #include "layout/FaceEmotionalIdles_InstanceData.h"
 
@@ -483,7 +484,7 @@ namespace ns_StartBlendInState {
 struct TargetStruct
 {
     uint32_t unk00;
-    uint32_t unk04;
+    uint32_t uiCurrentTactic;
     uint32_t unk08;
     uint32_t unk0c;
     uint32_t unk10;
@@ -491,7 +492,7 @@ struct TargetStruct
 
 extern "C" void StartBlendInState(uint32_t auiState, uint32_t* apSourceTransitionData, TargetStruct* arData)
 {
-    arData->unk04 = 0;
+    arData->uiCurrentTactic = 0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     arData->unk08 = auiState;
     arData->unk0c = 0;
@@ -562,14 +563,14 @@ namespace
 void StartSinusoidState(unsigned int auiState, void* apSourceTransitionData, InternalInstanceData& arData)
 {
     arData.active = NVAPI_ACTIVE;
-    unsigned int* p = &arData.state.id;
-    *p++ = auiState;
-    *p++ = 0;
-    *p = *reinterpret_cast<unsigned int*>(apSourceTransitionData);
+    unsigned int* ptransitionData = &arData.state.id;
+    *ptransitionData++ = auiState;
+    *ptransitionData++ = 0;
+    *ptransitionData = *reinterpret_cast<unsigned int*>(apSourceTransitionData);
     float fvalue = reinterpret_cast<float*>(apSourceTransitionData)[1];
     if (BSRandom::UnsignedInt() & 1)
         fvalue = -fvalue;
-    reinterpret_cast<float*>(p)[1] = fvalue;
+    reinterpret_cast<float*>(ptransitionData)[1] = fvalue;
 }
 }
 }   // namespace ns_StartSinusoidState
@@ -614,7 +615,7 @@ namespace
 
         const float fNewTime = fCurrentTime + afUpdateTime;
         const float fSin = sinf((fNewTime / ftotalTime) * TWOPI_FaceEmotionalIdles);
-        const float fBlend = fSin * rfAmplitude;
+        const float ffraction = fSin * rfAmplitude;
         *pfCurrentTime = fNewTime;
         const float* const ptargetStateValuesA = &state_pStateDataA[54 * uiTargetState];
         const StateTransitionResult result =
@@ -630,8 +631,8 @@ namespace
         {
             for (int i = 0; i < 54; ++i)
             {
-                // Q14: separate multiply and add prevents /fp:fast from factoring into ptargetStateValuesA[i] * (fBlend + 1.0f)
-                const float fDelta = ptargetStateValuesA[i] * fBlend;
+                // Q14: separate multiply and add prevents /fp:fast from factoring into ptargetStateValuesA[i] * (ffraction + 1.0f)
+                const float fDelta = ptargetStateValuesA[i] * ffraction;
                 const float fValue = fDelta + ptargetStateValuesA[i];
                 newvalues[i] = fValue > 1.0f ? 1.0f : (fValue > 0.0f ? fValue : 0.0f);
             }
@@ -684,12 +685,12 @@ unsigned __int64 Maintain(void* apCurrentValues, InternalInstanceData& arData, f
     const float* pLimit = reinterpret_cast<const float*>(&arData.pTransitionData[0x10]);
     float* pCurrent = reinterpret_cast<float*>(&arData.pTransitionData[0xc]);
     int transitionIndex = 54 * *pIndex;
-    float timeLimit = *pLimit;
+    float ftotalTime = *pLimit;
     float updated = afUpdateTime + *pCurrent;
     *pCurrent = updated;
     const uint32_t* states = reinterpret_cast<const uint32_t*>(state_pStateDataA);
     memcpy_s(apCurrentValues, 0xd8, states + (unsigned __int64)(unsigned int)transitionIndex, 0xd8);
-    return updated > timeLimit;
+    return updated > ftotalTime;
 }
 }   // namespace ns_Maintain
 
@@ -698,7 +699,7 @@ namespace ns_StartDialogueState {
 struct TargetStruct
 {
     uint32_t unk00;
-    uint32_t unk04;
+    uint32_t uiCurrentTactic;
     uint32_t unk08;
     uint32_t unk0c;
     uint32_t unk10;
@@ -706,12 +707,12 @@ struct TargetStruct
 
 extern "C" void StartDialogueState(uint32_t auiState, uint32_t* apSourceTransitionData, TargetStruct* arData)
 {
-    arData->unk04 = 0;
+    arData->uiCurrentTactic = 0;
     std::atomic_signal_fence(std::memory_order_seq_cst);
     arData->unk08 = auiState;
     arData->unk0c = 0;
     arData->unk10 = *apSourceTransitionData;
-    arData->unk04 = 3;
+    arData->uiCurrentTactic = 3;
 }
 }   // namespace ns_StartDialogueState
 
@@ -719,7 +720,7 @@ extern "C" void StartDialogueState(uint32_t auiState, uint32_t* apSourceTransiti
 
 struct StartMaintainThenBlendState_Struct {
     uint32_t unk00;
-    uint32_t unk04;
+    uint32_t uiCurrentTactic;
     uint32_t unk08;
     uint32_t unk0c;
     uint32_t unk10;
@@ -728,7 +729,7 @@ struct StartMaintainThenBlendState_Struct {
 
 extern "C" void StartMaintainThenBlendState(uint32_t auiState, uint32_t* apSourceTransitionData, StartMaintainThenBlendState_Struct* arData)
 {
-    arData->unk04 = 4;
+    arData->uiCurrentTactic = 4;
     arData->unk08 = auiState;
     arData->unk0c = 0;
     arData->unk10 = apSourceTransitionData[0];
@@ -1023,7 +1024,7 @@ StateTransitionResult CatmullRomSplineStartOrContinue(
     InternalInstanceData& arData,
     float afUpdateTime)
 {
-    StateTransitionResult eResult = STATE_TRANSITION_CONTINUE;
+    StateTransitionResult result = STATE_TRANSITION_CONTINUE;
     float ftimeLeft = arData.Spline.fDuration - (afUpdateTime + arData.Spline.fCurrentTime);
     if (ftimeLeft >= 0.0f) {
         CatmullRomInterpolate(arData.Spline, arData.uiCurrentState, afUpdateTime, apCurrentValues);
@@ -1031,17 +1032,17 @@ StateTransitionResult CatmullRomSplineStartOrContinue(
         PickNewTransition_InternalInstanceData(arData);
         switch (arData.uiCurrentTactic) {
         case 6:
-            eResult = CatmullRomSplineStartOrContinue(apCurrentValues, arData, -ftimeLeft);
+            result = CatmullRomSplineStartOrContinue(apCurrentValues, arData, -ftimeLeft);
             break;
         case 7:
-            eResult = CatmullRomSplineEnd(apCurrentValues, arData, -ftimeLeft);
+            result = CatmullRomSplineEnd(apCurrentValues, arData, -ftimeLeft);
             break;
         default:
-            eResult = STATE_TRANSITION_COMPLETE;
+            result = STATE_TRANSITION_COMPLETE;
             break;
         }
     }
-    return eResult;
+    return result;
 }
 }   // namespace ns_CatmullRomSplineStartOrContinue
 
@@ -1124,8 +1125,6 @@ void __fastcall ReleaseInternalHandle_uint(uint32_t auiHandle) {
 }   // namespace ns_ReleaseInternalHandle_uint
 
 // @f4 0x1409c27e0  game/ai/FaceEmotionalIdles.cpp:612
-extern "C" void MemoryManager_UpdateInitState(void* lock, void* arg);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void BSFixedString_dtor(void* self);
 
 extern "C" void* pRawData;
@@ -1134,8 +1133,6 @@ extern "C" uint32_t state_uiNumStates;
 extern "C" void* state_pStateDataA;
 extern "C" void* state_pTransitionOffsetsPerStateA;
 extern "C" void* state_pTransitionData;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 extern "C" void FreeRawData()
 {
@@ -1143,10 +1140,7 @@ extern "C" void FreeRawData()
     if (rbx == nullptr) {
         return;
     }
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+    operator delete(rbx);
     void* rcx = state_pStateNamesA;
     pRawData = nullptr;
     if (rcx != nullptr) {
@@ -1161,10 +1155,7 @@ extern "C" void FreeRawData()
                 --rdi;
             } while (rdi >= 0);
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rsi, false);
+        operator delete[](rsi);
     }
     state_uiNumStates = 0;
     state_pStateNamesA = nullptr;
@@ -1251,20 +1242,11 @@ struct StringArrayHeader
     uint32_t reserved;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSFixedString_dtor(BSFixedString* string);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 inline void FreeStringStorage(void* allocation)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
+    MemoryManager::Instance().Deallocate(allocation, false);
 }
 
 void* BSFixedString::BSFixedString_vector_deleting_dtor(uint32_t flags)

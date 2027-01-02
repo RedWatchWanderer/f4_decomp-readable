@@ -42,6 +42,7 @@
 #include "enums/MELEE_ATTACK_SPEED.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "NewOverloads.h"
 
 // @f4 0x1403592e0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_NiPointer_Projectile_BSScrapArrayAllocator_Clear {
@@ -93,14 +94,9 @@ template void BSTArray<NiPoint2, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1403593d0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectWEAP_43_Create {
-class MemoryManager;
 class TESObjectWEAP;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESObjectWEAP* TESObjectWEAP_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -117,12 +113,9 @@ public:
 TESObjectWEAP* ConcreteFormFactory<TESObjectWEAP, static_cast<ENUM_FORM_ID>(43)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x300;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return TESObjectWEAP_ctor(storage);
     }
@@ -349,10 +342,6 @@ float BGSProjectile_GetExplosionTimer(const layout::BGSProjectile* self)
 
 // @f4 0x140359800  shared/tesforms/objects/TESObjectWEAP.h:711
 namespace ns_TESObjectWEAP_GetFiringRumbleDuration {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // The part's value at +0x14.  src: reasoned name
 struct RangedData {
@@ -377,10 +366,6 @@ float TESObjectWEAP::TESObjectWEAP_GetFiringRumbleDuration() const
 
 // @f4 0x140359820  shared/tesforms/objects/TESObjectWEAP.h:701
 namespace ns_TESObjectWEAP_GetFiringRumbleLeftMotorStrength {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // The part's value at +0xc.  src: reasoned name
 struct RangedData {
@@ -416,10 +401,6 @@ int TESObjectWEAP::GetFiringRumblePeriod() { return WeaponData_pRangedData ? *(i
 
 // @f4 0x140359860  shared/tesforms/objects/TESObjectWEAP.h:706
 namespace ns_TESObjectWEAP_GetFiringRumbleRightMotorStrength {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // The part's value at +0x10.  src: reasoned name
 struct RangedData {
@@ -1426,31 +1407,31 @@ bool BSTBTreePolicy_SetAtIfNotPresentImpl_SubgraphIdentifier_BSTScrapSet(BSTBTre
     }
 
     SubgraphIdentifier_ctor_BSSubGraphDataTypes(&tmp);
-    void* value6 = apArg1->pRoot;
+    void* root = apArg1->pRoot;
     tmp4.rHandler = &tmp2;
     tmp.m8 = 0;
     uint32_t tmp3 = 0;
     tmp4.uiUniqueKey = 1;
 
-    bool result3 = BSTBTreePolicy_InsertEntry_SubgraphIdentifier_PreviousValueInvokedDetect(apArg1, value6, &tmp3, &tmp, arKey, arValue, &tmp4, 1);
+    bool result3 = BSTBTreePolicy_InsertEntry_SubgraphIdentifier_PreviousValueInvokedDetect(apArg1, root, &tmp3, &tmp, arKey, arValue, &tmp4, 1);
 
     if (tmp3 != 0)
     {
         BSTBTreePolicy_Node* value10;
         if (apArg1->pAvailNodes != 0)
         {
-            void* value8 = apArg1->pAvailNodes;
+            void* oldAvailNodes = apArg1->pAvailNodes;
             apArg1->pAvailNodes = (Object2*)apArg1->pAvailNodes->m30;
-            value10 = (BSTBTreePolicy_Node*)value8;
+            value10 = (BSTBTreePolicy_Node*)oldAvailNodes;
         }
         else
         {
-            void* result4 = BSTObjectArenaScrapAlloc_Allocate(apArg1, 0x80);
+            void* memory = BSTObjectArenaScrapAlloc_Allocate(apArg1, 0x80);
             apArg1->uiAllocatedSize += 6;
-            value10 = (BSTBTreePolicy_Node*)result4;
+            value10 = (BSTBTreePolicy_Node*)memory;
         }
         value10->uiUsedEntries = 1;
-        value10->m30 = value6;
+        value10->m30 = root;
         value10->m0 = tmp.m0;
         value10->m38 = (void*)tmp.m8;
         apArg1->pRoot = value10;

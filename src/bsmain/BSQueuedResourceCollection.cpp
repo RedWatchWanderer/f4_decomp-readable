@@ -10,6 +10,7 @@
 #include "enums/BS_TASK_STATE.h"
 #include "enums/IO_TASK_PRIORITY.h"
 #include "types/BSQueuedResourceCollectionBase.h"
+#include "NewOverloads.h"
 
 // @f4 0x141ca8810  bsmain/BSQueuedResourceCollection.cpp:22
 namespace ns_BSQueuedResourceCollectionBase_ctor {
@@ -187,12 +188,11 @@ void BSQueuedResourceCollectionBase_DoOnChildrenFinished(uint64_t self)
         const bool atomicSuccess3 = reinterpret_cast<std::atomic<uint32_t>*>(self + 0x34)->compare_exchange_strong(atomicValue2, 3);
         if (!(!atomicSuccess3)) {
             _mm_mfence();
-            const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x78);
-            if (value5 == 0) {
+            const uint32_t busyCount = *reinterpret_cast<const uint32_t*>(self + 0x78);
+            if (busyCount == 0) {
                 *reinterpret_cast<uint32_t*>(self + 0x34) = 5;
                 if (eoldState == BS_TASK_STATE_QUEUED) {
-                    const uint64_t value7 = pIOManager;
-                    IOManager_RemoveTask(value7, self, 3);
+                    IOManager_RemoveTask(pIOManager, self, 3);
                     return;
                 }
                 return;
@@ -621,19 +621,12 @@ bool Owner::BSQueuedResourceCollection_lambda_4ac561ea_operator_call() const
 
 // @f4 0x141ca8d30
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void BSResource_IEntryDB_PostFlushNotify_dtor(void* ptr);
 void QueuedFile_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSQueuedResourceCollectionBase_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {

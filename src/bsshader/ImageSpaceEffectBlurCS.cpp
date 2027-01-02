@@ -2,6 +2,8 @@
 #include "f4_common.h"
 #include "types/ImageSpaceTexture.h"
 #include "types/ImageSpaceEffectParam.h"
+#include "types/ImageSpaceEffectBlurCS.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428d3130  bsshader/ImageSpaceEffectBlurCS.cpp:42
 namespace ns_ImageSpaceEffectBlurCS_ctor {
@@ -181,10 +183,6 @@ bool ImageSpaceEffectBlurCS::UpdateParams(ImageSpaceEffectParam* apParam)
 }   // namespace ns_ImageSpaceEffectBlurCS_UpdateParams
 
 // @f4 0x1428d36e0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void ImageSpaceEffectBlurCS_dtor(void*, int);
 
 void* ImageSpaceEffectBlurCS_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -192,61 +190,37 @@ void* ImageSpaceEffectBlurCS_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectBlurCS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 
 // @f4 0x1428d3740  bsshader/ImageSpaceEffectBlurCS.h:87
 namespace ns_ImageSpaceEffectBlurCS_SetBlurHeight {
-struct ImageSpaceEffectBlurCS {
-    char m_pad_0x0[0xbc];
-    int iBlurHeight;
-};
 
 void ImageSpaceEffectBlurCS_SetBlurHeight(ImageSpaceEffectBlurCS* self, int aiHeight) { self->iBlurHeight = aiHeight; }
 }   // namespace ns_ImageSpaceEffectBlurCS_SetBlurHeight
 
 // @f4 0x1428d3750  bsshader/ImageSpaceEffectBlurCS.h:82
 namespace ns_ImageSpaceEffectBlurCS_SetBlurWidth {
-struct ImageSpaceEffectBlurCS {
-    char m_pad_0x0[0xb8];
-    int iBlurWidth;
-};
 
 void ImageSpaceEffectBlurCS_SetBlurWidth(ImageSpaceEffectBlurCS* self, int aiWidth) { self->iBlurWidth = aiWidth; }
 }   // namespace ns_ImageSpaceEffectBlurCS_SetBlurWidth
 
 // @f4 0x1428d3760  bsshader/ImageSpaceEffectBlurCS.h:71
 namespace ns_ImageSpaceEffectBlurCS_SetBrightPass {
-struct ImageSpaceEffectBlurCS {
-    char m_pad_0x0[0xb4];
-    unsigned char bBrightPass;
-};
 
 void ImageSpaceEffectBlurCS_SetBrightPass(ImageSpaceEffectBlurCS* self, bool abBrightPass) { self->bBrightPass = abBrightPass; }
 }   // namespace ns_ImageSpaceEffectBlurCS_SetBrightPass
 
 // @f4 0x1428d3770  bsshader/ImageSpaceEffectBlurCS.h:76
 namespace ns_ImageSpaceEffectBlurCS_SetHDRPass {
-struct ImageSpaceEffectBlurCS {
-    char m_pad_0x0[0xb5];
-    unsigned char bHDRPass;
-};
 
 void ImageSpaceEffectBlurCS_SetHDRPass(ImageSpaceEffectBlurCS* self, bool abHDRPass) { self->bHDRPass = abHDRPass; }
 }   // namespace ns_ImageSpaceEffectBlurCS_SetHDRPass
 
 // @f4 0x1428d3780  bsshader/ImageSpaceEffectBlurCS.h:65
 namespace ns_ImageSpaceEffectBlurCS_SetRadius {
-struct ImageSpaceEffectBlurCS {
-    char m_pad_0x0[0xb0];
-    int iRadius;
-};
 
 void ImageSpaceEffectBlurCS_SetRadius(ImageSpaceEffectBlurCS* self, int aiRadius) { self->iRadius = aiRadius; }
 }   // namespace ns_ImageSpaceEffectBlurCS_SetRadius

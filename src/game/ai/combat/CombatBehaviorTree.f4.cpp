@@ -4,13 +4,9 @@
 #include <intrin.h>
 #include "shared/HandleManager.h"
 #include "NiPointer.h"
+#include "NewOverloads.h"
 
 // @f4 0x1410c95f0  game/ai/combat/CombatBehaviorTree.cpp:77
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 
 class BSFixedString
 {
@@ -29,12 +25,6 @@ public:
     CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor();
     virtual ~CombatBehaviorTreeCreateContextNodeBase_CombatBehaviorTreeNode_ctor();
 
-    static void* operator new(size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-    }
     static void operator delete(void* memory);
 
     char pad08[0x28 - 0x8];

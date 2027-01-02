@@ -2,31 +2,8 @@
 #include <map>
 #include <windows.h>
 #include "shared/DynamicMemoryManagementPol.h"
-
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
-// The game routes the global delete to its own heap.
-inline void __cdecl operator delete(void* pMemory)
-{
-    MemoryManager::GetSingleton().Deallocate(pMemory, false);
-}
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class BSCriticalSection
 {
@@ -46,7 +23,7 @@ public:
     {
         T* pOld = pString;
         if (pOld) {
-            MemoryManager::GetSingleton().Deallocate(pOld, false);
+            MemoryManager::Instance().Deallocate(pOld, false);
             pString = 0;
         }
     }

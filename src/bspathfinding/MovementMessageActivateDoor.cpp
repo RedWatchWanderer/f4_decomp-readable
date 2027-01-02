@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSTArray.h"
 #include <cstdint>
@@ -191,14 +191,12 @@ extern uint8_t MovementMessageApproachingDoor_vftable[];
 uint64_t * MovementMessageApproachingDoor_ctor_BSTSmartPointer(uint64_t *self,int64_t *aspDoor)
 
 {
-  int *value1;
 
   *(uint32_t *)(self + 1) = 0;
   *self = (uint64_t)MovementMessageDoor_vftable;
   self[2] = *aspDoor;
   if (*aspDoor != 0) {
-    value1 = (int *)(*aspDoor + 8);
-    _InterlockedIncrement((long *)(value1));
+    _InterlockedIncrement((long *)(*aspDoor + 8));
   }
   *self = (uint64_t)MovementMessageApproachingDoor_vftable;
   return self;
@@ -270,14 +268,12 @@ extern uint8_t MovementMessageActivateDoor_vftable_IPathFollowerAction[];
 uint64_t * MovementMessageActivateDoor_ctor(uint64_t *self,int64_t *aspDoor)
 
 {
-  int *value1;
 
   *(uint32_t *)(self + 1) = 0;
   *self = (uint64_t)MovementMessageDoor_vftable;
   self[2] = *aspDoor;
   if (*aspDoor != 0) {
-    value1 = (int *)(*aspDoor + 8);
-    _InterlockedIncrement((long *)(value1));
+    _InterlockedIncrement((long *)(*aspDoor + 8));
   }
   *self = (uint64_t)MovementMessageActivateDoor_vftable_MovementMessageDoor;
   self[3] = (uint64_t)MovementMessageActivateDoor_vftable_IPathFollowerAction;
@@ -596,8 +592,13 @@ bool MovementMessageActivateDoor_Prepare(MovementMessageActivateDoor* slot, cons
 
 // @f4 0x142535140  bspathfinding/MovementMessageActivateDoor.cpp:261
 // src: PDB 1.10.155 name MovementMessageActivateDoor::Execute; description (ours): copies the selected field to the output and reports success.
+struct PathFollowerActionExecuteData
+{
+    uint32_t fNextParameter; // +0x0
+};
+
 bool MovementMessageActivateDoor_Execute(const void*, const uint32_t* arUpdateData, uint32_t* arOutExecuteData) {
-    arOutExecuteData[0] = arUpdateData[18];
+    reinterpret_cast<PathFollowerActionExecuteData*>(arOutExecuteData)->fNextParameter = arUpdateData[18];
     return true;
 }
 
@@ -753,13 +754,7 @@ void* IBSTCreator<MovementMessage>::AutoRegisterPathing_scalar_deleting_dtor_Mov
 
 // @f4 0x142535470
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementMessageActivateDoor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* const IBSTCreator_MovementMessage_vftable[];
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
 
 struct ActivateDoorMessageCreator
 {
@@ -773,9 +768,7 @@ ActivateDoorMessageCreator* ActivateDoorMessageCreator::BSTDerivedCreator_scalar
     dispatch = IBSTCreator_MovementMessage_vftable;
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -783,12 +776,11 @@ ActivateDoorMessageCreator* ActivateDoorMessageCreator::BSTDerivedCreator_scalar
 
 // @f4 0x1425354c0
 namespace ns_MovementMessageActivateDoor_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;
 extern void* MovementMessageActivateDoor_vftable_MovementMessageDoor[];extern void* MovementMessageActivateDoor_vftable_IPathFollowerAction[];extern void* MovementMessageDoor_vftable[];
 struct BSPathingDoor{virtual ~BSPathingDoor();long uiRefCount;};
 struct Part{void* vtable;void IPathFollowerAction_dtor();};
 struct MovementMessageActivateDoor{void* vtable;void* field08;BSPathingDoor* spDoor;Part part;void MovementMessage_dtor();MovementMessageActivateDoor* MovementMessageActivateDoor_scalar_deleting_dtor(unsigned);};
-MovementMessageActivateDoor* MovementMessageActivateDoor::MovementMessageActivateDoor_scalar_deleting_dtor(unsigned flags){vtable=MovementMessageActivateDoor_vftable_MovementMessageDoor;part.vtable=MovementMessageActivateDoor_vftable_IPathFollowerAction;part.IPathFollowerAction_dtor();BSPathingDoor* p=spDoor;vtable=MovementMessageDoor_vftable;if(p && !_InterlockedDecrement(&p->uiRefCount))delete p;MovementMessage_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
+MovementMessageActivateDoor* MovementMessageActivateDoor::MovementMessageActivateDoor_scalar_deleting_dtor(unsigned flags){vtable=MovementMessageActivateDoor_vftable_MovementMessageDoor;part.vtable=MovementMessageActivateDoor_vftable_IPathFollowerAction;part.IPathFollowerAction_dtor();BSPathingDoor* p=spDoor;vtable=MovementMessageDoor_vftable;if(p && !_InterlockedDecrement(&p->uiRefCount))delete p;MovementMessage_dtor();if(flags&1){operator delete(this);}return this;}
 }   // namespace ns_MovementMessageActivateDoor_scalar_deleting_dtor
 
 // @f4 0x142535560
@@ -843,14 +835,10 @@ void* MovementMessageApproachingDoor_scalar_deleting_dtor(MovementMessageApproac
 // @f4 0x1425355e0
 namespace ns_MovementMessageDoor_scalar_deleting_dtor {
 extern "C" void MovementMessage_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* lock, void* flag);
-extern "C" void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 // The movement message vtable.
 // src: RTTI (?7MovementMessageDoor)
 extern "C" void* MovementMessageDoor_vftable[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
 
 // A reference counted object whose DeleteThis is the first virtual.
 // src: PDB 1.10.155 (name)
@@ -879,9 +867,7 @@ void* DeleteMovementMessageDoor(MovementMessageDoor* self, uint32_t flags)
     }
     MovementMessage_dtor(self);
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -889,11 +875,6 @@ void* DeleteMovementMessageDoor(MovementMessageDoor* self, uint32_t flags)
 
 // @f4 0x142535670  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementMessageActivateDoor_MovementMessage_Create {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 struct Header
 {
     Header() throw() : unk08(0) {}
@@ -910,7 +891,7 @@ class __declspec(novtable) MovementMessageDoor : public MovementMessage
 {
 public:
     MovementMessageDoor() throw() : spDoor_pPtr(0) {}
-    virtual void GetMessageType() {}
+    virtual void GetMessageType();
     uint64_t spDoor_pPtr;
 };
 
@@ -918,9 +899,9 @@ class MovementMessageActivateDoor : public MovementMessageDoor, public IPathFoll
 {
 public:
     MovementMessageActivateDoor() throw() {}
-    virtual void v0() {}
-    virtual void v1() {}
-    virtual void a0() {}
+    virtual void v0();
+    virtual void v1();
+    virtual void a0();
 };
 
 class Creator
@@ -931,10 +912,7 @@ public:
 
 MovementMessage* Creator::BSTDerivedCreator_MovementMessageActivateDoor_MovementMessage_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x20, 0, false);
-    MovementMessageActivateDoor* object = memory ? new (memory) MovementMessageActivateDoor() : 0;
+    MovementMessageActivateDoor* object = new MovementMessageActivateDoor();
     return object;
 }
 }   // namespace ns_BSTDerivedCreator_MovementMessageActivateDoor_MovementMessage_Create

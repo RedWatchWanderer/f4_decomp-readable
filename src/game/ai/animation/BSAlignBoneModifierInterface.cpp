@@ -15,6 +15,7 @@
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
 #include "enums/BSContainer.h"
+#include "NewOverloads.h"
 
 // @f4 0x140833290  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSAlignBoneModifierInterface_lambda_3917b636_operator_call {
@@ -304,10 +305,6 @@ namespace ns_BSAlignBoneModifierInterface_scalar_deleting_dtor {
 extern void* BSTSingletonSDMBase_pinstanceS_BSAlignBoneModifierInterface;
 extern const void* const BSAlignBoneModifierInterface_vftable[];
 void BSIAlignBoneModifierSingleton_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSAlignBoneModifierInterface; REASONED; destroys the object and conditionally releases its storage.
 void* DeleteBSAlignBoneModifierInterface(void* object, uint32_t flags) {
@@ -315,10 +312,7 @@ void* DeleteBSAlignBoneModifierInterface(void* object, uint32_t flags) {
     BSTSingletonSDMBase_pinstanceS_BSAlignBoneModifierInterface = nullptr;
     BSIAlignBoneModifierSingleton_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }

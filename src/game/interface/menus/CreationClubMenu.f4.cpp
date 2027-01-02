@@ -443,14 +443,6 @@ void CreationClubMenu::OnRightStickInput(float afXDelta, float afYDelta)
 
 // @f4 0x140b4b130  game/interface/menus/CreationClubMenu.cpp:153
 namespace ns_CreationClubPluginUtility_GetPluginFilesFromManifest {
-class BSStorage {
-public:
-    virtual ~BSStorage();
-    virtual size_t GetSize() const;
-    virtual size_t GetPosition() const;
-    virtual int Seek(size_t offset, int origin) const;
-    virtual int Read(size_t size, unsigned char* destination) const;
-};
 
 
 extern void** AssignStringHandle(void** handle, const char* value);
@@ -771,160 +763,11 @@ void DeleteFilesUsingManifest(const char* strManifestFilename)
 // @f4 0x140b4b910  game/interface/menus/CreationClubMenu.cpp:1021
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_SteamAuthLoginCallback {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
 namespace Scaleform {
-namespace GFx {
-
-// A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
-class Value {
-public:
-    enum ValueType {
-        VT_Undefined = 0,
-        VT_Boolean = 2,
-        VT_UInt = 4,
-        VT_String = 6,
-        VT_DisplayObject = 10,
-        VTC_ManagedBit = 0x40,
-        VTC_ConvertBit = 0x80,
-        VTC_TypeMask = VTC_ConvertBit | 0x0F,
-    };
-
-    union ValueUnion {
-        double NValue;
-        bool BValue;
-        unsigned int UIValue;
-        const char* pString;
-        const char** pStringManaged;
-        void* pData;
-    };
-
-    // The movie side of a managed value.  src: PC_PDB_2019 (class name)
-    class ObjectInterface {
-    public:
-        // src: PC_PDB_2019 (bound names)
-        bool GetMember(void* data, const char* name, Value* value, bool isDisplayObject) const;
-        bool SetMember(void* data, const char* name, const Value& value, bool isDisplayObject);
-        bool GetElement(void* data, unsigned int index, Value* value) const;
-        unsigned int GetArraySize(void* data) const;
-        bool RemoveElements(void* data, unsigned int index, int count);
-        bool Invoke(void* data, Value* result, const char* name, const Value* args, uint64_t argCount, bool isDisplayObject);
-        // src: PC_PDB_2019 (bound name)
-        void ObjectAddRef(Value* value, void* data);
-        // Scaleform::GFx::Value::ObjectInterface::ObjectRelease  // src: PC_PDB_2019 0x1420b9c80
-        void ObjectRelease(Value* value, void* data);
-    };
-
-    Value() : pObjectInterface(0), Type(VT_Undefined) {}
-    Value(bool v) : pObjectInterface(0), Type(VT_Boolean) { mValue.BValue = v; }
-    Value(unsigned int v) : pObjectInterface(0), Type(VT_UInt) { mValue.UIValue = v; }
-    Value(const char* v) : pObjectInterface(0), Type(VT_String) { mValue.pString = v; }
-    Value(const Value& src) : pObjectInterface(0), Type(src.Type), mValue(src.mValue), DataAux(src.DataAux)
-    {
-        if (src.IsManagedValue()) {
-            AcquireManagedValue(src);
-        }
-    }
-    Value& operator=(const Value& src)
-    {
-        if (this != &src) {
-            if (IsManagedValue()) {
-                ReleaseManagedValue();
-            }
-            Type = src.Type;
-            mValue = src.mValue;
-            DataAux = src.DataAux;
-            if (src.IsManagedValue()) {
-                AcquireManagedValue(src);
-            }
-        }
-        return *this;
-    }
-    void AcquireManagedValue(const Value& src)
-    {
-        pObjectInterface = src.pObjectInterface;
-        pObjectInterface->ObjectAddRef(this, mValue.pData);
-    }
-    ~Value()
-    {
-        if (IsManagedValue()) {
-            ReleaseManagedValue();
-        }
-        Type = VT_Undefined;
-    }
-
-    ValueType GetType() const { return ValueType(Type & VTC_TypeMask); }
-    bool IsBool() const { return GetType() == VT_Boolean; }
-    bool IsString() const { return GetType() == VT_String; }
-    bool IsDisplayObject() const { return GetType() == VT_DisplayObject; }
-    bool IsManagedValue() const { return (Type & VTC_ManagedBit) != 0; }
-
-    bool GetBool() const { return mValue.BValue; }
-    SF_INLINE const char* GetString() const { return IsManagedValue() ? *mValue.pStringManaged : mValue.pString; }
-
-    bool GetMember(const char* name, Value* value) const
-    {
-        return pObjectInterface->GetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-    bool SetMember(const char* name, const Value& value)
-    {
-        return pObjectInterface->SetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-
-    bool GetElement(unsigned int index, Value* value) const
-    {
-        return pObjectInterface->GetElement(mValue.pData, index, value);
-    }
-    unsigned int GetArraySize() const { return pObjectInterface->GetArraySize(mValue.pData); }
-    bool RemoveElements(unsigned int index, int count = -1)
-    {
-        return pObjectInterface->RemoveElements(mValue.pData, index, count);
-    }
-    bool RemoveElement(unsigned int index) { return RemoveElements(index, 1); }
-    bool Invoke(const char* name, Value* result, const Value* args, uint64_t argCount)
-    {
-        return pObjectInterface->Invoke(mValue.pData, result, name, args, argCount, IsDisplayObject());
-    }
-
-    void ReleaseManagedValue()
-    {
-        pObjectInterface->ObjectRelease(this, mValue.pData);
-        pObjectInterface = 0;
-    }
-
-    ObjectInterface* pObjectInterface;
-    ValueType Type;
-    ValueUnion mValue;
-    uint64_t DataAux;
-};
-
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 // The system's platform services (Steam on PC).  src: PC_PDB_2019 (class name)
@@ -966,8 +809,8 @@ namespace CreationClub {
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned
     struct AsyncModRequest {
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId = 0)
             : _ID(handle), _Type(type), _Result(BSPlatform::BNET_NONE), _AffectedContentID(contentId)
         {
@@ -1014,31 +857,6 @@ void CreationClub::SteamAuthLoginCallback(int result)
 // @f4 0x140b4ba30  game/interface/menus/CreationClubMenu.cpp:1044
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_SteamAuthLinkCallback {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -1208,8 +1026,8 @@ namespace CreationClub {
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: reasoned
     struct AsyncModRequest {
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId = 0)
             : _ID(handle), _Type(type), _Result(BSPlatform::kResultPending), _AffectedContentID(contentId)
         {
@@ -1308,31 +1126,6 @@ void CreationClub_DownloadCallbackFn(int32_t aeResult, uint64_t aRequestID, cons
 // @f4 0x140b4c0b0  game/interface/menus/CreationClubMenu.cpp:959
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_FinishInitCreationClubMenu {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -1381,8 +1174,8 @@ namespace CreationClub {
             kFreed = 3,
         };
 
-        static void* operator new[](size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete[](void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new[](size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete[](void* block) { MemoryManager::Instance().Deallocate(block, false); }
         DownloadedTextureData() : _Usage(kFreed), _UserCount(0), _CurrAge(0) {}
 
         BSScaleformExternalTexture _SFTexture;  // +00
@@ -1438,10 +1231,6 @@ void CreationClub::FinishInitCreationClubMenu()
 
 // @f4 0x140b4c230  game/interface/menus/CreationClubMenu.cpp:1000
 namespace ns_CreationClub_PopulateEmail {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int32_t* a_state);
-
 // Heap string: buffer, length, capacity.
 struct BSStringT
 {
@@ -1492,11 +1281,7 @@ public:
     void ObjectRelease(Value* a_value, void* a_data);
 };
 
-class MovieRoot
-{
-public:
-    void UIUtils_CreateManagedString(Value* a_value, const char* a_text);
-};
+class MovieRoot;
 
 inline Value::~Value()
 {
@@ -1523,10 +1308,7 @@ void CreationClub_PopulateEmail(const char* apString)
     CreationClub_strDefaultEmail.sLen = text.sLen;
     CreationClub_strDefaultEmail.sMaxLen = text.sMaxLen;
     if (old) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(old, false);
+        MemoryManager::Instance().Deallocate(old, false);
     }
 
     Scaleform::GFx::Value tempVal;
@@ -1539,31 +1321,6 @@ void CreationClub_PopulateEmail(const char* apString)
 // @f4 0x140b4c3e0  game/interface/menus/CreationClubMenu.cpp:1010
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_onLoginSuccess {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -1754,8 +1511,8 @@ namespace CreationClub {
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: PC_PDB_2019
     struct AsyncModRequest {
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId)
             : _ID(handle), _Type(type), _Result(BSPlatform::kResultPending), _AffectedContentID(contentId)
         {
@@ -2078,24 +1835,7 @@ void CreationClub::DoStandardLogin(bool gotoQuickAccount)
 
 // @f4 0x140b4c6c0  game/interface/menus/CreationClubMenu.cpp:1144
 namespace ns_CreationClub_AttemptLogin {
-extern char MemoryManager_Instance_cbuffer[]; // src: PC_PDB_2019, memory manager storage
-extern unsigned int MemoryManager_Instance_uiinitFence; // src: PC_PDB_2019, memory manager initialization fence
-
 // src: PC_PDB_2019
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* fence);
-};
 
 
 // src: PC_PDB_2019
@@ -2114,7 +1854,7 @@ public:
         length = other.length;
         capacity = other.capacity;
         if (oldData)
-            MemoryManager::GetSingleton()->Deallocate(oldData, false);
+            MemoryManager::Instance().Deallocate(oldData, false);
         return *this;
     }
 
@@ -2576,134 +2316,7 @@ namespace ns_CreationClub_GetCreationDetails {
 #define SF_INLINE __forceinline
 
 namespace Scaleform {
-namespace GFx {
-
-// A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
-class Value {
-public:
-    enum ValueType {
-        VT_Undefined = 0,
-        VT_Null = 1,
-        VT_Boolean = 2,
-        VT_UInt = 4,
-        VT_String = 6,
-        VT_DisplayObject = 10,
-        VTC_ManagedBit = 0x40,
-        VTC_ConvertBit = 0x80,
-        VTC_TypeMask = VTC_ConvertBit | 0x0F,
-    };
-
-    union ValueUnion {
-        double NValue;
-        bool BValue;
-        unsigned int UIValue;
-        const char* pString;
-        const char** pStringManaged;
-        void* pData;
-    };
-
-    // The movie side of a managed value.  src: PC_PDB_2019 (class name)
-    class ObjectInterface {
-    public:
-        // src: PC_PDB_2019 (bound names)
-        bool GetMember(void* data, const char* name, Value* value, bool isDisplayObject) const;
-        bool SetMember(void* data, const char* name, const Value& value, bool isDisplayObject);
-        bool GetElement(void* data, unsigned int index, Value* value) const;
-        unsigned int GetArraySize(void* data) const;
-        bool RemoveElements(void* data, unsigned int index, int count);
-        bool Invoke(void* data, Value* result, const char* name, const Value* args, uint64_t argCount, bool isDisplayObject);
-        // src: PC_PDB_2019 (bound name)
-        void ObjectAddRef(Value* value, void* data);
-        // Scaleform::GFx::Value::ObjectInterface::ObjectRelease  // src: PC_PDB_2019 0x1420b9c80
-        void ObjectRelease(Value* value, void* data);
-    };
-
-    Value() : pObjectInterface(0), Type(VT_Undefined) {}
-    Value(bool v) : pObjectInterface(0), Type(VT_Boolean) { mValue.BValue = v; }
-    Value(unsigned int v) : pObjectInterface(0), Type(VT_UInt) { mValue.UIValue = v; }
-    Value(const char* v) : pObjectInterface(0), Type(VT_String) { mValue.pString = v; }
-    Value(const Value& src) : pObjectInterface(0), Type(src.Type), mValue(src.mValue), DataAux(src.DataAux)
-    {
-        if (src.IsManagedValue()) {
-            AcquireManagedValue(src);
-        }
-    }
-    Value& operator=(const Value& src)
-    {
-        if (this != &src) {
-            if (IsManagedValue()) {
-                ReleaseManagedValue();
-            }
-            Type = src.Type;
-            mValue = src.mValue;
-            DataAux = src.DataAux;
-            if (src.IsManagedValue()) {
-                AcquireManagedValue(src);
-            }
-        }
-        return *this;
-    }
-    void AcquireManagedValue(const Value& src)
-    {
-        pObjectInterface = src.pObjectInterface;
-        pObjectInterface->ObjectAddRef(this, mValue.pData);
-    }
-    ~Value()
-    {
-        if (IsManagedValue()) {
-            ReleaseManagedValue();
-        }
-        Type = VT_Undefined;
-    }
-
-    ValueType GetType() const { return ValueType(Type & VTC_TypeMask); }
-    bool IsUndefined() const { return GetType() == VT_Undefined; }
-    bool IsNull() const { return GetType() == VT_Null; }
-    bool IsBool() const { return GetType() == VT_Boolean; }
-    bool IsString() const { return GetType() == VT_String; }
-    bool IsDisplayObject() const { return GetType() == VT_DisplayObject; }
-    bool IsManagedValue() const { return (Type & VTC_ManagedBit) != 0; }
-
-    bool GetBool() const { return mValue.BValue; }
-    SF_INLINE const char* GetString() const { return IsManagedValue() ? *mValue.pStringManaged : mValue.pString; }
-
-    bool GetMember(const char* name, Value* value) const
-    {
-        return pObjectInterface->GetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-    bool SetMember(const char* name, const Value& value)
-    {
-        return pObjectInterface->SetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-
-    bool GetElement(unsigned int index, Value* value) const
-    {
-        return pObjectInterface->GetElement(mValue.pData, index, value);
-    }
-    unsigned int GetArraySize() const { return pObjectInterface->GetArraySize(mValue.pData); }
-    bool RemoveElements(unsigned int index, int count = -1)
-    {
-        return pObjectInterface->RemoveElements(mValue.pData, index, count);
-    }
-    bool RemoveElement(unsigned int index) { return RemoveElements(index, 1); }
-    bool Invoke(const char* name, Value* result, const Value* args, uint64_t argCount)
-    {
-        return pObjectInterface->Invoke(mValue.pData, result, name, args, argCount, IsDisplayObject());
-    }
-
-    void ReleaseManagedValue()
-    {
-        pObjectInterface->ObjectRelease(this, mValue.pData);
-        pObjectInterface = 0;
-    }
-
-    ObjectInterface* pObjectInterface;
-    ValueType Type;
-    ValueUnion mValue;
-    uint64_t DataAux;
-};
-
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 // src: PC_PDB_2019 (bound name)
@@ -3101,31 +2714,6 @@ void OpenCreditPurchase()
 // @f4 0x140b4ec70  game/interface/menus/CreationClubMenu.cpp:1614
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_PopulateEULA {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -3367,8 +2955,8 @@ namespace CreationClub {
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name and layout)
     struct AsyncModRequest {
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId = 0)
             : _ID(handle), _Type(type), _Result(0x145), _AffectedContentID(contentId)
         {
@@ -3777,31 +3365,6 @@ void CreationClub::LoadThumbnail(Scaleform::GFx::Value& arDataObj)
 // @f4 0x140b4fb70  game/interface/menus/CreationClubMenu.cpp:2848
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_LoadGalleryImage {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -3980,8 +3543,8 @@ namespace CreationClub {
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: PC_PDB_2019
     struct AsyncModRequest {
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId)
             : _ID(handle), _Type(type), _Result(BSPlatform::kResultPending), _AffectedContentID(contentId)
         {
@@ -4275,31 +3838,6 @@ void OpenStoreDialog()
 // @f4 0x140b50190  game/interface/menus/CreationClubMenu.cpp:3098
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_PollStoreDialog {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -4490,8 +4028,8 @@ namespace CreationClub {
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: PC_PDB_2019
     struct AsyncModRequest {
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId)
             : _ID(handle), _Type(type), _Result(BSPlatform::kResultPending), _AffectedContentID(contentId)
         {
@@ -4650,31 +4188,6 @@ void CreationClub::PollStoreDialog()
 // @f4 0x140b50290  game/interface/menus/CreationClubMenu.cpp:3192
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_QueueCreationDownload {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -4822,8 +4335,8 @@ public:
 // A movie value kept on the heap.  src: PC_PDB_2019 (class name)
 class GFxValue : public Scaleform::GFx::Value {
 public:
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
     GFxValue(const Scaleform::GFx::Value& value) : Scaleform::GFx::Value(value) {}
 };
 
@@ -4875,7 +4388,7 @@ struct Movie;
 struct Value;
 struct ObjectInterface;
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface*, void*, const char*, const Value*, bool);
-struct ObjectInterface { void* methods; Movie* movie; };
+struct ObjectInterface;
 bool Scaleform_GFx_Value_ObjectInterface_GetMember(ObjectInterface*, void*, const char*, Value*, bool);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Value*, void*);
 
@@ -5652,31 +5165,6 @@ void CreationClub::PopulateLibraryPluginList()
 // @f4 0x140b54b80  game/interface/menus/CreationClubMenu.cpp:849
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_AddAsyncRequest {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -5853,8 +5341,8 @@ namespace CreationClub {
 
     // A request waiting for Bethesda.net.  src: PC_PDB_2019 (struct name); layout src: PC_PDB_2019
     struct AsyncModRequest {
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+        static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
+        static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
         AsyncModRequest(ASYNC_REQUEST_TYPE type, uint64_t handle, const char* contentId)
             : _ID(handle), _Type(type), _Result(BSPlatform::kResultPending), _AffectedContentID(contentId)
         {
@@ -5944,40 +5432,40 @@ CreationClub::AsyncModRequest* CreationClub::AddAsyncRequest(ASYNC_REQUEST_TYPE 
     if (aID == (uint64_t)-1) {
         return 0;
     }
-    AsyncModRequest* request;
+    AsyncModRequest* pnewRequest;
     switch (aType) {
     case ART_CATEGORY_REFRESH:
-        request = new CategorySearchRequest(aType, aID, aAffectedContent);
+        pnewRequest = new CategorySearchRequest(aType, aID, aAffectedContent);
         break;
     case ART_GET_BUNDLE_CHILDREN:
-        request = new BundleChildrenRequest(aType, aID, aAffectedContent);
+        pnewRequest = new BundleChildrenRequest(aType, aID, aAffectedContent);
         break;
     case ART_PURCHASE_MOD:
     case ART_UPDATE_MOD_AFTER_PURCHASE:
     case ART_GET_CREATION:
     case ART_GET_DOWNLOADED_CREATION_INFO:
-        request = new GetCreationRequest(aType, aID, aAffectedContent);
+        pnewRequest = new GetCreationRequest(aType, aID, aAffectedContent);
         break;
     case ART_UPDATE_WALLET:
     case ART_ACCEPT_LEGAL_DOC:
     case ART_CLOSE_CREDIT_SCREEN:
-        request = new GetIntRequest(aType, aID, aAffectedContent);
+        pnewRequest = new GetIntRequest(aType, aID, aAffectedContent);
         break;
     case ART_CREATE_QUICK_ACCT:
-        request = new SavedGFxValueRequest(aType, aID, Scaleform::GFx::Value(aAffectedContent), 0);
+        pnewRequest = new SavedGFxValueRequest(aType, aID, Scaleform::GFx::Value(aAffectedContent), 0);
         break;
     case ART_GET_EMAIL:
-        request = new StringStringRequest(aType, aID, aAffectedContent);
+        pnewRequest = new StringStringRequest(aType, aID, aAffectedContent);
         break;
     case ART_DOWNLOAD_CREATION:
-        request = new DownloadCreationRequest(aType, aID, aAffectedContent);
+        pnewRequest = new DownloadCreationRequest(aType, aID, aAffectedContent);
         break;
     default:
-        request = new AsyncModRequest(aType, aID, aAffectedContent);
+        pnewRequest = new AsyncModRequest(aType, aID, aAffectedContent);
         break;
     }
-    AddAsyncRequest_NoCreate(request);
-    return request;
+    AddAsyncRequest_NoCreate(pnewRequest);
+    return pnewRequest;
 }
 }   // namespace ns_CreationClub_AddAsyncRequest
 #pragma pop_macro("SF_INLINE")
@@ -6402,31 +5890,6 @@ void CreationClub::PurchaseMod(BSString& arPurchaseMod)
 // @f4 0x140b553f0  game/interface/menus/CreationClubMenu.cpp:1748
 #pragma push_macro("SF_INLINE")
 namespace ns_CreationClub_CleanupRequests {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // Scaleform's own inline marker (Kernel/SF_Types.h: __forceinline under MSVC).  src: modding community (Scaleform SDK)
 #define SF_INLINE __forceinline
 
@@ -6606,7 +6069,7 @@ extern BSPlatform::BSBethesdaPlatform* BSTSingletonSDMBase_pinstanceS_BSPlatform
 // A movie value kept on the heap.  src: PC_PDB_2019 (class name)
 class GFxValue : public Scaleform::GFx::Value {
 public:
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 };
 
 // The Creation Club menu's functions.  src: PC_PDB_2019 (namespace name)
@@ -6664,131 +6127,7 @@ namespace ns_CreationClub_WaitingOnAsyncTask {
 #define SF_INLINE __forceinline
 
 namespace Scaleform {
-namespace GFx {
-
-// A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
-class Value {
-public:
-    enum ValueType {
-        VT_Undefined = 0,
-        VT_Boolean = 2,
-        VT_UInt = 4,
-        VT_String = 6,
-        VT_DisplayObject = 10,
-        VTC_ManagedBit = 0x40,
-        VTC_ConvertBit = 0x80,
-        VTC_TypeMask = VTC_ConvertBit | 0x0F,
-    };
-
-    union ValueUnion {
-        double NValue;
-        bool BValue;
-        unsigned int UIValue;
-        const char* pString;
-        const char** pStringManaged;
-        void* pData;
-    };
-
-    // The movie side of a managed value.  src: PC_PDB_2019 (class name)
-    class ObjectInterface {
-    public:
-        // src: PC_PDB_2019 (bound names)
-        bool GetMember(void* data, const char* name, Value* value, bool isDisplayObject) const;
-        bool SetMember(void* data, const char* name, const Value& value, bool isDisplayObject);
-        bool GetElement(void* data, unsigned int index, Value* value) const;
-        unsigned int GetArraySize(void* data) const;
-        bool RemoveElements(void* data, unsigned int index, int count);
-        bool Invoke(void* data, Value* result, const char* name, const Value* args, uint64_t argCount, bool isDisplayObject);
-        // src: PC_PDB_2019 (bound name)
-        void ObjectAddRef(Value* value, void* data);
-        // Scaleform::GFx::Value::ObjectInterface::ObjectRelease  // src: PC_PDB_2019 0x1420b9c80
-        void ObjectRelease(Value* value, void* data);
-    };
-
-    Value() : pObjectInterface(0), Type(VT_Undefined) {}
-    Value(bool v) : pObjectInterface(0), Type(VT_Boolean) { mValue.BValue = v; }
-    Value(unsigned int v) : pObjectInterface(0), Type(VT_UInt) { mValue.UIValue = v; }
-    Value(const char* v) : pObjectInterface(0), Type(VT_String) { mValue.pString = v; }
-    Value(const Value& src) : pObjectInterface(0), Type(src.Type), mValue(src.mValue), DataAux(src.DataAux)
-    {
-        if (src.IsManagedValue()) {
-            AcquireManagedValue(src);
-        }
-    }
-    Value& operator=(const Value& src)
-    {
-        if (this != &src) {
-            if (IsManagedValue()) {
-                ReleaseManagedValue();
-            }
-            Type = src.Type;
-            mValue = src.mValue;
-            DataAux = src.DataAux;
-            if (src.IsManagedValue()) {
-                AcquireManagedValue(src);
-            }
-        }
-        return *this;
-    }
-    void AcquireManagedValue(const Value& src)
-    {
-        pObjectInterface = src.pObjectInterface;
-        pObjectInterface->ObjectAddRef(this, mValue.pData);
-    }
-    ~Value()
-    {
-        if (IsManagedValue()) {
-            ReleaseManagedValue();
-        }
-        Type = VT_Undefined;
-    }
-
-    ValueType GetType() const { return ValueType(Type & VTC_TypeMask); }
-    bool IsBool() const { return GetType() == VT_Boolean; }
-    bool IsString() const { return GetType() == VT_String; }
-    bool IsDisplayObject() const { return GetType() == VT_DisplayObject; }
-    bool IsManagedValue() const { return (Type & VTC_ManagedBit) != 0; }
-
-    bool GetBool() const { return mValue.BValue; }
-    SF_INLINE const char* GetString() const { return IsManagedValue() ? *mValue.pStringManaged : mValue.pString; }
-
-    bool GetMember(const char* name, Value* value) const
-    {
-        return pObjectInterface->GetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-    bool SetMember(const char* name, const Value& value)
-    {
-        return pObjectInterface->SetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-
-    bool GetElement(unsigned int index, Value* value) const
-    {
-        return pObjectInterface->GetElement(mValue.pData, index, value);
-    }
-    unsigned int GetArraySize() const { return pObjectInterface->GetArraySize(mValue.pData); }
-    bool RemoveElements(unsigned int index, int count = -1)
-    {
-        return pObjectInterface->RemoveElements(mValue.pData, index, count);
-    }
-    bool RemoveElement(unsigned int index) { return RemoveElements(index, 1); }
-    bool Invoke(const char* name, Value* result, const Value* args, uint64_t argCount)
-    {
-        return pObjectInterface->Invoke(mValue.pData, result, name, args, argCount, IsDisplayObject());
-    }
-
-    void ReleaseManagedValue()
-    {
-        pObjectInterface->ObjectRelease(this, mValue.pData);
-        pObjectInterface = 0;
-    }
-
-    ObjectInterface* pObjectInterface;
-    ValueType Type;
-    ValueUnion mValue;
-    uint64_t DataAux;
-};
-
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 

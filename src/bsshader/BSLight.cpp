@@ -794,28 +794,14 @@ void* FadeNodeListT_NiPointer_BSFadeNode::FadeNodeListT_NiPointer_BSFadeNode_dto
 }   // namespace ns_FadeNodeListT_NiPointer_BSFadeNode_dtor
 
 // @f4 0x14285ed10  bsshader/BSLight.h:205
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void BSLight_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 
 // @f4 0x14285edd0
 namespace ns_BSLight_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSLight_dtor(void*, int);
 
 void* BSLight_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -823,11 +809,7 @@ void* BSLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSLight_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -1103,13 +1085,10 @@ struct FadeNodeListT   // the members used here
 
 void FadeNodeListT_NiPointer_BSFadeNode_DetachFence(FadeNodeListT* self, uint64_t arIter)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arIter);
-    NiTListItem* value61 = self->m_pkHead;
-    if (value1 == reinterpret_cast<uint64_t>(value61)) {
-        const uint64_t value111 = *reinterpret_cast<const uint64_t*>(value1);
-        *reinterpret_cast<uint64_t*>(arIter) = value111;
-        NiTListItem* value171 = self->m_pkHead;
-        NiTListItem* value201 = value171->m_pkNext;
+    const uint64_t oldIter = *reinterpret_cast<const uint64_t*>(arIter);
+    if (oldIter == reinterpret_cast<uint64_t>(self->m_pkHead)) {
+        *reinterpret_cast<uint64_t*>(arIter) = *reinterpret_cast<const uint64_t*>(oldIter);
+        NiTListItem* value201 = self->m_pkHead->m_pkNext;
         self->m_pkHead = value201;
         if (value201 != 0) {
             value201->m_pkPrev = nullptr;
@@ -1117,10 +1096,9 @@ void FadeNodeListT_NiPointer_BSFadeNode_DetachFence(FadeNodeListT* self, uint64_
             self->m_pkTail = nullptr;
         }
     } else {
-        NiTListItem* value491 = self->m_pkTail;
-        if (value1 == reinterpret_cast<uint64_t>(value491)) {
+        if (oldIter == reinterpret_cast<uint64_t>(self->m_pkTail)) {
             *reinterpret_cast<uint64_t*>(arIter) = static_cast<uint64_t>(0);
-            const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
+            const uint64_t value601 = *reinterpret_cast<const uint64_t*>(oldIter + 0x8);
             self->m_pkTail = reinterpret_cast<NiTListItem*>(value601);
             if (value601 != 0) {
                 *reinterpret_cast<uint64_t*>(value601) = static_cast<uint64_t>(0);
@@ -1128,8 +1106,8 @@ void FadeNodeListT_NiPointer_BSFadeNode_DetachFence(FadeNodeListT* self, uint64_
                 self->m_pkHead = nullptr;
             }
         } else {
-            const uint64_t value871 = *reinterpret_cast<const uint64_t*>(value1 + 0x8);
-            const uint64_t value911 = *reinterpret_cast<const uint64_t*>(value1);
+            const uint64_t value871 = *reinterpret_cast<const uint64_t*>(oldIter + 0x8);
+            const uint64_t value911 = *reinterpret_cast<const uint64_t*>(oldIter);
             *reinterpret_cast<uint64_t*>(arIter) = value911;
             if (value871 != 0) {
                 *reinterpret_cast<uint64_t*>(value871) = value911;
@@ -1730,8 +1708,7 @@ public:
     NiTObjectArray<NiPointer<NiAVObject> > m_kChildren;  // 120
 };
 
-class BSFadeNode : public NiNode {
-};
+class BSFadeNode;
 
 class BSCullingProcess {
 public:
@@ -1989,11 +1966,7 @@ struct NiRefObject {
 };
 
 extern "C" {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSLight_spFadeNodeListFenceObject;
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, unsigned char);
 __int64 BSFadeNode_ctor(__int64);
 __int64 BSFixedString_ctor_char(__int64, __int64);
 void NiObjectNET_SetName_2(__int64, __int64);
@@ -2002,10 +1975,7 @@ void BSFixedString_dtor(__int64);
 
 void BSLight_InitSDM(__int64 dummy)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    __int64 result = (__int64)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1c0, 0x10, 1);
+    __int64 result = (__int64)MemoryManager::Instance().Allocate(0x1c0, 0x10, true);
     if (result != 0) {
         result = BSFadeNode_ctor(result);
     }
@@ -2175,10 +2145,7 @@ class NiTexture;
 
 template <class T>
 class FadeNodeListT { // src: PC_PDB_2019, BSLight::lFadeNodeList
-    struct Node {
-        T item;
-        Node* next;
-    };
+    struct Node;
 
     Node* head; // src: reasoned names for the list state
     Node* tail;
@@ -2407,9 +2374,7 @@ inline XMMATRIX operator*(const XMMATRIX &a, const XMMATRIX &b) {
     return result;
 }
 
-struct __declspec(align(16)) XMFLOAT4X4A {
-    float m[4][4];
-};
+struct XMFLOAT4X4A;
 } // namespace DirectX
 
 using DirectX::XMMATRIX;

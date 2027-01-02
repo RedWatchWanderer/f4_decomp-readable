@@ -30,6 +30,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140648cd0  bsmain/BSModelDB.h:365
 namespace ns_Precipitation_lambda_3763db3e_ctor {
@@ -350,20 +352,20 @@ struct Precipitation
 struct Object3
 {
     uint8_t pad0[0x320];
-    Object5* m320;
+    Object5* spWetnessEnvMap;
 };
 
 struct Object4
 {
     uint8_t pad0[0x8];
-    int m8;
+    int m_uiRefCount;
 };
 
 struct Object5
 {
     virtual void vf0();
     virtual void vf1();
-    int m8;
+    int m_uiRefCount;
 };
 
 extern Object3* BSShaderManager_St;
@@ -387,18 +389,17 @@ void Precipitation::SetWetnessEnvMap(BSFixedString* arName)
         BSResource_RHandleType_operator_assign_TESDataHandler(&hWaterEnvMapTexture, 0);
         Object3* value1 = BSShaderManager_St;
         Object4* value2 = BSGraphics_gState_pDefaultReflectionCubeMap_m_pObject;
-        Object5* value3 = value1->m320;
-        if (value3 != (void*)value2)
+        if (value1->spWetnessEnvMap != (void*)value2)
         {
-            Object5* value4 = value3;
+            Object5* value4 = value1->spWetnessEnvMap;
             if (value2 != 0)
             {
-                _InterlockedIncrement((long*)&value2->m8);
+                _InterlockedIncrement((long*)&value2->m_uiRefCount);
             }
-            value1->m320 = (Object5*)value2;
+            value1->spWetnessEnvMap = (Object5*)value2;
             if (value4 != 0)
             {
-                long count0 = _InterlockedDecrement((long*)&value4->m8);
+                long count0 = _InterlockedDecrement((long*)&value4->m_uiRefCount);
                 if (count0 == 0)
                 {
                     void* vtable = *(void**)value4;
@@ -474,6 +475,16 @@ void Precipitation::UpdateWetnessEnvMap()
 
 // @f4 0x140649110  shared/sky/Precipitation.cpp:85
 namespace ns_Precipitation_ctor {
+struct Precipitation
+{
+    char pad0[0x78];
+    uint64_t hWaterEnvMapTexture; // +0x78
+    uint64_t spCurrentPrecip; // +0x80
+    uint64_t spLastPrecip; // +0x88
+    uint32_t fLastCubeSize; // +0x90
+    uint32_t fCurrentParticleDensity; // +0x94
+};
+
 uint64_t Precipitation_OcclusionMapData_ctor(uint64_t);
 uint64_t BSFixedString_ctor(uint64_t);
 
@@ -483,15 +494,16 @@ extern float Precipitation_fCurrentCubeSize;
 
 uint64_t Precipitation_ctor(uint64_t self)
 {
+    Precipitation* pThis = reinterpret_cast<Precipitation*>(self);
     *reinterpret_cast<uint64_t*>((self + 16) - 0x10) = reinterpret_cast<uintptr_t>(Precipitation_vftable);
     Precipitation_OcclusionMapData_ctor((self + 16));
     BSFixedString_ctor(self + 0x70);
-    *reinterpret_cast<uint64_t*>(self + 0x78) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x80) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x88) = static_cast<uint64_t>(0);
+    pThis->hWaterEnvMapTexture = static_cast<uint64_t>(0);
+    pThis->spCurrentPrecip = static_cast<uint64_t>(0);
+    pThis->spLastPrecip = static_cast<uint64_t>(0);
     const float value7 = real_45800000;
-    *reinterpret_cast<uint32_t*>(self + 0x90) = 0x45800000;
-    *reinterpret_cast<uint32_t*>(self + 0x94) = 0x3f800000;
+    pThis->fLastCubeSize = 0x45800000;
+    pThis->fCurrentParticleDensity = 0x3f800000;
     *reinterpret_cast<uint64_t*>(self + 0x98) = 0x3f800000;
     Precipitation_fCurrentCubeSize = value7;
     return self;
@@ -544,10 +556,6 @@ struct BSShaderAccumulator
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Allocate(void*, int, int, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 Object2* NiCamera_ctor(void*);
 void* BSCullingProcess_ctor(void*, int);
 Object4* BSShaderAccumulator_ctor(void*, int);
@@ -556,32 +564,22 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
 {
     apThis->spCamera_m_pObject = 0;
     apThis->spAccumulator_m_pObject = 0;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1a0, 0, 0);
+    void* result2 = operator new(0x1a0);
     void* value4;
     if (result2 != 0)
     {
-        void* result3 = BSCullingProcess_ctor(result2, 0);
-        value4 = result3;
+        value4 = BSCullingProcess_ctor(result2, 0);
     }
     else
     {
         value4 = 0;
     }
     apThis->pCullingProcess = value4;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result5 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x1a0, 0x10, 1);
+    void* result5 = MemoryManager::Instance().Allocate(0x1a0, 0x10, true);
     Object2* value8;
     if (result5 != 0)
     {
-        Object2* result6 = NiCamera_ctor(result5);
-        value8 = result6;
+        value8 = NiCamera_ctor(result5);
     }
     else
     {
@@ -592,9 +590,9 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
         NiCamera* value10 = apThis->spCamera_m_pObject;
         if (value8 != 0)
         {
-            void* value9 = apThis->spCamera_m_pObject;
+            void* camera = apThis->spCamera_m_pObject;
             _InterlockedIncrement((long*)&value8->m8);
-            value10 = (NiCamera*)value9;
+            value10 = (NiCamera*)camera;
         }
         apThis->spCamera_m_pObject = (NiCamera*)value8;
         if (value10 != 0)
@@ -606,25 +604,20 @@ void* Precipitation_OcclusionMapData_ctor(OcclusionMapData* apThis)
             }
         }
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result9 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x590, 0, 0);
+    void* result9 = operator new(0x590);
     Object4* value15 = 0;
     if (result9 != 0)
     {
-        Object4* result10 = BSShaderAccumulator_ctor(result9, BRCM_NORMAL);
-        value15 = result10;
+        value15 = BSShaderAccumulator_ctor(result9, BRCM_NORMAL);
     }
     if ((void*)apThis->spAccumulator_m_pObject != value15)
     {
         BSShaderAccumulator* value17 = apThis->spAccumulator_m_pObject;
         if (value15 != 0)
         {
-            void* value16 = apThis->spAccumulator_m_pObject;
+            void* accumulator = apThis->spAccumulator_m_pObject;
             _InterlockedIncrement((long*)&value15->m8);
-            value17 = (BSShaderAccumulator*)value16;
+            value17 = (BSShaderAccumulator*)accumulator;
         }
         apThis->spAccumulator_m_pObject = (BSShaderAccumulator*)value15;
         if (value17 != 0)
@@ -1498,46 +1491,8 @@ CompositeObject::~CompositeObject() throw()
 }   // namespace ns_BSCullingGroup_dtor
 
 // @f4 0x14064aeb0  gamebryo/corelibs/nimain/nismartpointer.h:143
-namespace ns_NiPointer_BSGeometry_operator_assign_Precipitation {
-class NiRefObject
-{
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();      // 0x08
+template NiPointer<BSGeometry>& NiPointer<BSGeometry>::operator=(const NiPointer<BSGeometry>&);
 
-    void IncRef() { _InterlockedIncrement((long*)&m_uiRefCount); }
-    void DecRef()
-    {
-        if (_InterlockedDecrement((long*)&m_uiRefCount) == 0)
-            DeleteThis();
-    }
-
-    uint32_t m_uiRefCount;              // 0x08
-};
-
-class SmartPointer
-{
-public:
-    SmartPointer& NiPointer_BSGeometry_operator_assign_Precipitation(NiRefObject* const& object);
-
-    NiRefObject* pointer;
-};
-
-SmartPointer& SmartPointer::NiPointer_BSGeometry_operator_assign_Precipitation(NiRefObject* const& arPtr)
-{
-    NiRefObject* ptmp = pointer;
-    NiRefObject* incoming = arPtr;
-    if (ptmp != incoming)
-    {
-        if (incoming)
-            incoming->IncRef();
-        pointer = incoming;
-        if (ptmp)
-            ptmp->DecRef();
-    }
-    return *this;
-}
-}   // namespace ns_NiPointer_BSGeometry_operator_assign_Precipitation
 
 // @f4 0x14064aef0
 namespace ns_NiFrustumPlanes_operator_assign {
@@ -1638,13 +1593,8 @@ uint64_t NiPointer_NiCamera_operator_mul(Owner* p) { return p->m_pObject; }
 }   // namespace ns_NiPointer_NiCamera_operator_mul
 
 // @f4 0x14064afe0
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BSCuller_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSCuller_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1652,22 +1602,14 @@ void* BSCuller_scalar_deleting_dtor(void* object, uint32_t flags)
     BSCuller_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
 
 // @f4 0x14064b040
 namespace ns_Precipitation_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void Precipitation_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* Precipitation_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1675,9 +1617,7 @@ void* Precipitation_scalar_deleting_dtor(void* object, uint32_t flags)
     Precipitation_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1685,13 +1625,7 @@ void* Precipitation_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x14064b0a0
 namespace ns_CullingJob_SubGroup_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void CullingJob_SubGroup_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* CullingJob_SubGroup_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1699,9 +1633,7 @@ void* CullingJob_SubGroup_scalar_deleting_dtor(void* object, uint32_t flags)
     CullingJob_SubGroup_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -2001,14 +1933,7 @@ void BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1::BSTObjectArena_B
 namespace ns_BSTObjectArena_RemoveHeadPage_CullingJob {
 extern "C" void BSCullingGroup_CullerArenaAlloc_Deallocate();
 
-struct Node {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-};
+struct Node;
 
 struct BSTObjectArena {
     Node* pHead;
@@ -2067,8 +1992,7 @@ uint64_t BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPag
     uint64_t result;
     Page* value131 = self->pHead;
     Page* pnext = value131->pNext;
-    Page* value231 = self->pCurr;
-    if (value131 == value231) {
+    if (value131 == self->pCurr) {
         self->ppTail = reinterpret_cast<Page**>(self);
         self->pCurrAddPos = nullptr;
         self->pCurrHeadPos = nullptr;
@@ -2081,8 +2005,7 @@ uint64_t BSTObjectArena_BSCuller_BSCullingGroup_CullerArenaAlloc_1_RemoveHeadPag
         self->pHead = pnext;
         result = callResult571;
     } else {
-        Page* value761 = self->pAvail;
-        value131->pNext = value761;
+        value131->pNext = self->pAvail;
         Page* value871 = self->pHead;
         self->pHead = pnext;
         self->pAvail = value871;
@@ -2247,10 +2170,10 @@ void StateOwner::NiCullingProcess_SetCustomCullPlanes(const RecordState& arPlane
 namespace ns_BSParticleShaderCubeEmitter_SetOcclusionWorldViewProj {
 struct XMMATRIX
 {
-    __m128 data0;
-    __m128 data1;
-    __m128 data2;
-    __m128 data3;
+    __m128 r_0;
+    __m128 r_1;
+    __m128 r_2;
+    __m128 r_3;
 };
 
 struct BSParticleShaderCubeEmitter
@@ -2265,10 +2188,10 @@ struct BSParticleShaderCubeEmitter
 
 void BSParticleShaderCubeEmitter::SetOcclusionWorldViewProj(const XMMATRIX* aOcclusionWorldViewProj)
 {
-    data0 = aOcclusionWorldViewProj->data0;
-    data1 = aOcclusionWorldViewProj->data1;
-    data2 = aOcclusionWorldViewProj->data2;
-    data3 = aOcclusionWorldViewProj->data3;
+    data0 = aOcclusionWorldViewProj->r_0;
+    data1 = aOcclusionWorldViewProj->r_1;
+    data2 = aOcclusionWorldViewProj->r_2;
+    data3 = aOcclusionWorldViewProj->r_3;
 }
 }   // namespace ns_BSParticleShaderCubeEmitter_SetOcclusionWorldViewProj
 
@@ -2306,36 +2229,18 @@ void NiCullingProcess::SetUseCustomCullPlanes(bool abUseCustom) { bCustomCullPla
 
 // @f4 0x14064b940  bsshader/ShadowSceneNode.h:293
 namespace ns_ShadowSceneNode_SetWetnessEnvMap {
-struct NiTexture
-{
-    virtual void Unk00();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-};
+struct NiTexture : public NiRefObject {};
 
 struct ShadowSceneNode
 {
     uint8_t unk000[0x320];
-    NiTexture* spWetnessEnvMap;
+    NiPointer<NiTexture> spWetnessEnvMap;
     void SetWetnessEnvMap(NiTexture** source);
 };
 
 void ShadowSceneNode::SetWetnessEnvMap(NiTexture** wetnessEnvMap)
 {
-    NiTexture* incoming = *wetnessEnvMap;
-    NiTexture* previous = spWetnessEnvMap;
-
-    if (previous != incoming)
-    {
-        if (incoming != 0)
-            _InterlockedIncrement(&incoming->m_uiRefCount);
-
-        spWetnessEnvMap = incoming;
-
-        if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-            previous->DeleteThis();
-    }
+    spWetnessEnvMap = *wetnessEnvMap;
 }
 }   // namespace ns_ShadowSceneNode_SetWetnessEnvMap
 

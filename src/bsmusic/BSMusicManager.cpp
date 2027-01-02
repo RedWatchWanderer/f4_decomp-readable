@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray_inst.h"
 #include "BSSpinLock.h"
 #include <xlocale>
@@ -799,11 +799,6 @@ void BGSProcedureBase_ParameterArray_ParameterArray::BSTPriorityQueue_dtor_BSIMu
 
 // @f4 0x142487e50
 namespace ns_BSTEventSink_BSMusicEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct BSMusicEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -821,10 +816,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSMusicEvent>* object, unsigned int 
 {
     object->BSTEventSink<BSMusicEvent>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -832,11 +824,6 @@ void* ScalarDeletingDestructor(BSTEventSink<BSMusicEvent>* object, unsigned int 
 
 // @f4 0x142487ea0
 namespace ns_MusicEventSink_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct BSMusicEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -860,10 +847,7 @@ void* ScalarDeletingDestructor(MusicEventSink* object, unsigned int flags)
 {
     object->MusicEventSink::~MusicEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -871,22 +855,14 @@ void* ScalarDeletingDestructor(MusicEventSink* object, unsigned int flags)
 
 // @f4 0x142487ef0
 namespace ns_NoMusic_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSIMusicType_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* NoMusic_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSIMusicType_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -21,6 +21,7 @@
 #include <xmmintrin.h>
 #include <smmintrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
 #include <Windows.h>
@@ -1105,8 +1106,6 @@ public:
     virtual ~PipboyValue();
     unsigned int GetId() const;
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     unsigned int uiId;                  // 0x08
     PipboyValue* pParentValue;               // 0x10
@@ -2891,23 +2890,6 @@ void PipboyMapData::UpdateQuestMarkers(PipboyArray& arQuestMarkers, BSTHashMap<R
 
 // @f4 0x140c26830  game/interface/PipboyMapData.cpp:608
 namespace ns_PipboyMapData_UpdateQuestTargetMarker {
-extern char MemoryManager_Instance_cbuffer;              // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton() throw()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)&MemoryManager_Instance_cbuffer;
-    }
-    void Deallocate(void* apMemory, bool abAligned) throw();
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apFence) throw();
-};
-
 template <class T, int N, class Pol>
 class BSStringT
 {
@@ -2918,7 +2900,7 @@ public:
     {
         T* pText = pString;
         if (pText)
-            MemoryManager::GetSingleton().Deallocate(pText, false);
+            operator delete[](pText);
     }
 
     bool Set(const T* apText, unsigned __int64 auiLength) throw();
@@ -4047,11 +4029,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -4530,11 +4511,11 @@ BSContainer::ForEachResult lambda_9253dbdd273c40cc75df53d1acd9241a::operator()(u
 
 // @f4 0x140c29940  game/interface/PipboyObject.h:178
 namespace ns_PipboyObject_CreateMember_float_PipboyThrottleManager {
-extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
+
 struct PipboyObject;
 struct Object_PipboyPrimitiveThrottledValue_float_ctor{void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;Object_PipboyPrimitiveThrottledValue_float_ctor(void*,float,PipboyObject*,void*);};
 struct PipboyObject{void PipboyObject_AddMember(void*,Object_PipboyPrimitiveThrottledValue_float_ctor*);Object_PipboyPrimitiveThrottledValue_float_ctor* PipboyObject_CreateMember_float_PipboyThrottleManager(void*,const float&,void*,void*);};
-Object_PipboyPrimitiveThrottledValue_float_ctor* PipboyObject::PipboyObject_CreateMember_float_PipboyThrottleManager(void* arName,const float& aValue,void* arThrottleManager,void* arThrottleSettings){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.Allocate(sizeof(Object_PipboyPrimitiveThrottledValue_float_ctor),0,false);Object_PipboyPrimitiveThrottledValue_float_ctor* pmember=memory?new(memory)Object_PipboyPrimitiveThrottledValue_float_ctor(arThrottleManager,aValue,this,arThrottleSettings):0;PipboyObject_AddMember(arName,pmember);return pmember;}
+Object_PipboyPrimitiveThrottledValue_float_ctor* PipboyObject::PipboyObject_CreateMember_float_PipboyThrottleManager(void* arName,const float& aValue,void* arThrottleManager,void* arThrottleSettings){void* memory=operator new(sizeof(Object_PipboyPrimitiveThrottledValue_float_ctor));Object_PipboyPrimitiveThrottledValue_float_ctor* pmember=memory?new(memory)Object_PipboyPrimitiveThrottledValue_float_ctor(arThrottleManager,aValue,this,arThrottleSettings):0;PipboyObject_AddMember(arName,pmember);return pmember;}
 }   // namespace ns_PipboyObject_CreateMember_float_PipboyThrottleManager
 
 // @f4 0x140c2bf30  bscore/BSTGlobalEvent.h:112
@@ -4609,27 +4590,6 @@ BSTGlobalEvent::EventSource<PlayerUpdateEvent>::EventSource(void* manager) {
 
 // @f4 0x140c2c2e0  game/interface/PipboyPrimitiveValue.h:72
 namespace ns_PipboyPrimitiveValue_BSStringT_char_1_DynamicMemoryManagementPol_ctor {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    void Deallocate(void* memory, bool aligned);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* fence);
-};
-
-
-
 template <class Char, int Capacity, class Policy>
 class BSStringT
 {
@@ -4643,7 +4603,7 @@ public:
     {
         Char* text = pString;
         if (text) {
-            MemoryManager::GetSingleton()->Deallocate(text, false);
+            operator delete[](text);
             pString = nullptr;
         }
     }

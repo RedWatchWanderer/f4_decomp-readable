@@ -4,7 +4,7 @@
 #include "NiObject.h"
 #include <stdint.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
@@ -313,11 +313,6 @@ char* PipboyPrimitiveValue_BSFixedStringCS_operator_cast_BSFixedStringCS(char* a
 
 // @f4 0x140b85860
 namespace ns_BSTEventSink_PipboyValueChangedEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct PipboyValueChangedEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -335,10 +330,7 @@ void* ScalarDeletingDestructor(BSTEventSink<PipboyValueChangedEvent>* object, un
 {
     object->BSTEventSink<PipboyValueChangedEvent>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -346,11 +338,6 @@ void* ScalarDeletingDestructor(BSTEventSink<PipboyValueChangedEvent>* object, un
 
 // @f4 0x140b858b0
 namespace ns_PipboyLogMenu_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct PipboyValueChangedEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -380,10 +367,7 @@ void* ScalarDeletingDestructor(PipboyLogMenu* object, unsigned int flags)
 {
     object->PipboyLogMenu::~PipboyLogMenu();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

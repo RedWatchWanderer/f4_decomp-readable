@@ -72,15 +72,6 @@ public:
     TESWorldSpace* pWorldSpace;     // 0xc8
 };
 
-// src: PC_PDB_2019 (GridArray: virtual table; slot 2 KillAll, slot 3 SetCenter from the map)
-class GridArray {
-public:
-    virtual ~GridArray();
-    virtual void DetachAll();
-    virtual void KillAll();
-    virtual bool SetCenter(int aiX, int aiY);
-};
-
 // src: PC_PDB_2019
 class GridCellArray : public GridArray {
 public:
@@ -637,13 +628,13 @@ TESLandTexture* TES::GetLandTexture(const NiPoint3& aCoord)
     if (!ptestcell) {
         return 0;
     }
-    TESLandTexture* pTex = ptestcell->GetLand()->GetMainTexture(aCoord);
-    if (pTex) {
-        poptData->pGetLandTexLastTex = pTex;
+    TESLandTexture* prettex = ptestcell->GetLand()->GetMainTexture(aCoord);
+    if (prettex) {
+        poptData->pGetLandTexLastTex = prettex;
         poptData->iGetLandTexLastX = ishiftedx;
         poptData->iGetLandTexLastY = ishiftedy;
     }
-    return pTex;
+    return prettex;
 }
 }   // namespace ns_TES_GetLandTexture
 
@@ -892,12 +883,6 @@ public:
 
 
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* pFullName;
-};
-
 class TESObjectCELL : public TESForm, public TESFullName
 {
 public:
@@ -1117,12 +1102,6 @@ public:
 };
 
 
-
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* pFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName
 {
@@ -1344,12 +1323,6 @@ public:
 
 
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* pFullName;
-};
-
 class TESObjectCELL : public TESForm, public TESFullName
 {
 public:
@@ -1569,12 +1542,6 @@ public:
 };
 
 
-
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* pFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName
 {
@@ -1796,12 +1763,6 @@ public:
 
 
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* pFullName;
-};
-
 class TESObjectCELL : public TESForm, public TESFullName
 {
 public:
@@ -2021,12 +1982,6 @@ public:
 };
 
 
-
-class TESFullName : public BaseFormComponent
-{
-public:
-    const char* pFullName;
-};
 
 class TESObjectCELL : public TESForm, public TESFullName
 {
@@ -2801,10 +2756,10 @@ float NiPoint3::UnitizeGetLength()
     float length = sqrtf(x * x + y * y + z * z);
     if (length > 0.000001f)
     {
-        float scale = 1.0f / length;
-        x *= scale;
-        y *= scale;
-        z *= scale;
+        float fRecip = 1.0f / length;
+        x *= fRecip;
+        y *= fRecip;
+        z *= fRecip;
         return length;
     }
     x = 0.0f;

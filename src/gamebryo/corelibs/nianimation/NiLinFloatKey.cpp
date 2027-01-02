@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <cstdint>
 #include <new>
+#include "NewOverloads.h"
 
 // @f4 0x141c4ea20  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:23
 namespace ns_NiLinFloatKey_RegisterLoader {
@@ -92,29 +93,26 @@ void NiLinFloatKey_SaveToStream(void* stream, void** pkKeys, uint32_t uiNumKeys)
 
 // @f4 0x141c4ecc0  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:63
 namespace ns_NiLinFloatKey_Copy {
+struct NiAnimationKey
+{
+    unsigned m_fTime; // +0x0
+};
+
 void NiLinFloatKey_Copy(unsigned* pkNewKey, const unsigned* pkOrigKey)
 {
-    pkNewKey[0] = pkOrigKey[0];
+    reinterpret_cast<NiAnimationKey*>(pkNewKey)->m_fTime = pkOrigKey[0];
     pkNewKey[1] = pkOrigKey[1];
 }
 }   // namespace ns_NiLinFloatKey_Copy
 
 // @f4 0x141c4ed80  gamebryo/corelibs/nianimation/NiLinFloatKey.cpp:77
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void NiLinFloatKey_DeleteArray(void* apArg1)
 {
     if (apArg1 != 0)
     {
         void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
+        operator delete[](rbx);
     }
 }
 
@@ -124,9 +122,8 @@ float NiInterpScalar_Linear(uint64_t, float, float);
 
 void NiLinFloatKey_Interpolate(uint64_t fTime, uint64_t pKey0, uint64_t pKey1, uint64_t pResult)
 {
-    const float value1 = *reinterpret_cast<const float*>(pKey1 + 0x4);
     const float value2 = *reinterpret_cast<const float*>(pKey0 + 0x4);
-    const float callResult1 = NiInterpScalar_Linear(fTime, value2, value1);
+    const float callResult1 = NiInterpScalar_Linear(fTime, value2, *reinterpret_cast<const float*>(pKey1 + 0x4));
     *reinterpret_cast<float*>(pResult) = callResult1;
 }
 }   // namespace ns_NiLinFloatKey_Interpolate

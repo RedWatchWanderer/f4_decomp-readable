@@ -129,12 +129,7 @@ enum UI_MESSAGE_TYPE {
     kMessage_Reshow = 2,
     kMessage_Hide = 3,
 };
-// The queue of messages to the menus.  src: PC_PDB_2019 (class name)
-class UIMessageQueue {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
-};
+class UIMessageQueue;
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -455,11 +450,11 @@ void BSStringUtilities_SplitString_StreamingInstallMenu(const char* apString, co
 
     uint32_t subStringLength = (uint32_t)strlen(apSubString);
     char* plastString = buffer;
-    char* match = BSstristr_TESDataHandler(plastString, apSubString);
+    char* pstring = BSstristr_TESDataHandler(plastString, apSubString);
 
-    while (match != 0)
+    while (pstring != 0)
     {
-        *match = 0;
+        *pstring = 0;
         if (abAllowEmptyFields || *plastString != 0)
         {
             BSString temp;
@@ -495,8 +490,8 @@ void BSStringUtilities_SplitString_StreamingInstallMenu(const char* apString, co
                 }
             }
         }
-        plastString = match + subStringLength;
-        match = BSstristr_TESDataHandler(plastString, apSubString);
+        plastString = pstring + subStringLength;
+        pstring = BSstristr_TESDataHandler(plastString, apSubString);
     }
 
     if (abAllowEmptyFields || *plastString != 0)

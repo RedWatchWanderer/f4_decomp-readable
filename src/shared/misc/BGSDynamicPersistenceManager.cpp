@@ -31,6 +31,8 @@
 #include "BSTArray.inl"
 #include "NiPointer.h"
 #include "BSTObjectArena.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class T, class Allocator> class BSTArray;
 template <class T> class NiPointer;
@@ -119,8 +121,8 @@ extern void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 
 struct QueuedPromoteReferencesTask {
     uint8_t unk00[0x40];
-    uint8_t unk40[0x18];
-    uint8_t unk58[0x18];
+    uint8_t RefDataArray[0x18];
+    uint8_t PromotedRefsArray[0x18];
     TESForm* pOwner;
 };
 
@@ -136,7 +138,7 @@ void QueuedPromoteReferencesTask_Run(QueuedPromoteReferencesTask* owner)
         BSResource_IEntryDB_bPrimaryLoadingThreadActive = 0;
     }
 
-    BGSDynamicPersistenceManager_PromoteReferences(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, &owner->unk40, owner->pOwner, &owner->unk58);
+    BGSDynamicPersistenceManager_PromoteReferences(BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager, &owner->RefDataArray, owner->pOwner, &owner->PromotedRefsArray);
 
     bool stillSet = BSResource_IEntryDB_QIsPrimaryLoadingThread();
     uint8_t current = BSResource_IEntryDB_bPrimaryLoadingThreadActive;
@@ -254,13 +256,13 @@ protected:
     const bool bPausable;
 };
 
-class CellLoaderTask : public IOTask {
+class QueuedPromoteReferencesTask : public IOTask {
 public:
     void GenerateKey() override;
 };
 
 // src: PC_PDB_2019 0x14018b7f0
-void CellLoaderTask::GenerateKey()
+void QueuedPromoteReferencesTask::GenerateKey()
 {
     const unsigned int sequence = _InterlockedIncrement(&IOTask_iStaticCounter);
     const unsigned char priority = keyFields.priority;
@@ -404,15 +406,11 @@ void BGSDynamicPersistenceManager::Create()
 
 // @f4 0x14018b960  shared/misc/BGSDynamicPersistenceManager.cpp:111
 namespace ns_BGSDynamicPersistenceManager_Destroy {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 class BGSDynamicPersistenceManager;
 extern BGSDynamicPersistenceManager* pDynamicPersistenceManager;
 
 void BSTArray_dtor_QueuedPromoteReferencesTask(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BGSDynamicPersistenceManager_Destroy()
 {
@@ -420,10 +418,7 @@ void BGSDynamicPersistenceManager_Destroy()
     if (value != 0) {
         BSTArray_dtor_QueuedPromoteReferencesTask(value);
         BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager = 0;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+        operator delete(value);
     }
     pDynamicPersistenceManager = 0;
 }
@@ -2001,12 +1996,6 @@ namespace ns_NiPointer_QueuedPromoteReferencesTask_scalar_deleting_dtor {
 // Drops the reference, deleting the object with the last one, then returns the holder to its
 // pool when bit 0 of a_flags asks for it.
 
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
-
 class QueuedPromoteReferencesTask
 {
 public:
@@ -2030,10 +2019,7 @@ NiPointer_QueuedPromoteReferencesTask* NiPointer_QueuedPromoteReferencesTask::Ni
         delete counted;
     }
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
     return this;
 }
@@ -2041,12 +2027,8 @@ NiPointer_QueuedPromoteReferencesTask* NiPointer_QueuedPromoteReferencesTask::Ni
 
 // @f4 0x14018e570
 namespace ns_BGSDynamicPersistenceManager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager;
 void BSTArray_dtor_QueuedPromoteReferencesTask(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSDynamicPersistenceManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
@@ -2054,11 +2036,7 @@ void* BGSDynamicPersistenceManager_scalar_deleting_dtor(void* apArg1, int apArg2
     BSTSingletonExplicit_pInstanceS_BGSDynamicPersistenceManager = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2066,20 +2044,11 @@ void* BGSDynamicPersistenceManager_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x14018e5d0
 namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_BGSDynamicPersistenceManager {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScrapSet_Entry_scalar_deleting_dtor_BGSDynamicPersistenceManager(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2091,8 +2060,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer;
 
 void QueuedPromoteReferencesTask_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* QueuedPromoteReferencesTask_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2100,9 +2067,7 @@ void* QueuedPromoteReferencesTask_scalar_deleting_dtor(void* object, uint32_t fl
     QueuedPromoteReferencesTask_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -2497,12 +2462,7 @@ void BSTBTreePolicy_ClearImpl_uint_BSTScrapSet(void* self, bool abFreeMemory)
 namespace ns_BSTBTreePolicy_DeleteNode_uint_BSTScrapSet {
 extern "C" void BSTObjectArenaScrapAlloc_Deallocate(void* self);
 
-struct Node {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-};
+struct Node;
 
 struct BSTBTreePolicy {
     uint64_t pScrapHeap;
@@ -2794,7 +2754,7 @@ struct Object4;
 struct Object
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int uiActiveEntry; // +0x8
     unsigned int uiAllocatedSize; // +0xc
     void* pRoot; // +0x10
     Object2* pAvailNodes; // +0x18
@@ -2844,7 +2804,7 @@ int BSTBTreePolicy_SetAtIfNotPresentImpl_uint_BSTScrapSet(Object* arKey, void* a
 {
     char tmp;
     BSTBTreePolicy_PreviousValueInvokedDetect tmp2;
-    BSTBTreePolicy_EntryAccum tmp3;
+    BSTBTreePolicy_EntryAccum accum;
     if (arKey->pRoot == 0)
     {
         Object3* value4;
@@ -2864,34 +2824,34 @@ int BSTBTreePolicy_SetAtIfNotPresentImpl_uint_BSTScrapSet(Object* arKey, void* a
         arKey->pRoot = value4;
         value4->m20 = 0;
     }
-    void* value5 = arKey->pRoot;
+    void* root = arKey->pRoot;
     tmp2.rHandler = &tmp;
-    tmp3.pNode = 0;
+    accum.pNode = 0;
     int tmp4 = 0;
     tmp2.uiUniqueKey = 1;
-    unsigned char result2 = BSTBTreePolicy_InsertEntry_PreviousValueInvokedDetect_EntryAccum(arKey, value5, &tmp4, &tmp3, arValue, apArg1, &tmp2, 1);
+    unsigned char result2 = BSTBTreePolicy_InsertEntry_PreviousValueInvokedDetect_EntryAccum(arKey, root, &tmp4, &accum, arValue, apArg1, &tmp2, 1);
     if (tmp4 != 0)
     {
         Object4* value9;
         if (arKey->pAvailNodes != 0)
         {
-            void* value7 = arKey->pAvailNodes;
+            void* oldAvailNodes = arKey->pAvailNodes;
             arKey->pAvailNodes = (Object2*)arKey->pAvailNodes->m20;
-            value9 = (Object4*)value7;
+            value9 = (Object4*)oldAvailNodes;
         }
         else
         {
-            void* result3 = BSTObjectArenaScrapAlloc_Allocate(arKey, 0x80);
+            void* memory = BSTObjectArenaScrapAlloc_Allocate(arKey, 0x80);
             arKey->uiAllocatedSize += 8;
-            value9 = (Object4*)result3;
+            value9 = (Object4*)memory;
         }
         value9->m68 = 1;
-        value9->m20 = value5;
-        value9->m0 = tmp3.Entry;
-        value9->m28 = tmp3.pNode;
+        value9->m20 = root;
+        value9->m0 = accum.Entry;
+        value9->m28 = accum.pNode;
         arKey->pRoot = value9;
     }
-    arKey->m8 += tmp2.uiUniqueKey;
+    arKey->uiActiveEntry += tmp2.uiUniqueKey;
     return result2;
 }
 }   // namespace ns_BSTBTreePolicy_SetAtIfNotPresentImpl_uint_BSTScrapSet

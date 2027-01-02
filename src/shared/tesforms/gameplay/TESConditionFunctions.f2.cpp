@@ -28,6 +28,7 @@
 #include "types/TESBoundObject.h"
 #include "layout/BGSObjectInstance.h"
 #include "layout/EquippedItem.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1404c6dc0  shared/tesforms/gameplay/TESConditionFunctions.cpp:5035
 namespace ns_Script_IsInCritStageConditionFunction {
@@ -577,7 +578,7 @@ bool Cmd_GetHeadingAngle_Eval(ConditionCheckParams& arData, void* apParam1, void
 
 // @f4 0x1404cd880  shared/tesforms/gameplay/TESConditionFunctions.cpp:4648
 namespace ns_Script_GetPCExpelledConditionFunction {
-class TESObjectREFR;
+class ConditionCheckParams;
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -598,7 +599,7 @@ inline bool FactionFlag2(const void* faction)
 
 // Condition: 1 if the player is expelled from the faction in the first parameter, else 0.
 // src: New Vegas twin (Script_GetPCExpelledConditionFunction, 0x005a20d0)
-bool Script_GetPCExpelledConditionFunction(TESObjectREFR* arData, void* apParam1, void* apParam2, float& afReturnValue)
+bool Script_GetPCExpelledConditionFunction(ConditionCheckParams* arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0.0f;
     void* pFaction = apParam1;
@@ -615,7 +616,7 @@ bool Script_GetPCExpelledConditionFunction(TESObjectREFR* arData, void* apParam1
 }   // namespace ns_Script_GetPCExpelledConditionFunction
 
 // @f4 0x1404cd8f0  shared/tesforms/gameplay/TESConditionFunctions.cpp:4671
-class TESObjectREFR;
+class ConditionCheckParams;
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -636,7 +637,7 @@ inline bool FactionFlag5(const void* faction)
 
 // Condition: 1 if the player murdered a member of the faction in the first parameter, else 0.
 // src: New Vegas twin (Script_GetPCFactionMurderConditionFunction, 0x005a2150)
-bool Script_GetPCFactionMurderConditionFunction(TESObjectREFR* apRefObject, void* apParam1, void* apParam2, float& afReturnValue)
+bool Script_GetPCFactionMurderConditionFunction(ConditionCheckParams* arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0.0f;
     void* pFaction = apParam1;
@@ -655,7 +656,7 @@ bool Script_GetPCFactionMurderConditionFunction(TESObjectREFR* apRefObject, void
 
 // @f4 0x1404cd960  shared/tesforms/gameplay/TESConditionFunctions.cpp:4693
 namespace ns_Script_GetPlayerEnemyofFactionConditionFunction {
-class TESObjectREFR;
+class ConditionCheckParams;
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -667,7 +668,7 @@ bool TESFaction_GetPCAnEnemy(TESFaction* faction);
 
 // Condition: 1 if the player is an enemy of the faction in the first parameter, else 0.
 // src: New Vegas twin (GetPCIsEnemyOfFaction, 0x005a21f0)
-bool GetPCIsEnemyOfFaction(TESObjectREFR* arData, void* apParam1, void* apParam2, float& afReturnValue)
+bool GetPCIsEnemyOfFaction(ConditionCheckParams* arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     afReturnValue = 0.0f;
     TESFaction* pFaction = static_cast<TESFaction*>(apParam1);
@@ -903,7 +904,7 @@ bool Script::GetOffersServiceConditionFunction(ConditionCheckParams& arData, voi
 }   // namespace ns_Script_GetOffersServiceConditionFunction
 
 // @f4 0x1404ce6f0  shared/tesforms/gameplay/TESConditionFunctions.cpp:5222
-class TESObjectREFR;
+class ConditionCheckParams;
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
 extern void* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
@@ -917,7 +918,7 @@ bool PlayerCharacter_IsSleepingorResting(PlayerCharacter* player);
 
 // Condition: 1 while the player sleeps or waits (time passes fast), else unchanged; reports it when console output is on.
 // src: New Vegas twin (Script_IsTimePassingConditionFunction, 0x005a2c70)
-bool Script_IsTimePassingConditionFunction(TESObjectREFR* apRefObject, void* apParam1, void* apParam2, float& afReturnValue)
+bool Script_IsTimePassingConditionFunction(ConditionCheckParams* arData, void* apParam1, void* apParam2, float& afReturnValue)
 {
     if (PlayerCharacter_IsSleepingorResting(pPlayer)) {
         afReturnValue = 1.0f;
@@ -1227,42 +1228,6 @@ bool Cmd_IsRunning_Eval(ConditionCheckParams& arData, void* apParam1, void* apPa
 
 // @f4 0x1404cf050  shared/tesforms/gameplay/TESConditionFunctions.cpp:5428
 namespace ns_Script_IsSprintingConditionFunction {
-// stand-in: ActorState (the movement state of an actor)
-class ActorState {
-public:
-    virtual void vf000();
-    virtual void DoGetNumericID();
-    virtual void DoGetPathingLocation();
-    virtual void DoGetLocation();
-    virtual void DoGetEulerAngles();
-    virtual void DoGetMovementSpeed();
-    virtual void DoGetAnimationSpeed();
-    virtual void DoGetCurrentSpeed();
-    virtual void DoGetRotationSpeed();
-    virtual void DoGetMovementRotation();
-    virtual void DoGetCurrentMaxSpeeds();
-    virtual void DoGetMovementRadius();
-    virtual void DoGetMovementWidth();
-    virtual void DoGetMovementLength();
-    virtual void DoGetMovementHeight();
-    virtual void DoGetMovementPitch();
-    virtual void DoGetLookingHeight();
-    virtual void DoGetPathingRadius();
-    virtual void DoMakeDefaultMovementParameters();
-    virtual void DoGetDefaultMovementParameters();
-    virtual void DoGetFlightAngleGain();
-    virtual void DoGetCharacterState();
-    virtual void DoGetUseVelocityObstacles();
-    virtual void DoGetCollisionFilter();
-    virtual void DoCanRotate();
-    virtual void DoUpdatePathingRequest();
-    virtual void DoGetFaceTargetSource();
-    virtual void DoGetFaceTargetAllowRoll();
-    virtual void DoShouldDecelerateToStop();
-    virtual void DoGetMaxAngles();
-    virtual void DoGetLookingLocation();
-    virtual bool DoGetSprinting();               // f8 whether the actor is sprinting
-};
 
 class Actor;
 
@@ -1909,12 +1874,6 @@ bool Cmd_GetActorAggroRadiusViolated_Eval(ConditionCheckParams& arData, void* ap
 
 // @f4 0x1404d0a90  shared/tesforms/gameplay/TESConditionFunctions.cpp:6677
 namespace ns_Script_IsCarryableConditionFunction {
-// stand-in: TESForm (only the form type is used here)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;                 // 1a
-};
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -2672,10 +2631,7 @@ bool Script_GetPathingTargetSpeedAngleConditionFunction(PathingForm** arData, si
 			value = 0.0f;
 			goto store;
 		}
-		if (value > 360.0f)
-			value = fmodf(value, 360.0f);
-		else if (value < 0.0f)
-			value = fmodf(value, 360.0f) + 360.0f;
+		BSWrap(value, 0.0f, 360.0f);
 	store:
 		*afReturnValue = value;
 		if (Script_m_bSystemOutput)
@@ -2820,10 +2776,7 @@ bool GetPathingCurrentSpeedAngle_Condition(ConditionCheckParams *arData,
           degrees = 0.0f;
           break;
         }
-        if (degrees > 360.0f)
-          degrees = fmodf(degrees, 360.0f);
-        else if (degrees < 0.0f)
-          degrees = fmodf(degrees, 360.0f) + 360.0f;
+        BSWrap(degrees, 0.0f, 360.0f);
         afReturnValue = degrees;
         if (Script_m_bSystemOutput)
           ConsoleLog_PrintLine(BSTSingletonSDMBase_pinstanceS_ConsoleLog,
@@ -2884,10 +2837,7 @@ bool Cmd_GetLastBumpDirection_Eval(ConditionCheckParams& arData, void* apParam1,
         if (pactor) {
             if (pactor->m_currentProcess) {
                 float freturnValue = pactor->m_currentProcess->GetLastBumpDirection() * RAD_TO_DEG_TESConditionFunctions;
-                if (freturnValue > 360.0f)
-                    freturnValue = fmodf(freturnValue, 360.0f);
-                else if (freturnValue < 0)
-                    freturnValue = fmodf(freturnValue, 360.0f) + 360.0f;
+                BSWrap(freturnValue, 0, 360.0f);
                 afReturnValue = freturnValue;
                 if (Script_m_bSystemOutput)
                     BSTSingletonSDMBase_pinstanceS_ConsoleLog->ConsoleLog_PrintLine("GetLastBumpDirection >> %0.2f", freturnValue);

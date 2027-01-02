@@ -2,32 +2,9 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <new>
+#include "NewOverloads.h"
 
 // @f4 0x140d1d310  game/misc/BGSMoviePlayer.cpp:31
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The memory context this thread files its allocations under.  src: PC_PDB_2019 (enum name)
 enum MEM_CONTEXT
@@ -157,7 +134,7 @@ extern BGSMoviePlayer* pMoviePlayer;
 void BGSMoviePlayer::Create()
 {
     AutoMemContext memContext(MC_MOVIE_PLAYER, false, 0, 0);
-    pMoviePlayer = new (MemoryManager::Instance().Allocate(sizeof(BGSMoviePlayer), 0, false)) BGSMoviePlayer();
+    pMoviePlayer = new BGSMoviePlayer();
 }
 
 // @f4 0x142a9e930  game/misc/BGSMoviePlayer.cpp:28

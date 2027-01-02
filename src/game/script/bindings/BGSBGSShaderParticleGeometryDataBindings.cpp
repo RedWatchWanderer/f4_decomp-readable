@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "BSScript_IVirtualMachine.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413b72c0  game/script/bindings/BGSBGSShaderParticleGeometryDataBindings.cpp:26
 // Same code as 0x1413f1340 (matched). Original: GameScript::(anonymous namespace)::mem_ShaderParticleGeometry_Apply
@@ -93,10 +94,6 @@ NativeFunction* BSScript_NativeFunction1_BGSShaderParticleGeometryData_void_floa
 }   // namespace ns_BSScript_NativeFunction1_BGSShaderParticleGeometryData_void_float_ctor
 
 // @f4 0x1413b75a0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSShaderParticleGeometryData(void* apArg1, int apArg2)
@@ -104,11 +101,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSShaderParticleGeometryDat
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

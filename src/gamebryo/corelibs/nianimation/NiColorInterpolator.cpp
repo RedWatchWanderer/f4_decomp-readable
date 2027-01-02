@@ -35,6 +35,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/NiStream.h"
 #include "types/NiColorKey.h"
+#include "types/NiColorInterpolator.h"
 
 // @f4 0x141c1ed20  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:230
 namespace ns_NiColorInterpolator_CopyMembers {
@@ -362,17 +363,18 @@ void NiKeyBasedInterpolator_ctor();
 uint64_t * NiColorInterpolator_ctor_NiColorData(uint64_t *self,int64_t pkColorData)
 
 {
+  fields::NiColorInterpolator* pThis = reinterpret_cast<fields::NiColorInterpolator*>(self);
   NiKeyBasedInterpolator_ctor();
   *self = (uint64_t)NiColorInterpolator_vftable;
-  *(uint32_t *)(self + 3) = NiInterpolator_INVALID_COLORA;
+  reinterpret_cast<uint32_t&>(pThis->m_kColorValue_r) = NiInterpolator_INVALID_COLORA;
   *(uint32_t *)&((fields::NiColorInterpolator *)self)->m_kColorValue_g = NiInterpolator_INVALID_COLORA_g;
-  *(uint32_t *)(self + 4) = NiInterpolator_INVALID_COLORA_b;
+  reinterpret_cast<uint32_t&>(pThis->m_kColorValue_b) = NiInterpolator_INVALID_COLORA_b;
   *(uint32_t *)&((fields::NiColorInterpolator *)self)->m_kColorValue_a = NiInterpolator_INVALID_COLORA_a;
   self[5] = pkColorData;
   if (pkColorData != 0) {
         _InterlockedIncrement((long *)((int *)(pkColorData + 8)));
   }
-  *(uint32_t *)(self + 6) = 0;
+  pThis->m_uiLastIdx = 0;
   return self;
 }
 
@@ -433,23 +435,18 @@ public:
 
 void NiColorInterpolator_SetPoseValue(uint64_t self, uint64_t kPoseValue)
 {
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (value131 != 0) {
+    const uint64_t oldColorData = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (oldColorData != 0) {
         *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
-        const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
+        const uint32_t atomicValue331 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldColorData)->value));
         if (atomicValue331 == 0) {
-            const uint64_t value391 = *reinterpret_cast<const uint64_t*>(value131);
-            reinterpret_cast<DispatchInterface141c1f260_2a*>(value131)->DeleteThis();
+            reinterpret_cast<DispatchInterface141c1f260_2a*>(oldColorData)->DeleteThis();
         }
     }
-    const uint32_t value451 = *reinterpret_cast<const uint32_t*>(kPoseValue);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value451;
-    const uint32_t value501 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = value501;
-    const uint32_t value561 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value561;
-    const uint32_t value621 = *reinterpret_cast<const uint32_t*>(kPoseValue + 0xc);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value621;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(kPoseValue);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(kPoseValue + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x24) = *reinterpret_cast<const uint32_t*>(kPoseValue + 0xc);
 }
 
 // @f4 0x141c1f2c0  gamebryo/corelibs/nianimation/NiColorInterpolator.cpp:41
@@ -688,39 +685,8 @@ void NiColorInterpolator_dtor(NiColorInterpolator* self)
 }   // namespace ns_NiColorInterpolator_dtor
 
 // @f4 0x141c1f630  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiColorData>& NiPointer<NiColorData>::operator=(NiColorData*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiColorData_operator_assign_NiColorInterpolator(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141c1f680
 namespace ns_NiColorInterpolator_scalar_deleting_dtor {

@@ -46,6 +46,8 @@
 #include "types/IUIMessageData.h"
 #include "BSReadWriteLock.h"
 #include "enums/BSContainer.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140af9a80  game/interface/menus/BarterMenu.cpp:234
 namespace ns_BarterMenuTentativeInventoryUIInterface_RemoveEntry {
@@ -461,25 +463,7 @@ const BSFixedString& QBarterMenu();
 
 extern UI* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned etMemContextS;
-
-class MemoryManager {
-public:
-    void* Allocate(size_t size, unsigned alignment, bool aligned);
-    void Deallocate(void* storage, bool aligned);
-
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-protected:
-    static void UpdateInitState(char* storage, unsigned* state);
-};
 
 class AutoMemContext {
 public:
@@ -522,7 +506,7 @@ public:
 
     static void operator delete(void* storage)
     {
-        MemoryManager::GetSingleton().Deallocate(storage, false);
+        MemoryManager::Instance().Deallocate(storage, false);
     }
 
 protected:
@@ -537,10 +521,6 @@ class IUIMessageData : public UIMessage {};
 
 class OpenBarterMenuMessage : public IUIMessageData {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
-    }
 
     explicit OpenBarterMenuMessage(Actor& vendor) : vendorHandle(vendor.GetActorHandle()) {}
 
@@ -739,15 +719,7 @@ class Movie;
 // A call from a movie into game code.  src: PC_PDB_2019 (class name and layout)
 class FunctionHandler {
 public:
-    struct Params {
-        Value* pRetVal;
-        Movie* pMovie;
-        Value* pThis;
-        Value* pArgsWithThisRef;
-        Value* pArgs;
-        unsigned int ArgCount;
-        void* pUserData;
-    };
+    struct Params;
 };
 
 }  // namespace GFx
@@ -1137,31 +1109,6 @@ UI_MESSAGE_RESULTS BarterMenu::ProcessMessage(UIMessage& arMessage)
 
 // @f4 0x140afb270  game/interface/menus/BarterMenu.cpp:967
 namespace ns_BarterMenu_ConfirmInvestment {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 namespace Scaleform {
 namespace GFx {
 // A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
@@ -1277,8 +1224,6 @@ namespace nsBarterMenu {
     // Invests the caps if the player confirms.  src: PC_PDB_2019 (class name); layout src: reasoned
     class ConfirmInvestmentCallback : public IMessageBoxCallback {
     public:
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-        static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
         ConfirmInvestmentCallback(BarterMenu* menu, unsigned int caps) : pBarterMenu(menu), uiCaps(caps) {}
         virtual ~ConfirmInvestmentCallback();
         BarterMenu* pBarterMenu;   // +10
@@ -2060,8 +2005,7 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T>& handle, NiPointer<T>& object);
 };
 
-class PlayerCharacter : public Actor {
-};
+class PlayerCharacter;
 // The player.  src: reasoned
 extern PlayerCharacter* pPlayer;
 

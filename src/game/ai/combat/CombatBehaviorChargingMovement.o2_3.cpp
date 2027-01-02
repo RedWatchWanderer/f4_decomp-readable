@@ -2059,12 +2059,12 @@ void CombatSharedPathT_CombatCoveredPath_Update(uint64_t self)
             CombatSharedPathT_CombatCoveredPath_UpdatePath(self);
         } else {
             if (((value301 + 0xfffffff9u) & 0xfffffffdu) != 0) {
-                const uint64_t value641 = *reinterpret_cast<const uint64_t*>(self + 0x98);
-                if (value641 != 0) {
+                const uint64_t movementRequest = *reinterpret_cast<const uint64_t*>(self + 0x98);
+                if (movementRequest != 0) {
                     CombatSharedPathT_CombatCoveredPath_UpdatePartner(self);
                 } else {
-                    const uint64_t value841 = *reinterpret_cast<const uint64_t*>(self + 0x78);
-                    if (value841 != 0) {
+                    const uint64_t path = *reinterpret_cast<const uint64_t*>(self + 0x78);
+                    if (path != 0) {
                         CombatSharedPathT_CombatCoveredPath_UpdatePartnerSearch(self);
                     } else {
                         CombatPath_SetState(self, CombatPath::FAILED);

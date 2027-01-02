@@ -2,7 +2,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <math.h>
 #include <string.h>
@@ -13,21 +13,18 @@
 #include "NiAVObject.h"
 #include "types/BSPortalGraph.h"
 #include "BSFixedString.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1427d4f90  bsshader/BSShaderManager.cpp:383
 namespace ns_BSShaderManager_Initialize {
 // Renderer start-up: loads the shader package, builds the shader sets, fills the
 // shader callback tables and makes the eye cube map and the gore test texture set.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int etMemContextS;
-void MemoryManager_UpdateInitState(MemoryManager*, int*);
 
 static inline void* HeapAllocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct NiRefObject {
@@ -341,7 +338,7 @@ void BSShaderManager::Initialize()
     BSLight_InitSDM();
     BSShadowLight_fFadeDistance = fShadowDistance_uValue_str;
     BSShadowLight_fFadeDistanceSquared = powf(fShadowDistance_uValue_str, 2.0f);
-    BSShadowLight_fDirShadowDistance = fDirShadowDistance_uValue_str > 1000.0f ? fDirShadowDistance_uValue_str : 1000.0f;
+    BSShadowLight_fDirShadowDistance = BSMAX(fDirShadowDistance_uValue_str, 1000.0f);
     BSShadowLight_fDepthBiasScale = 1.0f;
     BSShadowLight_fSecondSplitBiasScale = 1.0f;
     BSShadowLight_fSunShadowBlend = !(fBlendSplitDirShadow_uValue_str >= 0.0f) ? 0.0f : fBlendSplitDirShadow_uValue_str;

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <vector>
 #include "BSTArray.h"
@@ -46,7 +47,7 @@ public:
     {
         if (_Myres >= 16) {
             E* pData = _Bx.pPtr;
-            MemoryManager::Instance().Deallocate(pData, false);
+            operator delete(pData);
         }
     }
     basic_string& assign(const E* apText, uint64_t auiCount);
@@ -80,13 +81,7 @@ namespace TRI {
 class TriData;
 
 struct DBTraits {
-    struct ArgsType {
-        BSFixedString WrinkleMapPath;
-        uint32_t uiBaseVertexCount;
-        bool bHair;
-        bool bOverrideBaseVertexCount;
-        bool bHasWrinkleData;
-    };
+    struct ArgsType;
 
     static void Create(BSTSmartPointer<BSResource::Stream>& arspStream, const char* apNameText, const ArgsType& arArgs,
                        BSTSmartPointer<TriData>& arspTriData);
@@ -124,15 +119,11 @@ FR2MatrixVTC_float::FR2MatrixVTC_float() : state(0) {
 
 // @f4 0x140670900
 namespace ns_FanFgFileDataS_dtor {
-class MemoryManager;extern MemoryManager MemoryManager_Instance_cbuffer;extern unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager{protected:
- static void UpdateInitState(char*,unsigned int*);
-public:void Deallocate(void*,bool);static MemoryManager& GetSingleton(){if(MemoryManager_Instance_uiinitFence!=2)UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer;}
-};
+
 struct FanFgResidualS;
 namespace std{
 struct _Container_base0{__declspec(dllimport)void _Orphan_all();};
-template<class T>class allocator{public:void deallocate(T* p,size_t){MemoryManager::GetSingleton().Deallocate(p,false);}};
+template<class T>class allocator{public:void deallocate(T* p,size_t){MemoryManager::Instance().Deallocate(p,false);}};
 template<class T,class A=allocator<T> >class vector:public _Container_base0{
 public:T* _Myfirst;T* _Mylast;T* _Myend;
 protected:void _Tidy(){if(_Myfirst){_Orphan_all();A alloc;alloc.deallocate(_Myfirst,_Myend-_Myfirst);_Myfirst=0;_Mylast=0;_Myend=0;}}
@@ -1169,10 +1160,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -1320,10 +1308,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -1782,10 +1767,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -1933,10 +1915,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;

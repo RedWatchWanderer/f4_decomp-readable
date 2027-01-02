@@ -16,6 +16,7 @@
 #include "types/TESDescription.h"
 #include "types/TESTexture.h"
 #include "enums/BSContainer.h"
+#include "NewOverloads.h"
 
 // @f4 0x1405a30e0  shared/tesforms/character/TESClass.cpp:72
 namespace ns_TESClass_ctor {
@@ -869,10 +870,6 @@ namespace ns_ConcreteFormFactory_TESClass_13_scalar_deleting_dtor {
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_TESClass_13_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteFormFactoryOfTESClass; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteFormFactoryOfTESClass(void* object, uint32_t flags) {
@@ -880,10 +877,7 @@ void* DeleteConcreteFormFactoryOfTESClass(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(13);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -894,10 +888,6 @@ namespace ns_ConcreteObjectFormFactory_TESClass_13_49_5_scalar_deleting_dtor {
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_TESClass_13_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteObjectFormFactoryOfTESClass; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteObjectFormFactoryOfTESClass(void* object, uint32_t flags) {
@@ -905,10 +895,7 @@ void* DeleteConcreteObjectFormFactoryOfTESClass(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(13);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -916,21 +903,13 @@ void* DeleteConcreteObjectFormFactoryOfTESClass(void* object, uint32_t flags) {
 
 // @f4 0x1405a3b00
 namespace ns_TESClass_scalar_deleting_dtor {
-struct MemoryManager;
 struct GameObject;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void TESClass_dtor(GameObject* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 inline void FreeObject(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    operator delete(memory);
 }
 
 GameObject* TESClass_scalar_deleting_dtor(GameObject* object, uint32_t flags)
@@ -943,19 +922,12 @@ GameObject* TESClass_scalar_deleting_dtor(GameObject* object, uint32_t flags)
 }   // namespace ns_TESClass_scalar_deleting_dtor
 
 // @f4 0x1405a3b60  shared/formcomponents/TESForm.h:210
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 void TESClass_ctor(void*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void ConcreteFormFactory_TESClass_13_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 112, 0, 0);
+    void* result = operator new(112);
     if (result != 0) {
         TESClass_ctor(result);
     }

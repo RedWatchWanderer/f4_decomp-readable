@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
@@ -18,6 +18,12 @@
 
 // @f4 0x140f3be10  game/ai/movement/MovementPlannerAgentDirectControl.cpp:43
 namespace ns_MovementPlannerAgentDirectControl_dtor {
+struct MovementPlannerAgentDirectControl
+{
+    char pad0[0x28];
+    uint64_t pRegisterInterface; // +0x28
+};
+
 uint64_t IMovementInterface_dtor(uint64_t);
 uint64_t MovementPlannerAgent_dtor(uint64_t);
 class IMovementControllerRegisterInterface {
@@ -40,14 +46,13 @@ uint64_t MovementPlannerAgentDirectControl_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(MovementPlannerAgentDirectControl_vftable_MovementAgent);
     *reinterpret_cast<uint64_t*>(self + 0x18) = reinterpret_cast<uintptr_t>(MovementPlannerAgentDirectControl_vftable_IMovementPlannerAgent);
     *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(MovementPlannerAgentDirectControl_vftable);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (value4 == 0) {
+    const uint64_t oldRegisterInterface =reinterpret_cast<MovementPlannerAgentDirectControl*>(self)->pRegisterInterface;
+    if (oldRegisterInterface == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(IMovementQueryState_vftable);
         const uint64_t callResult1 = IMovementInterface_dtor(self + 0x20);
         return MovementPlannerAgent_dtor(self);
     }
-    const uint64_t callResult1 = reinterpret_cast<IMovementControllerRegisterInterface*>(value4)->UnregisterInterface(reinterpret_cast<uintptr_t>(IMovementQueryState_TypeString));
-    *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
+    const uint64_t callResult1 = reinterpret_cast<IMovementControllerRegisterInterface*>(oldRegisterInterface)->UnregisterInterface(reinterpret_cast<uintptr_t>(IMovementQueryState_TypeString));reinterpret_cast<MovementPlannerAgentDirectControl*>(self)->pRegisterInterface = 0;
     *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(IMovementQueryState_vftable);
     IMovementInterface_dtor(self + 0x20);
     return MovementPlannerAgent_dtor(self);
@@ -630,11 +635,6 @@ CreatorObject* AutoRegisterMovementAgentCreator_MovementPlannerAgentDirectContro
 
 // @f4 0x140f3c740
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementPlannerAgentDirectControl {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSFixedString;
 
 class MovementAgent;
@@ -685,10 +685,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementPlannerAgentDirectCon
 {
     object->AutoRegisterCreator<MovementPlannerAgentDirectControl, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -696,11 +693,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementPlannerAgentDirectCon
 
 // @f4 0x140f3c790
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementPlannerAgentDirectControl {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSFixedString;
 
 class MovementAgent;
@@ -742,10 +734,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementPla
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MovementPlannerAgentDirectControl, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -753,11 +742,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementPla
 
 // @f4 0x140f3c7e0
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementPlannerAgentDirectControl {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSFixedString;
 
 class MovementAgent;
@@ -817,10 +801,7 @@ void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementPlannerA
 {
     object->AutoRegisterMovementAgentCreator<MovementPlannerAgentDirectControl>::~AutoRegisterMovementAgentCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -828,11 +809,6 @@ void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementPlannerA
 
 // @f4 0x140f3c830
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementPlannerAgentDirectControl {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementAgent;
 
 class MovementPlannerAgentDirectControl;
@@ -861,10 +837,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementPlannerAgentDirectContr
 {
     object->BSTDerivedCreator<MovementPlannerAgentDirectControl, MovementAgent>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -872,13 +845,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementPlannerAgentDirectContr
 
 // @f4 0x140f3c880
 namespace ns_IMovementQueryState_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -895,9 +861,7 @@ void* IMovementQueryState::IMovementQueryState_scalar_deleting_dtor(unsigned int
 {
 	this->IMovementQueryState::~IMovementQueryState();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -905,11 +869,6 @@ void* IMovementQueryState::IMovementQueryState_scalar_deleting_dtor(unsigned int
 
 // @f4 0x140f3c8e0
 namespace ns_MovementPlannerAgentDirectControl_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementPlannerAgentDirectControl;
 
 void MovementPlannerAgentDirectControl_dtor(MovementPlannerAgentDirectControl* object);  // MovementPlannerAgentDirectControl's destructor
@@ -920,24 +879,16 @@ void* ScalarDeletingDestructor(MovementPlannerAgentDirectControl* object, unsign
 {
     MovementPlannerAgentDirectControl_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
 }   // namespace ns_MovementPlannerAgentDirectControl_scalar_deleting_dtor
 
 // @f4 0x140f3c940  bssystem/bstcreatefactory.h:110
-class MemoryManager;
 class MovementPlannerAgentDirectControl;
 class MovementAgent;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern MovementPlannerAgentDirectControl* MovementPlannerAgentDirectControl_ctor(void* storage);
 
 template <class Derived, class Base>
@@ -954,12 +905,9 @@ public:
 MovementPlannerAgentDirectControl* BSTDerivedCreator<MovementPlannerAgentDirectControl, MovementAgent>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x80;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return MovementPlannerAgentDirectControl_ctor(storage);
     }
@@ -992,8 +940,7 @@ void MovementVector::SetEulerAnglesAndSpeed(const NiPoint3& arEulerAngles, float
 {
 	EulerAngles_x = arEulerAngles.x;
 	EulerAngles_y = arEulerAngles.y;
-	unsigned int v0 = arEulerAngles.z;
-	EulerAngles_z = v0;
+	EulerAngles_z = arEulerAngles.z;
 	fSpeed = afSpeed;
 }
 }   // namespace ns_MovementVector_SetEulerAnglesAndSpeed

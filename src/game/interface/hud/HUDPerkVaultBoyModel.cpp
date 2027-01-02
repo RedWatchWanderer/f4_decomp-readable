@@ -31,6 +31,7 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "BSTObjectArena.h"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class Event> class BSTValueRequestEvent;
@@ -2210,18 +2211,18 @@ void DestroyPagedQueue(BSTObjectArena_HUDPerkVaultBoyData_BSTObjectArenaHeapAllo
 
 // @f4 0x140a7d720
 namespace ns_BSTValueEvent_HUDPerkVaultBoyData_dtor {
-class NiAVObject {
+class BSTValueEvent {
 public:
     uint8_t pad0[0x18];
     uint8_t unk18;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTValueEvent_HUDPerkVaultBoyData_dtor(NiAVObject* apArg1)
+void BSTValueEvent_HUDPerkVaultBoyData_dtor(BSTValueEvent* apArg1)
 {
     if (apArg1->unk18 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk18 = 0;
     }
 }
@@ -2418,18 +2419,18 @@ void BSTGlobalEvent_EventSource_ShowingVATSCritAnim_dtor(RegisteredObject* self)
 
 // @f4 0x140a7d9b0
 namespace ns_HUDPerkVaultBoySwfDisplayEvent_dtor {
-class NiAVObject {
+class HUDPerkVaultBoySwfDisplayEvent {
 public:
     uint8_t pad0[0x18];
     uint8_t unk18;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void HUDPerkVaultBoySwfDisplayEvent_dtor(NiAVObject* apArg1)
+void HUDPerkVaultBoySwfDisplayEvent_dtor(HUDPerkVaultBoySwfDisplayEvent* apArg1)
 {
     if (apArg1->unk18 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk18 = 0;
     }
 }
@@ -2437,12 +2438,6 @@ void HUDPerkVaultBoySwfDisplayEvent_dtor(NiAVObject* apArg1)
 
 // @f4 0x140a7db30
 namespace ns_BSTEventSink_HUDPerkVaultBoyData_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 struct HUDPerkVaultBoyData;
 
 // src: RTTI (BSTEventSink<HUDPerkVaultBoyData>, vtable slot 0 is its scalar deleting destructor)
@@ -2460,9 +2455,7 @@ void* BSTEventSink<HUDPerkVaultBoyData>::BSTEventSink_HUDPerkVaultBoyData_scalar
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2471,18 +2464,11 @@ void* BSTEventSink<HUDPerkVaultBoyData>::BSTEventSink_HUDPerkVaultBoyData_scalar
 // @f4 0x140a7db80
 namespace ns_BSTEventSink_scalar_deleting_dtor_HUDPerkVaultBoySwfDisplayEvent {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTEventSink_BSTValueRequestEvent_HUDPerkVaultBoySwfDisplayEvent_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_HUDPerkVaultBoySwfDisplayEvent(void** self, uint32_t flags) {
@@ -2496,12 +2482,6 @@ void* BSTEventSink_scalar_deleting_dtor_HUDPerkVaultBoySwfDisplayEvent(void** se
 
 // @f4 0x140a7dbd0
 namespace ns_BSTEventSink_ShowingDialogueSpeechChallengeAnim_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class ShowingDialogueSpeechChallengeAnim;
 
 // src: RTTI (BSTEventSink<ShowingDialogueSpeechChallengeAnim>, vtable slot 0 is its scalar deleting destructor)
@@ -2519,9 +2499,7 @@ void* BSTEventSink<ShowingDialogueSpeechChallengeAnim>::BSTEventSink_ShowingDial
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2529,13 +2507,6 @@ void* BSTEventSink<ShowingDialogueSpeechChallengeAnim>::BSTEventSink_ShowingDial
 
 // @f4 0x140a7dc20
 namespace ns_BSTEventSink_ShowingPerkVaultBoyState_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (BSTEventSink<ShowingPerkVaultBoyState>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class BSTEventSink
@@ -2551,9 +2522,7 @@ void* BSTEventSink<ShowingPerkVaultBoyState>::BSTEventSink_ShowingPerkVaultBoySt
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2561,12 +2530,6 @@ void* BSTEventSink<ShowingPerkVaultBoyState>::BSTEventSink_ShowingPerkVaultBoySt
 
 // @f4 0x140a7dc70
 namespace ns_BSTEventSink_ShowingVATSCritAnim_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class ShowingVATSCritAnim;
 
 // src: RTTI (BSTEventSink<ShowingVATSCritAnim>, vtable slot 0 is its scalar deleting destructor)
@@ -2584,9 +2547,7 @@ void* BSTEventSink<ShowingVATSCritAnim>::BSTEventSink_ShowingVATSCritAnim_scalar
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -2594,12 +2555,6 @@ void* BSTEventSink<ShowingVATSCritAnim>::BSTEventSink_ShowingVATSCritAnim_scalar
 
 // @f4 0x140a7dcc0
 namespace ns_BSTValueEventSink_scalar_deleting_dtor_ShowingDialogueSpeechChallengeAnim {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
 class BSTEventSink {
@@ -2648,10 +2603,7 @@ BSTValueEventSink<ShowingDialogueSpeechChallengeAnim>* BSTValueEventSink_scalar_
 {
     sink->BSTValueEventSink<ShowingDialogueSpeechChallengeAnim>::~BSTValueEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(sink, false);
+        MemoryManager::Instance().Deallocate(sink, false);
     }
     return sink;
 }
@@ -2659,12 +2611,6 @@ BSTValueEventSink<ShowingDialogueSpeechChallengeAnim>* BSTValueEventSink_scalar_
 
 // @f4 0x140a7dd50
 namespace ns_BSTValueEventSink_ShowingPerkVaultBoyState_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
 class BSTEventSink {
@@ -2707,10 +2653,7 @@ BSTValueEventSink<ShowingPerkVaultBoyState>* BSTValueEventSink_ShowingPerkVaultB
 {
     sink->BSTValueEventSink<ShowingPerkVaultBoyState>::~BSTValueEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(sink, false);
+        MemoryManager::Instance().Deallocate(sink, false);
     }
     return sink;
 }
@@ -2718,12 +2661,6 @@ BSTValueEventSink<ShowingPerkVaultBoyState>* BSTValueEventSink_ShowingPerkVaultB
 
 // @f4 0x140a7dde0
 namespace ns_BSTValueEventSink_ShowingVATSCritAnim_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
 class BSTEventSink {
@@ -2772,10 +2709,7 @@ BSTValueEventSink<ShowingVATSCritAnim>* BSTValueEventSink_ShowingVATSCritAnim_sc
 {
     sink->BSTValueEventSink<ShowingVATSCritAnim>::~BSTValueEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(sink, false);
+        MemoryManager::Instance().Deallocate(sink, false);
     }
     return sink;
 }
@@ -2786,10 +2720,6 @@ namespace ns_BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_scalar_deleting_dtor
 extern void* BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_HUDPerkVaultBoyData_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfHUDPerkVaultBoyData; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfHUDPerkVaultBoyData(void* object, uint32_t flags) {
@@ -2797,10 +2727,7 @@ void* DeleteEventSourceOfHUDPerkVaultBoyData(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2811,10 +2738,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEven
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_dtor_ShowingDialogueSpeechChallengeAnim(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTGlobalEventEventSourceBSTValueRequestEventShowingDialogueSpeechChallengeAnim; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventShowingDialogueSpeechChallengeAnim(void* object, uint32_t flags) {
@@ -2822,10 +2745,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventShowingDialogueSpeechCh
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2836,10 +2756,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ShowingVATSCritAnim
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_ShowingVATSCritAnim_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTGlobalEventEventSourceBSTValueRequestEventShowingVATSCritAnim; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventShowingVATSCritAnim(void* object, uint32_t flags) {
@@ -2847,10 +2763,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventShowingVATSCritAnim(voi
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2861,10 +2774,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ShowingDialogueSpee
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_ShowingDialogueSpeechChallengeAnim_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfShowingDialogueSpeechChallengeAnim; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfShowingDialogueSpeechChallengeAnim(void* object, uint32_t flags) {
@@ -2872,10 +2781,7 @@ void* DeleteEventSourceOfShowingDialogueSpeechChallengeAnim(void* object, uint32
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -2885,12 +2791,6 @@ void* DeleteEventSourceOfShowingDialogueSpeechChallengeAnim(void* object, uint32
 namespace ns_BSTGlobalEvent_EventSource_ShowingVATSCritAnim_scalar_deleting_dtor {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim;
@@ -2914,33 +2814,21 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_ShowingVATSCritAn
     BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ShowingVATSCritAnim_scalar_deleting_dtor
 
 // @f4 0x140a7e150
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDPerkVaultBoyModel_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDPerkVaultBoyModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDPerkVaultBoyModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -4507,7 +4395,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<HUDPerkVaultBoyData >* BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -4515,10 +4402,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDPerkVaultBoyData >::ProcessE
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData) {
-        BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_HUDPerkVaultBoyData = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<HUDPerkVaultBoyData>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDPerkVaultBoyData_ProcessEvent
@@ -4569,7 +4453,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -4577,10 +4460,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingDia
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingDialogueSpeechChallengeAnim> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_BSTValueRequestEvent_ShowingDialogueSpeechChallengeAnim
@@ -4631,7 +4511,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVATSCritAnim > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -4639,10 +4518,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVAT
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingVATSCritAnim = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingVATSCritAnim> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ShowingVATSCritAnim
@@ -4691,7 +4567,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeAnim >* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -4699,10 +4574,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeA
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingDialogueSpeechChallengeAnim = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<ShowingDialogueSpeechChallengeAnim>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ShowingDialogueSpeechChallengeAnim
@@ -4751,7 +4623,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ShowingVATSCritAnim >* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -4759,10 +4630,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ShowingVATSCritAnim >::ProcessE
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingVATSCritAnim = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<ShowingVATSCritAnim>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ShowingVATSCritAnim_ProcessEvent

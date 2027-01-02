@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <new>
@@ -76,9 +76,6 @@ extern void BSTArrayBase_ctor(BSTArrayBase*) throw();
 
 class BSActorPathingMessageQueue {
 public:
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
     void IncRef() { _InterlockedIncrement(&uiRefCount); }
     void DecRef() {
         if (_InterlockedDecrement(&uiRefCount) == 0)
@@ -290,10 +287,6 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 
 // @f4 0x14000df10  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSActorPathingMessage {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char * apInstanceBuffer, unsigned int * apuiInitFence);
-
 class BSPathingSolution;
 extern void BSPathingSolution_dtor(BSPathingSolution*);
 class BSPathingSolution {
@@ -302,9 +295,7 @@ public:
     void DecRef() {
         if (_InterlockedDecrement(&uiRefCount) == 0) {
             BSPathingSolution_dtor(this);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(this, false);
+            operator delete(this);
         }
     }
 };

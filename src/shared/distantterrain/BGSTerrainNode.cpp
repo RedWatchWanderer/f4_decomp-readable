@@ -12,6 +12,7 @@
 #include "fields/BGSTerrainNode.h"
 #include "enums/BSResource.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1407c5010  shared/distantterrain/BGSTerrainNode.cpp:134
 namespace ns_BGSTerrainNode_dtor {
@@ -357,8 +358,7 @@ public:
 void BGSTerrainNode::UpdateFade()
 {
     float fStep = BSShaderManager_St_fTimerValues_1 / fFadeSeconds_uValue_str;
-    if (fStep >= 0.1f)
-        fStep = 0.1f;
+    fStep = BSMIN(fStep, 0.1f);
 
     if (GetState(NS_FADING_IN))
     {
@@ -522,19 +522,7 @@ namespace BSResource {
 
 // src: PC_PDB_2019 (class and member names)
 class TESWorldSpace;
-class BGSTerrainManager {
-public:
-    bool bMapMode;
-    TESWorldSpace* pWorld;
-    void* pRootNode;
-    short sMinCellX;
-    short sMinCellY;
-    unsigned int iMaxLevel;
-    unsigned int iMinLevel;
-    unsigned int iRootLevel;
-    unsigned int iSegmentedBlockLevel;
-    unsigned int iTreeLevel;
-};
+class BGSTerrainManager;
 
 // src: PC_PDB_2019 (class and member names)
 class BGSTerrainNode {
@@ -748,13 +736,13 @@ float BGSTerrainNode_DistToSquareSq(NiPoint2 const& aCenter, float afWidth, NiPo
     corner.x -= halfWidth;
     corner.y -= halfWidth;
 
-    float dx = 0.0f;
+    float distx = 0.0f;
     if (aPt.x > corner.x) {
         corner.x += afWidth;
         if (aPt.x > corner.x)
-            dx = aPt.x - corner.x;
+            distx = aPt.x - corner.x;
     } else {
-        dx = corner.x - aPt.x;
+        distx = corner.x - aPt.x;
     }
 
     float disty = 0.0f;
@@ -766,7 +754,7 @@ float BGSTerrainNode_DistToSquareSq(NiPoint2 const& aCenter, float afWidth, NiPo
         disty = corner.y - aPt.y;
     }
 
-    return disty * disty + dx * dx;
+    return disty * disty + distx * distx;
 }
 
 // @f4 0x1407c6900  shared/distantterrain/BGSTerrainNode.cpp:1507
@@ -1063,29 +1051,6 @@ namespace BSResource {
         void* Data;
     };
 }
-
-// src: PC_PDB_2019 (class name)
-class BGSTerrainChunk {
-public:
-    void Attach();
-    void Hide();
-    void Show();
-
-    uint8_t pNode[0x21];
-    bool bAttached;
-};
-
-
-// src: PC_PDB_2019 (class name)
-class BGSDistantObjectBlock {
-public:
-    void Attach();
-
-    void* pNode;
-    NiAVObject* spNode;
-    uint8_t unk10[0x29 - 0x10];
-    bool bAttached;
-};
 
 class BGSTerrainNode;
 
@@ -1468,23 +1433,23 @@ extern "C" uint32_t BGSTerrainNode_Settings_uGridsToLoad;
 // them and copying the remaining settings.
 void BGSTerrainNode_RefreshSettings()
 {
-    float a = fBlockLevel0Distance_uValue_str;
-    float b = fBlockLevel1Distance_uValue_str;
-    float c = fBlockLevel2Distance_uValue_str;
+    float level0Distance = fBlockLevel0Distance_uValue_str;
+    float level1Distance = fBlockLevel1Distance_uValue_str;
+    float level2Distance = fBlockLevel2Distance_uValue_str;
 
     BGSTerrainNode_Settings_uLockedTerrainLOD = uLockedTerrainLOD_uValue_str;
     BGSTerrainNode_Settings_uLockedObjectMapLOD = uLockedObjectMapLOD_uValue_str;
 
-    BGSTerrainNode_Settings = a * a;
-    BGSTerrainNode_Settings_fBlockLevel1DistanceSq = b * b;
+    BGSTerrainNode_Settings = level0Distance * level0Distance;
+    BGSTerrainNode_Settings_fBlockLevel1DistanceSq = level1Distance * level1Distance;
     BGSTerrainNode_Settings_uGridsToLoad = uGridsToLoad_uValue_str;
-    BGSTerrainNode_Settings_fBlockLevel2DistanceSq = c * c;
+    BGSTerrainNode_Settings_fBlockLevel2DistanceSq = level2Distance * level2Distance;
 
-    float d = fBlockMaximumDistance_uValue_str;
-    BGSTerrainNode_Settings_fBlockMaximumDistanceSq = d * d;
+    float blockMaximumDistance = fBlockMaximumDistance_uValue_str;
+    BGSTerrainNode_Settings_fBlockMaximumDistanceSq = blockMaximumDistance * blockMaximumDistance;
 
-    float e = fTreeLoadDistance_uValue_str;
-    BGSTerrainNode_Settings_fTreeLoadDistanceSq = e * e;
+    float treeLoadDistance = fTreeLoadDistance_uValue_str;
+    BGSTerrainNode_Settings_fTreeLoadDistanceSq = treeLoadDistance * treeLoadDistance;
 
     BGSTerrainNode_Settings_fSplitDistanceMult = fSplitDistanceMult_uValue_str;
 }
@@ -1599,10 +1564,7 @@ struct TerrainSettings {  // BGSTerrainNode::TerrainSettings  // src: PDB 1.10.1
     unsigned int uGridsToLoad;
 };
 
-struct TES {
-    char pad0[0xd8];
-    TESWorldSpace* pWorldSpace;  // +0xd8, returned by TES::GetWorldSpace
-};
+class TES;
 
 extern "C" TES* tes_2;
 extern "C" PlayerRegionState* BSTSingletonSDMBase_pinstanceS_PlayerRegionState;  // PlayerRegionState::QInstancePtr::pinstanceS  // src: PDB 1.10.155

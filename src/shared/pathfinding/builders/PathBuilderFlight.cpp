@@ -21,6 +21,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ArrayCount.h"
 #include "shared/EntryManager.h"
 #include "shared/Form.h"
@@ -986,8 +987,6 @@ ScrapRecordArray* BSScrapArray_PathBuilderFlight_ActionInfo_ctor(ScrapRecordArra
 
 // @f4 0x1407a2d20  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_NiPoint3_ctor_uint_PathBuilderFlight {
-class ScrapHeap;
-
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(BSTArrayBase* array);
 // BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
@@ -1024,8 +1023,6 @@ void* BSScrapArray_NiPoint3_ctor_uint(void* apThis, unsigned int auiReserveSize,
 
 // @f4 0x1407a2dc0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator_ctor {
-class ScrapHeap;
-
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(BSTArrayBase* array);
 // BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
@@ -1053,8 +1050,6 @@ PathBuilderFlight_ActionInfoScrapBSTArray* PathBuilderFlight_ActionInfoScrapBSTA
 
 // @f4 0x1407a2e30  bscore/BSTArray.inl:56
 namespace ns_BSTArray_NiPoint3_BSScrapArrayAllocator_ctor_uint_PathBuilderFlight {
-class ScrapHeap;
-
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(BSTArrayBase* array);
 // BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
@@ -1126,7 +1121,6 @@ BSTArray_NiPoint3_BSScrapArrayAllocator* __fastcall BSTArray_NiPoint3_BSScrapArr
 // @f4 0x1407a31c0
 namespace ns_BSScrapArray_PathBuilderFlight_ActionInfo_dtor {
 struct PathBuilderFlight_ActionInfo;  // PathBuilderFlight::ActionInfo
-class ScrapHeap;
 
 // BSTArrayBase::~BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_dtor(BSTArrayBase* array);
@@ -1153,21 +1147,14 @@ class BSTListNode_ActionPathData;
 struct BSScrapList_PathBuilderFlight_ActionPathData { BSTListNode_ActionPathData* pList; };   // the members used here
 
 extern "C" void BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* lock, void* owner);
-extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
 extern "C" void ScrapHeap_Deallocate(void* heap, void* ptr);
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 extern "C" void BSScrapList_PathBuilderFlight_ActionPathData_dtor(BSScrapList_PathBuilderFlight_ActionPathData* self)
 {
     BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear(self);
     void* ptr = self->pList;
     if (ptr != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+        void* heap = MemoryManager::Instance().GetThreadScrapHeap();
         ScrapHeap_Deallocate(heap, ptr);
         self->pList = nullptr;
     }
@@ -1203,21 +1190,14 @@ void BSTArray_PathBuilderFlight_ActionInfo_BSScrapArrayAllocator::BSTArray_PathB
 // @f4 0x1407a3280  bscore/bstlist.inl:138
 namespace ns_BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_dtor {
 extern "C" void BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* lock, void* owner);
-extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
 extern "C" void ScrapHeap_Deallocate(void* heap, void* ptr);
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 extern "C" void BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_dtor(layout::BSTList_ActionPathData* self)
 {
     BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear(self);
     void* ptr = self->pList;
     if (ptr != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+        void* heap = MemoryManager::Instance().GetThreadScrapHeap();
         ScrapHeap_Deallocate(heap, ptr);
         self->pList = nullptr;
     }
@@ -1254,13 +1234,7 @@ void BSPathingAvoidNodeArray::BSPathingAvoidNodeArray_dtor() {
 
 // @f4 0x1407a3430
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFly {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IPathBuilderFactoryBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFly(PolymorphicObject* object, uint32_t flags)
@@ -1269,12 +1243,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFly(Poly
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -1283,13 +1252,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFly(Poly
 
 // @f4 0x1407a3480
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyAction {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IPathBuilderFactoryBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyAction(PolymorphicObject* object, uint32_t flags)
@@ -1298,12 +1261,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyActio
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -1312,13 +1270,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyActio
 
 // @f4 0x1407a34d0
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyHover {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IPathBuilderFactoryBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyHover(PolymorphicObject* object, uint32_t flags)
@@ -1327,12 +1279,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyHover
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -1341,7 +1288,6 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyHover
 
 // @f4 0x1407a3520
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyLand {
-struct MemoryManager;
 struct PathBuilderFactoryVTable;
 
 struct FlyLandPathBuilderFactory
@@ -1352,11 +1298,6 @@ struct FlyLandPathBuilderFactory
 };
 
 extern const PathBuilderFactoryVTable IPathBuilderFactoryBase_vftable;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 FlyLandPathBuilderFactory* FlyLandPathBuilderFactory::AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyLand(uint32_t deletionFlags)
 {
@@ -1364,9 +1305,7 @@ FlyLandPathBuilderFactory* FlyLandPathBuilderFactory::AutoRegisterPathBuilderFac
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1374,13 +1313,7 @@ FlyLandPathBuilderFactory* FlyLandPathBuilderFactory::AutoRegisterPathBuilderFac
 
 // @f4 0x1407a3570
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyOrbit {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IPathBuilderFactoryBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyOrbit(PolymorphicObject* object, uint32_t flags)
@@ -1389,12 +1322,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyOrbit
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -1403,13 +1331,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyOrbit
 
 // @f4 0x1407a35c0
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyTakeOff {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IPathBuilderFactoryBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyTakeOff(PolymorphicObject* object, uint32_t flags)
@@ -1418,12 +1340,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestFlyTakeO
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -1492,11 +1409,7 @@ struct BSTListNode_PathBuilderFlight_ActionPathData
     BSTListNode_PathBuilderFlight_ActionPathData* pPrev;       // 0x08
 };
 
-// An entry of the list.  src: reasoned name
-struct ActionPathData
-{
-    BSTListNode_PathBuilderFlight_ActionPathData m_kNode;        // 0x00
-};
+struct ActionPathData;
 
 // The list head holder.  src: reasoned name
 struct BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator
@@ -1537,23 +1450,11 @@ template unsigned int BSTArray<ns_BSTArray_AddUninitialized_PathBuilderFlight::A
 
 // @f4 0x1407a3870  bscore/bsscraplist.h:51
 namespace ns_BSTListScrapAllocator_PathBuilderFlight_ActionPathData_Allocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
-
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
 void* BSTListScrapAllocator_PathBuilderFlight_ActionPathData_Allocate()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     return ScrapHeap_Allocate(heap, 72, 8);
 }
 }   // namespace ns_BSTListScrapAllocator_PathBuilderFlight_ActionPathData_Allocate
@@ -1626,20 +1527,20 @@ void BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Clear(BSTLis
 
 {
   uint64_t threadScrapHeap;
-  BSTListNode_PathBuilderFlight_ActionPathData* value3;
+  BSTListNode_PathBuilderFlight_ActionPathData* pcurrent;
 
   BSTListNode_PathBuilderFlight_ActionPathData* value1 = self->pList;
   if (value1 != 0) {
-    value3 = value1->pNext;
-    if (value3 != value1) {
+    pcurrent = value1->pNext;
+    if (pcurrent != value1) {
       do {
-        value1 = value3->pNext;
+        value1 = pcurrent->pNext;
         if (MemoryManager_Instance_uiinitFence != 2) {
           MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
         }
         threadScrapHeap = MemoryManager_GetThreadScrapHeap(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer));
-        ScrapHeap_Deallocate(threadScrapHeap,(uint64_t)(value3));
-        value3 = value1;
+        ScrapHeap_Deallocate(threadScrapHeap,(uint64_t)(pcurrent));
+        pcurrent = value1;
       } while (reinterpret_cast<int64_t*>(value1) != (int64_t *)self->pList);
     }
     self->pList->pPrev = self->pList;
@@ -1680,11 +1581,7 @@ void BSPathingSolution::ClearCurrentDetailedPath()
 
 // @f4 0x1407a4050  bscore/bstlist.inl:1057
 namespace ns_BSTList_CreateList_PathBuilderFlight {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
 extern "C" void* ScrapHeap_Allocate(void* self, uint32_t size, uint32_t align);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct Node {
     Node* pNext;
@@ -1693,10 +1590,7 @@ struct Node {
 
 extern "C" bool BSTList_CreateList_PathBuilderFlight(Node** self)
 {
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    void* heap = MemoryManager::Instance().GetThreadScrapHeap();
     Node* node = static_cast<Node*>(ScrapHeap_Allocate(heap, 0x48, 8));
     *self = node;
     if (node != nullptr) {
@@ -1751,10 +1645,6 @@ public:
     BSTListNode<T>* CreateNode(const T& aP0);
 };
 
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(unsigned char*, unsigned int*);
-extern "C" void* MemoryManager_GetThreadScrapHeap(void*);
 extern "C" void* ScrapHeap_Allocate(void*, size_t, size_t);
 
 // Allocates a node in the thread's scrap heap and copies the payload into it.
@@ -1762,9 +1652,7 @@ extern "C" void* ScrapHeap_Allocate(void*, size_t, size_t);
 template <class T, class Alloc>
 BSTListNode<T>* BSTList<T, Alloc>::CreateNode(const T& aP0)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BSTListNode<T>* node = (BSTListNode<T>*)ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer),
+    BSTListNode<T>* node = (BSTListNode<T>*)ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(),
         sizeof(BSTListNode<T>), __alignof(BSTListNode<T>));
     if (node != nullptr)
     {
@@ -1780,44 +1668,25 @@ template class BSTList<PathBuilderFlight::ActionPathData, BSTListScrapAllocator>
 
 // @f4 0x1407a4180  bscore/bsscraplist.h:58
 namespace ns_BSTListScrapAllocator_PathBuilderFlight_ActionPathData_Deallocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
 class ScrapAllocator;
 
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
 void BSTListScrapAllocator_PathBuilderFlight_ActionPathData_Deallocate(ScrapAllocator*, void* apNode)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(heap, apNode);
 }
 }   // namespace ns_BSTListScrapAllocator_PathBuilderFlight_ActionPathData_Deallocate
 
 // @f4 0x1407a41d0  bscore/bstlist.inl:1077
 namespace ns_BSTList_DestroyList_PathBuilderFlight {
-extern "C" void MemoryManager_UpdateInitState(void* lock, void* name);
-extern "C" void* MemoryManager_GetThreadScrapHeap(void* memoryManager);
 extern "C" void ScrapHeap_Deallocate(void* scrapHeap, void* ptr);
-
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
 extern "C" void BSTList_DestroyList_PathBuilderFlight(layout::BSTList_ActionPathData* self)
 {
     void* ptr = self->pList;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* scrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    void* scrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(scrapHeap, ptr);
     self->pList = nullptr;
 }
@@ -1865,8 +1734,6 @@ template bool BSTArray<NiPoint3, BSScrapArrayAllocator>::InitialSetup(unsigned i
 
 // @f4 0x1407a43d0  bscore/bstlist.inl:622
 namespace ns_BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Insert {
-class ScrapHeap;
-
 struct Data {
     uint32_t EntryDir_x;
     uint32_t EntryDir_y;
@@ -1901,11 +1768,7 @@ struct Node {
     uint32_t Data_fEntryDist;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
 bool BSTList_CreateList_PathBuilderFlight(void* source);
-void MemoryManager_UpdateInitState(void* lock, void* state);
 void* ScrapHeap_Allocate(void* heap, uint32_t size, uint32_t alignment);
 
 Node** BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Insert(Node** source, Node** out, Node** aBefore, const Data* aValue)
@@ -1920,10 +1783,7 @@ Node** BSTList_PathBuilderFlight_ActionPathData_BSTListScrapAllocator_Insert(Nod
         *aBefore = *source;
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* heap = MemoryManager_Instance_cbuffer.GetThreadScrapHeap();
+    void* heap = MemoryManager::Instance().GetThreadScrapHeap();
     Node* node = (Node*)ScrapHeap_Allocate(heap, 0x48, 8);
     if (node == 0)
     {

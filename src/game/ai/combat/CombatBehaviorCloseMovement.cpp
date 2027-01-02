@@ -20,6 +20,7 @@
 #include <new>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstdint>
 #include "shared/AStarNode.h"
 #include "shared/BGSSaveGameBuffer.h"
@@ -380,20 +381,13 @@ struct CombatBehaviorContextCloseMovement
     void Enter();
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern float AITimer_fTimer;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 CombatTrackTargetAimController* CombatTrackTargetAimController_ctor(void* memory, TimerSource* source, uint32_t mode, float interval, bool enabled);
 
 void CombatBehaviorContextCloseMovement::Enter()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(CombatTrackTargetAimController), 0, false);
+    void* memory = operator new(sizeof(CombatTrackTargetAimController));
     CombatTrackTargetAimController* task = memory ? CombatTrackTargetAimController_ctor(memory, CombatBehaviorController_pCurrentThread->manager->GetSource(),
                                            CombatAimController::LOW, FLT_MAX, true) : 0;
     Reset(task);
@@ -431,10 +425,6 @@ namespace ns_CombatBehaviorContextCloseMovement_LoadGame {
 
 // src: PC_PDB_2019 (CombatObject)
 class CombatObject : public NiRefObject {
-};
-
-// src: PC_PDB_2019 (CombatPath)
-class CombatPath : public CombatObject {
 };
 
 // src: PC_PDB_2019 (CombatObjectSaveLoadManager)
@@ -915,14 +905,6 @@ struct BSTTuple
     U second;
 };
 
-// The engine's 16-byte aligned point (the shared header's copy lacks the alignment and the vector members).
-class __declspec(align(16)) NiPoint3A : public NiPoint3
-{
-public:
-    NiPoint3A(float afX, float afY, float afZ) { x = afX; y = afY; z = afZ; }
-    explicit NiPoint3A(DirectX::FXMVECTOR aValue) { _mm_store_ps(&x, aValue); }
-    operator DirectX::XMVECTOR() const { return _mm_load_ps(&x); }
-};
 }
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -2235,12 +2217,8 @@ struct CombatBehaviorTree {
 struct TreeBuilder;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const char CombatBehaviorTreeValueNodeT_vftable_CombatBehaviorContextCloseMovement_bool;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void CombatBehaviorTreeNode_ctor(BehaviorValueNode* node);
 InternedString* BSFixedString_ctor_char(InternedString* name, const char* text);
 void BSFixedString_operator_assign_2(InternedString* destination, const InternedString* source);
@@ -2250,10 +2228,8 @@ void CombatBehaviorTree_AddNode(CombatBehaviorTree::TreeBuilder* builder, const 
 
 inline BehaviorValueNode* AllocateValueNode()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     return static_cast<BehaviorValueNode*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BehaviorValueNode), 0, false));
+        operator new(sizeof(BehaviorValueNode)));
 }
 
 inline BehaviorValueNode* ConstructValueNode(BehaviorValueNode* node,
@@ -2356,20 +2332,20 @@ uint64_t CombatStaticBlackboard_ctor_CombatBehaviorContextCloseMovement(uint64_t
 uint64_t CombatBehaviorStack_Allocate_CombatBehaviorContextCloseMovement(layout::CombatBehaviorStack* arg1, uint64_t arg2)
 {
     const uint64_t callResult1 = BSTSingletonImplicit_QInstance_CombatBehaviorContextCloseMovement();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x18);
-    const uint32_t value3 = arg1->uiSize;
-    CombatBehaviorStack_CheckBuffer(arg1, (((((value2 + 3) & 0xfffffffcu) + 16) & 0xfffffffcu) + value3));
-    const uint32_t value5 = arg1->uiSize;
-    arg1->uiSize = (((((value2 + 3) & 0xfffffffcu) + 16) & 0xfffffffcu) + value3);
+    const uint32_t memberSize = *reinterpret_cast<const uint32_t*>(callResult1 + 0x18);
+    const uint32_t size = arg1->uiSize;
+    CombatBehaviorStack_CheckBuffer(arg1, (((((memberSize + 3) & 0xfffffffcu) + 16) & 0xfffffffcu) + size));
+    const uint32_t oldSize = arg1->uiSize;
+    arg1->uiSize = (((((memberSize + 3) & 0xfffffffcu) + 16) & 0xfffffffcu) + size);
     *reinterpret_cast<uint64_t*>(arg2) = reinterpret_cast<uint64_t>(arg1);
-    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = value5;
-    const uint64_t value9 = reinterpret_cast<uint64_t>(arg1->pBuffer);
-    if ((static_cast<uint64_t>(value5) + value9) == 0) {
+    *reinterpret_cast<uint32_t*>(arg2 + 0x8) = oldSize;
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arg1->pBuffer);
+    if ((static_cast<uint64_t>(oldSize) + buffer) == 0) {
         return arg2;
     }
-    CombatStaticBlackboard_ctor_CombatBehaviorContextCloseMovement((static_cast<uint64_t>(value5) + value9));
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value5) + value9)) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value5) + value9) + 0x8) = static_cast<uint64_t>(0);
+    CombatStaticBlackboard_ctor_CombatBehaviorContextCloseMovement((static_cast<uint64_t>(oldSize) + buffer));
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer)) = static_cast<uint64_t>(0);
+    *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldSize) + buffer) + 0x8) = static_cast<uint64_t>(0);
     return arg2;
 }
 }   // namespace ns_CombatBehaviorStack_Allocate_CombatBehaviorContextCloseMovement
@@ -2667,13 +2643,8 @@ void BSTArray_ConditionalRemove_lambda_84e43f44(HandleList &list, const Proximit
 
 // @f4 0x1410fda20  game/ai/combat/CombatBehaviorTree.inl:178
 namespace ns_CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextCloseMovement {
-// Heap that node allocations come from, and its initialisation flag.
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern char CombatBehaviorTreeConditionalNode_vftable_CombatBehaviorContextCloseMovement;
 
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-void* MemoryManager_Allocate(void* heap, uint32_t size, uint32_t alignment, bool clear);
 void CombatBehaviorTreeNode_ctor(void* node);
 
 // Node with a vtable, a 64-bit value and a flag byte, 0x38 bytes.
@@ -2689,9 +2660,7 @@ struct TreeNode {
 
 static inline void* AllocateFromHeap(uint32_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return operator new(size);
 }
 
 // Allocates a node, constructs its base, and stores the flag and a copy of the source value.
@@ -2711,11 +2680,6 @@ TreeNode* CombatBehaviorTree_CreateConditionalNode_CombatBehaviorContextCloseMov
 
 // @f4 0x1410fdab0  game/ai/combat/CombatBehaviorTree.inl:186
 namespace ns_CombatBehaviorTree_CreateContext_CombatBehaviorContextCloseMovement {
-extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
 
 // src: RTTI. Fields are set up by its out-of-line constructor.
@@ -2726,9 +2690,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* block);
 
@@ -2764,11 +2726,6 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeCreateContextNode<CombatBehav
 
 // @f4 0x1410fddf0  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorChildSelector_ConditionalChildSelector {
-extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
 
 // src: RTTI. Fields are set up by its out-of-line constructor.
@@ -2779,9 +2736,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* block);
 
@@ -2823,11 +2778,6 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorChil
 
 // @f4 0x1410fde60  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorCircleDistant {
-extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
 
 // src: RTTI. Fields are set up by its out-of-line constructor.
@@ -2838,9 +2788,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* block);
 
@@ -2878,11 +2826,6 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorCirc
 
 // @f4 0x1410fded0  game/ai/combat/CombatBehaviorTree.inl:100
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorFallbackToRanged {
-extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
 void* CombatBehaviorTreeNode_ctor(void* node) throw();  // CombatBehaviorTreeNode::CombatBehaviorTreeNode()
 
 // src: RTTI. Fields are set up by its out-of-line constructor.
@@ -2893,9 +2836,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* block);
 
@@ -2933,9 +2874,6 @@ template CombatBehaviorTreeNode* CombatBehaviorTreeNodeObject<CombatBehaviorFall
 
 // @f4 0x1410fdf40  game/ai/combat/CombatBehaviorTree.inl:109
 namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorMovementIdle_float {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 // Vtable of CombatBehaviorTreeNodeObject1<CombatBehaviorIdle, float>.
 extern char CombatBehaviorTreeNodeObject1_CombatBehaviorMovementIdle_float_vftable;
 
@@ -2946,19 +2884,12 @@ struct CombatBehaviorTreeNode {
     uint32_t value;
 };
 
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint32_t size, uint32_t alignment, bool aligned);
 void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNode* node);
 
 // Allocates a 0x30-byte node, runs the base initialiser on it, installs the node's vtable and copies a value.
 CombatBehaviorTreeNode* CombatBehaviorTree_CreateObject_CombatBehaviorMovementIdle_float(const uint32_t* arData1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-
-    CombatBehaviorTreeNode* node = static_cast<CombatBehaviorTreeNode*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false));
+    CombatBehaviorTreeNode* node = static_cast<CombatBehaviorTreeNode*>(operator new(0x30));
     if (node != 0)
     {
         CombatBehaviorTreeNode_ctor(node);
@@ -3546,19 +3477,19 @@ CombatBehaviorTreeNodeObject1_CombatBehaviorMovementIdle_float* ConstructCombatB
 
 // @f4 0x1410fe830
 namespace ns_CombatBehaviorTreeNodeObject_ctor_ConditionalChildSelector {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorChildSelector<ConditionalChildSelector> >.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_vftable_ConditionalChildSelector[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_ctor_ConditionalChildSelector();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_ctor_ConditionalChildSelector();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_ctor_ConditionalChildSelector()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorChildSelector<ConditionalChildSelector> > constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_ctor_ConditionalChildSelector()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_vftable_ConditionalChildSelector;
@@ -3568,19 +3499,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_ctor_Cond
 
 // @f4 0x1410fe860
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorCircleDistant_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorCircleDistant>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorCircleDistant_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorCircleDistant_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorCircleDistant_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorCircleDistant_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorCircleDistant> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorCircleDistant_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorCircleDistant_vftable;
@@ -3590,19 +3521,19 @@ CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBeh
 
 // @f4 0x1410fe890
 namespace ns_CombatBehaviorTreeNodeObject_CombatBehaviorFallbackToRanged_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObject<CombatBehaviorFallbackToRanged>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObject_CombatBehaviorFallbackToRanged_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObject {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObject_CombatBehaviorFallbackToRanged_ctor();
+    CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject_CombatBehaviorFallbackToRanged_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObject* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObject_CombatBehaviorFallbackToRanged_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObject<CombatBehaviorFallbackToRanged> constructor.
+CombatBehaviorTreeNodeObject* CombatBehaviorTreeNodeObject::CombatBehaviorTreeNodeObject_CombatBehaviorFallbackToRanged_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObject_CombatBehaviorFallbackToRanged_vftable;
@@ -3651,19 +3582,19 @@ DispatchObject* CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallbackToRanged_
 
 // @f4 0x1410fe950
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of CombatBehaviorTreeNodeObjectBase<CombatBehaviorMovementIdle>.  src: RTTI
 extern const void* const CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_vftable[];
 
-struct CombatInventoryItem {
+struct CombatBehaviorTreeNodeObjectBase {
     const void* const* vftable;
 
-    CombatInventoryItem* CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_ctor();
+    CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_ctor();
 };
 // Base class constructor.
-void CombatBehaviorTreeNode_ctor(CombatInventoryItem* item);
+void CombatBehaviorTreeNode_ctor(CombatBehaviorTreeNodeObjectBase* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_ctor()
+// src: RTTI - CombatBehaviorTreeNodeObjectBase<CombatBehaviorMovementIdle> constructor.
+CombatBehaviorTreeNodeObjectBase* CombatBehaviorTreeNodeObjectBase::CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_ctor()
 {
     CombatBehaviorTreeNode_ctor(this);
     vftable = CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_vftable;
@@ -3739,35 +3670,27 @@ struct InterlockedWord4At8 {
 
 uint64_t CombatPathRequestGeneric_ctor_CombatBehaviorCloseMovement(CombatPathRequestGeneric* self, CombatPathRequestGeneric* arg2)
 {
-    CombatPathingRequest* value1 = arg2->spRequest.pPtr;
-    self->spRequest.pPtr = value1;
-    CombatPathingRequest* value61 = arg2->spRequest.pPtr;
-    if (value61 != 0) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value61)->value);
+    self->spRequest.pPtr = arg2->spRequest.pPtr;
+    if (arg2->spRequest.pPtr != 0) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(arg2->spRequest.pPtr)->value);
     }
-    CombatNavmeshSearch* value181 = arg2->GoalData.pSearch;
-    self->GoalData.pSearch = value181;
-    BSNavmesh* value261 = arg2->GoalData.Goal.pNavMesh;
-    self->GoalData.Goal.pNavMesh = value261;
-    const uint16_t value341 = arg2->GoalData.Goal.usTriangle;
-    self->GoalData.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(value341));
+    self->GoalData.pSearch = arg2->GoalData.pSearch;
+    self->GoalData.Goal.pNavMesh = arg2->GoalData.Goal.pNavMesh;
+    self->GoalData.Goal.usTriangle = static_cast<uint16_t>(static_cast<uint32_t>(arg2->GoalData.Goal.usTriangle));
     const uint32_t value421 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.x);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.x) = value421;
     const uint32_t value481 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.y);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.y) = value481;
     const uint32_t value541 = *reinterpret_cast<uint32_t*>(&arg2->GoalData.Goal.Location.z);
     *reinterpret_cast<uint32_t*>(&self->GoalData.Goal.Location.z) = value541;
-    CombatTargetLocationSearch* value601 = arg2->GoalData.spTargetLocationSearch.m_pObject;
-    self->GoalData.spTargetLocationSearch.m_pObject = value601;
-    CombatTargetLocationSearch* value681 = arg2->GoalData.spTargetLocationSearch.m_pObject;
-    if (value681 != 0) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value681)->value);
+    self->GoalData.spTargetLocationSearch.m_pObject = arg2->GoalData.spTargetLocationSearch.m_pObject;
+    CombatTargetLocationSearch* targetLocationSearch = arg2->GoalData.spTargetLocationSearch.m_pObject;
+    if (targetLocationSearch != 0) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(targetLocationSearch)->value);
     }
-    self->GoalData.spTargetLocationSearch.m_pObject = value681;
-    CombatNavmeshSearch* value851 = arg2->SearchData.pSearch;
-    self->SearchData.pSearch = value851;
-    CombatPathingRequest* value931 = arg2->SearchData.pRequest;
-    self->SearchData.pRequest = value931;
+    self->GoalData.spTargetLocationSearch.m_pObject = targetLocationSearch;
+    self->SearchData.pSearch = arg2->SearchData.pSearch;
+    self->SearchData.pRequest = arg2->SearchData.pRequest;
     const uint64_t value1011 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(arg2) + 0x48);
     *reinterpret_cast<uint64_t*>(reinterpret_cast<uint64_t>(self) + 0x48) = value1011;
     return reinterpret_cast<uint64_t>(self);
@@ -4027,48 +3950,16 @@ void CombatApproachTargetPathController_dtor(CombatApproachTargetPathController*
 
 // @f4 0x1410ffa80  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_CombatTrackTargetAimController_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-
-struct NiPointer_CombatTrackTargetAimController {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_CombatTrackTargetAimController* NiPointer_CombatTrackTargetAimController_operator_assign(NiPointer_CombatTrackTargetAimController* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
+// Only the counted base of the class matters here.
+class CombatTrackTargetAimController : public NiRefObject {};
 }   // namespace ns_NiPointer_CombatTrackTargetAimController_operator_assign
+template NiPointer<ns_NiPointer_CombatTrackTargetAimController_operator_assign::CombatTrackTargetAimController>&
+    NiPointer<ns_NiPointer_CombatTrackTargetAimController_operator_assign::CombatTrackTargetAimController>::operator=(
+        ns_NiPointer_CombatTrackTargetAimController_operator_assign::CombatTrackTargetAimController*);
+
 
 // @f4 0x1410ffb20
 namespace ns_CombatBehaviorTreeConditionalNode_scalar_deleting_dtor_CombatBehaviorContextCloseMovement {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorContextCloseMovement;
 
 template <class T> class CombatBehaviorExpression;
@@ -4085,10 +3976,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeConditionalNode<CombatBehaviorE
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4096,24 +3984,16 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeConditionalNode<CombatBehaviorE
 
 // @f4 0x1410ffb80
 namespace ns_CombatBehaviorTreeCreateContextNode_scalar_deleting_dtor_CombatBehaviorContextCloseMovement {
-struct MemoryManager;
 class CombatBehaviorTreeNode;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void CombatBehaviorTreeNode_dtor(CombatBehaviorTreeNode* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 CombatBehaviorTreeNode* CombatBehaviorTreeCreateContextNode_scalar_deleting_dtor_CombatBehaviorContextCloseMovement(CombatBehaviorTreeNode* object, uint32_t flags)
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4121,11 +4001,6 @@ CombatBehaviorTreeNode* CombatBehaviorTreeCreateContextNode_scalar_deleting_dtor
 
 // @f4 0x1410ffbe0
 namespace ns_CombatBehaviorTreeNodeObject1_scalar_deleting_dtor_CombatBehaviorMovementIdle_float {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorMovementIdle;
 
 template <class T0, class T1> class CombatBehaviorTreeNodeObject1;
@@ -4138,10 +4013,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject1<CombatBehaviorMovem
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4149,11 +4021,6 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject1<CombatBehaviorMovem
 
 // @f4 0x1410ffc40
 namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_ConditionalChildSelector {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ConditionalChildSelector;
 
 template <class T> class CombatBehaviorChildSelector;
@@ -4168,10 +4035,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorChildS
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4179,11 +4043,6 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorChildS
 
 // @f4 0x1410ffca0
 namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorCircleDistant {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorCircleDistant;
 
 template <class T> class CombatBehaviorTreeNodeObject;
@@ -4196,10 +4055,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorCircle
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4207,11 +4063,6 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorCircle
 
 // @f4 0x1410ffd00
 namespace ns_CombatBehaviorTreeNodeObject_scalar_deleting_dtor_CombatBehaviorFallbackToRanged {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorFallbackToRanged;
 
 template <class T> class CombatBehaviorTreeNodeObject;
@@ -4224,10 +4075,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorFallba
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4235,11 +4083,6 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObject<CombatBehaviorFallba
 
 // @f4 0x1410ffd60
 namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorChildSelector_ConditionalChildSelector {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ConditionalChildSelector;
 
 template <class T> class CombatBehaviorChildSelector;
@@ -4254,10 +4097,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCh
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4265,11 +4105,6 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCh
 
 // @f4 0x1410ffdc0
 namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorCircleDistant {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorCircleDistant;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -4282,10 +4117,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCi
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4293,11 +4125,6 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCi
 
 // @f4 0x1410ffe20
 namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorFallbackToRanged {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorFallbackToRanged;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -4310,10 +4137,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFa
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4321,11 +4145,6 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFa
 
 // @f4 0x1410ffe80
 namespace ns_CombatBehaviorTreeNodeObjectBase_scalar_deleting_dtor_CombatBehaviorMovementIdle {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorMovementIdle;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -4338,10 +4157,7 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorMo
 {
     CombatBehaviorTreeNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4350,23 +4166,15 @@ void* ScalarDeletingDestructor(CombatBehaviorTreeNodeObjectBase<CombatBehaviorMo
 // @f4 0x1410ffee0
 namespace ns_CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorContextCloseMovement_bool {
 struct CombatBehaviorValueNode;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void CombatBehaviorTreeNode_dtor(CombatBehaviorValueNode* node);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 CombatBehaviorValueNode* CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_CombatBehaviorCloseMovement(CombatBehaviorValueNode* node, uint32_t deleteFlags)
 {
     CombatBehaviorTreeNode_dtor(node);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+        operator delete(node);
     }
     return node;
 }
@@ -4374,11 +4182,6 @@ CombatBehaviorValueNode* CombatBehaviorTreeValueNodeT_scalar_deleting_dtor_Comba
 
 // @f4 0x1410fff40
 namespace ns_CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyTunnel {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatPathingGoalPolicyRetreat;
 
 class CombatPathingSearchPolicyStandard;
@@ -4395,10 +4198,7 @@ void* ScalarDeletingDestructor(CombatNavmeshSearchT<CombatPathingGoalPolicyRetre
 {
     CombatNavmeshSearch_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4406,11 +4206,6 @@ void* ScalarDeletingDestructor(CombatNavmeshSearchT<CombatPathingGoalPolicyRetre
 
 // @f4 0x1410fffa0
 namespace ns_CombatNavmeshSearchT_scalar_deleting_dtor_CombatPathingGoalPolicyRetreat_CombatPathingSearchPolicyStandard {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatPathingGoalPolicyRetreat;
 
 class CombatPathingSearchPolicyStandard;
@@ -4425,10 +4220,7 @@ void* ScalarDeletingDestructor(CombatNavmeshSearchT<CombatPathingGoalPolicyRetre
 {
     CombatNavmeshSearch_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4436,11 +4228,6 @@ void* ScalarDeletingDestructor(CombatNavmeshSearchT<CombatPathingGoalPolicyRetre
 
 // @f4 0x141100000
 namespace ns_CombatNavmeshSearchTunnel_scalar_deleting_dtor_CombatPathingGoalPolicyRetreat {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatPathingGoalPolicyRetreat;
 
 class CombatPathingSearchPolicyStandard;
@@ -4455,10 +4242,7 @@ void* ScalarDeletingDestructor(CombatNavmeshSearchTunnel<CombatPathingGoalPolicy
 {
     CombatNavmeshSearch_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4468,20 +4252,13 @@ void* ScalarDeletingDestructor(CombatNavmeshSearchTunnel<CombatPathingGoalPolicy
 namespace ns_CombatPathBuilderT_scalar_deleting_dtor_CombatPathingGoalPolicyRetreat {
 void CombatRayCastPath_dtor(void* subobject);
 void CombatPathBuilder_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI CombatPathBuilderTOfCombatPathBuilderOpen; REASONED; destroys the object and conditionally releases its storage.
 void* DeleteCombatPathBuilderTOfCombatPathBuilderOpen(void* object, uint32_t flags) {
     CombatRayCastPath_dtor(static_cast<unsigned char*>(object) + 0x80);
     CombatPathBuilder_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4489,11 +4266,6 @@ void* DeleteCombatPathBuilderTOfCombatPathBuilderOpen(void* object, uint32_t fla
 
 // @f4 0x1411000d0
 namespace ns_CombatPathT_scalar_deleting_dtor_CombatBehaviorCloseMovement {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // CombatPathT<CombatSharedPathT<CombatCoveredPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>.  src: RTTI
 struct CombatPathT {
     const void* const* vtable;
@@ -4519,9 +4291,7 @@ CombatPathT* CombatPathT_SharedPathT_CoveredPath_RequestGeneric_GoalPolicyRetrea
         delete shared;
     CombatSharedPathT_CombatCoveredPath_dtor(path);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, path, 0);
+        operator delete(path);
     }
     return path;
 }
@@ -4529,11 +4299,6 @@ CombatPathT* CombatPathT_SharedPathT_CoveredPath_RequestGeneric_GoalPolicyRetrea
 
 // @f4 0x141100160
 namespace ns_CombatPathT_scalar_deleting_dtor_CombatSharedPathT_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // CombatPathT<CombatSharedPathT<CombatPath>, CombatPathRequestGeneric<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>.  src: RTTI
 struct CombatPathT {
     const void* const* vtable;
@@ -4559,9 +4324,7 @@ CombatPathT* CombatPathT_SharedPathT_Path_RequestGeneric_GoalPolicyRetreat_Searc
         delete shared;
     CombatSharedPathT_CombatPath_dtor_CombatPath(path);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, path, 0);
+        operator delete(path);
     }
     return path;
 }
@@ -4569,11 +4332,6 @@ CombatPathT* CombatPathT_SharedPathT_Path_RequestGeneric_GoalPolicyRetreat_Searc
 
 // @f4 0x1411001f0
 namespace ns_CombatPathT_scalar_deleting_dtor_CombatCoveredPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // CombatPathT<CombatCoveredPath, CombatPathRequestGeneric<CombatPathingGoalPolicyRetreat, CombatPathingSearchPolicyStandard>, CombatPathDestinationNone>.  src: RTTI
 struct CombatPathT {
     const void* const* vtable;
@@ -4599,9 +4357,7 @@ CombatPathT* CombatPathT_CoveredPath_RequestGeneric_GoalPolicyRetreat_SearchPoli
         delete shared;
     CombatCoveredPath_dtor(path);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, path, 0);
+        operator delete(path);
     }
     return path;
 }
@@ -4609,7 +4365,6 @@ CombatPathT* CombatPathT_CoveredPath_RequestGeneric_GoalPolicyRetreat_SearchPoli
 
 // @f4 0x141100280
 namespace ns_CombatPathT_scalar_deleting_dtor_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat {
-struct MemoryManager;
 struct PathDispatch;
 
 struct CombatPathingRequest {
@@ -4628,13 +4383,9 @@ struct CombatPathT {
 };
 
 extern const PathDispatch CombatPathT_vftable_CombatPath_CombatPathRequestGeneric_CombatPathingGoalPolicyRetreat;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void CombatPath_Fail(CombatPathT* path);
 void CombatPath_dtor(CombatPathT* path);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 CombatPathT* CombatPathT::CombatPathT_scalar_deleting_dtor_CombatPathingGoalPolicyRetreat(uint32_t destructionFlags)
 {
@@ -4649,9 +4400,7 @@ CombatPathT* CombatPathT::CombatPathT_scalar_deleting_dtor_CombatPathingGoalPoli
     CombatPath_dtor(this);
     if (destructionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4659,11 +4408,6 @@ CombatPathT* CombatPathT::CombatPathT_scalar_deleting_dtor_CombatPathingGoalPoli
 
 // @f4 0x141100310
 namespace ns_CombatPathingRequestGeneric_scalar_deleting_dtor_CombatPathingGoalPolicyRetreat {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatPathingGoalPolicyRetreat;
 
 class CombatPathingSearchPolicyStandard;
@@ -4678,10 +4422,7 @@ void* ScalarDeletingDestructor(CombatPathingRequestGeneric<CombatPathingGoalPoli
 {
     CombatPathingRequest_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4690,18 +4431,11 @@ void* ScalarDeletingDestructor(CombatPathingRequestGeneric<CombatPathingGoalPoli
 // @f4 0x141100370
 namespace ns_CombatApproachTargetPathController_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void CombatObjectBase_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* CombatApproachTargetPathController_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -4721,18 +4455,8 @@ void* CombatApproachTargetPathController_scalar_deleting_dtor(void** self, uint3
 namespace ns_CombatBehaviorCircleDistant_scalar_deleting_dtor {
 struct CombatBehaviorCircleDistant { layout::NiPointer_CombatPath spPath; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* CombatBehaviorCircleDistant_scalar_deleting_dtor(CombatBehaviorCircleDistant* self, uint32_t flags) {
@@ -4749,22 +4473,14 @@ void* CombatBehaviorCircleDistant_scalar_deleting_dtor(CombatBehaviorCircleDista
 
 // @f4 0x141100450
 namespace ns_CombatBehaviorContextCloseMovement_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBehaviorContextCloseMovement_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBehaviorContextCloseMovement_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CombatBehaviorContextCloseMovement_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4774,18 +4490,8 @@ void* CombatBehaviorContextCloseMovement_scalar_deleting_dtor(void* apArg1, int 
 namespace ns_CombatBehaviorFallbackToRanged_scalar_deleting_dtor {
 struct CombatBehaviorFallbackToRanged { layout::NiPointer_CombatPath spPath; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* CombatBehaviorFallbackToRanged_scalar_deleting_dtor(CombatBehaviorFallbackToRanged* self, uint32_t flags) {
@@ -4820,10 +4526,6 @@ void BehaviorTreeNode::CombatBehaviorTreeCreateContextNode_Abort_CombatBehaviorC
 
 // @f4 0x141100530  game/ai/combat/CombatBehaviorTreeNode.inl:48
 // src: PDB 1.10.155 name CombatBehaviorTreeNodeObjectBase::Abort.
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class ConditionalChildSelector;
 
@@ -4847,11 +4549,6 @@ void CombatBehaviorTreeNodeObjectBase_CombatBehaviorChildSelector_ConditionalChi
 
 // @f4 0x141100560  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircleDistant_Abort {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorCircleDistant;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -4873,11 +4570,6 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircleDistant
 
 // @f4 0x141100590  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallbackToRanged_Abort {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorFallbackToRanged;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -4899,11 +4591,6 @@ void ReturnToParent(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackToRan
 
 // @f4 0x1411005c0  game/ai/combat/CombatBehaviorTreeNode.inl:48
 namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_Abort {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatBehaviorMovementIdle;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
@@ -5039,7 +4726,7 @@ struct CombatBehaviorThread
 struct CombatBehaviorTreeNodeObject1_CombatBehaviorMovementIdle_float
 {
 	char pad00[0x28];
-	float f28;
+	float Data1;
 };
 
 void CombatBehaviorStack_CheckBuffer(CombatBehaviorThread*, unsigned int);
@@ -5050,12 +4737,12 @@ void CombatBehaviorTreeNodeObject1_CombatBehaviorMovementIdle_float_Enter(Combat
 {
 	unsigned int v0 = apThread->Stack_uiSize + 8;
 	CombatBehaviorStack_CheckBuffer(apThread, v0);
-	unsigned int v1 = apThread->Stack_uiSize;
+	unsigned int oldStackSize = apThread->Stack_uiSize;
 	apThread->Stack_uiSize = v0;
-	unsigned __int64 v2 = (unsigned __int64)v1 + apThread->Stack_pBuffer;
+	unsigned __int64 v2 = (unsigned __int64)oldStackSize + apThread->Stack_pBuffer;
 	if (v2)
 	{
-	CombatBehaviorIdle_ctor(v2, apThis->f28);
+	CombatBehaviorIdle_ctor(v2, apThis->Data1);
 	}
 	CombatBehaviorMovementIdle_Enter((unsigned __int64)apThread->uiStackPosition + apThread->Stack_pBuffer);
 }
@@ -6179,12 +5866,12 @@ uint64_t CombatObjectT_Save_CombatObject(uint64_t, uint64_t);
 
 void CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextCloseMovement(uint64_t self, CombatBehaviorThread* apThread, uint64_t apSaveGameBuffer)
 {
-    const uint32_t value1 = apThread->uiStackPosition;
-    const uint64_t value2 = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
-    CombatStaticBlackboard_SaveGame_CombatBehaviorContextCloseMovement((static_cast<uint64_t>(value1) + value2), apSaveGameBuffer);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(value1) + value2));
+    const uint32_t stackPosition = apThread->uiStackPosition;
+    const uint64_t stackBuffer = reinterpret_cast<uint64_t>(apThread->Stack.pBuffer);
+    CombatStaticBlackboard_SaveGame_CombatBehaviorContextCloseMovement((static_cast<uint64_t>(stackPosition) + stackBuffer), apSaveGameBuffer);
+    const uint64_t value4 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(stackPosition) + stackBuffer));
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, value4);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(value1) + value2) + 0x8);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(stackPosition) + stackBuffer) + 0x8);
     CombatObjectT_Save_CombatObject(apSaveGameBuffer, value6);
 }
 }   // namespace ns_CombatBehaviorTreeCreateContextNode_SaveGame_CombatBehaviorContextCloseMovement
@@ -6226,14 +5913,6 @@ class CombatObjectT<CombatObject, CombatObjectSaveLoadManager, BGSSaveGameBuffer
 public:
     // CombatObjectT<CombatObject,CombatObjectSaveLoadManager,BGSSaveGameBuffer,BGSLoadGameBuffer>::Save  // src: modding community (Buffout 4 PDB)
     static void CombatObjectT_Save_CombatObject(BGSSaveGameBuffer* buffer, CombatObject* object);
-};
-
-// A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
 };
 
 // One running behavior tree.  src: RTTI
@@ -6487,12 +6166,12 @@ class CombatBehaviorCircleDistant;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircleDistant>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircleDistant_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircleDistant>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircleDistant>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorCircleDistant_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCircleDistant>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -6504,12 +6183,12 @@ class CombatBehaviorFallbackToRanged;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackToRanged>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallbackToRanged_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackToRanged>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackToRanged>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorFallbackToRanged_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFallbackToRanged>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -6521,12 +6200,12 @@ class CombatBehaviorMovementIdle;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorMovementIdle>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorMovementIdle>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorMovementIdle>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorMovementIdle_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorMovementIdle>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }

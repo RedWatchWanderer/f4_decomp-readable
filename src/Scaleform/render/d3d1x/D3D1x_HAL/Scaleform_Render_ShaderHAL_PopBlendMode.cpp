@@ -337,19 +337,7 @@ namespace Scaleform
             unsigned long Raw;
         };
 
-        // src: PDB 1.10.155 (class Cxform: two rows of four floats)
-        class Cxform
-        {
-        public:
-            float M[2][4];
-        };
-
-        // src: PDB 1.10.155 (class Texture)
-        class Texture
-        {
-        public:
-            unsigned char unknown000[0x38];
-        };
+        class Texture;
 
         // src: PDB 1.10.155 (class RenderBuffer: a RefCountVImpl with the render target data pointer and the buffer size)
         class RenderBuffer : public RefCountVImpl

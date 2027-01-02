@@ -1695,21 +1695,7 @@ public:
     hkBool m_hasEventlessWildcardTransitions;   // 0x142
     unsigned short m_sCurrentStateIndexAndEntered;   // 0x144
 };
-// havok/source/behavior/behavior/node/hkbnodeinfo.h:52  (size 0x40)
-struct hkbNodeInfo
-{
-    enum Flags {};   // enumerators are not in the PDB facts
-    hkbNode* m_nodeTemplate;   // 0x0
-    hkbNode* m_nodeClone;   // 0x8
-    hkbBehaviorGraph* m_behavior;   // 0x10
-    hkbNode* m_rootwardmostParentClone;   // 0x18
-    hkbNode* m_parentClone;   // 0x20
-    hkArray<hkbNodeChildInfo,hkContainerHeapAllocator> m_activeChildren;   // 0x28
-    short m_index;   // 0x38
-    unsigned char m_numParents;   // 0x3a
-    unsigned char m_countParents;   // 0x3b
-    hkFlags<hkbNodeInfo::Flags,signed char> m_flags;   // 0x3c
-};
+struct hkbNodeInfo;
 // havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h:40  (size 0x1b0)
 class hkbBehaviorGraph : public hkbGenerator
 {
@@ -1766,82 +1752,16 @@ public:
     hkBool m_checkNodeValidity;   // 0x1ae
     hkBool m_stateOrTransitionChanged;   // 0x1af
 };
-// havok/source/behavior/behavior/node/hkbnodeinfo.h:17  (size 0x18)
-struct hkbNodeChildInfo
-{
-    hkbNode* m_node;   // 0x0
-    hkbNode* m_nodeClone;   // 0x8
-    hkBool m_ignoreEvents;   // 0x10
-    hkBool m_reset;   // 0x11
-    hkBool m_syncToParent;   // 0x12
-    hkBool m_stopped;   // 0x13
-};
-// havok/source/behavior/behavior/generator/hkbgeneratorsyncinfo.h:23  (size 0xa8)
-class hkbGeneratorSyncInfo
-{
-public:
-    struct ActiveInterval;
-    struct SyncPoint;
-    // havok/source/behavior/behavior/generator/hkbgeneratorsyncinfo.h:57  (size 0x8)
-    struct SyncPoint
-    {
-        int m_id;   // 0x0
-        float m_time;   // 0x4
-    };
-    // havok/source/behavior/behavior/generator/hkbgeneratorsyncinfo.h:78  (size 0x14)
-    struct ActiveInterval
-    {
-        hkbGeneratorSyncInfo::SyncPoint m_syncPoints[2];   // 0x0
-        float m_fraction;   // 0x10
-    };
-    hkbGeneratorSyncInfo::SyncPoint m_syncPoints[16];   // 0x0
-    float m_duration;   // 0x80
-    float m_localTime;   // 0x84
-    float m_playbackSpeed;   // 0x88
-    char m_numSyncPoints;   // 0x8c
-    hkBool m_isCyclic;   // 0x8d
-    hkBool m_isMirrored;   // 0x8e
-    hkBool m_isAdditive;   // 0x8f
-    hkbGeneratorSyncInfo::ActiveInterval m_activeInterval;   // 0x90
-    float m_nativePlaybackSpeed;   // 0xa4
-};
-// havok/source/behavior/behavior/event/hkbeventpayload.h:32  (size 0x10)
-class hkbEventPayload : public hkReferencedObject
-{
-public:
-    // virtual functions in vftable order (the overrides and new slots of this class)
-    virtual ~hkbEventPayload();   // slot 0 (+0x0)
-};
+class hkbGeneratorSyncInfo;
+class hkbEventPayload;
 // Havok/behavior/behavior/utils/hkbcustomidselector.h:18  (size 0x10)
 class hkbCustomIdSelector : public hkReferencedObject
 {
 public:
     // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkbCustomIdSelector member (folded code or pure virtual)
 };
-// havok/source/behavior/behavior/transitioneffect/hkbtransitioneffect.h:26  (size 0xa8)
-class hkbTransitionEffect : public hkbGenerator
-{
-public:
-    enum EventMode {};   // enumerators are not in the PDB facts
-    enum SelfTransitionMode {};   // enumerators are not in the PDB facts
-    hkEnum<hkbTransitionEffect::SelfTransitionMode,signed char> m_selfTransitionMode;   // 0x88
-    hkEnum<hkbTransitionEffect::EventMode,signed char> m_eventMode;   // 0x89
-    hkEnum<hkbTransitionEffect::EventMode,signed char> m_defaultEventMode;   // 0x8a
-    hkRefPtr<hkReferencedObject> m_patchedBindingInfo;   // 0x90
-    hkbGenerator* m_fromGenerator;   // 0x98
-    hkbGenerator* m_toGenerator;   // 0xa0
-};
-// Havok/behavior/behavior/behaviorgraph/hkbbehaviorgraphinternalstate.h:20  (size 0x30)
-class hkbNodeInternalStateInfo : public hkReferencedObject
-{
-public:
-    hkRefPtr<hkbReferencedGeneratorSyncInfo> m_syncInfo;   // 0x10
-    hkStringPtr m_name;   // 0x18
-    hkRefPtr<hkReferencedObject> m_internalState;   // 0x20
-    unsigned short m_nodeId;   // 0x28
-    hkBool m_hasActivateBeenCalled;   // 0x2a
-    hkBool m_isModifierEnabled;   // 0x2b
-};
+class hkbTransitionEffect;
+class hkbNodeInternalStateInfo;
 // Havok/behavior/behavior/statemachine/hkbstatelistener.h:25  (size 0x10)
 class hkbStateListener : public hkReferencedObject
 {
@@ -1855,11 +1775,7 @@ class hkbEventProperty : public hkbEventBase
 {
 public:
 };
-// Havok/behavior/behavior/condition/hkbcondition.h:21  (size 0x10)
-class hkbCondition : public hkReferencedObject
-{
-public:
-};
+class hkbCondition;
 // havok/source/behavior/behavior/context/hkbcontext.h:45  (size 0x60)
 class hkbContext
 {
@@ -2447,21 +2363,7 @@ public:
     hkBool m_hasEventlessWildcardTransitions;   // 0x142
     unsigned short m_sCurrentStateIndexAndEntered;   // 0x144
 };
-// havok/source/behavior/behavior/node/hkbnodeinfo.h:52  (size 0x40)
-struct hkbNodeInfo
-{
-    enum Flags {};   // enumerators are not in the PDB facts
-    hkbNode* m_nodeTemplate;   // 0x0
-    hkbNode* m_nodeClone;   // 0x8
-    hkbBehaviorGraph* m_behavior;   // 0x10
-    hkbNode* m_rootwardmostParentClone;   // 0x18
-    hkbNode* m_parentClone;   // 0x20
-    hkArray<hkbNodeChildInfo,hkContainerHeapAllocator> m_activeChildren;   // 0x28
-    short m_index;   // 0x38
-    unsigned char m_numParents;   // 0x3a
-    unsigned char m_countParents;   // 0x3b
-    hkFlags<hkbNodeInfo::Flags,signed char> m_flags;   // 0x3c
-};
+struct hkbNodeInfo;
 // havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h:40  (size 0x1b0)
 class hkbBehaviorGraph : public hkbGenerator
 {
@@ -2518,82 +2420,16 @@ public:
     hkBool m_checkNodeValidity;   // 0x1ae
     hkBool m_stateOrTransitionChanged;   // 0x1af
 };
-// havok/source/behavior/behavior/node/hkbnodeinfo.h:17  (size 0x18)
-struct hkbNodeChildInfo
-{
-    hkbNode* m_node;   // 0x0
-    hkbNode* m_nodeClone;   // 0x8
-    hkBool m_ignoreEvents;   // 0x10
-    hkBool m_reset;   // 0x11
-    hkBool m_syncToParent;   // 0x12
-    hkBool m_stopped;   // 0x13
-};
-// havok/source/behavior/behavior/generator/hkbgeneratorsyncinfo.h:23  (size 0xa8)
-class hkbGeneratorSyncInfo
-{
-public:
-    struct ActiveInterval;
-    struct SyncPoint;
-    // havok/source/behavior/behavior/generator/hkbgeneratorsyncinfo.h:57  (size 0x8)
-    struct SyncPoint
-    {
-        int m_id;   // 0x0
-        float m_time;   // 0x4
-    };
-    // havok/source/behavior/behavior/generator/hkbgeneratorsyncinfo.h:78  (size 0x14)
-    struct ActiveInterval
-    {
-        hkbGeneratorSyncInfo::SyncPoint m_syncPoints[2];   // 0x0
-        float m_fraction;   // 0x10
-    };
-    hkbGeneratorSyncInfo::SyncPoint m_syncPoints[16];   // 0x0
-    float m_duration;   // 0x80
-    float m_localTime;   // 0x84
-    float m_playbackSpeed;   // 0x88
-    char m_numSyncPoints;   // 0x8c
-    hkBool m_isCyclic;   // 0x8d
-    hkBool m_isMirrored;   // 0x8e
-    hkBool m_isAdditive;   // 0x8f
-    hkbGeneratorSyncInfo::ActiveInterval m_activeInterval;   // 0x90
-    float m_nativePlaybackSpeed;   // 0xa4
-};
-// havok/source/behavior/behavior/event/hkbeventpayload.h:32  (size 0x10)
-class hkbEventPayload : public hkReferencedObject
-{
-public:
-    // virtual functions in vftable order (the overrides and new slots of this class)
-    virtual ~hkbEventPayload();   // slot 0 (+0x0)
-};
+class hkbGeneratorSyncInfo;
+class hkbEventPayload;
 // Havok/behavior/behavior/utils/hkbcustomidselector.h:18  (size 0x10)
 class hkbCustomIdSelector : public hkReferencedObject
 {
 public:
     // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hkbCustomIdSelector member (folded code or pure virtual)
 };
-// havok/source/behavior/behavior/transitioneffect/hkbtransitioneffect.h:26  (size 0xa8)
-class hkbTransitionEffect : public hkbGenerator
-{
-public:
-    enum EventMode {};   // enumerators are not in the PDB facts
-    enum SelfTransitionMode {};   // enumerators are not in the PDB facts
-    hkEnum<hkbTransitionEffect::SelfTransitionMode,signed char> m_selfTransitionMode;   // 0x88
-    hkEnum<hkbTransitionEffect::EventMode,signed char> m_eventMode;   // 0x89
-    hkEnum<hkbTransitionEffect::EventMode,signed char> m_defaultEventMode;   // 0x8a
-    hkRefPtr<hkReferencedObject> m_patchedBindingInfo;   // 0x90
-    hkbGenerator* m_fromGenerator;   // 0x98
-    hkbGenerator* m_toGenerator;   // 0xa0
-};
-// Havok/behavior/behavior/behaviorgraph/hkbbehaviorgraphinternalstate.h:20  (size 0x30)
-class hkbNodeInternalStateInfo : public hkReferencedObject
-{
-public:
-    hkRefPtr<hkbReferencedGeneratorSyncInfo> m_syncInfo;   // 0x10
-    hkStringPtr m_name;   // 0x18
-    hkRefPtr<hkReferencedObject> m_internalState;   // 0x20
-    unsigned short m_nodeId;   // 0x28
-    hkBool m_hasActivateBeenCalled;   // 0x2a
-    hkBool m_isModifierEnabled;   // 0x2b
-};
+class hkbTransitionEffect;
+class hkbNodeInternalStateInfo;
 // Havok/behavior/behavior/statemachine/hkbstatelistener.h:25  (size 0x10)
 class hkbStateListener : public hkReferencedObject
 {
@@ -2607,11 +2443,7 @@ class hkbEventProperty : public hkbEventBase
 {
 public:
 };
-// Havok/behavior/behavior/condition/hkbcondition.h:21  (size 0x10)
-class hkbCondition : public hkReferencedObject
-{
-public:
-};
+class hkbCondition;
 // havok/source/behavior/behavior/context/hkbcontext.h:45  (size 0x60)
 class hkbContext
 {
@@ -3442,7 +3274,7 @@ struct StateInfo {
 class hkbStateMachine {
 public:
     char reserved0[0xb4];
-    int m_transitionToNextLowerStateEventId;
+    int m_transitionToNextHigherStateEventId;
     char reserved1[8];
     int m_currentStateId;
     bool m_wrapAroundStateId;
@@ -3460,7 +3292,7 @@ bool hkbStateMachine::isThereNextClosestStateId(int stateId, int eventId, int& n
     int maxStateId = minStateId;
     nextClosestStateId = m_currentStateId;
 
-    const bool goToHigher = (m_transitionToNextLowerStateEventId != eventId);
+    const bool goToHigher = (m_transitionToNextHigherStateEventId != eventId);
 
     for (int i = 0; i < m_states_m_size; ++i)
     {
@@ -6415,13 +6247,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -6445,13 +6270,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -6474,13 +6292,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -7310,9 +7121,9 @@ struct hkbEventProperty
 
 struct Object3
 {
-    int m0;
+    int m_id;
     uint8_t pad4[0x4];
-    void* m8;
+    void* m_payload;
 };
 
 extern "C" void hkArrayUtil_reserveMore(void*, hkArrayBase_hkbEventProperty*, int);
@@ -7360,21 +7171,21 @@ void hkArrayBase_hkbEventProperty_pushBack(hkArrayBase_hkbEventProperty* apArg1,
     Object3* value7 = (Object3*)((uint8_t*)apArg1->m_data + ((__int64)apArg1->m_size << 4));
     if (value7 != 0)
     {
-        int value3 = t->m_id;
-        (&value7->m8)[0] = 0;
-        (&value7->m0)[0] = value3;
+        int id = t->m_id;
+        (&value7->m_payload)[0] = 0;
+        (&value7->m_id)[0] = id;
         void* value5 = t->m_payload;
         if (t->m_payload != 0)
         {
-            void* value4 = t->m_payload;
+            void* payload = t->m_payload;
             HkAddReference(t->m_payload);
-            value5 = value4;
+            value5 = payload;
         }
-        if (value7->m8 != 0)
+        if (value7->m_payload != 0)
         {
-            HkRemoveReference(value7->m8);
+            HkRemoveReference(value7->m_payload);
         }
-        value7->m8 = value5;
+        value7->m_payload = value5;
     }
     ++apArg1->m_size;
 }
@@ -7989,14 +7800,14 @@ struct hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Obj {
 
 extern "C" void hkbEventQueue_enqueueWithInternalId_hkbEventProperty(void* self, hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Value* value, void* sender, hkbEventQueue_enqueueWithInternalId_hkbEventProperty_Obj* obj)
 {
-    uint32_t v0 = value->m_id;
-    uint64_t v8 = value->m_payload;
+    uint32_t id = value->m_id;
+    uint64_t payload = value->m_payload;
     uint8_t local[0x18];
     *reinterpret_cast<void**>(local + 0x10) = sender;
-    *reinterpret_cast<uint32_t*>(local + 0x00) = v0;
-    *reinterpret_cast<uint64_t*>(local + 0x08) = v8;
+    *reinterpret_cast<uint32_t*>(local + 0x00) = id;
+    *reinterpret_cast<uint64_t*>(local + 0x08) = payload;
     if (obj != nullptr) {
-        *reinterpret_cast<uint32_t*>(local + 0x00) = obj->vtable->getExternal(obj, v0);
+        *reinterpret_cast<uint32_t*>(local + 0x00) = obj->vtable->getExternal(obj, id);
     }
     hkQueue_hkbEvent_enqueue(self, local);
 }

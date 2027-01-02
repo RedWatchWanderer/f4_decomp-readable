@@ -1,7 +1,7 @@
 #include "f4_common.h"
 #include "BSPointerHandle.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "ActorValueOwner.h"
 #include "BSHandleRefObject.h"
 #include "BSTEventSink.h"
@@ -68,8 +68,8 @@ public:
             m_pObject->DecRefCount();
     }
     NiPointer& operator=(T* apObject) {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
             m_pObject = apObject;
@@ -287,8 +287,6 @@ struct ContextData;
 class RequestRepairCallback : public IMessageBoxCallback {
 public:
     RequestRepairCallback(TESObjectREFR& arRef, BGSConstructibleObject* apRecipe);
-
-    static void* operator new(size_t auiSize) throw() { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     unsigned char pad08[0x8];
     BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > hRepairRef;

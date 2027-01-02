@@ -178,25 +178,7 @@ struct RectF
     RectF& Offset(float x, float y) { x1 += x; x2 += x; y1 += y; y2 += y; return *this; }
 };
 
-class Font
-{
-public:
-    virtual void vslot0();
-    virtual void vslot1();
-    virtual void vslot2();
-    virtual void vslot3();
-    virtual void vslot4();
-    virtual void vslot5();
-    virtual void vslot6();
-    virtual RectF& GetGlyphBounds(unsigned glyphIndex, RectF* prect) const;
-    static bool IsMissingGlyph(unsigned glyphIndex) { return (glyphIndex & 0xFFFF) == 0xFFFF; }
-    float GetDescent() const { return Descent; }
-    float GetAscent()  const { return Ascent;  }
-private:
-    char  pad[8];
-    float Ascent;
-    float Descent;
-};
+class Font;
 
 class FontHandle
 {
@@ -513,11 +495,6 @@ typedef unsigned long       UInt32;
 typedef unsigned __int64    UInt64;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -555,17 +532,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -788,9 +755,6 @@ namespace Text {
 struct ImageDesc : public RefCountBaseNTS<ImageDesc, StatRender_Text_Mem>
 {
 };
-class TextFormat : public NewOverrideBase<StatRender_Text_Mem>
-{
-};
 }}}
 namespace Scaleform {
 namespace Render {
@@ -799,11 +763,6 @@ class StyledText : public RefCountBaseNTS<StyledText, StatRender_Text_Mem>
 {
 };
 }}}
-namespace Scaleform { namespace Render {
-class TextLayout : public RefCountBase<TextLayout, StatRender_Text_Mem>
-{
-};
-}}
 namespace Scaleform {
 namespace Render {
 namespace Text {
@@ -1141,10 +1100,7 @@ namespace Scaleform
         }
     };
 
-    // src: PDB 1.10.155 (type of the address argument of operator new)
-    struct MemAddressStub
-    {
-    };
+    struct MemAddressStub;
 
     // src: PDB 1.10.155 (operator new next to an address)
     template <int Id>

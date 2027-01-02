@@ -216,7 +216,7 @@ class hkProcess
 		hkProcessHandler* m_processHandler;
 
 		virtual void getConsumableCommands( hkUint8*& commands, int& numCommands ) { commands = 0; numCommands = 0; }
-		virtual void consumeCommand( hkUint8 command ) { }
+		virtual void consumeCommand( hkUint8 command );
 };
 
 // Havok 2014.1 hkVisualDebugger.h

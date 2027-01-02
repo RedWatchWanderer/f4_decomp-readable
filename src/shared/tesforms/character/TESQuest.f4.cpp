@@ -14,6 +14,7 @@
 #include "TESForm.h"
 #include <stdlib.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSHandleRefObject.h"
@@ -118,9 +119,6 @@ extern void TESQuestStage_AddStageItem(TESQuestStage *self, class TESQuestStageI
 extern bool TESFile_GetChunkData_uint(TESFile *self, void *apData, unsigned int auiMaxSize);
 extern unsigned int BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add_BGSLocAlias(void *self, class BGSLocAlias *aP0);
 extern unsigned int BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add_BGSRefCollectionAlias(void *self, class BGSRefCollectionAlias *aP0);
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
-                           unsigned int auiAlignment, bool abAlignmentRequired);
 extern unsigned int BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add_BGSRefAlias(void *self, class BGSRefAlias *aP0);
 extern void TESQuestStage_Load(TESQuestStage *self, class TESFile *apFile);
 extern unsigned int BSTArrayBase_AddUninitialized(BSTArrayBase *self, void *arFunctor,
@@ -321,8 +319,6 @@ struct QuestMapEntry {
 extern QuestMapEntry *PartialQuestDataFileMap_pTable;
 extern QuestMapEntry *PartialQuestDataFileMap_pTerminator;
 extern unsigned PartialQuestDataFileMap_uiSize, PartialQuestDataFileMap_uiFree;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 // src: PC_PDB_2019 0x1405d4b60
 bool TESQuest::Load(TESFile *apFile) {
   if (static_cast<unsigned char>(TESFile_GetTESForm(apFile)) != QUST_ID)
@@ -553,11 +549,8 @@ bool TESQuest::Load(TESFile *apFile) {
     case 'TSLA': {
       unsigned uiID = 0;
       TESFile_GetChunkData_uint(apFile, &uiID, 4);
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
       void *storage =
-          MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),
-                        sizeof(BGSRefAlias), 0, false);
+          operator new(sizeof(BGSRefAlias));
       BGSRefAlias *alias = storage ? new (storage) BGSRefAlias(this, uiID) : 0;
       BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_Add_BGSRefAlias(&pAliasesA, alias);
       alias->Load(apFile);
@@ -932,13 +925,8 @@ void TESQuest::ResetQuest()
 
 // @f4 0x1405d9090  shared/tesforms/character/TESQuest.cpp:6249
 namespace ns_TESQuest_Revert {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
 static __forceinline void FreeBlock(void *p) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Instance_cbuffer.Deallocate(p, false);
+  MemoryManager::Instance().Deallocate(p, false);
 }
 
 class BGSLoadFormBuffer {
@@ -1575,7 +1563,6 @@ class BGSStoryEvent
 {
 public:
 	BGSStoryEvent(const BGSStoryEvent& aEvent);
-	static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
 	unsigned int uiID;
 	unsigned int uiIndex;
@@ -2007,7 +1994,7 @@ struct BSTHashMap_unsigned_int_BGSLocation_ptr_BSTDefaultScatterTable {
                 }
             }
             BSTScatterTableEntry_unsigned_int_BGSLocation_ptr* storage = pTable;
-            MemoryManager::Instance().Deallocate(storage, false);
+            ourFree(storage);
             pTable = 0;
             uiSize = 0;
         } else {
@@ -2097,7 +2084,7 @@ void TESQuest::ClearAliases() {
 
         pAliasedLocMap.clear();
         void* eventData = const_cast<BGSStoryEvent*>(pStartEventData);
-        MemoryManager::Instance().Deallocate(eventData, false);
+        operator delete(eventData);
         pStartEventData = 0;
         RemoveChange(0x10000000);
         for (auto alias : pAliasesA) {
@@ -2148,7 +2135,7 @@ struct BSTScatterTableEntry
 template <class Entry>
 struct BSTScatterTableHeapAllocator
 {
-    void Deallocate(Entry* apEntries) const { MemoryManager::Instance().Deallocate(apEntries, false); }
+    void Deallocate(Entry* apEntries) const { ourFree(apEntries); }
 };
 
 template <class Key, class Value, class Storage, class HashPolicy, class Allocator, unsigned int N>
@@ -2997,7 +2984,7 @@ public:
         return removed;
     }
 
-    Entry* GetNewEntry();
+    Entry* GetNewEntry(Entry* table);
 
     template <class F>
     bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
@@ -3015,42 +3002,44 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
 {
+    bool result = false;
     if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
+        Entry* head = GetEntry(table, hash);
+        if (head->IsEmpty()) {
+            head->Construct(key, value, sentinel);
             --freeCount;
-            return true;
-        }
-
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
+            result = true;
+        } else {
+            Entry* entry = head;
+            do {
+                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
+                    functor(entry->GetValue());
+                    entry->GetValue() = value;
+                    result = true;
+                } else {
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
+            if (!result) {
+                entry = GetNewEntry(table);
+                if (entry) {
+                    Entry* home = GetEntry(table, Traits::Hasher::Hash(head->GetKey()));
+                    if (head == home) {
+                        entry->Construct(key, value, head->GetNext());
+                        head->SetNext(entry);
+                    } else {
+                        while (home->GetNext() != head)
+                            home = home->GetNext();
+                        entry->Relocate(*head);
+                        home->SetNext(entry);
+                        head->Construct(key, value, sentinel);
+                    }
+                    result = true;
+                }
             }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry();
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
         }
-        return false;
     }
-    return false;
+    return result;
 }
 
 template <class Traits>
@@ -3482,16 +3471,21 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& smartPointer)
 {
-    uint32_t bits = handle.handle;
-    if (bits) {
-        uint32_t index = bits & 0x1fffff;
-        uint32_t age = bits & 0x3e00000;
+    const unsigned int bits = handle.handle;
+    if (bits)
+    {
+        const unsigned int index = bits & 0x1fffff;
+        const unsigned int age = bits & 0x3e00000;
         HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
         smartPointer = static_cast<T*>(entry.object);
-        uint32_t entryBits = entry.bits;
-        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || smartPointer->QHandleIndex() != index)
+        if (!(entry.bits & 0x4000000) || (entry.bits & 0x3e00000) != age || smartPointer->QHandleIndex() != index)
+        {
+            handle.handle = 0;
             smartPointer = 0;
-    } else {
+        }
+    }
+    else
+    {
         smartPointer = 0;
     }
     return smartPointer != 0;
@@ -4252,8 +4246,8 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* apAlias, const BGSStoryEvent
                 NiPointer<TESObjectREFR> spnearref;
                 if (BGSLocAlias_IsLocAlias_TESQuest(pnearalias))
                 {
-                    BGSLocation* pnearloc = GetAliasedLoc(pnearalias->uiAliasID);
-                    ObjectRefHandle hMarker = pnearloc->hWorldLocMarker;
+                    BGSLocation* pcloseloc = GetAliasedLoc(pnearalias->uiAliasID);
+                    ObjectRefHandle hMarker = pcloseloc->hWorldLocMarker;
                     spnearref = BSPointerHandleSmartPointer<BSPointerHandleManagerInterface<TESObjectREFR, HandleManager> >(hMarker);
                 }
                 else
@@ -4265,17 +4259,17 @@ BGSLocation* TESQuest::FindLocForAlias(BGSLocAlias* apAlias, const BGSStoryEvent
                     QuickSort_BGSLocation_lambda_650bd8fc_BSScrapArrayAllocator(plocs, ClosestLocSort(spnearref));
             }
 
-            unsigned int uiCount = plocs->size;
-            while (uiCount && !ploc)
+            unsigned int uigoodcount = plocs->size;
+            while (uigoodcount && !ploc)
             {
                 unsigned int uiIndex = 0;
                 if (!pnearalias)
-                    uiIndex = BSRandom::UnsignedInt(uiCount);
+                    uiIndex = BSRandom::UnsignedInt(uigoodcount);
                 ploc = (*plocs)[uiIndex];
                 if (!ploc || (!apAlias->QAllowReuse() && CheckIsLocAlreadyAliased(ploc)))
                 {
                     plocs->RemoveFast(uiIndex);
-                    --uiCount;
+                    --uigoodcount;
                     ploc = 0;
                 }
             }
@@ -4693,11 +4687,11 @@ BSPointerHandle<TESObjectREFR> TESQuest::GetAliasedRef(uint32_t aiAliasID) const
 
 // @f4 0x1405dd290  shared/tesforms/character/TESQuest.cpp:2209
 namespace ns_TESQuest_GetGoodLocationsTestCharacter {
-extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 // src: PC_PDB_2019 0x1405dd290
 class TESForm{public:virtual void slot0();virtual void GetFormComponentType();virtual void InitializeDataComponent();virtual void ClearDataComponent();virtual void InitComponent();virtual void slot5();virtual void slot6();virtual void InitializeData();virtual void ClearData();virtual void Load();virtual void LoadPartial();virtual void LoadEdit();virtual void CreateDuplicateForm();virtual void AddChange();virtual void RemoveChange();virtual void FindInFileFast();virtual void CheckSaveGame();virtual void SaveGame();virtual void LoadGame();virtual void InitLoadGame();virtual void FinishLoadGame();virtual void Revert();virtual void InitItemImpl();virtual void GetRevertFile();virtual void GetDescriptionOwnerFile();virtual void GetSavedFormType();virtual void GetFormDetailedString();virtual void GetKnown();virtual void GetRandomAnim();virtual void GetPlayable();virtual void IsHeadingMarker();virtual void IsHeadtrackMarker();virtual void GetDangerous();virtual void QHasCurrents();virtual void GetObstacle();virtual void QIsLODLandObject();virtual void GetOnLocalMap();virtual void GetMustUpdate();virtual void SetOnLocalMap();virtual void GetIgnoredBySandbox();virtual void SetDelete();virtual void SetAltered();virtual void SaveObjectBound();virtual void LoadObjectBound();virtual void SavePreviewTransform();virtual void LoadPreviewTransform();virtual void IsBoundObject();virtual void IsObject();virtual void IsMagicItem();virtual void IsWater();virtual void slot50();virtual void slot51();virtual void GetRefCount();virtual void GetTextForParsedSubTag();virtual void Copy();virtual void BelongsInGroup();virtual void CreateGroupData();virtual void GetFormEditorIDLength();virtual void GetFormEditorID();virtual void SetFormEditorID();virtual void IsParentForm();virtual void IsParentFormTree();virtual void IsFormTypeChild();virtual void LoopingActivate();virtual void Activate();virtual void SetFormID();virtual void GetObjectTypeName();virtual void QAvailableInGame();virtual void GetObjectTemplate();virtual void GetPreviewTransform();virtual void GetSoundTagComponent();virtual void GetFilledSlots();virtual void GetFilledSlotsImpl();virtual void GetDesirability();virtual void Predestroy();virtual void PreModelLoaderQueueing();virtual void slot76();virtual void slot77();virtual void IsTalking();virtual void ForceEditorLocation();virtual void Update3DPosition();virtual void UpdateSoundCallBack();virtual void SetDialoguewithPlayer();virtual void AddDynamicIdleCRC();virtual void GetPreviousDynamicIdleCRCS();virtual void GetFullLODRef();virtual void SetFullLODRef();virtual void GetSequencer();virtual void QCanUpdateSync();virtual void GetAllowPromoteToPersistent();virtual void DoesFloat();virtual void CheckForCurrentAliasPackage();virtual void GetCurrentScene();virtual void SetCurrentScene();virtual void UpdateInDialogue();virtual void GetExclusiveBranch();virtual void SetExclusiveBranch();virtual void StopCurrentDialogue();virtual void FadeCurrentDialogue();virtual void PauseCurrentDialogue();virtual void ResumeCurrentDialogue();virtual void SetActorCause();virtual void GetActorCause();virtual void GetActorWidthOrRefDiameter();virtual void GetActorHeightOrRefBound();virtual void GetStartingAngle();virtual void GetStartingLocation();virtual void SetStartingPosition();virtual void UpdateRefLight();virtual void RemoveItem();virtual void AddWornOutfitImpl();virtual void AddWornItem();virtual void slot112();virtual void slot113();virtual void SetEquipStateLocked();virtual void SendContainerChangedEvent();virtual void UnequipArmorFromSlot();virtual void RemoveAllObjectsWorn();virtual void PostRemoveWornObject();virtual void Set3DUpdateFlag();virtual void ClearAll3DUpdateFlags();virtual void AdjustItemWeight();virtual void AddObjecttoContainer();virtual void GetLookingAtLocation();virtual void GetMagicCaster();virtual void GetMagicTarget();virtual void IsChild();virtual void GetTemplateActorBase();virtual void SetTemplateActorBase();virtual void GetFaceNodeSkinned();virtual void GetFaceNode();virtual void ClampToGround();virtual void DetachHavok();virtual void InitHavok();virtual void Load3D();virtual void Release3DRelatedData();virtual void Set3D();virtual void ShouldBackgroundClone();virtual void IsReadyForAttach();virtual void slot139();virtual void slot140();virtual void GetFullyLoaded3D();virtual void Is3rdPersonVisible();virtual void PopulateGraphProjectsToLoad();virtual void GetTESModel();virtual void GetVisualsRace();virtual void GetPhysicsTransform();virtual void GetBoundMin();virtual void GetBoundMax();virtual void GetBehaviorRootNameOverrides();virtual void GetBehaviorRootNameReplacement();virtual void GetBehaviorRootData();virtual void OnHeadInitialized();virtual void InitNonNPCAnimation();virtual void CheckAndFixSkinAndBoneOrder();virtual void ModifyAnimationUpdateData();virtual void ShouldSaveAnimationOnUnloading();virtual void ShouldSaveAnimationOnSaving();virtual void ShouldPerformRevert();virtual void UpdateAnimation();virtual void CollectPickNodes();virtual void slot161();virtual void slot162();virtual void GetCurrentBiped();virtual void SetBiped();virtual void AttachWeapon();virtual void RemoveWeapon();virtual void CreateInventoryList();virtual void DestroyInventoryList();virtual void SetRunsInLow();virtual void SetBase(void*);void*f8;void*f10;void*f18;void SetTemporary();};class NiRefObject{public:virtual void slot0();virtual void DeleteThis();long refs;void Inc(){_InterlockedIncrement(&refs);}void Dec(){long next=_InterlockedExchangeAdd(&refs,-1)-1;if((next&0x3ff)==0)DeleteThis();}};class TESObjectREFR:public TESForm,public NiRefObject{public:void*f30;void*f38;void*f40;void*f48;void*f50;void*f58;void*f60;void*f68;void*f70;void*f78;void*f80;void*f88;void*f90;void*f98;void*fa0;void*fa8;void*fb0;void*fb8;void*fc0;void*fc8;void*fd0;void*fd8;void*fe0;void*fe8;void*ff0;void*ff8;void*f100;void*f108;TESObjectREFR();};template<class T>class NiPointer{public:T*m_pObject;NiPointer(T*p):m_pObject(p){if(p)p->Inc();m_pObject=p;}NiPointer(const NiPointer&o):m_pObject(o.m_pObject){if(m_pObject)m_pObject->Inc();}~NiPointer(){if(m_pObject)m_pObject->Dec();}};extern TESObjectREFR*TESQuest_pLocationsTestCharacter;extern void*pXMarker;
 class TESQuest{public:static NiPointer<TESObjectREFR>GetGoodLocationsTestCharacter();};
-NiPointer<TESObjectREFR> TESQuest::GetGoodLocationsTestCharacter(){Tag tag(0x57);if(!TESQuest_pLocationsTestCharacter){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void*memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(TESObjectREFR),0x10,true);TESObjectREFR*next=memory?new(memory)TESObjectREFR:0;TESObjectREFR*current=TESQuest_pLocationsTestCharacter;if(current!=next){TESObjectREFR*old=current;if(next)next->Inc();current=next;TESQuest_pLocationsTestCharacter=next;if(old){old->Dec();current=TESQuest_pLocationsTestCharacter;}}current->SetTemporary();TESQuest_pLocationsTestCharacter->SetBase(pXMarker);}return NiPointer<TESObjectREFR>(TESQuest_pLocationsTestCharacter);}
+NiPointer<TESObjectREFR> TESQuest::GetGoodLocationsTestCharacter(){Tag tag(0x57);if(!TESQuest_pLocationsTestCharacter){void*memory=MemoryManager::Instance().Allocate(sizeof(TESObjectREFR),0x10,true);TESObjectREFR*next=memory?new(memory)TESObjectREFR:0;TESObjectREFR*current=TESQuest_pLocationsTestCharacter;if(current!=next){TESObjectREFR*old=current;if(next)next->Inc();current=next;TESQuest_pLocationsTestCharacter=next;if(old){old->Dec();current=TESQuest_pLocationsTestCharacter;}}current->SetTemporary();TESQuest_pLocationsTestCharacter->SetBase(pXMarker);}return NiPointer<TESObjectREFR>(TESQuest_pLocationsTestCharacter);}
 }   // namespace ns_TESQuest_GetGoodLocationsTestCharacter
 
 // @f4 0x1405ddde0  shared/tesforms/character/TESQuest.cpp:6455
@@ -5382,10 +5376,7 @@ public:
 };
 
 
-// src: PDB 1.10.155 (base)
-class TESTopicInfo : public TESForm
-{
-};
+class TESTopicInfo;
 
 // src: PC_PDB_2019 0x14058da70 (SetSceneActive); src: PDB 1.10.155 (bases, the members with their offsets; the
 // size, 0xe8)
@@ -5812,15 +5803,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -8342,51 +8331,54 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(entry_type* apEntries, unsigned int auiHash, const key_type& akKey, const value_type& akValue, F& arFunctor)
 {
-    if (!apEntries)
-        return false;
-    entry_type* pBucket = &apEntries[auiHash & (this->uiCapacity - 1)];
-    if (!pBucket->pNext)
-    {
-        pBucket->kKey = akKey;
-        pBucket->kValue = akValue;
-        pBucket->pNext = this->pSentinel;
-        --this->uiFree;
-        return true;
-    }
-    entry_type* pEntry = pBucket;
-    do
-    {
-        if (pEntry->kKey == akKey)
-        {
-            pEntry->kValue = akValue;
-            return true;
+    bool result = false;
+    if (apEntries) {
+        entry_type* head = &apEntries[auiHash & (this->uiCapacity - 1)];
+        if (!head->pNext) {
+            entry_type* const next = this->pSentinel;
+            head->kKey = akKey;
+            head->kValue = akValue;
+            head->pNext = next;
+            --this->uiFree;
+            result = true;
+        } else {
+            entry_type* entry = head;
+            do {
+                if (entry->kKey == akKey) {
+                    entry->kValue = akValue;
+                    result = true;
+                } else {
+                    entry = entry->pNext;
+                }
+            } while (!result && entry != this->pSentinel);
+            if (!result) {
+                entry = GetNewEntry(apEntries);
+                if (entry) {
+                    entry_type* home = &apEntries[typename Traits::hash_policy()(head->kKey) & (this->uiCapacity - 1)];
+                    if (head == home) {
+                        // the slot holds the head of this key's own chain: the new entry becomes its second
+                        entry_type* const next = head->pNext;
+                        entry->kKey = akKey;
+                        entry->kValue = akValue;
+                        entry->pNext = next;
+                        head->pNext = entry;
+                    } else {
+                        // the slot holds an entry of another chain: that one moves to the free slot
+                        while (home->pNext != head)
+                            home = home->pNext;
+                        memcpy_s(entry, sizeof(entry_type), head, sizeof(entry_type));
+                        home->pNext = entry;
+                        entry_type* const next = this->pSentinel;
+                        head->kKey = akKey;
+                        head->kValue = akValue;
+                        head->pNext = next;
+                    }
+                    result = true;
+                }
+            }
         }
-        pEntry = pEntry->pNext;
-    } while (pEntry != this->pSentinel);
-
-    entry_type* pFree = GetNewEntry(apEntries);
-    if (!pFree)
-        return false;
-    entry_type* pHome = &apEntries[typename Traits::hash_policy()(pBucket->kKey) & (this->uiCapacity - 1)];
-    if (pBucket == pHome)
-    {
-        pFree->kKey = akKey;
-        pFree->kValue = akValue;
-        pFree->pNext = pBucket->pNext;
-        pBucket->pNext = pFree;
     }
-    else
-    {
-        entry_type* pPrev = pHome;
-        while (pPrev->pNext != pBucket)
-            pPrev = pPrev->pNext;
-        memcpy_s(pFree, sizeof(entry_type), pBucket, sizeof(entry_type));
-        pPrev->pNext = pFree;
-        pBucket->pNext = this->pSentinel;
-        pBucket->kKey = akKey;
-        pBucket->kValue = akValue;
-    }
-    return true;
+    return result;
 }
 
 template <class Key, class Value>
@@ -8409,8 +8401,6 @@ class BSTArray : public Allocator, public BSTArrayBase
 public:
     BSTArray() {}
 
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 template <class T, class Allocator>

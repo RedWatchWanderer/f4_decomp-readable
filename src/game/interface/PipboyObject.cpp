@@ -3,6 +3,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <vector>
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -1588,11 +1589,7 @@ public:
 
 template <class Key, class Value>
 struct BSTHashMap {
-    struct Entry {
-        Key key;
-        Value value;
-        Entry* next;
-    };
+    struct Entry;
 
     uintptr_t traitsState;
     unsigned reserved;
@@ -1664,7 +1661,6 @@ uint32_t PipboyObject_lambda_80efccc5_operator_call(char* self, char* parameter0
 {
     uint8_t value1 = *((apMember + 0xC));
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(apMember);
         (*reinterpret_cast<void (***)(char*)>(apMember))[1](apMember);
     }
     return 1;
@@ -1676,7 +1672,6 @@ uint32_t PipboyObject_lambda_80efccc5_helper_func_cdecl(char* parameter0, char* 
 {
     uint8_t value1 = *((apMember + 0xC));
     if (value1 != 0) {
-        char* value2 = *reinterpret_cast<char**>(apMember);
         (*reinterpret_cast<void (***)(char*)>(apMember))[1](apMember);
     }
     return 1;
@@ -2093,10 +2088,6 @@ template BSTDefaultScatterTable<BSFixedString, PipboyValue*>::TableBase::~BSTSca
 
 // @f4 0x140c32930
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PipboyValue {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyValue(void* apArg1, int apArg2)
@@ -2105,11 +2096,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyValue(void* apArg1, int ap
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2117,11 +2104,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_PipboyValue(void* apArg1, int ap
 
 // @f4 0x140c32990
 namespace ns_PipboyObject_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class PipboyObject;
 
 void PipboyObject_dtor(PipboyObject* object);  // PipboyObject's destructor
@@ -2132,10 +2114,7 @@ void* ScalarDeletingDestructor(PipboyObject* object, unsigned int flags)
 {
     PipboyObject_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

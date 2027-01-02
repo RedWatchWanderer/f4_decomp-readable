@@ -9,6 +9,7 @@
 #include "shared/BSSystemFile.h"
 #include "types/NiFile.h"
 #include "layout/NiFile.h"
+#include "NewOverloads.h"
 
 // @f4 0x141b3e8f0  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:143
 namespace ns_NiFile_dtor {
@@ -22,7 +23,7 @@ struct NiFile {
     void* vtable;
     uint8_t unk08[0x28];
     void* m_pBuffer;
-    uint8_t unk38[0x14];
+    uint8_t m_kSystemFile[0x14];
     uint8_t m_bGood;
 };
 
@@ -33,7 +34,7 @@ extern "C" void NiFile_dtor(NiFile* self)
         NiFile_Flush(self);
     }
     NiFree_NiMemoryDefines(self->m_pBuffer);
-    BSSystemFile_dtor(&self->unk38);
+    BSSystemFile_dtor(&self->m_kSystemFile);
     NiBinaryStream_dtor(self);
 }
 }   // namespace ns_NiFile_dtor
@@ -100,8 +101,7 @@ uint64_t NiFile_GetFileSize(layout::NiFile* self)
     const uint64_t callResult1 = BSSystemFile_DoGetSize(reinterpret_cast<uint64_t>(&self->m_kSystemFile), reinterpret_cast<uintptr_t>(&uiSize));
     self->m_kSystemFile.uiFlags = (self->m_kSystemFile.uiFlags & 0x80000000u);
     self->m_kSystemFile.uiFlags = (self->m_kSystemFile.uiFlags | static_cast<uint32_t>(callResult1));
-    const uint64_t value4 = uiSize;
-    return value4;
+    return uiSize;
 }
 
 // @f4 0x141b3ea30  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:211
@@ -344,8 +344,7 @@ uint64_t NiFile_DiskWrite(layout::NiFile* self, uint64_t pBuffer, uint64_t auiBy
     const uint64_t callResult1 = BSSystemFile_DoWrite(reinterpret_cast<uint64_t>(&self->m_kSystemFile), pBuffer, auiBytes, reinterpret_cast<uintptr_t>(&uibyteswritten));
     self->m_kSystemFile.uiFlags = (self->m_kSystemFile.uiFlags & 0x80000000u);
     self->m_kSystemFile.uiFlags = (self->m_kSystemFile.uiFlags | static_cast<uint32_t>(callResult1));
-    const uint64_t value5 = uibyteswritten;
-    return value5;
+    return uibyteswritten;
 }
 
 // @f4 0x141b3edc0  gamebryo/corelibs/nisystem/win32/NiFile_Win32.cpp:389
@@ -387,11 +386,7 @@ struct NiFile
     unsigned char m_bGood; // +0x4c
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiFile_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, NiFile*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiFree_NiMemoryDefines(void*);
 void* NiFile_Flush(NiFile*, int);
 void* NiBinaryStream_dtor(NiFile*);
@@ -409,11 +404,7 @@ NiFile* NiFile_scalar_deleting_dtor(NiFile* apArg1, int apArg2)
     NiBinaryStream_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

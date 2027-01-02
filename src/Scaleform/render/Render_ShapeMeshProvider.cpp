@@ -1423,7 +1423,7 @@ struct ShapeMeshProvider
     void* m0; // +0x0
     uint8_t pad8[0x8];
     void* m10; // +0x10
-    unsigned char m18; // +0x18
+    unsigned char hKeySet; // +0x18
     uint8_t pad19[0xf];
     void* DrawLayers_Data_Data; // +0x28
     uint8_t pad30[0x10];
@@ -1476,7 +1476,7 @@ void Scaleform_Render_ShapeMeshProvider_dtor(ShapeMeshProvider* apArg1)
     Scaleform_Memory_pGlobalHeap->Free(apArg1->DrawLayers_Data_Data);
     apArg1->m0 = Scaleform_Render_MeshProvider_KeySupport_vftable_RefCountBase;
     apArg1->m10 = Scaleform_Render_MeshProvider_KeySupport_vftable;
-    Scaleform_Render_MeshKeySetHandle_releaseCache(&apArg1->m18);
+    Scaleform_Render_MeshKeySetHandle_releaseCache(&apArg1->hKeySet);
     apArg1->m10 = Scaleform_Render_MeshProvider_vftable;
     Scaleform_RefCountImplCore_dtor(apArg1);
 }
@@ -2203,8 +2203,7 @@ void ShapeMeshProvider::AttachShape(void* shape, void* shapeMorph)
             void* value6;
             if (result3 != 0)
             {
-                void* result4 = Scaleform_Render_MorphShapeData_ctor(result3, shapeMorph);
-                value6 = result4;
+                value6 = Scaleform_Render_MorphShapeData_ctor(result3, shapeMorph);
             }
             else
             {
@@ -3571,18 +3570,18 @@ void Scaleform_Render_Matrix2x4_float_SetInverse(void* self, void* arg);
 struct Transform {
     uint64_t unk00;
     uint64_t unk08;
-    uint32_t unk10;
+    uint32_t M_1_0;
     uint32_t unk14;
     uint32_t unk18;
-    uint32_t unk1c;
+    uint32_t M_1_3;
 };
 
 Transform* Scaleform_Render_Matrix2x4_float_GetInverse(void* arg, Transform* self)
 {
     self->unk00 = 0x3f800000;
     self->unk08 = 0;
-    self->unk10 = 0;
-    self->unk1c = 0;
+    self->M_1_0 = 0;
+    self->M_1_3 = 0;
     *(uint64_t*)&self->unk14 = 0x3f800000;
     Scaleform_Render_Matrix2x4_float_SetInverse(self, arg);
     return self;
@@ -4290,12 +4289,26 @@ unsigned int ShapeMeshProvider::GetStrokeStyleCount()
 }   // namespace ns_Scaleform_Render_ShapeMeshProvider_GetStrokeStyleCount
 
 // @f4 0x1421d80d0  Scaleform/render/Render_ShapeMeshProvider.h:154
+namespace Scaleform
+{
+namespace Render
+{
+struct ShapeMeshProvider
+{
+    char pad0[0x28];
+    int64_t DrawLayers_Data_Data; // +0x28
+    char pad30[0x10];
+    int64_t FillToStyleTable_Data_Data; // +0x40
+};
+}
+}
+
 uint32_t Scaleform_Render_ShapeMeshProvider_GetStyleByFillIdx(int64_t self,uint64_t drawLayer,int fillIdx)
 {
   return *(uint32_t *)
-          (*(int64_t *)(self + 0x40) +
+          (reinterpret_cast<Scaleform::Render::ShapeMeshProvider*>(self)->FillToStyleTable_Data_Data +
           (uint64_t)
-          (uint32_t)(*(int *)(*(int64_t *)(self + 0x28) + 4 + (drawLayer & 0xffffffff) * 0x14) +
+          (uint32_t)(*(int *)(reinterpret_cast<Scaleform::Render::ShapeMeshProvider*>(self)->DrawLayers_Data_Data + 4 + (drawLayer & 0xffffffff) * 0x14) +
                 fillIdx) * 4);
 }
 
@@ -4358,9 +4371,21 @@ const StrokeSorter::VertexType& StrokeSorter::GetVertex(unsigned int pathIdx,
 }   // namespace ns_Scaleform_Render_StrokeSorter_GetVertex
 
 // @f4 0x1421d8140  Scaleform/render/render_tessdefs.h:143
+namespace Scaleform
+{
+namespace Render
+{
+struct VertexPath
+{
+    char pad0[0x28];
+    int64_t Vertices_Pages; // +0x28
+};
+}
+}
+
 int64_t Scaleform_Render_VertexPath_GetVertex(int64_t self,uint32_t idx)
 {
-  return *(int64_t *)(*(int64_t *)(self + 0x28) + (uint64_t)(idx >> 4) * 8) +
+  return *(int64_t *)(reinterpret_cast<Scaleform::Render::VertexPath*>(self)->Vertices_Pages + (uint64_t)(idx >> 4) * 8) +
          (uint64_t)(idx & 0xf) * 8;
 }
 
@@ -4393,9 +4418,21 @@ namespace Scaleform
 }   // namespace ns_Scaleform_Render_Scale9GridTess_GetVertexCount
 
 // @f4 0x1421d8170  Scaleform/render/Render_Stroker.h:395
+namespace Scaleform
+{
+namespace Render
+{
+struct StrokeSorter
+{
+    char pad0[0xC0];
+    int64_t OutPaths_Pages; // +0xC0
+};
+}
+}
+
 uint32_t Scaleform_Render_StrokeSorter_GetVertexCount_uint(int64_t self,uint32_t pathIdx)
 {
-  return *(uint32_t *)(*(int64_t *)(*(int64_t *)(self + 0xc0) + (uint64_t)(pathIdx >> 4) * 8) + 4
+  return *(uint32_t *)(*(int64_t *)(reinterpret_cast<Scaleform::Render::StrokeSorter*>(self)->OutPaths_Pages + (uint64_t)(pathIdx >> 4) * 8) + 4
                   + (uint64_t)(pathIdx & 0xf) * 8) & 0xfffffff;
 }
 
@@ -5184,26 +5221,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -5464,26 +5482,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -7449,11 +7448,11 @@ struct TransformerWrapper { char pad00[0x8]; const layout::Render_Matrix2x4_floa
 
 void Scaleform_Render_TransformerWrapper_Transform_Matrix2x4(TransformerWrapper* self,float *x,float *y)
 {
-  const layout::Render_Matrix2x4_float* value3 = self->Tr;
+  const layout::Render_Matrix2x4_float* tr = self->Tr;
   float value1 = *x;
   float value2 = *y;
-  *x = value2 * value3->M[0][1] + value1 * value3->M[0][0] + value3->M[0][3];
-  *y = value2 * value3->M[1][1] + value1 * value3->M[1][0] + value3->M[1][3];
+  *x = value2 * tr->M[0][1] + value1 * tr->M[0][0] + tr->M[0][3];
+  *y = value2 * tr->M[1][1] + value1 * tr->M[1][0] + tr->M[1][3];
 }
 }   // namespace ns_Scaleform_Render_TransformerWrapper_Transform_Matrix2x4
 

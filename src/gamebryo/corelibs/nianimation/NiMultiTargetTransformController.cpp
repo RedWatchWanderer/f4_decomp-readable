@@ -9,6 +9,7 @@
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiBinaryStream.h"
 #include "NiObject.h"
 #include "shared/FixedString.h"
@@ -273,42 +274,6 @@ void SaveBinary(NiMultiTargetTransformController* controller, NiStream& kStream)
 
 // @f4 0x141c1c3e0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:367
 namespace ns_NiMultiTargetTransformController_IsEqual {
-// src: modding community (Gamebryo NiObject: IsEqual is vtable slot 31)
-class NiAVObject {
-public:
-    virtual ~NiAVObject();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual bool IsEqual(NiAVObject* other);
-};
 
 // src: RTTI (.?AVNiMultiTargetTransformController@@) seen through the members this function compares; a separate
 // stand-in name because another function of this file declares the class for its update loop.
@@ -339,11 +304,11 @@ bool IsEqual(NiMultiTargetTransformController* controller, NiMultiTargetTransfor
     if (pkObject->m_usNumInterps != controller->m_usNumInterps) {
         return false;
     }
-    for (uint16_t i = 0; i < controller->m_usNumInterps; ++i) {
-        if ((controller->m_ppkTargets[i] && !pkObject->m_ppkTargets[i]) || (!controller->m_ppkTargets[i] && pkObject->m_ppkTargets[i])) {
+    for (uint16_t us = 0; us < controller->m_usNumInterps; ++us) {
+        if ((controller->m_ppkTargets[us] && !pkObject->m_ppkTargets[us]) || (!controller->m_ppkTargets[us] && pkObject->m_ppkTargets[us])) {
             return false;
         }
-        if (controller->m_ppkTargets[i] && !pkObject->m_ppkTargets[i]->IsEqual(controller->m_ppkTargets[i])) {
+        if (controller->m_ppkTargets[us] && !pkObject->m_ppkTargets[us]->IsEqual(controller->m_ppkTargets[us])) {
             return false;
         }
     }
@@ -353,11 +318,7 @@ bool IsEqual(NiMultiTargetTransformController* controller, NiMultiTargetTransfor
 
 // @f4 0x141c1c560  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:29
 namespace ns_NiMultiTargetTransformController_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern char NiMultiTargetTransformController_vftable[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiTimeController_dtor(void*);
 void NiFree_NiMemoryDefines(void*);
 
@@ -382,11 +343,7 @@ void NiMultiTargetTransformController_dtor(NiMultiTargetTransformController* sel
         }
         else
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, hdr, 0);
+            operator delete[](hdr);
         }
     }
     NiFree_NiMemoryDefines(self->m_ppkTargets);
@@ -576,11 +533,6 @@ void NiMultiTargetTransformController_SetInterpolator()
 namespace ns_NiMultiTargetTransformController_CreatePoseInterpolator {
 // NiMultiTargetTransformController_CreatePoseInterpolator - NiMultiTargetTransformController::CreatePoseInterpolator  // src: PDB 1.10.155
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(void* aBuffer, void* aFence);
-extern void* MemoryManager_Allocate(void* aPool, unsigned aSize, unsigned aAlign, bool aClear);
 extern void NiQuaternion_FromRotation(void* aQuaternion, const void* aMatrix);
 extern void* NiTransformInterpolator_ctor_NiQuatTransform(void* aInterpolator, const void* aPoseValue);
 
@@ -619,10 +571,7 @@ void* NiMultiTargetTransformController_CreatePoseInterpolator(NiMultiTargetTrans
     float rz = kRotate.m_fZ;
     float scale = pkTarget->m_kLocal.m_fScale;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x48, 0, false);
+    void* result = operator new(0x48);
     if (result != nullptr)
     {
         NiQuatTransform pose;
@@ -675,72 +624,6 @@ NiBlendTransformInterpolator* NiMultiTargetTransformController::NiMultiTargetTra
 namespace ns_NiMultiTargetTransformController_GuaranteeTimeRange {
 // src: reasoned. One interpolator held inline by the controller (72 bytes); vtable slot 53 updates it with the time
 // and weight the controller was given.
-class NiBlendTransformInterpolator {
-public:
-    virtual ~NiBlendTransformInterpolator();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void Unk40();
-    virtual void Unk41();
-    virtual void Unk42();
-    virtual void Unk43();
-    virtual void Unk44();
-    virtual void Unk45();
-    virtual void IsBoolValueSupported();
-    virtual void IsFloatValueSupported();
-    virtual void IsQuaternionValueSupported();
-    virtual void IsPoint3ValueSupported();
-    virtual void IsColorAValueSupported();
-    virtual void IsTransformValueSupported();
-    virtual void Collapse();
-    virtual void GuaranteeTimeRange(float time, float weight);
-
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* m_pkInterpArray;
-    NiInterpolator* m_pkSingleInterpolator;
-    void* unk30;
-    void* unk38;
-    void* unk40;
-};
 
 // src: RTTI (.?AVNiMultiTargetTransformController@@); fields from this function
 class NiMultiTargetTransformController {
@@ -1128,10 +1011,6 @@ NiMultiTargetTransformController* NiMultiTargetTransformController_ctor(NiMultiT
 
 // @f4 0x141c1d170
 namespace ns_NiBlendTransformInterpolator_vector_deleting_dtor {
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void*,void*);
-void MemoryManager_Deallocate(void*,void*,int);
 void NiBlendInterpolator_dtor(void* object);
 
 
@@ -1143,9 +1022,7 @@ struct ArrayHeader_141c1d170
 
 static inline void ReleaseBlock_141c1d170(void* block)
 {
-    if ((*&MemoryManager_Instance_uiinitFence) != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, (void*)(&MemoryManager_Instance_uiinitFence));
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 void* NiBlendTransformInterpolator_vector_deleting_dtor(NiBlendTransformInterpolator* elements, uint32_t flags)

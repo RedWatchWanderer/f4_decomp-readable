@@ -2,27 +2,15 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
+#include "NewOverloads.h"
 
 // @f4 0x141c556c0  gamebryo/corelibs/nianimation/NiBoolInterpController.cpp:31
 // src: PC_PDB_2019 0x141c556c0
 class NiBoolInterpolator;
-class MemoryManager {
-  friend class NiBoolInterpolator;
-protected:
-  static void UpdateInitState(char* buf, unsigned* fence);
-public:
-  void* Allocate(unsigned __int64 size, unsigned align, bool aligned);
-};
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 class NiInterpolator { public: virtual void Dummy(); };
 class NiBoolInterpolator : public NiInterpolator {
 public:
   NiBoolInterpolator(bool b);
-  static void* operator new(unsigned __int64 size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
-  }
   char pad[0x28];
 };
 class NiBoolInterpController {

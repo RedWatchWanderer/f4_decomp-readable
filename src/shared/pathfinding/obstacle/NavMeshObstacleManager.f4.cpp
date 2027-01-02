@@ -752,7 +752,7 @@ public:
 void NavMeshObstacleManager::Update()
 {
     uint8_t *self = (uint8_t *)this;
-    uint32_t v5;
+    uint32_t processedTaskCount;
     uint32_t iBackgroundTaskCount;
 
     MemoryContextScope ctx0(0x4b);
@@ -767,9 +767,9 @@ void NavMeshObstacleManager::Update()
         break;
     case 2:
         if (((NavMeshObstacleManager *)(self))->GetBackgroundTaskCount() != 0) {
-            v5 = ((NavMeshObstacleManager *)(self))->GetProcessedTaskCount();
+            processedTaskCount = ((NavMeshObstacleManager *)(self))->GetProcessedTaskCount();
             iBackgroundTaskCount = ((NavMeshObstacleManager *)(self))->GetBackgroundTaskCount();
-            if (v5 != iBackgroundTaskCount) break;
+            if (processedTaskCount != iBackgroundTaskCount) break;
             if (self[0x2ac] == 0) {
                 ((BSPathManager *)(((uint8_t *)(BSPathManager::QInstance()))))->RequestPause();
                 self[0x2ac] = 1;
@@ -820,7 +820,7 @@ void NavMeshObstacleManager::Update()
             ((NavMeshObstacleManager *)(self))->ProcessActivatedObstacles();
         }
         ((NavMeshObstacleManager *)(self))->ProcessMovingReferences();
-        v5 = ((NavMeshObstacleManager *)(self))->GetProcessedTaskCount();
+        processedTaskCount = ((NavMeshObstacleManager *)(self))->GetProcessedTaskCount();
         iBackgroundTaskCount = ((NavMeshObstacleManager *)(self))->GetBackgroundTaskCount();
         if ((int)(*(uint32_t *)(self + 0x24c) - *(uint32_t *)(self + 0x250)) != 0) {
             if (iBackgroundTaskCount != 0) goto chk;
@@ -829,7 +829,7 @@ void NavMeshObstacleManager::Update()
             if (iBackgroundTaskCount == 0) break;
         }
     chk:
-        if (iBackgroundTaskCount != v5) break;
+        if (iBackgroundTaskCount != processedTaskCount) break;
     ready:
         if (0.0f >= *(float *)(self + 0x2b0)) {
             if (self[0x2ac] == 0) {
@@ -981,7 +981,7 @@ public:
     virtual void Unk03();
     virtual void Unk04();
     virtual void VAPrintX();
-    virtual void Print(DEBUGTEXT_LOCATION aeLocation, int aiColor, const char* apFormat, ...);
+    virtual void PrintLine(DEBUGTEXT_LOCATION aeLocation, int aiColor, const char* apFormat, ...);
 };
 
 class ObstacleTaskData {
@@ -1230,15 +1230,15 @@ public:
 // src: PC_PDB_2019 0x1407582c0
 void NavMeshObstacleManager::PrintDebugText(IDebugText* apText)
 {
-    apText->Print(static_cast<DEBUGTEXT_LOCATION>(0), 1, "Background Tasks:");
+    apText->PrintLine(static_cast<DEBUGTEXT_LOCATION>(0), 1, "Background Tasks:");
     for (uint32_t i = 0; i < BackgroundTasks.size; ++i)
         BackgroundTasks[i]->PrintDebugText(static_cast<DEBUGTEXT_LOCATION>(DTL_LEFT), apText);
     apText->SkipLine(static_cast<DEBUGTEXT_LOCATION>(0), 3);
-    apText->Print(static_cast<DEBUGTEXT_LOCATION>(0), 1, "Next Batch:");
+    apText->PrintLine(static_cast<DEBUGTEXT_LOCATION>(0), 1, "Next Batch:");
     DebugTextPrinterFunctor ftor(apText);
     for (BSTHashMap<unsigned int, ObstacleTaskData*, BSTDefaultScatterTable>::iterator it = CurrentNavMeshTaskMap.begin(), itEnd = CurrentNavMeshTaskMap.end(); it != itEnd; ++it)
         it->second->PrintDebugText(static_cast<DEBUGTEXT_LOCATION>(DTL_LEFT), apText);
-    apText->Print(static_cast<DEBUGTEXT_LOCATION>(2), 1, "Current Navmeshes:");
+    apText->PrintLine(static_cast<DEBUGTEXT_LOCATION>(2), 1, "Current Navmeshes:");
     if (tes->GetCurrentCell()) {
         int cellx;
         int celly;
@@ -1254,15 +1254,15 @@ void NavMeshObstacleManager::PrintDebugText(IDebugText* apText)
                         if (pNavMeshes) {
                             for (uint32_t i = 0; i < pNavMeshes->size; ++i) {
                                 NiPointer<NavMesh> spNavMesh = pNavMeshes->GetNavMesh(i);
-                                apText->Print(static_cast<DEBUGTEXT_LOCATION>(2), 1, "Navmesh %08x:", spNavMesh->iFormID);
+                                apText->PrintLine(static_cast<DEBUGTEXT_LOCATION>(2), 1, "Navmesh %08x:", spNavMesh->iFormID);
                                 for (uint32_t j = 0; j < spNavMesh->ObstacleUndoA.size; ++j) {
                                     NiPointer<BSNavmeshObstacleUndoData> spUndo = spNavMesh->ObstacleUndoA[j];
                                     switch (spUndo->eType) {
                                     case 1:
-                                        apText->Print(static_cast<DEBUGTEXT_LOCATION>(2), 1, "\tObstacle %08x (ACTIVE)", spUndo->spObstacle ? spUndo->spObstacle->uiFormID : -1);
+                                        apText->PrintLine(static_cast<DEBUGTEXT_LOCATION>(2), 1, "\tObstacle %08x (ACTIVE)", spUndo->spObstacle ? spUndo->spObstacle->uiFormID : -1);
                                         break;
                                     case 2:
-                                        apText->Print(static_cast<DEBUGTEXT_LOCATION>(2), 1, "\tObstacle %08x (UNDONE)", spUndo->spObstacle ? spUndo->spObstacle->uiFormID : -1);
+                                        apText->PrintLine(static_cast<DEBUGTEXT_LOCATION>(2), 1, "\tObstacle %08x (UNDONE)", spUndo->spObstacle ? spUndo->spObstacle->uiFormID : -1);
                                         break;
                                     }
                                 }
@@ -1273,7 +1273,7 @@ void NavMeshObstacleManager::PrintDebugText(IDebugText* apText)
             }
         }
     }
-    apText->Print(static_cast<DEBUGTEXT_LOCATION>(1), 3, "Current Obstacles:");
+    apText->PrintLine(static_cast<DEBUGTEXT_LOCATION>(1), 3, "Current Obstacles:");
     BSContainer::ForEachResult result = BSContainer::Continue;
     for (BSTHashMap<unsigned int, NiPointer<BSNavmeshReferenceObstacleArray>, BSTDefaultScatterTable>::iterator it = FormIDMap.begin(), itEnd = FormIDMap.end(); it != itEnd && result == BSContainer::Continue; ++it)
         result = ftor.DebugTextPrinterFunctor_operator_call_NiPointer(it->first, it->second);
@@ -2648,35 +2648,45 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::ConditionalRemoveAt(Entry* table, unsigned int hash, const Key& key, F& functor)
 {
-    bool removed = false;
-    if (table) {
+    bool result = false;
+    if (table)
+    {
         Entry* entry = GetEntry(table, hash);
-        if (!entry->IsEmpty()) {
+        if (!entry->IsEmpty())
+        {
             Entry* previous = 0;
-            do {
-                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
-                    if (functor(entry->GetValue())) {
-                        Entry* next = entry->GetNext();
-                        removed = true;
-                        if (next == sentinel) {
-                            if (previous)
-                                previous->SetNext(sentinel);
-                            entry->~Entry();
-                        } else {
-                            entry->~Entry();
-                            entry->Relocate(*next);
-                            next->SetNext(0);
-                        }
-                        ++freeCount;
+            do
+            {
+                if (Traits::Hasher::Equal(entry->GetKey(), key))
+                {
+                    result = functor(entry->GetValue());
+                    if (!result)
+                        break;
+                    Entry* next = entry->GetNext();
+                    if (next == sentinel)
+                    {
+                        if (previous)
+                            previous->SetNext(sentinel);
+                        entry->~Entry();
                     }
-                    break;
+                    else
+                    {
+                        // the second entry of the chain moves into the slot of the removed one
+                        entry->~Entry();
+                        entry->Relocate(*next);
+                        next->SetNext(0);
+                    }
+                    ++freeCount;
                 }
-                previous = entry;
-                entry = entry->GetNext();
-            } while (entry != sentinel);
+                else
+                {
+                    previous = entry;
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
         }
     }
-    return removed;
+    return result;
 }
 
 template <class Traits>
@@ -3215,11 +3225,7 @@ class hknpBodyIdBaseDiscriminant;
 
 
 
-class bhkNPCollisionObject {
-public:
-    hknpBodyId GetBodyId() const;
-    const hknpBody* GetBody() const;
-};
+class bhkNPCollisionObject;
 
 class BSNavmeshObstacleData : public NiRefObject {
 public:
@@ -3492,7 +3498,7 @@ public:
         return found;
     }
 
-    Entry* GetNewEntry();
+    Entry* GetNewEntry(Entry* table);
 
     template <class F>
     bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
@@ -3509,42 +3515,44 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
 {
+    bool result = false;
     if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
+        Entry* head = GetEntry(table, hash);
+        if (head->IsEmpty()) {
+            head->Construct(key, value, sentinel);
             --freeCount;
-            return true;
-        }
-
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
+            result = true;
+        } else {
+            Entry* entry = head;
+            do {
+                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
+                    functor(entry->GetValue());
+                    entry->GetValue() = value;
+                    result = true;
+                } else {
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
+            if (!result) {
+                entry = GetNewEntry(table);
+                if (entry) {
+                    Entry* home = GetEntry(table, Traits::Hasher::Hash(head->GetKey()));
+                    if (head == home) {
+                        entry->Construct(key, value, head->GetNext());
+                        head->SetNext(entry);
+                    } else {
+                        while (home->GetNext() != head)
+                            home = home->GetNext();
+                        entry->Relocate(*head);
+                        home->SetNext(entry);
+                        head->Construct(key, value, sentinel);
+                    }
+                    result = true;
+                }
             }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry();
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
         }
-        return false;
     }
-    return false;
+    return result;
 }
 
 template <class Traits>
@@ -4418,35 +4426,45 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::ConditionalRemoveAt(Entry* table, unsigned int hash, const Key& key, F& functor)
 {
-    bool removed = false;
-    if (table) {
+    bool result = false;
+    if (table)
+    {
         Entry* entry = GetEntry(table, hash);
-        if (!entry->IsEmpty()) {
+        if (!entry->IsEmpty())
+        {
             Entry* previous = 0;
-            do {
-                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
-                    if (functor(entry->GetValue())) {
-                        Entry* next = entry->GetNext();
-                        removed = true;
-                        if (next == sentinel) {
-                            if (previous)
-                                previous->SetNext(sentinel);
-                            entry->~Entry();
-                        } else {
-                            entry->~Entry();
-                            entry->Relocate(*next);
-                            next->SetNext(0);
-                        }
-                        ++freeCount;
+            do
+            {
+                if (Traits::Hasher::Equal(entry->GetKey(), key))
+                {
+                    result = functor(entry->GetValue());
+                    if (!result)
+                        break;
+                    Entry* next = entry->GetNext();
+                    if (next == sentinel)
+                    {
+                        if (previous)
+                            previous->SetNext(sentinel);
+                        entry->~Entry();
                     }
-                    break;
+                    else
+                    {
+                        // the second entry of the chain moves into the slot of the removed one
+                        entry->~Entry();
+                        entry->Relocate(*next);
+                        next->SetNext(0);
+                    }
+                    ++freeCount;
                 }
-                previous = entry;
-                entry = entry->GetNext();
-            } while (entry != sentinel);
+                else
+                {
+                    previous = entry;
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
         }
     }
-    return removed;
+    return result;
 }
 
 template <class Traits>
@@ -5266,12 +5284,6 @@ public:
     uint64_t unk128[4];
 };
 
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
-};
-
 class TESObjectREFR : public TESForm {
 public:
     virtual void Predestroy();
@@ -5708,35 +5720,45 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::ConditionalRemoveAt(Entry* table, unsigned int hash, const Key& key, F& functor)
 {
-    bool removed = false;
-    if (table) {
+    bool result = false;
+    if (table)
+    {
         Entry* entry = GetEntry(table, hash);
-        if (!entry->IsEmpty()) {
+        if (!entry->IsEmpty())
+        {
             Entry* previous = 0;
-            do {
-                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
-                    if (functor(entry->GetValue())) {
-                        Entry* next = entry->GetNext();
-                        removed = true;
-                        if (next == sentinel) {
-                            if (previous)
-                                previous->SetNext(sentinel);
-                            entry->~Entry();
-                        } else {
-                            entry->~Entry();
-                            entry->Relocate(*next);
-                            next->SetNext(0);
-                        }
-                        ++freeCount;
+            do
+            {
+                if (Traits::Hasher::Equal(entry->GetKey(), key))
+                {
+                    result = functor(entry->GetValue());
+                    if (!result)
+                        break;
+                    Entry* next = entry->GetNext();
+                    if (next == sentinel)
+                    {
+                        if (previous)
+                            previous->SetNext(sentinel);
+                        entry->~Entry();
                     }
-                    break;
+                    else
+                    {
+                        // the second entry of the chain moves into the slot of the removed one
+                        entry->~Entry();
+                        entry->Relocate(*next);
+                        next->SetNext(0);
+                    }
+                    ++freeCount;
                 }
-                previous = entry;
-                entry = entry->GetNext();
-            } while (entry != sentinel);
+                else
+                {
+                    previous = entry;
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
         }
     }
-    return removed;
+    return result;
 }
 
 // @f4-second-body 0x140760eb0

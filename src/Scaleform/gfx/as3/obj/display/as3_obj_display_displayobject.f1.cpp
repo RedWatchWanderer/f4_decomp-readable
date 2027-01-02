@@ -19,7 +19,7 @@ extern void Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DispatchSingle
 
 void Scaleform_GFx_AS3_Instances_fl_display_Loader_ExecuteErrorEvent(layout::fl_display_Loader* self,uint64_t url)
 {
-  layout::fl_display_LoaderInfo* value1;
+  layout::fl_display_LoaderInfo* contentLoaderInfo;
   uint8_t buffer448 [32];
   uint64_t buffer428 [2];
   uint8_t buffer418 [1024];
@@ -27,10 +27,10 @@ void Scaleform_GFx_AS3_Instances_fl_display_Loader_ExecuteErrorEvent(layout::fl_
   uint64_t frame18 = security_cookie ^ (uint64_t)buffer448;
   if (self->pContentLoaderInfo.pObject != 0) {
     Scaleform_SFsprintf((uint64_t)(buffer418), (uint64_t)(0x400), (uint64_t)("Error reading %s"), url);
-    value1 = self->pContentLoaderInfo.pObject;
-    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateIOErrorEventObject((uint64_t)(value1), (uint64_t)(buffer428), (uint64_t)(buffer418));
-    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(buffer428[0] + 0x50, (uint64_t)(value1));
-    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DispatchSingleEvent((uint64_t)(value1), buffer428[0], (uint64_t)(0));
+    contentLoaderInfo = self->pContentLoaderInfo.pObject;
+    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_CreateIOErrorEventObject((uint64_t)(contentLoaderInfo), (uint64_t)(buffer428), (uint64_t)(buffer418));
+    Scaleform_GFx_AS3_SPtr_Scaleform_GFx_AS3_Instances_fl_Object_SetPtr(buffer428[0] + 0x50, (uint64_t)(contentLoaderInfo));
+    Scaleform_GFx_AS3_Instances_fl_events_EventDispatcher_DispatchSingleEvent((uint64_t)(contentLoaderInfo), buffer428[0], (uint64_t)(0));
     uint64_t last = buffer428[0];
     if (((last != 0) && ((last & 1) == 0)) &&
        ((*(uint32_t *)(last + 0x20) & 0x3fffff) != 0)) {
@@ -270,7 +270,7 @@ public:
 };
 
 namespace AS3 {
-class Value { public: char data[0x20]; };
+class Value;
 namespace Instances {
 namespace fl_geom { class Matrix { public: Render::Matrix2x4<float> GetMatrixF() const; }; }
 namespace fl_display {
@@ -1107,10 +1107,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-    typedef LONG T;
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -1173,12 +1169,10 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1386,9 +1380,7 @@ enum StatMovieView
 }}
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
+struct ASStringNode;
 }}
 namespace Scaleform
 {
@@ -1615,11 +1607,6 @@ typedef Matrix4x4<float>    Matrix4F;
 namespace Scaleform { namespace Render {
 template <typename T> T PixelsToTwips(T x) { return T((x) * T(20.)); }
 }}
-namespace Scaleform { namespace Render {
-class Cxform
-{
-};
-}}
 namespace Scaleform {
 namespace GFx {
 using Render::RectF;
@@ -1672,11 +1659,6 @@ private:
         Object* VObj;
         const Traits* pTraits;
     };
-    struct VStruct
-    {
-        V1U _1;
-        V2U _2;
-    };
 };
 template <int Stat> class RefCountCollector;
 }}}
@@ -1713,15 +1695,6 @@ class GASRefCountBase : public GASRefCountBaseType
 {
 };
 }}}
-namespace Scaleform { namespace GFx { namespace AS3 { namespace Abc
-{
-class HasTraits : public NewOverrideBase<StatMV_VM_AbcFile_Mem>
-{
-};
-class HasCode : public HasTraits
-{
-};
-}}}}
 namespace Scaleform {
 template<class T> class AutoPtr
 {
@@ -1745,9 +1718,7 @@ public:
 public:
     virtual void ForEachChild_GC(Collector* prcc, GcOp op) const;
 protected:
-    struct UserDataHolder : public NewOverrideBase<StatMV_VM_Instance_Mem>
-    {
-    };
+    struct UserDataHolder;
 private:
     SPtr<Traits>    pTraits;
     DynAttrsType    DynAttrs;
@@ -1826,9 +1797,6 @@ class MovieDefImpl;
 }}
 namespace Scaleform {
 namespace GFx {
-class State :  public RefCountBase<State, Stat_Default_Mem>
-{
-};
 class StateBag : public FileTypeConstants
 {
 protected:
@@ -1907,9 +1875,7 @@ class Value
 {
     friend class MovieImpl;
 protected:
-    class ObjectInterface : public NewOverrideBase<StatMV_Other_Mem>
-    {
-    };
+    class ObjectInterface;
 };
 typedef Render::DisplayHandle<Render::TreeRoot> MovieDisplayHandle;
 class Movie : public RefCountBase<Movie, StatMV_Other_Mem>, public StateBag
@@ -1958,15 +1924,9 @@ class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, Stat
 public:
     typedef Matrix2F                    Matrix;
     typedef Render::BlendMode           BlendType;
-    struct GeomDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
-    struct IndirectTransformDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
-    struct PerspectiveDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
+    struct GeomDataType;
+    struct IndirectTransformDataType;
+    struct PerspectiveDataType;
 protected:
     enum FlagMasks
     {
@@ -2863,7 +2823,7 @@ class BitmapData
 {
 public:
     uint8_t pad00[0x48];
-    ImageBase* pImageResource;
+    ImageBase* pImage;
     uint8_t pad50[8];
     uint32_t Width;
     uint32_t Height;
@@ -2885,9 +2845,9 @@ public:
 void Scaleform::GFx::AS3::Instances::fl_display::BitmapData::widthGet(long& result)
 {
     uint8_t local[16];
-    if (pImageResource != nullptr)
+    if (pImage != nullptr)
     {
-        Scaleform_GFx_ImageSize* size = pImageResource->GetRect(local);
+        Scaleform_GFx_ImageSize* size = pImage->GetRect(local);
         result = static_cast<long>(size->right - size->left);
     }
     else

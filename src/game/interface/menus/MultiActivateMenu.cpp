@@ -12,7 +12,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/AllocatorStub.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/DynamicMemoryManagementPol.h"
@@ -847,10 +847,10 @@ struct BSTSmallArray_MultiActivateManager_ButtonInfo_4
 bool UIUtils_ArraysEqual_MultiActivateManager(const BSTSmallArray_MultiActivateManager_ButtonInfo_4* arLHS, const BSTSmallArray_MultiActivateManager_ButtonInfo_4* arRHS)
 {
     uint32_t rightCount = arRHS->iSize;
-    bool equal = arLHS->iSize == rightCount;
+    bool areEqual = arLHS->iSize == rightCount;
     uint32_t i = 0;
 
-    while (equal && i < arLHS->iSize)
+    while (areEqual && i < arLHS->iSize)
     {
         const ButtonInfo* rhsData = arRHS->data();
         const ButtonInfo* lhsData = arLHS->data();
@@ -875,19 +875,19 @@ bool UIUtils_ArraysEqual_MultiActivateManager(const BSTSmallArray_MultiActivateM
 
             if (lhsItem->unk1c == rhsItem->unk1c && lhsItem->unk10 == rhsItem->unk10)
             {
-                equal = true;
+                areEqual = true;
                 goto next;
             }
         }
 
     mismatch:
-        equal = false;
+        areEqual = false;
 
     next:
         ++i;
     }
 
-    return equal;
+    return areEqual;
 }
 }   // namespace ns_UIUtils_ArraysEqual_MultiActivateManager
 
@@ -1553,11 +1553,6 @@ void CompanionListener_dtor(CompanionListener* apThis)
 
 // @f4 0x140b7cea0
 namespace ns_BSTEventSink_PickRefUpdateEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct PickRefUpdateEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -1575,10 +1570,7 @@ void* ScalarDeletingDestructor(BSTEventSink<PickRefUpdateEvent>* object, unsigne
 {
     object->BSTEventSink<PickRefUpdateEvent>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1586,11 +1578,6 @@ void* ScalarDeletingDestructor(BSTEventSink<PickRefUpdateEvent>* object, unsigne
 
 // @f4 0x140b7cef0
 namespace ns_BSTEventSink_scalar_deleting_dtor_CompanionMenuEnabled {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CompanionMenuEnabled;
 
 template <class TEvent> class BSTEventSink;
@@ -1610,10 +1597,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<CompanionMenuEn
 {
     object->BSTEventSink<BSTValueRequestEvent<CompanionMenuEnabled>>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1621,11 +1605,6 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<CompanionMenuEn
 
 // @f4 0x140b7cf40
 namespace ns_BSTEventSink_scalar_deleting_dtor_MultiActivateUseRolloverEvent {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MultiActivateUseRolloverEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -1645,10 +1624,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSTValueRequestEvent<MultiActivateUs
 {
     object->BSTEventSink<BSTValueRequestEvent<MultiActivateUseRolloverEvent>>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1667,12 +1643,6 @@ struct BSTSmartPointer_IMultiActivateUser { // src: PDB 1.10.155
     IMultiActivateUser* pPtr;
 };
 
-void __fastcall MemoryManager_UpdateInitState(char* a1, unsigned int* a2); // MemoryManager::UpdateInitState // src: PDB 1.10.155
-void __fastcall MemoryManager_Deallocate(void* a1, void* a2, int a3); // MemoryManager::Deallocate // src: PDB 1.10.155
-
-extern unsigned char MemoryManager_Instance_cbuffer[]; // MemoryManager::Instance::`2'::cbuffer // src: PDB 1.10.155
-extern unsigned int MemoryManager_Instance_uiinitFence; // MemoryManager::Instance::`2'::uiinitFence // src: PDB 1.10.155
-
 // BSTSmartPointer<IMultiActivateUser,BSTSmartPointerIntrusiveRefCount>::`scalar deleting destructor' // src: PDB 1.10.155
 BSTSmartPointer_IMultiActivateUser* __fastcall BSTSmartPointer_scalar_deleting_dtor_IMultiActivateUser(
     BSTSmartPointer_IMultiActivateUser* thisPtr, int a2)
@@ -1685,10 +1655,7 @@ BSTSmartPointer_IMultiActivateUser* __fastcall BSTSmartPointer_scalar_deleting_d
         }
     }
     if (a2 & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState((char*)MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisPtr, 0);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -1696,11 +1663,6 @@ BSTSmartPointer_IMultiActivateUser* __fastcall BSTSmartPointer_scalar_deleting_d
 
 // @f4 0x140b7d000
 namespace ns_BSTValueEventSource_CompanionMenuEnabled_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CompanionMenuEnabled;
 
 template <class T> class BSTValueEventSource;
@@ -1713,10 +1675,7 @@ void* ScalarDeletingDestructor(BSTValueEventSource<CompanionMenuEnabled>* object
 {
     BSTValueEventSource_CompanionMenuEnabled_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1724,11 +1683,6 @@ void* ScalarDeletingDestructor(BSTValueEventSource<CompanionMenuEnabled>* object
 
 // @f4 0x140b7d060
 namespace ns_BSTValueEventSource_MultiActivateUseRolloverEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MultiActivateUseRolloverEvent;
 
 template <class T> class BSTValueEventSource;
@@ -1741,10 +1695,7 @@ void* ScalarDeletingDestructor(BSTValueEventSource<MultiActivateUseRolloverEvent
 {
     BSTValueEventSource_MultiActivateUseRolloverEvent_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1752,10 +1703,6 @@ void* ScalarDeletingDestructor(BSTValueEventSource<MultiActivateUseRolloverEvent
 
 // @f4 0x140b7d160
 namespace ns_CompanionListener_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct Member18
 {
 	char data[0x8];
@@ -1778,9 +1725,7 @@ CompanionListener* CompanionListener_scalar_deleting_dtor(CompanionListener* apT
 	apThis->pVtable = IMultiActivateUser_vftable;
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -1816,11 +1761,6 @@ void* ScalarDeletingDestructor(IMultiActivateUser* object, unsigned int flags)
 
 // @f4 0x140b7d220
 namespace ns_MultiActivateManager_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MultiActivateManager;
 
 void MultiActivateManager_dtor(MultiActivateManager* object);  // MultiActivateManager's destructor
@@ -1831,10 +1771,7 @@ void* ScalarDeletingDestructor(MultiActivateManager* object, unsigned int flags)
 {
     MultiActivateManager_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

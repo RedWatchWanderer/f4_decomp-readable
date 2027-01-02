@@ -12,6 +12,7 @@
 #include "BSPointerHandle.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -84,10 +85,6 @@ ExtraDismemberedLimbs::ExtraDismemberedLimbs() : BSExtraData(0x5c), limbs(0), bE
 
 // @f4 0x1400b7350  shared/extradata/ExtraDataObjects.cpp:207
 namespace ns_ExtraDismemberedLimbs_dtor {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char*, unsigned int*);
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 extern void BSTArrayBase_dtor(BSTArrayBase*);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator*);
 
@@ -131,9 +128,7 @@ struct DismemberedLimb {
     struct Entries : BSTArrayHeapAllocator, BSTArrayBase {} entries;
     const char* name;
     static void operator delete(void* memory) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 };
 class ExtraDismemberedLimbs : public BSExtraData {
@@ -184,13 +179,6 @@ struct MemoryContextScope {
   ~MemoryContextScope() { etMemContextS = previous; }
 };
 
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer,
-                          unsigned int *apuiInitFence) throw();
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
-                           unsigned int auiAlignment,
-                           bool abAlignmentRequired) throw();
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *self) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase *self) throw();
 
@@ -233,12 +221,6 @@ struct DismemberedLimb {
       : fOffset(0), eLimb(0), bExploded(false), bHidden(false), bUnused(false),
         bApplied(false) {}
 
-  static void *operator new(size_t bytes) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),
-                         bytes, 0, false);
-  }
 };
 
 extern void BipedAnim_BuildObjectArray(BipedAnim *self,
@@ -613,9 +595,6 @@ struct REF_ACTIVATE_DATA {
         hActivateRef.iBits = 0;
     }
 
-    void* operator new(size_t auiSize) {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
 };
 
 void FreeActivateList(BSSimpleList<REF_ACTIVATE_DATA*>* apList);
@@ -631,7 +610,7 @@ static inline void AddHeadActivateList(BSSimpleList<REF_ACTIVATE_DATA*>& arList,
             arList.m_item = arItem;
         } else {
             BSSimpleList<REF_ACTIVATE_DATA*>* pNew = static_cast<BSSimpleList<REF_ACTIVATE_DATA*>*>(
-                MemoryManager::Instance().Allocate(sizeof(BSSimpleList<REF_ACTIVATE_DATA*>), 0, false));
+                operator new(sizeof(BSSimpleList<REF_ACTIVATE_DATA*>)));
             if (pNew) {
                 pNew->m_item = arList.m_item;
                 pNew->m_pkNext = 0;
@@ -792,14 +771,6 @@ ExtraPromotedRef::ExtraPromotedRef() : BSExtraData(0x8c) {}
 
 // @f4 0x1400c0cd0  shared/extradata/ExtraDataObjects.cpp:4699
 namespace ns_ExtraTextDisplayData_SetTextPair {
-class MemoryManager {
-public:
-    void* Allocate(size_t, unsigned, bool);
-    void MemoryManager_UpdateInitState(unsigned*);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
@@ -823,11 +794,6 @@ public:
     TextPairArray() {
         BSTArrayHeapAllocator_ctor(&allocator);
         BSTArrayBase_ctor(&base);
-    }
-    static void* operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
     }
     BSTArrayHeapAllocator allocator;
     BSTArrayBase base;
@@ -1693,13 +1659,9 @@ public:
     };
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-
 extern const BSFixedString& BGSMaterialType_GetModelForBreakableFX(const BGSMaterialType* self);
 extern unsigned BSFixedString_QLength(const BSFixedString* self);
 extern void BSCRC32_GenerateCRC_uint64(unsigned& aiCRC, unsigned __int64 auiData, unsigned aInitialValue);
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apuiInitFence);
 extern void BSTArrayBase_ctor(BSTArrayBase* self);
 extern bool BSTArrayBase_InitialReserve(BSTArrayBase* self, BSTArrayBase::IAllocatorFunctor& arFunctor, unsigned auiReserveSize, unsigned auiElemSize);
 extern BSFixedString& BSFixedString_operator_assign(BSFixedString* self, const BSFixedString& aRhs);
@@ -1710,9 +1672,7 @@ void* AllocateDefaultAlignedBytes(unsigned __int64 size);
 
 static inline void* AllocateValue(unsigned __int64 size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 class BSTSmallArrayParticles : public BSTSmallArrayHeapAllocator<40>, public BSTArrayBase {
@@ -1935,26 +1895,6 @@ namespace ns_ExtraLinkedRefChildren_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x1400d6aa0
 // Shared/ExtraData/ExtraDataObjects.cpp
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // BSTArrayBase::~BSTArrayBase (protected in BSTArray.h; called through its placeholder)
 void BSTArrayBase_dtor(BSTArrayBase* pBase);
 
@@ -2025,7 +1965,7 @@ void* ExtraLinkedRefChildren_scalar_deleting_dtor(ExtraLinkedRefChildren* p, uns
 {
     p->ExtraLinkedRefChildren::~ExtraLinkedRefChildren();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_ExtraLinkedRefChildren_scalar_deleting_dtor

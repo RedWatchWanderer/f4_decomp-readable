@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 #include <string.h>
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSUntypedPointerHandle_21_5.h"
 #include "BSPointerHandle.h"
@@ -17,11 +17,6 @@
 
 // @f4 0x140caad50
 namespace ns_BSTEventSink_BSCoreMessage_Event_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSCoreMessage {
     struct Event;
 }
@@ -41,10 +36,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSCoreMessage::Event>* object, unsig
 {
     object->BSTEventSink<BSCoreMessage::Event>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -52,11 +44,6 @@ void* ScalarDeletingDestructor(BSTEventSink<BSCoreMessage::Event>* object, unsig
 
 // @f4 0x140caada0
 namespace ns_BGSGameWarningsHandler_GameWarningsSink_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSCoreMessage {
     struct Event;
 }
@@ -84,10 +71,7 @@ void* ScalarDeletingDestructor(BGSGameWarningsHandler::GameWarningsSink* object,
 {
     object->BGSGameWarningsHandler::GameWarningsSink::~GameWarningsSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -100,18 +84,15 @@ extern uint8_t bBlockMessageBoxes_uValue_str;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSGameWarningsHandler_GameWarningsSink_ProcessEvent(char* self, char* arEvent)
 {
-    uint8_t value1 = bBlockMessageBoxes_uValue_str;
-    if (value1 == 0) {
+    if (bBlockMessageBoxes_uValue_str == 0) {
         uint32_t value2 = *reinterpret_cast<uint32_t*>(arEvent);
         if (value2 != 0) {
             if (value2 == 8) {
-                char* value3 = *reinterpret_cast<char**>((arEvent + 0x8));
-                BGSMessageBox_ctor(4, value3, "ERROR");
+                BGSMessageBox_ctor(4, *reinterpret_cast<char**>((arEvent + 0x8)), "ERROR");
             }
             return Continue;
         }
-        char* value6 = *reinterpret_cast<char**>((arEvent + 0x8));
-        BGSMessageBox_ctor(4, value6, "ASSERT");
+        BGSMessageBox_ctor(4, *reinterpret_cast<char**>((arEvent + 0x8)), "ASSERT");
     }
     return Continue;
 }

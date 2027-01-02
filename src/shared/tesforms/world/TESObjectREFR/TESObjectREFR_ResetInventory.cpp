@@ -1,7 +1,7 @@
 #include "BSReadWriteLock.h"
 #include "BSSimpleList.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <new>
@@ -199,7 +199,7 @@ inline void DroppedItems::RemoveFront() throw() {
     this->m_item = removed->m_item;
     removed->m_pkNext = 0;
     BSSimpleList_RemoveAll(removed, 0, 0);
-    MemoryManager::Instance().Deallocate(removed, false);
+    operator delete(removed);
   } else {
     this->m_item.value = 0;
   }

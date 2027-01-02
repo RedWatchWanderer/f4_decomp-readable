@@ -5,7 +5,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSScrapArray.h"
 #include "BSTSmartPointer_BipedAnim_BSTSmartPointerIntrusiveRefCount.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 #include <new>
 #include "shared/BSTObjectArenaScrapAllocBase.h"
@@ -97,9 +97,6 @@ public:
 class BipedAnim : public BSIntrusiveRefCounted {
 public:
   ~BipedAnim();
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
-  }
 };
 typedef BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>
     BipedPointer;

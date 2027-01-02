@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
@@ -275,11 +275,6 @@ BSSaveDataSystemUtility::BSSaveDataSystemUtility()
 
 // @f4 0x14292c2c0
 namespace ns_BSSaveDataSystemUtility_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: reasoned layout: a handle the utility owns, cleared when it is destroyed
 struct SaveDataHandle {
     void* handle;
@@ -378,10 +373,7 @@ void* ScalarDeletingDestructor(BSSaveDataSystemUtility* object, unsigned int fla
 {
     object->BSSaveDataSystemUtility::~BSSaveDataSystemUtility();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

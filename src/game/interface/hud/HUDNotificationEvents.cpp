@@ -18,6 +18,7 @@
 #include "types/BGSBaseAlias.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "NewOverloads.h"
 
 // @f4 0x140a64330  game/interface/hud/HUDNotificationEvents.cpp:34
 
@@ -111,7 +112,7 @@ class MapMarkerData;
 struct HUDNotificationEvent
 {
     uint8_t pad0[0x8];
-    unsigned char m8;
+    unsigned char MessageTitle;
     uint8_t pad9[0x7];
     Object5* pQuest;
     BGSQuestObjective* pObjective;
@@ -158,12 +159,8 @@ struct BSStringT_char_1
     int m8;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSStringT_char_1_DynamicMemoryManagementPol_Set(void*, void*, int);
 void BGSQuestInstanceText_ParseString(void*, void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_ctor_2(void*, void*);
 void BSFixedStringCS_ctor(void*);
 void** BSFixedStringCS_operator_shl(void*, void*);
@@ -172,7 +169,7 @@ void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(HUDNotificationEvent* apT
 {
     BSStringT_char_1 tempTitleString;
     BSFixedString_ctor_2(apThis, arMessageType);
-    BSFixedStringCS_ctor(&apThis->m8);
+    BSFixedStringCS_ctor(&apThis->MessageTitle);
     int bSuppress = 0;
     apThis->pQuest = (Object5*)&arQuest;
     apThis->pObjective = 0;
@@ -180,10 +177,10 @@ void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(HUDNotificationEvent* apT
     (&apThis->XPChange_hasValue)[0] = 0;
     apThis->SuppressNotification = 0;
     TESFullName* sub = (TESFullName*)&arQuest.m28;
-    void* result3 = sub->GetFullName();
+    void* fullName = sub->GetFullName();
     tempTitleString.pString = 0;
     tempTitleString.m8 = 0;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&tempTitleString, result3, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&tempTitleString, fullName, 0);
     if (tempTitleString.pString == 0 || tempTitleString.pString->m0 == 0)
     {
         bSuppress = 1;
@@ -192,16 +189,12 @@ void* HUDNotificationEvent_ctor_BSFixedString_TESQuest(HUDNotificationEvent* apT
     if ((char)bSuppress == 0)
     {
         BGSQuestInstanceText_ParseString(&tempTitleString, apThis->pQuest, apThis->pQuest->uiCurrentInstanceID);
-        BSFixedStringCS_operator_shl(&apThis->m8, (tempTitleString.pString != 0 ? (void*)(tempTitleString.pString) : (void*)("")));
+        BSFixedStringCS_operator_shl(&apThis->MessageTitle, (tempTitleString.pString != 0 ? (void*)(tempTitleString.pString) : (void*)("")));
     }
     Object4* pTemp = tempTitleString.pString;
     if (pTemp != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pTemp, 0);
+        operator delete[](pTemp);
     }
     return apThis;
 }
@@ -284,16 +277,12 @@ void BSStringT_char_1_DynamicMemoryManagementPol_Set(BSStringT* string, const ch
 void BGSQuestInstanceText_ParseString(BSStringT* string, TESQuest* quest, unsigned int instanceID);
 void BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(BSStringT* string, const char* format, ...);
 void BSFixedStringCS_operator_shl(BSFixedStringCS* string, const char* text);
-void MemoryManager_UpdateInitState(void* manager, unsigned int* initFence);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 extern const char* sHUDCompleted_uValue_str;     // the localized word of a completed objective
 extern const char* sHUDFailed_uValue_str;     // the localized word of a failed objective
 extern const char* sOr_uValue_str;     // the localized word "or"
 extern BSStringPoolEntry* HUDCRC32_HDT_OBJECTIVE_ADDED;  // the message type of an added objective
 extern BSStringPoolEntry* HUDCRC32_HDT_OBJECTIVE_COMPLETED;  // the message type of a completed objective
-extern unsigned char MemoryManager_Instance_cbuffer[];     // the memory manager
-extern unsigned int MemoryManager_Instance_uiinitFence;        // its init state
 
 // src: PC_PDB_2019 0x140a64710
 HUDNotificationEvent::HUDNotificationEvent(const BSFixedString& arMessageType, BGSQuestObjective& arObjective)
@@ -344,18 +333,14 @@ HUDNotificationEvent::HUDNotificationEvent(const BSFixedString& arMessageType, B
                       finalString.pString ? messageText : "");
         if (messageText != nullptr)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, messageText, false);
+            operator delete[](messageText);
         }
     }
 
     char* leftovers = tempTitleString.pString;
     if (leftovers != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, leftovers, false);
+        operator delete[](leftovers);
     }
 }
 }   // namespace ns_HUDNotificationEvent_ctor_BGSQuestObjective

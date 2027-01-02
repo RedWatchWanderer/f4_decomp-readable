@@ -1,6 +1,6 @@
 // Functions of game/magic/AccumulatingValueModifierEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "types/EffectItem.h"
@@ -92,9 +92,6 @@ AccumulatingValueModifierEffect::AccumulatingValueModifierEffect(Actor* apCaster
 
 extern __declspec(thread) int etMemContextS;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;      // MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;           // MemoryManager::FlagsMemoryManager
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* flags);
 extern void* AccumulatingValueModifierEffect_ctor(void* object, void* owner, void* value, void* extra);
 
 // Allocation context scope: stores the previous tag and restores it on exit.
@@ -118,11 +115,7 @@ void* AccumulatingValueModifierEffect_Instantiate(void* owner, void* value, void
 {
     AllocationTagScope scope(0x5c);
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(0xb8, 0, false);
+    void* memory = operator new(0xb8);
     if (memory) {
         memory = AccumulatingValueModifierEffect_ctor(memory, owner, value, extra);
     }

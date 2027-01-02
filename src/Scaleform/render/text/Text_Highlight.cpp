@@ -38,13 +38,34 @@ extern "C" void* Scaleform_Alg_LowerBoundSliced_HighlightDesc(void* self, int64_
 
 // @f4 0x1423e76e0  Scaleform/render/text/Text_Highlight.cpp:100
 // src: REASONED initializes the selected object fields to their observed default values.
+namespace Scaleform
+{
+namespace Render
+{
+namespace Text
+{
+struct Highlighter
+{
+    uint64_t Highlighters_Data_Data; // +0x0
+    unsigned __int64 Highlighters_Data_Size; // +0x8
+    uint64_t Highlighters_Data_Policy; // +0x10
+    unsigned int LastId; // +0x18
+    char pad1C[0x4];
+    unsigned __int64 CorrectionPos; // +0x20
+    unsigned __int64 CorrectionLen; // +0x28
+};
+}
+}
+}
+
 uint8_t* InitializeFields0And8And10And18And20And28And30(uint8_t* fields) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 24) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 32) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 40) = 0;
+    Scaleform::Render::Text::Highlighter* pThis = reinterpret_cast<Scaleform::Render::Text::Highlighter*>(fields);
+    pThis->Highlighters_Data_Data = 0;
+    pThis->Highlighters_Data_Size = 0;
+    pThis->Highlighters_Data_Policy = 0;
+    pThis->LastId = 0;
+    pThis->CorrectionPos = 0;
+    pThis->CorrectionLen = 0;
     *reinterpret_cast<uint16_t*>(fields + 48) = 0;
     return fields;
 }
@@ -94,11 +115,7 @@ namespace Render
 {
 namespace Text
 {
-class Highlighter
-{
-public:
-    unsigned char m_pad_0000[56];
-};
+class Highlighter;
 
 class HighlightDesc
 {
@@ -722,17 +739,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -790,15 +797,6 @@ class ArrayLH : public ArrayBase<ArrayData<T, AllocatorLH<T, SID>, SizePolicy> >
 };
 }
 namespace Scaleform {
-class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
-{
-};
-class RefCountImpl : public RefCountImplCore
-{
-};
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
 {
@@ -1166,17 +1164,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1973,16 +1961,6 @@ public:
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };
 
-class RefCountNTSImpl
-{
-public:
-    virtual ~RefCountNTSImpl();
-    void AddRef() const { ++RefCount; }
-    void Release() const;
-
-    mutable int RefCount;
-};
-
 template <class C>
 class Ptr
 {
@@ -2633,16 +2611,6 @@ public:
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };
 
-class RefCountNTSImpl
-{
-public:
-    virtual ~RefCountNTSImpl();
-    void AddRef() const { ++RefCount; }
-    void Release() const;
-
-    mutable int RefCount;
-};
-
 template <class C>
 class Ptr
 {
@@ -3020,6 +2988,20 @@ void Scaleform_ArrayDataBase::Scaleform_ArrayDataBase_ResizeNoConstruct_Render_T
 
 // @f4 0x1423e8de0  Scaleform/render/text/Text_Highlight.cpp:156
 namespace ns_Scaleform_Render_Text_Highlighter_SetHighlighter {
+namespace Scaleform
+{
+namespace Render
+{
+namespace Text
+{
+struct HighlightInfo
+{
+    uint32_t BackgroundColor; // +0x0
+};
+}
+}
+}
+
 struct HighlightDesc { char pad00[0x2c]; layout::Text_HighlightInfo Info; };   // the members used here
 struct Highlighter { char pad00[0x30]; bool Valid; char HasUnderline; };   // the members used here
 
@@ -3033,7 +3015,7 @@ bool Scaleform_Render_Text_Highlighter_SetHighlighter(Highlighter* self, uint32_
 {
     HighlightDesc* highlighterPtr = Scaleform_Render_Text_Highlighter_GetHighlighterPtr(self, id);
     if ((uint64_t)highlighterPtr != (uint64_t)0) {
-        *(uint32_t*)(&highlighterPtr->Info) = *(uint32_t*)(info);
+        *(uint32_t*)(&highlighterPtr->Info) = reinterpret_cast<Scaleform::Render::Text::HighlightInfo*>(info)->BackgroundColor;
         *(uint32_t*)(&highlighterPtr->Info.TextColor) = *(uint32_t*)(&info->TextColor);
         *(uint32_t*)(&highlighterPtr->Info.UnderlineColor) = *(uint32_t*)(&info->UnderlineColor);
         highlighterPtr->Info.Flags = info->Flags;
@@ -3104,8 +3086,7 @@ struct Color
 void HighlightInfo::SetUnderlineColor(Color* color)
 {
 	Flags |= 0x20;
-	unsigned int v0 = color->u0;
-	UnderlineColor = v0;
+	UnderlineColor = color->u0;
 }
 }   // namespace ns_Scaleform_Render_Text_HighlightInfo_SetUnderlineColor
 
@@ -3179,12 +3160,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -3248,9 +3224,6 @@ class RefCountImplCore
 {
 public:
      virtual ~RefCountImplCore();
-};
-class RefCountNTSImplCore
-{
 };
 class RefCountImpl : public RefCountImplCore
 {

@@ -42,6 +42,10 @@
 #include "layout/BSTList_CollisionSoundHistoryItem.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "fields/BGSImpactData.h"
+#include "MemoryManager.h"
+#include "shared/bscoremath.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class BGSFootstepSet;
@@ -132,8 +136,7 @@ bool SoundHandlePool::BGSImpactManager_SoundHandlePool_PlayInstance(Source* apSo
     float dz = listener.z - arLocation.z;
     float score = dx * dx + dy * dy + dz * dz;
     float falloff = BGSSoundDescriptorForm_GetMaxAudibleDistance(apSoundForm);
-    if (!(falloff > 1.0f))
-        falloff = 1.0f;
+    falloff = BSMAX(falloff, 1.0f);
     score /= falloff * falloff;
     for (uint32_t i = 0; i < Entries_iSize; ++i)
     {
@@ -170,13 +173,6 @@ struct BSSoundHandle // src: PDB 1.10.155
     BSSoundHandle() : iSoundID(0xFFFFFFFF), bAssumeSuccess(false), eState(0) {}
 };
 
-struct BGSImpactData // src: PDB 1.10.155
-{
-    char reserved[0x78];
-    BGSSoundDescriptorForm* pSound1;
-    BGSSoundDescriptorForm* pSound2;
-};
-
 extern bool PlayOneShot(BSSoundHandle*, BGSSoundDescriptorForm*, const NiPoint3&, NiAVObject*, bool);
 extern bool BGSImpactManager_SoundHandlePool_PlayInstance(void*, BGSSoundDescriptorForm*, const NiPoint3&, NiAVObject*);
 
@@ -197,9 +193,7 @@ struct BGSImpactManager
         SoundHandlePool* pPool;
     };
 
-    struct ImpactSoundDebugData // src: PDB 1.10.155
-    {
-    };
+    struct ImpactSoundDebugData;
 
     bool PlayImpactDataSounds(ImpactSoundData& arSD, const ImpactSoundDebugData& arDD); // src: PC_PDB_2019 0x140d19f20
 };
@@ -448,11 +442,7 @@ struct BGSImpactManagerDebugDatum {
     const char* pImpactData;
 };
 
-// Receives the tracked data one datum at a time.  src: PDB 1.10.155
-class IBGSImpactHarvester {
-public:
-    virtual void operator()(const BGSImpactManagerDebugDatum* apDatum) = 0;
-};
+class IBGSImpactHarvester;
 
 }
 
@@ -890,7 +880,7 @@ struct BGSImpactManager_lambda_63bfefe3_operator_call_Struct {
     uint64_t unk00;
     uint64_t unk08;
     uint64_t unk10;
-    uint64_t unk18;
+    uint64_t pArmorAddon;
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
@@ -952,14 +942,14 @@ struct BGSImpactManager_lambda_63bfefe3_operator_call_Struct {
     uint64_t unk1F0;
     uint64_t unk1F8;
     uint64_t unk200;
-    uint64_t unk208;
+    uint64_t pFootstepSet;
 };
 
 extern "C" bool BGSImpactManager_lambda_63bfefe3_operator_call(void** self, void* param_rdx, BGSImpactManager_lambda_63bfefe3_operator_call_Struct* arBipedObj)
 {
-    BGSImpactManager_lambda_63bfefe3_operator_call_Struct* ptr = reinterpret_cast<BGSImpactManager_lambda_63bfefe3_operator_call_Struct*>(arBipedObj->unk18);
+    BGSImpactManager_lambda_63bfefe3_operator_call_Struct* ptr = reinterpret_cast<BGSImpactManager_lambda_63bfefe3_operator_call_Struct*>(arBipedObj->pArmorAddon);
     if (ptr != nullptr) {
-        BGSImpactManager_lambda_63bfefe3_operator_call_Struct* inner = reinterpret_cast<BGSImpactManager_lambda_63bfefe3_operator_call_Struct*>(ptr->unk208);
+        BGSImpactManager_lambda_63bfefe3_operator_call_Struct* inner = reinterpret_cast<BGSImpactManager_lambda_63bfefe3_operator_call_Struct*>(ptr->pFootstepSet);
         if (inner != nullptr) {
             void* arg = inner;
             AddUnique_BGSFootstepSet_BSScrapArrayAllocator(*self, &arg);
@@ -1565,26 +1555,6 @@ namespace ns_BSTList_AddBack_BGSImpactManager {
 // Appends a copy of a collision-sound history item to the impact manager's circular list, creating the list's
 // sentinel node first when needed. False when an allocation fails.
 
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage (cbuffer)
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence (uiinitFence)
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
 // src: PC_PDB_2019 (BSTListNode<T>)
 template <class T>
 class BSTListNode
@@ -1602,7 +1572,7 @@ class BSTListHeapAllocator
 public:
     BSTListNode<T>* AllocateNode()
     {
-        return (BSTListNode<T>*)MemoryManager::GetSingleton().Allocate(sizeof(BSTListNode<T>), 0, false);
+        return (BSTListNode<T>*)ourMalloc(sizeof(BSTListNode<T>));
     }
 };
 
@@ -1683,20 +1653,9 @@ template unsigned int BSTArray<ns_BSTArray_AddUninitialized_BGSImpactManager::Ha
 
 // @f4 0x140d1ccc0  bscore/bstlist.inl:1306
 namespace ns_BSTListHeapAllocator_BGSImpactManager_CollisionSoundHistoryItem_Allocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* BSTListHeapAllocator_BGSImpactManager_CollisionSoundHistoryItem_Allocate()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 32, 0, false);
+    return ourMalloc(32);
 }
 }   // namespace ns_BSTListHeapAllocator_BGSImpactManager_CollisionSoundHistoryItem_Allocate
 
@@ -1772,22 +1731,13 @@ extern "C" void BSTListNode_BGSImpactManager_CollisionSoundHistoryItem_Construct
 
 // @f4 0x140d1ce10  bscore/bstlist.inl:1057
 namespace ns_BSTList_CreateList_BGSImpactManager {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
-
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 struct BSTList {
     void** pList;
 };
 
 extern "C" bool BSTList_CreateList_BGSImpactManager(BSTList* self)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* p = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    void* p = ourMalloc(0x20);
     self->pList = (void**)p;
     if (p != nullptr) {
         *(void**)p = p;
@@ -1800,25 +1750,6 @@ extern "C" bool BSTList_CreateList_BGSImpactManager(BSTList* self)
 
 // @f4 0x140d1ce70  bscore/bstlist.inl:1095
 namespace ns_BSTList_CreateNode_BGSImpactManager {
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-    static MemoryManager& GetSingleton();
-protected:
-    static void UpdateInitState(char* apManager, uint32_t* apState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct CollisionSoundHistoryItem
 {
     uint64_t uiData0;
@@ -1839,7 +1770,7 @@ struct HistoryList
 
 BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* HistoryList::BSTList_CreateNode_BGSImpactManager(const CollisionSoundHistoryItem& aP0)
 {
-    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pNode = (BSTListNode_BGSImpactManager_CollisionSoundHistoryItem*)MemoryManager::GetSingleton().Allocate(sizeof(BSTListNode_BGSImpactManager_CollisionSoundHistoryItem), 0, false);
+    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pNode = (BSTListNode_BGSImpactManager_CollisionSoundHistoryItem*)ourMalloc(sizeof(BSTListNode_BGSImpactManager_CollisionSoundHistoryItem));
     if (pNode)
         new (&pNode->Data) CollisionSoundHistoryItem(aP0);
     return pNode;
@@ -1848,20 +1779,9 @@ BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* HistoryList::BSTList_Cre
 
 // @f4 0x140d1ced0  bscore/bstlist.inl:1314
 namespace ns_BSTListHeapAllocator_Deallocate_BGSImpactManager {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTListHeapAllocator_Deallocate_BGSImpactManager(void*, void* apNode)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apNode, false);
+    ourFree(apNode);
 }
 }   // namespace ns_BSTListHeapAllocator_Deallocate_BGSImpactManager
 
@@ -1903,7 +1823,7 @@ float BGSImpactData_GetDecalMinHeight(const BGSImpactData* self)
 // Returns the float at offset 0x50 of the object, its twenty-first float slot.
 float BGSImpactData_GetEffectDuration(float* fields)
 {
-    return fields[20];
+    return reinterpret_cast<fields::BGSImpactData*>(fields)->Data_fEffectDuration;
 }
 
 // @f4 0x140d1cfa0  shared/tesforms/gameplay/BGSImpactData.h:202
@@ -1997,15 +1917,9 @@ struct Object
 };
 
 
-struct BSAudioManager
-{
-    char unknown[1];
-};
+class BSAudioManager;
 
-struct BSSoundHandle
-{
-    char unknown[1];
-};
+class BSSoundHandle;
 
 bool ImpactSoundDistanceTest(Object* object, Subject* subject);
 BSAudioManager* BSAudioManager_QInstance();
@@ -2036,12 +1950,6 @@ bool PlayOneShot(BSSoundHandle* arSoundHandle, Object* apSoundForm, Subject* arL
 
 // @f4 0x140d1d160  bscore/bstlist.inl:892
 namespace ns_BSTList_RemoveAt {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 struct BSTListNode_BGSImpactManager_CollisionSoundHistoryItem
 {
     BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pNext;       // 0x00
@@ -2049,9 +1957,7 @@ struct BSTListNode_BGSImpactManager_CollisionSoundHistoryItem
 
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 };
 
@@ -2067,13 +1973,13 @@ struct List
 
 BSTListIterator_BGSImpactManager_CollisionSoundHistoryItem* List::BSTList_RemoveAt(BSTListIterator_BGSImpactManager_CollisionSoundHistoryItem* result, BSTListIterator_BGSImpactManager_CollisionSoundHistoryItem* aWhere)
 {
-    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* node = aWhere->pCurrent;
-    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pnext = node->pNext;
-    node->pPrev->pNext = pnext;
-    node->pNext->pPrev = node->pPrev;
-    node->pPrev = 0;
-    node->pNext = 0;
-    delete node;
+    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pnode = aWhere->pCurrent;
+    BSTListNode_BGSImpactManager_CollisionSoundHistoryItem* pnext = pnode->pNext;
+    pnode->pPrev->pNext = pnext;
+    pnode->pNext->pPrev = pnode->pPrev;
+    pnode->pPrev = 0;
+    pnode->pNext = 0;
+    delete pnode;
     result->pCurrent = pnext;
     return result;
 }

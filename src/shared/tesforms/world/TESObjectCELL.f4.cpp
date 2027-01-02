@@ -24,6 +24,7 @@
 #include "NiPoint3.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
@@ -380,14 +381,14 @@ public:
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }
   void Set(T *apObject) {
-    T *pold = m_pObject;
-    if (pold != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pold)
-        pold->DecRefCount();
-    }
+      if (m_pObject != apObject) {
+          T *pold = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pold)
+              pold->DecRefCount();
+      }
   }
 };
 
@@ -407,20 +408,26 @@ extern BSHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEn
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle,
-                              NiPointer<T> &spSmartPointerOut) {
-    if (aHandle.uiHandle) {
-      unsigned int uiindex = aHandle.uiHandle & 0x1fffff;
-      unsigned int uiage = aHandle.uiHandle & 0x3e00000;
-      BSHandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiindex];
-      spSmartPointerOut.Set(static_cast<T *>(entry.pObject));
-      if (!(entry.uiState & 0x4000000) || (entry.uiState & 0x3e00000) != uiage ||
-          (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != uiindex) {
-        spSmartPointerOut.Set(0);
-        aHandle.uiHandle = 0;
+                                NiPointer<T> &spSmartPointerOut)
+  {
+      const unsigned int bits = aHandle.uiHandle;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          BSHandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          spSmartPointerOut.Set(static_cast<T*>(entry.pObject));
+          if (!(entry.uiState & 0x4000000) || (entry.uiState & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != index)
+          {
+              aHandle.uiHandle = 0;
+              spSmartPointerOut.Set(0);
+          }
       }
-    } else
-      spSmartPointerOut.Set(0);
-    return spSmartPointerOut.m_pObject != 0;
+      else
+      {
+          spSmartPointerOut.Set(0);
+      }
+      return spSmartPointerOut.m_pObject != 0;
   }
 };
 
@@ -946,8 +953,6 @@ class EXTERIOR_DATA {
 public:
     EXTERIOR_DATA() : iCellX(0), iCellY(0), pMaxHeightData(0), pLODVisData(0), pUnknown18(0), fWorldY(0.0f), cLandHideFlags(false) {}
     ~EXTERIOR_DATA();
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 
     int32_t iCellX;        // 0x00
     int32_t iCellY;        // 0x04
@@ -961,8 +966,6 @@ public:
 class INTERIOR_DATA {
 public:
     INTERIOR_DATA();
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 
     unsigned char pad000[0x8c];
 };
@@ -1074,10 +1077,7 @@ public:
     T* pPtr;
 };
 
-class TESFile {
-public:
-    uint8_t unk[0x338];
-};
+class TESFile;
 extern uint32_t MaskDwordAt334By1(const uint32_t* file);
 
 class TESForm {
@@ -2389,14 +2389,6 @@ namespace ns_TESObjectCELL_IDecalRefFunctor_operator_call {
 // addr: 0x1403b6390
 // src: RTTI, PC_PDB_2019 0x1403b6390
 
-struct BSHandleRefObject
-{
-    virtual void V00() throw();
-    virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
-};
-
-
 struct BSPointerHandleSmartPointer
 {
     TESObjectREFR* m_pObject;
@@ -2453,15 +2445,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -2836,15 +2826,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -3839,15 +3827,6 @@ public:
     iterator end() { return iterator(size == 0 ? 0 : GetData() + size); }
 };
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-    long uiRefCount;
-};
-
-
 template <class T>
 class NiPointer
 {
@@ -4410,20 +4389,6 @@ void BSSimpleList_Remove(RefHandleList* apList, const BSPointerHandle<TESObjectR
 // src: PC_PDB_2019 0x1400b4c40 (BSSimpleList<BSPointerHandle<TESObjectREFR> >::RemoveAll)
 void BSSimpleList_RemoveAll(RefHandleList* apList, void (*apFunc)(RefHandleList*, void*), void* apData);
 
-extern "C" char MemoryManager_Instance_cbuffer[];            // cbuffer: the storage of the heap
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence: 2 once the heap is set up
-
-// src: PC_PDB_2019 0x141b0f450 (MemoryManager::UpdateInitState)
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-
-// src: reasoned name (the heap, set up on first use)
-inline MemoryManager& GetHeapManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 // src: PC_PDB_2019 (UI)
 // src: reasoned layout (the count of open menus that hold the game in menu mode at 1e0)
 class UI
@@ -4519,7 +4484,7 @@ void TESObjectCELL::UpdateActivateParents()
                     pNode->m_item = pNext->m_item;
                     pNext->m_pkNext = 0;
                     BSSimpleList_RemoveAll(pNext, 0, 0);
-                    GetHeapManager().Deallocate(pNext, false);
+                    operator delete(pNext);
                 }
                 else
                 {
@@ -5638,8 +5603,6 @@ void TESObjectCELL::ClearPreCalcedData()
 // @f4 0x1403bd370  shared/tesforms/world/TESObjectCELL.cpp:9215
 namespace ns_TESObjectCELL_CreateLootBagAtRef {
 extern __declspec(thread) uint32_t etMemContextS;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 class MemoryContext {
 public:
@@ -5652,23 +5615,6 @@ public:
 
 private:
     uint32_t previous;
-};
-
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
 };
 
 class TESObjectCELL;
@@ -5685,12 +5631,12 @@ public:
     TESObjectREFR();
     static void* operator new(size_t size) throw()
     {
-        return MemoryManager::GetSingleton()->Allocate(size, 16, true);
+        return MemoryManager::Instance().Allocate(size, 16, true);
     }
 
     static void operator delete(void* memory) throw()
     {
-        MemoryManager::GetSingleton()->Deallocate(memory, true);
+        MemoryManager::Instance().Deallocate(memory, true);
     }
 
     void SetLocationOnReference(const NiPoint3& location);
@@ -6458,10 +6404,6 @@ public:
                                     BSSimpleList<RENDER_FAILURE_DATA *> *);
 };
 extern __declspec(thread) unsigned etMemContextS;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(void *, unsigned __int64, unsigned, bool);
 extern TESForm *TESForm_GetFormByNumericID(unsigned);
 extern void NiMatrix3_FromEulerAnglesXYZ(NiMatrix3 *, float, float, float);
 extern const float DEG_TO_RAD_TESObjectCELL;
@@ -6472,11 +6414,6 @@ struct MemoryContext {
   MemoryContext() : previous(etMemContextS) { etMemContextS = 103; }
   ~MemoryContext() { etMemContextS = previous; }
 };
-inline void *AllocateRecord(size_t size) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
-}
 
 // src: PC_PDB_2019 0x1403bf7f0
 void TESObjectCELL::LoadRenderFailureData(
@@ -6490,13 +6427,13 @@ void TESObjectCELL::LoadRenderFailureData(
   unsigned ilinenum = 0;
   unsigned ireadsize = 0;
   char *line = buffer;
-  char *end = strchr(line, '\n');
-  while (end) {
-    *end = 0;
+  char *plineend = strchr(line, '\n');
+  while (plineend) {
+    *plineend = 0;
     unsigned length = static_cast<unsigned>(strlen(line));
     if (ilinenum) {
       RENDER_FAILURE_DATA *pfaildata =
-          new (AllocateRecord(sizeof(RENDER_FAILURE_DATA))) RENDER_FAILURE_DATA;
+          new (operator new(sizeof(RENDER_FAILURE_DATA))) RENDER_FAILURE_DATA;
       unsigned icellID = 0;
       float fz = 0, fy = 0, fx = 0;
       sscanf_s(line, "(%X)\t(%f, %f, %f)\t(%f, %f, %f)\t%I64u\t%u\t%u\t%u\t%u\r", &icellID, &pfaildata->x, &pfaildata->y,
@@ -6516,7 +6453,7 @@ void TESObjectCELL::LoadRenderFailureData(
         tail = tail->m_pkNext;
       if (tail->m_item) {
         const Node entry = {pfaildata, 0};
-        tail->m_pkNext = new (AllocateRecord(sizeof(Node))) Node(entry);
+        tail->m_pkNext = new (operator new(sizeof(Node))) Node(entry);
       } else
         tail->m_item = pfaildata;
     }
@@ -6524,8 +6461,8 @@ void TESObjectCELL::LoadRenderFailureData(
     ++ilinenum;
     if (ireadsize >= size)
       break;
-    line = end + 1;
-    end = strchr(line, '\n');
+    line = plineend + 1;
+    plineend = strchr(line, '\n');
   }
   operator_delete_array(buffer);
 }
@@ -6780,7 +6717,6 @@ struct ScopedMemoryContext {
 class CellHfCollision {
 public:
   CellHfCollision();
-  static void *operator new(size_t aSize) throw() { return MemoryManager::Instance().Allocate(aSize, 0, false); }
   char state[0x28];
 };
 
@@ -7038,15 +6974,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -7342,23 +7276,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-extern char MemoryManager_Instance_cbuffer;        // MemoryManager cbuffer (the singleton's storage)
-extern uint32_t MemoryManager_Instance_uiinitFence;    // MemoryManager uiInitFence (2 = ready)
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)&MemoryManager_Instance_cbuffer;
-    }
-    void* Allocate(size_t size, uint32_t alignment, bool aligned) throw();
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* initFence) throw();
-};
-
 inline long AtomicDecrement(volatile long* v)
 {
     long count = _InterlockedDecrement(v);
@@ -7395,8 +7312,7 @@ BSPortalGraph* TESObjectCELL::CreatePortalGraph()
     ScopedMemoryContext scope(0x18);
     if (!pLoadedData->spPortalGraph) {
         if (sCellFlags & 1) {
-            void* memory = MemoryManager::GetSingleton().Allocate(sizeof(BSPortalGraph), 0, false);
-            pLoadedData->spPortalGraph = memory ? new (memory) BSPortalGraph : 0;
+            pLoadedData->spPortalGraph = new BSPortalGraph;
             pLoadedData->spPortalGraph->uiWorldID = iFormID;
         } else {
             pWorldSpace->CreatePortalGraph();
@@ -7429,11 +7345,11 @@ public:
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
 };
-inline uint32_t decref_13(int64_t * v1, int64_t * v4)
+inline uint32_t decref_13(int64_t * v1, int64_t * portalGraph)
 {
     uint32_t count = _InterlockedDecrement((long *)&*v1);
     if (count == 0) {
-        (*(void (**)(int64_t *))(*v4 + 8))(v4);
+        (*(void (**)(int64_t *))(*portalGraph + 8))(portalGraph);
     }
     return count;
 }
@@ -7442,20 +7358,18 @@ inline uint32_t decref_13(int64_t * v1, int64_t * v4)
 void TESObjectCELL::ClearPortalGraph()
 {
     uint8_t *self = (uint8_t *)this;
-    int64_t *v1;
     int64_t v3;
-    int64_t *v4;
+    int64_t *portalGraph;
 
     MemoryContextScope ctx0(0x18);
     if ((*(int64_t *)(self + 0xd0) != 0) && (v3 = *(int64_t *)(*(int64_t *)(self + 0xd0) + 0x1b8), v3 != 0)) {
         if (((self[0x40] & 1) != 0) && (*(int64_t *)(BSShaderManager_St + 0x238) == v3)) {
             ((ShadowSceneNode *)(BSShaderManager_St))->SetPortalGraph((BSPortalGraph *)((uint8_t *)0x0));
         }
-        v4 = *(int64_t **)(*(int64_t *)(self + 0xd0) + 0x1b8);
-        if (v4 != nullptr) {
+        portalGraph = *(int64_t **)(*(int64_t *)(self + 0xd0) + 0x1b8);
+        if (portalGraph != nullptr) {
             *(uint64_t *)(*(int64_t *)(self + 0xd0) + 0x1b8) = 0;
-            v1 = v4 + 1;
-            decref_13(v1, v4);
+            decref_13(portalGraph + 1, portalGraph);
         }
         if (((self[0x40] & 1) == 0) && (*(uint8_t **)(self + 200) != nullptr)) {
             ((TESWorldSpace *)(*(uint8_t **)(self + 200)))->ClearPortalGraph();
@@ -7496,7 +7410,7 @@ void BSReadWriteLock_UnlockRead(BSReadWriteLock* apLock);
 class NiAVObject {
 public:
     virtual void VSlot000(); virtual void VSlot001(); virtual void VSlot002(); virtual void VSlot003();
-    virtual NiNode* AsNode(); virtual void VSlot005(); virtual void VSlot006(); virtual BSMultiBoundNode* GetShape();
+    virtual NiNode* AsNode(); virtual void VSlot005(); virtual void VSlot006(); virtual BSMultiBoundNode* IsMultiBoundNode();
 };
 
 class TESObjectREFRFormPart {
@@ -8053,7 +7967,7 @@ bool TESObjectCELL::GetWaterHeightForLoadedData(LOADED_CELL_DATA* apLoadedData, 
                     CollisionLambda kLambda = { &pcol };
                     BSVisit_TraverseScenegraphNPCollision_lambda_5939b18c(spref->Get3D(), kLambda);
                     NiNode* pRoot = spref->Get3D()->AsNode();
-                    BSMultiBoundNode* pChainShape = pRoot->m_kChildren[0]->GetShape();
+                    BSMultiBoundNode* pChainShape = pRoot->m_kChildren[0]->IsMultiBoundNode();
                     if (pcol && bhkNPCollisionObject_GetBody(pcol)) {
                         hknpAnyHitCollector collector;
                         __m128 targetPointHK;
@@ -9204,14 +9118,8 @@ public:
   char simulationState[0x150 - sizeof(hkReferencedObject)];
   hknpModifierManager *m_modifierManager;
 };
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool);
 static inline void *Allocate(size_t size, unsigned alignment) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, alignment, alignment != 0);
+  return MemoryManager::Instance().Allocate(size, alignment, alignment != 0);
 }
 class bhkTrapListener {
   void *vtable;
@@ -9356,14 +9264,14 @@ void TESObjectCELL::MoveExteriorWorld(NiPoint3 const & arCenter)
     uint8_t * a1 = (uint8_t *)&arCenter;
 
     MemoryContextScope ctx0(0x33);
-    uint64_t *v3 = BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
-    if ((uint8_t *)*v3 != nullptr) {
+    uint64_t *instanceS = BSTSingletonExplicit_ExteriorCellSingleton_QinstancePtr_pInstanceS;
+    if ((uint8_t *)*instanceS != nullptr) {
         struct __declspec(align(16)) { float f0; float f1; float f2; float f3; } m_s18;
         m_s18.f0 = fBS2HkScaleSC_TESObjectCELL * *(float *)a1;
         m_s18.f1 = fBS2HkScaleSC_TESObjectCELL * *(float *)(a1 + 4);
         m_s18.f2 = fBS2HkScaleSC_TESObjectCELL * *(float *)(a1 + 8);
         m_s18.f3 = 0.0f;
-        bhkWorldM_CheckForMove_hkVector4f((uint8_t *)*v3,(uint8_t *)&m_s18.f0);
+        bhkWorldM_CheckForMove_hkVector4f((uint8_t *)*instanceS,(uint8_t *)&m_s18.f0);
     }
 }
 }   // namespace ns_TESObjectCELL_MoveExteriorWorld
@@ -10718,11 +10626,6 @@ class TESFormBase {
 public:
   virtual ~TESFormBase();
   char pad[0x20];
-};
-class TESForm {
-public:
-  char pad[0x1a];
-  unsigned char cFormType;
 };
 
 class TESObjectREFR {
@@ -12605,18 +12508,6 @@ struct BSAutoWriteLock
     }
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* singleton, int* state);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct Entry;
 void* BSXFlags_ctor(void* memory);
 
@@ -12643,7 +12534,7 @@ Entry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_d3d174a3(co
     if (index >= 0) {
         result = ExtraA_pBuffer[(uint32_t)index];
     } else {
-        void* memory = GetMemoryManager().Allocate(0x20, 0, false);
+        void* memory = operator new(0x20);
         result = memory ? (Entry*)BSXFlags_ctor(memory) : 0;
         if (result) {
             BSTArray_NiPointer_NiExtraData_BSTArrayHeapAllocator_Add_NiExtraData(this, result);

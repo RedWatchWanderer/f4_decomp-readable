@@ -1,9 +1,12 @@
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSTEventSink.h"
@@ -13,20 +16,9 @@
 #include "shared/BSIntToType.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
+#include "BSTArray.inl"
 #include "shared/BSAutoLockWriteLockPolicy.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x14160f060 (function name, parameters and the local)
 // src: PDB 1.10.155 (class, struct, member, method and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -393,12 +385,7 @@ struct SubgraphClipData
 
 
 
-// src: PDB 1.10.155 (struct _FILETIME, dwLowDateTime and dwHighDateTime at their offsets; the size, 0x8)
-struct _FILETIME
-{
-    unsigned long dwLowDateTime;    // 00
-    unsigned long dwHighDateTime;   // 04
-};
+struct _FILETIME;
 
 // src: PDB 1.10.155 (struct template BSTSDMTraits; the size, 0x1)
 template <class TSDMInstance, class TSDMOp>

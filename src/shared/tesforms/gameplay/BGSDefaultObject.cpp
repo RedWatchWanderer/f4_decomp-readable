@@ -6,7 +6,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -220,13 +220,8 @@ uint64_t DefaultObjectFormFactory_dtor(uint64_t self)
 }   // namespace ns_DefaultObjectFormFactory_dtor
 
 // @f4 0x1402d2290
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BGSDefaultObject_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSDefaultObject_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -234,9 +229,7 @@ void* BGSDefaultObject_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSDefaultObject_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -246,10 +239,6 @@ namespace ns_DefaultObjectFormFactory_scalar_deleting_dtor {
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const DefaultObjectFormFactory_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI DefaultObjectFormFactory; REASONED destroys the object and conditionally releases its storage.
 void* DeleteDefaultObjectFormFactory(void* object, uint32_t flags) {
@@ -257,10 +246,7 @@ void* DeleteDefaultObjectFormFactory(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(111);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -274,19 +260,11 @@ template unsigned int BSTArray<BGSDefaultObject*, BSTArrayHeapAllocator>::AddUni
 
 // @f4 0x1402d2400  shared/tesforms/gameplay/BGSDefaultObject.cpp:34
 namespace ns_DefaultObjectFormFactory_Create {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void BGSDefaultObject_ctor(void*, const char*, int, const char*);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void DefaultObjectFormFactory_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 56, 0, 0);
+    void* result = operator new(56);
     if (result != 0) {
         BGSDefaultObject_ctor(result, "", 0, "");
     }

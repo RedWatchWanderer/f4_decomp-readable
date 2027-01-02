@@ -23,6 +23,7 @@
 #include "types/BSPathingLOSMap.h"
 #include "types/CombatPathingGoalPolicyFollow.h"
 #include "enums/BSContainer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1411f9780  game/ai/combat/CombatPathUtilities.cpp:692
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -140,8 +141,7 @@ NiPoint3 CombatPathingSolution::CombatPathingSolution_FindClosestPoint(const Seg
     const float fpositionDelta = 1.0f / iCombatPathingSplineSubSegmentCount_uValue_str;
     for (; index <= iCombatPathingSplineSubSegmentCount_uValue_str; ++index) {
         float t = index * fpositionDelta;
-        if (t >= 1.0f)
-            t = 1.0f;
+        t = BSMIN(t, 1.0f);
         NiPoint3 current;
         spline.Evaluate(t, current);
         CombatMathUtilities::LineSegment splineSegment(previous, current);
@@ -331,6 +331,7 @@ float CombatUtilities_CalculateDistance_Object::CombatUtilities_CalculateDistanc
 
 // @f4 0x141225420  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyTunnel {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -523,22 +524,6 @@ public:
   T *pPtr;
 };
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
-class CombatPathingSolution {
-public:
-  BSTSmartPointer<BSPathingSolution> spSolution;
-};
-class CombatPathingGoalPolicyFollow : public CombatPathingGoalPolicy {
-  BSFastNavmeshTriLocation GoalLocation;
-  BSPointerHandle<Actor> hFollowTarget;
-  float fTargetDistance;
-  float fPathingRadius;
-  float fFollowDistance;
-  BSTArray<BSTTuple3<unsigned int, float, NiPoint3> > PathPoints;
-  int iStartIndex;
-  int iEndIndex;
-  CombatPathingSolution TargetPath;
-  float fTargetPathDistance;
-};
 class CombatPathingSearchPolicyStandard {
 public:
   CombatNavmeshSearch *search;
@@ -691,6 +676,7 @@ bool CombatNavmeshSearchT<
 
 // @f4 0x141225a10  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFollow_CombatPathingSearchPolicyStandard {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -883,22 +869,6 @@ public:
   T *pPtr;
 };
 template <class T> class BSTArray : public BSTArrayHeapAllocator, public BSTArrayBase {};
-class CombatPathingSolution {
-public:
-  BSTSmartPointer<BSPathingSolution> spSolution;
-};
-class CombatPathingGoalPolicyFollow : public CombatPathingGoalPolicy {
-  BSFastNavmeshTriLocation GoalLocation;
-  BSPointerHandle<Actor> hFollowTarget;
-  float fTargetDistance;
-  float fPathingRadius;
-  float fFollowDistance;
-  BSTArray<BSTTuple3<unsigned int, float, NiPoint3> > PathPoints;
-  int iStartIndex;
-  int iEndIndex;
-  CombatPathingSolution TargetPath;
-  float fTargetPathDistance;
-};
 class CombatPathingSearchPolicyStandard {
 public:
   CombatNavmeshSearch *search;

@@ -259,9 +259,9 @@ void hkbnpRagdollInterface_setSkeleton(hkbnpRagdollInterface* apArg1, hkaSkeleto
     hknpRagdoll* value5 = apArg1->m_ragdoll;
     if (skeleton != 0)
     {
-        void* value4 = apArg1->m_ragdoll;
+        void* ragdoll = apArg1->m_ragdoll;
         HkAddReference(skeleton);
-        value5 = (hknpRagdoll*)value4;
+        value5 = (hknpRagdoll*)ragdoll;
     }
     if (value5->m_skeleton != 0)
     {
@@ -1489,13 +1489,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -1518,13 +1511,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

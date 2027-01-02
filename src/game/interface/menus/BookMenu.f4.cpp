@@ -41,6 +41,7 @@
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "enums/BSResource.h"
 #include "enums/PipboyManager_LOWER_REASON.h"
+#include "NewOverloads.h"
 
 // @f4 0x141257720  game/interface/menus/BookMenu.cpp:201
 namespace ns_BookMenu_ctor {
@@ -394,20 +395,6 @@ public:
 
 class Movie;
 
-// A call from a movie into game code.  src: PC_PDB_2019 (class name and layout)
-class FunctionHandler {
-public:
-    struct Params {
-        Value* pRetVal;
-        Movie* pMovie;
-        Value* pThis;
-        Value* pArgsWithThisRef;
-        Value* pArgs;
-        unsigned int ArgCount;
-        void* pUserData;
-    };
-};
-
 }  // namespace GFx
 }  // namespace Scaleform
 
@@ -745,29 +732,6 @@ public:
     uint32_t saved;
 };
 
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-    // src: PC_PDB_2019 (bound names)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 (bound name)
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: PC_PDB_2019 (cbuffer, uiinitFence)
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // The empty string.  src: reasoned
 
 
@@ -828,11 +792,11 @@ void BookMenu::SetBookText()
     if (BookMenu_pTextExtra) {
         BookMenu_pTextExtra->ReplaceTagsInString(BookMenu_strBookText);
         length = BookMenu_strBookText.GetLength();
-        pcBookTextA = static_cast<char*>(MemoryManager::GetSingleton().Allocate(length + 1, 0, false));
+        pcBookTextA = static_cast<char*>(operator new[](length + 1));
         strcpy_s(pcBookTextA, length + 1, BookMenu_strBookText.c_str());
     } else {
         length = BookMenu_strBookText.GetLength();
-        pcBookTextA = static_cast<char*>(MemoryManager::GetSingleton().Allocate(length + 1, 0, false));
+        pcBookTextA = static_cast<char*>(operator new[](length + 1));
         strcpy_s(pcBookTextA, length + 1, BookMenu_strBookText.c_str());
     }
     pcBookTextA[length] = 0;
@@ -842,7 +806,7 @@ void BookMenu::SetBookText()
         menuObj.Invoke("SetBookText", 0, params, 2);
         bBookInitialized = true;
     }
-    MemoryManager::GetSingleton().Deallocate(pcBookTextA, false);
+    operator delete[](pcBookTextA);
 }
 }   // namespace ns_BookMenu_SetBookText
 #pragma pop_macro("SF_INLINE")
@@ -991,20 +955,6 @@ public:
 };
 
 class Movie;
-
-// A call from a movie into game code.  src: PC_PDB_2019 (class name and layout)
-class FunctionHandler {
-public:
-    struct Params {
-        Value* pRetVal;
-        Movie* pMovie;
-        Value* pThis;
-        Value* pArgsWithThisRef;
-        Value* pArgs;
-        unsigned int ArgCount;
-        void* pUserData;
-    };
-};
 
 }  // namespace GFx
 }  // namespace Scaleform

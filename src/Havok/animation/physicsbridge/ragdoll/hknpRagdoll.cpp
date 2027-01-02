@@ -29,11 +29,12 @@ void hknpPhysicsSystemData_ctor_CellHfCollision();
 uint64_t * hknpRagdollData_ctor(uint64_t *self)
 
 {
+  fields::hknpRagdollData* pThis = reinterpret_cast<fields::hknpRagdollData*>(self);
   hknpPhysicsSystemData_ctor_CellHfCollision();
   *self = (uint64_t)hknpRagdollData_vftable;
   self[0xf] = 0;
-  self[0x10] = 0;
-  *(uint32_t *)(self + 0x11) = 0;
+  reinterpret_cast<uint64_t&>(pThis->m_boneToBodyMap_m_data) = 0;
+  pThis->m_boneToBodyMap_m_size = 0;
   *(uint32_t *)&((fields::hknpRagdollData *)self)->m_boneToBodyMap_m_capacityAndFlags = 0x80000000;
   return self;
 }
@@ -351,25 +352,10 @@ public:
   hkArray<hkaBone> m_bones;
   hkArray<hkQsTransformf> m_referencePose;
 };
-class hkaSkeletonUtils {
-public:
-  static void getModelSpaceScale(const hkaSkeleton &, const hkQsTransformf *,
-                                 int, hkVector4f &);
-};
 struct hknpActivationBehavior {
   enum Enum { ZERO_VELOCITY_THRESHOLD, ACTIVATE };
 };
-struct hknpWorld {
-  void setBodyTransform(hknpBodyId, const hkTransformf &, hknpActivationBehavior::Enum);
-  void setBodyLinearVelocity(hknpBodyId, const hkVector4f &);
-  void setBodyAngularVelocity(hknpBodyId, const hkVector4f &);
-  char m_header[16];
-  struct BodyManager {
-    hknpWorld *m_world;
-    void *m_motionManager;
-    hkArray<hknpBody> m_bodies;
-  } m_bodyManager;
-};
+class hknpWorld;
 class hknpPhysicsSystemData;
 class hknpRagdoll : public hkReferencedObject {
 public:
@@ -421,11 +407,6 @@ public:
   hkArray<short> m_parentIndices;
   hkArray<hkaBone> m_bones;
   hkArray<hkQsTransformf> m_referencePose;
-};
-class hkaSkeletonUtils {
-public:
-  static void getModelSpaceScale(const hkaSkeleton &, const hkQsTransformf *,
-                                 int, hkVector4f &);
 };
 struct hknpActivationBehavior {
   enum Enum { ZERO_VELOCITY_THRESHOLD, ACTIVATE };

@@ -56,6 +56,8 @@
 #include "types/bhkCharacterController.h"
 #include "layout/ButtonEvent.h"
 #include "NiPointer.h"
+#include "shared/bscoremath.h"
+#include "fields/PlayerControls.h"
 
 // @f4 0x140f42340  game/ai/movement/PlayerControls.cpp:876
 // Source record inspected by the predicate; the two floats sit at +0x38/+0x3c.
@@ -305,7 +307,7 @@ void PlayerControls::HandleMovementInput()
         else
             uiNewMoveMode |= 0x20;
 
-        if (BSInputDeviceManager_IsGamepadConnected((void*)BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || *(bool*)((char*)this + 0x89))
+        if (BSInputDeviceManager_IsGamepadConnected((void*)BSTSingletonSDMBase_pinstanceS_BSInputDeviceManager) || reinterpret_cast<fields::PlayerControls*>(this)->Data_bRunning)
             uiNewMoveMode |= 0x80;
         else
             uiNewMoveMode |= 0x40;
@@ -335,17 +337,6 @@ void PlayerControls::HandleMovementInput()
 // @f4 0x140f458c0  game/ai/movement/PlayerControls.cpp:2852
 namespace ns_PlayerControls_CalculateCameraLockedMovement {
 
-
-class IMovementState {
-public:
-    virtual void V00();
-    virtual void DoGetNumericID();
-    virtual void DoGetPathingLocation();
-    virtual void DoGetLocation();
-    virtual void DoGetEulerAngles(NiPoint3A& aOut) const;
-
-    bool CanStrafe() const;
-};
 
 struct ActorPadding {
     uint64_t q00; uint64_t q08; uint64_t q10; uint64_t q18;
@@ -493,11 +484,7 @@ void PlayerControls::CalculateCameraLockedMovement(const Actor& arActor, PlayerC
         if (!(len > 0.000001f)) {
             len = 0.0f;
         }
-        if (len > real_3f800000) {
-            len = real_3f800000;
-        } else if (len < 0.0f) {
-            len = 0.0f;
-        }
+        BSClamp(len, 0.0f, real_3f800000);
 
         bool useGraph = bForceFirstPersonLerpGraph_G_uValue_str || (&arActor == TESObjectREFR_pPlayerRefr && !pPlayer->IsMovementBlocked());
         LERP_GRAPH eGraph = useGraph ? LERP_GRAPH_1 : LERP_GRAPH_0;
@@ -852,10 +839,8 @@ void ProcessLookControls(PlayerControlsData &arData)
             arData.RotationSpeedSpring.Simulate(appTimer_fRealTimeDelta, rotationSpeeds);
             float pitch = arData.RotationSpeedSpring.Position.z / rotationSpeeds.z;
             float yaw = arData.RotationSpeedSpring.Position.x / rotationSpeeds.x;
-            if (pitch > 1.0f)
-                pitch = 1.0f;
-            if (yaw > 1.0f)
-                yaw = 1.0f;
+            pitch = BSMIN(1.0f, pitch);
+            yaw = BSMIN(1.0f, yaw);
             arData.LookInputVec = arData.LookInputVec * NiPoint2(pitch, yaw);
         }
     }
@@ -1004,9 +989,7 @@ void AttackBlockHandler::CheckForDualAttackInput(const ButtonEvent* apInputEvent
 namespace ns_AttackBlockHandler_DoRightAttack {
 extern "C" __declspec(dllimport) unsigned __int64 __stdcall GetTickCount64();
 
-class TESBoundObject
-{
-};
+class TESBoundObject;
 
 
 
@@ -2358,16 +2341,16 @@ void ReadyWeaponHandler::HandleEvent(const ButtonEvent* apEvent) {
         if (!bActionTaken && !bInQuickContainer) {
             if (holotape) {
                 BGSNote* pholotape = static_cast<BGSNote*>(sppickRef->pObjectReference);
-                bool playImmediately = PowerArmor::QActorInPowerArmor(*pPlayer);
+                bool bplayDirect = PowerArmor::QActorInPowerArmor(*pPlayer);
                 switch (pholotape->GetType()) {
                 case BGSNote::Program:
                 case BGSNote::Terminal:
-                    playImmediately = false;
+                    bplayDirect = false;
                     break;
                 }
                 pPlayer->StopHolotape(0);
                 pPlayer->pCurrHolotape = pholotape;
-                if (playImmediately)
+                if (bplayDirect)
                     pPlayer->PlayHolotape(0);
                 else
                     BSTSingletonSDMBase_pinstanceS_PipboyManager->PlayPipboyLoadHolotapeAnim(static_cast<BGSNote*>(sppickRef->pObjectReference),false);
@@ -2632,11 +2615,9 @@ void ToggleRunHandler_HandleEvent(ToggleRunHandler* self, layout::ButtonEvent* a
 {
     const float value31 = apEvent->fValue;
     if (_mm_cvtss_f32(_mm_setzero_ps()) == value31) {
-        const float value91 = apEvent->fHeldDownSecs;
-        if (!(_mm_cvtss_f32(_mm_setzero_ps()) > value91)) {
-            PlayerControlsData* value151 = self->rData;
-            const uint8_t value191 = value151->bRunning;
-            value151->bRunning = static_cast<uint8_t>(value191 == 0);
+        const float heldDownSecs = apEvent->fHeldDownSecs;
+        if (!(_mm_cvtss_f32(_mm_setzero_ps()) > heldDownSecs)) {
+            self->rData->bRunning = static_cast<uint8_t>(self->rData->bRunning == 0);
         }
     }
     apEvent->eHandled = 2;
@@ -2965,9 +2946,9 @@ void ActivateHandler::HandleLoopingActivate(ButtonEvent* apArg1)
 	{
 	PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_BEGIN_LOOPING_ACTIVATE, ActionInput::AP_TRY);
 	bProcessingLoopingActivate = 1;
-	Type* v0 = pPlayer;
+	Type* player = pPlayer;
 	BSPointerHandle_TESObjectREFR* activatePickRef = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster, &kLocal10);
-	v0->hLoopingActivateRef = activatePickRef->iBits;
+	player->hLoopingActivateRef = activatePickRef->iBits;
 	apArg1->eHandled = InputEvent::HR_HANDLED_STOP;
 	if (!spInputLayer)
 	{

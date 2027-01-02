@@ -54,6 +54,12 @@ BSAlignBoneModifier::BSAlignBoneModifier(AlignMode mode) : m_targetName(mode)
 
 // @f4 0x141f5b470  Havok/behavior/custom/modifier/bsalignbone/BSAlignBoneModifier.cpp:89
 namespace ns_BSAlignBoneModifier_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern unsigned long hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread's memory router
@@ -72,7 +78,7 @@ void* BSAlignBoneModifier_ctor(void* memory, const BSAlignBoneModifier* source);
 void* BSAlignBoneModifier_cloneNode(const BSAlignBoneModifier* object)
 {
     char* router = static_cast<char*>(TlsGetValue(hkMemoryRouter_s_memoryRouter));
-    void* memory = (*reinterpret_cast<hkMemoryAllocator**>(router + 0x58))->blockAlloc(0xE0);
+    void* memory = (reinterpret_cast<hkMemoryRouter*>(router)->m_heap)->blockAlloc(0xE0);
     if (memory) {
         return BSAlignBoneModifier_ctor(memory, object);
     }
@@ -178,11 +184,6 @@ struct BSAlignBoneModifier;
 struct Result2;
 class hkMemoryAllocator;
 
-struct hkStringPtr
-{
-	char m_stringAndFlag[0x8];
-};
-
 struct BSAlignBoneModifier
 {
 	char pad00[0xa];
@@ -216,11 +217,10 @@ BSAlignBoneModifier* BSAlignBoneModifier_scalar_deleting_dtor(BSAlignBoneModifie
 	hkbNode_dtor(apThis);
 	if ((unsigned char)(auiArg1) & 1)
 	{
-	unsigned short v0 = apThis->ua;
 	unsigned int v1 = 0xe0;
-	if (v0 != 0xffff)
+	if (apThis->ua != 0xffff)
 	{
-	v1 = v0;
+	v1 = apThis->ua;
 	}
 	Result2* r2 = (Result2*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
 	r2->p58->blockFree(apThis, v1);
@@ -243,9 +243,9 @@ extern Type* BSIAlignBoneModifierSingleton_pInstanceS;
 
 void BSIAlignBoneModifierSingleton_GetTargetInfo(unsigned __int64 auiArg0, unsigned int auiArg1, unsigned __int64 auiArg2, unsigned char auiArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5, unsigned __int64 auiArg6, unsigned __int64 auiArg7, unsigned __int64 auiArg8)
 {
-	Type* v0 = BSIAlignBoneModifierSingleton_pInstanceS;
-	if (v0)
+	Type* instanceS = BSIAlignBoneModifierSingleton_pInstanceS;
+	if (instanceS)
 	{
-	v0->GetTargetInfoImpl(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5, auiArg6, auiArg7, auiArg8);
+	instanceS->GetTargetInfoImpl(auiArg0, auiArg1, auiArg2, auiArg3, auiArg4, auiArg5, auiArg6, auiArg7, auiArg8);
 	}
 }

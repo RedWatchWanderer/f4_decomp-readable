@@ -1049,8 +1049,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void Reader_ForwardReferences_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x20);
 }
 }   // namespace ns_Reader_ForwardReferences_operator_new
 
@@ -1061,11 +1061,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void Reader_ForwardReferences_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x20);
   }
 }
 }   // namespace ns_Reader_ForwardReferences_operator_delete
@@ -1260,7 +1260,7 @@ int64_t * hkDataArray_Value_asArray(hkDataArray_Value* argument1,int64_t *argume
   *argument2 = value1;
   if (value1 != 0) {
     ++*(short *)(value1 + 8);
-    ++*(int *)(value1 + 0xc);
+    ++reinterpret_cast<hkDataArrayImpl*>(value1)->m_count;
   }
   return argument2;
 }
@@ -1900,7 +1900,7 @@ int64_t * hkDataArray_swizzleObjectMember(hkDataArray* argument1,int64_t *argume
   *argument2 = value1;
   if (value1 != 0) {
     ++*(short *)(value1 + 8);
-    ++*(int *)(value1 + 0xc);
+    ++reinterpret_cast<hkDataArrayImpl*>(value1)->m_count;
   }
   return argument2;
 }

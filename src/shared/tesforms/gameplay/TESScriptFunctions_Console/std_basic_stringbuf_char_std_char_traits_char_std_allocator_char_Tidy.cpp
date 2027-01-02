@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 namespace std {
     template<class T> struct char_traits;
@@ -29,11 +29,6 @@ namespace std {
     };
 }
 
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
-
 void std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_Tidy(StreamBuffer* stream)
 {
     if (stream->flags & 1)
@@ -43,10 +38,7 @@ void std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_Tidy(Strea
         char* old = stream->eback();
         char* block = stream->eback();
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(block, false);
+        operator delete(block);
     }
 
     stream->setg(0, 0, 0);

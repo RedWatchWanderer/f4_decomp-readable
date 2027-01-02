@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include "shared/TESCamera.h"
 #include "shared/NiQuaternion.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141255cf0  game/ai/camera/TweenMenuCameraState.cpp:34
 namespace ns_TweenMenuCameraState_ctor {
@@ -62,6 +62,16 @@ TweenMenuCameraState::TweenMenuCameraState(TESCamera* arCamera, uint32_t auiID)
 }   // namespace ns_TweenMenuCameraState_ctor
 
 // @f4 0x141255d60  game/ai/camera/TweenMenuCameraState.cpp:39
+struct TweenMenuCameraState
+{
+    char pad0[0x38];
+    float fInitialFOV; // +0x38
+    char pad3C[0x10];
+    uint32_t fCurrentAddedFOV; // +0x4C
+    float fTargetAddedFOV; // +0x50
+    uint8_t bEndingState; // +0x54
+};
+
 float PlayerCamera_GetDefaultFOV(char*);
 extern char* NiPoint2_ZERO;
 extern float fTweenCamZoomFOVMod_uValue_str;
@@ -69,18 +79,15 @@ extern float fTweenCamZoomFOVMod_uValue_str;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 float TweenMenuCameraState_Begin(char* self)
 {
+    TweenMenuCameraState* pTweenMenuCameraState = reinterpret_cast<TweenMenuCameraState*>(self);
     *((self + 0x54)) = 0;
-    char* value1 = *reinterpret_cast<char**>((self + 0x18));
-    float result2 = PlayerCamera_GetDefaultFOV(value1);
-    *reinterpret_cast<uint32_t*>((self + 0x4C)) = 0;
-    *reinterpret_cast<float*>((self + 0x38)) = result2;
-    float value3 = fTweenCamZoomFOVMod_uValue_str;
-    *reinterpret_cast<float*>((self + 0x50)) = value3;
-    char* value4 = NiPoint2_ZERO;
-    *reinterpret_cast<char**>((self + 0x3C)) = value4;
-    char* value5 = NiPoint2_ZERO;
-    *reinterpret_cast<char**>((self + 0x44)) = value5;
-    return result2;
+    float defaultFOV = PlayerCamera_GetDefaultFOV(*reinterpret_cast<char**>((self + 0x18)));
+    pTweenMenuCameraState->fCurrentAddedFOV = 0;
+    pTweenMenuCameraState->fInitialFOV = defaultFOV;
+    pTweenMenuCameraState->fTargetAddedFOV = fTweenCamZoomFOVMod_uValue_str;
+    *reinterpret_cast<char**>((self + 0x3C)) = NiPoint2_ZERO;
+    *reinterpret_cast<char**>((self + 0x44)) = NiPoint2_ZERO;
+    return defaultFOV;
 }
 
 // @f4 0x141255dc0  game/ai/camera/TweenMenuCameraState.cpp:51
@@ -176,23 +183,18 @@ extern char* NiPoint2_ZERO;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void TweenMenuCameraState_ZoomInAndCloseCamera(char* self)
 {
-    uint8_t value1 = *reinterpret_cast<uint8_t*>((self + 0x54));
-    if (value1 == 0) {
-        char* value2 = NiPoint2_ZERO;
-        *reinterpret_cast<uint32_t*>((self + 0x50)) = 0;
-        *reinterpret_cast<uint8_t*>((self + 0x54)) = 1;
-        *reinterpret_cast<char**>((self + 0x44)) = value2;
+    TweenMenuCameraState* pTweenMenuCameraState = reinterpret_cast<TweenMenuCameraState*>(self);
+    uint8_t oldEndingState = *reinterpret_cast<uint8_t*>((self + 0x54));
+    if (oldEndingState == 0) {
+        char* zero = NiPoint2_ZERO;
+        reinterpret_cast<uint32_t&>(pTweenMenuCameraState->fTargetAddedFOV) = 0;
+        pTweenMenuCameraState->bEndingState = 1;
+        *reinterpret_cast<char**>((self + 0x44)) = zero;
     }
 }
 
 // @f4 0x141256290
 namespace ns_TweenMenuCameraState_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (BSInputEventUser, vtable slot 0 is its scalar deleting destructor)
 class BSInputEventUser
 {
@@ -206,9 +208,7 @@ void* BSInputEventUser::TweenMenuCameraState_scalar_deleting_dtor(unsigned int f
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }

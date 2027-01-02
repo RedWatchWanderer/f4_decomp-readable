@@ -7,7 +7,7 @@
 #include "BSSpinLock.h"
 #include "BSTAlignedHeapArrayAllocator_16.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <xmmintrin.h>
 #include "BSScrapArray.h"
@@ -137,12 +137,12 @@ bhkCharProxyController::~bhkCharProxyController() {
       ProxyControllerA.RemoveFast(index);
   }
   Proxy.spProxyNP->clearOverlappingTriggers();
-  bhkWorld *world = GetbhkWorld();
-  if (world) {
+  bhkWorld *pworld = GetbhkWorld();
+  if (pworld) {
     if (Proxy.spProxyNP)
       Proxy.spProxyNP->removeListener(this);
-    world->UnregisterCharacterForNextUpdate(*this);
-    hknpWorld *npWorld = world->spWorldNP;
+    pworld->UnregisterCharacterForNextUpdate(*this);
+    hknpWorld *npWorld = pworld->spWorldNP;
     if (npWorld) {
       hknpBodyId bodyId = GetBodyId();
       npWorld->clearAllPropertiesFromBody(bodyId);
@@ -351,7 +351,6 @@ public:
   hknpPhysicsSystemData* spSystemData;
   hknpPhysicsSystem* spSystemInstance;
   bool ActivateOnAdd;
-  void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
   bhkPhysicsSystem(hknpPhysicsSystemData&);
   bool CreateInstance(bhkWorld&, const hkTransformf&);
 };
@@ -390,16 +389,16 @@ extern const hkTransformf g_vectorfConstants_29_m128_f32_0;
 void bhkCharProxyController::InitPhysicsSystemImpl(const bhkCharacterControllerCinfo& arInfo) {
   const bhkCharProxyControllerCinfo& info = static_cast<const bhkCharProxyControllerCinfo&>(arInfo);
   hknpPhysicsSystemData* pdata = new hknpPhysicsSystemData();
-  hknpBodyCinfo& body = pdata->m_bodyCinfos.expandOne();
-  body.m_flags.orWith(PROXY_BODY_FLAGS);
-  body.m_collisionFilterInfo = info.iColFilter;
-  body.m_position = info.ProxyInfo.m_position;
-  body.m_orientation = info.ProxyInfo.m_orientation;
-  body.m_shape = GetShape();
-  body.m_motionId = hknpMotionId(pdata->m_motionCinfos.getSize());
-  pdata->m_referencedObjects.pushBack(body.m_shape);
+  hknpBodyCinfo& binfo = pdata->m_bodyCinfos.expandOne();
+  binfo.m_flags.orWith(PROXY_BODY_FLAGS);
+  binfo.m_collisionFilterInfo = info.iColFilter;
+  binfo.m_position = info.ProxyInfo.m_position;
+  binfo.m_orientation = info.ProxyInfo.m_orientation;
+  binfo.m_shape = GetShape();
+  binfo.m_motionId = hknpMotionId(pdata->m_motionCinfos.getSize());
+  pdata->m_referencedObjects.pushBack(binfo.m_shape);
   hknpMotionCinfo& motion = pdata->m_motionCinfos.expandOne();
-  motion.initializeAsKeyFramed(&body, 1);
+  motion.initializeAsKeyFramed(&binfo, 1);
   motion.m_motionPropertiesId = hknpMotionPropertiesId(0xffff);
   pdata->m_materials.expandOne();
   bhkPhysicsSystem* system = new bhkPhysicsSystem(*pdata);

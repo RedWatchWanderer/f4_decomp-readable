@@ -13,12 +13,13 @@
 #include "BSSpinLock.h"
 #include <Windows.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "shared/BSTArrayIterator.h"
 #include "types/BSTGlobalEvent.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x141b1afc0  bscore/bscore.cpp:19
 extern unsigned char bCoreInitialized;
@@ -42,20 +43,16 @@ void BSCore_InitSDM()
 namespace ns_BSCore_KillSDM {
 class BSTGlobalEvent {
 public:
-    virtual void Slot00(unsigned int flags);
+    virtual ~BSTGlobalEvent();
 };
 
-extern BSTGlobalEvent* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 extern bool bCoreInitialized;
 
 // src: reasoned; destroys the global heap (slot 0 with 0) and clears it, once it was created. Name unknown.
 void BSCore_KillSDM()
 {
     if (bCoreInitialized) {
-        if (BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer) {
-            BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer->Slot00(0);
-            BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer = 0;
-        }
+        BSTSingletonSDM<BSTGlobalEvent, BSTSingletonSDMOpStaticBuffer>::KillSDM();
         bCoreInitialized = false;
     }
 }
@@ -225,8 +222,6 @@ void BSTGlobalEvent::BSTGlobalEvent_dtor()
 // @f4 0x141b1b410
 namespace ns_BSTGlobalEvent_scalar_deleting_dtor {
 extern const void* const BSTGlobalEvent_vftable[];
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTGlobalEvent_BSTSingletonSDMOpStaticBuffer;
 
 struct KillSDMEvent
@@ -248,8 +243,6 @@ struct BSTGlobalEvent
 
 extern "C" void BSTEventSource_BSTGlobalEvent_KillSDMEvent_Notify(KillSDMEventSource* source, const KillSDMEvent* event);
 extern "C" void BSTEventSource_BSTGlobalEvent_KillSDMEvent_dtor(KillSDMEventSource* source);
-extern "C" void MemoryManager_UpdateInitState(char* heap, int* state);
-extern "C" void MemoryManager_Deallocate(char* heap, void* object, bool aligned);
 
 // src: PC_PDB_2019 0x141b1b410
 BSTGlobalEvent* BSTGlobalEvent_scalar_deleting_dtor(BSTGlobalEvent* event, uint32_t flags)
@@ -264,9 +257,7 @@ BSTGlobalEvent* BSTGlobalEvent_scalar_deleting_dtor(BSTGlobalEvent* event, uint3
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, event, false);
+        operator delete(event);
     }
 
     return event;

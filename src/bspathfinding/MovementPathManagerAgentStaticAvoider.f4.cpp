@@ -9,27 +9,9 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "types/BSPathingAvoidNode.h"
 #include "types/MovementAgent.h"
+#include "NewOverloads.h"
 
 // @f4 0x14252ea00  bspathfinding/MovementPathManagerAgentStaticAvoider.cpp:315
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    void* Allocate(size_t a_size, unsigned int a_alignment, bool a_aligned);
-    void Deallocate(void* a_memory, bool a_aligned);
-
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-protected:
-    static void UpdateInitState(char* a_storage, unsigned int* a_state);
-};
 
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* a_allocator);
 void BSTArrayBase_ctor(BSTArrayBase* a_array);
@@ -80,8 +62,6 @@ private:
 
 class BSPathingAvoidNodeArray : public BSTArrayRefCounted<BSPathingAvoidNode> {
 public:
-    static void* operator new(size_t a_size) { return MemoryManager::GetSingleton().Allocate(a_size, 0, false); }
-    static void operator delete(void* a_memory) { MemoryManager::GetSingleton().Deallocate(a_memory, false); }
 };
 
 class BSPathingAvoidNodeArraySmall36 {

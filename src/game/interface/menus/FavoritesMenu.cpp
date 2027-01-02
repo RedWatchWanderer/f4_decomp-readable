@@ -13,7 +13,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/AllocatorStub.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/Collector.h"
@@ -60,6 +60,7 @@
 #include "BSTSet.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "types/ButtonEvent.h"
 
 // @f4 0x14126f220  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_FavoritesMenu_lambda_3917b636_operator_call {
@@ -1146,23 +1147,16 @@ void BSCRC32_GenerateCRC_uint64(__int64, __int64, int);
 void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
 {
     struct { __int64 q[2]; } favChange;
-    __int64 v1006;
     __int64 v1007;
-    __int64 v1008;
-    unsigned int v1009;
     __int64 v1010;
     unsigned char v1011;
-    __int64 v1025;
+    __int64 favoritedComponentsTable;
     unsigned int v1026;
     __int64 v1027;
     int v_lh0;
     __int64 v1028;
     __int64 v1029;
-    __int64 v1030;
     __int64 v1031;
-    __int64 v1032;
-    unsigned int v1033;
-    __int64 v1034;
     int v_lh2;
     unsigned int v1048;
     int v_lh3;
@@ -1195,7 +1189,7 @@ void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
     __int64 v1143;
     __int64 v1144;
     __int64 v1145;
-    __int64 v1146;
+    __int64 terminator;
     unsigned int v1147;
     __int64 v1148;
     unsigned int v1149;
@@ -1203,23 +1197,19 @@ void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
     __int64 t6;
     __int64 t36;
     __int64 t37;
-    v1006 = self;
     v1007 = self + (__int64)392;
-    v1008 = (__int64)&v_lh0;
-    v1009 = (unsigned int)0;
     v1010 = apComponent;
     v1011 = (unsigned char)0;
-    BSCRC32_GenerateCRC_uint64(v1008, apComponent, (int)(v1009));
-    v1025 = *(__int64*)((char*)(v1007) + 32);
-    if (v1025 != (__int64)0) {
+    BSCRC32_GenerateCRC_uint64((__int64)&v_lh0, apComponent, (int)(0));
+    favoritedComponentsTable = *(__int64*)((char*)(v1007) + 32);
+    if (favoritedComponentsTable != (__int64)0) {
         v1026 = (unsigned int)(*(int*)((char*)(v1007) + 4));
         v1027 = (unsigned int)(v_lh0);
         v1028 = v1026 - (unsigned int)1;
         v1029 = v1028 & v1027;
         t5 = v1029 << 1;
-        v1030 = v1029 + t5;
-        t6 = v1030 << 3;
-        v1031 = v1025 + t6;
+        t6 = (v1029 + t5) << 3;
+        v1031 = favoritedComponentsTable + t6;
         if (v1031 != (__int64)0 && *(__int64*)((char*)(v1031) + 16) != (__int64)0) {
             do {
                 if (*(__int64*)((char*)(v1031)) == v1010) goto LType;
@@ -1227,11 +1217,8 @@ void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
             } while (v1031 != (__int64)0 && v1031 != *(__int64*)((char*)(v1007) + 16));
         }
     }
-    v1032 = (__int64)&v_lh3;
-    v1033 = (unsigned int)0;
-    v1034 = v1010;
     v_lh2 = 1;
-    BSCRC32_GenerateCRC_uint64(v1032, v1034, (int)(v1033));
+    BSCRC32_GenerateCRC_uint64((__int64)&v_lh3, v1010, (int)(0));
     v1048 = (unsigned int)(v_lh3);
     v1049 = *(__int64*)((char*)(v1007) + 32);
     v1050 = (__int64)&v_lh0;
@@ -1255,7 +1242,7 @@ void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
     }
     v1011 = (unsigned char)1;
     LCopy:;
-    v1101 = v1006 + (__int64)56;
+    v1101 = self + (__int64)56;
     v1102 = (__int64)&favChange;
     *(__int64*)((char*)((__int64)&favChange)) = v1010;
     *(unsigned char*)((char*)((__int64)&favChange) + 8) = v1011;
@@ -1286,10 +1273,10 @@ void FavoritesManager_ToggleComponentFavorite(__int64 self, __int64 apComponent)
         goto LCopy;
     }
     v1145 = *(__int64*)((char*)(v1143) + 16);
-    v1146 = *(__int64*)((char*)(v1007) + 16);
-    if (v1145 == v1146) {
+    terminator = *(__int64*)((char*)(v1007) + 16);
+    if (v1145 == terminator) {
         if (v1144 != (__int64)0) {
-            *(__int64*)((char*)(v1144) + 16) = v1146;
+            *(__int64*)((char*)(v1144) + 16) = terminator;
         }
         *(__int64*)((char*)(v1143) + 16) = (__int64)0;
         *(int*)((char*)(v1007) + 8) += 1;
@@ -1356,9 +1343,7 @@ bool FavoritesManager::FavoritesManager_IsModFavorite(const BGSConstructibleObje
 namespace ns_FavoritesManager_IsComponentFavorite {
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 
-struct TESBoundObject {
-    uint8_t pad0[104];
-};
+class TESBoundObject;
 
 struct BSTScatterTableEntry_TESBoundObject_ptr_unsigned_int {
     TESBoundObject const* Key;
@@ -1526,10 +1511,6 @@ bool FavoritesManager::DoesItemProvideComponentForFavoritedItem(const TESBoundOb
 
 // @f4 0x141270960  game/interface/menus/FavoritesMenu.cpp:536
 namespace ns_FavoritesManager_SaveGame {
-// src: PC_PDB_2019
-class TESBoundObject : public TESForm
-{
-};
 
 // src: PC_PDB_2019
 class BGSSaveGameBuffer
@@ -2155,19 +2136,15 @@ extern char* UserEvents_QPrimaryAttack_PrimaryAttackStr;
 extern uint32_t UserEvents_QPrimaryAttack_local_static_guard;
 
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
-bool FavoritesMenu_CanHandleWhenDisabled(char* self, char* apEvent)
+bool FavoritesMenu_CanHandleWhenDisabled(char* self, ButtonEvent* apEvent)
 {
-    uint32_t value1 = UserEvents_QPrimaryAttack_local_static_guard;
-    if ((value1 & 1) == 0) {
-        uint32_t value2 = value1 | 1;
-        UserEvents_QPrimaryAttack_local_static_guard = value2;
+    if ((UserEvents_QPrimaryAttack_local_static_guard & 1) == 0) {
+        UserEvents_QPrimaryAttack_local_static_guard = UserEvents_QPrimaryAttack_local_static_guard | 1;
         BSFixedString_ctor_char(&UserEvents_QPrimaryAttack_PrimaryAttackStr, "PrimaryAttack");
         atexit_atonexit(atexit_UserEvents_QPrimaryAttack_PrimaryAttackStr);
     }
-    char* value6 = UserEvents_QPrimaryAttack_PrimaryAttackStr;
-    char* value7 = *reinterpret_cast<char**>((apEvent + 0x28));
-    bool value8 = value7 == value6;
-    return value8;
+    char* userEvent =reinterpret_cast<char*&>(apEvent->strUserEvent);
+    return userEvent == UserEvents_QPrimaryAttack_PrimaryAttackStr;
 }
 }   // namespace ns_FavoritesMenu_CanHandleWhenDisabled
 
@@ -2530,8 +2507,7 @@ void BGSSaveGameBuffer_SaveFormID_TESForm(char*, void*, uint32_t);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t FavoritesMenu_lambda_1cbf6be0_operator_call(char* self, void* pForm)
 {
-    char* v1 = *reinterpret_cast<char**>(self);
-    char* v2 = *reinterpret_cast<char**>(v1);
+    char* v2 = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self));
     BGSSaveGameBuffer_SaveFormID_TESForm(v2, pForm, 0);
     return BSContainer::Continue;
 }
@@ -3412,26 +3388,7 @@ uint32_t TESContainer_ForEachContainerObject_lambda_11cf885d(TESContainer* list,
 
 // @f4 0x1412734f0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_23b11a20 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -3547,26 +3504,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_lambda_23b11a20<SaveCo
 
 // @f4 0x1412735e0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_BGSConstructibleObject {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -4286,28 +4224,16 @@ void BGSSaveGameBuffer_SaveFormID_TESForm(char*, void*, uint32_t);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 uint32_t BSTSetBase_SetForEachConstShimFunctor_lambda_1cbf6be0_operator_call(char* self, char* akKey)
 {
-    char* v1 = *reinterpret_cast<char**>(self);
-    char* v2 = *reinterpret_cast<char**>(akKey);
-    char* v3 = *reinterpret_cast<char**>(v1);
-    char* v4 = *reinterpret_cast<char**>(v3);
-    BGSSaveGameBuffer_SaveFormID_TESForm(v4, v2, 0);
+    char* v3 = *reinterpret_cast<char**>(*reinterpret_cast<char**>(self));
+    BGSSaveGameBuffer_SaveFormID_TESForm(*reinterpret_cast<char**>(v3), *reinterpret_cast<char**>(akKey), 0);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSTSetBase_SetForEachConstShimFunctor_lambda_1cbf6be0_operator_call
 
 // @f4 0x141274a00
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSConstructibleObject_BSTSetKeyValuePolicy(void** self, uint32_t flags) {
@@ -4320,21 +4246,13 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSConstructibleObject_BSTSetKey
 
 // @f4 0x141274a50
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_FavoritesMenu {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_FavoritesMenu(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -4342,22 +4260,14 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_FavoritesMenu(OwnedObject* objec
 
 // @f4 0x141274aa0
 namespace ns_FavoritesManager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void FavoritesManager_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* FavoritesManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     FavoritesManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5291,13 +5201,9 @@ void atexit_UserEvents_QQuickkeys_QuickkeysStr() { BSFixedString_dtor(&UserEvent
 
 // @f4 0x142bf1a00
 namespace ns_atexit_spInputLayer_FavoritesMenu {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 class BSInputEnableLayer;
 extern BSInputEnableLayer* spInputLayer;
 
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 uint32_t BSInputEnableLayer_DecRef(void*);
 
 void atexit_spInputLayer_FavoritesMenu()
@@ -5305,10 +5211,7 @@ void atexit_spInputLayer_FavoritesMenu()
     void* value = spInputLayer;
     if (value != 0) {
         if (BSInputEnableLayer_DecRef(value) == 0) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+            operator delete(value);
         }
     }
 }

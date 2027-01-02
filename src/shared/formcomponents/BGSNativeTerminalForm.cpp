@@ -7,6 +7,7 @@
 #include "TESForm.h"
 #include "shared/ManagedObject.h"
 #include "types/BGSNativeTerminalForm.h"
+#include "NewOverloads.h"
 
 // @f4 0x1400544c0  shared/formcomponents/BGSNativeTerminalForm.cpp:27
 namespace ns_BGSNativeTerminalForm_ctor {
@@ -68,12 +69,11 @@ void BGSNativeTerminalForm_InitComponent(uint64_t self, uint64_t apForm)
         if (apForm != 0) {
             const uint64_t callResult341 = TESForm_GetFile(apForm, (static_cast<uint32_t>(apForm) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult341);
-            const uint32_t value521 = outputValue1;
-            const uint64_t callResult561 = TESForm_GetFormByNumericID(value521);
+            const uint64_t callResult561 = TESForm_GetFormByNumericID(outputValue1);
             const uint64_t callResult881 = RTDynamicCast(callResult561, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSTerminal_RTTI_Type_Descriptor), 0);
-            *reinterpret_cast<uint64_t*>(self + 0x8) = callResult881;
+            reinterpret_cast<uint64_t&>(reinterpret_cast<BGSNativeTerminalForm*>(self)->pTerminal) = callResult881;
             if (callResult881 == 0) {
-                *reinterpret_cast<uint64_t*>(self + 0x8) = callResult881;
+                reinterpret_cast<uint64_t&>(reinterpret_cast<BGSNativeTerminalForm*>(self)->pTerminal) = callResult881;
             }
         }
     }
@@ -93,8 +93,7 @@ void BGSNativeTerminalForm_CopyComponent(uint64_t self, uint64_t apCopyFC)
     if (pcopy == 0) {
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pcopy + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value2;
+    *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(pcopy + 0x8);
 }
 }   // namespace ns_BGSNativeTerminalForm_CopyComponent
 
@@ -275,11 +274,6 @@ BGSTerminal* TESForm_DefaultFormIDResolver_BGSTerminal_operator_call(void* self,
 // @f4 0x140054980
 #pragma push_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
 namespace ns_BGSNativeTerminalForm_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef BaseFormComponent_DESTRUCTOR_DECLARED
 #define BaseFormComponent_DESTRUCTOR_DECLARED
 class BaseFormComponent {
@@ -292,10 +286,7 @@ BaseFormComponent* BGSNativeTerminalForm_scalar_deleting_dtor(BaseFormComponent*
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }

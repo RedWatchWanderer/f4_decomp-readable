@@ -104,8 +104,8 @@ extern void hkMemoryRouter_easyFree(uint64_t, uint64_t);
 void hkbHoldFromBlendingTransitionEffect_deactivate(int64_t self)
 {
   uint64_t heldFromPose = *(uint64_t *)&((fields::hkbHoldFromBlendingTransitionEffect *)self)->m_heldFromPose;
-  int64_t value2 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  hkMemoryRouter_easyFree(*(uint64_t *)(value2 + 0x58), heldFromPose);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkMemoryRouter_easyFree(*(uint64_t *)(memoryRouter + 0x58), heldFromPose);
   *(uint64_t *)&((fields::hkbHoldFromBlendingTransitionEffect *)self)->m_heldFromPose = 0;
   *(uint32_t *)&((fields::hkbHoldFromBlendingTransitionEffect *)self)->m_heldFromPoseSize = 0;
 }
@@ -134,14 +134,14 @@ struct hkbHoldFromBlendingTransitionEffect {
   char m_pad1[0xb0 - 0xa8];
   hkUint16 m_flags;
   char m_pad2[0x138 - 0xb2];
-  hkInt8 m_endMode;
+  hkInt8 m_toGeneratorSelfTranstitionMode;
 };
 // src: PC_PDB_2019 0x141f51270
 void hkbHoldFromBlendingTransitionEffect_getChildren(hkbHoldFromBlendingTransitionEffect *self, int flags, ChildrenInfo &childrenInfo) {
   if (flags & 1) {
     childrenInfo.m_childInfos.setSize(1);
     childrenInfo.m_childInfos[0].m_node = self->m_toGenerator;
-    childrenInfo.m_childInfos[0].m_reset = self->m_endMode == 2;
+    childrenInfo.m_childInfos[0].m_reset = self->m_toGeneratorSelfTranstitionMode == 2;
   }
   if (self->m_fromGenerator != self->m_toGenerator && (self->m_flags & 2)) {
     childrenInfo.m_childInfos[0].m_syncToParent = true;
@@ -159,6 +159,12 @@ void hkbHoldFromBlendingTransitionEffect_getChildren(hkbHoldFromBlendingTransiti
 
 // @f4 0x141f513b0  Havok/behavior/utilities/transitioneffect/blending/holdfrom/hkbHoldFromBlendingTransitionEffect.cpp:171
 namespace ns_hkbHoldFromBlendingTransitionEffect_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbHoldFromBlendingTransitionEffect_ctor_2(uint64_t, uint64_t);
@@ -166,7 +172,7 @@ extern void hkbHoldFromBlendingTransitionEffect_ctor_2(uint64_t, uint64_t);
 void hkbHoldFromBlendingTransitionEffect_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(400);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(400);
   if (value1 == 0) {
     return;
   }
@@ -313,13 +319,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

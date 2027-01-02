@@ -19,6 +19,7 @@
 #include "types/BGSSaveFormBuffer.h"
 #include "shared/BGSSaveLoadBuffer.h"
 #include "layout/BGSSaveGameBuffer.h"
+#include "NewOverloads.h"
 
 // @f4 0x140007240  bsmain/BSModelDB.h:365
 namespace ns_BGSAIWorldLocationCell_lambda_3763db3e_ctor {
@@ -230,7 +231,7 @@ void BGSAIWorldLocationInteriorCell_SaveGame(const void* self, BGSSaveFormBuffer
     if (newSize > apSaveGameBuffer->iBufferSize)
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
 
-    unsigned char* data = *reinterpret_cast<unsigned char**>(reinterpret_cast<char*>(apSaveGameBuffer) + 0x08);
+    unsigned char* data = reinterpret_cast<unsigned char*&>(apSaveGameBuffer->Buffer);
     float* destination = reinterpret_cast<float*>(data + size);
     destination[0] = x;
     destination[1] = y;
@@ -613,24 +614,15 @@ A04_79e0_S* NiPoint3_operator_assign(A04_79e0_S* dst, A04_79e0_S* arOther)
 // @f4 0x140007a00
 namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSAIWorldLocationInteriorCell {
 struct Object;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BGSAIWorldLocation_dtor(Object* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 Object* BGSTypedItem_scalar_deleting_dtor_BGSAIWorldLocationInteriorCell(Object* object, uint32_t deleteFlags)
 {
     BGSAIWorldLocation_dtor(object);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -638,13 +630,7 @@ Object* BGSTypedItem_scalar_deleting_dtor_BGSAIWorldLocationInteriorCell(Object*
 
 // @f4 0x140007a60
 namespace ns_BGSAIWorldLocation_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSAIWorldLocation_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSAIWorldLocation_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -652,22 +638,15 @@ void* BGSAIWorldLocation_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSAIWorldLocation_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
 }   // namespace ns_BGSAIWorldLocation_scalar_deleting_dtor
 
 // @f4 0x140007ac0
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BGSAIWorldLocation_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSAIWorldLocationInteriorCell_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -675,9 +654,7 @@ void* BGSAIWorldLocationInteriorCell_scalar_deleting_dtor(void* object, uint32_t
     BGSAIWorldLocation_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }

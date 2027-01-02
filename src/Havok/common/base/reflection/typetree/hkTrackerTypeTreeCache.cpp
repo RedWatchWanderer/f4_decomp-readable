@@ -500,11 +500,11 @@ struct hkTrackerTypeTreeCache
 {
     void* m0; // +0x0
     uint8_t pad8[0xb0];
-    unsigned char mb8; // +0xb8
+    unsigned char m_nodeFreeList; // +0xb8
     uint8_t padb9[0x6f];
-    unsigned char m128; // +0x128
+    unsigned char m_textMap; // +0x128
     uint8_t pad129[0x17];
-    unsigned char m140; // +0x140
+    unsigned char m_namedTypeMap; // +0x140
     uint8_t pad141[0x17];
     unsigned char m_expressionTypeMap[0x18]; // +0x158
 };
@@ -517,10 +517,10 @@ void hkFreeList_freeAllMemory(void*);
 void* hkTrackerTypeTreeCache_dtor(hkTrackerTypeTreeCache* apArg1)
 {
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(apArg1->m_expressionTypeMap);
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m140);
-    hkStorageStringMap_int_hkContainerHeapAllocator_clear(&apArg1->m128);
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m128);
-    hkFreeList_freeAllMemory(&apArg1->mb8);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m_namedTypeMap);
+    hkStorageStringMap_int_hkContainerHeapAllocator_clear(&apArg1->m_textMap);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m_textMap);
+    hkFreeList_freeAllMemory(&apArg1->m_nodeFreeList);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -597,8 +597,8 @@ void* hkTrackerTypeTreeCache_scalar_deleting_dtor(hkTrackerTypeTreeCache* apArg1
         {
             value6 = apArg1->ma;
         }
-        Object2* result6 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result6->m58->blockFree(apArg1, value6);
+        Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, value6);
     }
     return apArg1;
 }

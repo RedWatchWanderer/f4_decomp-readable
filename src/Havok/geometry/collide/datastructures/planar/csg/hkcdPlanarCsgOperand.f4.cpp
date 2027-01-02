@@ -395,16 +395,7 @@ public:
     void appendGeometryPolygons(const hkcdPlanarGeometry &,const Polygons &,bool,Polygons &,int);
     void keepPolygons(const Polygons &);
 };
-class hkcdConvexCellsTree3D : public hkcdPlanarEntity {
-public:
-    hkcdConvexCellsCollection *m_cells;
-    hkcdPlanarGeometry *m_mesh;
-    PolygonId m_boundingPolys[6];
-    bool m_buildCellConnectivity;
-    void collectSolidCells(hkArray<CellId> &) const;
-    void extractBoundaryPolygonsFromCellIds(const hkArray<CellId> &,hkcdPlanarGeometry &,Polygons &);
-    void getUniquePolygonIdsFromCellIds(const hkArray<CellId> &,Polygons &);
-};
+class hkcdConvexCellsTree3D;
 namespace hkAlgorithm {
 template <class T> class less {
 public:
@@ -694,17 +685,6 @@ namespace hkcdPlanarGeometryPrimitives {
     struct PlaneIdDiscriminant;
 }
 class hkcdPlanarSolid;
-// Havok/geometry/collide/datastructures/planar/csg/hkcdplanargeometrybooleanutil.h:18  (size 0x1)
-class hkcdPlanarGeometryBooleanUtil
-{
-public:
-    enum Operation { OP_UNION = 0, OP_INTERSECTION = 1, OP_DIFFERENCE = 2 };   // 2014 SDK hkcdPlanarGeometryBooleanUtil.h:33-38
-    struct BooleanState;
-    // Havok/geometry/collide/datastructures/planar/csg/hkcdplanargeometrybooleanutil.h:42  (size 0x1)
-    struct BooleanState
-    {
-    };
-};
 // Havok/geometry/collide/datastructures/planar/hkcdplanarentity.h:45  (size 0x18)
 class hkcdPlanarEntity : public hkReferencedObject
 {
@@ -993,45 +973,6 @@ template<> class hkcdConvexCellsTree<hkcdPlanarGeometryPolygonCollection::Polygo
 public:
     hkRefPtr<hkcdPlanarGeometry> m_cells;   // 0x18
     hkRefPtr<hkcdPlanarGeometry> m_mesh;   // 0x20
-};
-// Havok/geometry/collide/datastructures/planar/convexcellstree/hkcdconvexcellstree2d.h:17  (size 0x30)
-class hkcdConvexCellsTree2D : public hkcdConvexCellsTree<hkcdPlanarGeometryPolygonCollection::Polygon,hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant>,hkcdPlanarGeometry>
-{
-public:
-    typedef hkHandle<unsigned int,0,hkcdPlanarGeometryPolygonCollection::PolygonIdDiscriminant> CellId;
-    hkHandle<unsigned int,268435455,hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> m_supportPlaneId;   // 0x28
-    typedef hkHandle<unsigned int,268435455,hkcdPlanarGeometryPrimitives::PlaneIdDiscriminant> PlaneId;
-    // 2014 SDK hkcdConvexCellsTree2D.inl:12-45
-    __forceinline void splitCell(hkcdPlanarSolid* solid, CellId cellId, PlaneId splitPlaneId, CellId& insideCellIdOut, CellId& outsideCellIdOut)
-    {
-        const hkcdPlanarGeometryPredicates::Orientation orientation = m_cells->classify(cellId, splitPlaneId);
-        switch (orientation)
-        {
-        case hkcdPlanarGeometryPredicates::BEHIND:
-            {
-                insideCellIdOut = cellId;
-                outsideCellIdOut = CellId::invalid();
-            }
-            break;
-        case hkcdPlanarGeometryPredicates::IN_FRONT_OF:
-            {
-                insideCellIdOut = CellId::invalid();
-                outsideCellIdOut = cellId;
-            }
-            break;
-        case hkcdPlanarGeometryPredicates::ON_PLANE:
-            {
-                insideCellIdOut = CellId::invalid();
-                outsideCellIdOut = CellId::invalid();
-            }
-            break;
-        default:
-            {
-                m_cells->split(cellId, splitPlaneId, insideCellIdOut, outsideCellIdOut);
-            }
-            break;
-        }
-    }
 };
 // Havok/geometry/collide/datastructures/planar/memory/hkcdplanargeometryplanescollection.h:21  (size 0x40)
 class hkcdPlanarGeometryPlanesCollection : public hkReferencedObject
@@ -1756,9 +1697,7 @@ namespace hkcdPlanarGeometryPrimitives
     };
 }
 
-class hkcdPlanarGeometry
-{
-};
+class hkcdPlanarGeometry;
 
 
 struct hkcdPlanarGeometryPolygonCollection

@@ -24,6 +24,7 @@
 #include "NiPoint3.h"
 #include "havok_base.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
 #include "shared/HandleManager.h"
@@ -349,8 +350,8 @@ public:
             m_pObject->DecRefCount();
     }
     NiPointer &operator=(T *apObject) {
-        T *pOld = m_pObject;
-        if (pOld != apObject) {
+        if (m_pObject != apObject) {
+            T *pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
             m_pObject = apObject;
@@ -1535,7 +1536,6 @@ class EngineAllocated
 {
   public:
     // The caller tests for null before invoking each constructor.
-    static void* operator new(size_t n) throw() { return MemoryManager::Instance().Allocate(n, 0, false); }
 };
 class hknpPhysicsSystemData : public hkReferencedObject
 {

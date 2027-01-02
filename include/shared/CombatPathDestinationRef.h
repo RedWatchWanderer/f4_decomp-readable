@@ -7,9 +7,12 @@
 class BGSLoadGameBuffer;
 class BGSSaveGameBuffer;
 class CombatPath;
+class Actor;
+class TESObjectREFR;
+class BGSWorldLocation;
 class CombatPathDestinationRef : public CombatPathDestination {
 public:
-    virtual ~CombatPathDestinationRef();
+    virtual void CalculateRefLocation(const Actor& arActor, TESObjectREFR& arRef, BGSWorldLocation& arLocation);
     uint32_t refHandle;
     CombatPathRefOffset offset;
 

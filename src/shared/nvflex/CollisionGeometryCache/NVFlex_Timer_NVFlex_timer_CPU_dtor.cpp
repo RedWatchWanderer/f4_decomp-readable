@@ -3,34 +3,9 @@
 #include <map>
 #include <list>
 #include <utility>
+#include "NewOverloads.h"
 
 extern "C" __declspec(dllimport) int __stdcall nvtxRangePop();
-
-// The game heap: a static buffer that is set up on first use.
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
-// The game routes the global delete to its own heap.
-inline void __cdecl operator delete(void* pMemory)
-{
-    MemoryManager::GetSingleton().Deallocate(pMemory, false);
-}
 
 namespace NVFlex
 {

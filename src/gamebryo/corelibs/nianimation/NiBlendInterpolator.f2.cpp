@@ -8,6 +8,7 @@
 #include <cmath>
 #include "NiPointer.h"
 #include "types/NiInterpolator.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141c29f70  gamebryo/corelibs/nianimation/NiBlendInterpolator.cpp:882
 namespace ns_NiBlendInterpolator_IsEqual {
@@ -144,11 +145,11 @@ void NiBlendInterpolator_ComputeNormalizedWeights(BlendInterpolator *blend) {
   }
   if (blend->m_uFlags & 2) {
     unsigned char ucHighIndex = 0xff;
-    float maximum = -1.0f;
+    float fHighest = -1.0f;
     for (unsigned char i = 0; i < blend->m_ucArraySize; ++i) {
-      if (blend->m_pkInterpArray[i].m_fNormalizedWeight > maximum) {
+      if (blend->m_pkInterpArray[i].m_fNormalizedWeight > fHighest) {
         ucHighIndex = i;
-        maximum = blend->m_pkInterpArray[i].m_fNormalizedWeight;
+        fHighest = blend->m_pkInterpArray[i].m_fNormalizedWeight;
       }
       blend->m_pkInterpArray[i].m_fNormalizedWeight = 0.0f;
     }
@@ -354,10 +355,10 @@ void NiBlendInterpolator::NiBlendInterpolator_GetActiveTimeRangeImpl(float& arBe
         if (pinterpolator)
         {
             float curBegin = 0.0f;
-            float hi = 0.0f;
-            NiInterpolator_GetActiveTimeRange(pinterpolator, &curBegin, &hi, 0);
+            float curEnd = 0.0f;
+            NiInterpolator_GetActiveTimeRange(pinterpolator, &curBegin, &curEnd, 0);
             arBegin = arBegin < curBegin ? arBegin : curBegin;
-            arEnd = arEnd > hi ? arEnd : hi;
+            arEnd = BSMAX(arEnd, curEnd);
         }
     }
 }

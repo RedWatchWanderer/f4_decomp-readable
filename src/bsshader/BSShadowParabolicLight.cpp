@@ -3,9 +3,20 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428dad50  bsshader/BSShadowParabolicLight.cpp:132
 namespace ns_BSShadowParabolicLight_dtor {
+struct BSShadowParabolicLight
+{
+    char pad0[0x140];
+    uint64_t pCullingProcess; // +0x140
+    char pad148[0x48];
+    unsigned int uiShadowMapCount; // +0x190
+    char pad194[0x4];
+    uint64_t lShadowMapData_pBuffer; // +0x198
+};
+
 uint64_t BSShadowLight_dtor(uint64_t);
 class BSCullingProcess {
 public:
@@ -40,19 +51,19 @@ extern unsigned char BSShadowParabolicLight_vftable[];
 
 uint64_t BSShadowParabolicLight_dtor(uint64_t self)
 {
+    BSShadowParabolicLight* pThis = reinterpret_cast<BSShadowParabolicLight*>(self);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSShadowParabolicLight_vftable);
-    const uint64_t value191 = *reinterpret_cast<const uint64_t*>(self + 0x198);
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(value191 + 0xe0);
-    if (value261 != 0) {
-        const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value261);
-        reinterpret_cast<BSCullingProcess*>(value261)->Invoke(1);
+    const uint64_t value191 = pThis->lShadowMapData_pBuffer;
+    const uint64_t cullingProcess = *reinterpret_cast<const uint64_t*>(value191 + 0xe0);
+    if (cullingProcess != 0) {
+        reinterpret_cast<BSCullingProcess*>(cullingProcess)->Invoke(1);
     }
-    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(self + 0x198);
+    const uint64_t value521 = pThis->lShadowMapData_pBuffer;
     *reinterpret_cast<uint64_t*>(value521 + 0xe0) = static_cast<uint64_t>(0);
-    const uint32_t value681 = *reinterpret_cast<const uint32_t*>(self + 0x190);
-    *reinterpret_cast<uint64_t*>(self + 0x140) = static_cast<uint64_t>(0);
-    if (value681 == 2) {
-        const uint64_t value841 = *reinterpret_cast<const uint64_t*>(self + 0x198);
+    const uint32_t shadowMapCount = pThis->uiShadowMapCount;
+    pThis->pCullingProcess = static_cast<uint64_t>(0);
+    if (shadowMapCount == 2) {
+        const uint64_t value841 = pThis->lShadowMapData_pBuffer;
         *reinterpret_cast<uint64_t*>(value841 + 0x1d0) = static_cast<uint64_t>(0);
     }
     return BSShadowLight_dtor(self);
@@ -268,10 +279,6 @@ bool BSShadowParabolicLight_lambda_5837d9fb_helper_func_cdecl(void* aHandle)
 }   // namespace ns_BSShadowParabolicLight_lambda_5837d9fb_helper_func_cdecl
 
 // @f4 0x1428db8d0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSShadowParabolicLight_dtor(void*, int);
 
 void* BSShadowParabolicLight_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -279,11 +286,7 @@ void* BSShadowParabolicLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShadowParabolicLight_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

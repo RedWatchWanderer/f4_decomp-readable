@@ -6,6 +6,7 @@
 #include <string.h>
 #include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <float.h>
 #include <intrin.h>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
@@ -580,29 +581,9 @@ public:
 };
 
 
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
-class MemoryManager
-{
-public:
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t, unsigned int, bool);
-    void Deallocate(void*, bool);
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
-
 struct HeapObject
 {
-    static void* operator new(size_t bytes) { return MemoryManager::GetSingleton()->Allocate(bytes, 0, false); }
-    static void* operator new[](size_t bytes) { return MemoryManager::GetSingleton()->Allocate(bytes, 0, false); }
-    static void operator delete(void* p) { MemoryManager::GetSingleton()->Deallocate(p, false); }
-    static void operator delete[](void* p) { MemoryManager::GetSingleton()->Deallocate(p, false); }
+    static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 class BSGeometrySegmentSharedData : public HeapObject
 {
@@ -748,10 +729,6 @@ struct ContextSlot
 	uint32_t old;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-
 class SegmentDataBase_NiObject_ctor
 {
 public:
@@ -781,9 +758,7 @@ public:
 BSGeometrySegmentData* BSGeometrySegmentData_CreateObject()
 {
 	ContextSlot context(0x3b);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(BSGeometrySegmentData), 0, false);
+	void* memory = operator new(sizeof(BSGeometrySegmentData));
 	if (memory) {
 		BSGeometrySegmentData* data = new (memory) BSGeometrySegmentData;
 		data->Reset();

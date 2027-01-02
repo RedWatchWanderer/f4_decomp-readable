@@ -137,8 +137,7 @@ void ScreenShot_BufferScreenShot(NiPointer_NiTexture* apArg1, unsigned int auiSo
     ImageSpaceManager_Gamma(auiSourceRenderTarget, auiDestinationRenderTarget, 1);
     {
         unsigned char tmp[16];
-        void* result4 = BSFixedString_ctor_char(tmp, "BufferedScreenshot");
-        Object2* result5 = NiTexture_CreateEmpty(result4, 0, 0);
+        Object2* result5 = NiTexture_CreateEmpty(BSFixedString_ctor_char(tmp, "BufferedScreenshot"), 0, 0);
         if (apArg1->m_pObject != (void*)result5)
         {
             NiTexture* value7 = apArg1->m_pObject;
@@ -160,9 +159,9 @@ void ScreenShot_BufferScreenShot(NiPointer_NiTexture* apArg1, unsigned int auiSo
         }
         BSFixedString_dtor(tmp);
     }
-    NiTexture* value10 = apArg1->m_pObject;
+    NiTexture* texture = apArg1->m_pObject;
     void* result8 = BSGraphics_RenderTargetManager_SaveRenderTargetToTexture(BSGraphics_gRenderTargetManager, auiDestinationRenderTarget, 0, 0, aeUsage);
-    value10->pRendererTexture = result8;
+    texture->pRendererTexture = result8;
     BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
     BSGraphics_RenderTargetManager_ReleaseRenderTarget(BSGraphics_gRenderTargetManager, auiDestinationRenderTarget);
 }
@@ -188,18 +187,14 @@ void ScreenShot_SaveScreenShot(char* apSaveFile, layout::NiPointer_NiTexture* as
     Local20 textureAccess;
     BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
     layout::NiTexture* value2 = reinterpret_cast<layout::NiTexture*>(aspScreenshot->m_pObject);
-    layout::BSGraphics_Texture* value3 = value2->pRendererTexture;
-    BSGraphics_Renderer_MapTexture(BSGraphics_gRenderer, value3, BSGraphics::MAP_READ, &textureAccess);
-    uint32_t value5 = textureAccess.fC;
-    char* value6 = textureAccess.f0;
-    BGSSaveLoadFile_Write(apSaveFile, value6, value5);
+    BSGraphics_Renderer_MapTexture(BSGraphics_gRenderer, value2->pRendererTexture, BSGraphics::MAP_READ, &textureAccess);
+    BGSSaveLoadFile_Write(apSaveFile, textureAccess.f0, textureAccess.fC);
     layout::NiTexture* value8 = reinterpret_cast<layout::NiTexture*>(aspScreenshot->m_pObject);
-    layout::BSGraphics_Texture* value9 = value8->pRendererTexture;
-    BSGraphics_Renderer_UnmapTexture(BSGraphics_gRenderer, value9);
+    BSGraphics_Renderer_UnmapTexture(BSGraphics_gRenderer, value8->pRendererTexture);
     BSGraphics_Renderer_Unlock(BSGraphics_gRenderer);
-    layout::NiTexture* value12 = reinterpret_cast<layout::NiTexture*>(aspScreenshot->m_pObject);
-    if (value12 != 0) {
-        reinterpret_cast<NiRefObject*>(value12)->DecRefCount();
+    layout::NiTexture* screenshot = reinterpret_cast<layout::NiTexture*>(aspScreenshot->m_pObject);
+    if (screenshot != 0) {
+        reinterpret_cast<NiRefObject*>(screenshot)->DecRefCount();
     }
 }
 }   // namespace ns_ScreenShot_SaveScreenShot

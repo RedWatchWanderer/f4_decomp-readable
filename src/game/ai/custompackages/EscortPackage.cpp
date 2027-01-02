@@ -3,7 +3,7 @@
 #include <stdint.h>
 #include "BSSimpleList.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
@@ -110,17 +110,11 @@ EscortActorPackageData::EscortActorPackageData()
 
 // @f4 0x140f533c0  game/ai/custompackages/EscortPackage.cpp:40
 namespace ns_EscortActorPackageData_dtor {
-struct MemoryManager;
 struct ActorPackageData;
 struct BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_dtor(BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5* link) throw();
 void ActorPackageData_dtor(ActorPackageData* data) throw();
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned) throw();
 
 struct BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5
 {
@@ -135,9 +129,7 @@ inline void ReleaseActorLink(BSSimpleList_BSPointerHandle_Actor_BSUntypedPointer
     if (link)
     {
         link->~BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5();
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, link, false);
+        operator delete(link);
     }
 }
 
@@ -227,20 +219,6 @@ namespace ns_EscortActorPackageData_AddEscortedActor {
 
 class EscortedActorNode;
 
-// The engine's heap: Allocate is the instance entry point the game's objects use.
-class MemoryManager
-{
-public:
-    void* Allocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abUnknown);
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-
-    friend class EscortedActorNode;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 template <int A, int B>
 class BSUntypedPointerHandle
 {
@@ -265,13 +243,6 @@ public:
 
     explicit EscortedActorNode(const ActorHandle& arItem) : m_item(arItem), m_pkNext(0) {}
 
-    static void* operator new(size_t auiSize)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        return MemoryManager_Instance_cbuffer.Allocate(auiSize, 0, false);
-    }
 };
 
 class EscortActorPackageData : public ActorPackageData
@@ -476,10 +447,6 @@ bool EscortPackage_lambda_48c60ffb_helper_func_cdecl(void* aHandle)
 }   // namespace ns_EscortPackage_lambda_48c60ffb_helper_func_cdecl
 
 // @f4 0x140f53ac0
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class EscortActorPackageData;
 
@@ -491,10 +458,7 @@ void* ScalarDeletingDestructor(EscortActorPackageData* object, unsigned int flag
 {
     EscortActorPackageData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

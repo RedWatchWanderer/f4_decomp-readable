@@ -43,6 +43,8 @@
 #include "types/BGSEntryPoint.h"
 #include "types/bhkCharacterController.h"
 #include "layout/NiPointer_TESObjectREFR.h"
+#include "MemoryManager.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140fe3670  game/ai/combat/VATS.cpp:2497
 namespace ns_VATS_GetTargetPos {
@@ -424,15 +426,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *m_pObject;
@@ -720,7 +722,7 @@ bool VATS::DoVATSRangedKillCamera(Actor *apAttacker, Actor *apTarget,
       fchanceReducer += fVATSRangedPercentTargetNoThreat_uValue_str;
     float frandomPercent = CombatFormulas_GetRandomBetween(0.f, 100.f);
     float percent = distance / (fVATSRangedLongDistance_uValue_str * .01f);
-    if (frandomPercent > (fVATSRangedPercentMin_uValue_str > percent ? fVATSRangedPercentMin_uValue_str : percent) - fchanceReducer)
+    if (frandomPercent > (BSMAX(fVATSRangedPercentMin_uValue_str, percent)) - fchanceReducer)
       return false;
   }
   return true;
@@ -877,17 +879,8 @@ unsigned char GetTimeUntilImpactFrameSec(__int64 arVATSAttacker, layout::NiPoint
     __int64 v1010;
     __int64 sptarget;
     __int64 v1011;
-    __int64 v1012;
     __int64 v1017;
-    __int64 v1026;
-    __int64 v1027;
-    __int64 v1043;
-    int v1048;
     __int64 v1057;
-    unsigned int v1058;
-    __int64 v1060;
-    float v1073;
-    __int64 v1074;
     __int64 v1075;
 
     {
@@ -902,26 +895,20 @@ unsigned char GetTimeUntilImpactFrameSec(__int64 arVATSAttacker, layout::NiPoint
       if (abSyncedAnim != (bool)0) {
           v1001 = (__int64)(arVATSTarget->m_pObject);
           v1009 = (unsigned int)0;
-          v1010 = ((&*(unsigned char*)((char*)(v1001) + 26))[0] == (unsigned char)65) ? v1001 : v1009;
+          v1010 = ((&reinterpret_cast<TESObjectREFR*>(v1001)->cFormType)[0] == (unsigned char)65) ? v1001 : v1009;
           sptarget = v1010;
           if (v1010 != (__int64)0) {
               t4 = (__int64)&*(int*)((char*)(v1010) + 40);
               t6 = (int)_InterlockedIncrement((long*)(t4));
               v1011 = (__int64)"KillActor";
-              v1012 = (__int64)&lframe;
-              v1017 = BSFixedString_ctor_char(v1012, v1011);
-              v1026 = (__int64)&funused;
-              v1027 = (__int64)&sptarget;
-              GetTimesForClipFromEventOnActor_NiPointer_Actor(v1027, v1017, arHitFrameSec, v1026);
-              v1043 = (__int64)&lframe;
-              v1048 = BSFixedString_dtor(v1043);
+              v1017 = BSFixedString_ctor_char((__int64)&lframe, v1011);
+              GetTimesForClipFromEventOnActor_NiPointer_Actor((__int64)&sptarget, v1017, arHitFrameSec, (__int64)&funused);
+              BSFixedString_dtor((__int64)&lframe);
               v1057 = v1010 + (__int64)32;
-              v1058 = (unsigned int)(-1);
               t14 = (__int64)&*(int*)((char*)(v1057) + 8);
               v1001 = (unsigned int)_InterlockedDecrement((long*)(t14));
               t16 = (unsigned int)(v1001) & (unsigned int)1023;
               if (t16 == (unsigned int)0) {
-                  v1060 = *(__int64*)((char*)(v1057));
                   v1001 = ((NiRefObject*)(v1057))->DeleteThis();
               }
               if (v1006 != ((float*)arHitFrameSec)[0]) { ret_p2 = (unsigned char)1; {
@@ -930,12 +917,10 @@ unsigned char GetTimeUntilImpactFrameSec(__int64 arVATSAttacker, layout::NiPoint
           }
       }
       if (abAutomaticMelee != (unsigned char)0) {
-          v1073 = *(float*)fVATSCameraAutoMeleeHitTimeSec_uValue_str;
-          ((float*)arHitFrameSec)[0] = v1073;
+          ((float*)arHitFrameSec)[0] = *(float*)fVATSCameraAutoMeleeHitTimeSec_uValue_str;
       } else {
-          v1074 = (__int64)&funused;
           v1075 = (__int64)FixedStrings_strHitFrame;
-          v1001 = GetTimesForClipFromEventOnActor_NiPointer_Actor(arVATSAttacker, v1075, arHitFrameSec, v1074);
+          v1001 = GetTimesForClipFromEventOnActor_NiPointer_Actor(arVATSAttacker, v1075, arHitFrameSec, (__int64)&funused);
       }
     }
     ret_p2 = (unsigned char)(v1006 != ((float*)arHitFrameSec)[0]);
@@ -999,7 +984,7 @@ void IncreaseCriticalCharge_float(float afCritAdjust, bool abFillBar)
             }
             if (abFillBar && fnewCharge >= fVATSCriticalChargeLimit_uValue_str)
                 ++uicurrCritCount;
-            pPlayer->SetVATSCriticalCount(uimaxCritCount < uicurrCritCount ? uimaxCritCount : uicurrCritCount);
+            pPlayer->SetVATSCriticalCount(BSMIN(uimaxCritCount, uicurrCritCount));
         }
     }
     if (abFillBar)
@@ -1114,13 +1099,9 @@ extern bool VATSUtils_bWaitingForPath;
 extern float VATSUtils_DeferredPathLoc;
 extern float VATSUtils_DeferredPathLoc_y;
 extern float VATSUtils_DeferredPathLoc_z;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 bool BGSDeferredPathHelper_CheckAndReturnDeferredPath(void* owner, BSTSmartPointer_BSPathingSolution* curve);
 void BSPathingSolution_dtor(BSPathingSolution* curve);
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void MemoryManager_Deallocate(void* heap, void* memory, bool aligned);
 
 namespace VATSUtils
 {
@@ -1179,9 +1160,7 @@ bool VATSUtils::HandleDeferredPath(float afTimeDelta)
 	if (curve && _InterlockedDecrement((long*)&curve->uiRefCount) == 0)
 	{
 		BSPathingSolution_dtor(curve);
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, curve, false);
+		MemoryManager::Instance().Deallocate(curve, false);
 	}
 	return result;
 }

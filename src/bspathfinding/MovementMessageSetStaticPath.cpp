@@ -1,6 +1,6 @@
 // Functions of bspathfinding/MovementMessageSetStaticPath in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -12,11 +12,17 @@
 
 // @f4 0x142538500  bspathfinding/MovementMessageSetStaticPath.cpp:31
 namespace ns_MovementMessageSetStaticPath_ctor {
+struct MovementMessageSetStaticPath
+{
+    char pad0[0x8];
+    unsigned int uiRefCount; // +0x8
+};
+
 extern void* MovementMessageSetStaticPath_vftable[];
 
 void** MovementMessageSetStaticPath_ctor(void** apThis)
 {
-	*reinterpret_cast<unsigned int*>(apThis + 1) = 0;
+	reinterpret_cast<MovementMessageSetStaticPath*>(apThis)->uiRefCount = 0;
 	*apThis = MovementMessageSetStaticPath_vftable;
 	return apThis;
 }
@@ -248,18 +254,10 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 // @f4 0x142538870
 namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageSetStaticPath {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    operator delete(memory);
 }
 
 // Creator interface for objects of type T.  src: RTTI
@@ -297,12 +295,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<MovementMessageSetStaticPath, MovementMessage>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -310,23 +302,13 @@ IBSTCreator<MovementMessage>* BSTDerivedCreator_MovementMessageSetStaticPath_Sca
 {
     creator->IBSTCreator<MovementMessage>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
 
 // @f4 0x142538910
 namespace ns_MovementMessageSetStaticPath_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void MovementMessage_dtor(void* object);
 
@@ -343,9 +325,7 @@ void* MovementMessageSetStaticPath::MovementMessageSetStaticPath_scalar_deleting
 {
 	this->MovementMessageSetStaticPath::~MovementMessageSetStaticPath();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -359,20 +339,12 @@ struct MovementMessageSetStaticPath {
     uint8_t pad0C[12];
 };
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern char MovementMessageSetStaticPath_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, int32_t* guard);
-void* MemoryManager_Allocate(void* heap, uint32_t size, uint32_t alignment, uint32_t flags);
 
 MovementMessageSetStaticPath* BSTDerivedCreator_MovementMessageSetStaticPath_MovementMessage_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
     MovementMessageSetStaticPath* message =
-        (MovementMessageSetStaticPath*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+        (MovementMessageSetStaticPath*)operator new(0x18);
     if (message != nullptr) {
         message->uiRefCount = 0;
         message->vtable = &MovementMessageSetStaticPath_vftable;

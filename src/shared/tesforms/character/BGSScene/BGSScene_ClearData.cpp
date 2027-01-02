@@ -5,27 +5,7 @@
 #include <string.h>
 #include "shared/BSTArrayIterator.h"
 #include "BSTEventSink.h"
-
-extern char MemoryManager_Instance_cbuffer[];       // MemoryManager cbuffer
-extern unsigned MemoryManager_Instance_uiinitFence;     // MemoryManager uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned* pFence);
-};
-
-inline void operator delete(void* pMemory) { MemoryManager::GetSingleton().Deallocate(pMemory, false); }
+#include "NewOverloads.h"
 
 namespace BSCRC32
 {

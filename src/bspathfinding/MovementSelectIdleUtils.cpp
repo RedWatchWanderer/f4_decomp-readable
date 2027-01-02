@@ -11,7 +11,7 @@
 #include "Setting.h"
 #include "shared/IMovementQueryPathFollowing.h"
 #include "shared/IMovementPlayIdleResult.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3A.h"
 #include "types/MovementCorrection.h"
 #include "types/IdleResultMovementData.h"
@@ -70,13 +70,13 @@ struct IMovementSelectIdle {
     virtual void Unused0();
     virtual void Unused1();
     virtual void Unused2();
-    virtual void Run(void* first, void* second, void* third, void* context);
+    virtual void PlayIdle(void* first, void* second, void* third, void* context);
 };
 
 // Calls the object's fourth virtual function with its three arguments and the member at +0x28 of BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS.
 void IMovementSelectIdle_PlayIdle(IMovementSelectIdle* object, void* aIdleFormIDC, void* arDynamicIdleNameC, void* arCorrectionC)
 {
-    object->Run(aIdleFormIDC, arDynamicIdleNameC, arCorrectionC, BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS + 0x28);
+    object->PlayIdle(aIdleFormIDC, arDynamicIdleNameC, arCorrectionC, BSTSingletonExplicit_MovementManager_QinstancePtr_pInstanceS + 0x28);
 }
 }   // namespace ns_IMovementSelectIdle_PlayIdle
 
@@ -509,6 +509,15 @@ void IdleResultMovementData_Read(char* object, BSPathingStreamRead& arStream)
 }
 
 // @f4 0x1424f4610  bspathfinding/MovementSelectIdleUtils.cpp:115
+namespace MovementSelectIdleUtils
+{
+struct PathEventIdleSelector
+{
+    void* rState; // +0x0
+    void* rPathFollowing; // +0x8
+};
+}
+
 struct Source {
     virtual void Unused0();
     virtual void Unused1();
@@ -521,10 +530,11 @@ struct Source {
 // reader.
 void** MovementSelectIdleUtils_PathEventIdleSelector_ctor(void** reader, Source* arState, void* arPathFollowing)
 {
-    reader[0] = arState;
-    reader[1] = arPathFollowing;
+    MovementSelectIdleUtils::PathEventIdleSelector* pThis = reinterpret_cast<MovementSelectIdleUtils::PathEventIdleSelector*>(reader);
+    pThis->rState = arState;
+    pThis->rPathFollowing = arPathFollowing;
     arState->DoGetLocation(reader + 2);
-    static_cast<Source*>(reader[0])->DoGetEulerAngles(reader + 4);
+    static_cast<Source*>(pThis->rState)->DoGetEulerAngles(reader + 4);
     return reader;
 }
 
@@ -532,8 +542,8 @@ void** MovementSelectIdleUtils_PathEventIdleSelector_ctor(void** reader, Source*
 struct Cls {
     void* rState;
     void* rPathFollowing;
-    uint8_t unk10[0x10];
-    uint8_t unk20[0x10];
+    uint8_t Location[0x10];
+    uint8_t Orientation[0x10];
     float fTargetSpeed;
     float fDistanceToGoal;
 };
@@ -545,11 +555,11 @@ extern "C" Cls* MovementSelectIdleUtils_PathStartIdleSelector_ctor(Cls* self, vo
     void** vt = *reinterpret_cast<void***>(arState);
     typedef void (*Fn18)(void*, void*);
     Fn18 fn18 = reinterpret_cast<Fn18>(vt[3]);
-    fn18(arState, &self->unk10);
+    fn18(arState, &self->Location);
     void** vt2 = *reinterpret_cast<void***>(self->rState);
     typedef void (*Fn20)(void*, void*);
     Fn20 fn20 = reinterpret_cast<Fn20>(vt2[4]);
-    fn20(self->rState, &self->unk20);
+    fn20(self->rState, &self->Orientation);
     self->fTargetSpeed = afTargetSpeed;
     self->fDistanceToGoal = afDistanceToGoal;
     return self;
@@ -557,12 +567,6 @@ extern "C" Cls* MovementSelectIdleUtils_PathStartIdleSelector_ctor(Cls* self, vo
 
 // @f4 0x1424f58f0
 namespace ns_IMovementPlayIdleResult_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (IMovementPlayIdleResult, vtable slot 0 is its scalar deleting destructor)
 class IMovementPlayIdleResult
 {
@@ -576,9 +580,7 @@ void* IMovementPlayIdleResult::IMovementPlayIdleResult_scalar_deleting_dtor(unsi
 {
 	this->IMovementPlayIdleResult::~IMovementPlayIdleResult();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -586,13 +588,6 @@ void* IMovementPlayIdleResult::IMovementPlayIdleResult_scalar_deleting_dtor(unsi
 
 // @f4 0x1424f5940
 namespace ns_ISelectIdleFilter_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (ISelectIdleFilter, vtable slot 0 is its scalar deleting destructor)
 class ISelectIdleFilter
 {
@@ -606,9 +601,7 @@ void* ISelectIdleFilter::ISelectIdleFilter_scalar_deleting_dtor(unsigned int fla
 {
 	this->ISelectIdleFilter::~ISelectIdleFilter();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -616,13 +609,6 @@ void* ISelectIdleFilter::ISelectIdleFilter_scalar_deleting_dtor(unsigned int fla
 
 // @f4 0x1424f5990
 namespace ns_MovementSelectIdleUtils_SelectClosestIdleToMovementSelectionData_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (ISelectIdleFilter, vtable slot 0 is its scalar deleting destructor)
 class ISelectIdleFilter
 {
@@ -636,9 +622,7 @@ void* ISelectIdleFilter::MovementSelectIdleUtils_SelectClosestIdleToMovementSele
 {
 	this->ISelectIdleFilter::~ISelectIdleFilter();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -646,13 +630,6 @@ void* ISelectIdleFilter::MovementSelectIdleUtils_SelectClosestIdleToMovementSele
 
 // @f4 0x1424f59e0
 namespace ns_MovementSelectIdleUtils_SelectClosestIdleToPath_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (ISelectIdleFilter, vtable slot 0 is its scalar deleting destructor)
 class ISelectIdleFilter
 {
@@ -666,9 +643,7 @@ void* ISelectIdleFilter::MovementSelectIdleUtils_SelectClosestIdleToPath_scalar_
 {
 	this->ISelectIdleFilter::~ISelectIdleFilter();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }

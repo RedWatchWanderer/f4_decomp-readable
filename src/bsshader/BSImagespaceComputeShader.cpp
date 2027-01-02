@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "NiPoint3.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428d9170  bsshader/BSImagespaceComputeShader.cpp:7
 namespace ns_BSImagespaceComputeShader_ctor {
@@ -59,11 +60,6 @@ void BSImagespaceComputeShader_dtor(BSImagespaceComputeShader* apThis)
 
 // @f4 0x1428d9200
 namespace ns_BSImagespaceComputeShader_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // BSImagespaceComputeShader (src: RTTI)
 struct BSImagespaceComputeShader {
     const void* const* vtable;
@@ -89,9 +85,7 @@ BSImagespaceComputeShader* BSImagespaceComputeShader_ScalarDeletingDestructor(BS
     object->vtableImageSpaceEffect = BSImagespaceComputeShader_vftable;
     BSImagespaceShader_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }

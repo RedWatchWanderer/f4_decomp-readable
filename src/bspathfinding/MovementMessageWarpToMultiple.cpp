@@ -2,7 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include "BSTArray.h"
@@ -489,12 +489,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<MovementMessageWarpToMultiple, MovementMessage>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -502,10 +496,7 @@ IBSTCreator<MovementMessage>* BSTDerivedCreator_MovementMessageWarpToMultiple_Mo
 {
     object->IBSTCreator<MovementMessage>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -513,20 +504,13 @@ IBSTCreator<MovementMessage>* BSTDerivedCreator_MovementMessageWarpToMultiple_Mo
 
 // @f4 0x142536410
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MovementMessageWarpToMultiple_vftable[];
 void BSTArray_MovementMessageWarpToLocation_BSTArrayHeapAllocator_dtor(void* ptr);
 void MovementMessage_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* MovementMessageWarpToMultiple_scalar_deleting_dtor(void** self, uint32_t flags) {

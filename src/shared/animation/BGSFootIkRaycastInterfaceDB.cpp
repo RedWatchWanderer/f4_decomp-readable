@@ -19,6 +19,7 @@
 #include "havok_base.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <stdint.h>
 #include "shared/HashNode.h"
@@ -115,7 +116,7 @@ struct BGSFootIkRaycastInterfaceDB {
     void* CharacterCastM_pTerminator;
     uint8_t unk30[8];
     void* CharacterCastM_pTable;
-    uint8_t unk40[0x10];
+    uint8_t CachedRaycastA[0x10];
     uint8_t unk50[0x10];
 };
 
@@ -160,9 +161,9 @@ extern "C" BGSFootIkRaycastInterfaceDB* BGSFootIkRaycastInterfaceDB_ctor(BGSFoot
             } while (count != 0);
         }
     }
-    BSTArrayHeapAllocator_ctor(&self->unk40);
+    BSTArrayHeapAllocator_ctor(&self->CachedRaycastA);
     BSTArrayBase_ctor(&self->unk50);
-    BSTArray_CachedRaycastData_BSTArrayHeapAllocator_SetSize(&self->unk40, 0x32);
+    BSTArray_CachedRaycastData_BSTArrayHeapAllocator_SetSize(&self->CachedRaycastA, 0x32);
     return self;
 }
 }   // namespace ns_BGSFootIkRaycastInterfaceDB_ctor
@@ -496,11 +497,7 @@ struct BSTTuple
 template <class Key, class Value, class ScatterTable>
 class BSTHashMap
 {
-    struct Entry
-    {
-        BSTTuple<Key, Value> item;
-        Entry* next;
-    };
+    struct Entry;
 
     uint64_t unknownTableState;
     uint32_t capacity;
@@ -2642,7 +2639,7 @@ struct BSTHashMap
 struct CachedRaycastData
 {
     uint64_t unk00;
-    uint32_t field08;
+    uint32_t hRefr;
     uint32_t unk0c;
     uint64_t pWorld;
     uint32_t uiGroup;
@@ -2712,7 +2709,7 @@ int ReleaseFootIKDataFunctor_operator_call(FootIKState* self, AudioGraph* graph)
                 element->bUseWorldRaycast = 1;
                 element->bFree = 1;
                 uint32_t interfId = BSUntypedPointerHandle_21_5_hNull;
-                (&element->field08)[0] = interfId;
+                (&element->hRefr)[0] = interfId;
                 element->pWorld = 0;
                 element->uiGroup = 0;
             }
@@ -2728,21 +2725,13 @@ int ReleaseFootIKDataFunctor_operator_call(FootIKState* self, AudioGraph* graph)
 
 // @f4 0x14080a010
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_hkbCharacter {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_hkbCharacter(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -2761,14 +2750,10 @@ struct BGSFootIkRaycastInterfaceDB
     unsigned char m40; // +0x40
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSIFootIkRaycastInterfaceDB_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BGSFootIkRaycastInterfaceDB;
 void* BSTArray_CachedRaycastData_BSTArrayHeapAllocator_dtor(void*, int);
 void* BSTScatterTableBase_dtor_hkbCharacter(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSFootIkRaycastInterfaceDB_scalar_deleting_dtor(BGSFootIkRaycastInterfaceDB* apArg1, int apArg2)
 {
@@ -2778,11 +2763,7 @@ void* BGSFootIkRaycastInterfaceDB_scalar_deleting_dtor(BGSFootIkRaycastInterface
     apArg1->m0 = BSIFootIkRaycastInterfaceDB_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2790,21 +2771,12 @@ void* BGSFootIkRaycastInterfaceDB_scalar_deleting_dtor(BGSFootIkRaycastInterface
 
 // @f4 0x14080a0e0
 namespace ns_BSIFootIkRaycastInterfaceDB_scalar_deleting_dtor {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(uint8_t* heap, uint32_t* state);
-void MemoryManager_Deallocate(uint8_t* heap, void* block, bool flag);
-
 class BSIFootIkRaycastInterfaceDB {
 public:
     virtual ~BSIFootIkRaycastInterfaceDB() {}
 
     static void operator delete(void* block) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -2846,12 +2818,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hkaRaycastInterface_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkaRaycastInterface_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -2865,12 +2837,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hkbSpatialQueryInterface_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkaRaycastInterface_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -2884,12 +2856,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpBSFootIKCollector_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x90);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x90);
   }
   return argument1;
 }
@@ -3158,33 +3130,6 @@ namespace ns_BSTScatterTableBase_Rehash_hkbCharacter {
 struct BSTScatterTableDefaultKVStorage {};
 // Grows a heap-allocated scatter table to twice its size and moves every used entry into the new block.
 
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: PC_PDB_2019
 namespace BSCRC32 {
     // src: PC_PDB_2019 0x141b10830
@@ -3235,9 +3180,9 @@ template <class Entry>
 struct BSTScatterTableHeapAllocator {
     Entry* Allocate(uint32_t count)
     {
-        return static_cast<Entry*>(MemoryManager::Instance().Allocate(count * sizeof(Entry), 0, false));
+        return static_cast<Entry*>(ourMalloc(count * sizeof(Entry)));
     }
-    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+    void Deallocate(Entry* block) { ourFree(block); }
 
     uint64_t unk00;
     Entry* entries;

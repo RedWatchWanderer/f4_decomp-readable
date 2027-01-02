@@ -2,7 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiMatrix3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <new>
 #include "NiRefObject.h"
@@ -333,7 +333,7 @@ void Actor::ConstructorInitialize(bool abAddToProcessList) {
     fVoiceTimer = -1.0f;
     fVoiceLengthTotal = -1.0f;
     pCombatController = 0;
-    AIProcess* pProc = static_cast<AIProcess*>(MemoryManager::Instance().Allocate(sizeof(AIProcess), 0, false));
+    AIProcess* pProc = static_cast<AIProcess*>(operator new(sizeof(AIProcess)));
     pCurrentProcess = pProc ? new (pProc) AIProcess() : 0;
     if (abAddToProcessList) {
         if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->bFlag1010 && !pSaveLoadGame->IsFlagBit1Set()) {
@@ -432,15 +432,20 @@ public:
     // 0x14000ac90 for TESObjectREFR: kept out of line
     static bool GetSmartPointer(const BSPointerHandle<T>& arHandle, NiPointer<T>& arspObject)
     {
-        unsigned int iBits = arHandle.iBits;
-        if (iBits) {
-            unsigned int iIndex = iBits & 0x1fffff;
-            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
+        const unsigned int bits = arHandle.iBits;
+        if (bits)
+        {
+            const unsigned int index = bits & 0x1fffff;
+            const unsigned int age = bits & 0x3e00000;
+            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
             arspObject = static_cast<T*>(rEntry.pObject);
-            if (!(rEntry.iBits & 0x4000000) || (rEntry.iBits & 0x3e00000) != (iBits & 0x3e00000) ||
-                (arspObject->m_uiRefCount >> 11) != iIndex)
+            if (!(rEntry.iBits & 0x4000000) || (rEntry.iBits & 0x3e00000) != age || (static_cast<unsigned int>(arspObject->m_uiRefCount) >> 11) != index)
+            {
                 arspObject = 0;
-        } else {
+            }
+        }
+        else
+        {
             arspObject = 0;
         }
         return arspObject != 0;

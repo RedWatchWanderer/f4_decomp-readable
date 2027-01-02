@@ -1,4 +1,5 @@
 // Functions of game/script/eventhandlers/BGSGameScriptCombatEventHandler in the original source (src: PDB 1.10.155).
+#define BSTARRAYCTORS_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -9,6 +10,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTEventSink.h"
 #include "BSTSingletonSDM.h"
 #include <string.h>
@@ -24,6 +26,7 @@
 #include "TESObjectREFR.h"
 #include "shared/EffectSetting.h"
 #include "BSTArray_inst.h"
+#include "BSTArray.inl"
 #include "shared/AlwaysMatchFunctor.h"
 #include "TESForm.h"
 #include "shared/HandleManager.h"
@@ -975,41 +978,45 @@ template <class Traits>
 template <class Functor>
 bool BSTScatterTableKernel<Traits>::ConditionalRemoveAt(entry_type* apEntries, unsigned int auiHash, const key_type& akKey, Functor& arFunctor)
 {
-    bool bRemoved = false;
+    bool result = false;
     if (apEntries)
     {
-        entry_type* pEntry = &apEntries[auiHash & (uiSize - 1)];
-        if (pEntry->pNext)
+        entry_type* entry = &apEntries[auiHash & (uiSize - 1)];
+        if (entry->pNext)
         {
-            entry_type* pPrev = 0;
-            while (pEntry->key != akKey)
+            entry_type* previous = 0;
+            do
             {
-                pPrev = pEntry;
-                pEntry = pEntry->pNext;
-                if (pEntry == pTerminator)
-                    return bRemoved;
-            }
-            if (arFunctor(pEntry->value))
-            {
-                bRemoved = true;
-                entry_type* pNext = pEntry->pNext;
-                if (pNext == pTerminator)
+                if (entry->key == akKey)
                 {
-                    if (pPrev)
-                        pPrev->pNext = pTerminator;
-                    pEntry->Clear();
+                    result = arFunctor(entry->value);
+                    if (!result)
+                        break;
+                    entry_type* next = entry->pNext;
+                    if (next == pTerminator)
+                    {
+                        if (previous)
+                            previous->pNext = pTerminator;
+                        entry->Clear();
+                    }
+                    else
+                    {
+                        // the second entry of the chain moves into the slot of the removed one
+                        entry->Clear();
+                        memcpy_s(entry, sizeof(entry_type), next, sizeof(entry_type));
+                        next->pNext = 0;
+                    }
+                    ++uiFree;
                 }
                 else
                 {
-                    pEntry->Clear();
-                    memcpy_s(pEntry, sizeof(entry_type), pNext, sizeof(entry_type));
-                    pNext->pNext = 0;
+                    previous = entry;
+                    entry = entry->pNext;
                 }
-                ++uiFree;
-            }
+            } while (!result && entry != pTerminator);
         }
     }
-    return bRemoved;
+    return result;
 }
 
 template <class Traits>
@@ -1484,16 +1491,9 @@ namespace ns_GameScript_HitFilterSet_Load {
 
 namespace BSScript
 {
-    class IVMSaveLoadInterface
-    {
-    public:
-        virtual ~IVMSaveLoadInterface() {}
-    };
+    class IVMSaveLoadInterface;
 
-    struct IHandleReaderWriter
-    {
-        virtual ~IHandleReaderWriter() {}
-    };
+    struct IHandleReaderWriter;
 
     struct IObjectHandlePolicy
     {
@@ -2556,8 +2556,6 @@ struct IVirtualMachine {
 };
 
 extern "C" {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
@@ -2567,15 +2565,6 @@ void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
 int BSScript_Object_DecRef(void* p);
 void BSScript_Object_dtor(void* p);
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
-}
-
-static inline void* GetMemMgr() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
 }
 
 struct ObjPtr {
@@ -2585,7 +2574,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager_Deallocate(GetMemMgr(), p, false);
+            ourFree(p);
         }
     }
 };
@@ -2695,8 +2684,6 @@ struct IVirtualMachine {
 };
 
 extern "C" {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
@@ -2706,15 +2693,6 @@ void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
 int BSScript_Object_DecRef(void* p);
 void BSScript_Object_dtor(void* p);
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
-}
-
-static inline void* GetMemMgr() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
 }
 
 struct ObjPtr {
@@ -2724,7 +2702,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager_Deallocate(GetMemMgr(), p, false);
+            ourFree(p);
         }
     }
 };
@@ -2834,8 +2812,6 @@ struct IVirtualMachine {
 };
 
 extern "C" {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 VarType* BSScript_TypeInfo_ctor_BSTSmartPointer_ObjectTypeInfo(VarType* out, BSTSmartPointer_BSScript_ObjectTypeInfo* ptr, bool arr);
 uint8_t* BSScript_TypeInfo_GetObjectTypeInfo(VarType* vt);
 const char* BSFixedString_QString(void* p);
@@ -2845,15 +2821,6 @@ void BSScript_Variable_Cleanup(Variable* v);
 void BSScript_Variable_FromObject_BSScriptVariable(Variable* dst, void** objPtr);
 int BSScript_Object_DecRef(void* p);
 void BSScript_Object_dtor(void* p);
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void MemoryManager_Deallocate(void* mgr, void* p, bool aligned);
-}
-
-static inline void* GetMemMgr() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
 }
 
 struct ObjPtr {
@@ -2863,7 +2830,7 @@ struct ObjPtr {
         void* p = ptr;
         if (p && BSScript_Object_DecRef(p) == 0) {
             BSScript_Object_dtor(p);
-            MemoryManager_Deallocate(GetMemMgr(), p, false);
+            ourFree(p);
         }
     }
 };
@@ -3013,8 +2980,6 @@ class FilterArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 class HitFilterSet {
 public:
     HitFilterSet() : uiRefCount(0) {}
-
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
     uint32_t DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
@@ -3296,8 +3261,6 @@ class FilterArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 class MagicEffectApplyFilterSet {
 public:
     MagicEffectApplyFilterSet() : uiRefCount(0) {}
-
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
     uint32_t DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
@@ -3785,7 +3748,6 @@ namespace GameScript
 		public:
 			HitRegistrationList() {}
 			~HitRegistrationList() { BSTScatterTableBase_KillTable_HitFilterSet(&Registrations.kTable, BSTScatterTableKernel_NoOpFunctor_HitFilterSet, true); }
-			void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 			void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(apPtr, false); }
 
 			struct
@@ -4159,7 +4121,6 @@ class MagicEffectApplyRegistrationList {
 public:
     MagicEffectApplyRegistrationList() : uiRefCount(0) {}
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     void Register(const ObjectPtr& arObject, unsigned __int64 auiCaster, const TESForm* apEffect, bool abMatch)
@@ -4500,7 +4461,6 @@ namespace GameScript
 		public:
 			RadiationDamageRegistrationList() {}
 			~RadiationDamageRegistrationList() { BSTScatterTableBase_KillTable_Object_BSTSetKeyValuePolicy(&Registrations.kTable, BSTScatterTableKernel_NoOpFunctor_Object_BSTSetKeyValuePolicy, true); }
-			void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 			void operator delete(void* apPtr) { MemoryManager::Instance().Deallocate(apPtr, false); }
 
 			void AddRegistration(const BSTSmartPointer<BSScript::Object>& apObject) { BSTScatterTableBase_SetAtImpl_BSTScatterTableTraits_BSTSmartPointer_BSScript_BGSGameScriptCombatEventHandler_4(&Registrations.kTable, apObject, apObject); }
@@ -5642,27 +5602,6 @@ void BSTScatterTableBase<HitFilterTableTraits>::ConditionalRemoveImpl(const lamb
 
 // @f4 0x1412f8b50  game/script/BGSGameScriptUtils.h:335
 namespace ns_GameScript_GetFromMapCallAndClear_HitRegistrationList_function {
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-// The global memory manager and its initialization state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
@@ -5854,7 +5793,7 @@ private:
   static __forceinline void Release(T *apObject) {
     if (_InterlockedDecrement(reinterpret_cast<long *>(&apObject->uiRefCount)) == 0) {
       apObject->~T();
-      MemoryManager::GetSingleton().Deallocate(apObject, false);
+      MemoryManager::Instance().Deallocate(apObject, false);
     }
   }
 };
@@ -5922,27 +5861,6 @@ void GetFromMapCallAndClear(
 
 // @f4 0x1412f9060  game/script/BGSGameScriptUtils.h:335
 namespace ns_GameScript_GetFromMapCallAndClear_MagicEffectApplyRegistrationList_function {
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-// The global memory manager and its initialization state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
@@ -6134,7 +6052,7 @@ private:
   static __forceinline void Release(T *apObject) {
     if (_InterlockedDecrement(reinterpret_cast<long *>(&apObject->uiRefCount)) == 0) {
       apObject->~T();
-      MemoryManager::GetSingleton().Deallocate(apObject, false);
+      MemoryManager::Instance().Deallocate(apObject, false);
     }
   }
 };
@@ -6332,27 +6250,6 @@ void GameScript_GetFromMapCallAndClear_lambda_dea6f23c(Owner* arMap, const uint6
 
 // @f4 0x1412f94e0  game/script/BGSGameScriptUtils.h:335
 namespace ns_GameScript_GetFromMapCallAndClear_RadiationDamageRegistrationList_function {
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-// The global memory manager and its initialization state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
@@ -6544,7 +6441,7 @@ private:
   static __forceinline void Release(T *apObject) {
     if (_InterlockedDecrement(reinterpret_cast<long *>(&apObject->uiRefCount)) == 0) {
       apObject->~T();
-      MemoryManager::GetSingleton().Deallocate(apObject, false);
+      MemoryManager::Instance().Deallocate(apObject, false);
     }
   }
 };
@@ -7557,7 +7454,7 @@ typedef BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> Obje
 inline void DeleteRefCounted(BSScript::Object* apObject)
 {
     apObject->~Object();
-    MemoryManager::Instance().Deallocate(apObject, false);
+    ourFree(apObject);
 }
 
 // Q14: stand-in for BSTArray<HitFilter>
@@ -7568,8 +7465,6 @@ class FilterArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 class HitFilterSet {
 public:
     HitFilterSet() : uiRefCount(0) {}
-
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
     uint32_t DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
@@ -7885,7 +7780,7 @@ typedef BSTSmartPointer<BSScript::Object, BSTSmartPointerIntrusiveRefCount> Obje
 inline void DeleteRefCounted(BSScript::Object* apObject)
 {
     apObject->~Object();
-    MemoryManager::Instance().Deallocate(apObject, false);
+    ourFree(apObject);
 }
 
 // Q14: stand-in for BSTArray<MagicEffectApplyFilter>
@@ -7896,8 +7791,6 @@ class FilterArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 class MagicEffectApplyFilterSet {
 public:
     MagicEffectApplyFilterSet() : uiRefCount(0) {}
-
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     void IncRef() { _InterlockedIncrement(reinterpret_cast<long*>(&uiRefCount)); }
     uint32_t DecRef() { return _InterlockedDecrement(reinterpret_cast<long*>(&uiRefCount)); }
@@ -8452,7 +8345,6 @@ class HitRegistrationList {
 public:
     HitRegistrationList() : uiRefCount(0) {}
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     bool Load(const BSScript::IVMSaveLoadInterface& arSaveLoadInterface, const BSScript::IHandleReaderWriter& arHandleReaderWriter,
@@ -8855,7 +8747,6 @@ class MagicEffectApplyRegistrationList {
 public:
     MagicEffectApplyRegistrationList() : uiRefCount(0) {}
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     bool Load(const BSScript::IVMSaveLoadInterface& arSaveLoadInterface, const BSScript::IHandleReaderWriter& arHandleReaderWriter,
@@ -9036,43 +8927,45 @@ public:
 	template <class Functor>
 	bool ConditionalRemoveAt(Entry* apEntries, unsigned int auiHash, const Key& akKey, Functor& arFunctor)
 	{
-		bool bRemoved = false;
-		if (apEntries)
-		{
-			Entry* pEntry = &apEntries[auiHash & (uiCapacity - 1)];
-			if (pEntry->pNext)
-			{
-				Entry* pPrev = 0;
-				do
-				{
-					if (pEntry->key == akKey)
-					{
-						if (arFunctor(pEntry->value))
-						{
-							bRemoved = true;
-							Entry* pNext = pEntry->pNext;
-							if (pNext == pSentinel)
-							{
-								if (pPrev)
-									pPrev->pNext = const_cast<Entry*>(pSentinel);
-								BSTScatterTableEntry_dtor_HitRegistrationList(pEntry);
-							}
-							else
-							{
-								BSTScatterTableEntry_dtor_HitRegistrationList(pEntry);
-								memcpy_s(pEntry, sizeof(Entry), pNext, sizeof(Entry));
-								pNext->pNext = 0;
-							}
-							++uiFree;
-						}
-						break;
-					}
-					pPrev = pEntry;
-					pEntry = pEntry->pNext;
-				} while (pEntry != pSentinel);
-			}
-		}
-		return bRemoved;
+	    bool result = false;
+	    if (apEntries)
+	    {
+	        Entry* entry = &apEntries[auiHash & (uiCapacity - 1)];
+	        if (entry->pNext)
+	        {
+	            Entry* previous = 0;
+	            do
+	            {
+	                if (entry->key == akKey)
+	                {
+	                    result = arFunctor(entry->value);
+	                    if (!result)
+	                        break;
+	                    Entry* next = entry->pNext;
+	                    if (next == pSentinel)
+	                    {
+	                        if (previous)
+	                            previous->pNext = const_cast<Entry*>(pSentinel);
+	                        BSTScatterTableEntry_dtor_HitRegistrationList(entry);
+	                    }
+	                    else
+	                    {
+	                        // the second entry of the chain moves into the slot of the removed one
+	                        BSTScatterTableEntry_dtor_HitRegistrationList(entry);
+	                        memcpy_s(entry, sizeof(Entry), next, sizeof(Entry));
+	                        next->pNext = 0;
+	                    }
+	                    ++uiFree;
+	                }
+	                else
+	                {
+	                    previous = entry;
+	                    entry = entry->pNext;
+	                }
+	            } while (!result && entry != pSentinel);
+	        }
+	    }
+	    return result;
 	}
 
 	bool GetAt(const Key& akKey, Value& arValue) const
@@ -9332,43 +9225,45 @@ public:
 	template <class Functor>
 	bool ConditionalRemoveAt(Entry* apEntries, unsigned int auiHash, const Key& akKey, Functor& arFunctor)
 	{
-		bool bRemoved = false;
-		if (apEntries)
-		{
-			Entry* pEntry = &apEntries[auiHash & (uiCapacity - 1)];
-			if (pEntry->pNext)
-			{
-				Entry* pPrev = 0;
-				do
-				{
-					if (pEntry->key == akKey)
-					{
-						if (arFunctor(pEntry->value))
-						{
-							bRemoved = true;
-							Entry* pNext = pEntry->pNext;
-							if (pNext == pSentinel)
-							{
-								if (pPrev)
-									pPrev->pNext = const_cast<Entry*>(pSentinel);
-								BSTScatterTableEntry_dtor_MagicEffectApplyRegistrationList(pEntry);
-							}
-							else
-							{
-								BSTScatterTableEntry_dtor_MagicEffectApplyRegistrationList(pEntry);
-								memcpy_s(pEntry, sizeof(Entry), pNext, sizeof(Entry));
-								pNext->pNext = 0;
-							}
-							++uiFree;
-						}
-						break;
-					}
-					pPrev = pEntry;
-					pEntry = pEntry->pNext;
-				} while (pEntry != pSentinel);
-			}
-		}
-		return bRemoved;
+	    bool result = false;
+	    if (apEntries)
+	    {
+	        Entry* entry = &apEntries[auiHash & (uiCapacity - 1)];
+	        if (entry->pNext)
+	        {
+	            Entry* previous = 0;
+	            do
+	            {
+	                if (entry->key == akKey)
+	                {
+	                    result = arFunctor(entry->value);
+	                    if (!result)
+	                        break;
+	                    Entry* next = entry->pNext;
+	                    if (next == pSentinel)
+	                    {
+	                        if (previous)
+	                            previous->pNext = const_cast<Entry*>(pSentinel);
+	                        BSTScatterTableEntry_dtor_MagicEffectApplyRegistrationList(entry);
+	                    }
+	                    else
+	                    {
+	                        // the second entry of the chain moves into the slot of the removed one
+	                        BSTScatterTableEntry_dtor_MagicEffectApplyRegistrationList(entry);
+	                        memcpy_s(entry, sizeof(Entry), next, sizeof(Entry));
+	                        next->pNext = 0;
+	                    }
+	                    ++uiFree;
+	                }
+	                else
+	                {
+	                    previous = entry;
+	                    entry = entry->pNext;
+	                }
+	            } while (!result && entry != pSentinel);
+	        }
+	    }
+	    return result;
 	}
 
 	bool GetAt(const Key& akKey, Value& arValue) const
@@ -9628,43 +9523,45 @@ public:
 	template <class Functor>
 	bool ConditionalRemoveAt(Entry* apEntries, unsigned int auiHash, const Key& akKey, Functor& arFunctor)
 	{
-		bool bRemoved = false;
-		if (apEntries)
-		{
-			Entry* pEntry = &apEntries[auiHash & (uiCapacity - 1)];
-			if (pEntry->pNext)
-			{
-				Entry* pPrev = 0;
-				do
-				{
-					if (pEntry->key == akKey)
-					{
-						if (arFunctor(pEntry->value))
-						{
-							bRemoved = true;
-							Entry* pNext = pEntry->pNext;
-							if (pNext == pSentinel)
-							{
-								if (pPrev)
-									pPrev->pNext = const_cast<Entry*>(pSentinel);
-								BSTScatterTableEntry_dtor_RadiationDamageRegistrationList(pEntry);
-							}
-							else
-							{
-								BSTScatterTableEntry_dtor_RadiationDamageRegistrationList(pEntry);
-								memcpy_s(pEntry, sizeof(Entry), pNext, sizeof(Entry));
-								pNext->pNext = 0;
-							}
-							++uiFree;
-						}
-						break;
-					}
-					pPrev = pEntry;
-					pEntry = pEntry->pNext;
-				} while (pEntry != pSentinel);
-			}
-		}
-		return bRemoved;
+	    bool result = false;
+	    if (apEntries)
+	    {
+	        Entry* entry = &apEntries[auiHash & (uiCapacity - 1)];
+	        if (entry->pNext)
+	        {
+	            Entry* previous = 0;
+	            do
+	            {
+	                if (entry->key == akKey)
+	                {
+	                    result = arFunctor(entry->value);
+	                    if (!result)
+	                        break;
+	                    Entry* next = entry->pNext;
+	                    if (next == pSentinel)
+	                    {
+	                        if (previous)
+	                            previous->pNext = const_cast<Entry*>(pSentinel);
+	                        BSTScatterTableEntry_dtor_RadiationDamageRegistrationList(entry);
+	                    }
+	                    else
+	                    {
+	                        // the second entry of the chain moves into the slot of the removed one
+	                        BSTScatterTableEntry_dtor_RadiationDamageRegistrationList(entry);
+	                        memcpy_s(entry, sizeof(Entry), next, sizeof(Entry));
+	                        next->pNext = 0;
+	                    }
+	                    ++uiFree;
+	                }
+	                else
+	                {
+	                    previous = entry;
+	                    entry = entry->pNext;
+	                }
+	            } while (!result && entry != pSentinel);
+	        }
+	    }
+	    return result;
 	}
 
 	bool GetAt(const Key& akKey, Value& arValue) const

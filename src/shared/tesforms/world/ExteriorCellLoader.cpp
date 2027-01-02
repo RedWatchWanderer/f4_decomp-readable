@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <new>
 #include <atomic>
@@ -49,6 +50,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "BSTObjectArena.h"
+#include "fields/TESObjectCELL.h"
 
 // @f4 0x140391250  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ExteriorCellLoader_lambda_3917b636_operator_call {
@@ -500,7 +502,7 @@ void CellLoaderTask_PostProcess(CellLoaderTask* self)
 {
     void* object = self->CellData_pCell;
     if (object) {
-        uint32_t bits = *(uint32_t*)((char*)object + 0x10);
+        uint32_t bits = ((fields::TESObjectCELL*)object)->iFormFlags;
         bool flagged = ((bits >> 4) & 1) != 0;
         if (flagged) {
             if (ModelLoader_IsFileQueuedForCell(BSTSingletonSDMBase_pinstanceS_ModelLoader, object, 1)) {
@@ -840,21 +842,14 @@ void ExteriorCellLoader_dtor(ExteriorCellLoader* apThis)
 
 // @f4 0x140391a90  shared/tesforms/world/ExteriorCellLoader.cpp:316
 namespace ns_ExteriorCellLoader_Initialize {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* pExteriorCellLoader;
 
 void* ExteriorCellLoader_ctor(void*);
-void* MemoryManager_Allocate(void*, uint32_t, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void ExteriorCellLoader_Initialize()
 {
     if (pExteriorCellLoader == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 56, 0, 0);
+        void* result = operator new(56);
         if (result != 0) {
             pExteriorCellLoader = ExteriorCellLoader_ctor(result);
             return;
@@ -866,20 +861,10 @@ void ExteriorCellLoader_Initialize()
 
 // @f4 0x140391b00  shared/tesforms/world/ExteriorCellLoader.cpp:323
 namespace ns_ExteriorCellLoader_Release {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    operator delete(memory);
 }
 
 // Singleton manager with a container at 0x10.
@@ -2374,10 +2359,6 @@ struct BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask
     uint64_t pNext;              // 0x10
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
-
 typedef void (*Callback)(BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask*, CellLoaderTask**);
 
 struct BSTScatterTableBase
@@ -2408,9 +2389,7 @@ void BSTScatterTableBase::BSTScatterTableBase_KillTable_NiPointer_CellLoaderTask
         }
         if (abFreeMemory) {
             BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask* p = pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(p, false);
+            ourFree(p);
             uiSize = 0;
             pTable = 0;
         }
@@ -2763,12 +2742,7 @@ struct HashMap
     MapEntry* buckets;
 };
 
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void BSTScatterTableKernel_NoOpFunctor_CellLoaderTask(MapEntry* entry, CellLoaderTask** value);
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
 void BSTScatterTableBase_dtor_CellLoaderTask(HashMap* map)
 {
@@ -2788,9 +2762,7 @@ void BSTScatterTableBase_dtor_CellLoaderTask(HashMap* map)
             ++entry;
         }
         void* block = map->buckets;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)block, false);
+        ourFree((OwnedObject*)block);
         map->count = 0;
         map->unk08 = 0;
         map->buckets = 0;
@@ -2954,20 +2926,6 @@ bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_CellLoad
 
 // @f4 0x140394e30
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CellLoaderTask {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The engine's heap, set up on first use.
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 // A shared object: its reference count is at 0x30 and its first virtual function destroys it.
 class CellLoaderTask {
 public:
@@ -3015,7 +2973,7 @@ BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask* BSTScatterTableEntry
 {
     this->~BSTScatterTableEntry_unsigned_int_NiPointer_CellLoaderTask();
     if (flags & 1) {
-        MemoryManager_Deallocate(GetMemoryManager(), this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3026,14 +2984,10 @@ extern "C" {
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* NiPointer_CellLoaderTask_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -3051,10 +3005,6 @@ void* NiPointer_CellLoaderTask_scalar_deleting_dtor(void** self, uint32_t flags)
 namespace ns_CellLoaderTask_scalar_deleting_dtor {
 extern "C" void* CellLoaderTask_vftable;
 extern "C" void IOTask_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct CellLoaderTask {
     void* vtable;
@@ -3081,10 +3031,7 @@ extern "C" CellLoaderTask* CellLoaderTask_scalar_deleting_dtor(CellLoaderTask* s
     }
     IOTask_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -3092,10 +3039,6 @@ extern "C" CellLoaderTask* CellLoaderTask_scalar_deleting_dtor(CellLoaderTask* s
 
 // @f4 0x140394fa0
 namespace ns_ExteriorCellLoader_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct Member10
 {
 	char data[0x8];
@@ -3115,9 +3058,7 @@ ExteriorCellLoader* ExteriorCellLoader_scalar_deleting_dtor(ExteriorCellLoader* 
 	BSTScatterTableBase_dtor_CellLoaderTask(&apThis->k10);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -3278,19 +3219,17 @@ public:
 
 void BSTObjectArena_ClearFront_CellLoaderTask(BSTObjectArena* self, uint8_t abFreeMemory)
 {
-    const uint64_t value101 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
-    const uint64_t value201 = *reinterpret_cast<const uint64_t*>(value101);
+    const uint64_t value201 = *reinterpret_cast<const uint64_t*>(self->pCurrHeadPos);
     if (value201 != 0) {
         const uint32_t atomicValue281 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value201)->value));
         if (atomicValue281 == 0) {
-            const uint64_t value341 = *reinterpret_cast<const uint64_t*>(value201);
             reinterpret_cast<IOTask*>(value201)->Invoke(1);
         }
     }
-    Page* value441 = self->pHead;
+    Page* head = self->pHead;
     self->pCurrHeadPos = reinterpret_cast<char*>(reinterpret_cast<uint64_t>(self->pCurrHeadPos) + 8);
-    const uint64_t value591 = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
-    if (value591 < (reinterpret_cast<uint64_t>(value441) + 0x200)) {
+    const uint64_t currHeadPos = reinterpret_cast<uint64_t>(self->pCurrHeadPos);
+    if (currHeadPos < (reinterpret_cast<uint64_t>(head) + 0x200)) {
         self->Size = (self->Size - 1);
         return;
     } else {

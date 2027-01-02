@@ -61,13 +61,13 @@ extern void hkVector4f_setTransformedPos_hkTransformf(uint64_t, uint64_t, uint64
 
 void hkLocalFrame_getPositionInRoot(int64_t *self,uint64_t position)
 {
-  int64_t *value1;
+  int64_t *parentFrame;
   uint8_t parentTransform [64];
 
   ((Callback0V)(*(uint64_t *)(*self + 0x30)))();
-  for (value1 = (int64_t *)((hkLocalFrame *)self)->getParentFrame(); value1 != nullptr;
-      value1 = (int64_t *)((hkLocalFrame *)value1)->getParentFrame()) {
-    ((hkLocalFrame *)value1)->getLocalTransform(*(hkTransformf *)parentTransform);
+  for (parentFrame = (int64_t *)((hkLocalFrame *)self)->getParentFrame(); parentFrame != nullptr;
+      parentFrame = (int64_t *)((hkLocalFrame *)parentFrame)->getParentFrame()) {
+    ((hkLocalFrame *)parentFrame)->getLocalTransform(*(hkTransformf *)parentTransform);
     hkVector4f_setTransformedPos_hkTransformf(position, (uint64_t)(parentTransform), position);
   }
 }

@@ -16,6 +16,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "shared/AlwaysMatch.h"
@@ -43,6 +44,19 @@
 
 // @f4 0x140263af0  shared/nvflex/DebrisInstanceManager.cpp:35
 namespace ns_NVFlex_DebrisInstanceManager_ctor {
+namespace NVFlex
+{
+struct DebrisInstanceManager
+{
+    char pad0[0x18];
+    __int64 m_debrisNode; // +0x18
+    char pad20[0x14];
+    unsigned int m_instanceGroups_uiLastFree; // +0x34
+    char pad38[0x10];
+    __int64 m_instanceGroups_pTable; // +0x48
+};
+}
+
 struct NiNode {
     virtual void Unk_00();
     virtual void DeleteThis();
@@ -126,6 +140,7 @@ __int64 NiNode_ctor(__int64, int);
 
 __int64 NVFlex_DebrisInstanceManager_ctor(__int64 obj, __int64 unused, __int64 unused2, unsigned char unused3)
 {
+    NVFlex::DebrisInstanceManager* pDebrisInstanceManager = reinterpret_cast<NVFlex::DebrisInstanceManager*>(obj);
     __int64 ptr;
     __int64 value = obj + 16;
     if (value != 0) {
@@ -146,18 +161,18 @@ __int64 NVFlex_DebrisInstanceManager_ctor(__int64 obj, __int64 unused, __int64 u
     } else {
         ptr = 0;
     }
-    *(__int64*)(obj + 0x18) = ptr;
+    pDebrisInstanceManager->m_debrisNode = ptr;
     if (ptr != 0) {
         _InterlockedIncrement((long*)(ptr + 8));
     }
     *(__int64*)(obj + 0x2c) = 0;
-    *(int*)(obj + 0x34) = (unsigned int)(__int64)(unsigned int)0;
-    *(__int64*)(obj + 0x48) = 0;
+    pDebrisInstanceManager->m_instanceGroups_uiLastFree = (unsigned int)(__int64)(unsigned int)0;
+    pDebrisInstanceManager->m_instanceGroups_pTable = 0;
     *(__int64*)(obj + 0x38) = (__int64)BSTScatterTableKernel_deadbeef_DebrisInstanceGroup;
-    __int64 ptr2 = *(__int64*)(obj + 0x18);
-    *(__int64*)(ptr2 + 0x108) |= (__int64)2048;
-    *(int*)(ptr2 + 0xbc) = 1065353216;
-    ((NiNode*)BSShaderManager_St)->SetAt(10, *(__int64*)(obj + 0x18));
+    __int64 debrisNode = *(__int64*)(obj + 0x18);
+    *(__int64*)(debrisNode + 0x108) |= (__int64)2048;
+    *(int*)(debrisNode + 0xbc) = 1065353216;
+    ((NiNode*)BSShaderManager_St)->SetAt(10, pDebrisInstanceManager->m_debrisNode);
     return obj;
 }
 }   // namespace ns_NVFlex_DebrisInstanceManager_ctor
@@ -173,7 +188,7 @@ struct NiRefObject {
         _InterlockedDecrement(&NiRefObject_ms_uiObjects);
         BSTSingletonSDMBase_pinstanceS_NVFlex = 0;
     }
-    virtual void DeleteThis() {}
+    virtual void DeleteThis();
     void DecRef()
     {
         if (_InterlockedDecrement(&refCount) == 0)
@@ -249,7 +264,7 @@ void DebrisInstanceManager::Reset()
 {
     int cur2;
     BSTScatterTableEntry* cur;
-    NiRefObject* value7;
+    NiRefObject* ptmp;
     if (this->m_debrisNode)
     {
         NiNode_DetachAllChildren((this->m_debrisNode));
@@ -266,14 +281,14 @@ void DebrisInstanceManager::Reset()
                 if (cur->pNext != nullptr)
                 {
                     BSTScatterTableKernel_NoOpFunctor_DebrisInstanceGroup(cur, ((uint8_t*)cur) + 0x8);
-                    value7 = cur->Value;
+                    ptmp = cur->Value;
                     cur->pNext = 0;
-                    if (value7)
+                    if (ptmp)
                     {
-                        long count0 = _InterlockedDecrement((long*)&value7->m_uiRefCount);
+                        long count0 = _InterlockedDecrement((long*)&ptmp->m_uiRefCount);
                         if (0 == count0)
                         {
-                            value7->DeleteThis();
+                            ptmp->DeleteThis();
                         }
                     }
                 }
@@ -690,33 +705,6 @@ bool BSTScatterTableKernel::BSTScatterTableKernel_GetAt_BSTScatterTableTraits_ui
 
 // @f4 0x1402644f0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_DebrisInstanceGroup {
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
-
-
 namespace NVFlex {
 // src: PC_PDB_2019
 class DebrisInstanceGroup : public NiRefObject {
@@ -739,7 +727,7 @@ struct BSTScatterTableEntry {
 // src: PC_PDB_2019
 template <class Entry>
 struct BSTScatterTableHeapAllocator {
-    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+    void Deallocate(Entry* block) { ourFree(block); }
 
     uint64_t unk00;
 };
@@ -1021,30 +1009,30 @@ uint32_t DebrisInstanceManager_lambda_1ae946bb_operator_call(Visitor* visitor, N
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_1ae946bb(NiAVObject* ap3D, Visitor* visitor)
 {
-    uint32_t result = 0;
+    uint32_t econtrol = 0;
     if (ap3D)
     {
         NiNode* pnode = ap3D->IsNode();
         if (pnode)
         {
-            result = DebrisInstanceManager_lambda_1ae946bb_operator_call(visitor, pnode);
-            if (result == 2)
+            econtrol = DebrisInstanceManager_lambda_1ae946bb_operator_call(visitor, pnode);
+            if (econtrol == 2)
             {
-                result = 0;
+                econtrol = 0;
             }
             else
             {
                 uint32_t icount = pnode->m_kChildren.m_usSize;
-                for (uint32_t i = 0; i < icount && result != 1; ++i)
+                for (uint32_t i = 0; i < icount && econtrol != 1; ++i)
                 {
                     NiAVObject* pthing = pnode->m_kChildren.m_pBase[i];
                     if (pthing)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_1ae946bb(pthing, visitor);
+                        econtrol = BSVisit_TraverseScenegraphNodes_lambda_1ae946bb(pthing, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_1ae946bb
 
@@ -1119,11 +1107,7 @@ struct BSTScatterTableBase
     BSTScatterTableEntry* pTable;
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 void BSTScatterTableKernel_NoOpFunctor_DebrisInstanceGroup(BSTScatterTableEntry* apEntry, NiRefObject** apValue);
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-void MemoryManager_Deallocate(char* apMgr, void* apMemory, bool abAligned);
 
 // src: reasoned from PC_PDB_2019 0x140364e60
 void BSTScatterTableBase_dtor_DebrisInstanceGroup(BSTScatterTableBase* apThis)
@@ -1149,9 +1133,7 @@ void BSTScatterTableBase_dtor_DebrisInstanceGroup(BSTScatterTableBase* apThis)
             ++pEntry;
         }
         pEntry = apThis->pTable;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pEntry, false);
+        ourFree(pEntry);
         apThis->uiSize = 0;
         apThis->uiFree = 0;
         apThis->pTable = 0;
@@ -1167,64 +1149,27 @@ void BSTScatterTableBase_dtor_DebrisInstanceGroup(BSTScatterTableBase* apThis)
 }   // namespace ns_BSTScatterTableBase_dtor_DebrisInstanceGroup
 
 // @f4 0x140264ef0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NVFlex_DebrisInstanceGroup_operator_assign_DebrisInstanceManager(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_NVFlex_DebrisInstanceGroup_operator_assign {
+// Only the counted base of the class matters here.
+namespace NVFlex { class DebrisInstanceGroup : public NiRefObject {}; }
+}   // namespace ns_NiPointer_NVFlex_DebrisInstanceGroup_operator_assign
+template NiPointer<ns_NiPointer_NVFlex_DebrisInstanceGroup_operator_assign::NVFlex::DebrisInstanceGroup>&
+    NiPointer<ns_NiPointer_NVFlex_DebrisInstanceGroup_operator_assign::NVFlex::DebrisInstanceGroup>::operator=(
+        const NiPointer<ns_NiPointer_NVFlex_DebrisInstanceGroup_operator_assign::NVFlex::DebrisInstanceGroup>&);
+
 
 // @f4 0x140264f30  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-namespace NVFlex {
-struct DebrisInstanceGroup {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-}
+namespace ns_NiPointer_NVFlex_DebrisInstanceGroup_operator_assign_2 {
+// Only the counted base of the class matters here.
+namespace NVFlex { class DebrisInstanceGroup : public NiRefObject {}; }
+}   // namespace ns_NiPointer_NVFlex_DebrisInstanceGroup_operator_assign_2
+template NiPointer<ns_NiPointer_NVFlex_DebrisInstanceGroup_operator_assign_2::NVFlex::DebrisInstanceGroup>&
+    NiPointer<ns_NiPointer_NVFlex_DebrisInstanceGroup_operator_assign_2::NVFlex::DebrisInstanceGroup>::operator=(
+        ns_NiPointer_NVFlex_DebrisInstanceGroup_operator_assign_2::NVFlex::DebrisInstanceGroup*);
 
-struct RefCell42a {
-    NVFlex::DebrisInstanceGroup* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NVFlex_DebrisInstanceGroup_operator_assign_DebrisInstanceManager_2(RefCell42a* self, NVFlex::DebrisInstanceGroup* apObject)
-{
-    NVFlex::DebrisInstanceGroup* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x140265000
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_DebrisInstanceGroup {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -1251,9 +1196,7 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_DebrisInstanceGr
 	}
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -1262,11 +1205,6 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_DebrisInstanceGr
 // @f4 0x140265070
 #pragma push_macro("NI_REF_OBJECT_DECLARED")
 namespace ns_NiPointer_BSGeometry_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef NI_REF_OBJECT_DECLARED
 #define NI_REF_OBJECT_DECLARED
 class NiRefObject {
@@ -1284,10 +1222,7 @@ NiRefObject** NiPointer_BSGeometry_scalar_deleting_dtor(NiRefObject** object, un
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1296,24 +1231,6 @@ NiRefObject** NiPointer_BSGeometry_scalar_deleting_dtor(NiRefObject** object, un
 
 // @f4 0x1402650e0
 namespace ns_NVFlex_DebrisInstanceManager_scalar_deleting_dtor {
-struct MemoryManager
-{
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state) throw();
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned) throw();
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 extern void* NVFlex_DebrisInstanceManager_vftable[]; // ??_7DebrisInstanceManager@NVFlex@@6B@
 extern void* NiRefObject_vftable[];           // ??_7NiRefObject@@6B@
 extern volatile long NiRefObject_ms_uiObjects;              // NiRefObject::ms_uiObjects
@@ -1365,7 +1282,7 @@ NVFlex::DebrisInstanceManager* NVFlex::DebrisInstanceManager::NVFlex_DebrisInsta
     BSTSingletonSDMBase_pinstanceS_NVFlex = NULL;
     if (flags & 1)
     {
-        MemoryManager_Deallocate(&MemoryManager::GetSingleton(), this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1376,26 +1293,6 @@ template unsigned int BSTArray<NiPointer<BSGeometry>, BSScrapArrayAllocator>::Ad
 
 // @f4 0x1402651f0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_DebrisInstanceGroup {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<unsigned___int64, NiPointer<NVFlex::DebrisInstanceGroup>>: one slot of the hash table.
 struct Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntry {
     uint64_t key;
@@ -1412,7 +1309,7 @@ struct Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntryAllocator {
 // Allocates the entry block for count entries.
 void* Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntryAllocator::BSTScatterTableHeapAllocator_Allocate_DebrisInstanceGroup(uint32_t auiCount)
 {
-    return GetMemoryManager().MemoryManager_Allocate(auiCount * sizeof(Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntry), 0, false);
+    return ourMalloc(auiCount * sizeof(Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntry));
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_DebrisInstanceGroup
 
@@ -1420,20 +1317,15 @@ void* Unsigned___int64NiPointerNVFlex_DebrisInstanceGroupEntryAllocator::BSTScat
 template void BSTArray<NiPointer<BSGeometry>, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x140265320  bscore/BSTScatterTable.h:1666
-class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void BSTScatterTableHeapAllocator_Deallocate_DebrisInstanceGroup(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    ourFree(apBlock);
 }
 
 // @f4 0x140265380  bscore/BSTArray.inl:1452
@@ -1557,9 +1449,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::BSTScatterTableKernel_GetNewEntry_D
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -1713,11 +1605,6 @@ void* BSTScatterTableEntry_QValue_DebrisInstanceGroup(UnkObject* self) {
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_DebrisInstanceGroup {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 extern bool BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager_2(unsigned char* table, void* entries, uint32_t hash, const void* item);
 
@@ -1737,10 +1624,7 @@ void BSTScatterTableBase_Rehash_DebrisInstanceGroup(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(ourMalloc(sizeof(Slot) * uinewsize));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -1760,10 +1644,7 @@ void BSTScatterTableBase_Rehash_DebrisInstanceGroup(unsigned char* table)
                 BSTScatterTableKernel_SetAt_BSTScatterTableTraits_uint64_NiPointer_DebrisInstanceManager_2(table, entries, hash, slot->item);
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_DebrisInstanceGroup

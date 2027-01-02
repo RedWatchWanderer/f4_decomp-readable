@@ -10,6 +10,7 @@
 #include "types/NiPSysModifierBoolCtlr.h"
 #include "types/NiStream.h"
 #include "types/NiUpdateData.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c80810  gamebryo/corelibs/niparticle/NiPSysModifierBoolCtlr.cpp:109
 void NiPSysModifierCtlr_CopyMembers();
@@ -55,11 +56,11 @@ void NiPSysModifierBoolCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c80930  gamebryo/corelibs/niparticle/NiPSysModifierBoolCtlr.cpp:149
-void NiPSysModifierCtlr_IsEqual();
+bool NiPSysModifierCtlr_IsEqual();
 
-void NiPSysModifierBoolCtlr_IsEqual(void)
+bool NiPSysModifierBoolCtlr_IsEqual(void)
 {
-    NiPSysModifierCtlr_IsEqual();
+    return NiPSysModifierCtlr_IsEqual();
 }
 
 // @f4 0x141c80940  gamebryo/corelibs/niparticle/NiPSysModifierBoolCtlr.cpp:73
@@ -106,11 +107,7 @@ void NiPSysModifierBoolCtlr_Update(NiPSysModifierActiveCtlr* self, NiUpdateData*
 
 // @f4 0x141c809d0  gamebryo/corelibs/niparticle/NiPSysModifierBoolCtlr.cpp:36
 namespace ns_NiPSysModifierBoolCtlr_CreatePoseInterpolator {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
 extern "C" void* NiBoolInterpolator_ctor_bool(void* self, uint8_t flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct NiPSysModifierBoolCtlr {
     void** vtable;
@@ -120,10 +117,7 @@ extern "C" void* NiPSysModifierBoolCtlr_CreatePoseInterpolator(NiPSysModifierBoo
 {
     uint8_t bValue;
     reinterpret_cast<void(*)(NiPSysModifierBoolCtlr*, uint8_t*)>(self->vtable[0x41])(self, &bValue);
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
+    void* mem = operator new(0x30);
     if (mem != nullptr) {
         return NiBoolInterpolator_ctor_bool(mem, bValue);
     }
@@ -170,21 +164,12 @@ finish:
 // @f4 0x141c80ad0  gamebryo/corelibs/niparticle/NiPSysModifierBoolCtlr.cpp:64
 namespace ns_NiPSysModifierBoolCtlr_CreateBlendInterpolator {
 class NiPSysModifierBoolCtlr;
-struct MemoryManager;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
-void* MemoryManager_Allocate(MemoryManager* pool, int size, int flags, int reserved);
 void NiBlendBoolInterpolator_ctor_bool(void* slot, uint8_t flag, float value, uint8_t extra);
 
 void NiPSysModifierBoolCtlr_CreateBlendInterpolator(const NiPSysModifierBoolCtlr* object, uint32_t usIndex, bool bManagerControlled, void* context, float fWeightThreshold, uint8_t ucArraySize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* slot = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
+    void* slot = operator new(0x50);
     if (slot != NULL)
         NiBlendBoolInterpolator_ctor_bool(slot, bManagerControlled, fWeightThreshold, ucArraySize);
 }
@@ -216,19 +201,19 @@ NiPSysModifierBoolCtlr* NiPSysModifierBoolCtlr_ctor_char(NiPSysModifierBoolCtlr*
 
 // @f4 0x141c80b90  gamebryo/corelibs/niparticle/NiPSysModifierBoolCtlr.cpp:31
 namespace ns_NiPSysModifierBoolCtlr_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiPSysModifierBoolCtlr.  src: RTTI
 extern const void* const NiPSysModifierBoolCtlr_vftable[];
 
-struct CombatInventoryItem {
+struct NiPSysModifierBoolCtlr {
     const void* const* vftable;
 
-    CombatInventoryItem* NiPSysModifierBoolCtlr_ctor();
+    NiPSysModifierBoolCtlr* NiPSysModifierBoolCtlr_ctor();
 };
 // Base class constructor.
-void NiPSysModifierCtlr_ctor(CombatInventoryItem* item);
+void NiPSysModifierCtlr_ctor(NiPSysModifierBoolCtlr* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiPSysModifierBoolCtlr_ctor()
+// src: RTTI - NiPSysModifierBoolCtlr constructor.
+NiPSysModifierBoolCtlr* NiPSysModifierBoolCtlr::NiPSysModifierBoolCtlr_ctor()
 {
     NiPSysModifierCtlr_ctor(this);
     vftable = NiPSysModifierBoolCtlr_vftable;
@@ -254,7 +239,6 @@ bool NiPSysModifierBoolCtlr::NiPSysModifierBoolCtlr_InterpolatorIsCorrectType(Ni
 // @f4 0x141c80bd0
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifierCtlr_dtor(void*, int);
 
@@ -263,11 +247,7 @@ void* NiPSysModifierBoolCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -13,7 +13,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/Form.h"
 #include "shared/ManagedObject.h"
 #include "shared/NiPtrElem.h"
@@ -29,6 +29,7 @@
 #include "NiPoint2.h"
 #include "enums/BSContainer.h"
 #include "BSTArray.inl"
+#include "shared/bscoremath.h"
 
 // @f4 0x14083e400  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_VATSCameraStates_lambda_3917b636_operator_call {
@@ -279,14 +280,9 @@ void VATSCamera::ModFuncEulerAngleSpring::Execute(StateOutput& arOutput, ModFunc
     arOutput.Rotation.ToEulerAnglesZYX(eulerRotation.components[2], eulerRotation.components[1], eulerRotation.components[0]);
     const float pi = 3.14159265358979323846f;
     const float negativePi = -pi;
-    const float fullTurn = 2.0f * pi;
     for (unsigned int axis = 0; axis < 3; ++axis) {
         float fangleDelta = arInput.position.components[axis] - eulerRotation.components[axis];
-        if (fangleDelta > pi) {
-            fangleDelta = fmodf(fangleDelta - negativePi, fullTurn) - pi;
-        } else if (!(fangleDelta >= negativePi)) {
-            fangleDelta = fmodf(fangleDelta - negativePi, fullTurn) + pi;
-        }
+        BSWrap(fangleDelta, negativePi, pi);
         arInput.position.components[axis] = fangleDelta;
     }
     arInput.Simulate(arInput.fTimeDelta, NiPoint3_ZERO);
@@ -666,12 +662,12 @@ void VATSCamera_LookAtCameraState_dtor(LookAtCameraState* apArg1)
     if (apArg1->spLookAtTarget != 0)
     {
         NiRefObject* __restrict sub = (NiRefObject*)&apArg1->spLookAtTarget->m20;
-        long result2 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
-        if (0 == ((result2) & 0x3ff))
+        long refCount = _InterlockedDecrement((long*)&sub->m_uiRefCount);
+        if (0 == ((refCount) & 0x3ff))
         {
             sub->DeleteThis();
         }
-        value6 = result2;
+        value6 = refCount;
     }
     (&apArg1->m0)[0] = VATSCamera_BaseState_vftable;
     if (apArg1->Mods_pBuffer != 0)
@@ -1495,22 +1491,14 @@ void VATSCamera_ModifierBasePtrArray::BSTArray_VATSCamera_ModifierBase_BSTArrayH
 
 // @f4 0x1408406c0
 namespace ns_VATSCamera_ActorLookCameraState_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void VATSCamera_ActorLookCameraState_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* VATSCamera_ActorLookCameraState_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     VATSCamera_ActorLookCameraState_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1528,11 +1516,7 @@ struct BaseState
     int Mods_iSize; // +0x18
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char VATSCamera_BaseState_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -1549,11 +1533,7 @@ void* VATSCamera_BaseState_scalar_deleting_dtor(BaseState* apArg1, int apArg2)
     BSTArrayHeapAllocator_dtor(&apArg1->Mods_pBuffer);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1561,13 +1541,7 @@ void* VATSCamera_BaseState_scalar_deleting_dtor(BaseState* apArg1, int apArg2)
 
 // @f4 0x1408407b0
 namespace ns_VATSCamera_LookAtCameraState_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void VATSCamera_LookAtCameraState_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* VATSCamera_LookAtCameraState_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1575,9 +1549,7 @@ void* VATSCamera_LookAtCameraState_scalar_deleting_dtor(void* object, uint32_t f
     VATSCamera_LookAtCameraState_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1588,9 +1560,6 @@ namespace ns_VATSCamera_StationaryCameraState_scalar_deleting_dtor {
 extern "C" {
     void BSTArrayBase_dtor(void* base);
     void BSTArrayHeapAllocator_dtor(void* allocator);
-    void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
-    extern uint64_t MemoryManager_Instance_cbuffer;
-    extern int MemoryManager_Instance_uiinitFence;
     extern void* VATSCamera_BaseState_vftable[];
 }
 
@@ -1620,10 +1589,7 @@ StationaryCameraState* VATSCamera_StationaryCameraState_scalar_deleting_dtor(Sta
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(object, false);
+        operator delete(object);
     }
 
     return object;

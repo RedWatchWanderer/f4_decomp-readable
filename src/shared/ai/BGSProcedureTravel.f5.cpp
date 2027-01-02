@@ -363,8 +363,8 @@ void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool
   AIProcess *pprocess = pactor->pCurrentProcess;
   if (!pprocess)
     return;
-  TESPackage *ppackage = AIProcess_GetPackageThatIsRunning_2(pprocess);
-  if (!ppackage)
+  TESPackage *ppack = AIProcess_GetPackageThatIsRunning_2(pprocess);
+  if (!ppack)
     return;
   bool bdone;
   if (spRequest && PathingRequest_GetClassType() == PathingRequestFly_GetClassType())
@@ -373,7 +373,7 @@ void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool
   bool bpathFailed = false;
   bool bpathing = false;
   bool bpathComplete = true;
-  const int istate = QueryTravelState(pactor);
+  const int esitSleepState = QueryTravelState(pactor);
   DestinationReference spdestRef(pDestination->GetTargetHandle());
   const bool bself = spdestRef && spdestRef == pactor;
   if (Actor_IsImmobile(pactor) ||
@@ -393,14 +393,14 @@ void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool
     bAtDestination = bdone = false;
     BSTSmartPointer<BSPathingRequest> spactorCurrentRequest;
     Actor_GetCurrentPathingRequest(pactor, spactorCurrentRequest);
-    bool bwithin = false;
+    bool brequestIsCurrent = false;
     if (spRequest && spRequest.pPtr == spactorCurrentRequest.pPtr) {
       const bool bdestIsActor = spdestRef && AsActor(spdestRef);
       const NiPoint3 diff = spRequest->GoalLocation - *pDestination->GetLocation();
       const float flimit = bdestIsActor ? fAIMoveDistanceToRecalcTravelToActor_uValue_str : fAIMoveDistanceToRecalcTravelPath_uValue_str;
-      bwithin = flimit * flimit > SqrLength(diff);
+      brequestIsCurrent = flimit * flimit > SqrLength(diff);
     }
-    if (bwithin) {
+    if (brequestIsCurrent) {
       bpathComplete = Actor_IsPathingComplete(pactor);
       bpathFailed = Actor_DidPathingFail(pactor);
       bpathing = Actor_IsPathValid(pactor);
@@ -513,14 +513,14 @@ void BGSProcedureTravelExecState::ProcessHigh(BGSProcessContext &arContext, bool
   }
   if (!AIProcess_GetPackageIdleDone(pprocess))
     AIProcess_ResetPackageIdleTimer(pprocess);
-  if (GetActorFlag22(pactor) && !bIgnoreHeading && pDestination->GetPathingShouldOrientAtEnd() && istate == 0 &&
+  if (GetActorFlag22(pactor) && !bIgnoreHeading && pDestination->GetPathingShouldOrientAtEnd() && esitSleepState == 0 &&
       !AIProcess_GetForceRotate(pprocess) && AIProcess_GetCurrentHeadTrackType(pactor->pCurrentProcess) == AIProcess::HEAD_TRACK_TYPE_DEFAULT) {
     Actor_RequestRotate(pactor, pDestination->GetAngle(), pDestination->GetAngleTolerance());
   }
-  if (ppackage->GetPackFlag1() && !TESPackage_GetOncePerDay(ppackage))
+  if (ppack->GetPackFlag1() && !TESPackage_GetOncePerDay(ppack))
     AIProcess_SetEvalTimer(pprocess, 0.0f);
-  const ActorPackage *pcurrent = pprocess->CurrentPackage.pPackage ? &pprocess->CurrentPackage : 0;
-  if (!bDoneClothesChange && pcurrent && ModifiedFlag21(pcurrent)) {
+  const ActorPackage *pactorPack = pprocess->CurrentPackage.pPackage ? &pprocess->CurrentPackage : 0;
+  if (!bDoneClothesChange && pactorPack && ModifiedFlag21(pactorPack)) {
     bDoneClothesChange = true;
     BSScrapArray<EquippedItem> itemArray;
     CollectEquippedFunc collectA = {&itemArray};

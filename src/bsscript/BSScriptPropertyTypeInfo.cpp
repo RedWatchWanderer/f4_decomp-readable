@@ -3,7 +3,7 @@
 #include "BSFixedString.h"
 #include <intrin.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14276d6b0  bsscript/BSScriptPropertyTypeInfo.cpp:33
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetName {
@@ -36,13 +36,13 @@ void* BSScript_Internal_AutoPropGetFunction_GetObjectTypeName(AutoPropGetFunctio
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetStateName {
 extern char sEmptyStateNameC_BSScriptPropertyTypeInfo;
 
-class BGSProcedureRangeExecState
+class AutoPropGetFunction
 {
 public:
     const void* BSScript_Internal_AutoPropGetFunction_GetStateName() const;
 };
 
-const void* BGSProcedureRangeExecState::BSScript_Internal_AutoPropGetFunction_GetStateName() const
+const void* AutoPropGetFunction::BSScript_Internal_AutoPropGetFunction_GetStateName() const
 {
     return &sEmptyStateNameC_BSScriptPropertyTypeInfo;
 }
@@ -277,13 +277,13 @@ void BSScript_Internal_AutoPropGetFunction_InsertLocals(BSScript::Internal::Auto
 namespace ns_BSScript_Internal_AutoPropGetFunction_GetSourceFilename {
 extern char sNativeC;
 
-class BGSProcedureRangeExecState
+class AutoPropGetFunction
 {
 public:
     const void* BSScript_Internal_AutoPropGetFunction_GetSourceFilename() const;
 };
 
-const void* BGSProcedureRangeExecState::BSScript_Internal_AutoPropGetFunction_GetSourceFilename() const
+const void* AutoPropGetFunction::BSScript_Internal_AutoPropGetFunction_GetSourceFilename() const
 {
     return &sNativeC;
 }
@@ -378,13 +378,13 @@ void* BSScript_Internal_AutoPropSetFunction_GetObjectTypeName(AutoPropSetFunctio
 namespace ns_BSScript_Internal_AutoPropSetFunction_GetStateName {
 extern char sEmptyStateNameC_BSScriptPropertyTypeInfo;
 
-class BGSProcedureRangeExecState
+class AutoPropSetFunction
 {
 public:
     const void* BSScript_Internal_AutoPropSetFunction_GetStateName() const;
 };
 
-const void* BGSProcedureRangeExecState::BSScript_Internal_AutoPropSetFunction_GetStateName() const
+const void* AutoPropSetFunction::BSScript_Internal_AutoPropSetFunction_GetStateName() const
 {
     return &sEmptyStateNameC_BSScriptPropertyTypeInfo;
 }
@@ -583,13 +583,13 @@ void BSScript_Internal_AutoPropSetFunction_InsertLocals(BSScript::Internal::Auto
 namespace ns_BSScript_Internal_AutoPropSetFunction_GetSourceFilename {
 extern char sNativeC;
 
-class BGSProcedureRangeExecState
+class AutoPropSetFunction
 {
 public:
     const void* BSScript_Internal_AutoPropSetFunction_GetSourceFilename() const;
 };
 
-const void* BGSProcedureRangeExecState::BSScript_Internal_AutoPropSetFunction_GetSourceFilename() const
+const void* AutoPropSetFunction::BSScript_Internal_AutoPropSetFunction_GetSourceFilename() const
 {
     return &sNativeC;
 }
@@ -832,11 +832,7 @@ void BSScript_Internal_AutoPropSetFunction_dtor(AutoPropSetFunction* object)
 // @f4 0x14276e080
 namespace ns_BSScript_Internal_AutoPropGetFunction_scalar_deleting_dtor {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* BSScript_IFunction_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct AutoPropGetFunction {
     void* vtable;
@@ -851,10 +847,7 @@ extern "C" AutoPropGetFunction* BSScript_Internal_AutoPropGetFunction_scalar_del
     BSFixedString_dtor(&self->sObjName);
     self->vtable = &BSScript_IFunction_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -863,11 +856,7 @@ extern "C" AutoPropGetFunction* BSScript_Internal_AutoPropGetFunction_scalar_del
 // @f4 0x14276e0f0
 namespace ns_BSScript_Internal_AutoPropSetFunction_scalar_deleting_dtor {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* BSScript_IFunction_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct AutoPropSetFunction {
     void* vtable;
@@ -882,10 +871,7 @@ extern "C" AutoPropSetFunction* BSScript_Internal_AutoPropSetFunction_scalar_del
     BSFixedString_dtor(&self->sObjName);
     self->vtable = &BSScript_IFunction_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }

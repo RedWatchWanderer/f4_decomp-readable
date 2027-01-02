@@ -9,7 +9,7 @@
 #include "BSFixedString.h"
 #include <new>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <emmintrin.h>
 #include "shared/BSFixedString_dtor_.h"
 #include "shared/BSTArrayIterator.h"
@@ -43,6 +43,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct ClearHUDMessagesEvent;
@@ -3784,18 +3785,18 @@ void BSTOptional_ShowHUDMessageEvent_dtor(BSTOptional_ShowHUDMessageEvent* optio
 
 // @f4 0x140a42400  bscore/BSTOptional.h:178
 namespace ns_BSTOptional_BSFixedString_dtor {
-class NiAVObject {
+class BSTOptional {
 public:
     uint8_t pad0[0x8];
     uint8_t unk08;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTOptional_BSFixedString_dtor(NiAVObject* apArg1)
+void BSTOptional_BSFixedString_dtor(BSTOptional* apArg1)
 {
     if (apArg1->unk08 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk08 = 0;
     }
 }
@@ -3829,7 +3830,7 @@ template <class Event>
 class BSTEventSink {
 public:
     virtual ~BSTEventSink() throw() {}
-    virtual int ProcessEvent(const Event* event, void* source) { return 0; }
+    virtual int ProcessEvent(const Event* event, void* source);
 };
 
 inline void UnregisterValueSink(BSTEventSink<HUDMessageDisplayDataEvent>* sink) {
@@ -3853,7 +3854,7 @@ public:
     };
 
     virtual ~BSTValueEventSink() throw() { UnregisterValueSink(this); }
-    virtual int ProcessEvent(const Event* event, void* source) { return 0; }
+    virtual int ProcessEvent(const Event* event, void* source);
 
     Optional EventDataStruct_OptionalValue;
 };
@@ -4345,18 +4346,26 @@ void LocalEventSource::BSTGlobalEvent_EventSource_ShowingFeaturedItemVaultBoyEve
 
 // @f4 0x140a42a90
 namespace ns_BSGFxObject_dtor {
+struct BSGFxObject
+{
+    uint64_t pObjectInterface; // +0x0
+    char pad8[0x8];
+    uint64_t mValue; // +0x10
+};
+
 uint64_t BSTArray_dtor_BSGFxFunctionBase(uint64_t);
 uint64_t Scaleform_GFx_Value_ObjectInterface_ObjectRelease(uint64_t, uint64_t, uint64_t);
 
 uint32_t BSGFxObject_dtor(uint64_t self)
 {
+    BSGFxObject* pThis = reinterpret_cast<BSGFxObject*>(self);
     BSTArray_dtor_BSGFxFunctionBase((self + 0x20));
     const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x8);
     if ((static_cast<uint8_t>((value2 >> 6)) & 1) != 0) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value4, self, value3);
-        *reinterpret_cast<uint64_t*>(self) = static_cast<uint64_t>(0);
+        const uint64_t value3 = pThis->mValue;
+        const uint64_t oldObjectInterface = pThis->pObjectInterface;
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(oldObjectInterface, self, value3);
+        pThis->pObjectInterface = static_cast<uint64_t>(0);
         *reinterpret_cast<uint32_t*>(self + 0x8) = 0;
         return 0;
     }
@@ -4391,18 +4400,18 @@ void BSTValueEventSink_BSTEventValueData_dtor_HUDMessageDisplayDataEvent(BSTValu
 
 // @f4 0x140a42b20
 namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDQuestVaultBoySwfName {
-class NiAVObject {
+class BSTEventValueData {
 public:
     uint8_t pad0[0x8];
     uint8_t unk08;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTValueEventSink_BSTEventValueData_dtor_HUDQuestVaultBoySwfName(NiAVObject* apArg1)
+void BSTValueEventSink_BSTEventValueData_dtor_HUDQuestVaultBoySwfName(BSTEventValueData* apArg1)
 {
     if (apArg1->unk08 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk08 = 0;
     }
 }
@@ -4410,10 +4419,7 @@ void BSTValueEventSink_BSTEventValueData_dtor_HUDQuestVaultBoySwfName(NiAVObject
 
 // @f4 0x140a42b70
 namespace ns_ShowHUDMessageEvent_dtor {
-struct ShowHUDMessageEvent {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+struct ShowHUDMessageEvent;
 
 void BSFixedString_dtor(ShowHUDMessageEvent* obj);
 
@@ -4521,18 +4527,10 @@ ShowHUDMessageEvent* ShowHUDMessageEvent_operator_assign(ShowHUDMessageEvent* re
 // @f4 0x140a42f20
 namespace ns_BSTEventSink_ClearHUDMessagesEvent_scalar_deleting_dtor {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    operator delete(memory);
 }
 
 struct ClearHUDMessagesEvent;
@@ -4563,14 +4561,6 @@ namespace ns_BSTEventSink_scalar_deleting_dtor_CanDisplayNextHUDMessage {
 // vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
 extern const void* const BSTEventSink_BSTValueRequestEvent_CanDisplayNextHUDMessage_vftable[];
 
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-// Initialise the heap singleton.
-void MemoryManager_UpdateInitState(void* heap, int* state);
-// Free a block: heap, block, aligned.
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
 struct EventSink {
     const void* const* vftable;
@@ -4584,11 +4574,7 @@ EventSink* EventSink::BSTEventSink_scalar_deleting_dtor_CanDisplayNextHUDMessage
     vftable = BSTEventSink_BSTValueRequestEvent_CanDisplayNextHUDMessage_vftable;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4597,18 +4583,11 @@ EventSink* EventSink::BSTEventSink_scalar_deleting_dtor_CanDisplayNextHUDMessage
 // @f4 0x140a42fc0
 namespace ns_BSTEventSink_scalar_deleting_dtor_HasHUDMessagesEvent {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTEventSink_BSTValueRequestEvent_HasHUDMessagesEvent_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_HasHUDMessagesEvent(void** self, uint32_t flags) {
@@ -4622,12 +4601,6 @@ void* BSTEventSink_scalar_deleting_dtor_HasHUDMessagesEvent(void** self, uint32_
 
 // @f4 0x140a43010
 namespace ns_BSTEventSink_HUDMessageDisplayDataEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class HUDMessageDisplayDataEvent;
 
 // src: RTTI (BSTEventSink<HUDMessageDisplayDataEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -4645,9 +4618,7 @@ void* BSTEventSink<HUDMessageDisplayDataEvent>::BSTEventSink_HUDMessageDisplayDa
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4655,12 +4626,6 @@ void* BSTEventSink<HUDMessageDisplayDataEvent>::BSTEventSink_HUDMessageDisplayDa
 
 // @f4 0x140a43060
 namespace ns_BSTEventSink_HUDQuestVaultBoySwfName_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class HUDQuestVaultBoySwfName;
 
 // src: RTTI (BSTEventSink<HUDQuestVaultBoySwfName>, vtable slot 0 is its scalar deleting destructor)
@@ -4678,9 +4643,7 @@ void* BSTEventSink<HUDQuestVaultBoySwfName>::BSTEventSink_HUDQuestVaultBoySwfNam
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4688,12 +4651,6 @@ void* BSTEventSink<HUDQuestVaultBoySwfName>::BSTEventSink_HUDQuestVaultBoySwfNam
 
 // @f4 0x140a430b0
 namespace ns_BSTEventSink_ShowingFeaturedItemVaultBoyEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class ShowingFeaturedItemVaultBoyEvent;
 
 // src: RTTI (BSTEventSink<ShowingFeaturedItemVaultBoyEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -4711,9 +4668,7 @@ void* BSTEventSink<ShowingFeaturedItemVaultBoyEvent>::BSTEventSink_ShowingFeatur
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4721,12 +4676,6 @@ void* BSTEventSink<ShowingFeaturedItemVaultBoyEvent>::BSTEventSink_ShowingFeatur
 
 // @f4 0x140a43250
 namespace ns_BSTValueEventSink_ShowingFeaturedItemVaultBoyEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
 class BSTEventSink {
@@ -4775,10 +4724,7 @@ BSTValueEventSink<ShowingFeaturedItemVaultBoyEvent>* BSTValueEventSink_ShowingFe
 {
     sink->BSTValueEventSink<ShowingFeaturedItemVaultBoyEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -4786,22 +4732,14 @@ BSTValueEventSink<ShowingFeaturedItemVaultBoyEvent>* BSTValueEventSink_ShowingFe
 
 // @f4 0x140a432e0
 namespace ns_BSTValueEventSource_CanDisplayNextHUDMessage_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTValueEventSource_CanDisplayNextHUDMessage_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTValueEventSource_CanDisplayNextHUDMessage_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSTValueEventSource_CanDisplayNextHUDMessage_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4809,22 +4747,14 @@ void* BSTValueEventSource_CanDisplayNextHUDMessage_scalar_deleting_dtor(void* ap
 
 // @f4 0x140a43340
 namespace ns_BSTValueEventSource_HasHUDMessagesEvent_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTValueEventSource_HasHUDMessagesEvent_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTValueEventSource_HasHUDMessagesEvent_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSTValueEventSource_HasHUDMessagesEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4835,10 +4765,6 @@ namespace ns_BSTGlobalEvent_EventSource_ClearHUDMessagesEvent_scalar_deleting_dt
 extern void* BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_ClearHUDMessagesEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfClearHUDMessagesEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfClearHUDMessagesEvent(void* object, uint32_t flags) {
@@ -4846,10 +4772,7 @@ void* DeleteEventSourceOfClearHUDMessagesEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4860,10 +4783,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_CanDisplayNextHUDMe
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDMessage;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_CanDisplayNextHUDMessage_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTGlobalEventEventSourceBSTValueRequestEventCanDisplayNextHUDMessage; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventCanDisplayNextHUDMessage(void* object, uint32_t flags) {
@@ -4871,10 +4790,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventCanDisplayNextHUDMessag
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDMessage = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4885,10 +4801,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEven
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDMessageDisplayDataEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_HUDMessageDisplayDataEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTGlobalEventEventSourceBSTValueRequestEventHUDMessageDisplayDataEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventHUDMessageDisplayDataEvent(void* object, uint32_t flags) {
@@ -4896,10 +4808,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventHUDMessageDisplayDataEv
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDMessageDisplayDataEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4910,10 +4819,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDQuestVaultBoySwf
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDQuestVaultBoySwfName;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_HUDQuestVaultBoySwfName_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTGlobalEventEventSourceBSTValueRequestEventHUDQuestVaultBoySwfName; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventHUDQuestVaultBoySwfName(void* object, uint32_t flags) {
@@ -4921,10 +4826,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventHUDQuestVaultBoySwfName
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDQuestVaultBoySwfName = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4935,10 +4837,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HasHUDMessagesEvent
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HasHUDMessagesEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_HasHUDMessagesEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTGlobalEventEventSourceBSTValueRequestEventHasHUDMessagesEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventHasHUDMessagesEvent(void* object, uint32_t flags) {
@@ -4946,10 +4844,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventHasHUDMessagesEvent(voi
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HasHUDMessagesEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4959,12 +4854,6 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventHasHUDMessagesEvent(voi
 namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent;
@@ -4988,11 +4877,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5003,10 +4888,6 @@ namespace ns_BSTGlobalEvent_EventSource_CanDisplayNextHUDMessage_scalar_deleting
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDMessage;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_CanDisplayNextHUDMessage_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfCanDisplayNextHUDMessage; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfCanDisplayNextHUDMessage(void* object, uint32_t flags) {
@@ -5014,10 +4895,7 @@ void* DeleteEventSourceOfCanDisplayNextHUDMessage(void* object, uint32_t flags) 
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDMessage = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5027,12 +4905,6 @@ void* DeleteEventSourceOfCanDisplayNextHUDMessage(void* object, uint32_t flags) 
 namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDMessageDisplayDataEvent {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDMessageDisplayDataEvent;
@@ -5056,11 +4928,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
     BSTSingletonSDMBase_pinstanceS_EventSource_HUDMessageDisplayDataEvent = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5071,10 +4939,6 @@ namespace ns_BSTGlobalEvent_EventSource_HUDQuestVaultBoySwfName_scalar_deleting_
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDQuestVaultBoySwfName;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_HUDQuestVaultBoySwfName_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfHUDQuestVaultBoySwfName; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfHUDQuestVaultBoySwfName(void* object, uint32_t flags) {
@@ -5082,10 +4946,7 @@ void* DeleteEventSourceOfHUDQuestVaultBoySwfName(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_HUDQuestVaultBoySwfName = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5096,10 +4957,6 @@ namespace ns_BSTGlobalEvent_EventSource_HasHUDMessagesEvent_scalar_deleting_dtor
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_HasHUDMessagesEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfHasHUDMessagesEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfHasHUDMessagesEvent(void* object, uint32_t flags) {
@@ -5107,10 +4964,7 @@ void* DeleteEventSourceOfHasHUDMessagesEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5120,12 +4974,6 @@ void* DeleteEventSourceOfHasHUDMessagesEvent(void* object, uint32_t flags) {
 namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ShowingFeaturedItemVaultBoyEvent {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingFeaturedItemVaultBoyEvent;
@@ -5149,11 +4997,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
     BSTSingletonSDMBase_pinstanceS_EventSource_ShowingFeaturedItemVaultBoyEvent = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5172,11 +5016,6 @@ struct std_unique_ptr_BSGFxFunctionBase {
     BSGFxFunctionBase* _Myptr;
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one owned object, written out).
 // Deletes the object, and returns the holder's memory to the engine heap when bit 0 of flags is set.
 std_unique_ptr_BSGFxFunctionBase* std_unique_ptr_scalar_deleting_dtor_BSGFxFunctionBase(std_unique_ptr_BSGFxFunctionBase* holder, uint32_t flags)
@@ -5185,32 +5024,21 @@ std_unique_ptr_BSGFxFunctionBase* std_unique_ptr_scalar_deleting_dtor_BSGFxFunct
         delete holder->_Myptr;
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
 }   // namespace ns_std_unique_ptr_scalar_deleting_dtor_BSGFxFunctionBase
 
 // @f4 0x140a438e0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDMessages_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDMessages_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDMessages_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5218,19 +5046,12 @@ void* HUDMessages_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x140a43940
 namespace ns_ShowHUDMessageEvent_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void BSFixedString_dtor(void* ptr);
 void BSFixedString_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* ShowHUDMessageEvent_scalar_deleting_dtor(uint8_t* self, uint32_t flags) {
@@ -5462,18 +5283,18 @@ void BSTOptional_ShowHUDMessageEvent_ClearValue(BSTOptional_ShowHUDMessageEvent*
 
 // @f4 0x140a444f0  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_BSFixedString_ClearValue {
-class NiAVObject {
+class BSTOptional {
 public:
     uint8_t pad0[0x8];
     uint8_t unk08;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTOptional_BSFixedString_ClearValue(NiAVObject* apArg1)
+void BSTOptional_BSFixedString_ClearValue(BSTOptional* apArg1)
 {
     if (apArg1->unk08 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk08 = 0;
     }
 }
@@ -7022,9 +6843,9 @@ struct Lock {
 struct Cls {
     uint8_t unk00[8];
     uint8_t unk08[0x10];
-    uint8_t unk18;
+    uint8_t hasValue;
     uint8_t unk19[0xf];
-    uint8_t unk28;
+    uint8_t EventDataStruct_EventReceived;
     uint8_t unk29[7];
     Lock lock30;
 };
@@ -7035,7 +6856,7 @@ extern "C" void BSTValueEventSink_HUDMessageDisplayDataEvent_OnEventReceived(Cls
     BSSpinLock_Lock(reinterpret_cast<BSSpinLock*>(lock), 0);
     uint8_t* dst = self->unk08;
     if (arRHS != reinterpret_cast<Cls*>(dst)) {
-        if (arRHS->unk18 != 0) {
+        if (arRHS->hasValue != 0) {
             BSTOptional_ShowHUDMessageEvent_SetValue(dst, arRHS);
         } else if (dst[0x18] != 0) {
             BSFixedString_dtor(dst + 8);
@@ -7043,7 +6864,7 @@ extern "C" void BSTValueEventSink_HUDMessageDisplayDataEvent_OnEventReceived(Cls
             dst[0x18] = 0;
         }
     }
-    self->unk28 = 1;
+    self->EventDataStruct_EventReceived = 1;
     if (lock != nullptr) {
         long count = lock->uiLockCount;
         long next = count - 1;
@@ -7402,7 +7223,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ClearHUDMessagesEvent >* BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -7410,10 +7230,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ClearHUDMessagesEvent >::Proces
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent) {
-        BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_ClearHUDMessagesEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<ClearHUDMessagesEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ClearHUDMessagesEvent_ProcessEvent
@@ -7464,7 +7281,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CanDisplayNextHUDMessage > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDMessage;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -7472,10 +7288,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<CanDisplay
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDMessage) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDMessage->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CanDisplayNextHUDMessage = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<CanDisplayNextHUDMessage> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_CanDisplayNextHUDMessage
@@ -7526,7 +7339,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDMessageDisplayDataEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDMessageDisplayDataEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -7534,10 +7346,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDMessage
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDMessageDisplayDataEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDMessageDisplayDataEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDMessageDisplayDataEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDMessageDisplayDataEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDMessageDisplayDataEvent
@@ -7588,7 +7397,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDQuestVaultBoySwfName > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDQuestVaultBoySwfName;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -7596,10 +7404,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDQuestVa
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDQuestVaultBoySwfName) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDQuestVaultBoySwfName->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDQuestVaultBoySwfName = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HUDQuestVaultBoySwfName> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HUDQuestVaultBoySwfName
@@ -7650,7 +7455,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<HasHUDMessagesEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HasHUDMessagesEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -7658,10 +7462,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<HasHUDMess
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HasHUDMessagesEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HasHUDMessagesEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HasHUDMessagesEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<HasHUDMessagesEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_HasHUDMessagesEvent
@@ -7712,7 +7513,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -7720,10 +7520,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingFea
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingFeaturedItemVaultBoyEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<ShowingFeaturedItemVaultBoyEvent> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_ShowingFeaturedItemVaultBoyEvent
@@ -7772,7 +7569,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<CanDisplayNextHUDMessage >* BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDMessage;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -7780,10 +7576,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<CanDisplayNextHUDMessage >::Pro
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDMessage) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDMessage->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_CanDisplayNextHUDMessage = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<CanDisplayNextHUDMessage>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_CanDisplayNextHUDMessage_ProcessEvent
@@ -7832,7 +7625,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<HUDMessageDisplayDataEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_HUDMessageDisplayDataEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -7840,10 +7632,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDMessageDisplayDataEvent >::P
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDMessageDisplayDataEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_HUDMessageDisplayDataEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_HUDMessageDisplayDataEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<HUDMessageDisplayDataEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDMessageDisplayDataEvent_ProcessEvent
@@ -7892,7 +7681,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<HUDQuestVaultBoySwfName >* BSTSingletonSDMBase_pinstanceS_EventSource_HUDQuestVaultBoySwfName;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -7900,10 +7688,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDQuestVaultBoySwfName >::Proc
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDQuestVaultBoySwfName) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_HUDQuestVaultBoySwfName->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_HUDQuestVaultBoySwfName = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<HUDQuestVaultBoySwfName>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDQuestVaultBoySwfName_ProcessEvent
@@ -7949,7 +7734,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<HasHUDMessagesEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -7957,10 +7741,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HasHUDMessagesEvent >::ProcessE
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_HasHUDMessagesEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<HasHUDMessagesEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HasHUDMessagesEvent_ProcessEvent
@@ -8009,7 +7790,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ShowingFeaturedItemVaultBoyEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingFeaturedItemVaultBoyEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -8017,10 +7797,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ShowingFeaturedItemVaultBoyEven
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingFeaturedItemVaultBoyEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingFeaturedItemVaultBoyEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingFeaturedItemVaultBoyEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<ShowingFeaturedItemVaultBoyEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ShowingFeaturedItemVaultBoyEvent_ProcessEvent

@@ -1588,14 +1588,14 @@ void Scaleform_GFx_InteractiveObject_MoveNameHandle(Scaleform_GFx_InteractiveObj
     void* value9 = poldChar->pNameHandle;
     if (poldChar->pNameHandle != 0)
     {
-        CharacterHandle* value6 = poldChar->pNameHandle;
+        CharacterHandle* poldCharOldNameHandle = poldChar->pNameHandle;
         --poldChar->pNameHandle->RefCount;
-        if (value6->RefCount <= 0)
+        if (poldCharOldNameHandle->RefCount <= 0)
         {
-            Scaleform_GFx_CharacterHandle_dtor(value6);
-            Scaleform_Memory_pGlobalHeap->Free(value6);
+            Scaleform_GFx_CharacterHandle_dtor(poldCharOldNameHandle);
+            Scaleform_Memory_pGlobalHeap->Free(poldCharOldNameHandle);
         }
-        value9 = value6;
+        value9 = poldCharOldNameHandle;
     }
     poldChar->pNameHandle = 0;
     if (apArg1->pNameHandle != 0)
@@ -1621,12 +1621,12 @@ extern void Scaleform_GFx_InteractiveObject_RemoveFromPlayList(void);
 
 void Scaleform_GFx_InteractiveObject_OnEventUnload(int64_t self)
 {
-  *(uint16_t *)(self + 0x6a) |= 0x1000;
-  int64_t value1 = *(int64_t *)(*(int64_t *)(self + 0x20) + 0x10);
+  reinterpret_cast<Scaleform::GFx::InteractiveObject  *>(self)->Flags |= 0x1000;
+  int64_t movieImpl = *(int64_t *)(reinterpret_cast<int64_t&>(reinterpret_cast<Scaleform::GFx::InteractiveObject*>(self)->pASRoot) + 0x10);
   Scaleform_GFx_InteractiveObject_RemoveFromPlayList();
-  Scaleform_GFx_MovieImpl_StopDragCharacter((uint64_t)(value1), (uint64_t)(self));
-  if (value1 != 0) {
-    Scaleform_GFx_MovieImpl_ResetFocusForChar((uint64_t)(value1), (uint64_t)(self));
+  Scaleform_GFx_MovieImpl_StopDragCharacter((uint64_t)(movieImpl), (uint64_t)(self));
+  if (movieImpl != 0) {
+    Scaleform_GFx_MovieImpl_ResetFocusForChar((uint64_t)(movieImpl), (uint64_t)(self));
   }
   Scaleform_GFx_DisplayObject_OnEventUnload((uint64_t)(self));
 }

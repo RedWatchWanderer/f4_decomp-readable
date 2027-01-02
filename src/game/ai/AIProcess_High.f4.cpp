@@ -12,6 +12,7 @@
 #include "BSReadWriteLock.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <intrin.h>
 #include "BSSimpleList.h"
@@ -119,25 +120,6 @@
 
 // @f4 0x140e34e60  game/ai/AIProcess_High.cpp:11206
 namespace ns_AIProcess_MoveToMiddleHigh {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t, unsigned int, bool);
-    void Deallocate(void*, bool);
-};
-
 struct MiddleLowProcessData {
     MiddleLowProcessData() : iHourPackageEvaluated(0) {}
 
@@ -179,19 +161,18 @@ void AIProcess::MoveToMiddleHigh()
     ucProcessLevel = kMiddleHigh;
     if (!pMiddleHigh) {
         if (!pMiddleLow) {
-            void* storage = MemoryManager::GetSingleton().Allocate(sizeof(MiddleLowProcessData), 0, false);
+            void* storage = operator new(sizeof(MiddleLowProcessData));
             pMiddleLow = storage ? ::new (storage) MiddleLowProcessData() : nullptr;
         }
-        void* storage = MemoryManager::GetSingleton().Allocate(sizeof(MiddleHighProcessData), 0, false);
+        void* storage = operator new(sizeof(MiddleHighProcessData));
         pMiddleHigh = storage ? ::new (storage) MiddleHighProcessData : nullptr;
         if (!pCachedValues) {
-            void* cacheStorage = MemoryManager::GetSingleton().Allocate(sizeof(CachedValues), 0, false);
+            void* cacheStorage = operator new(sizeof(CachedValues));
             pCachedValues = cacheStorage ? ::new (cacheStorage) CachedValues : nullptr;
         }
     } else if (pHigh) {
         HighProcessData* oldHigh = pHigh;
-        oldHigh->~HighProcessData();
-        MemoryManager::GetSingleton().Deallocate(oldHigh, false);
+        delete oldHigh;
         pHigh = nullptr;
     }
 }
@@ -403,6 +384,10 @@ bool AIProcess::FindSpecialIdletoPlay(Actor& arActor, DEFAULT_OBJECT aeDefaultAc
 }   // namespace ns_AIProcess_FindSpecialIdletoPlay
 
 // @f4 0x140e358c0  game/ai/AIProcess_High.cpp:2001
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 namespace ns_AIProcess_StopCurrentIdle {
 class TESPackage;
 class MiddleLowProcessData;
@@ -450,11 +435,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -704,6 +688,9 @@ public:
     };
 
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
 protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apRef, BGSAction* apAction, TESObjectREFR* apTargetRef, Data akData);
@@ -742,6 +729,7 @@ public:
     {
     }
     virtual ~BGSActionData() {}
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt() = 0;
 };
 
@@ -752,6 +740,10 @@ public:
         : BGSActionData(aePriority, apRef, apAction, apTargetRef)
     {
     }
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 };
 
@@ -973,15 +965,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -1129,8 +1119,7 @@ public:
   virtual void DeleteThis() throw();
   volatile long refCount;
   void release() throw() {
-    unsigned count = _InterlockedDecrement(&refCount);
-    if (!(count & 0x3ff))
+    if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0)
       DeleteThis();
   }
 };
@@ -1192,14 +1181,14 @@ public:
       ptr->release();
   }
   void Set(T *value) {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      ptr = value;
-      if (old)
-        old->release();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          ptr = value;
+          if (old)
+              old->release();
+      }
   }
   NiPointer &operator=(const NiPointer &rhs) {
     if (ptr != rhs.ptr) {
@@ -1224,42 +1213,48 @@ template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
-                  NiPointer<T> &spSmartPointerOut) throw() {
-    unsigned value = aHandle.value;
-    if (!value) {
-      spSmartPointerOut.Set(0);
-    } else {
-      unsigned index = value & 0x1fffff;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      spSmartPointerOut.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) ||
-          ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) !=
-              index) {
-        aHandle.value = 0;
-        spSmartPointerOut.Set(0);
+                    NiPointer<T> &spSmartPointerOut) throw()
+  {
+      const unsigned int bits = aHandle.value;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          spSmartPointerOut.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.ptr->refCount) >> 11) != index)
+          {
+              aHandle.value = 0;
+              spSmartPointerOut.Set(0);
+          }
       }
-    }
-    return spSmartPointerOut.ptr != 0;
+      else
+      {
+          spSmartPointerOut.Set(0);
+      }
+      return spSmartPointerOut.ptr != 0;
   }
   static bool GetSmartPointer(
-      const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
-      NiPointer<T> &spSmartPointerOut) throw() {
-    unsigned value = aHandle.value;
-    if (!value) {
-      spSmartPointerOut.Set(0);
-    } else {
-      unsigned index = value & 0x1fffff;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      spSmartPointerOut.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) ||
-          ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.ptr->refCount) >> 11) !=
-              index) {
-        spSmartPointerOut.Set(0);
+        const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
+        NiPointer<T> &spSmartPointerOut) throw()
+  {
+      const unsigned int bits = aHandle.value;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          spSmartPointerOut.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.ptr->refCount) >> 11) != index)
+          {
+              spSmartPointerOut.Set(0);
+          }
       }
-    }
-    return spSmartPointerOut.ptr != 0;
+      else
+      {
+          spSmartPointerOut.Set(0);
+      }
+      return spSmartPointerOut.ptr != 0;
   }
 };
 
@@ -1519,18 +1514,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-            {
-                apObject->IncRefCount();
-            }
+        if (m_pObject != apObject) {
             T* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
             m_pObject = apObject;
             if (pOld)
-            {
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -1567,27 +1557,23 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer)
     {
-        uint32_t uiHandle = arHandle.uiHandle;
-        if (uiHandle != 0)
+        const unsigned int bits = arHandle.uiHandle;
+        if (bits)
         {
-            uint32_t uiIndex = uiHandle & 0x1FFFFF;
-            uint32_t uiAge = uiHandle & 0x3E00000;
-            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-            BSHandleRefObject* pObj = rEntry.pObject;
-            arSmartPointer = pObj ? static_cast<T*>(pObj) : 0;
-            uint32_t uiEntryFlags = rEntry.uiFlags;
-            if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge)
+            const unsigned int index = bits & 0x1fffff;
+            const unsigned int age = bits & 0x3e00000;
+            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+            arSmartPointer = static_cast<T*>(rEntry.pObject);
+            if (!(rEntry.uiFlags & 0x4000000) || (rEntry.uiFlags & 0x3e00000) != age || (static_cast<unsigned int>(arSmartPointer.m_pObject->iRefCount) >> 11) != index)
             {
-                if ((static_cast<uint32_t>(arSmartPointer.m_pObject->iRefCount) >> 11) == uiIndex)
-                {
-                    return arSmartPointer != 0;
-                }
+                arHandle.uiHandle = 0;
+                arSmartPointer = 0;
             }
-            arHandle.uiHandle = 0;
-            arSmartPointer = 0;
-            return arSmartPointer != 0;
         }
-        arSmartPointer = 0;
+        else
+        {
+            arSmartPointer = 0;
+        }
         return arSmartPointer != 0;
     }
 };
@@ -2629,11 +2615,6 @@ struct MemoryContextScope {
     ~MemoryContextScope() throw() { etMemContextS = previous; }
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *) throw();
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool) throw();
-
 enum DIALOGUE_TYPE {};
 enum DIALOGUE_SUBTYPE {};
 
@@ -2662,11 +2643,6 @@ struct QueuedDialogue {
     TESTopicInfo *pInfo;
     TESObjectREFR *pTarget;
     QueuedDialogue() throw() : eType(DIALOGUE_TYPE(0)), eSubtype(DIALOGUE_SUBTYPE(0)), pTopic(0), pInfo(0), pTarget(0) {}
-    static void *operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-    }
 };
 
 struct HighProcessData {
@@ -4710,14 +4686,14 @@ public:
       _InterlockedIncrement(&ptr->refCount);
   }
   void Set(T *p) {
-    T *old = ptr;
-    if (old != p) {
-      if (p)
-        _InterlockedIncrement(&p->refCount);
-      ptr = p;
-      if (old)
-        old->Release();
-    }
+      if (ptr != p) {
+          T *old = ptr;
+          if (p)
+              _InterlockedIncrement(&p->refCount);
+          ptr = p;
+          if (old)
+              old->Release();
+      }
   }
   NiPointer(const NiPointer &o) : ptr(o.ptr) {
     if (ptr)
@@ -4952,15 +4928,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -5757,10 +5731,6 @@ bool AIProcess::AimAtTarget(Actor* apActor, TESObjectREFR* apTarget, bool abHigh
 // @f4 0x140e48700  game/ai/AIProcess_High.cpp:10632
 namespace ns_AIProcess_PlayTorchUnequip {
 
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
-
 class BGSAction;
 class TESBoundObject;
 class Actor;
@@ -5785,9 +5755,7 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject {
 public:
     TESObjectREFR() throw();
     static void* operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->Allocate(size, 16, true);
+        return MemoryManager::Instance().Allocate(size, 16, true);
     }
     ObjectRefHandle GetHandle() throw();
     void SetObjectReference(TESBoundObject* apObject) {
@@ -6080,37 +6048,48 @@ struct BSHandleEntry {
 extern BSHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
-    const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut) {
-  unsigned uiHandle = aHandle.hHandle.uiHandle;
-  if (uiHandle) {
-    unsigned uiIndex = uiHandle & 0x1fffff;
-    unsigned uiAge = uiHandle & 0x3e00000;
-    BSHandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-    spSmartPointerOut = rEntry.pPointer ? static_cast<T *>(rEntry.pPointer) : 0;
-    unsigned uiEntryData = rEntry.uiEntryData;
-    if (!((uiEntryData >> 26) & 1) || (uiEntryData & 0x3e00000) != uiAge ||
-        ((unsigned)spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != uiIndex)
-      spSmartPointerOut = 0;
-  } else
-    spSmartPointerOut = 0;
-  return spSmartPointerOut.m_pObject != 0;
+    const BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut)
+{
+    const unsigned int bits = aHandle.hHandle.uiHandle;
+    if (bits)
+    {
+        const unsigned int index = bits & 0x1fffff;
+        const unsigned int age = bits & 0x3e00000;
+        BSHandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+        spSmartPointerOut = static_cast<T*>(rEntry.pPointer);
+        if (!(rEntry.uiEntryData & 0x4000000) || (rEntry.uiEntryData & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != index)
+        {
+            spSmartPointerOut = 0;
+        }
+    }
+    else
+    {
+        spSmartPointerOut = 0;
+    }
+    return spSmartPointerOut.m_pObject != 0;
 }
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
-    BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut) {
-  unsigned uiHandle = aHandle.hHandle.uiHandle;
-  if (uiHandle) {
-    unsigned uiIndex = uiHandle & 0x1fffff;
-    unsigned uiAge = uiHandle & 0x3e00000;
-    BSHandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-    spSmartPointerOut = rEntry.pPointer ? static_cast<T *>(rEntry.pPointer) : 0;
-    unsigned uiEntryData = rEntry.uiEntryData;
-    if (!((uiEntryData >> 26) & 1) || (uiEntryData & 0x3e00000) != uiAge ||
-        ((unsigned)spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != uiIndex)
-      spSmartPointerOut = 0;
-  } else
-    spSmartPointerOut = 0;
-  return spSmartPointerOut.m_pObject != 0;
+    BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle, NiPointer<T> &spSmartPointerOut)
+{
+    const unsigned int bits = aHandle.hHandle.uiHandle;
+    if (bits)
+    {
+        const unsigned int index = bits & 0x1fffff;
+        const unsigned int age = bits & 0x3e00000;
+        BSHandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+        spSmartPointerOut = static_cast<T*>(rEntry.pPointer);
+        if (!(rEntry.uiEntryData & 0x4000000) || (rEntry.uiEntryData & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != index)
+        {
+            aHandle.hHandle.uiHandle = 0;
+            spSmartPointerOut = 0;
+        }
+    }
+    else
+    {
+        spSmartPointerOut = 0;
+    }
+    return spSmartPointerOut.m_pObject != 0;
 }
 template <class T, class Handle> inline NiPointer<T> BSPointerHandle<T, Handle>::get() const {
   NiPointer<T> spResult;
@@ -6281,7 +6260,7 @@ void AIProcess::EvaluateOrderAcquireList_High(EvaluateForAcquire_Results &arResu
       }
       if (badd) {
         TESObjectREFR_SetTargeted(spref, true);
-        void *pMem = MemoryManager::Instance().Allocate(sizeof(ObjectstoAcquire), 0, false);
+        void *pMem = operator new(sizeof(ObjectstoAcquire));
         if (pMem) {
           ObjectstoAcquire *pNew = new (pMem) ObjectstoAcquire(robject);
           BSSimpleList<ObjectstoAcquire *> *pNode = &ObjectList;
@@ -6289,7 +6268,7 @@ void AIProcess::EvaluateOrderAcquireList_High(EvaluateForAcquire_Results &arResu
             pNode = pNode->m_pkNext;
           if (pNode->m_item) {
             typedef BSSimpleList<ObjectstoAcquire *> Node;
-            void *pNodeMem = MemoryManager::Instance().Allocate(sizeof(Node), 0, false);
+            void *pNodeMem = operator new(sizeof(Node));
             Node value = {pNew, 0};
             pNode->m_pkNext = pNodeMem ? new (pNodeMem) Node(value) : 0;
           } else {
@@ -6330,15 +6309,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }
@@ -6701,15 +6680,13 @@ public:
     }
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -6986,8 +6963,6 @@ extern const float real_7f7fffff;
 extern float fFlightLandingSearchRadiusBaseDefault_uValue_str;
 extern unsigned short iFlightLandingSearchMaxAttempts_uValue_str;
 extern void* pXMarker;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 extern TESPackage* AIProcess_GetPackageThatIsRunning_2(AIProcess* self);
 extern bool Actor_GetCurrentPathingRequest(const Actor* self, void* aspRet);
@@ -7002,8 +6977,6 @@ extern void Actor_BuildRequest_TESObjectCELL(Actor* self, const BSTSmartPointer<
 extern bool Actor_SetPathfindingGoal_BSTSmartPointer(Actor* self, const BSTSmartPointer<BSPathingRequest>& aspPathingRequest);
 extern void AIProcess_SetActorsAnimation(AIProcess* self, Actor* apActor, int emovemode, bool abCheckAlwaysRun);
 extern void BGSAIWorldLocationFactory_DestroySafe(const IAIWorldLocation* apLoc);
-extern void MemoryManager_UpdateInitState(MemoryManager* apInstanceBuffer, unsigned int* apuiInitFence);
-extern void* MemoryManager_Allocate(MemoryManager* self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
 extern TESWorldSpace* TESPackage_GetLocationWorld(TESPackage* self, Actor* apActor);
 extern TESObjectCELL* TESPackage_GetLocationCell(TESPackage* self, Actor* apActor);
 extern bool TES_GetLandHeight(TES* self, const NiPoint3& acoord, float& afHeight);
@@ -7023,13 +6996,6 @@ class BSPointerHandleSmartPointer : public NiPointer<TESObjectREFR> {
 public:
     BSPointerHandleSmartPointer(const ObjectRefHandle& aHandle) { Interface::GetSmartPointer(aHandle, *this); }
 };
-
-static inline void* MemoryManagerAllocate(unsigned __int64 aSize)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, aSize, 0, false);
-}
 
 // src: PC_PDB_2019 (AIProcess)
 class AIProcess {
@@ -7084,7 +7050,7 @@ void AIProcess::ProcessLand_High(Actor* apActor)
             BGSAIWorldLocationFactory_DestroySafe(pLoc);
         }
         if (!bLanding || pPackage->TestFlag(11)) {
-            void* pMemory = MemoryManagerAllocate(sizeof(PathingRequestFlyLand));
+            void* pMemory = operator new(sizeof(PathingRequestFlyLand));
             BSTSmartPointer<PathingRequestFlyLand> spRequest(pMemory ? new (pMemory) PathingRequestFlyLand() : 0);
             spRequest->hActor = apActor->GetHandle();
             if (pPackage->TestFlag(11)) {
@@ -7313,14 +7279,14 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 // member in every file that uses it, so it is carried here too: the caller's code depends on its body being known.
 bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const ObjectRefHandle& arHandle, NiPointer<TESObjectREFR>& arspObject)
 {
-    uint32_t uiBits = arHandle.iBits;
-    if (uiBits)
+    const unsigned int bits = arHandle.iBits;
+    if (bits)
     {
-        uint32_t uiIndex = uiBits & 0x1fffff;
-        const HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
+        const unsigned int index = bits & 0x1fffff;
+        const unsigned int age = bits & 0x3e00000;
+        const HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
         arspObject = static_cast<TESObjectREFR*>(rEntry.pObject);
-        if (!((rEntry.uiBits >> 26) & 1) || (rEntry.uiBits & 0x3e00000) != (uiBits & 0x3e00000) ||
-            (arspObject->m_uiRefCount >> 11) != uiIndex)
+        if (!(rEntry.uiBits & 0x4000000) || (rEntry.uiBits & 0x3e00000) != age || (static_cast<unsigned int>(arspObject->m_uiRefCount) >> 11) != index)
         {
             arspObject = 0;
         }
@@ -7698,14 +7664,14 @@ public:
       m_pObject->DecRefCount();
   }
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      m_pObject = value;
-      if (old)
-        old->DecRefCount();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              value->IncRefCount();
+          m_pObject = value;
+          if (old)
+              old->DecRefCount();
+      }
   }
 };
 
@@ -7723,23 +7689,26 @@ public:
   // Resolves a handle; a stale handle is cleared.
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
-                  NiPointer<T> &spSmartPointerOut) throw() {
-    unsigned value = aHandle.handle;
-    if (!value) {
-      spSmartPointerOut.Set(0);
-    } else {
-      unsigned index = value & 0x1fffff;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      spSmartPointerOut.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) ||
-          ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (static_cast<unsigned>(spSmartPointerOut.m_pObject->refCount) >> 11) !=
-              index) {
-        aHandle.handle = 0;
-        spSmartPointerOut.Set(0);
+                    NiPointer<T> &spSmartPointerOut) throw()
+  {
+      const unsigned int bits = aHandle.handle;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          spSmartPointerOut.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->refCount) >> 11) != index)
+          {
+              aHandle.handle = 0;
+              spSmartPointerOut.Set(0);
+          }
       }
-    }
-    return spSmartPointerOut.m_pObject != 0;
+      else
+      {
+          spSmartPointerOut.Set(0);
+      }
+      return spSmartPointerOut.m_pObject != 0;
   }
 };
 
@@ -7978,14 +7947,14 @@ bool AIProcess::ProcessWanderOneHour_High(Actor* apActor)
     if (pPack->ePROCEDURE_TYPE != PACKAGE_PROCEDURE_EXPLORE_WANDER)
         AddToProcedureIndexRunning(apActor, -1);
     NiPoint3 pointP = pPack->GetLocationCoord(apActor);
-    TESObjectCELL* cell = apActor->pParentCell;
-    if (!cell) {
+    TESObjectCELL* pCell = apActor->pParentCell;
+    if (!pCell) {
         TESDataHandler* handler = BSTSingletonSDMBase_pinstanceS_TESDataHandler;
         TESWorldSpace* world = apActor->GetWorldspace();
-        cell = handler->GetCellFromWorldCoord(pointP.x, pointP.y, world, false);
+        pCell = handler->GetCellFromWorldCoord(pointP.x, pointP.y, world, false);
     }
     BSPathfindingTemporary<PathingRequestClosePoint> closePointRequest;
-    closePointRequest.Start.SetLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pointP, cell));
+    closePointRequest.Start.SetLocation(BSTSingletonSDMBase_pinstanceS_Pathing->MakePathingLocation(pointP, pCell));
     closePointRequest.fMinDistance = 32.0f;
     closePointRequest.fMaxDistance = static_cast<float>(pPack->GetLocationRadius(apActor));
     BSTSingletonSDMBase_pinstanceS_Pathing->FindClosePoint(&closePointRequest, &pointP);
@@ -8251,7 +8220,7 @@ void AIProcess::ProcessSleep_High(Actor* apActor)
                                 pPrev->m_pkNext = pNode->m_pkNext;
                                 pNode->m_pkNext = 0;
                                 pNode->m_item = 0;
-                                MemoryManager::Instance().Deallocate(pNode, false);
+                                operator delete(pNode);
                             }
                         }
                     }
@@ -8278,7 +8247,7 @@ void AIProcess::ProcessSleep_High(Actor* apActor)
             BSSimpleList<TESObjectREFR*>* pNode = rList.m_pkNext;
             if (pNode) {
                 BSSimpleList_TESObjectREFR_RemoveAll(pNode, 0, 0);
-                MemoryManager::Instance().Deallocate(pNode, false);
+                operator delete(pNode);
             }
             rList.m_pkNext = pNext;
         }
@@ -8376,15 +8345,15 @@ public:
       m_pObject->DecHandleRef();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecHandleRef();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecHandleRef();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }
@@ -8548,15 +8517,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }
@@ -8638,13 +8607,13 @@ public:
 
 struct MiddleHighProcessData {
   char pad000[0x3a4];
-  ObjectRefHandle hOccupiedFurniture;
   ObjectRefHandle hCurrentFurniture;
+  ObjectRefHandle hOccupiedFurniture;
   char pad3ac[0x46c - 0x3ac];
-  int iIdleMarker;
+  int iReservationSlot;
   char pad470[0x478 - 0x470];
-  unsigned int uiOccupiedFurnitureMarker;
-  unsigned int uiCurrentFurnitureMarker;
+  unsigned int iCurrentFurnitureMarkerId;
+  unsigned int iOccupiedFurnitureMarkerId;
 };
 
 template <class T> class BSPointerHandleSmartPointer : public NiPointer<T> {
@@ -8662,18 +8631,18 @@ void ClearReservation(AIProcess &arProcess, MiddleHighProcessData &arData);
 void MiddleHighUtil::ClearReservation(AIProcess &arProcess, MiddleHighProcessData &arData) {
   if (!BSTSingletonSDMBase_pinstanceS_TESDataHandler->bClearingData) {
     BSPointerHandleSmartPointer<TESObjectREFR> sptarget(arProcess.GetTarget());
-    if (sptarget && arData.iIdleMarker >= 0) {
-      sptarget->SetMarkerReserved(arData.iIdleMarker, 0, false, true);
-      arData.iIdleMarker = -1;
+    if (sptarget && arData.iReservationSlot >= 0) {
+      sptarget->SetMarkerReserved(arData.iReservationSlot, 0, false, true);
+      arData.iReservationSlot = -1;
     }
     NiPointer<TESObjectREFR> spcurrentFurniture;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arData.hOccupiedFurniture, spcurrentFurniture);
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arData.hCurrentFurniture, spcurrentFurniture);
     if (spcurrentFurniture && !pSaveLoadGame->TestFlag(1))
-      spcurrentFurniture->SetMarkerReserved(arData.uiOccupiedFurnitureMarker, 0, false, false);
+      spcurrentFurniture->SetMarkerReserved(arData.iCurrentFurnitureMarkerId, 0, false, false);
     NiPointer<TESObjectREFR> spoccupiedFurniture;
-    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arData.hCurrentFurniture, spoccupiedFurniture);
+    BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(arData.hOccupiedFurniture, spoccupiedFurniture);
     if (spoccupiedFurniture && !pSaveLoadGame->TestFlag(1))
-      spoccupiedFurniture->SetMarkerReserved(arData.uiCurrentFurnitureMarker, 0, false, true);
+      spoccupiedFurniture->SetMarkerReserved(arData.iOccupiedFurnitureMarkerId, 0, false, true);
   }
 }
 }   // namespace ns_MiddleHighUtil_ClearReservation
@@ -8751,9 +8720,8 @@ public:
     // takes a reference to the new object before it lets go of the old one
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
             m_pObject = apObject;
@@ -8822,7 +8790,7 @@ public:
             unsigned int uiAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             spSmartPointerOut = static_cast<T*>(rEntry.spPointer.m_pObject);
-            if (!rEntry.IsValid(uiAge) || spSmartPointerOut->QHandleEntryIndex() != uiIndex)
+            if (!rEntry.IsValid(uiAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiIndex)
             {
                 aHandle.SetBitwiseNull();
                 spSmartPointerOut = 0;
@@ -9087,14 +9055,14 @@ public:
       _InterlockedIncrement(&ptr->refCount);
   }
   void Set(T *p) {
-    T *old = ptr;
-    if (old != p) {
-      if (p)
-        _InterlockedIncrement(&p->refCount);
-      ptr = p;
-      if (old)
-        old->Release();
-    }
+      if (ptr != p) {
+          T *old = ptr;
+          if (p)
+              _InterlockedIncrement(&p->refCount);
+          ptr = p;
+          if (old)
+              old->Release();
+      }
   }
   NiPointer(const NiPointer &o) : ptr(o.ptr) {
     if (ptr)
@@ -9152,13 +9120,7 @@ struct HighProcessData {
   bool bForceRotate;
 };
 class MiddleLowProcessData;
-class AIProcess {
-public:
-  MiddleLowProcessData* pMiddleLow;
-  MiddleHighProcessData *pMiddleHigh;
-  HighProcessData *pHigh;
-  void ClearAllHeadTrackTargets(Actor *apForActor);
-};
+class AIProcess;
 extern float fAIHeadTrackDialogueStayInOffsetMin_uValue_str;
 extern RefHandle BSUntypedPointerHandle_21_5_hNull;
 extern Actor *TESObjectREFR_pPlayerRefr, *pPlayer;

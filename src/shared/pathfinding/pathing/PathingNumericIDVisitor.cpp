@@ -1,6 +1,6 @@
 // Functions of shared/pathfinding/pathing/PathingNumericIDVisitor in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <intrin.h>
 #include <string.h>
@@ -88,13 +88,7 @@ void PathingNumericIDVisitor::FixupNumericID(unsigned int& arInOutID)
 }
 
 // @f4 0x14077b4d0
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSPathingNumericIDVisitor_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSPathingNumericIDVisitor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -103,25 +97,14 @@ void* BSPathingNumericIDVisitor_scalar_deleting_dtor(PolymorphicObject* object, 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
 }
 
 // @f4 0x14077b520
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSPathingNumericIDVisitor_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* PathingNumericIDVisitor_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -130,12 +113,7 @@ void* PathingNumericIDVisitor_scalar_deleting_dtor(PolymorphicObject* object, ui
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;

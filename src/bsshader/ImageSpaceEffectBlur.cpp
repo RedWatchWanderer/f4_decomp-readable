@@ -5,7 +5,7 @@
 #include <math.h>
 #include "shared/ImageSpaceEffectParam.h"
 #include "types/ImageSpaceTexture.h"
-#include "types/MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/BSGraphics.h"
 #include "NiPoint3.h"
 
@@ -239,11 +239,6 @@ extern "C" void ImageSpaceEffectFullScreenBlur_dtor(ImageSpaceEffectFullScreenBl
 
 // @f4 0x142898510  bsshader/ImageSpaceEffectBlur.cpp:381
 namespace ns_ImageSpaceEffectFullScreenBlur_Setup {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int* state);
-void* MemoryManager_Allocate(MemoryManager*, size_t size, unsigned alignment, bool aligned);
-
 struct ShaderPass;
 struct ShaderBase {
     char shaderState[0x118];
@@ -298,9 +293,7 @@ void ImageSpaceEffect_SetEffect(ImageSpaceEffectFullScreenBlur*, unsigned index,
 extern const float fDownSample1024[];
 
 static inline ShaderPass* NewShaderPass() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x90, 0, false);
+    void* storage = operator new(0x90);
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
 
@@ -578,10 +571,6 @@ void ImageSpaceEffectFullScreenBlur::CheckCamera(NiCamera* apCam)
 }   // namespace ns_ImageSpaceEffectFullScreenBlur_CheckCamera
 
 // @f4 0x1428994e0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void ImageSpaceEffectBlur_dtor(void*, int);
 
 void* ImageSpaceEffectBlur_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -589,20 +578,12 @@ void* ImageSpaceEffectBlur_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectBlur_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 
 // @f4 0x142899540
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void ImageSpaceEffectFullScreenBlur_dtor(void*, int);
 
 void* ImageSpaceEffectFullScreenBlur_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -610,11 +591,7 @@ void* ImageSpaceEffectFullScreenBlur_scalar_deleting_dtor(void* apArg1, int apAr
     ImageSpaceEffectFullScreenBlur_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -1,6 +1,7 @@
 // Functions of game/interface/menus/LooksMenu in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSFixedString.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140b42800  game/interface/menus/LooksMenu.cpp:2500
 extern BSFixedString BodyCameraRotationSC;     // BodyCameraRotationSC
@@ -43,10 +44,7 @@ void LooksMenu::MoveAroundBody(float aDelta)
     float frotation;
     player->animGraphHolder.GetGraphVariableImpl(BodyCameraRotationSC, frotation);
     frotation += aDelta;
-    if (frotation > 1.0f)
-        frotation = 1.0f;
-    else if (frotation < 0.0f)
-        frotation = 0.0f;
+    BSClamp(frotation, 0.0f, 1.0f);
     player->animGraphHolder.SetGraphVariable(BodyCameraRotationSC, frotation);
 }
 

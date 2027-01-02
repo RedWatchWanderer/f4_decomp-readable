@@ -42,6 +42,8 @@
 #include "layout/BSTBTreePolicy_void.h"
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14283b5a0  bsshader/BSMeshCombiner.cpp:142
 namespace ns_BSMeshCombiner_AddLODTriShape {
@@ -55,16 +57,16 @@ void BSMeshCombiner_AddTriShape(void* a, BSMeshLODTriShape* ctx, uint8_t flag, u
 void BSMeshCombiner_AddLODTriShape(BSMeshCombiner* a, BSMeshLODTriShape* apShape, bool abPreserveMarkers, BSLeafAnimNode* apRootLeafAnim)
 {
     int addindex = -1;
-    uint16_t total = 0;
+    uint16_t uioffset = 0;
     uint32_t l = 0;
     while (l < 3) {
         uint32_t uicount = apShape->uiNumPrimitivesA[l];
         if (uicount != 0) {
-            BSMeshCombiner_AddTriShape(a, apShape, abPreserveMarkers, total, (int)uicount, l, apRootLeafAnim, &addindex);
+            BSMeshCombiner_AddTriShape(a, apShape, abPreserveMarkers, uioffset, (int)uicount, l, apRootLeafAnim, &addindex);
         }
         uint16_t c = (uint16_t)uicount;
         c = (uint16_t)(c + c * 2);
-        total = (uint16_t)(total + c);
+        uioffset = (uint16_t)(uioffset + c);
         ++l;
     }
 }
@@ -546,12 +548,12 @@ void BSTBTreePolicy::BSTBTreePolicy_ClearNode_MeshOffsetsEntry(Node*& appNode, v
     if (pnode != nullptr) {
         uint32_t uientry = pnode->uiUsedEntries;
         if (uientry != 0) {
-            Node** p = pnode->children;
+            Node** ppcurr = pnode->children;
             do {
-                BSTBTreePolicy_ClearNode_MeshOffsetsEntry(*p, arFunctor, abFreeMemory);
-                ++p;
+                BSTBTreePolicy_ClearNode_MeshOffsetsEntry(*ppcurr, arFunctor, abFreeMemory);
+                ++ppcurr;
             } while (--uientry != 0);
-            BSTBTreePolicy_ClearNode_MeshOffsetsEntry(*p, arFunctor, abFreeMemory);
+            BSTBTreePolicy_ClearNode_MeshOffsetsEntry(*ppcurr, arFunctor, abFreeMemory);
         }
         if (abFreeMemory) {
             BSTObjectArenaScrapAlloc_Deallocate(this, pnode);
@@ -1070,23 +1072,23 @@ int BSMeshCombiner_lambda_54fc6ccb_operator_call(TraversalVisitor* visitor, Trav
 int BSVisit_TraverseScenegraphAVObjects_lambda_54fc6ccb(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BSMeshCombiner_lambda_54fc6ccb_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BSMeshCombiner_lambda_54fc6ccb_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_54fc6ccb(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_54fc6ccb(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_54fc6ccb
 
@@ -1387,7 +1389,7 @@ void* BSMeshCombinerUtility_TryScrapAlloc(uint32_t id);
 void** BSMeshCombinerUtility_AutoBuffer_ctor(AutoBuffer* result, uint32_t aSize)
 {
     result->pBuffer = BSMeshCombinerUtility_TryScrapAlloc(aSize);
-    return reinterpret_cast<void**>(result);
+    return &result->pBuffer;
 }
 }   // namespace ns_BSMeshCombinerUtility_AutoBuffer_ctor
 
@@ -1624,11 +1626,6 @@ namespace BSGraphics { class TriShape; }
 template BSTDefaultScatterTable<BSGraphics::TriShape*, unsigned int>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x142840780
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSStaticTriShapeDB(OwnedObject* object, uint32_t flags)
 {
@@ -1636,9 +1633,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSStaticTriShapeDB(OwnedObject* 
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1647,18 +1642,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSStaticTriShapeDB(OwnedObject* 
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TriShape {
 struct BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TriShape(BSTScatterTableEntry_BSGraphics_TriShape_ptr_unsigned_int* self, uint32_t flags) {
@@ -1672,10 +1657,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TriShape(BSTScatterTableEntry_BS
 
 // @f4 0x142840820
 namespace ns_BSPackedCombinedGeomDataExtra_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPackedCombinedGeomDataExtra_dtor(void*, int);
 
 void* BSPackedCombinedGeomDataExtra_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1683,11 +1664,7 @@ void* BSPackedCombinedGeomDataExtra_scalar_deleting_dtor(void* apArg1, int apArg
     BSPackedCombinedGeomDataExtra_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1695,20 +1672,11 @@ void* BSPackedCombinedGeomDataExtra_scalar_deleting_dtor(void* apArg1, int apArg
 
 // @f4 0x142840880
 namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_BSTriShape {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScrapSet_Entry_scalar_deleting_dtor_BSTriShape(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1716,20 +1684,11 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_BSTriShape(void* apArg1, unsigned c
 
 // @f4 0x1428408d0
 namespace ns_MeshOffsetsEntry_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* MeshOffsetsEntry_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1846,24 +1805,23 @@ unsigned int BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_Add(Object
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->p0 = aValue->spShape;
-	BSTriShape* v3 = aValue->spShape;
-	if (v3)
+	ploc->p0 = aValue->spShape;
+	BSTriShape* shape = aValue->spShape;
+	if (shape)
 	{
-	_InterlockedIncrement(&v3->m_uiRefCount);
+	_InterlockedIncrement(&shape->m_uiRefCount);
 	}
-	v2->p0 = v3;
-	v2->u8 = aValue->uiOffset;
-	v2->uc = aValue->uiPrimCount;
+	ploc->p0 = shape;
+	ploc->u8 = aValue->uiOffset;
+	ploc->uc = aValue->uiPrimCount;
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_BSMeshCombiner_ShapeEntry_BSTArrayHeapAllocator_Add
 

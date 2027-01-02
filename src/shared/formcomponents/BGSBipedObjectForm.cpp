@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "BSTArray.h"
 #include "shared/ManagedObject.h"
@@ -119,8 +119,7 @@ void BGSBipedObjectForm_CopyComponent(uint64_t self, uint64_t apCopyFC)
     if (pCopy == 0) {
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(pCopy + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value2;
+    *reinterpret_cast<uint32_t*>(self + 0x8) = *reinterpret_cast<const uint32_t*>(pCopy + 0x8);
 }
 
 // @f4 0x140138a90  shared/formcomponents/BGSBipedObjectForm.cpp:123
@@ -329,10 +328,6 @@ bool BGSBipedObjectForm_lambda_dbe5bc55_helper_func_cdecl(void** aHandle)
 
 // @f4 0x140138da0
 #pragma push_macro("BaseFormComponent_DESTRUCTOR_DECLARED")
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 
 #ifndef BaseFormComponent_DESTRUCTOR_DECLARED
 #define BaseFormComponent_DESTRUCTOR_DECLARED
@@ -346,10 +341,7 @@ BaseFormComponent* BGSBipedObjectForm_scalar_deleting_dtor(BaseFormComponent* ob
 {
     object->BaseFormComponent::~BaseFormComponent();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }

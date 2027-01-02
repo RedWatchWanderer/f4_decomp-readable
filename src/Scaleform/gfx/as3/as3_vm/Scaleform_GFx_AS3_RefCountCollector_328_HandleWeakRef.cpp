@@ -229,9 +229,7 @@ namespace Scaleform
                 mutable unsigned long RefCount;
             };
 
-            class GASRefCountBase : public RefCountBaseGC<328>
-            {
-            };
+            class GASRefCountBase;
 
             // src: PDB 1.10.155 (base, members, NotifyObjectDied, Release)
             class WeakProxy : public NewOverrideBase<328>

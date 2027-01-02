@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include <memory>
@@ -233,31 +234,6 @@ HUDActiveEffectsDisplay::HUDActiveEffectsDisplay(const FlashValue &arFlashObject
 namespace ns_BSGFxDisplayObject_AddChild_BSGFxShaderFXTarget {
 // Creates a shader-effect child for a display object and appends it to the given array of children.
 
-// The engine heap.  src: PC_PDB_2019 (MemoryManager)
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 // An array of T whose block comes from Allocator.
 template <class T, class Allocator>
 class BSTArray
@@ -326,7 +302,7 @@ public:
 template <class Container, class Init>
 BSGFxShaderFXTarget& BSGFxDisplayObject::AddChild(Container& arArray, const Init& arInit)
 {
-    arArray.Emplace(new (MemoryManager::Instance().Allocate(sizeof(BSGFxShaderFXTarget), 0, false)) BSGFxShaderFXTarget(*this, arInit));
+    arArray.Emplace(new BSGFxShaderFXTarget(*this, arInit));
     return *arArray.back();
 }
 

@@ -14,7 +14,7 @@
 #include <Windows.h>
 #include "BSSpinLock.h"
 #include <type_traits>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <float.h>
 #include <intrin.h>
@@ -652,18 +652,10 @@ struct BGSLoadGameSubBuffer
     void DeleteBuffer();
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(unsigned char* manager, int* counter);
-void MemoryManager_Deallocate(unsigned char* manager, void* link, void* context);
-
 void BGSLoadGameSubBuffer::DeleteBuffer()
 {
     void* link = Buffer;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, link, NULL);
+    operator delete[](link);
     Buffer = NULL;
 }
 }   // namespace ns_BGSLoadGameSubBuffer_DeleteBuffer
@@ -671,19 +663,11 @@ void BGSLoadGameSubBuffer::DeleteBuffer()
 // @f4 0x1400d9500  game/savegame/buffers/BGSSaveLoadBuffer.h:44
 namespace ns_BGSSaveLoadBuffer_DeleteBuffer {
 class BGSSaveLoadBuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BGSSaveLoadBuffer_DeleteBuffer(BGSSaveLoadBuffer* apArg1)
 {
     void* lValue = *(void**)apArg1;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, lValue, 0);
+    operator delete[](lValue);
     *(void**)apArg1 = 0;
 }
 }   // namespace ns_BGSSaveLoadBuffer_DeleteBuffer
@@ -1045,11 +1029,6 @@ template BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<ns_BSTScatterTabl
 namespace ns_BGSRefAlias_HasKeyword {
 template <class Entry> struct BSTScatterTableHeapAllocator {};
 template <class Key, class Value> struct BSTScatterTableTraits {};
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const = 0;
-};
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {
     BGSKeyword** pKeywordsA;
     uint32_t uiNumKeywords;
@@ -2453,11 +2432,6 @@ struct NodePool;
 typedef void (*NodeCallback)(BSSimpleList_ExtraFollowerSwimBreadcrumb_ptr* node, void* context);
 
 void BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveAll(BSSimpleList_ExtraFollowerSwimBreadcrumb_ptr* node, int arg1, int arg2);
-void MemoryManager_UpdateInitState(NodePool* pool, int* initState);
-void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
-
-extern NodePool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
@@ -2475,9 +2449,7 @@ void BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveHead(ItemList* list, NodeCal
         else
         {
             BSSimpleList_ExtraFollowerSwimBreadcrumb_RemoveAll(pkNext, 0, 0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
+            operator delete(pkNext);
         }
     }
     else
@@ -2493,17 +2465,6 @@ namespace ns_BSSimpleList_SayOnceTopicInfos_RemoveHead {
 // link move into the head, and that node is handed to the given deleter (with its context) or, without one, destroyed
 // (BSSimpleList_SayOnceTopicInfos_dtor) and its memory returned to the heap. An empty list just clears the head's item. The list and its
 // nodes are private stand-ins in own words; MemoryManager::Deallocate is bound by name.
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 struct BSSimpleList_SayOnceTopicInfos_ptr
 {
@@ -2537,7 +2498,7 @@ void SimpleList::BSSimpleList_SayOnceTopicInfos_RemoveHead(NodeDeleter apDealloc
         else
         {
             BSSimpleList_SayOnceTopicInfos_dtor(pkNext);
-            GetMemoryManager().Deallocate(pkNext, false);
+            operator delete(pkNext);
         }
     }
     else
@@ -2782,11 +2743,6 @@ struct Arg2
 {
 	char pad00[0xc];
 	Memberc_Arg2 kc;
-};
-
-struct NiPoint3
-{
-	char data[0x8];
 };
 
 struct BSPathingSplineKey
@@ -3692,10 +3648,6 @@ void init_SubgraphDataUtils_EmptyIdentifierSC_ExtraDataObjects()
 
 // @f4 0x1429a62f0  shared/extradata/ExtraDataObjects.cpp:6477
 namespace ns_init_BreakableFXManager_LoadedBreakableFXMap {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* heap, int32_t* state);
-
 // Registers the table's teardown routine.  src: traced callee
 extern "C" void atexit_atonexit(void* routine);
 extern "C" char atexit_BreakableFXManager_LoadedBreakableFXMap[];
@@ -3736,11 +3688,8 @@ void init_BreakableFXManager_LoadedBreakableFXMap()
     BreakableFXManager_LoadedBreakableFXMap_uiFree = count;
     BreakableFXManager_LoadedBreakableFXMap_uiLastFree = count;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     Bucket* buckets = static_cast<Bucket*>(
-        reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(count * sizeof(Bucket), 0, false));
+        ourMalloc(count * sizeof(Bucket)));
     BreakableFXManager_LoadedBreakableFXMap_pTable = buckets;
 
     if (buckets != NULL) {

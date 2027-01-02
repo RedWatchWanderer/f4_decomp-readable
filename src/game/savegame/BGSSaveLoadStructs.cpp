@@ -7,6 +7,7 @@
 #include "f4_common.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include <windows.h>
 #include <new>
@@ -152,11 +153,9 @@ extern uint32_t iSaveGameFormTypeCount;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 uint32_t BGSSaveLoadFormInfo_GetFormType(BGSSaveLoadFormInfo* self)
 {
-    uint8_t value1 = self->cData;
-    uint8_t value2 = value1 & 0x3f;
-    uint32_t value3 = iSaveGameFormTypeCount;
-    if (value2 < value3) {
-        uint32_t value4 = *reinterpret_cast<uint32_t*>((cSaveGameFormTypes + value2 * 4));
+    uint8_t csaveGameFormType = self->cData & 0x3f;
+    if (csaveGameFormType < iSaveGameFormTypeCount) {
+        uint32_t value4 = *reinterpret_cast<uint32_t*>((cSaveGameFormTypes + csaveGameFormType * 4));
         return value4;
     }
     return NO_FORM;
@@ -219,23 +218,6 @@ void BGSSaveLoadFormInfo::InitSaveGameFormTypes()
 // @f4 0x140cff640  game/savegame/BGSSaveLoadStructs.cpp:208
 namespace ns_BGSSaveLoadUtilities_CompressBuffer {
 
-class MemoryManager {
-public:
-    ScrapHeap* GetThreadScrapHeap();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* initState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct z_stream_s {
     unsigned char* next_in;
     unsigned int avail_in;
@@ -278,7 +260,7 @@ unsigned int BGSSaveLoadUtilities::CompressBuffer(void* apInputBuffer, unsigned 
             cap = auiOutputBufferSize;
         }
         BGSSaveLoadUtilities_ZLibDeflateAllocator allocator;
-        allocator.pBuffer = GetMemoryManager().GetThreadScrapHeap()->Allocate(0x41720, 8);
+        allocator.pBuffer = MemoryManager::Instance().GetThreadScrapHeap()->Allocate(0x41720, 8);
         allocator.size = 0x41720;
         z_stream_s zstream;
         zstream.zalloc = BGSSaveLoadUtilities_ZLibAllocator_Allocate;
@@ -295,7 +277,7 @@ unsigned int BGSSaveLoadUtilities::CompressBuffer(void* apInputBuffer, unsigned 
             }
         }
         deflateEnd(&zstream);
-        GetMemoryManager().GetThreadScrapHeap()->Deallocate(allocator.pBuffer);
+        MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(allocator.pBuffer);
     }
     return result;
 }
@@ -486,7 +468,7 @@ extern "C" BGSSaveLoadStatsMap* BGSSaveLoadStatsMap_ctor(BGSSaveLoadStatsMap* se
 
 // @f4 0x140cffae0  game/savegame/BGSSaveLoadStructs.cpp:373
 namespace ns_BGSSaveLoadStatsMap_dtor {
-extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;void Free(void* p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}void NiFree_NiMemoryDefines(void*);extern void* BGSSaveLoadStatsMap_vftable[];extern void* NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable[];extern void* NiTMapBase_vftable_ENUM_FORM_ID[];struct List{void* data;List* next;void FreeData(){for(List* p=this;p;p=p->next)Free(p->data);}void BSSimpleList_MiscSaveStat_dtor();};struct NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr{NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* m_pkNext;unsigned m_key;List* m_val;};struct BSFile{virtual ~BSFile();};struct BGSSaveLoadStatsMap;struct MapVtable{void* slot0;unsigned (*Hash)(const BGSSaveLoadStatsMap*,unsigned);};struct BGSSaveLoadStatsMap{MapVtable* vtable;unsigned m_uiHashSize,field0c;NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr** m_ppkHashTable;void* field18;List MiscSaveStats;BSFile* pFile;NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* First()const{for(unsigned i=0;i<m_uiHashSize;++i)if(m_ppkHashTable[i])return m_ppkHashTable[i];return 0;}void Next(NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr*& pos,unsigned& key,List*& value)const{NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* item=pos;key=item->m_key;value=item->m_val;if(item->m_pkNext){pos=item->m_pkNext;return;}unsigned i=vtable->Hash(this,item->m_key);for(++i;i<m_uiHashSize;++i){item=m_ppkHashTable[i];if(item){pos=item;return;}}pos=0;}void NiTMapBase_RemoveAll_ENUM_FORM_ID();void BGSSaveLoadStatsMap_dtor();};void BGSSaveLoadStatsMap::BGSSaveLoadStatsMap_dtor(){vtable=(MapVtable*)BGSSaveLoadStatsMap_vftable;delete pFile;NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* pos=First();while(pos){unsigned key;List* value;Next(pos,key,value);if(value)value->FreeData();}MiscSaveStats.FreeData();MiscSaveStats.BSSimpleList_MiscSaveStat_dtor();vtable=(MapVtable*)NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable;NiTMapBase_RemoveAll_ENUM_FORM_ID();vtable=(MapVtable*)NiTMapBase_vftable_ENUM_FORM_ID;NiTMapBase_RemoveAll_ENUM_FORM_ID();NiFree_NiMemoryDefines(m_ppkHashTable);}
+void Free(void* p){operator delete(p);}void NiFree_NiMemoryDefines(void*);extern void* BGSSaveLoadStatsMap_vftable[];extern void* NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable[];extern void* NiTMapBase_vftable_ENUM_FORM_ID[];struct List{void* data;List* next;void FreeData(){for(List* p=this;p;p=p->next)Free(p->data);}void BSSimpleList_MiscSaveStat_dtor();};struct NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr{NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* m_pkNext;unsigned m_key;List* m_val;};struct BSFile{virtual ~BSFile();};struct BGSSaveLoadStatsMap;struct MapVtable{void* slot0;unsigned (*Hash)(const BGSSaveLoadStatsMap*,unsigned);};struct BGSSaveLoadStatsMap{MapVtable* vtable;unsigned m_uiHashSize,field0c;NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr** m_ppkHashTable;void* field18;List MiscSaveStats;BSFile* pFile;NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* First()const{for(unsigned i=0;i<m_uiHashSize;++i)if(m_ppkHashTable[i])return m_ppkHashTable[i];return 0;}void Next(NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr*& pos,unsigned& key,List*& value)const{NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* item=pos;key=item->m_key;value=item->m_val;if(item->m_pkNext){pos=item->m_pkNext;return;}unsigned i=vtable->Hash(this,item->m_key);for(++i;i<m_uiHashSize;++i){item=m_ppkHashTable[i];if(item){pos=item;return;}}pos=0;}void NiTMapBase_RemoveAll_ENUM_FORM_ID();void BGSSaveLoadStatsMap_dtor();};void BGSSaveLoadStatsMap::BGSSaveLoadStatsMap_dtor(){vtable=(MapVtable*)BGSSaveLoadStatsMap_vftable;delete pFile;NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData__ptr* pos=First();while(pos){unsigned key;List* value;Next(pos,key,value);if(value)value->FreeData();}MiscSaveStats.FreeData();MiscSaveStats.BSSimpleList_MiscSaveStat_dtor();vtable=(MapVtable*)NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable;NiTMapBase_RemoveAll_ENUM_FORM_ID();vtable=(MapVtable*)NiTMapBase_vftable_ENUM_FORM_ID;NiTMapBase_RemoveAll_ENUM_FORM_ID();NiFree_NiMemoryDefines(m_ppkHashTable);}
 }   // namespace ns_BGSSaveLoadStatsMap_dtor
 
 // @f4 0x140cffc70  game/savegame/BGSSaveLoadStructs.cpp:411
@@ -494,14 +476,9 @@ namespace ns_BGSSaveLoadStatsMap_OutputSaveLoadStats {
 struct Map;
 struct BSFile;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 extern "C" void* NiTMapBase_vftable_ENUM_FORM_ID;
 extern "C" void* BGSSaveLoadStatsMap_vftable;
 
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);
 extern "C" void* NiMalloc_uint64(size_t size);
 extern "C" void* memset_2(void* destination, int value, size_t count);
 extern "C" BSFile* BSFile_ctor_char(void* memory, const char* path, uint32_t mode, uint32_t flags, bool flag);
@@ -559,10 +536,7 @@ void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char* apSaveFileName, uint32_
     if (imp_access(pfileName, 0) != -1)
         imp_DeleteFileA(pfileName);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x1b0, 0, false);
+    void* memory = operator new(0x1b0);
     BSFile* stats = 0;
     if (memory)
     {
@@ -589,28 +563,27 @@ void BGSSaveLoadStatsMap_OutputSaveLoadStats(const char* apSaveFileName, uint32_
 
 // @f4 0x140cffe00  game/savegame/BGSSaveLoadStructs.cpp:398
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
+struct BGSSaveLoadStatsMap
+{
+    char pad0[0x30];
+    char* pFile; // +0x30
+};
+
 void BGSSaveLoadStatsMap_CloseFile(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x30));
-    if (value1 != 0) {
-        delete reinterpret_cast<NiFile*>(value1);
+    char* oldFile =reinterpret_cast<BGSSaveLoadStatsMap*>(self)->pFile;
+    if (oldFile != 0) {
+        delete reinterpret_cast<NiFile*>(oldFile);
     }
-    *reinterpret_cast<char**>((self + 0x30)) = 0;
+    reinterpret_cast<BGSSaveLoadStatsMap*>(self)->pFile = 0;
 }
 
 // @f4 0x140cffe30  game/savegame/BGSSaveLoadStructs.cpp:840
 namespace ns_BGSSaveLoadStatsMap_AddForm {
 struct TESForm;
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 
 static inline void *allocateRecord(size_t bytes) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+  return operator new(bytes);
 }
 
 template <class T> struct PackedField {
@@ -796,17 +769,7 @@ void BGSSaveLoadStatsMap_SaveForm(BGSSaveLoadStatsMap* apThis, TESForm* apForm, 
 
 // @f4 0x140d01f10  game/savegame/BGSSaveLoadStructs.cpp:921
 namespace ns_BGSSaveLoadStatsMap_WriteFile {
-struct BSFile
-{
-    virtual void unknown000();
-    virtual void unknown008();
-    virtual void Seek();
-    virtual void GetPosition();
-    virtual void GetBufferInfo();
-    virtual void DoRead();
-    virtual uint64_t DoWrite(const char* source, uint32_t length);
-    uint64_t m_uiAbsoluteCurrentPos;
-};
+class BSFile;
 
 struct BGSSaveLoadStatsMap
 {
@@ -828,15 +791,9 @@ void BGSSaveLoadStatsMap::WriteFile(const char* apString)
 // @f4 0x140d01f50  game/savegame/BGSSaveLoadStructs.cpp:937
 namespace ns_BGSSaveLoadStatsMap_AddMiscSaveStat {
 struct Heap {};
-extern Heap MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(Heap*, unsigned*);
-void* MemoryManager_Allocate(Heap*, size_t, unsigned, bool);
 
 static inline void* allocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return operator new(size);
 }
 
 struct MiscSaveStat {
@@ -866,21 +823,21 @@ struct BGSSaveLoadStatsMap {
 };
 
 void BGSSaveLoadStatsMap::AddMiscSaveStat(const char* apName, unsigned aiSize, unsigned aiDebugOverhead) {
-    MiscSaveStat* entry = static_cast<MiscSaveStat*>(allocate(sizeof(MiscSaveStat)));
-    strcpy_s(entry->pName, sizeof(entry->pName), apName);
-    entry->iSize = aiSize;
-    entry->iDebugOverhead = aiDebugOverhead;
+    MiscSaveStat* pmiscStat = static_cast<MiscSaveStat*>(allocate(sizeof(MiscSaveStat)));
+    strcpy_s(pmiscStat->pName, sizeof(pmiscStat->pName), apName);
+    pmiscStat->iSize = aiSize;
+    pmiscStat->iDebugOverhead = aiDebugOverhead;
     BSSimpleList_MiscSaveStat_ptr* firstNode = &MiscSaveStats;
     bool inserted = false;
     BSSimpleList_MiscSaveStat_ptr* node = firstNode;
     BSSimpleList_MiscSaveStat_ptr* previous = 0;
     for (; node && !inserted; previous = node, node = node->m_pkNext) {
         if (!node->m_item) {
-            node->m_item = entry;
+            node->m_item = pmiscStat;
             inserted = true;
-        } else if (MiscSaveStat::compare(*entry, *node->m_item) > 0) {
+        } else if (MiscSaveStat::compare(*pmiscStat, *node->m_item) > 0) {
             if (!node->m_pkNext) {
-                node->m_pkNext = new BSSimpleList_MiscSaveStat_ptr(entry);
+                node->m_pkNext = new BSSimpleList_MiscSaveStat_ptr(pmiscStat);
                 inserted = true;
             }
         } else {
@@ -891,9 +848,9 @@ void BGSSaveLoadStatsMap::AddMiscSaveStat(const char* apName, unsigned aiSize, u
                     copy->m_pkNext = head.m_pkNext;
                     head.m_pkNext = copy;
                 }
-                head.m_item = entry;
+                head.m_item = pmiscStat;
             } else {
-                previous->m_pkNext = new BSSimpleList_MiscSaveStat_ptr(entry);
+                previous->m_pkNext = new BSSimpleList_MiscSaveStat_ptr(pmiscStat);
                 previous->m_pkNext->m_pkNext = node;
             }
             inserted = true;
@@ -1183,26 +1140,7 @@ template bool BSTDefaultScrapScatterTable<unsigned int, BGSFormChanges>::TableKe
 
 // @f4 0x140d028e0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_BuildStatsFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -1285,26 +1223,7 @@ void BSTScatterTableBase::BSTScatterTableBase_ForEachImpl_BuildStatsFunctor<BGSS
 
 // @f4 0x140d02980  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_GatherUnloadedFormsFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -1711,11 +1630,7 @@ ScrapBuffer* ScrapBuffer::BGSSaveLoadUtilities_ZLibAllocator_ctor(uint32_t auiSi
 
 // @f4 0x140d03a10  game/savegame/BGSSaveLoadStructs.cpp:197
 namespace ns_BGSSaveLoadUtilities_ZLibDeflateAllocator_ctor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
 extern "C" void* ScrapHeap_Allocate(void* self, uint32_t count, uint32_t size);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct ZLibDeflateAllocator {
     void* pBuffer;
@@ -1724,10 +1639,7 @@ struct ZLibDeflateAllocator {
 
 extern "C" ZLibDeflateAllocator* BGSSaveLoadUtilities_ZLibDeflateAllocator_ctor(ZLibDeflateAllocator* self)
 {
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* alloc = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    void* alloc = MemoryManager::Instance().GetThreadScrapHeap();
     void* mem = ScrapHeap_Allocate(alloc, 0x41720, 8);
     self->count = 0x41720;
     self->pBuffer = mem;
@@ -1737,11 +1649,7 @@ extern "C" ZLibDeflateAllocator* BGSSaveLoadUtilities_ZLibDeflateAllocator_ctor(
 
 // @f4 0x140d03a70  game/savegame/BGSSaveLoadStructs.cpp:198
 namespace ns_BGSSaveLoadUtilities_ZLibInflateAllocator_ctor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_GetThreadScrapHeap(void* self);
 extern "C" void* ScrapHeap_Allocate(void* self, uint32_t count, uint32_t size);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct ZLibInflateAllocator {
     void* pBuffer;
@@ -1750,10 +1658,7 @@ struct ZLibInflateAllocator {
 
 extern "C" ZLibInflateAllocator* BGSSaveLoadUtilities_ZLibInflateAllocator_ctor(ZLibInflateAllocator* self)
 {
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    void* heap = MemoryManager::Instance().GetThreadScrapHeap();
     void* result = ScrapHeap_Allocate(heap, 0x9be8, 8);
     self->count = 0x9be8;
     self->pBuffer = result;
@@ -1766,11 +1671,6 @@ template BSScrapArray<BGSSaveLoadBaseObjectStats>::~BSScrapArray();
 
 // @f4 0x140d03b00  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_MiscSaveStat_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_MiscSaveStat_dtor(ListNode* list)
 {
@@ -1780,9 +1680,7 @@ void BSSimpleList_MiscSaveStat_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_MiscSaveStat_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -1841,8 +1739,7 @@ void NiTMapBase_dtor_ENUM_FORM_ID(char* self)
 {
     *reinterpret_cast<char**>(self) = NiTMapBase_vftable_ENUM_FORM_ID;
     NiTMapBase_RemoveAll_ENUM_FORM_ID(self);
-    char* value2 = *reinterpret_cast<char**>((self + 0x10));
-    NiFree_NiMemoryDefines(value2);
+    NiFree_NiMemoryDefines(*reinterpret_cast<char**>((self + 0x10)));
 }
 }   // namespace ns_NiTMapBase_dtor_ENUM_FORM_ID
 
@@ -1850,23 +1747,11 @@ void NiTMapBase_dtor_ENUM_FORM_ID(char* self)
 namespace ns_BGSSaveLoadUtilities_ZLibAllocator_dtor {
 struct ZLibAllocator { char* pBuffer; };   // the members used here
 
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
-
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
 void BGSSaveLoadUtilities_ZLibAllocator_dtor(const ZLibAllocator* storage)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(heap, storage->pBuffer);
 }
 }   // namespace ns_BGSSaveLoadUtilities_ZLibAllocator_dtor
@@ -1875,23 +1760,11 @@ void BGSSaveLoadUtilities_ZLibAllocator_dtor(const ZLibAllocator* storage)
 namespace ns_BGSSaveLoadUtilities_ZLibDeflateAllocator_dtor {
 struct ZLibDeflateAllocator { char* pBuffer; };   // the members used here
 
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
-
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
 void BGSSaveLoadUtilities_ZLibDeflateAllocator_dtor(const ZLibDeflateAllocator* storage)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(heap, storage->pBuffer);
 }
 }   // namespace ns_BGSSaveLoadUtilities_ZLibDeflateAllocator_dtor
@@ -1900,23 +1773,11 @@ void BGSSaveLoadUtilities_ZLibDeflateAllocator_dtor(const ZLibDeflateAllocator* 
 namespace ns_BGSSaveLoadUtilities_ZLibInflateAllocator_dtor {
 struct ZLibInflateAllocator { char* pBuffer; };   // the members used here
 
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
-
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
 void BGSSaveLoadUtilities_ZLibInflateAllocator_dtor(const ZLibInflateAllocator* storage)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(heap, storage->pBuffer);
 }
 }   // namespace ns_BGSSaveLoadUtilities_ZLibInflateAllocator_dtor
@@ -1987,22 +1848,14 @@ ForEachResult LocalGatherUnloadedFormsFunctor::BGSSaveLoadGameUtil_GatherUnloade
 
 // @f4 0x140d04320
 namespace ns_BSSimpleList_MiscSaveStat_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSSimpleList_MiscSaveStat_RemoveAll(void*, int, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSSimpleList_MiscSaveStat_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSSimpleList_MiscSaveStat_RemoveAll(apArg1, 0, 0);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2012,18 +1865,8 @@ void* BSSimpleList_MiscSaveStat_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadBaseObjectStats {
 struct BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats { char pad00[0x20]; BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSSaveLoadBaseObjectStats(BSTScatterTableEntry_TESForm_ptr_BGSSaveLoadBaseObjectStats* self, uint32_t flags) {
@@ -2041,10 +1884,6 @@ void NiTMapBase_RemoveAll_ENUM_FORM_ID(void* map);
 void NiFree_NiMemoryDefines(void* storage);
 extern const void* const NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_vftable[];
 extern const void* const NiTMapBase_vftable_ENUM_FORM_ID[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI NiTMapENUM_FORM_IDBSSimpleListSavedFormData; REASONED destroys the object and conditionally releases its storage.
 void* DeleteNiTMapENUM_FORM_IDBSSimpleListSavedFormData(void* object, uint32_t flags) {
@@ -2054,10 +1893,7 @@ void* DeleteNiTMapENUM_FORM_IDBSSimpleListSavedFormData(void* object, uint32_t f
     NiTMapBase_RemoveAll_ENUM_FORM_ID(object);
     NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2068,10 +1904,6 @@ namespace ns_NiTMapBase_scalar_deleting_dtor_ENUM_FORM_ID {
 void NiTMapBase_RemoveAll_ENUM_FORM_ID(void* map);
 void NiFree_NiMemoryDefines(void* storage);
 extern const void* const NiTMapBase_vftable_ENUM_FORM_ID[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI NiTMapBaseDFALLNiTMapItemENUM_FORM_IDBSSimpleListSavedFormDataENUM_FORM_IDBSSimpleListSavedFormData; REASONED destroys the object and conditionally releases its storage.
 void* DeleteNiTMapBaseDFALLNiTMapItemENUM_FORM_IDBSSimpleListSavedFormDataENUM_FORM_IDBSSimpleListSavedFormData(void* object, uint32_t flags) {
@@ -2079,10 +1911,7 @@ void* DeleteNiTMapBaseDFALLNiTMapItemENUM_FORM_IDBSSimpleListSavedFormDataENUM_F
     NiTMapBase_RemoveAll_ENUM_FORM_ID(object);
     NiFree_NiMemoryDefines(*reinterpret_cast<void**>(static_cast<unsigned char*>(object) + 0x10));
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2090,22 +1919,14 @@ void* DeleteNiTMapBaseDFALLNiTMapItemENUM_FORM_IDBSSimpleListSavedFormDataENUM_F
 
 // @f4 0x140d044c0
 namespace ns_BGSSaveLoadStatsMap_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSSaveLoadStatsMap_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSSaveLoadStatsMap_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSSaveLoadStatsMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2119,12 +1940,6 @@ template unsigned int BSTArray<BGSSaveLoadBaseObjectStats, BSScrapArrayAllocator
 
 // @f4 0x140d04610  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_MiscSaveStat_AddHead {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
 void BSSimpleList_MiscSaveStat_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
                    void* apArg)
@@ -2141,10 +1956,7 @@ void BSSimpleList_MiscSaveStat_AddHead(ValueChainNode* head, void** item, ValueC
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -2155,12 +1967,6 @@ void BSSimpleList_MiscSaveStat_AddHead(ValueChainNode* head, void** item, ValueC
 
 // @f4 0x140d046b0  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_SavedFormData_AddHead {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
 void BSSimpleList_SavedFormData_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
                    void* apArg)
@@ -2177,10 +1983,7 @@ void BSSimpleList_SavedFormData_AddHead(ValueChainNode* head, void** item, Value
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -2200,20 +2003,9 @@ template BSTScatterTableEntry<TESForm*, BGSSaveLoadBaseObjectStats, BSTScatterTa
 
 // @f4 0x140d04870  gamebryo/corelibs/nimain/nitdefaultallocator.h:30
 namespace ns_DFALL_NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData_Allocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* DFALL_NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData_Allocate()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 24, 0, false);
+    return operator new(24);
 }
 }   // namespace ns_DFALL_NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData_Allocate
 
@@ -2269,7 +2061,7 @@ void BSTScatterTableKernel_ConstructEntry_BGSFormChanges(uint32_t *apEntry,uint6
     *apEntry = *aKey;
     apEntry[2] = *aValue;
     *(uint64_t *)(apEntry + 4) = 0;
-    *(uint64_t *)(apEntry + 4) = *(uint64_t *)(aValue + 2);
+    *(uint64_t *)(apEntry + 4) = reinterpret_cast<uint64_t&>(reinterpret_cast<BGSFormChanges*>(aValue)->UnloadedFormBuffer);
     *(uint64_t *)(apEntry + 6) = apNext;
   }
 }
@@ -2282,30 +2074,14 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESForm*, BGSSav
 
 // @f4 0x140d04b30  gamebryo/corelibs/nimain/nitdefaultallocator.h:34
 namespace ns_DFALL_NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData_Deallocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void DFALL_NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData_Deallocate(void*, void* p)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    operator delete(p);
 }
 }   // namespace ns_DFALL_NiTMapItem_ENUM_FORM_ID_BSSimpleList_SavedFormData_Deallocate
 
 // @f4 0x140d04b70  gamebryo/corelibs/nimain/nitmap.inl:33
 namespace ns_NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_DeleteItem {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 struct NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct
 {
     uint64_t m_pkNext;
@@ -2316,10 +2092,7 @@ struct NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct
 extern "C" void NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_DeleteItem(void* self, NiTMap_TESFile_TESWorldSpace_OFFSET_DATA_DeleteItem_Struct* pkItem)
 {
     pkItem->m_val = 0;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkItem, false);
+    operator delete(pkItem);
 }
 }   // namespace ns_NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_DeleteItem
 
@@ -2451,11 +2224,6 @@ template bool BSTArray<BGSSaveLoadBaseObjectStats, BSScrapArrayAllocator>::Initi
 
 // @f4 0x140d05460  bscore/BSSimpleList.inl:478
 namespace ns_BSSimpleList_MiscSaveStat_Insert {
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* initState);
-extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool alignAligned);
-
 typedef int32_t (*CmpFn)(void* a, void* b);
 typedef BSSimpleList<void*>* (*AllocFn)(void* item, void* userData);
 
@@ -2468,12 +2236,6 @@ struct ListNode : BSSimpleList<void*> {
         m_item = item;
         m_pkNext = 0;
     }
-    __forceinline static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
-    }
 };
 
 } // namespace LocalSl
@@ -2484,18 +2246,18 @@ extern "C" void BSSimpleList_MiscSaveStat_Insert(BSSimpleList<void*>* self, void
     }
     void* val = apNewItem;
     bool bdone = false;
-    BSSimpleList<void*>* prev = 0;
+    BSSimpleList<void*>* pkPrev = 0;
     BSSimpleList<void*>* pkCur = self;
     while (pkCur && !bdone) {
         if (!pkCur->m_item) {
             pkCur->m_item = val;
             bdone = true;
         } else if (apCompareFn(val, pkCur->m_item) <= 0) {
-            if (!prev) {
+            if (!pkPrev) {
                 BSSimpleList_MiscSaveStat_AddHead(self, &apNewItem, apAllocateFn, apArg);
             } else {
                 BSSimpleList<void*>* n = apAllocateFn ? apAllocateFn(val, apArg) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
-                prev->m_pkNext = n;
+                pkPrev->m_pkNext = n;
                 n->m_pkNext = pkCur;
             }
             bdone = true;
@@ -2504,7 +2266,7 @@ extern "C" void BSSimpleList_MiscSaveStat_Insert(BSSimpleList<void*>* self, void
             pkCur->m_pkNext = n;
             bdone = true;
         }
-        prev = pkCur;
+        pkPrev = pkCur;
         pkCur = pkCur->m_pkNext;
     }
 }
@@ -2512,11 +2274,6 @@ extern "C" void BSSimpleList_MiscSaveStat_Insert(BSSimpleList<void*>* self, void
 
 // @f4 0x140d05600  bscore/BSSimpleList.inl:478
 namespace ns_BSSimpleList_SavedFormData_Insert {
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* initState);
-extern "C" void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool alignAligned);
-
 typedef int32_t (*CmpFn)(void* a, void* b);
 typedef BSSimpleList<void*>* (*AllocFn)(void* item, void* userData);
 
@@ -2529,12 +2286,6 @@ struct ListNode : BSSimpleList<void*> {
         m_item = item;
         m_pkNext = 0;
     }
-    __forceinline static void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
-    }
 };
 
 } // namespace LocalSl
@@ -2545,18 +2296,18 @@ extern "C" void BSSimpleList_SavedFormData_Insert(BSSimpleList<void*>* self, voi
     }
     void* val = apNewItem;
     bool bdone = false;
-    BSSimpleList<void*>* prev = 0;
+    BSSimpleList<void*>* pkPrev = 0;
     BSSimpleList<void*>* pkCur = self;
     while (pkCur && !bdone) {
         if (!pkCur->m_item) {
             pkCur->m_item = val;
             bdone = true;
         } else if (apCompareFn(val, pkCur->m_item) <= 0) {
-            if (!prev) {
+            if (!pkPrev) {
                 BSSimpleList_SavedFormData_AddHead(self, &apNewItem, apAllocateFn, apArg);
             } else {
                 BSSimpleList<void*>* n = apAllocateFn ? apAllocateFn(val, apArg) : static_cast<BSSimpleList<void*>*>(new LocalSl::ListNode(val));
-                prev->m_pkNext = n;
+                pkPrev->m_pkNext = n;
                 n->m_pkNext = pkCur;
             }
             bdone = true;
@@ -2565,7 +2316,7 @@ extern "C" void BSSimpleList_SavedFormData_Insert(BSSimpleList<void*>* self, voi
             pkCur->m_pkNext = n;
             bdone = true;
         }
-        prev = pkCur;
+        pkPrev = pkCur;
         pkCur = pkCur->m_pkNext;
     }
 }
@@ -2604,20 +2355,9 @@ uint32_t NiTMapBase_KeyToHashIndex_ENUM_FORM_ID_Table::NiTMapBase_KeyToHashIndex
 
 // @f4 0x140d057c0  gamebryo/corelibs/nimain/nitmap.inl:26
 namespace ns_NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_NewItem {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_NewItem()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 24, 0, false);
+    return operator new(24);
 }
 }   // namespace ns_NiTMap_ENUM_FORM_ID_BSSimpleList_SavedFormData_NewItem
 
@@ -2668,18 +2408,8 @@ namespace ns_BSSimpleList_MiscSaveStat_RemoveAll {
 struct MiscSaveStat;
 struct BSSimpleList_MiscSaveStat_ptr { MiscSaveStat* m_item; BSSimpleList_MiscSaveStat_ptr* m_pkNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void BSSimpleList_MiscSaveStat_RemoveAll(BSSimpleList_MiscSaveStat_ptr* self, void (*fn)(void*, void*), void* ctx) {

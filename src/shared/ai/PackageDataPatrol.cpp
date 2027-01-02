@@ -1,6 +1,6 @@
 // Functions of shared/ai/PackageDataPatrol in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include <stdint.h>
@@ -279,24 +279,18 @@ struct PatrolRefData
 {
     uint8_t pad0[0x8];
     unsigned char m8; // +0x8
-    void GetOnPatrolTopicInfo(TESObjectREFR* apSpeaker);
+    TESTopicInfo* GetOnPatrolTopicInfo(TESObjectREFR* apSpeaker);
 };
 
-void PackageEventAction_GetTopicInfo(void*, TESObjectREFR*);
+TESTopicInfo* PackageEventAction_GetTopicInfo(void*, TESObjectREFR*);
 
-void PatrolRefData::GetOnPatrolTopicInfo(TESObjectREFR* apSpeaker)
+TESTopicInfo* PatrolRefData::GetOnPatrolTopicInfo(TESObjectREFR* apSpeaker)
 {
-    PackageEventAction_GetTopicInfo(&m8, apSpeaker);
+    return PackageEventAction_GetTopicInfo(&m8, apSpeaker);
 }
 
 // @f4 0x140723bd0
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char TESPackageData_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* TESPatrolPackageData_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -305,12 +299,7 @@ void* TESPatrolPackageData_scalar_deleting_dtor(PolymorphicObject* object, uint3
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;

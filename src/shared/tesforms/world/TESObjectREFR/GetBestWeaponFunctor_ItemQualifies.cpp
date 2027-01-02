@@ -32,20 +32,8 @@ class TESRace;
 
 // src: PDB 1.10.155
 
-enum COMBAT_WEAPON_TYPE
-{
-    COMBAT_WEAPON_NONE = 7
-};
 
-enum WEAPON_TYPE
-{
-    WEAPON_NONE = -1
-};
 
-enum BIPED_OBJECT
-{
-    BO_NONE = -1
-};
 
 template <>
 class BSTSmartPointer<TBO_InstanceData, BSTSmartPointerIntrusiveRefCount>
@@ -340,16 +328,6 @@ class TESNPC : public TESActorBase, public TESRaceForm
 {
 };
 
-// src: PDB 1.10.155
-namespace BSContainer
-{
-enum ForEachResult
-{
-    Stop,
-    Continue,
-    SkipChildren
-};
-}
 
 class InventoryScoringFunctor
 {
@@ -415,7 +393,7 @@ bool GetBestWeaponFunctor::ItemQualifies(const BGSObjectInstance& arObject) cons
             return false;
     }
 
-    if (eCombatWeaponType != COMBAT_WEAPON_NONE &&
+    if (eCombatWeaponType != COMBAT_WEAPON_TYPE_COUNT &&
         static_cast<const TESObjectWEAP*>(arObject.pObject)->GetCombatWeaponType(
             static_cast<const TESObjectWEAP::InstanceData*>(arObject.spInstanceData.pPtr)) != eCombatWeaponType)
         return false;

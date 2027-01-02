@@ -294,8 +294,8 @@ public:
             pObject->DecRefCount();
     }
     NiPointer& operator=(T* apObject) {
-        T* pOld = pObject;
-        if (pOld != apObject) {
+        if (pObject != apObject) {
+            T* pOld = pObject;
             if (apObject)
                 apObject->IncRefCount();
             pObject = apObject;
@@ -474,8 +474,8 @@ public:
             pObject->DecRefCount();
     }
     NiPointer& operator=(T* apObject) {
-        T* pOld = pObject;
-        if (pOld != apObject) {
+        if (pObject != apObject) {
+            T* pOld = pObject;
             if (apObject)
                 apObject->IncRefCount();
             pObject = apObject;
@@ -701,11 +701,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -1256,14 +1255,7 @@ class NiNode;
 class NiTimeController;
 class NiExtraDataContainer;
 struct BSStringPool { struct Entry; };
-class NiObjectNET : public NiObject {
-public:
-    BSFixedString name;   // field names inferred
-    NiPointer<NiTimeController> controllers;
-    NiExtraDataContainer* extraData;
-};
 
-class __declspec(align(16)) NiPoint4 { public: float x, y, z, w; };
 class NiAVObject : public NiObjectNET {
 public:
     NiNode* m_pkParent;

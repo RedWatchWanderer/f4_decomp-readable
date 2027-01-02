@@ -22,7 +22,6 @@ inline void*   operator new        (Scaleform::UPInt n, void *ptr)   { return pt
 namespace Scaleform {
 struct AtomicOpsRawBase
 {
-    struct FullSync {  };
 };
 struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
 {
@@ -159,7 +158,7 @@ public:
     static void* __stdcall Alloc(UPInt size)                                       { return pGlobalHeap->Alloc(size); }
     static void         __stdcall Free(void *p)                    { return pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -176,9 +175,6 @@ protected:
 public:
     inline RefCountImplCore() : RefCount(1) { }
      virtual ~RefCountImplCore();
-};
-class RefCountNTSImplCore
-{
 };
 class RefCountImpl : public RefCountImplCore
 {

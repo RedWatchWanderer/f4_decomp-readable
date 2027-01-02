@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
@@ -253,14 +254,14 @@ public:
       m_pObject->Release();
   }
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 
@@ -2338,47 +2339,54 @@ public:
     template <class Functor>
     bool SetAt(Entry* apEntries, uint32_t auiHash, const Key& arKey, const Value& arValue, Functor& arFunctor)
     {
-        if (!apEntries)
-            return false;
-        Entry* entry = &apEntries[auiHash & (this->m_capacity - 1)];
-        if (!entry->next) {
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
-            --this->m_freeCount;
-            return true;
-        }
-        Entry* iter = entry;
-        do {
-            if (iter->key == arKey) {
-                iter->value = arValue;
-                return true;
+        bool result = false;
+        if (apEntries) {
+            Entry* head = &apEntries[auiHash & (this->m_capacity - 1)];
+            if (!head->next) {
+                Entry* const next = this->m_sentinel;
+                head->key = arKey;
+                head->value = arValue;
+                head->next = next;
+                --this->m_freeCount;
+                result = true;
+            } else {
+                Entry* entry = head;
+                do {
+                    if (entry->key == arKey) {
+                        entry->value = arValue;
+                        result = true;
+                    } else {
+                        entry = entry->next;
+                    }
+                } while (!result && entry != this->m_sentinel);
+                if (!result) {
+                    entry = GetNewEntry(apEntries);
+                    if (entry) {
+                        Entry* home = &apEntries[this->CalcHash(head->key) & (this->m_capacity - 1)];
+                        if (head == home) {
+                            // the slot holds the head of this key's own chain: the new entry becomes its second
+                            Entry* const next = head->next;
+                            entry->key = arKey;
+                            entry->value = arValue;
+                            entry->next = next;
+                            head->next = entry;
+                        } else {
+                            // the slot holds an entry of another chain: that one moves to the free slot
+                            while (home->next != head)
+                                home = home->next;
+                            memcpy_s(entry, sizeof(Entry), head, sizeof(Entry));
+                            home->next = entry;
+                            Entry* const next = this->m_sentinel;
+                            head->key = arKey;
+                            head->value = arValue;
+                            head->next = next;
+                        }
+                        result = true;
+                    }
+                }
             }
-            iter = iter->next;
-        } while (iter != this->m_sentinel);
-        Entry* free = GetNewEntry(apEntries);
-        if (!free)
-            return false;
-        Entry* home = &apEntries[this->CalcHash(entry->key) & (this->m_capacity - 1)];
-        if (entry == home) {
-            Entry* next = entry->next;
-            free->key = arKey;
-            free->value = arValue;
-            free->next = next;
-            entry->next = free;
-        } else {
-            Entry* prev = home;
-            while (prev->next != entry)
-                prev = prev->next;
-            memcpy_s(free, sizeof(Entry), entry, sizeof(Entry));
-            prev->next = free;
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
         }
-        return true;
+        return result;
     }
 };
 
@@ -2584,47 +2592,54 @@ public:
     template <class Functor>
     bool SetAt(Entry* apEntries, uint32_t auiHash, const Key& arKey, const Value& arValue, Functor& arFunctor)
     {
-        if (!apEntries)
-            return false;
-        Entry* entry = &apEntries[auiHash & (this->m_capacity - 1)];
-        if (!entry->next) {
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
-            --this->m_freeCount;
-            return true;
-        }
-        Entry* iter = entry;
-        do {
-            if (iter->key == arKey) {
-                iter->value = arValue;
-                return true;
+        bool result = false;
+        if (apEntries) {
+            Entry* head = &apEntries[auiHash & (this->m_capacity - 1)];
+            if (!head->next) {
+                Entry* const next = this->m_sentinel;
+                head->key = arKey;
+                head->value = arValue;
+                head->next = next;
+                --this->m_freeCount;
+                result = true;
+            } else {
+                Entry* entry = head;
+                do {
+                    if (entry->key == arKey) {
+                        entry->value = arValue;
+                        result = true;
+                    } else {
+                        entry = entry->next;
+                    }
+                } while (!result && entry != this->m_sentinel);
+                if (!result) {
+                    entry = GetNewEntry(apEntries);
+                    if (entry) {
+                        Entry* home = &apEntries[this->CalcHash(head->key) & (this->m_capacity - 1)];
+                        if (head == home) {
+                            // the slot holds the head of this key's own chain: the new entry becomes its second
+                            Entry* const next = head->next;
+                            entry->key = arKey;
+                            entry->value = arValue;
+                            entry->next = next;
+                            head->next = entry;
+                        } else {
+                            // the slot holds an entry of another chain: that one moves to the free slot
+                            while (home->next != head)
+                                home = home->next;
+                            memcpy_s(entry, sizeof(Entry), head, sizeof(Entry));
+                            home->next = entry;
+                            Entry* const next = this->m_sentinel;
+                            head->key = arKey;
+                            head->value = arValue;
+                            head->next = next;
+                        }
+                        result = true;
+                    }
+                }
             }
-            iter = iter->next;
-        } while (iter != this->m_sentinel);
-        Entry* free = GetNewEntry(apEntries);
-        if (!free)
-            return false;
-        Entry* home = &apEntries[this->CalcHash(entry->key) & (this->m_capacity - 1)];
-        if (entry == home) {
-            Entry* next = entry->next;
-            free->key = arKey;
-            free->value = arValue;
-            free->next = next;
-            entry->next = free;
-        } else {
-            Entry* prev = home;
-            while (prev->next != entry)
-                prev = prev->next;
-            memcpy_s(free, sizeof(Entry), entry, sizeof(Entry));
-            prev->next = free;
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
         }
-        return true;
+        return result;
     }
 };
 
@@ -3126,13 +3141,7 @@ void BSTArray::BSTArray_dtor_Actor_float()
 
 // @f4 0x1409b8c60
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatSuppressiveFireBehavior {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_CombatObjectBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatSuppressiveFireBehavior(PolymorphicObject* object, uint32_t flags)
@@ -3141,12 +3150,7 @@ void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatSuppressiveFireBehavio
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -3155,13 +3159,7 @@ void* AutoRegisterCombatObject_scalar_deleting_dtor_CombatSuppressiveFireBehavio
 
 // @f4 0x1409b8cb0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatSuppressiveFireBehavior {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_CombatObjectBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_CombatSuppressiveFireBehavior(PolymorphicObject* object, uint32_t flags)
@@ -3170,12 +3168,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_CombatSuppressiveFireBehavior(Pol
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -3184,13 +3177,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_CombatSuppressiveFireBehavior(Pol
 
 // @f4 0x1409b8d00
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatSuppressiveFireBehavior {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_CombatObjectBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_CombatSuppressiveFireBehavior(PolymorphicObject* object, uint32_t flags)
@@ -3199,12 +3186,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_CombatSuppressiveFireBehavior(Pol
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -3221,12 +3203,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<CombatSuppressiveFireBehavior, CombatObjectBase>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -3234,53 +3210,34 @@ IBSTCreator<CombatObjectBase>* BSTDerivedCreator_CombatSuppressiveFireBehavior_S
 {
     creator->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
 
 // @f4 0x1409b8da0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBlackboardMemberBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBlackboardKey_CombatSuppressiveFireBehavior_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CombatBlackboardMemberBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 
 // @f4 0x1409b8e00
 namespace ns_CombatBlackboardMember_scalar_deleting_dtor_CombatSuppressiveFireBehavior {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatBlackboardMemberBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatBlackboardMember_scalar_deleting_dtor_CombatSuppressiveFireBehavior(void* apArg1, int apArg2)
 {
     CombatBlackboardMemberBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3288,12 +3245,6 @@ void* CombatBlackboardMember_scalar_deleting_dtor_CombatSuppressiveFireBehavior(
 
 // @f4 0x1409b8e60
 namespace ns_CombatSuppressiveFireBehavior_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-
 class CombatSuppressiveFireBehavior
 {
 public:
@@ -3316,9 +3267,7 @@ CombatSuppressiveFireBehavior* CombatSuppressiveFireBehavior::CombatSuppressiveF
     this->CombatSuppressiveFireBehavior::~CombatSuppressiveFireBehavior();
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3333,27 +3282,7 @@ template void BSTArray<BSTTuple<BSPointerHandle<Actor,BSUntypedPointerHandle<21,
 
 // @f4 0x1409b8f70  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Create {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -3442,8 +3371,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatSuppressiveFireBehavior, CombatObjectBase>::Create()
 {
-    void* memory = GetMemoryManager().Allocate(0x38, 0, false);  // sizeof(CombatSuppressiveFireBehavior)
-    return memory ? new (memory) CombatSuppressiveFireBehavior : 0;
+    return new CombatSuppressiveFireBehavior;
 }
 }   // namespace ns_BSTDerivedCreator_CombatSuppressiveFireBehavior_CombatObjectBase_Create
 

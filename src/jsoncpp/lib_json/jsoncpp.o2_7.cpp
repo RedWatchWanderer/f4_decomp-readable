@@ -1,7 +1,9 @@
 // Functions of jsoncpp/lib_json/jsoncpp in the original source (src: PDB 1.10.155).
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include <string>
 #include <vector>
+#include "NewOverloads.h"
 
 // @f4 0x1414a2410  jsoncpp/src/lib_json/jsoncpp.cpp:4034
 void Json_valueToString_int64(unsigned __int64, unsigned __int64, unsigned __int64, unsigned __int64, unsigned int);
@@ -193,7 +195,6 @@ void StyledStreamWriter::write(unsigned __int64 out, unsigned __int64 root)
 	Json_StyledStreamWriter_writeValue(this, root);
 	Json_StyledStreamWriter_writeCommentAfterValueOnSameLine(this, root);
 	unsigned __int64 debris = std_operator_cast_std_char_traits_char_Debris(document_, "\n");
-	unsigned __int64 v0 = debris;
 	document_ = 0;
 }
 }   // namespace ns_Json_StyledStreamWriter_write
@@ -204,10 +205,7 @@ namespace ns_Json_StyledWriter_write {
 // src: jsoncpp 1.6.2 src/lib_json/json_writer.cpp (StyledWriter::write)
 
 namespace Json {
-class Value {
-private:
-  char opaque_[0x28];
-};
+class Value;
 class Writer {
 public:
   virtual ~Writer();

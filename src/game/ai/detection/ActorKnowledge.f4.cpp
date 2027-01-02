@@ -59,7 +59,8 @@ struct BSSpinLock {
 };
 
 enum FIGHT_REACTION {
-    FIGHT_REACTION_NEUTRAL = 4
+    FIGHT_REACTION_NEUTRAL,
+    FIGHT_REACTION_COUNT = 4
 };
 
 typedef float AITimeStamp;
@@ -88,7 +89,7 @@ public:
 ActorKnowledge::ActorKnowledge()
     : hOwner()
     , hTarget()
-    , eFactionFightReaction(FIGHT_REACTION_NEUTRAL)
+    , eFactionFightReaction(FIGHT_REACTION_COUNT)
     , fShouldAttackTargetTimeStamp(-FLT_MAX)
     , fDamagePerSecond(-FLT_MAX)
     , spDetectionState()
@@ -463,15 +464,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }

@@ -21,6 +21,7 @@
 #include <new>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <float.h>
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
@@ -225,7 +226,7 @@ public:
             unsigned int uiAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
-            if (!rEntry.IsValid(uiAge) || spSmartPointerOut->QHandleEntryIndex() != uiIndex)
+            if (!rEntry.IsValid(uiAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiIndex)
             {
                 aHandle.SetBitwiseNull();
                 spSmartPointerOut = 0;
@@ -327,11 +328,6 @@ protected:
     BGSSaveLoadBuffer Buffer;
     unsigned int iBufferSize;
     unsigned int iBufferPosition;
-};
-
-// src: PDB 1.10.155 (base)
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
 };
 
 // src: PDB 1.10.155 (the SaveGame overload for a buffer and an owner's handle; the size, 0x10)
@@ -1024,7 +1020,7 @@ public:
   virtual void vf14();
   virtual void SetAccelerationDecelerationMult(float, float);
   virtual void GetPathRequest();
-  virtual CombatPathingRequest *GetPathingRequest();
+  virtual CombatPathingRequest *GetRequest();
   void AddAvoidNode(const class BSPathingAvoidNode &);
 };
 class CombatPathingRequest {
@@ -1195,7 +1191,7 @@ void CombatBehaviorFindObject::Enter() {
       if (old)
         old->DecRefCount();
     }
-    CombatPathingRequest *request = spPath->GetPathingRequest();
+    CombatPathingRequest *request = spPath->GetRequest();
     request->flags &= ~1;
     request->flags |= 2;
     {
@@ -1507,14 +1503,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // src: PDB 1.10.155 (name)
-    unsigned uiBufferSize;  // name inferred from buffer growth
-    unsigned uiSize;  // name inferred from stack allocation
-};
-
 template <class T, class U>
 struct BSTTuple
 {
@@ -1726,7 +1714,6 @@ namespace ns_CombatBehaviorFindObject_FindWeapons {
 #define BSTARRAY_SPECIAL_MEMBERS
 
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle
@@ -1866,10 +1853,6 @@ class BSSubGraphActivationUpdate;
 class bhkCharacterMoveFinishEvent;
 class bhkNonSupportContactEvent;
 class bhkCharacterStateChangeEvent;
-class IPostAnimationChannelUpdateFunctor {
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();
-};
 class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
@@ -2391,14 +2374,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // src: PDB 1.10.155 (name)
-    unsigned uiBufferSize;  // name inferred from buffer growth
-    unsigned uiSize;  // name inferred from stack allocation
-};
-
 template <class T, class U>
 struct BSTTuple
 {
@@ -2624,14 +2599,14 @@ public:
       m_pObject->Release();
   }
   void Set(T *value) {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -3109,11 +3084,8 @@ struct Owner
     uint8_t Name[8];
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern char CombatBehaviorTreeValueNodeT_vftable_CombatBehaviorContextAcquireObject;
 
-void MemoryManager_UpdateInitState(MemoryManager* heap, int* state);
 void CombatBehaviorTreeNode_ctor(NodeBase* node);
 void BSFixedString_operator_assign_2(void* registry, const BSFixedString& name);
 void* CombatBehaviorTree_AddNode(void* result, const char* label, NodeBase* node);
@@ -3122,9 +3094,7 @@ int FormatTextBuffer(char* buffer, size_t size, const char* format, ...);
 // Builds a node, registers its name with the owner and wraps it in a labelled result.
 void* CombatBehaviorTree_AddValueNodeT_CombatBehaviorContextAcquireObject(void* result, const char* apName, const NodeData* arValue, Owner* apNode)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    NodeBase* memory = static_cast<NodeBase*>(MemoryManager_Instance_cbuffer.Allocate(0x40, 0, false));
+    NodeBase* memory = static_cast<NodeBase*>(operator new(0x40));
     NodeBase* node;
     if (memory)
     {
@@ -3534,12 +3504,6 @@ public:
     char* pBuffer;
     uint32_t uiBufferSize;
     uint32_t uiSize;
-};
-
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    CombatBehaviorStack stack;
 };
 
 // The blackboard values a context keeps on the behavior stack.  src: modding community (Buffout 4 PDB, name); layout
@@ -4561,7 +4525,6 @@ public:
 };
 
 class CombatObject : public NiRefObject {};
-class CombatSharedObject : public NiRefObject {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
 class CombatObjectT {

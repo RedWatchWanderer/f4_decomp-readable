@@ -137,8 +137,8 @@ hkVersionPatchManager::~hkVersionPatchManager() throw()
     if (value != 0)
     {
         hkVersionPatchManager_UidFromClassVersion_dtor(value);
-        Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(value, 0x40);
+        Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(value, 0x40);
     }
 }
 }   // namespace ns_hkVersionPatchManager_dtor
@@ -210,14 +210,14 @@ struct hkVersionPatchManager
 {
     uint8_t pad0[0x10];
     void* m_uidFromClassVersion; // +0x10
-    void getUid();
+    unsigned __int64 getUid();
 };
 
-void hkVersionPatchManager_UidFromClassVersion_get(void*);
+unsigned __int64 hkVersionPatchManager_UidFromClassVersion_get(void*);
 
-void hkVersionPatchManager::getUid()
+unsigned __int64 hkVersionPatchManager::getUid()
 {
-    hkVersionPatchManager_UidFromClassVersion_get(m_uidFromClassVersion);
+    return hkVersionPatchManager_UidFromClassVersion_get(m_uidFromClassVersion);
 }
 }   // namespace ns_hkVersionPatchManager_getUid
 
@@ -229,14 +229,14 @@ struct hkVersionPatchManager
 {
     uint8_t pad0[0x10];
     void* m_uidFromClassVersion; // +0x10
-    void getClassName();
+    const char* getClassName();
 };
 
-void hkVersionPatchManager_UidFromClassVersion_getName(void*);
+const char* hkVersionPatchManager_UidFromClassVersion_getName(void*);
 
-void hkVersionPatchManager::getClassName()
+const char* hkVersionPatchManager::getClassName()
 {
-    hkVersionPatchManager_UidFromClassVersion_getName(m_uidFromClassVersion);
+    return hkVersionPatchManager_UidFromClassVersion_getName(m_uidFromClassVersion);
 }
 }   // namespace ns_hkVersionPatchManager_getClassName
 
@@ -248,14 +248,14 @@ struct hkVersionPatchManager
 {
     uint8_t pad0[0x10];
     void* m_uidFromClassVersion; // +0x10
-    void getClassVersion();
+    int getClassVersion();
 };
 
-void hkVersionPatchManager_UidFromClassVersion_getVersion(void*);
+int hkVersionPatchManager_UidFromClassVersion_getVersion(void*);
 
-void hkVersionPatchManager::getClassVersion()
+int hkVersionPatchManager::getClassVersion()
 {
-    hkVersionPatchManager_UidFromClassVersion_getVersion(m_uidFromClassVersion);
+    return hkVersionPatchManager_UidFromClassVersion_getVersion(m_uidFromClassVersion);
 }
 }   // namespace ns_hkVersionPatchManager_getClassVersion
 
@@ -1239,14 +1239,14 @@ struct hkSerializeMultiMap {
     void* m_valueChain_m_data;
     uint32_t m_valueChain_m_size;
     int32_t m_valueChain_m_capacityAndFlags;
-    uint64_t unk10;
+    uint64_t m_indexMap;
     uint64_t unk18;
 };
 
 void hkSerializeMultiMap_dtor_hkVersionPatchManager(hkSerializeMultiMap* buffer)
 {
-    hkMapBase_clearAndDeallocate_uint64(&buffer->unk10, (&hkContainerHeapAllocator_s_alloc));
-    hkMapBase_dtor_uint64(&buffer->unk10);
+    hkMapBase_clearAndDeallocate_uint64(&buffer->m_indexMap, (&hkContainerHeapAllocator_s_alloc));
+    hkMapBase_dtor_uint64(&buffer->m_indexMap);
 
     int32_t count = buffer->m_valueChain_m_capacityAndFlags;
     buffer->m_valueChain_m_size = 0;
@@ -1323,14 +1323,14 @@ struct hkSerializeMultiMap {
     void* m_valueChain_m_data;
     uint32_t m_valueChain_m_size;
     int32_t m_valueChain_m_capacityAndFlags;
-    uint64_t unk10;
+    uint64_t m_indexMap;
     uint64_t unk18;
 };
 
 void hkSerializeMultiMap_dtor_uint64(hkSerializeMultiMap* buffer)
 {
-    hkMapBase_clearAndDeallocate_uint64(&buffer->unk10, (&hkContainerHeapAllocator_s_alloc));
-    hkMapBase_dtor_uint64(&buffer->unk10);
+    hkMapBase_clearAndDeallocate_uint64(&buffer->m_indexMap, (&hkContainerHeapAllocator_s_alloc));
+    hkMapBase_dtor_uint64(&buffer->m_indexMap);
 
     int32_t count = buffer->m_valueChain_m_capacityAndFlags;
     buffer->m_valueChain_m_size = 0;
@@ -1352,8 +1352,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkVersionPatchManager_UidFromClassVersion_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x40);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x40);
 }
 }   // namespace ns_hkVersionPatchManager_UidFromClassVersion_operator_new
 
@@ -1366,13 +1366,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -1409,11 +1402,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkVersionPatchManager_UidFromClassVersion_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x40);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x40);
   }
 }
 }   // namespace ns_hkVersionPatchManager_UidFromClassVersion_operator_delete
@@ -1730,11 +1723,7 @@ void hkArrayBase_clearAndDeallocate_hkSerializeMultiMap_uint64(ValueBuffer* buff
 // @f4 0x1417f8c10  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_expandOne_hkVersionPatchManager {
 // src: PC_PDB_2019 0x1417f8c10
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
+class hkMemoryAllocator;
 
 class hkArrayUtil
 {
@@ -1775,11 +1764,7 @@ template class hkArrayBase<Unnamed>;
 // @f4 0x1417f8c60  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_expandOne_char {
 // src: PC_PDB_2019 0x1417f8c60
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
+class hkMemoryAllocator;
 
 class hkArrayUtil
 {
@@ -1820,11 +1805,7 @@ template class hkArrayBase<Unnamed>;
 // @f4 0x1417f8cb0  Havok/common/base/container/array/hkarray.inl:361
 namespace ns_hkArrayBase_expandOne_uint64_hkPointerMap {
 // src: PC_PDB_2019 0x1417f8cb0
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
+class hkMemoryAllocator;
 
 class hkArrayUtil
 {
@@ -1892,9 +1873,7 @@ namespace ns_hkArrayBase_UidItem_insertAt_hkVersionPatchManager_2 {
 // hkArrayBase<UidItem>::_insertAt
 // Inserts count elements at the given index through the splice path.
 
-class hkMemoryAllocator
-{
-};
+class hkMemoryAllocator;
 
 struct UidItem
 {
@@ -1919,11 +1898,7 @@ template void hkArrayBase<UidItem>::_insertAt(hkMemoryAllocator& alloc, int i, U
 
 // @f4 0x1417f8d40  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkVersionPatchManager_PatchInfo_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
+class hkMemoryAllocator;
 
 class hkArrayUtil
 {
@@ -2347,7 +2322,6 @@ struct hkArrayUtil {
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
 struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
 template <typename T>
 class hkArrayBase {
 public:
@@ -2690,11 +2664,7 @@ template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
 class hkMapBase
 {
 public:
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
+    struct Pair;
 
     VAL getWithDefault(KEY key, VAL def) const;
 
@@ -2792,11 +2762,7 @@ template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
 class hkMapBase
 {
 public:
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
+    struct Pair;
 
     VAL getWithDefault(KEY key, VAL def) const;
 
@@ -2896,11 +2862,7 @@ template<typename KEY, typename VAL, typename OPS = hkMapOperations<KEY> >
 class hkMapBase
 {
 public:
-    struct Pair
-    {
-        KEY key;
-        VAL val;
-    };
+    struct Pair;
 
     VAL getWithDefault(KEY key, VAL def) const;
 

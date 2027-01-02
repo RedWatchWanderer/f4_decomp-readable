@@ -13,20 +13,11 @@
 #include "types/TESObjectCELL.h"
 #include "types/BGSLoadFormBuffer.h"
 #include "NiPointer.h"
+#include "TESObjectREFR.h"
 
 // @f4 0x14000b930  shared/ai/BGSAIWorldLocationRefRadius.cpp:270
 namespace ns_BGSAIWorldLocationRefRadius_GetWorldSpace {
 
-class TESWorldSpace;
-
-// A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-    // src: f4decomp_symbols.json (TESObjectREFR::GetWorldspace)
-    TESWorldSpace* GetWorldspace();
-    // src: f4decomp_symbols.json (TESObjectREFR::CanBeMoved)
-    bool CanBeMoved();
-};
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -42,15 +33,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -155,7 +144,7 @@ TESWorldSpace* BGSAIWorldLocationRefRadius::GetWorldSpace() const
     NiPointer<TESObjectREFR> spref;
     BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(hRef, spref);
     if (spref) {
-        return spref->GetWorldspace();
+        return spref->GetWorldSpace();
     }
     return nullptr;
 }
@@ -164,16 +153,6 @@ TESWorldSpace* BGSAIWorldLocationRefRadius::GetWorldSpace() const
 // @f4 0x14000b9a0  shared/ai/BGSAIWorldLocationRefRadius.cpp:282
 namespace ns_BGSAIWorldLocationRefRadius_IsMobile {
 
-class TESWorldSpace;
-
-// A placed reference.  src: PC_PDB_2019 (TESObjectREFR bases)
-class TESObjectREFR : public TESForm, public BSHandleRefObject {
-public:
-    // src: f4decomp_symbols.json (TESObjectREFR::GetWorldspace)
-    TESWorldSpace* GetWorldspace();
-    // src: f4decomp_symbols.json (TESObjectREFR::CanBeMoved)
-    bool CanBeMoved();
-};
 
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<TESObjectREFR>)
 template <class T>
@@ -189,15 +168,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -466,7 +443,6 @@ namespace ns_BGSAIWorldLocationRefRadius_SaveGame {
 // src: PC_PDB_2019 0x14000bcd0 (function name, parameter name)
 // src: PDB 1.10.155 (class, member, method and parameter names, slots, bases, layouts, the save helpers' layering)
 
-class TESObjectREFR;
 
 // src: PDB 1.10.155 (IncRefCount, DecRefCount, QHandleEntryIndex): the low ten bits of the count word are the
 // references, which the game's own copy of DecRefCount (0x14000aa20) tests, the bits from 11 up the object's handle entry
@@ -525,7 +501,7 @@ public:
             unsigned int uiAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
-            if (!rEntry.IsValid(uiAge) || spSmartPointerOut->QHandleEntryIndex() != uiIndex)
+            if (!rEntry.IsValid(uiAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiIndex)
             {
                 aHandle.SetBitwiseNull();
                 spSmartPointerOut = 0;
@@ -550,11 +526,6 @@ public:
     }
 };
 
-
-// src: PDB 1.10.155 (bases)
-class TESObjectREFR : public TESForm, public BSHandleRefObject
-{
-};
 
 // src: PDB 1.10.155 (members, the virtual destructor, SaveDataEndian, ExpandBuffer, SaveFormID, the SaveFormID template
 // for a handle with its local spForm, the SaveData overloads used here and SaveSimpleData, with their parameters);

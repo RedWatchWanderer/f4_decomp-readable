@@ -14,6 +14,7 @@
 #include "BSScript_ErrorLogger.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "TESForm.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413f2200  shared/formcomponents/TESLeveledList.h:263
 void* BGSTESLevCharacterBindings_lambda_e192f167_ctor(void** self, void* value) { *self = value; return self; }
@@ -22,11 +23,8 @@ void* BGSTESLevCharacterBindings_lambda_e192f167_ctor(void** self, void* value) 
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 uint32_t BGSTESLevCharacterBindings_lambda_e192f167_operator_call(char* self, TESForm* apForm)
 {
-    char* value1 = *reinterpret_cast<char**>(self);
-    uint32_t value2 = *reinterpret_cast<uint32_t*>(value1);
-    uint32_t value3 = apForm->iFormID;
-    bool value4 = value3 != value2;
-    return value4;
+    uint32_t value2 = *reinterpret_cast<uint32_t*>(*reinterpret_cast<char**>(self));
+    return apForm->iFormID != value2;
 }
 
 // @f4 0x1413f2230  game/script/bindings/BGSTESLevCharacterBindings.cpp:27
@@ -230,10 +228,6 @@ NativeFunction* BSScript_NativeFunction0_TESLevCharacter_void_ctor(NativeFunctio
 
 // @f4 0x1413f2690
 namespace ns_BSScript_NativeFunction0_TESLevCharacter_void_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_TESLevCharacter_void_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -241,21 +235,13 @@ void* BSScript_NativeFunction0_TESLevCharacter_void_scalar_deleting_dtor(void* a
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 }   // namespace ns_BSScript_NativeFunction0_TESLevCharacter_void_scalar_deleting_dtor
 
 // @f4 0x1413f26f0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction2_scalar_deleting_dtor_TESLevCharacter(void* apArg1, int apArg2)
@@ -263,11 +249,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_TESLevCharacter(void* apArg1
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -486,7 +468,7 @@ void* UnpackScriptForm(const void* akVar) {
 // @f4 0x1413f29f0  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction0_TESLevCharacter_void_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction0 {
 public:
     bool BSScript_NativeFunction0_TESLevCharacter_void_HasStub();
 
@@ -496,7 +478,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction0_TESLevCharacter_void_HasStub()
+bool NativeFunction0::BSScript_NativeFunction0_TESLevCharacter_void_HasStub()
 {
     return pStub != 0;
 }
@@ -505,7 +487,7 @@ bool TESFile::BSScript_NativeFunction0_TESLevCharacter_void_HasStub()
 // @f4 0x1413f2a00  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_HasStub_TESLevCharacter {
 class BSFile;
-class TESFile {
+class NativeFunction2 {
 public:
     bool BSScript_NativeFunction2_HasStub_TESLevCharacter();
 
@@ -515,7 +497,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction2_HasStub_TESLevCharacter()
+bool NativeFunction2::BSScript_NativeFunction2_HasStub_TESLevCharacter()
 {
     return pStub != 0;
 }

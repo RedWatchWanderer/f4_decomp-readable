@@ -2217,11 +2217,7 @@ class Log;
 
 namespace GFx {
 
-class MovieImpl
-{
-public:
-    Log* GetCachedLog() const;
-};
+class MovieImpl;
 
 class ASMovieRootBase
 {
@@ -2541,16 +2537,16 @@ extern uint8_t Scaleform_Render_Matrix3x4_float_Identity[];
 
 uint32_t * Scaleform_GFx_DisplayObjectBase_GetMatrix3D(int64_t self)
 {
-  uint64_t value1;
+  uint64_t renNode;
 
   uint32_t *value2 = *(uint32_t **)(self + 0x60);
   if (value2 == nullptr) {
-    value1 = *(uint64_t *)(self + 0x48);
-    if (value1 != 0) {
+    renNode = *(uint64_t *)(self + 0x48);
+    if (renNode != 0) {
       return (uint32_t *)
              (*(int64_t *)
-               (*(int64_t *)((value1 & 0xfffffffffffff000) + 0x20) + 0x28 +
-               ((int64_t)((value1 - (value1 & 0xfffffffffffff000)) - 0x38) / 0x38 & 0xffffffffU) * 8
+               (*(int64_t *)((renNode & 0xfffffffffffff000) + 0x20) + 0x28 +
+               ((int64_t)((renNode - (renNode & 0xfffffffffffff000)) - 0x38) / 0x38 & 0xffffffffU) * 8
                ) + 0x10);
     }
     value2 = (uint32_t *)Scaleform_Render_Matrix3x4_float_Identity;
@@ -2623,16 +2619,16 @@ extern uint8_t Scaleform_Render_Matrix2x4_float_Identity[];
 
 uint32_t * Scaleform_GFx_DisplayObjectBase_GetMatrix(int64_t self)
 {
-  uint64_t value1;
+  uint64_t renNode;
 
   uint32_t *value2 = *(uint32_t **)(self + 0x60);
   if (value2 == nullptr) {
-    value1 = *(uint64_t *)(self + 0x48);
-    if (value1 != 0) {
+    renNode = *(uint64_t *)(self + 0x48);
+    if (renNode != 0) {
       return (uint32_t *)
              (*(int64_t *)
-               (*(int64_t *)((value1 & 0xfffffffffffff000) + 0x20) + 0x28 +
-               ((int64_t)((value1 - (value1 & 0xfffffffffffff000)) - 0x38) / 0x38 & 0xffffffffU) * 8
+               (*(int64_t *)((renNode & 0xfffffffffffff000) + 0x20) + 0x28 +
+               ((int64_t)((renNode - (renNode & 0xfffffffffffff000)) - 0x38) / 0x38 & 0xffffffffU) * 8
                ) + 0x10);
     }
     value2 = (uint32_t *)Scaleform_Render_Matrix2x4_float_Identity;
@@ -2767,19 +2763,19 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_DisplayObject_GetMouseX
 
 // @f4 0x1421e60e0  Scaleform/gfx/GFx_DisplayObject.h:363
-void Scaleform_GFx_NumberUtil_NaN();
+double Scaleform_GFx_NumberUtil_NaN();
 
-void Scaleform_GFx_DisplayObjectBase_GetMouseX(void)
+double Scaleform_GFx_DisplayObjectBase_GetMouseX(void)
 {
-    Scaleform_GFx_NumberUtil_NaN();
+    return Scaleform_GFx_NumberUtil_NaN();
 }
 
 // @f4 0x1421e61e0  Scaleform/gfx/GFx_DisplayObject.h:365
-void Scaleform_GFx_NumberUtil_NaN();
+double Scaleform_GFx_NumberUtil_NaN();
 
-void Scaleform_GFx_DisplayObjectBase_GetMouseY(void)
+double Scaleform_GFx_DisplayObjectBase_GetMouseY(void)
 {
-    Scaleform_GFx_NumberUtil_NaN();
+    return Scaleform_GFx_NumberUtil_NaN();
 }
 
 // @f4 0x1421e61f0  Scaleform/gfx/GFx_DisplayObject.h:688
@@ -2863,11 +2859,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -2905,17 +2896,12 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
 class MemoryHeap : public ListNode<MemoryHeap>
 {
 };
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2988,9 +2974,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -5301,11 +5284,6 @@ namespace Scaleform {
     typedef double  Double;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -5356,17 +5334,10 @@ private:
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -5443,9 +5414,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -5535,17 +5503,6 @@ enum GStatRenderer
         StatRender_MatrixPool_Mem,
         StatRender_Text_Mem,
         StatRender_Font_Mem
-};
-}
-namespace Scaleform {
-class   AcquireInterface
-{
-};
-class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
-{
-};
-class Event : public Waitable, public AcquireInterface
-{
 };
 }
 namespace Scaleform {
@@ -5710,9 +5667,6 @@ class DisplayHandle : public RTHandle
 class Entry
 {
 };
-struct EntryPageBase : public ListNode<EntryPageBase>
-{
-};
 class Context
 {
 public:
@@ -5758,9 +5712,7 @@ class Value : public ListNode<Value>
 {
     friend class MovieImpl;
 protected:
-    class ObjectInterface : public NewOverrideBase<StatMV_Other_Mem>
-    {
-    };
+    class ObjectInterface;
 };
 typedef Render::DisplayHandle<Render::TreeRoot> MovieDisplayHandle;
 class Movie : public RefCountBase<Movie, StatMV_Other_Mem>, public StateBag
@@ -5825,11 +5777,6 @@ class StateBagImpl : public RefCountBase<StateBagImpl, Stat_Default_Mem>,
 }}
 namespace Scaleform { namespace GFx {
 using namespace Render;
-}}
-namespace Scaleform { namespace GFx {
-class MouseState
-{
-};
 }}
 namespace Scaleform { namespace Render {
 class ScreenToWorld
@@ -6410,11 +6357,11 @@ void Scaleform_GFx_DisplayObject_OnEventUnload(layout::DisplayObject* self)
   if (self->pNameHandle.pObject != 0) {
     self->pNameHandle.pObject->pCharacter = nullptr;
   }
-  uint8_t value1 = self->AvmObjOffset;
-  if (value1 == 0) {
+  uint8_t avmObjOffset = self->AvmObjOffset;
+  if (avmObjOffset == 0) {
     return;
   }
-                     ((Callback1V)(*(uint64_t *)(*(int64_t *)(reinterpret_cast<int64_t>(self) + (uint64_t)value1 * 4) + 0x50)))(reinterpret_cast<int64_t>(self) + (uint64_t)value1 * 4);
+                     ((Callback1V)(*(uint64_t *)(*(int64_t *)(reinterpret_cast<int64_t>(self) + (uint64_t)avmObjOffset * 4) + 0x50)))(reinterpret_cast<int64_t>(self) + (uint64_t)avmObjOffset * 4);
 }
 
 // @f4 0x1421e7ab0  Scaleform/gfx/GFx_DisplayObject.cpp:823
@@ -7548,8 +7495,7 @@ void Scaleform_GFx_DisplayObjectBase_SetFilters(void* apArg1, void* apArg2)
     void* result = Scaleform_GFx_DisplayObjectBase_GetRenderNode(apArg1);
     if (result != 0)
     {
-        void* result2 = Scaleform_GFx_DisplayObjectBase_GetRenderNode(apArg1);
-        Scaleform_Render_TreeNode_SetFilters(result2, apArg2);
+        Scaleform_Render_TreeNode_SetFilters(Scaleform_GFx_DisplayObjectBase_GetRenderNode(apArg1), apArg2);
     }
 }
 
@@ -8093,25 +8039,25 @@ void Scaleform_GFx_DisplayObjectBase_SetMatrix3D(DisplayObjectBase* self,uint32_
 {
   uint64_t renderNode;
 
-  IndirectTransformDataType* value1 = self->pIndXFormData;
-  if (value1 == 0) {
+  IndirectTransformDataType* indXFormData = self->pIndXFormData;
+  if (indXFormData == 0) {
     renderNode = Scaleform_GFx_DisplayObjectBase_GetRenderNode((uint64_t)(self));
     Scaleform_Render_TreeNode_SetMatrix3D(renderNode, (uint64_t)(m));
     Scaleform_GFx_DisplayObjectBase_UpdateViewAndPerspective((uint64_t)(self));
     return;
   }
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[0][0]) = *m;
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[0][1]) = m[1];
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[0][2]) = m[2];
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[0][3]) = m[3];
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[1][0]) = m[4];
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[1][1]) = m[5];
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[1][2]) = m[6];
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[1][3]) = m[7];
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[2][0]) = m[8];
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[2][1]) = m[9];
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[2][2]) = m[10];
-  *reinterpret_cast<uint32_t*>(&value1->OrigTransformMatrix.M[2][3]) = m[0xb];
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[0][0]) = *m;
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[0][1]) = m[1];
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[0][2]) = m[2];
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[0][3]) = m[3];
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[1][0]) = m[4];
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[1][1]) = m[5];
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[1][2]) = m[6];
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[1][3]) = m[7];
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[2][0]) = m[8];
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[2][1]) = m[9];
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[2][2]) = m[10];
+  *reinterpret_cast<uint32_t*>(&indXFormData->OrigTransformMatrix.M[2][3]) = m[0xb];
   self->pIndXFormData->IsOrig3D = true;
   renderNode = Scaleform_GFx_DisplayObjectBase_GetRenderNode((uint64_t)(self));
   Scaleform_Render_ContextImpl_Entry_getWritableData(renderNode, (uint64_t)(1));
@@ -8136,11 +8082,6 @@ typedef long                SInt32;
 }
 namespace Scaleform {
     typedef double  Double;
-}
-namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 }
 namespace Scaleform {
 enum StatBasicValues
@@ -8180,17 +8121,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -8230,9 +8161,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -8300,9 +8228,6 @@ class   AcquireInterface
 {
 };
 class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
-{
-};
-class Event : public Waitable, public AcquireInterface
 {
 };
 }
@@ -8453,12 +8378,6 @@ class ResourceId
 {
 };
 class FileTypeConstants
-{
-};
-}}
-namespace Scaleform {
-namespace GFx {
-class StateBag : public FileTypeConstants
 {
 };
 }}
@@ -8684,8 +8603,8 @@ void Scaleform_GFx_DisplayObject_SetOriginalName(layout::DisplayObject* self,lay
   if ((value3 == 0) && (value3 = Scaleform_GFx_DisplayObject_CreateCharacterHandle((uint64_t)(self)), value3 == 0)) {
     return;
   }
-  layout::ASStringNode* value2 = name->pNode;
-  int *value1 = (int *)(reinterpret_cast<int64_t>(value2) + 0x18);
+  layout::ASStringNode* node = name->pNode;
+  int *value1 = (int *)(reinterpret_cast<int64_t>(node) + 0x18);
   ++*value1;
   layout::ASStringNode* last = value3->OriginalName.pNode;
   value1 = (int *)(reinterpret_cast<int64_t>(last) + 0x18);
@@ -8693,7 +8612,7 @@ void Scaleform_GFx_DisplayObject_SetOriginalName(layout::DisplayObject* self,lay
   if (*value1 == 0) {
     Scaleform_GFx_ASStringNode_ReleaseNode((void *)last);
   }
-  value3->OriginalName.pNode = value2;
+  value3->OriginalName.pNode = node;
 }
 
 // @f4 0x1421e9b80  Scaleform/gfx/GFx_DisplayObject.cpp:307
@@ -9665,7 +9584,7 @@ struct Object {
     float m00;
     float m01;
     float m02;
-    float m03;
+    float M_0_3;
     float m10;
     float m11;
     float m12;
@@ -9679,7 +9598,7 @@ struct Object {
 Object* Scaleform_Render_Matrix3x4_float_Translation(Object* matrix, float tX, float tY, float tZ)
 {
     memset(matrix, 0, 0x30);
-    matrix->m03 = tX;
+    matrix->M_0_3 = tX;
     matrix->m13 = tY;
     matrix->m23 = tZ;
     matrix->m00 = 1.0f;

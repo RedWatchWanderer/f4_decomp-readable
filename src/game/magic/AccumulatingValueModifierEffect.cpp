@@ -4,7 +4,7 @@
 #include <new>
 #include <windows.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "shared/EffectSettingData.h"
@@ -197,8 +197,7 @@ extern float fMagicAccumulatingModifierEffectHoldDuration_uValue_str;
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void AccumulatingValueModifierEffect_BeginHold(AccumulatingValueModifierEffect* self)
 {
-    float value1 = fMagicAccumulatingModifierEffectHoldDuration_uValue_str;
-    self->fHoldTimer = value1;
+    self->fHoldTimer = fMagicAccumulatingModifierEffectHoldDuration_uValue_str;
 }
 
 // @f4 0x140c4d390  game/magic/AccumulatingValueModifierEffect.cpp:136
@@ -1067,11 +1066,6 @@ int Ref::FinishActiveEffectVisitor_operator_call(Ref* arspEffect)
 
 // @f4 0x140c4e040
 namespace ns_AccumulatingValueModifierEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class AccumulatingValueModifierEffect;
 
 void ActiveEffect_dtor(AccumulatingValueModifierEffect* object);  // AccumulatingValueModifierEffect's destructor
@@ -1082,10 +1076,7 @@ void* ScalarDeletingDestructor(AccumulatingValueModifierEffect* object, unsigned
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

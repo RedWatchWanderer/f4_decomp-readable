@@ -12,6 +12,7 @@
 #include "BSScript_IVirtualMachine.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include <memory>
 #include "TESForm.h"
@@ -193,20 +194,6 @@ private:
 };
 }
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t, unsigned, bool);
-protected:
-    static void UpdateInitState(char*, unsigned*);
-};
-
 class Workshop_CaravanMenu : public GameMenuBase {
 public:
     Workshop_CaravanMenu(const UIMessage&);
@@ -228,7 +215,7 @@ Workshop_CaravanMenu::Workshop_CaravanMenu(const UIMessage&)
                              "root1", static_cast<Scaleform::GFx::Movie::ScaleModeType>(::Scaleform::GFx::Movie_ScaleModeType::SM_ExactFit), 0.0f);
     SendHUDMessage_PushHudMode(HUDMode::QWorkshopCaravanMode());
     // Size of the complete FX object, including its four embedded shader targets.
-    void* storage = MemoryManager::GetSingleton().Allocate(0x370, 0, false);
+    void* storage = operator new(0x370);
     BSGFxShaderFXTarget* replacement = new (storage) FXWorkshopCaravanMenu(menuObj);
     if (replacement != filterHolder) {
         delete filterHolder;
@@ -1070,19 +1057,6 @@ class BSPointerHandle : public H
 };
 
 
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager buffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager init fence
-
-// MemoryManager::UpdateInitState(char*, unsigned int*), protected static in the game.
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-
-inline MemoryManager& GetMemoryManager()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 template <class T, int N>
 class DynamicMemoryManagementPol
 {
@@ -1098,7 +1072,7 @@ public:
 		char* p = pString;
 		if (p)
 		{
-			GetMemoryManager().Deallocate(p, false);
+			MemoryManager::Instance().Deallocate(p, false);
 			pString = 0;
 		}
 	}

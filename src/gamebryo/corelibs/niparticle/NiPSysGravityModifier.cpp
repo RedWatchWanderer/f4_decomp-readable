@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
 #include "NiAVObject.h"
@@ -59,13 +59,8 @@ struct NiPSysGravityModifier
 	bool m_bWorldAligned;                 // +0x58
 };
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 NiPSysGravityModifier* NiPSysGravityModifier_ctor(void* memory);
 void NiPSysModifier_CopyMembers(void* self, void* clone, void* cloning);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_NiPSysGravityModifier_CreateClone
 {
@@ -77,9 +72,7 @@ struct ContextSave_NiPSysGravityModifier_CreateClone
 NiObject* NiPSysGravityModifier_CreateClone(NiPSysGravityModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysGravityModifier_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysGravityModifier), 0, false);
+	void* memory = operator new(sizeof(NiPSysGravityModifier));
 	NiPSysGravityModifier* pkObject;
 	if (memory)
 		pkObject = NiPSysGravityModifier_ctor(memory);
@@ -279,25 +272,26 @@ void NiPoint3_SaveBinary(uint64_t, uint64_t);
 
 void NiPSysGravityModifier_SaveBinary(int64_t self,int64_t *kStream)
 {
+  NiStream* pNiStream = reinterpret_cast<NiStream*>(kStream);
   NiPSysModifier_SaveBinary();
   reinterpret_cast<NiStream*>(kStream)->SaveLinkID(reinterpret_cast<const NiObject*>(*(uint64_t *)&((fields::NiPSysGravityModifier *)self)->m_pkGravityObj));
   NiPoint3_SaveBinary((uint64_t)(self + 0x38),(uint64_t)(kStream));
-  int64_t *value1 = (int64_t *)kStream[0x74];
+  int64_t *value1 = (int64_t *)reinterpret_cast<int64_t&>(pNiStream->m_pkOstr);
   int64_t value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x44), (uint64_t)(4));
   value1[1] += value2;
-  value1 = (int64_t *)kStream[0x74];
+  value1 = (int64_t *)reinterpret_cast<int64_t&>(pNiStream->m_pkOstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x48), (uint64_t)(4));
   value1[1] += value2;
-  value1 = (int64_t *)kStream[0x74];
+  value1 = (int64_t *)reinterpret_cast<int64_t&>(pNiStream->m_pkOstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x4c), (uint64_t)(4));
   value1[1] += value2;
-  value1 = (int64_t *)kStream[0x74];
+  value1 = (int64_t *)reinterpret_cast<int64_t&>(pNiStream->m_pkOstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x50), (uint64_t)(4));
   value1[1] += value2;
-  value1 = (int64_t *)kStream[0x74];
+  value1 = (int64_t *)reinterpret_cast<int64_t&>(pNiStream->m_pkOstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x54), (uint64_t)(4));
   value1[1] += value2;
-  value1 = (int64_t *)kStream[0x74];
+  value1 = (int64_t *)reinterpret_cast<int64_t&>(pNiStream->m_pkOstr);
   value2 = reinterpret_cast<NiBinaryStream*>(value1)->DoWrite(reinterpret_cast<const void*>(self + 0x58), (uint64_t)(1));
   value1[1] += value2;
 }
@@ -579,10 +573,6 @@ void NiStreamSaveEnum_NiPSysGravityModifier_ForceType(NiStream* kStream, void* c
 }   // namespace ns_NiStreamSaveEnum_NiPSysGravityModifier_ForceType
 
 // @f4 0x141c60410
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifier_dtor(void*, int);
 
 void* NiPSysGravityModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -590,11 +580,7 @@ void* NiPSysGravityModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

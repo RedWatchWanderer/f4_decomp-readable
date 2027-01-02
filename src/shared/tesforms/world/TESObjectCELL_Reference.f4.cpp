@@ -13,7 +13,7 @@
 #include "BSSimpleList.h"
 #include <new>
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "NiExtraData.h"
 #include "NiObject.h"
@@ -130,12 +130,6 @@ void TESObjectCELL_QueueAttachChild(TESObjectREFR* apRef, NiNode* apParent, bool
 namespace ns_TESObjectCELL_UnqueueAttachChild {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
 extern void* BSTSingletonSDMBase_pinstanceS_QueuedCellAttachManager;
-
-class Object
-{
-public:
-    virtual void Slot0();
-};
 
 void QueuedCellAttachManager_UnqueueAttach_TESObjectCELL_Reference(void* manager, void* object);
 
@@ -466,7 +460,7 @@ public:
     void AddFlickeringLight(BSPointerHandle_TESObjectREFR ahRef);
 
     uint8_t unk000[0xd0];
-    LOADED_CELL_DATA* pCellData;
+    LOADED_CELL_DATA* pLoadedData;
 };
 
 // src: PC_PDB_2019 0x1403e19d0
@@ -476,8 +470,8 @@ void TESObjectCELL::AddFlickeringLight(BSPointerHandle_TESObjectREFR ahRef)
     TESObjectREFR* spref = nullptr;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(ahRef, spref);
     NiPointer<TESObjectREFR> spRef(spref, NiPointer<TESObjectREFR>::Adopt());
-    if (pCellData && spRef && spRef->Get3D() && spRef->Get3D()->IsNode()) {
-        BSTArray_Add_BGSProcedureStayAway(reinterpret_cast<ObjectRefHandleArray*>(pCellData->FlickeringLightA), ahRef);
+    if (pLoadedData && spRef && spRef->Get3D() && spRef->Get3D()->IsNode()) {
+        BSTArray_Add_BGSProcedureStayAway(reinterpret_cast<ObjectRefHandleArray*>(pLoadedData->FlickeringLightA), ahRef);
     }
 }
 }   // namespace ns_TESObjectCELL_AddFlickeringLight
@@ -504,14 +498,14 @@ public:
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }
   void Set(T *apObject) {
-    T *pold = m_pObject;
-    if (pold != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pold)
-        pold->DecRefCount();
-    }
+      if (m_pObject != apObject) {
+          T *pold = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pold)
+              pold->DecRefCount();
+      }
   }
 };
 
@@ -534,20 +528,26 @@ extern BSHandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEn
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &aHandle,
-                              NiPointer<T> &spSmartPointerOut) {
-    if (aHandle.uiHandle) {
-      unsigned int uiindex = aHandle.uiHandle & 0x1fffff;
-      unsigned int uiage = aHandle.uiHandle & 0x3e00000;
-      BSHandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiindex];
-      spSmartPointerOut.Set(static_cast<T *>(entry.pObject));
-      if (!(entry.uiState & 0x4000000) || (entry.uiState & 0x3e00000) != uiage ||
-          (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) != uiindex) {
-        spSmartPointerOut.Set(0);
-        aHandle.uiHandle = 0;
+                                NiPointer<T> &spSmartPointerOut)
+  {
+      const unsigned int bits = aHandle.uiHandle;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          BSHandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          spSmartPointerOut.Set(static_cast<T*>(entry.pObject));
+          if (!(entry.uiState & 0x4000000) || (entry.uiState & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != index)
+          {
+              aHandle.uiHandle = 0;
+              spSmartPointerOut.Set(0);
+          }
       }
-    } else
-      spSmartPointerOut.Set(0);
-    return spSmartPointerOut.m_pObject != 0;
+      else
+      {
+          spSmartPointerOut.Set(0);
+      }
+      return spSmartPointerOut.m_pObject != 0;
   }
 };
 
@@ -795,10 +795,6 @@ void TESObjectCELL::RemoveEmittanceRef(BSPointerHandle<TESObjectREFR> ahRef)
 namespace ns_TESObjectCELL_AddActivatingRef {
 extern bool BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(void * aHandle, void * spSmartPointerOut);
 extern void BSSimpleList_AddTail(void *self, void * item, void * apAllocateFn, void * apArg);
-extern void MemoryManager_UpdateInitState(char * apInstanceBuffer, unsigned int * apuiInitFence);
-extern void * MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
@@ -830,11 +826,6 @@ public:
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RefHandle;
 typedef BSSimpleList<RefHandle> RefList;
 struct RefNode : RefList {
-    static void *operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), size, 0, false);
-    }
     static RefList MakeNode(const RefHandle &handle) {
         RefList value = { handle, 0 };
         return value;
@@ -915,15 +906,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -1152,8 +1141,6 @@ class BSSimpleListT {
 public:
     BSSimpleListT() : m_item(), m_pkNext(0) {}
     BSSimpleListT(const T& aItem) : m_item(aItem), m_pkNext(0) {}
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 
     bool IsEmpty() const { return !m_item; }
     __forceinline void AddHeadIfValid(const T& aItem)
@@ -1526,7 +1513,6 @@ static __forceinline void DecRefCount(uint8_t *obj)
 void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
 {
     int64_t v6;
-    bool v7;
     char refPersists;
     uint32_t href;
     int64_t spref;
@@ -1539,8 +1525,7 @@ void TESObjectCELL_AddReferenceSimple(uint8_t *self,uint8_t *apRef)
         BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle((uint8_t *)&href,apRef);
     }
     if ((apRef != nullptr) && (*(int64_t *)&((fields::TESObjectREFR *)apRef)->data_pObjectReference != 0)) {
-        v7 = ((TESObjectCELL *)(self))->GetPersistentCell();
-        if (v7) {
+        if (((TESObjectCELL *)(self))->GetPersistentCell()) {
             ((TESObjectCELL *)(self))->CellRefLockEnter();
             BSTArray_NiPointer_TESObjectREFR_BSTArrayHeapAllocator_Add_TESObjectREFR (self + 0x70,apRef);
             ((TESObjectCELL *)(self))->CellRefLockLeave();
@@ -1867,11 +1852,6 @@ class TESFileArray;
 
 enum ENUM_FORM_ID {
     ACHR_ID = 0x41
-};
-
-
-class BSFixedStringCS {
-    BSStringPool::Entry* pData;
 };
 
 
@@ -2481,26 +2461,12 @@ struct InitializedSpinLock : BSSpinLock
     }
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState (protected static in the game)
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 extern const BSFixedString NodeChildLockTag;   // the extra data's name
 
 class NiObject
 {
 public:
     virtual ~NiObject();
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
     long m_uiRefCount;
 };
 

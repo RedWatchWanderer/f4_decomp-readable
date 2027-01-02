@@ -2654,11 +2654,11 @@ static __forceinline KeyPair* scanList(
 }
 
 struct hk1AxisSweepT {
-    static int32_t collide(const hkAabb16* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkipped);
+    static int32_t collidePadding2(const hkAabb16* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkipped);
 };
 
 // src: PC_PDB_2019 0x1419e5d50
-int32_t hk1AxisSweepT::collide(const hkAabb16* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkippedOut) {
+int32_t hk1AxisSweepT::collidePadding2(const hkAabb16* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkippedOut) {
     KeyPair* endPair = pairsOut + maxNumPairs;
     numPairsSkippedOut.m_storage = 0;
     KeyPair* currentPair = pairsOut;
@@ -2856,11 +2856,11 @@ static __forceinline KeyPair* scanList(
 }
 
 struct hk1AxisSweepT {
-    static int32_t collide(const hkAabb24_16_24_WithKey* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkipped);
+    static int32_t collidePadding2(const hkAabb24_16_24_WithKey* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkipped);
 };
 
 // src: PC_PDB_2019 0x1419e6080
-int32_t hk1AxisSweepT::collide(const hkAabb24_16_24_WithKey* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkippedOut) {
+int32_t hk1AxisSweepT::collidePadding2(const hkAabb24_16_24_WithKey* pa, int32_t numA, KeyPair* __restrict pairsOut, int32_t maxNumPairs, hkPadSpu& numPairsSkippedOut) {
     KeyPair* endPair = pairsOut + maxNumPairs;
     numPairsSkippedOut.m_storage = 0;
     KeyPair* currentPair = pairsOut;
@@ -3453,11 +3453,7 @@ struct hkAabb16
     void hk1AxisSweepT_unsigned_short_hkAabb16_sortAabbs_hk1AxisSweep16(int size);
 };
 
-struct SortData16
-{
-    uint16_t m_key;
-    uint16_t m_userData;
-};
+struct SortData16;
 
 struct hkArray_hkRadixSort_SortData16
 {
@@ -3605,11 +3601,7 @@ struct hkAabb16
     void hk1AxisSweepT_unsigned_int_hkAabb16_sortAabbs_hk1AxisSweep16(int size);
 };
 
-struct SortData16
-{
-    uint16_t m_key;
-    uint16_t m_userData;
-};
+struct SortData16;
 
 struct hkArray_hkRadixSort_SortData16
 {
@@ -3760,11 +3752,7 @@ struct hkAabb16
     void hk1AxisSweepT_unsigned_int_hkAabb24_16_24_WithKey_sortAabbs_hk1AxisSweep16(int size);
 };
 
-struct SortData16
-{
-    uint16_t m_key;
-    uint16_t m_userData;
-};
+struct SortData16;
 
 struct hkArray_hkRadixSort_SortData16
 {

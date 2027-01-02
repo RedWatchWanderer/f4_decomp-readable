@@ -27,6 +27,7 @@
 #include "enums/BSEventNotifyControl.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class Event> class BSTValueRequestEvent;
@@ -813,18 +814,18 @@ void BSTEventSource_HUDEnemyHealthDisplayEvent::BSTEventSource_HUDEnemyHealthDis
 
 // @f4 0x140a2ca20  bscore/BSTOptional.h:178
 namespace ns_BSTOptional_HUDEnemyHealthDisplayData_dtor {
-class NiAVObject {
+class BSTOptional {
 public:
     uint8_t pad0[0x18];
     uint8_t unk18;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTOptional_HUDEnemyHealthDisplayData_dtor(NiAVObject* apArg1)
+void BSTOptional_HUDEnemyHealthDisplayData_dtor(BSTOptional* apArg1)
 {
     if (apArg1->unk18 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk18 = 0;
     }
 }
@@ -950,18 +951,18 @@ void LocalEventSource::BSTGlobalEvent_EventSource_HUDEnemyHealthDisplayEvent_dto
 
 // @f4 0x140a2cb60
 namespace ns_BSTValueEventSink_BSTEventValueData_dtor_HUDEnemyHealthDisplayEvent {
-class NiAVObject {
+class BSTEventValueData {
 public:
     uint8_t pad0[0x18];
     uint8_t unk18;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTValueEventSink_BSTEventValueData_dtor_HUDEnemyHealthDisplayEvent(NiAVObject* apArg1)
+void BSTValueEventSink_BSTEventValueData_dtor_HUDEnemyHealthDisplayEvent(BSTEventValueData* apArg1)
 {
     if (apArg1->unk18 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk18 = 0;
     }
 }
@@ -1119,12 +1120,6 @@ HUDEnemyHealthDisplayData* HUDEnemyHealthDisplayData_operator_assign(HUDEnemyHea
 
 // @f4 0x140a2cd30
 namespace ns_BSTEventSink_HUDEnemyHealthDisplayEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class HUDEnemyHealthDisplayEvent;
 
 // src: RTTI (BSTEventSink<HUDEnemyHealthDisplayEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -1142,9 +1137,7 @@ void* BSTEventSink<HUDEnemyHealthDisplayEvent>::BSTEventSink_HUDEnemyHealthDispl
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	}
 	return this;
 }
@@ -1153,13 +1146,9 @@ void* BSTEventSink<HUDEnemyHealthDisplayEvent>::BSTEventSink_HUDEnemyHealthDispl
 // @f4 0x140a2ce20
 namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent {
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent;
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern char BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
 
 void BSTEventSource_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent_dtor(void* registration);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t flags);
 
 // Deleting destructor: tears down the registration, clears the global
 // instance pointer and frees the object when bit 0 of flags is set.
@@ -1169,10 +1158,7 @@ void* BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_HUDEn
     object->vtable = &BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_HUDEnemyHealthDisplayEvent = 0;
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
     return object;
 }
@@ -1182,12 +1168,6 @@ void* BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEvent_HUDEn
 namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_HUDEnemyHealthDisplayEvent {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent;
@@ -1211,11 +1191,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
     BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -1223,10 +1199,6 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
 
 // @f4 0x140a2cf00
 namespace ns_HUDEnemyHealthDisplayData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* HUDEnemyHealthDisplayData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1234,11 +1206,7 @@ void* HUDEnemyHealthDisplayData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1246,22 +1214,14 @@ void* HUDEnemyHealthDisplayData_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140a2cf60
 namespace ns_HUDEnemyHealthMeter_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDEnemyHealthMeter_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDEnemyHealthMeter_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDEnemyHealthMeter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -1290,18 +1250,18 @@ template void BSTArray<BSTEventSink<HUDEnemyHealthDisplayEvent>*, BSTArrayHeapAl
 
 // @f4 0x140a2d160  bscore/BSTOptional.h:187
 namespace ns_BSTOptional_HUDEnemyHealthDisplayData_ClearValue {
-class NiAVObject {
+class BSTOptional {
 public:
     uint8_t pad0[0x18];
     uint8_t unk18;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTOptional_HUDEnemyHealthDisplayData_ClearValue(NiAVObject* apArg1)
+void BSTOptional_HUDEnemyHealthDisplayData_ClearValue(BSTOptional* apArg1)
 {
     if (apArg1->unk18 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk18 = 0;
     }
 }
@@ -1751,7 +1711,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<HUDEnemyHealthDisplayEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -1759,10 +1718,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<HUDEnemyHealthDisplayEvent >::P
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_HUDEnemyHealthDisplayEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<HUDEnemyHealthDisplayEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_HUDEnemyHealthDisplayEvent_ProcessEvent

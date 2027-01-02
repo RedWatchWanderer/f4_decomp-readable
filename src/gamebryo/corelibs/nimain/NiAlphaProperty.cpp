@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <new>
 #include <intrin.h>
@@ -17,18 +17,12 @@
 #include "types/NiExtraDataContainer.h"
 #include "types/NiStream.h"
 #include "types/NiProperty.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141baaf90  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:29
 namespace ns_NiAlphaProperty_CreateClone {
-struct MemoryManager;
 struct NiCloningProcess;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, uint32_t size, uint32_t alignment, bool aligned);
 
 class SceneProperty;
 void NiObjectNET_ctor(SceneProperty* property) throw();
@@ -63,16 +57,9 @@ struct NiAlphaProperty : SceneProperty
 
 void NiProperty_CopyMembers(const SceneProperty* property, SceneProperty* copy, NiCloningProcess* context);
 
-inline void* AllocateProperty(uint32_t size)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-}
-
 NiAlphaProperty* NiAlphaProperty::CreateClone(NiCloningProcess* kCloning) const
 {
-    NiAlphaProperty* copy = new (AllocateProperty(sizeof(NiAlphaProperty))) NiAlphaProperty;
+    NiAlphaProperty* copy = new NiAlphaProperty;
     NiProperty_CopyMembers(this, copy, kCloning);
     copy->m_uFlags.Flags = m_uFlags.Flags;
     copy->m_ucAlphaTestRef = m_ucAlphaTestRef;
@@ -270,11 +257,7 @@ namespace ns_NiAlphaProperty_CreateObject {
 extern "C" __declspec(thread) int32_t etMemContextS;
 
 // Memory-manager state and the block it hands out.  src: reasoned name
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
-extern "C" void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern "C" void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool flags);
 extern "C" void NiObjectNET_ctor(void* object);
 
 // The vtable of the object that is created.  src: RTTI (NiAlphaProperty)
@@ -302,10 +285,7 @@ NiAlphaProperty* NiAlphaProperty_CreateObject()
     guard.m_saved = etMemContextS;
     etMemContextS = 0x3b;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    NiAlphaProperty* property = (NiAlphaProperty*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x30, 0, 0);
+    NiAlphaProperty* property = (NiAlphaProperty*)operator new(0x30);
     if (property)
     {
         NiObjectNET_ctor(property);
@@ -388,24 +368,12 @@ void NiAlphaProperty_SDMInit()
 
 // @f4 0x141bab3a0  gamebryo/corelibs/nimain/NiAlphaProperty.cpp:216
 namespace ns_NiAlphaProperty_SDMShutdown {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
 
-extern NiRefObject* NiAlphaProperty_ms_spDefault;
+extern NiPointer<NiRefObject> NiAlphaProperty_ms_spDefault;
 
 void NiAlphaProperty_SDMShutdown()
 {
-	NiRefObject* pObject = NiAlphaProperty_ms_spDefault;
-	if (pObject)
-	{
-		NiAlphaProperty_ms_spDefault = 0;
-		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-			pObject->DeleteThis();
-	}
+	NiAlphaProperty_ms_spDefault = 0;
 }
 }   // namespace ns_NiAlphaProperty_SDMShutdown
 

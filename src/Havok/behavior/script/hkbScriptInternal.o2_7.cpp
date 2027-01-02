@@ -107,6 +107,29 @@ float hkbInternal_hks_endianSwap_float(float value)
 
 namespace hkbInternal
 {
+namespace hks
+{
+struct HksGlobal
+{
+    char pad0[0x590];
+    int m_heapAssertionFrequency; // +0x590
+};
+}
+}
+
+namespace hkbInternal
+{
+namespace hks
+{
+struct HeapAssertions
+{
+    uint64_t state; // +0x0
+};
+}
+}
+
+namespace hkbInternal
+{
     struct lua_State
     {
         char pad0[0x10];
@@ -125,13 +148,13 @@ void hkbInternal_hks_HeapAssertions_run(uint8_t* self)
     uint64_t v0;
     uint64_t t1;
     uint64_t t2;
-    uint64_t t0 = *(uint64_t*)(self);
+    uint64_t t0 = reinterpret_cast<hkbInternal::hks::HeapAssertions*>(self)->state;
     if (t0 != (uint64_t)0) {
         t1 = ((hkbInternal::lua_State*)t0)->m_global;
-        if ((int32_t)*(uint32_t*)((uint8_t*)t1 + 0x590) > 0) {
+        if ((int32_t)reinterpret_cast<hkbInternal::hks::HksGlobal*>(t1)->m_heapAssertionFrequency > 0) {
             *(uint32_t*)((uint8_t*)t1 + 0x594) = (((uint32_t*)((uint8_t*)t1 + 0x594))[0] + 1);
-            if (*(uint32_t*)((uint8_t*)t1 + 0x594) == *(uint32_t*)((uint8_t*)t1 + 0x590)) {
-                t2 = *(uint64_t*)(self);
+            if (*(uint32_t*)((uint8_t*)t1 + 0x594) == reinterpret_cast<hkbInternal::hks::HksGlobal*>(t1)->m_heapAssertionFrequency) {
+                t2 = reinterpret_cast<hkbInternal::hks::HeapAssertions*>(self)->state;
                 *(uint64_t*)((uint8_t*)l28 + 0x8) = (uint64_t)0;
                 *l28 = (uint64_t)hkbInternal_hks_ReachableChunksAreValid_vftable;
                 *(uint64_t*)((uint8_t*)l28 + 0x10) = t2;
@@ -937,7 +960,7 @@ namespace hks {
 
 class HksCharacterBuffer {
 public:
-    void getDataLen() const;
+    void pop() const;
 private:
     void* m_state;                      // 0x00
     char* m_buffer;                     // 0x08
@@ -949,7 +972,7 @@ private:
 } // namespace hkbInternal
 
 // src: PC_PDB_2019 0x141a1e700
-void hkbInternal::hks::HksCharacterBuffer::getDataLen() const
+void hkbInternal::hks::HksCharacterBuffer::pop() const
 {
     --m_dataLen;
 }
@@ -1531,13 +1554,13 @@ struct CompilerLexer
 struct CompilerStateInterface
 {
     virtual void vf0();
-    virtual void vf1();
+    virtual void signalError();
 };
 
 
 void CompilerLexer::signalError()
 {
-    m88->vf1();
+    m88->signalError();
 }
 }   // namespace ns_hkbInternal_hks_CompilerLexer_signalError
 

@@ -310,12 +310,6 @@ class Block;
 class Stream;
 } // namespace hkBlockStreamBase
 class hkThreadLocalBlockStreamAllocator;
-struct hknpMaterialId {
-  hkUint16 m_value;
-};
-struct hknpMotionPropertiesId {
-  hkUint16 m_value;
-};
 struct hknpBodyQuality {
   enum FlagsEnum {
     NeighborWelding = 0x80,
@@ -333,17 +327,6 @@ struct hknpMaterial {
   char m_nameAndSharing[12];
   hknpCollisionFlags m_flags;
   char m_properties[64];
-};
-struct hknpMotionProperties {
-  enum FlagsEnum : int;
-  unsigned m_isExclusive;
-  hkFlags<FlagsEnum, unsigned> m_flags;
-  char m_properties[56];
-};
-class hknpMotion {
-public:
-  char m_state[56];
-  hknpMotionPropertiesId m_motionPropertiesId;
 };
 struct hknpCdBodyBase {
   const hknpBody *m_body;
@@ -1161,8 +1144,6 @@ void Manager::hknpModifierManager_fireWeldingModifier(void* tl, void* sharedData
 
 // @f4 0x141786610  Havok/physics/physics/dynamics/world/modifiermanager/hknpModifierManager.inl:89
 namespace ns_hknpModifierManager_getCombinedBodyRootFlags_hknpMotionProperties {
-struct hknpMotionPropertiesId { unsigned short m_value; };   // the members used here
-struct hknpMotion { char pad00[0x38]; hknpMotionPropertiesId m_motionPropertiesId; };   // the members used here
 
 uint32_t * hknpModifierManager_getCombinedBodyRootFlags_hknpMotionProperties(layout::hknpModifierManager* argument1,uint32_t *argument2,int64_t argument3,hknpCdBodyBase* argument4, hknpCdBodyBase* argument5,int64_t argument6)
 {

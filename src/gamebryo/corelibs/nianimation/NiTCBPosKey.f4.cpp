@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiTCBPosKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <type_traits>
 #include <new>
 #include "NiPoint3.h"
@@ -101,18 +102,9 @@ NiAnimationKey* NiTCBPosKey::CreateFromStream(NiStream& stream, unsigned int uiN
 extern "C" {
     extern uint32_t MemoryManager_Instance_uiinitFence;
     extern uint8_t MemoryManager_Instance_cbuffer[];
-    void MemoryManager_UpdateInitState(void* mm, uint32_t* flag);
 }
 
 struct Elem {
-    void* operator new[](size_t bytes)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(bytes, 0, false);
-    }
-
     void operator delete[](void*) {}
 
     uint32_t value;

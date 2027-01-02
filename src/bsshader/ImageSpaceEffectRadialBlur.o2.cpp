@@ -4,7 +4,7 @@
 #include <math.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/Member40_Object.h"
 
 // @f4 0x142899dc0  bsshader/ImageSpaceEffectRadialBlur.cpp:32
@@ -135,11 +135,6 @@ struct ImageSpaceEffectRadialBlur
     ImageSpaceEffectRadialBlur* ImageSpaceEffectRadialBlur_scalar_deleting_dtor(uint32_t flags);
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void ImageSpaceEffectRadialBlur_dtor(ImageSpaceEffectRadialBlur* effect);
 
 ImageSpaceEffectRadialBlur* ImageSpaceEffectRadialBlur::ImageSpaceEffectRadialBlur_scalar_deleting_dtor(uint32_t flags)
@@ -147,11 +142,7 @@ ImageSpaceEffectRadialBlur* ImageSpaceEffectRadialBlur::ImageSpaceEffectRadialBl
     ImageSpaceEffectRadialBlur_dtor(this);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }

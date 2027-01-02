@@ -8,7 +8,7 @@
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HashEntry.h"
 #include "shared/HashMap.h"
 #include "shared/HashTable.h"
@@ -692,21 +692,19 @@ extern float fPrecipWindMult_uValue_str;
 
 void BSTempEffectSPG_CreateGeometry(BSTempEffectSPG* self)
 {
-    BGSShaderParticleGeometryData* value1 = self->pSPGData;
-    if (value1 == 0) {
+    if (self->pSPGData == 0) {
         return;
     }
-    BSGeometry* value2 = self->spGeometry.m_pObject;
-    if (value2 != 0) {
+    if (self->spGeometry.m_pObject != 0) {
         return;
     }
     Sky* callResult1 = Sky_GetInstance();
-    const float value4 = callResult1->fWindAngle;
+    const float windAngle = callResult1->fWindAngle;
     Sky* callResult2 = Sky_GetInstance();
-    const float value6 = fPrecipWindMult_uValue_str;
-    BGSShaderParticleGeometryData* value7 = self->pSPGData;
-    const float value8 = callResult2->fWindSpeed;
-    BGSShaderParticleGeometryData_CreateShaderGeometry(value7, (value6 * value8), value4, reinterpret_cast<uint64_t>(&self->spGeometry));
+    const float precipWindMult = fPrecipWindMult_uValue_str;
+    BGSShaderParticleGeometryData* spgData = self->pSPGData;
+    const float windSpeed = callResult2->fWindSpeed;
+    BGSShaderParticleGeometryData_CreateShaderGeometry(spgData, (precipWindMult * windSpeed), windAngle, reinterpret_cast<uint64_t>(&self->spGeometry));
 }
 }   // namespace ns_BSTempEffectSPG_CreateGeometry
 
@@ -1098,21 +1096,13 @@ uint64_t ConcreteTempEffectFactory_BSTempEffectSPG_6_dtor(uint64_t self)
 
 // @f4 0x140738470
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSShaderParticleGeometryData {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSShaderParticleGeometryData(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1127,13 +1117,9 @@ struct Object
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char ITempEffectFactory_vftable[];
 extern unsigned char ConcreteTempEffectFactory_BSTempEffectSPG_6_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* ITempEffectFactory_UnregisterFactory(unsigned char, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* ConcreteTempEffectFactory_BSTempEffectSPG_6_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
@@ -1142,11 +1128,7 @@ void* ConcreteTempEffectFactory_BSTempEffectSPG_6_scalar_deleting_dtor(Object* a
     apArg1->m0 = ITempEffectFactory_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1154,22 +1136,14 @@ void* ConcreteTempEffectFactory_BSTempEffectSPG_6_scalar_deleting_dtor(Object* a
 
 // @f4 0x140738530
 namespace ns_BSTempEffectSPG_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTempEffectSPG_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTempEffectSPG_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSTempEffectSPG_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1192,19 +1166,12 @@ struct Result1
 	unsigned char u48;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSTempEffectSPG_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTempEffect_ctor_TESObjectCELL(Result1*, unsigned int, float);
 
 Result1* ConcreteTempEffectFactory_BSTempEffectSPG_6_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x50));
 	if (r1)
 	{
 	BSTempEffect_ctor_TESObjectCELL(r1, 0, 0.0f);

@@ -42,55 +42,39 @@ struct hkDataRefCounted {
 __int64 hkXmlTagfileReader_load(__int64 a0, __int64 a1, __int64 stream, __int64 world)
 {
     struct { __int64 q[2]; } obj;
-    __int64 v1002;
-    __int64 v1003;
-    __int64 v1004;
-    __int64 v1005;
-    __int64 v1006;
     __int64 v1020;
     __int64 v1021;
-    __int64 v1022;
     __int64 v1036;
     unsigned int v1037;
-    __int64 v1039;
     unsigned int v1040;
     __int64 v1054;
-    __int64 v1068;
     __int64 reader[39];
 
-    v1002 = stream;
-    v1003 = a1;
-    v1004 = (__int64)reader;
-    v1005 = v1002;
-    v1006 = world;
-    Reader_ctor_hkXmlTagfileReader(v1004, v1005, v1006);
+    Reader_ctor_hkXmlTagfileReader((__int64)reader, stream, world);
     v1020 = (__int64)(&obj);
     v1021 = (__int64)((char*)&obj + 8);
-    v1022 = (__int64)reader;
     *(__int64*)((char*)&obj) = 0;
-    Reader_parseRoot(v1022, v1021, v1020);
+    Reader_parseRoot((__int64)reader, v1021, v1020);
     v1036 = *(__int64*)((char*)&obj);
     if (*(int*)((char*)&obj + 8) != 0) {
-        *(__int64*)(v1003) = 0;
+        *(__int64*)(a1) = 0;
         if (v1036 == 0) goto L;
         v1037 = 65535;
         *(unsigned short*)(v1036 + 8) += (unsigned short)v1037;
         if (--(*(int*)(v1036 + 12)) != 0) goto L;
     } else {
-        *(__int64*)(v1003) = v1036;
+        *(__int64*)(a1) = v1036;
         if (v1036 == 0) goto L;
         int c = ((hkDataRefCounted*)v1036)->refs;
         ((hkDataRefCounted*)v1036)->refs = c;
         if (c != 0) goto L;
     }
-    v1039 = *(__int64*)(v1036);
     v1040 = 1;
     ((hkDataRefCounted*)(v1036))->s0((int)v1040);
 L:
     v1054 = (__int64)reader;
     Reader_dtor_hkXmlTagfileReader(v1054);
-    v1068 = v1003;
-    return v1068;
+    return a1;
 }
 }   // namespace ns_hkXmlTagfileReader_load
 
@@ -951,11 +935,7 @@ public:
     hkXmlStreamParser::Token m_token;   // 0xb0
 };
 
-// Havok/common/base/system/io/reader/hkstreamreader.h:20  (size 0x10)
-class hkStreamReader : public hkReferencedObject
-{
-public:
-};
+class hkStreamReader;
 
 // src: Havok 2013.2 Common/Serialize/TypeManager/hkTypeManager.h
 class hkTypeManager
@@ -985,16 +965,6 @@ struct hkDataClass_MemberInfo
     const hkDataClassImpl* m_owner;
     hkTypeManager::Type* m_type;
     const void* m_valuePtr;
-};
-
-// src: Havok 2013.2 Common/Serialize/Data/hkDataObjectImpl.h
-class hkDataRefCounted
-{
-public:
-    virtual ~hkDataRefCounted();
-    mutable hkUint16 m_memSize;
-    mutable hkInt16 m_externalCount;
-    mutable hkInt32 m_count;
 };
 
 class hkDataClassImpl : public hkDataRefCounted
@@ -1320,7 +1290,7 @@ struct hkDataObject;
 
 struct Object
 {
-    void* m0; // +0x0
+    void* m_object; // +0x0
 };
 
 struct hkResult
@@ -1338,14 +1308,14 @@ Object* Reader_requireReferenceInfo(void*, void*, void*, void*);
 void* Reader_setReferencedObject(void* apArg1, hkResult* apArg2, void* id, hkDataObject* obj)
 {
     Object* result = Reader_requireReferenceInfo(apArg1, id, id, obj);
-    if (result->m0 != 0)
+    if (result->m_object != 0)
     {
         apArg2->m_enum = 1;
         return apArg2;
     }
     void* value2 = obj->m_impl;
     apArg2->m_enum = 0;
-    result->m0 = value2;
+    result->m_object = value2;
     return apArg2;
 }
 }   // namespace ns_Reader_setReferencedObject
@@ -2125,7 +2095,7 @@ public:
 
     enum Token
     {
-        TOKEN_ERROR
+        TOKEN_ERROR = 6
     };
 
     virtual ~hkXmlStreamParser() throw();
@@ -2151,8 +2121,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void ReferenceInfo_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x28);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x28);
 }
 }   // namespace ns_ReferenceInfo_operator_new
 

@@ -329,7 +329,7 @@ uint64_t * BGSQueuedTerrainDowngrade_ctor(uint64_t *self, int64_t apNode)
   *self = (uint64_t)BGSQueuedTerrainDowngrade_vftable;
   self[3] = 0;
   *(uint32_t *)(self + 2) = 1;
-  self[1] = apNode;
+  reinterpret_cast<uint64_t&>(reinterpret_cast<fields::BGSQueuedTerrainDowngrade*>(self)->pNode) = apNode;
   BGSBtrDB_Request((uint64_t)(self + 3), (uint64_t)(apNode), ((fields::BGSTerrainNode *)apNode)->uiNodeState >> 0x15 & 0x3fc, (uint64_t)(*(uint16_t *)&((fields::BGSTerrainNode *)apNode)->sBaseCellX), (uint64_t)(*(uint16_t *)&((fields::BGSTerrainNode *)apNode)->sBaseCellY));
   return self;
 }
@@ -443,7 +443,6 @@ unsigned __int64 BSResource_RHandleType_operator_assign_BGSTerrainChunk(void*, u
 void BGSQueuedTerrainDowngrade_Cancel(BGSQueuedTerrainDowngrade* apThis)
 {
 	unsigned __int64 bGSTerrainChunk = BSResource_RHandleType_operator_assign_BGSTerrainChunk(&apThis->NewChunk, 0);
-	unsigned __int64 v0 = bGSTerrainChunk;
 	apThis->bCancelled = 1;
 }
 }   // namespace ns_BGSQueuedTerrainDowngrade_Cancel
@@ -471,25 +470,36 @@ char BGSQueuedTerrainInitialLoad_QReady(QueuedTerrainInitialLoad* self)
 
 // @f4 0x1407c8a30  shared/distantterrain/BGSTerrainUpdateManager.cpp:355
 namespace ns_BGSQueuedTerrainInitialLoad_Perform {
+struct BGSTerrainNode
+{
+    char pad0[0x38];
+    uint64_t pParent; // +0x38
+};
+
+struct BGSQueuedTerrainInitialLoad
+{
+    char pad0[0x8];
+    uint64_t pNode; // +0x8
+};
+
 uint64_t BGSTerrainChunk_Attach(uint64_t);
 uint64_t BSResource_RHandleType_operator_assign_BGSTerrainChunk_BGSTerrainUpdateManager(uint64_t, uint64_t);
 
 void BGSQueuedTerrainInitialLoad_Perform(uint64_t self)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    const uint64_t value171 = *reinterpret_cast<const uint64_t*>(value131 + 0x20);
-    BGSTerrainChunk_Attach(value171);
+    BGSTerrainChunk_Attach(*reinterpret_cast<const uint64_t*>(value131 + 0x20));
     const uint64_t value261 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     BSResource_RHandleType_operator_assign_BGSTerrainChunk_BGSTerrainUpdateManager((value261 + 8), self + 0x18);
-    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value431 = reinterpret_cast<BGSQueuedTerrainInitialLoad*>(self)->pNode;
     *reinterpret_cast<uint32_t*>(value431 + 0x40) = (*reinterpret_cast<const uint32_t*>(value431 + 0x40) & 0xffffffe5u);
     *reinterpret_cast<uint32_t*>(value431 + 0x40) = (*reinterpret_cast<const uint32_t*>(value431 + 0x40) | 4);
     const uint64_t value551 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value551 + 0x38);
-    if (value591 == 0) {
+    const uint64_t parent = reinterpret_cast<BGSTerrainNode*>(value551)->pParent;
+    if (parent == 0) {
         return;
     } else {
-        uint64_t loopValue1 = value591;
+        uint64_t loopValue1 = parent;
         for (;;) {
             const uint32_t value681 = *reinterpret_cast<const uint32_t*>(loopValue1 + 0x40);
             if ((static_cast<uint8_t>((value681 >> 1)) & 1) == 0) {
@@ -1006,7 +1016,6 @@ unsigned __int64 BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BG
 void BGSQueuedObjectDowngrade_Cancel(BGSQueuedObjectDowngrade* apThis)
 {
 	unsigned __int64 bGSDistantObjectBlock = BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSDistantObjectBlock(&apThis->NewBlock, 0);
-	unsigned __int64 v0 = bGSDistantObjectBlock;
 	apThis->bCancelled = 1;
 }
 }   // namespace ns_BGSQueuedObjectDowngrade_Cancel
@@ -1034,6 +1043,12 @@ char BGSQueuedObjectInitialLoad_QReady(QueuedObjectInitialLoad* self)
 
 // @f4 0x1407c90b0  shared/distantterrain/BGSTerrainUpdateManager.cpp:546
 namespace ns_BGSQueuedObjectInitialLoad_Perform {
+struct BGSQueuedObjectInitialLoad
+{
+    char pad0[0x8];
+    uint64_t pNode; // +0x8
+};
+
 uint64_t BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSTerrainUpdateManager(uint64_t, uint64_t);
 uint64_t BGSDistantObjectBlock_Attach(uint64_t);
 uint64_t BGSTerrainNode_StartFade(uint64_t, uint32_t);
@@ -1042,21 +1057,19 @@ void BGSQueuedObjectInitialLoad_Perform(uint64_t self)
 {
     const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     BSResource_RHandleType_operator_assign_BGSDistantObjectBlock_BGSTerrainUpdateManager((value131 + 16), self + 0x18);
-    const uint64_t value261 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t value261 = reinterpret_cast<BGSQueuedObjectInitialLoad*>(self)->pNode;
     *reinterpret_cast<uint32_t*>(value261 + 0x40) = (*reinterpret_cast<const uint32_t*>(value261 + 0x40) & 0xfffffe9fu);
     *reinterpret_cast<uint32_t*>(value261 + 0x40) = (*reinterpret_cast<const uint32_t*>(value261 + 0x40) | 0x80);
     const uint64_t value441 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value481 = *reinterpret_cast<const uint64_t*>(value441 + 0x10);
-    const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value481 + 0x20);
-    BGSDistantObjectBlock_Attach(value521);
-    const uint64_t value611 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    BGSTerrainNode_StartFade(value611, BGSTerrainNode::FADE_IN);
+    BGSDistantObjectBlock_Attach(*reinterpret_cast<const uint64_t*>(value481 + 0x20));
+    BGSTerrainNode_StartFade(*reinterpret_cast<const uint64_t*>(self + 0x8), BGSTerrainNode::FADE_IN);
     const uint64_t value751 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint64_t value791 = *reinterpret_cast<const uint64_t*>(value751 + 0x38);
-    if (value791 == 0) {
+    const uint64_t parent = *reinterpret_cast<const uint64_t*>(value751 + 0x38);
+    if (parent == 0) {
         return;
     } else {
-        uint64_t loopValue1 = value791;
+        uint64_t loopValue1 = parent;
         for (;;) {
             const uint32_t value961 = *reinterpret_cast<const uint32_t*>(loopValue1 + 0x40);
             if ((static_cast<uint8_t>((value961 >> 5)) & 1) == 0) {
@@ -2222,22 +2235,14 @@ RHandleType<
 
 // @f4 0x1407ca3c0
 namespace ns_BGSQueuedObjectDowngrade_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSQueuedObjectDowngrade_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSQueuedObjectDowngrade_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSQueuedObjectDowngrade_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2245,22 +2250,14 @@ void* BGSQueuedObjectDowngrade_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1407ca420
 namespace ns_BGSQueuedObjectInitialLoad_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSQueuedObjectInitialLoad_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSQueuedObjectInitialLoad_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSQueuedObjectInitialLoad_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2268,66 +2265,42 @@ void* BGSQueuedObjectInitialLoad_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1407ca480
 namespace ns_BGSQueuedObjectUpgrade_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSQueuedObjectUpgrade_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSQueuedObjectUpgrade_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSQueuedObjectUpgrade_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 }   // namespace ns_BGSQueuedObjectUpgrade_scalar_deleting_dtor
 
 // @f4 0x1407ca4e0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSQueuedTerrainDowngrade_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSQueuedTerrainDowngrade_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSQueuedTerrainDowngrade_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
 
 // @f4 0x1407ca540
 namespace ns_BGSQueuedTerrainInitialLoad_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSQueuedTerrainInitialLoad_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSQueuedTerrainInitialLoad_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSQueuedTerrainInitialLoad_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2335,13 +2308,7 @@ void* BGSQueuedTerrainInitialLoad_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1407ca5a0
 namespace ns_BGSQueuedTerrainUpdate_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSQueuedTerrainUpdate_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSQueuedTerrainUpdate_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2350,12 +2317,7 @@ void* BGSQueuedTerrainUpdate_scalar_deleting_dtor(PolymorphicObject* object, uin
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -2364,22 +2326,14 @@ void* BGSQueuedTerrainUpdate_scalar_deleting_dtor(PolymorphicObject* object, uin
 
 // @f4 0x1407ca5f0
 namespace ns_BGSQueuedTerrainUpgrade_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSQueuedTerrainUpgrade_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSQueuedTerrainUpgrade_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSQueuedTerrainUpgrade_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -2421,7 +2375,6 @@ struct BGSQueuedObjectDowngrade
 
 unsigned char BGSQueuedObjectDowngrade_CheckValid(BGSQueuedObjectDowngrade* apThis)
 {
-	BGSTerrainNode* v0 = apThis->pNode;
 	if ((unsigned char)(apThis->pNode->uiNodeState >> 6) & 1)
 	{
 	if (!apThis->bCancelled)
@@ -2592,7 +2545,6 @@ struct BGSQueuedTerrainDowngrade
 
 unsigned char BGSQueuedTerrainDowngrade_CheckValid(BGSQueuedTerrainDowngrade* apThis)
 {
-	BGSTerrainNode* v0 = apThis->pNode;
 	if ((unsigned char)(apThis->pNode->uiNodeState >> 3) & 1)
 	{
 	if (!apThis->bCancelled)

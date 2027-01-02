@@ -19,7 +19,7 @@
 #include "shared/OwnedRef.h"
 #include "shared/ScatterTable.h"
 #include "shared/ScatterEntry.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiRefObj.h"
 #include "NiPointer.h"
 #include "shared/CombatObjectBase.h"
@@ -47,9 +47,9 @@ uint32_t* BSCRC32_GenerateCRC_char_ForceCaseMode(uint32_t* id, const char* name,
 // there is none).
 uint32_t CombatObjectBase_GenerateClassType(const char* apClassName)
 {
-    uint32_t id = 0;
-    BSCRC32_GenerateCRC_char_ForceCaseMode(&id, apClassName, 0, 0);
-    return id;
+    uint32_t uicrc = 0;
+    BSCRC32_GenerateCRC_char_ForceCaseMode(&uicrc, apClassName, 0, 0);
+    return uicrc;
 }
 
 // @f4 0x14108a580  bscore/BSTScatterTable.h:342
@@ -326,40 +326,23 @@ void BSTScatterTableBase_SetAtImpl_uint64_NiPointer_CombatObjectBase_BSTScatterT
 }   // namespace ns_BSTScatterTableBase_SetAtImpl_uint64_NiPointer_CombatObjectBase_BSTScatterTableKernel
 
 // @f4 0x14108aa00  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatObjectBase_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_CombatObjectBase_operator_assign {
+// Only the counted base of the class matters here.
+class CombatObjectBase : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatObjectBase_operator_assign
+template NiPointer<ns_NiPointer_CombatObjectBase_operator_assign::CombatObjectBase>&
+    NiPointer<ns_NiPointer_CombatObjectBase_operator_assign::CombatObjectBase>::operator=(
+        const NiPointer<ns_NiPointer_CombatObjectBase_operator_assign::CombatObjectBase>&);
+
 
 // @f4 0x14108aa70  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatObjectBase {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_CombatObjectBase(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_CombatObjectBase
 
@@ -632,9 +615,9 @@ UInt64NiPointerCombatObjectBaseEntry* UInt64NiPointerCombatObjectBaseEntryKernel
 {
     UInt64NiPointerCombatObjectBaseEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -1059,7 +1042,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int &uiCRC, unsigned int uiData, unsigned int uiSeed);
 }
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
 class CombatObjectBase {
@@ -1311,7 +1293,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 };
 
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
 class CombatObjectBase {
@@ -1559,7 +1540,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int &uiCRC, unsigned int uiData, unsigned int uiSeed);
 }
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
 
@@ -1798,7 +1778,6 @@ class BSTHashMap : public BSTScatterTableDefaultHashPolicy<Key>, public BSTScatt
 };
 
 
-class BGSLoadFormBuffer : public BGSLoadGameBuffer {};
 class BGSSaveFormBuffer;
 
 
@@ -2048,11 +2027,6 @@ protected:
 };
 
 class BGSLoadFormBuffer;
-
-class BGSSaveFormBuffer : public BGSSaveGameBuffer {
-public:
-    char pad18[0x18];
-};
 
 template <class T1, class T2, class T3, class T4>
 class CombatObjectT : public CombatObjectBase {

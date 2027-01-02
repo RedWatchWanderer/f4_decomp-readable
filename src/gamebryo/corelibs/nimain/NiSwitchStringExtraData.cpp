@@ -6,6 +6,7 @@
 #include <new>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141bd5480  gamebryo/corelibs/nimain/NiSwitchStringExtraData.cpp:88
 namespace ns_NiSwitchStringExtraData_CopyMembers {
@@ -241,7 +242,6 @@ extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is i
 
 void  MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state) throw();
 void* MemoryManager_Allocate(MemoryManager* manager, uint64_t size, uint32_t alignment, bool aligned) throw();
-void  MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 inline MemoryManager& MemoryManager::GetSingleton()
 {
@@ -431,18 +431,10 @@ void __thiscall NiSwitchStringExtraData::NiSwitchStringExtraData_dtor()
 // @f4 0x141bd5b20
 namespace ns_NiSwitchStringExtraData_scalar_deleting_dtor {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    operator delete(memory);
 }
 
 class NiExtraData;

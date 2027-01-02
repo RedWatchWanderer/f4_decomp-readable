@@ -378,12 +378,7 @@ public:
 class String
 {
 protected:
-    struct DataDesc
-    {
-        UPInt         Size;
-        volatile int  RefCount;
-        char          Data[1];
-    };
+    struct DataDesc;
     union
     {
         DataDesc* pData;
@@ -427,22 +422,7 @@ class StateData
     friend class StateBag;
 
 public:
-    class Interface
-    {
-        StateType   Type;
-    public:
-        Interface(StateType type);
-        virtual ~Interface();
-        inline StateType GetType() const { return Type; }
-        enum RefBehaviour
-        {
-            Ref_All,
-            Ref_NoTreeNode,
-            Ref_ReleaseTreeNodeOnly
-        };
-        virtual void     AddRef(void*, RefBehaviour) = 0;
-        virtual void     Release(void*, RefBehaviour) = 0;
-    };
+    class Interface;
 
 protected:
     union {
@@ -681,11 +661,13 @@ enum SortKeyType
     SortKey_BlendModeStart,
     SortKey_BlendModeEnd,
     SortKey_FilterStart,
-    SortKey_ViewMatrix3DEnd,
+    SortKey_FilterEnd,
     SortKey_ViewMatrix3DStart,
-    SortKey_ProjectionMatrix3DEnd,
+    SortKey_ViewMatrix3DEnd,
     SortKey_ProjectionMatrix3DStart,
-    SortKey_UserDataEnd,
+    SortKey_ProjectionMatrix3DEnd,
+    SortKey_UserDataStart,
+    SortKey_UserDataEnd
 };
 
 // src: Render/Render_Bundle.h:149
@@ -831,10 +813,6 @@ public:
     {
         Match(other, &mergeDepth);
     }
-};
-
-class Bundle : public RefCountBase<Bundle, StatRender_RenderPipeline_Mem>
-{
 };
 
 class Renderer2DImpl;

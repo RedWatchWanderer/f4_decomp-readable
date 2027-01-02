@@ -3,6 +3,7 @@
 #include "NiBound.h"
 #include <math.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
@@ -247,7 +248,7 @@ public:
 // src: PC_PDB_2019 0x141d66e10
 NiNode* Parent::FindOrCreateNode(NiNode* apRoot, const char* apSuffix, NiNode* apAltSearchRoot, void (*aAttachFunc)(NiAVObject*, NiNode*)) const
 {
-    NiNode* pNode = 0;
+    NiNode* pparent = 0;
     if (apRoot)
     {
         BSFixedStringLocal newName;
@@ -257,26 +258,26 @@ NiNode* Parent::FindOrCreateNode(NiNode* apRoot, const char* apSuffix, NiNode* a
         if (!pav && apAltSearchRoot)
             pav = BSUtilities::GetObjectByName(apAltSearchRoot, newName, true, true);
         if (pav)
-            pNode = pav->IsNode();
+            pparent = pav->IsNode();
 
-        if (!pNode)
+        if (!pparent)
         {
-            pNode = new NiNode(0);
-            NiObjectNET_SetName(pNode, Name);
-            Rot.ToRotation(pNode->m_kLocal.m_Rotate);
-            pNode->m_kLocal.m_Translate = Pos;
-            pNode->m_kLocal.m_fScale = NiAbs(fScale);
+            pparent = new NiNode(0);
+            NiObjectNET_SetName(pparent, Name);
+            Rot.ToRotation(pparent->m_kLocal.m_Rotate);
+            pparent->m_kLocal.m_Translate = Pos;
+            pparent->m_kLocal.m_fScale = NiAbs(fScale);
 
             NiNode* pParent = FindParent(apRoot, apSuffix, apAltSearchRoot);
             if (aAttachFunc)
             {
-                aAttachFunc(pNode, pParent);
-                NiTransform newWorld = pParent->m_kWorld * pNode->m_kLocal;
-                pNode->m_kWorld = newWorld;
+                aAttachFunc(pparent, pParent);
+                NiTransform newWorld = pParent->m_kWorld * pparent->m_kLocal;
+                pparent->m_kWorld = newWorld;
             }
             else
             {
-                pParent->AttachChild(pNode, true);
+                pParent->AttachChild(pparent, true);
                 NiUpdateData UpdateData;
                 UpdateData.fTime = 0.0f;
                 UpdateData.pCamera = 0;
@@ -287,7 +288,7 @@ NiNode* Parent::FindOrCreateNode(NiNode* apRoot, const char* apSuffix, NiNode* a
             }
         }
     }
-    return pNode;
+    return pparent;
 }
 }
 }   // namespace ns_BSConnectPoint_Parent_FindOrCreateNode
@@ -300,20 +301,8 @@ public:
     const char* pData;
 };
 extern unsigned int MemoryManager_Instance_uiinitFence, BSFixedString_QEmptyString_local_static_guard;
-extern char MemoryManager_Instance_cbuffer[];
 extern BSFixedString BSFurnitureMarkerNode_TagS, BSFixedString_QEmptyString_empty;
 extern void atexit_BSFixedString_QEmptyString_empty();
-class MemoryManager {
-public:
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-public:
-    static MemoryManager* GetInstance() {
-        if (MemoryManager_Instance_uiinitFence != 2) UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(uint64_t, unsigned int, bool);
-};
 class NiExtraData : public NiObject {
 public:
     NiExtraData(const BSFixedString&);
@@ -342,7 +331,7 @@ inline Parents::Parents() : NiExtraData(BSConnectPoint_Parents_TagS) {}
 void NiExtraData_SetName(NiExtraData*, const BSFixedString&);
 // src: PC_PDB_2019 0x141d677a0
 NiObject* BSConnectPoint::Parents::CreateObject() {
-    void* storage = MemoryManager::GetInstance()->Allocate(sizeof(Parents), 0, false);
+    void* storage = operator new(sizeof(Parents));
     Parents* node = storage ? new(storage) Parents : 0;
     if (!(BSFixedString_QEmptyString_local_static_guard & 1)) {
         BSFixedString_QEmptyString_local_static_guard |= 1;
@@ -356,10 +345,6 @@ NiObject* BSConnectPoint::Parents::CreateObject() {
 
 // @f4 0x141d678c0  bshavok/BSConnectPoint.cpp:955
 namespace ns_BSConnectPoint_Parents_ctor_uint {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator and BSTArrayBase::BSTArrayBase.  src: f4decomp_symbols.json
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw();
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
@@ -396,13 +381,6 @@ namespace BSConnectPoint {
 // A point a part attaches to its parent at.  src: PC_PDB_2019 BSConnectPoint::Parent
 class Parent {
 public:
-    static void* operator new(size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
-    }
     static void operator delete(void* block);
 
     Parent(const Parent& arParent);

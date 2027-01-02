@@ -14,6 +14,12 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "layout/NiPointer_BSGeometry.h"
 #include "layout/TESEffectShader.h"
+#include "fields/BSEffectShaderData.h"
+#include "MemoryManager.h"
+#include "shared/bscoremath.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
+#include "NewOverloads.h"
 
 // @f4 0x14030fe40  bsmain/BSModelDB.h:365
 namespace ns_TESEffectShader_lambda_3763db3e_ctor {
@@ -533,23 +539,6 @@ public:
     BSFixedString TextureName;    // 08
 };
 
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();                           // slot 8
-    void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
-};
-
 namespace BSStreamer
 {
     // src: symbol map (BSStreamer::ScrapAllocator::Allocate / Free)
@@ -679,6 +668,12 @@ bool TESEffectShader::Load(TESFile* apFile)
 
 // @f4 0x140311510  shared/tesforms/objects/TESEffectShader.cpp:148
 namespace ns_TESEffectShader_InitItemImpl {
+struct TESEffectShader
+{
+    char pad0[0xC0];
+    uint64_t Data_pAmbientSound; // +0xC0
+};
+
 uint64_t TESForm_SetInitialized(uint64_t, uint8_t);
 uint64_t TESForm_GetFile(uint64_t, uint32_t);
 uint64_t TESForm_AddCompileIndex(uint64_t, uint64_t);
@@ -695,9 +690,8 @@ void TESEffectShader_InitItemImpl(uint64_t self, uint64_t arg2)
             outputValue1 = value191;
             const uint64_t callResult401 = TESForm_GetFile(self, (static_cast<uint32_t>(arg2) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult401);
-            const uint32_t value581 = outputValue1;
-            const uint64_t callResult621 = BGSAudio_GetSoundDescriptor_uint(value581);
-            *reinterpret_cast<uint64_t*>(self + 0xc0) = callResult621;
+            const uint64_t callResult621 = BGSAudio_GetSoundDescriptor_uint(outputValue1);
+            reinterpret_cast<TESEffectShader*>(self)->Data_pAmbientSound = callResult621;
         }
         TESForm_SetInitialized(self, 1);
     }
@@ -784,7 +778,7 @@ struct BSEffectShaderData {
 
 struct ChildObject {
     uint8_t unk00[0x10];
-    void* unk10;
+    void* m_kName;
     uint8_t unk18[0x110];
     NiAVObject** items;
     uint16_t unk130;
@@ -892,7 +886,7 @@ checkFlag:
         {
             if (apEffectShaderData->pNodeFilterFunction != 0)
             {
-                if (apEffectShaderData->pNodeFilterFunction(&pnode->unk10))
+                if (apEffectShaderData->pNodeFilterFunction(&pnode->m_kName))
                     goto done;
             }
         }
@@ -1152,7 +1146,7 @@ float TESEffectShader::GetFadeInTime()
 {
     float fedgeTime = Data_fEdgeAlphaFullTime + Data_fEdgeAlphaFadeInTime;
     float ffillTime = Data_fFillAlphaFullTime + Data_fFillAlphaFadeInTime;
-    return fedgeTime > ffillTime ? fedgeTime : ffillTime;
+    return BSMAX(fedgeTime, ffillTime);
 }
 }   // namespace ns_TESEffectShader_GetFadeInTime
 
@@ -1434,10 +1428,6 @@ template void InstantiateVtable<TESEffectShader>();
 // @f4 0x140312ee0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESEffectShader_88_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1459,10 +1449,7 @@ ConcreteFormFactory<TESEffectShader, 88>* ConcreteFormFactory_TESEffectShader_88
 {
     object->ConcreteFormFactory<TESEffectShader, 88>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1472,10 +1459,6 @@ ConcreteFormFactory<TESEffectShader, 88>* ConcreteFormFactory_TESEffectShader_88
 // @f4 0x140312f50
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_TESEffectShader_88_31_6_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1497,10 +1480,7 @@ ConcreteFormFactory<TESEffectShader, 88>* ConcreteObjectFormFactory_TESEffectSha
 {
     object->ConcreteFormFactory<TESEffectShader, 88>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1509,13 +1489,7 @@ ConcreteFormFactory<TESEffectShader, 88>* ConcreteObjectFormFactory_TESEffectSha
 
 // @f4 0x140312fc0
 namespace ns_TESEffectShader_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESEffectShader_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESEffectShader_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1523,9 +1497,7 @@ void* TESEffectShader_scalar_deleting_dtor(void* object, uint32_t flags)
     TESEffectShader_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1533,14 +1505,9 @@ void* TESEffectShader_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x140313020  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESEffectShader_88_Create {
-class MemoryManager;
 class TESEffectShader;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESEffectShader* TESEffectShader_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -1556,12 +1523,9 @@ public:
 TESEffectShader* ConcreteFormFactory<TESEffectShader, static_cast<ENUM_FORM_ID>(88)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x130;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESEffectShader_ctor(storage);
     }
@@ -1955,7 +1919,7 @@ struct RefObject
     uint32_t unk0c;
     void* unk10;
     void* unk18;
-    RefObject* unk20;
+    RefObject* spBlockOutTexture;
 };
 
 
@@ -1964,7 +1928,7 @@ extern "C" void BSEffectShaderData_SetBlockOutTexture(RefObject* rcx, RefObject*
     RefObject* self = rcx;
     RefObject* other = apTex;
 
-    RefObject* current_ptr = self->unk20;
+    RefObject* current_ptr = self->spBlockOutTexture;
 
     if (current_ptr == other)
     {
@@ -1976,7 +1940,7 @@ extern "C" void BSEffectShaderData_SetBlockOutTexture(RefObject* rcx, RefObject*
         _InterlockedIncrement(&other->refCount);
     }
 
-    self->unk20 = other;
+    self->spBlockOutTexture = other;
 
     if (current_ptr != nullptr)
     {
@@ -2123,16 +2087,12 @@ void BSEffectShaderData::SetLighting(bool abLit) { bLighting = abLit; }
 // @f4 0x140313440  bsshader/shaders/BSEffectShaderData.h:89
 namespace ns_BSEffectShaderData_SetPaletteTexture {
 // A reference-counted object that frees itself.  src: PDB 1.10.155 (name)
-struct NiTexture {
-    virtual void Unknown00();
-    virtual void DeleteThis() = 0;  // vtable +0x8
-    volatile long m_uiRefCount;
-};
+struct NiTexture : public NiRefObject {};
 
 // src: PDB 1.10.155 (name)
 struct BSEffectShaderData {
     char unknown000[0x18];
-    NiTexture* spPaletteTexture;
+    NiPointer<NiTexture> spPaletteTexture;
 
     void BSEffectShaderData_SetPaletteTexture(NiTexture* other);
 };
@@ -2140,14 +2100,7 @@ struct BSEffectShaderData {
 // Takes a reference to the new object and releases the old one.
 void BSEffectShaderData::BSEffectShaderData_SetPaletteTexture(NiTexture* apTex)
 {
-    NiTexture* old = spPaletteTexture;
-    if (old != apTex) {
-        if (apTex)
-            _InterlockedIncrement(&apTex->m_uiRefCount);
-        spPaletteTexture = apTex;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0)
-            old->DeleteThis();
-    }
+    spPaletteTexture = apTex;
 }
 }   // namespace ns_BSEffectShaderData_SetPaletteTexture
 
@@ -2175,10 +2128,11 @@ void BSEffectShaderData::SetRimAlpha(float afAlpha) { RimColor_a = afAlpha; }
 // @f4 0x140313480  bsshader/shaders/BSEffectShaderData.h:160
 // src: PDB 1.10.155 name BSEffectShaderData::SetRimColor; description (ours): copies the observed fields in order.
 void BSEffectShaderData_SetRimColor(uint32_t* dest, const uint32_t* aColor) {
-    dest[15] = aColor[0];
-    dest[16] = aColor[1];
-    dest[17] = aColor[2];
-    dest[18] = aColor[3];
+    fields::BSEffectShaderData* pThis = reinterpret_cast<fields::BSEffectShaderData*>(dest);
+    reinterpret_cast<uint32_t&>(pThis->RimColor_r) = aColor[0];
+    reinterpret_cast<uint32_t&>(pThis->RimColor_g) = aColor[1];
+    reinterpret_cast<uint32_t&>(pThis->RimColor_b) = aColor[2];
+    reinterpret_cast<uint32_t&>(pThis->RimColor_a) = aColor[3];
 }
 
 // @f4 0x1403134a0  bsshader/shaders/BSEffectShaderData.h:190

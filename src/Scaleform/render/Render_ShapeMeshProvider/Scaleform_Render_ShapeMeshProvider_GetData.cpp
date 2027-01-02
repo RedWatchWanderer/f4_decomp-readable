@@ -75,11 +75,7 @@ protected:
 
 namespace Render
 {
-class VertexOutput
-{
-public:
-    virtual ~VertexOutput();
-};
+class VertexOutput;
 
 template <class T>
 class Rect

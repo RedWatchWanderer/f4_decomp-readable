@@ -5,38 +5,9 @@
 #include <stdio.h>
 #include <string>
 #include <vector>
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x141b0efd0
-class MemoryManager
-{
-public:
-    void* Allocate(size_t size, unsigned alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
-    static MemoryManager& Instance();
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned* initFence);
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
-inline void* operator new(size_t size)
-{
-    return MemoryManager::Instance().Allocate(size, 0, false);
-}
-
-inline void operator delete(void* memory) throw()
-{
-    MemoryManager::Instance().Deallocate(memory, false);
-}
 
 // src: reasoned names for file ID and file access errors
 enum FutErrorCodeE

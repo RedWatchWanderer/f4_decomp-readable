@@ -410,8 +410,8 @@ public:
             m_pObject->DecRefCount();
     }
     NiPointer &operator=(T *pObject) {
-        T *pold = m_pObject;
-        if (pold != pObject) {
+        if (m_pObject != pObject) {
+            T *pold = m_pObject;
             if (pObject)
                 pObject->IncRefCount();
             m_pObject = pObject;

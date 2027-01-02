@@ -228,7 +228,7 @@ namespace ns_hknpGunProjectile_flyTrue {
 #define hkSse_floatThree hkMath_hkSse_floatThree
 #define hkSse_floatHalf hkMath_hkSse_floatHalf
 struct hknpActivationBehavior {
-  enum Enum { ACTIVATE, DO_NOT_ACTIVATE };
+  enum Enum { KEEP_DEACTIVATED, ACTIVATE };
 };
 class hknpWorld {
   char managerHeader[32];
@@ -275,7 +275,7 @@ void hknpGunProjectile::flyTrue(hknpWorld *npWorld, hknpBodyId bodyId,
       finalRot.setMul(rot, trans.getRotation());
       trans.setRotation(finalRot);
       npWorld->setBodyTransform(bodyId, trans,
-                                hknpActivationBehavior::DO_NOT_ACTIVATE);
+                                hknpActivationBehavior::ACTIVATE);
     }
   }
 }
@@ -533,9 +533,7 @@ namespace ns_hknpProjectileGun_onUpdate {
 // The projectile gun is a subclass of hknpFirstPersonGun; only the three
 // per-frame projectile passes are performed here.
 
-class hknpWorld {
-    unsigned __int64 m_unk00;
-};
+class hknpWorld;
 
 
 class hknpProjectileGun {

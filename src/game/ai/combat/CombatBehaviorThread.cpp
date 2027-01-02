@@ -691,12 +691,12 @@ bool CombatBehaviorThread::Update() throw()
 // @f4 0x1410c7be0  game/ai/combat/CombatBehaviorThread.cpp:133
 void CombatBehaviorThread_Ascend(CombatBehaviorThread* self)
 {
-    const CombatBehaviorTreeNode* value1 = self->pCurrentNode;
-    if (value1 != 0) {
-        self->pPreviousNode = value1;
-        CombatBehaviorTreeNode* value3 = value1->pParent;
+    const CombatBehaviorTreeNode* oldCurrentNode = self->pCurrentNode;
+    if (oldCurrentNode != 0) {
+        self->pPreviousNode = oldCurrentNode;
+        CombatBehaviorTreeNode* parent = oldCurrentNode->pParent;
         self->eState = 0;
-        self->pCurrentNode = value3;
+        self->pCurrentNode = parent;
     }
 }
 
@@ -800,7 +800,7 @@ struct TargetStruct
 struct CompareStruct
 {
     uint8_t unk00[0x10];
-    uint64_t unk10;
+    uint64_t pParent;
 };
 
 extern "C" bool CombatBehaviorThread_GetInitialUpdate(TargetStruct* self)
@@ -808,7 +808,7 @@ extern "C" bool CombatBehaviorThread_GetInitialUpdate(TargetStruct* self)
     CompareStruct* comp = (CompareStruct*)self->pCurrentNode;
     if (comp != nullptr)
     {
-        if (comp->unk10 == self->pPreviousNode)
+        if (comp->pParent == self->pPreviousNode)
         {
             return true;
         }
@@ -1032,27 +1032,24 @@ extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
 void CombatBehaviorThread_Abort(layout::CombatBehaviorThread* self)
 {
-    const uint32_t value61 = self->eStatus;
-    if (value61 != 2) {
+    const uint32_t status = self->eStatus;
+    if (status != 2) {
         CombatBehaviorThread_SetAborted();
     }
     const uint8_t value231 = *reinterpret_cast<const uint8_t*>(&self->Flags);
     if ((value231 & 1) == 0) {
-        const uint64_t value561 = CombatBehaviorController_pCurrentThread;
-        if (value561 != reinterpret_cast<uint64_t>(self)) {
+        if (CombatBehaviorController_pCurrentThread != reinterpret_cast<uint64_t>(self)) {
             self->Flags.Flags = (self->Flags.Flags & 0xfffffffeu);
             const uint32_t value691 = self->Flags.Flags;
             if ((static_cast<uint8_t>((value691 >> 1)) & 1) == 0) {
-                const uint64_t value811 = reinterpret_cast<uint64_t>(self->pController);
-                CombatBehaviorController_QueueThread(value811, self);
+                CombatBehaviorController_QueueThread(reinterpret_cast<uint64_t>(self->pController), self);
             }
         }
     } else {
         self->Flags.Flags = (self->Flags.Flags & 0xfffffffeu);
         const uint32_t value691 = self->Flags.Flags;
         if ((static_cast<uint8_t>((value691 >> 1)) & 1) == 0) {
-            const uint64_t value811 = reinterpret_cast<uint64_t>(self->pController);
-            CombatBehaviorController_QueueThread(value811, self);
+            CombatBehaviorController_QueueThread(reinterpret_cast<uint64_t>(self->pController), self);
         }
     }
 }

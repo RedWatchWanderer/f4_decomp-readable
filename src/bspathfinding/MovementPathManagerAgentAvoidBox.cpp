@@ -1,4 +1,7 @@
 // Functions of bspathfinding/MovementPathManagerAgentAvoidBox in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
 #include <intrin.h>
@@ -16,9 +19,12 @@
 #include "shared/BSPathingSolution.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTDerivedCreator.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "types/MovementPathManagerAgentReturnData.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 class BSPathingLockData;
 
@@ -363,11 +369,11 @@ struct MovementPathManagerAgentAvoidBox {
     char path[0x8];
     bool active;
 
-    void Update(const BSTSmartPointer_BSPathingRequest& ref, void* source) throw();
+    void SetNewPath(const BSTSmartPointer_BSPathingRequest& ref, void* source) throw();
 };
 
 // src: RTTI (MovementPathManagerAgentAvoidBox, virtual function slot 2), reasoned name
-void MovementPathManagerAgentAvoidBox::Update(const BSTSmartPointer_BSPathingRequest& aspRequest, void* aspSolution) throw()
+void MovementPathManagerAgentAvoidBox::SetNewPath(const BSTSmartPointer_BSPathingRequest& aspRequest, void* aspSolution) throw()
 {
     if (bUseActorAvoidBox_uValue_str) {
         BSWriteLocker locker(&lock);
@@ -880,25 +886,14 @@ AxisBounds* MovementAvoidBoxQuery_ctor_MovementPathManagerAgentAvoidBox(AxisBoun
 }
 
 // @f4 0x14254ca60  bssystem/BSTSmartPointer.h:175
-struct RefCounted
+struct RefCounted : public BSIntrusiveRefCounted
 {
 	virtual ~RefCounted();
-	long uiRefCount;
 };
 
-RefCounted** BSTSmartPointer_operator_assign_MovementPathManagerAgentAvoidBox(RefCounted** apThis, RefCounted* apObject)
-{
-	RefCounted* ptmp = *apThis;
-	if (apObject != ptmp)
-	{
-		if (apObject)
-			_InterlockedIncrement(&apObject->uiRefCount);
-		*apThis = apObject;
-		if (ptmp && !_InterlockedDecrement(&ptmp->uiRefCount))
-			delete ptmp;
-	}
-	return apThis;
-}
+template const BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<RefCounted, BSTSmartPointerIntrusiveRefCount>::operator=(RefCounted*);
+
 
 // @f4 0x14254cc90  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:338
 namespace ns_IsTeleportDoorOnPath_operator_call {
@@ -969,12 +964,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<MovementPathManagerAgentAvoidBox, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -982,10 +971,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementPathManagerAgentAvoidBox
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1063,12 +1049,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<MovementPathManagerAgentAvoidBox, MovementAgent>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1076,20 +1056,13 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementPathManagerAgentAvoidBox_S
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
 
 // @f4 0x14254cf00
 namespace ns_IsClosedDoorOnPath_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void IMovementQueryPathFollowing_INodeVisitor_dtor(void*, int);
 
 void* IsClosedDoorOnPath_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1097,11 +1070,7 @@ void* IsClosedDoorOnPath_scalar_deleting_dtor(void* apArg1, int apArg2)
     IMovementQueryPathFollowing_INodeVisitor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1109,13 +1078,6 @@ void* IsClosedDoorOnPath_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x14254cf60
 namespace ns_IsTeleportDoorOnPath_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct IsTeleportDoorOnPath
 {
     void IMovementQueryPathFollowing_INodeVisitor_dtor();
@@ -1127,19 +1089,13 @@ IsTeleportDoorOnPath* IsTeleportDoorOnPath::IsTeleportDoorOnPath_scalar_deleting
     IMovementQueryPathFollowing_INodeVisitor_dtor();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
 }   // namespace ns_IsTeleportDoorOnPath_scalar_deleting_dtor
 
 // @f4 0x14254cfc0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void MovementPathManagerAgentAvoidBox_dtor(void*, int);
 
 void* MovementPathManagerAgentAvoidBox_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1147,21 +1103,13 @@ void* MovementPathManagerAgentAvoidBox_scalar_deleting_dtor(void* apArg1, int ap
     MovementPathManagerAgentAvoidBox_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 
 // @f4 0x14254d020
 namespace ns_SkipJumpNode_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void IMovementQueryPathFollowing_INodeVisitor_dtor(void*, int);
 
 void* SkipJumpNode_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1169,11 +1117,7 @@ void* SkipJumpNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     IMovementQueryPathFollowing_INodeVisitor_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

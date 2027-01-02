@@ -74,23 +74,22 @@ void NiBoolInterpolator_LoadBinary(layout::NiBoolInterpolator* self, NiStream* k
     NiKeyBasedInterpolator_LoadBinary();
     kStream->m_pkIstr->Read(reinterpret_cast<char*>(self) + 0x18, 1);
     const uint64_t callResult591 = NiStream_ResolveLinkID(kStream);
-    NiBoolData* value641 = self->m_spBoolData.m_pObject;
-    if (reinterpret_cast<uint64_t>(value641) == callResult591) {
+    NiBoolData* oldBoolData = self->m_spBoolData.m_pObject;
+    if (reinterpret_cast<uint64_t>(oldBoolData) == callResult591) {
         return;
     } else {
         if (callResult591 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult591)->value);
         }
         self->m_spBoolData.m_pObject = reinterpret_cast<NiBoolData*>(callResult591);
-        if (value641 == 0) {
+        if (oldBoolData == 0) {
             return;
         } else {
-            const uint32_t atomicValue911 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value641)->value));
+            const uint32_t atomicValue911 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldBoolData)->value));
             if (atomicValue911 != 0) {
                 return;
             } else {
-                const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value641);
-                reinterpret_cast<DispatchInterface_64*>(value641)->DeleteThis();
+                reinterpret_cast<DispatchInterface_64*>(oldBoolData)->DeleteThis();
                 return;
             }
         }
@@ -756,39 +755,8 @@ void NiBoolInterpolator_dtor(TargetObject* self) {
 }
 
 // @f4 0x141c34610  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiBoolData>& NiPointer<NiBoolData>::operator=(NiBoolData*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiBoolData_operator_assign_NiBoolInterpolator(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141c34660
 extern "C" {
@@ -851,7 +819,7 @@ struct RefObject
     uint32_t unk0c;
     void* unk10;
     void* unk18;
-    RefObject* unk20;
+    RefObject* m_spBoolData;
 };
 
 
@@ -860,7 +828,7 @@ extern "C" void NiBoolInterpolator_SetBoolData(RefObject* rcx, RefObject* pkBool
     RefObject* self = rcx;
     RefObject* other = pkBoolData;
 
-    RefObject* current_ptr = self->unk20;
+    RefObject* current_ptr = self->m_spBoolData;
 
     if (current_ptr == other)
     {
@@ -872,7 +840,7 @@ extern "C" void NiBoolInterpolator_SetBoolData(RefObject* rcx, RefObject* pkBool
         _InterlockedIncrement(&other->refCount);
     }
 
-    self->unk20 = other;
+    self->m_spBoolData = other;
 
     if (current_ptr != nullptr)
     {

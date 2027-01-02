@@ -15,6 +15,7 @@
 #include "types/TESWaterSystem.h"
 #include "types/Sky.h"
 #include "NiPointer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140649480  shared/sky/Precipitation.cpp:411
 namespace ns_Precipitation_Update {
@@ -112,10 +113,7 @@ void Precipitation::Update(float afSecondsPassed) {
     if (fade > 0.0f)
       BSTSingletonSDMBase_pinstanceS_TESWaterSystem->ToggleWaterRipples(true, fade);
     float level = (progress - threshold) / (1.0f - threshold);
-    if (level > 1.0f)
-      level = 1.0f;
-    else if (level < 0.0f)
-      level = 0.0f;
+    BSClamp(level, 0.0f, 1.0f);
     scene->fWorldRainLevel = level;
   } else if (BSTSingletonSDMBase_pinstanceS_TESWaterSystem->bWaterRipplesEnabled && !rain && !wasRain) {
     BSTSingletonSDMBase_pinstanceS_TESWaterSystem->ToggleWaterRipples(false, 0.0f);

@@ -482,8 +482,8 @@ bool Script_IsPlayerGrabbedRefConditionFunction(void* arData, void* __restrict a
     if (grabbed != 0)
     {
         NiRefObject* sub = (NiRefObject*)((uint8_t*)grabbed + 0x20);
-        unsigned long result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result2 - 1) & 0x3ff) == 0)
+        unsigned long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -2106,12 +2106,6 @@ bool Script::GetVampireFeedConditionFunction(ConditionCheckParams& arData, void*
 
 // @f4 0x1404c85b0  shared/tesforms/gameplay/TESConditionFunctions.cpp:1151
 namespace ns_Script_GetClothingValueConditionFunction {
-// stand-in: TESForm (only the form type is used here)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;                 // 1a
-};
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -3407,8 +3401,8 @@ uint64_t FindPapyrusObjectOnRef(TESObjectREFR*, uint64_t, uint64_t, uint64_t, ui
 uint8_t Script_GetVMScriptVariableConditionFunction(layout::ConditionCheckParams* arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
-    TESObjectREFR* value2 = arData->pActionRef;
-    if (value2 == 0) {
+    TESObjectREFR* actionRef = arData->pActionRef;
+    if (actionRef == 0) {
         return 1;
     }
     if (apParam1 == 0) {
@@ -3417,8 +3411,7 @@ uint8_t Script_GetVMScriptVariableConditionFunction(layout::ConditionCheckParams
     if (apParam2 == 0) {
         return 1;
     }
-    const TESQuest* value3 = arData->pScopeQuest;
-    FindPapyrusObjectOnRef(value2, reinterpret_cast<uint64_t>(value3), apParam1, apParam2, afReturnValue);
+    FindPapyrusObjectOnRef(actionRef, reinterpret_cast<uint64_t>(arData->pScopeQuest), apParam1, apParam2, afReturnValue);
     return 1;
 }
 }   // namespace ns_Script_GetVMScriptVariableConditionFunction
@@ -4697,14 +4690,6 @@ public:
     uint8_t m_formType;                 // 1a
 };
 
-// stand-in: TESNPC (only the class is used here)
-class TESNPC : public TESForm {
-public:
-    uint8_t pad20[0x240 - 0x20];
-    TESClass* m_class;                  // 240
-};
-
-
 // stand-in: TESObjectREFR (only the fields used here)
 class TESObjectREFR : public TESForm {
 public:
@@ -5070,13 +5055,6 @@ bool Cmd_GetIsCreatureType_Eval(ConditionCheckParams& arData, void* apParam1, vo
 
 // @f4 0x1404cac00  shared/tesforms/gameplay/TESConditionFunctions.cpp:2749
 namespace ns_Script_GetIsSexConditionFunction {
-
-// stand-in: TESForm (only the form type is used here)
-class TESForm {
-public:
-    uint8_t pad00[0x1a];
-    uint8_t cFormType;                 // 1a
-};
 
 // stand-in: TESNPC (the actor base)
 class TESNPC : public TESForm {
@@ -5552,139 +5530,6 @@ namespace ns_Script_GetIsChildConditionFunction {
 // executable ("IsChild >> %0.2f")
 
 extern __declspec(thread) bool Script_m_bSystemOutput;
-
-class TESObjectREFR
-{
-public:
-	virtual void Unk00();
-	virtual void GetFormComponentType();
-	virtual void InitializeDataComponent();
-	virtual void ClearDataComponent();
-	virtual void InitComponent();
-	virtual void Unk05();
-	virtual void Unk06();
-	virtual void InitializeData();
-	virtual void ClearData();
-	virtual void Load();
-	virtual void LoadPartial();
-	virtual void LoadEdit();
-	virtual void CreateDuplicateForm();
-	virtual void AddChange();
-	virtual void RemoveChange();
-	virtual void FindInFileFast();
-	virtual void CheckSaveGame();
-	virtual void SaveGame();
-	virtual void LoadGame();
-	virtual void InitLoadGame();
-	virtual void FinishLoadGame();
-	virtual void Revert();
-	virtual void InitItemImpl();
-	virtual void GetRevertFile();
-	virtual void GetDescriptionOwnerFile();
-	virtual void GetSavedFormType();
-	virtual void GetFormDetailedString();
-	virtual void GetKnown();
-	virtual void GetRandomAnim();
-	virtual void GetPlayable();
-	virtual void IsHeadingMarker();
-	virtual void IsHeadtrackMarker();
-	virtual void GetDangerous();
-	virtual void QHasCurrents();
-	virtual void GetObstacle();
-	virtual void QIsLODLandObject();
-	virtual void GetOnLocalMap();
-	virtual void GetMustUpdate();
-	virtual void SetOnLocalMap();
-	virtual void GetIgnoredBySandbox();
-	virtual void SetDelete();
-	virtual void SetAltered();
-	virtual void SaveObjectBound();
-	virtual void LoadObjectBound();
-	virtual void SavePreviewTransform();
-	virtual void LoadPreviewTransform();
-	virtual void IsBoundObject();
-	virtual void IsObject();
-	virtual void IsMagicItem();
-	virtual void IsWater();
-	virtual void Unk32();
-	virtual void Unk33();
-	virtual void GetRefCount();
-	virtual void GetTextForParsedSubTag();
-	virtual void Copy();
-	virtual void BelongsInGroup();
-	virtual void CreateGroupData();
-	virtual void GetFormEditorIDLength();
-	virtual void GetFormEditorID();
-	virtual void SetFormEditorID();
-	virtual void IsParentForm();
-	virtual void IsParentFormTree();
-	virtual void IsFormTypeChild();
-	virtual void LoopingActivate();
-	virtual void Activate();
-	virtual void SetFormID();
-	virtual void GetObjectTypeName();
-	virtual void QAvailableInGame();
-	virtual void GetObjectTemplate();
-	virtual void GetPreviewTransform();
-	virtual void GetSoundTagComponent();
-	virtual void GetFilledSlots();
-	virtual void GetFilledSlotsImpl();
-	virtual void GetDesirability();
-	virtual void Predestroy();
-	virtual void PreModelLoaderQueueing();
-	virtual void Unk4C();
-	virtual void Unk4D();
-	virtual void IsTalking();
-	virtual void ForceEditorLocation();
-	virtual void Update3DPosition();
-	virtual void UpdateSoundCallBack();
-	virtual void SetDialoguewithPlayer();
-	virtual void AddDynamicIdleCRC();
-	virtual void GetPreviousDynamicIdleCRCS();
-	virtual void GetFullLODRef();
-	virtual void SetFullLODRef();
-	virtual void GetSequencer();
-	virtual void QCanUpdateSync();
-	virtual void GetAllowPromoteToPersistent();
-	virtual void DoesFloat();
-	virtual void CheckForCurrentAliasPackage();
-	virtual void GetCurrentScene();
-	virtual void SetCurrentScene();
-	virtual void UpdateInDialogue();
-	virtual void GetExclusiveBranch();
-	virtual void SetExclusiveBranch();
-	virtual void StopCurrentDialogue();
-	virtual void FadeCurrentDialogue();
-	virtual void PauseCurrentDialogue();
-	virtual void ResumeCurrentDialogue();
-	virtual void SetActorCause();
-	virtual void GetActorCause();
-	virtual void GetActorWidthOrRefDiameter();
-	virtual void GetActorHeightOrRefBound();
-	virtual void GetStartingAngle();
-	virtual void GetStartingLocation();
-	virtual void SetStartingPosition();
-	virtual void UpdateRefLight();
-	virtual void RemoveItem();
-	virtual void AddWornOutfitImpl();
-	virtual void AddWornItem();
-	virtual void Unk70();
-	virtual void Unk71();
-	virtual void SetEquipStateLocked();
-	virtual void SendContainerChangedEvent();
-	virtual void UnequipArmorFromSlot();
-	virtual void RemoveAllObjectsWorn();
-	virtual void PostRemoveWornObject();
-	virtual void Set3DUpdateFlag();
-	virtual void ClearAll3DUpdateFlags();
-	virtual void AdjustItemWeight();
-	virtual void AddObjecttoContainer();
-	virtual void GetLookingAtLocation();
-	virtual void GetMagicCaster();
-	virtual void GetMagicTarget();
-	virtual bool IsChild();  // 3F0
-};
-
 
 extern ConsoleLog* BSTSingletonSDMBase_pinstanceS_ConsoleLog;
 
@@ -6650,13 +6495,6 @@ struct BGSObjectInstance {
 
     TESForm* pObject;                  // 00
     TBO_InstanceData* spInstanceData;   // 08
-};
-
-// stand-in: the attack data key returned by GetWeaponEquipIndex
-struct BGSEquipIndex {
-    BGSEquipIndex(const BGSEquipIndex& other);
-
-    uint32_t uiIndex;                   // 00
 };
 
 // stand-in: TESObjectREFR (only the form type is used here)
@@ -7805,156 +7643,6 @@ struct BSXFlags {
 
 BSXFlags* BSXFlags_Find(NiAVObject* object);   // the flame data of a 3D model
 
-
-// stand-in: TESObjectREFR
-class TESObjectREFR {
-public:
-    Actor* AsActor() { return cFormType == 0x41 ? (Actor*)this : 0; }
-    virtual ~TESObjectREFR();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void vf028();
-    virtual void vf030();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void vf190();
-    virtual void vf198();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual void GetFormEditorID();
-    virtual void SetFormEditorID();
-    virtual void IsParentForm();
-    virtual void IsParentFormTree();
-    virtual void IsFormTypeChild();
-    virtual void LoopingActivate();
-    virtual void Activate();
-    virtual void SetFormID();
-    virtual void GetObjectTypeName();
-    virtual void QAvailableInGame();
-    virtual void GetObjectTemplate();
-    virtual void GetPreviewTransform();
-    virtual void GetSoundTagComponent();
-    virtual void GetFilledSlots();
-    virtual void GetFilledSlotsImpl();
-    virtual void GetDesirability();
-    virtual void Predestroy();
-    virtual void PreModelLoaderQueueing();
-    virtual void vf260();
-    virtual void vf268();
-    virtual void IsTalking();
-    virtual void ForceEditorLocation();
-    virtual void Update3DPosition();
-    virtual void UpdateSoundCallBack();
-    virtual void SetDialoguewithPlayer();
-    virtual void AddDynamicIdleCRC();
-    virtual void GetPreviousDynamicIdleCRCS();
-    virtual void GetFullLODRef();
-    virtual void SetFullLODRef();
-    virtual void GetSequencer();
-    virtual void QCanUpdateSync();
-    virtual void GetAllowPromoteToPersistent();
-    virtual void DoesFloat();
-    virtual void CheckForCurrentAliasPackage();
-    virtual void GetCurrentScene();
-    virtual void SetCurrentScene();
-    virtual void UpdateInDialogue();
-    virtual void GetExclusiveBranch();
-    virtual void SetExclusiveBranch();
-    virtual void StopCurrentDialogue();
-    virtual void FadeCurrentDialogue();
-    virtual void PauseCurrentDialogue();
-    virtual void ResumeCurrentDialogue();
-    virtual void SetActorCause();
-    virtual void GetActorCause();
-    virtual void GetActorWidthOrRefDiameter();
-    virtual void GetActorHeightOrRefBound();
-    virtual void GetStartingAngle();
-    virtual void GetStartingLocation();
-    virtual void SetStartingPosition();
-    virtual void UpdateRefLight();
-    virtual void RemoveItem();
-    virtual void AddWornOutfitImpl();
-    virtual void AddWornItem();
-    virtual void vf380();
-    virtual void vf388();
-    virtual void SetEquipStateLocked();
-    virtual void SendContainerChangedEvent();
-    virtual void UnequipArmorFromSlot();
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject();
-    virtual void Set3DUpdateFlag();
-    virtual void ClearAll3DUpdateFlags();
-    virtual void AdjustItemWeight();
-    virtual void AddObjecttoContainer();
-    virtual void GetLookingAtLocation();
-    virtual void GetMagicCaster();
-    virtual void GetMagicTarget();
-    virtual void IsChild();
-    virtual void GetTemplateActorBase();
-    virtual void SetTemplateActorBase();
-    virtual void GetFaceNodeSkinned();
-    virtual void GetFaceNode();
-    virtual void ClampToGround();
-    virtual void DetachHavok();
-    virtual void InitHavok();
-    virtual void Load3D();
-    virtual void Release3DRelatedData();
-    virtual void Set3D();
-    virtual void ShouldBackgroundClone();
-    virtual void IsReadyForAttach();
-    virtual void vf458();
-    virtual NiAVObject* Get3D();        // 460: the reference's 3D
-
-    uint8_t pad08[0x1a - 0x08];
-    uint8_t cFormType;                 // 1a
-};
 
 // stand-in: what a condition function is evaluated on (the subject reference comes first)
 struct ConditionCheckParams {
@@ -9175,16 +8863,15 @@ bool Script_GetVATSQueuedTargetCountUniqueConditionFunction(void* arData, void* 
 uint8_t Script_GetTargetHeightConditionFunction(layout::ConditionCheckParams* arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
-    layout::TESObjectREFR* value2 = reinterpret_cast<layout::TESObjectREFR*>(arData->pActionRef);
-    if (value2 == 0) {
+    layout::TESObjectREFR* actionRef = reinterpret_cast<layout::TESObjectREFR*>(arData->pActionRef);
+    if (actionRef == 0) {
         return 1;
     }
     if (apParam1 == 0) {
         return 1;
     }
     const float value3 = *reinterpret_cast<const float*>(apParam1 + 0xd8);
-    const float value4 = value2->data.Location.z;
-    *reinterpret_cast<float*>(afReturnValue) = (value3 - value4);
+    *reinterpret_cast<float*>(afReturnValue) = (value3 - actionRef->data.Location.z);
     return 1;
 }
 
@@ -10659,10 +10346,9 @@ bool Cmd_IsInDangerousWater_Eval(ConditionCheckParams& arData, void* apParam1, v
 // @f4 0x1404cf9c0  shared/tesforms/gameplay/TESConditionFunctions.cpp:5766
 uint8_t Script_GetIgnoreFriendlyHitsConditionFunction(layout::ConditionCheckParams* arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
 {
-    TESObjectREFR* value1 = arData->pActionRef;
+    TESObjectREFR* actionRef = arData->pActionRef;
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
-    const uint32_t value3 = value1->iFormFlags;
-    if ((1 & static_cast<uint8_t>((value3 >> 0x14))) == 0) {
+    if ((1 & static_cast<uint8_t>((actionRef->iFormFlags >> 0x14))) == 0) {
         return 1;
     }
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
@@ -11959,10 +11645,9 @@ struct Arg3
 
 unsigned char Script_ExistsConditionFunction(Object* arData, unsigned __int64 apParam1, void*, Arg3* afReturnValue)
 {
-	unsigned __int64 v0 = arData->pActionRef;
-	if (v0)
+	if (arData->pActionRef)
 	{
-	if (v0 != apParam1)
+	if (arData->pActionRef != apParam1)
 	{
 	afReturnValue->u0 = 0x3f800000;
 	return 1;
@@ -13555,24 +13240,6 @@ class BGSInventoryListEvent;
 
 
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* keyword, const TBO_InstanceData* data) const;   // slot 01
-};
-
-class TESObjectREFR :
-    public TESForm,
-    public BSHandleRefObject,
-    public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-    public BSTEventSink<BSAnimationGraphEvent>,
-    public BSTEventSink<BGSInventoryListEvent>,
-    public IAnimationGraphManagerHolder,
-    public IKeywordFormBase
-{
-};
-
 // src: CommonLibF4 Script.h
 struct ConditionCheckParams
 {
@@ -13780,26 +13447,6 @@ namespace ns_Script_LocationHasKeywordConditionFunction {
 // FormComponents.h.
 class TBO_InstanceData;
 
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-
-    unsigned char unknown008[0x8];
-};
-
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* keyword, const TBO_InstanceData* data) const;   // slot 01
-};
-
-class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase
-{
-};
 
 // src: RTTI (BGSLocation)
 class BGSLocation : public TESForm, public TESFullName, public BGSKeywordForm
@@ -14346,14 +13993,9 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(layout::ConditionChe
     __int64 v1010;
     __int64 v1011;
     int v_lh0;
-    __int64 v1012;
-    __int64 v1013;
 
-    unsigned int v1029;
-    unsigned int v1030;
     __int64 v1032;
 
-    unsigned int v1034;
     __int64 v1048;
 
     __int64 v_lh3;
@@ -14362,20 +14004,15 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(layout::ConditionChe
     __int64 v1066;
     __int64 v1065;
 
-    unsigned int v1067;
     unsigned int interlockedDecrement;
-    __int64 v1070;
     __int64 v1084;
-    unsigned int v1085;
     unsigned int interlockedDecrement2;
-    __int64 v1088;
-    TESObjectREFR* v1102;
     __int64 v1104;
     __int64 v1103;
 
     unsigned char v1109;
     unsigned int v1118;
-    float v1119;
+    float returnValue;
     __int64 v1120;
     __int64 v1121;
     double v1122;
@@ -14402,12 +14039,8 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(layout::ConditionChe
     v1010 = (__int64)&spcompref;
     v1011 = (__int64)&v_lh0;
     v_lh0 = (int)(v1007);
-    v1012 = afReturnValue;
-    v1013 = apParam2;
     spcompref = (__int64)0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(v1011, v1010);
-    v1029 = (unsigned int)(2128);
-    v1030 = (unsigned int)(-1);
     v1032 = *(__int64*)Script_pScopeQuest;
       __int64 v1033;
     if (v1032 != (__int64)0) {
@@ -14415,8 +14048,7 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(layout::ConditionChe
           __int64 v1049;
           unsigned int t23;
         v1033 = (__int64)&hcompref;
-        v1034 = (unsigned int)(v1008);
-        TESQuest_GetAliasedRef(v1032, v1033, (int)(v1034));
+        TESQuest_GetAliasedRef(v1032, v1033, (int)(v1008));
         v1048 = (__int64)&v_lh3;
         v1049 = (__int64)&hcompref;
         v_lh3 = (__int64)0;
@@ -14434,12 +14066,10 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(layout::ConditionChe
             spcompref = v1064;
             if (v1065 != (__int64)0) {
                 v1066 = v1065 + (__int64)32;
-                v1067 = v1030;
                 t15 = (__int64)&*(int*)((char*)(v1066) + 8);
                 interlockedDecrement = (int)_InterlockedDecrement((long*)(t15));
                 t17 = interlockedDecrement & (unsigned int)1023;
                 if (t17 == (unsigned int)0) {
-                    v1070 = *(__int64*)((char*)(v1066));
                     ((NiRefObject*)(v1066))->DeleteThis();
                 }
                 Help_1(v1064, v_lh3);
@@ -14448,31 +14078,28 @@ unsigned char Script_IsInSameLocAsRefAliasConditionFunction(layout::ConditionChe
         }
         if (v1064 == (__int64)0) goto LocalL;
         v1084 = v1064 + (__int64)32;
-        v1085 = v1030;
         t21 = (__int64)&*(int*)((char*)(v1084) + 8);
         interlockedDecrement2 = (int)_InterlockedDecrement((long*)(t21));
         t23 = interlockedDecrement2 & (unsigned int)1023;
         if (t23 == (unsigned int)0) {
-            v1088 = *(__int64*)((char*)(v1084));
             ((vc1*)(v1084))->DeleteThis();
         }
     }
     v1063 = spcompref;
     }
     LocalL:;
-    v1102 = v1009->pActionRef;
-    v1103 = v1013;
+    v1103 = apParam2;
     v1104 = v1063;
-    v1109 = CompareRefFilteredEditorLocations((__int64)(v1102), v1104, v1103);
+    v1109 = CompareRefFilteredEditorLocations((__int64)(v1009->pActionRef), v1104, v1103);
     if (v1109 != (unsigned char)0) {
-        *(int*)((char*)(v1012)) = 1065353216;
+        *(int*)((char*)(afReturnValue)) = 1065353216;
     }
     v1118 = (unsigned int)(2096);
     if (*Script_m_bSystemOutput != (unsigned char)0) {
-        v1119 = *(float*)((char*)(v1012));
+        returnValue = *(float*)((char*)(afReturnValue));
         v1120 = *(__int64*)BSTSingletonSDMBase_pinstanceS_ConsoleLog;
         v1121 = (__int64)"HasSameEditorLocAsRefAlias >> %0.2f";
-        v1122 = (double)(v1119);
+        v1122 = (double)(returnValue);
         v1118 = (unsigned char)ConsoleLog_PrintLine(v1120, v1121, v1122);
     }
     if (v1063 != (__int64)0) {
@@ -14556,14 +14183,9 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(layout::Conditio
     __int64 v1010;
     __int64 v1011;
     int v_lh0;
-    __int64 v1012;
-    __int64 v1013;
 
-    unsigned int v1029;
-    unsigned int v1030;
     __int64 v1032;
 
-    unsigned int v1034;
     __int64 v1048;
 
     __int64 v_lh3;
@@ -14572,20 +14194,15 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(layout::Conditio
     __int64 v1066;
     __int64 v1065;
 
-    unsigned int v1067;
     unsigned int interlockedDecrement;
-    __int64 v1070;
     __int64 v1084;
-    unsigned int v1085;
     unsigned int interlockedDecrement2;
-    __int64 v1088;
-    TESObjectREFR* v1102;
     __int64 v1104;
     __int64 v1103;
 
     unsigned char v1109;
     unsigned int v1118;
-    float v1119;
+    float returnValue;
     __int64 v1120;
     __int64 v1121;
     double v1122;
@@ -14612,12 +14229,8 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(layout::Conditio
     v1010 = (__int64)&spcompref;
     v1011 = (__int64)&v_lh0;
     v_lh0 = (int)(v1007);
-    v1012 = afReturnValue;
-    v1013 = apParam2;
     spcompref = (__int64)0;
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(v1011, v1010);
-    v1029 = (unsigned int)(2128);
-    v1030 = (unsigned int)(-1);
     v1032 = *(__int64*)Script_pScopeQuest;
       __int64 v1033;
     if (v1032 != (__int64)0) {
@@ -14625,8 +14238,7 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(layout::Conditio
           __int64 v1049;
           unsigned int t23;
         v1033 = (__int64)&hcompref;
-        v1034 = (unsigned int)(v1008);
-        TESQuest_GetAliasedRef(v1032, v1033, (int)(v1034));
+        TESQuest_GetAliasedRef(v1032, v1033, (int)(v1008));
         v1048 = (__int64)&v_lh3;
         v1049 = (__int64)&hcompref;
         v_lh3 = (__int64)0;
@@ -14644,12 +14256,10 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(layout::Conditio
             spcompref = v1064;
             if (v1065 != (__int64)0) {
                 v1066 = v1065 + (__int64)32;
-                v1067 = v1030;
                 t15 = (__int64)&*(int*)((char*)(v1066) + 8);
                 interlockedDecrement = (int)_InterlockedDecrement((long*)(t15));
                 t17 = interlockedDecrement & (unsigned int)1023;
                 if (t17 == (unsigned int)0) {
-                    v1070 = *(__int64*)((char*)(v1066));
                     ((NiRefObject*)(v1066))->DeleteThis();
                 }
                 Help_1(v1064, v_lh3);
@@ -14658,31 +14268,28 @@ unsigned char Script_IsInSameCurrLocAsRefAliasConditionFunction(layout::Conditio
         }
         if (v1064 == (__int64)0) goto LocalL;
         v1084 = v1064 + (__int64)32;
-        v1085 = v1030;
         t21 = (__int64)&*(int*)((char*)(v1084) + 8);
         interlockedDecrement2 = (int)_InterlockedDecrement((long*)(t21));
         t23 = interlockedDecrement2 & (unsigned int)1023;
         if (t23 == (unsigned int)0) {
-            v1088 = *(__int64*)((char*)(v1084));
             ((vc1*)(v1084))->DeleteThis();
         }
     }
     v1063 = spcompref;
     }
     LocalL:;
-    v1102 = v1009->pActionRef;
-    v1103 = v1013;
+    v1103 = apParam2;
     v1104 = v1063;
-    v1109 = CompareRefFilteredCurrentLocations((__int64)(v1102), v1104, v1103);
+    v1109 = CompareRefFilteredCurrentLocations((__int64)(v1009->pActionRef), v1104, v1103);
     if (v1109 != (unsigned char)0) {
-        *(int*)((char*)(v1012)) = 1065353216;
+        *(int*)((char*)(afReturnValue)) = 1065353216;
     }
     v1118 = (unsigned int)(2096);
     if (*Script_m_bSystemOutput != (unsigned char)0) {
-        v1119 = *(float*)((char*)(v1012));
+        returnValue = *(float*)((char*)(afReturnValue));
         v1120 = *(__int64*)BSTSingletonSDMBase_pinstanceS_ConsoleLog;
         v1121 = (__int64)"IsInSameCurrentLocAsRefAlias >> %0.2f";
-        v1122 = (double)(v1119);
+        v1122 = (double)(returnValue);
         v1118 = (unsigned char)ConsoleLog_PrintLine(v1120, v1121, v1122);
     }
     if (v1063 != (__int64)0) {
@@ -17148,7 +16755,7 @@ public:
     virtual void vf000(); virtual void InitItem(); virtual void Load(); virtual void Copy();
     virtual void Compare(); virtual void Validate(); virtual void RemapInterruptData(); virtual void SaveGame();
     virtual void LoadGame(); virtual void InitLoadGame(); virtual void GetDescription();
-    virtual const BSFixedString& GetTypeName() const;
+    virtual const BSFixedString& QType() const;
 };
 
 // stand-in: the int / float package data (the value follows the base)
@@ -17187,7 +16794,7 @@ bool Cmd_GetNumericPackageData_Eval(ConditionCheckParams& arData, void* apParam1
     if (Script_pScopePackageDataList) {
         BGSPackageDataNumeric* ppackageData = (BGSPackageDataNumeric*)Script_pScopePackageDataList->BGSPackageDataList_GetByUID((uint32_t)(uintptr_t)apParam1);
         if (ppackageData) {
-            const BSFixedString& ctype = ppackageData->GetTypeName();
+            const BSFixedString& ctype = ppackageData->QType();
             if (ctype == kPackageDataIntTypeName)
                 afReturnValue = (float)ppackageData->m_int;
             else if (ctype == kPackageDataFloatTypeName)
@@ -18430,31 +18037,6 @@ bool Script_ShouldAttackKillConditionFunction(ConditionCheckParams& arData, TESF
 
 // @f4 0x1404d67e0  shared/tesforms/gameplay/TESConditionFunctions.cpp:11155
 namespace ns_Script_GetGraphVariableIntConditionFunction {
-// stand-in: IAnimationGraphManagerHolder (what owns animation graphs)
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-    virtual void NotifyAnimationGraphImpl();
-    virtual void EventSuccessfullyProcessed();
-    virtual void ModifyInitialAnimationStateImpl();
-    virtual void GetAnimationGraphManagerImpl();
-    virtual void SetAnimationGraphManagerImpl();
-    virtual void PopulateGraphNodesToTarget();
-    virtual void ConstructAnimationGraph();
-    virtual void InitializeAnimationGraphVariables();
-    virtual void SetupAnimEventSinks();
-    virtual void DoFailedToLoadGraph();
-    virtual void CreateAnimationChannels();
-    virtual void PostCreateAnimationGraphManager();
-    virtual void PostChangeAnimationManager();
-    virtual void ShouldUpdateAnimation();
-    virtual void GetGraphVariableCacheSize();
-    virtual void vf080();
-    virtual void vf088();
-    virtual void vf090();
-    virtual void vf098();
-    virtual bool GetGraphVariableImpl(const BSFixedString& name, int32_t& value) const;   // a0
-};
 
 // stand-in: TESObjectREFR
 class TESObjectREFR {
@@ -18720,62 +18302,6 @@ bool Cmd_SpellHasCastingPerk_Eval(ConditionCheckParams& arData, const void* apPa
 // @f4 0x1404d69c0  shared/tesforms/gameplay/TESConditionFunctions.cpp:11266
 namespace ns_Script_EPMagic_SpellHasKeywordConditionFunction {
 
-// stand-in: TESForm (virtuals up to 0x180)
-class TESForm {
-public:
-    virtual ~TESForm();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void vf028();
-    virtual void vf030();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual bool IsMagicItem();               // 180: whether the form is a magic item
-
-    uint8_t pad08[0x20 - 0x08];
-};
-
 // stand-in: BGSKeywordForm (the keywords of a form)
 class BGSKeywordForm {
 public:
@@ -18869,11 +18395,9 @@ extern float real_3f800000;
 uint8_t Script_EPAlchemy_GetMakingPoisonConditionFunction(uint64_t arData, uint64_t apParam1, uint64_t apParam2, uint64_t afReturnValue)
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
-    const uint64_t value2 = pPlayer;
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(value2 + 0xdff);
+    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(pPlayer + 0xdff);
     if ((value3 & 8) != 0) {
-        const float value4 = real_3f800000;
-        *reinterpret_cast<float*>(afReturnValue) = value4;
+        *reinterpret_cast<float*>(afReturnValue) = real_3f800000;
         return 1;
     }
     *reinterpret_cast<float*>(afReturnValue) = _mm_cvtss_f32(_mm_setzero_ps());
@@ -20032,11 +19556,6 @@ bool Cmd_GetRealHoursPassed_Eval(ConditionCheckParams& arData, void* apParam1, v
 
 // @f4 0x1404d7f20  shared/tesforms/gameplay/TESConditionFunctions.cpp:12295
 namespace ns_Script_IsUnlockedDoorConditionFunction {
-// A form's type byte; +0x1a is the record type.  src: PDB 1.10.155 (name) (TESForm layout)
-struct TESForm {
-    uint8_t pad00[0x1a];
-    uint8_t cFormType; // +0x1a
-};
 
 // A placed reference and the base form it instances.  src: reasoned name (TESObjectREFR layout)
 struct TESObjectREFR {
@@ -20581,11 +20100,10 @@ uint8_t Script_ObjectTemplateItemHasKeywordConditionFunction(layout::ConditionCh
 {
     *reinterpret_cast<uint32_t*>(afReturnValue) = 0;
     if (apParam1 != 0) {
-        layout::Template_Item* value2 = arData->pObjectTemplateItem;
-        if (value2 != 0) {
-            const uint8_t value3 = value2->cKeywords;
-            if (value3 != 0) {
-                const uint64_t callResult1 = BGSMod_Template_Item_HasNameKeyword(reinterpret_cast<uint64_t>(value2));
+        layout::Template_Item* objectTemplateItem = arData->pObjectTemplateItem;
+        if (objectTemplateItem != 0) {
+            if (objectTemplateItem->cKeywords != 0) {
+                const uint64_t callResult1 = BGSMod_Template_Item_HasNameKeyword(reinterpret_cast<uint64_t>(objectTemplateItem));
                 if (static_cast<uint8_t>(callResult1) != 0) {
                     *reinterpret_cast<uint32_t*>(afReturnValue) = 0x3f800000;
                     return 1;
@@ -20932,10 +20450,7 @@ union ConditionResult {
     uint32_t bits;
 };
 
-// What a condition function is run on.
-struct ConditionCheckParams {
-    TESForm* reference;
-};
+struct ConditionCheckParams;
 
 Actor* PlayerCharacter_GetActorDoingPlayerCommand(Actor* commander);
 float TESObjectREFR_GetDistanceFromReference(Actor* from, Actor* to, bool flag0, bool flag1);
@@ -21105,13 +20620,6 @@ struct BGSObjectInstance {
 
     TESForm* pObject;                  // 00
     TBO_InstanceData* spInstanceData;   // 08
-};
-
-// stand-in: the attack data key returned by GetWeaponEquipIndex
-struct BGSEquipIndex {
-    BGSEquipIndex(const BGSEquipIndex& other);
-
-    uint32_t uiIndex;                   // 00
 };
 
 // stand-in: TESObjectREFR (only the form type is used here)
@@ -21582,6 +21090,11 @@ bool Cmd_IsMyDialogueTargetPlayer_Eval(ConditionCheckParams& arData, void* apPar
 
 // @f4 0x1404d9150  shared/tesforms/gameplay/TESConditionFunctions.cpp:13370
 namespace ns_Script_IsMyDialogueTargetActorConditionFunction {
+struct ConditionCheckParams
+{
+    __int64 pActionRef; // +0x0
+};
+
 struct NiRefObject {
     virtual void s0();
     virtual void DeleteThis();
@@ -21596,41 +21109,32 @@ unsigned char ConsoleLog_PrintLine(__int64, __int64, ...);
 unsigned char Script_IsMyDialogueTargetActorConditionFunction(__int64 arData, __int64 apParam1, __int64 apParam2, __int64 afReturnValue)
 {
     struct { __int64 q[1]; } sptar;
-    __int64 v1003;
-    __int64 v1010;
-    __int64 v1019;
-    __int64 v1020;
+    __int64 actionRef;
+    __int64 pscene;
     __int64 lastTarget;
     __int64 v1034;
     __int64 v1035;
-    __int64 v1036;
     __int64 v1050;
     __int64 v1051;
     __int64 v1052;
     unsigned int interlockedDecrement;
-    float v1075;
-    __int64 v1076;
+    float returnValue;
     __int64 v1077;
-    double v1078;
-    unsigned char v1092;
     char v_lh0;
     __int64 t10;
     unsigned int t12;
-    v1003 = *(__int64*)((char*)(arData));
-    (*(__int64*)((char*)(v1003)));
-    v1010 = (__int64)((TESObjectREFR*)(v1003))->GetCurrentScene();
-    if (v1010 != (__int64)0) {
-        v1019 = (__int64)&v_lh0;
-        v1020 = v1010;
-        lastTarget = BGSScene_GetLastTarget(v1020, v1019);
+    actionRef = reinterpret_cast<ConditionCheckParams *>(arData)->pActionRef;
+    (*(__int64*)((char*)(actionRef)));
+    pscene = (__int64)((TESObjectREFR*)(actionRef))->GetCurrentScene();
+    if (pscene != (__int64)0) {
+        lastTarget = BGSScene_GetLastTarget(pscene, (__int64)&v_lh0);
         v1034 = (__int64)&sptar;
         v1035 = (unsigned int)0;
-        v1036 = lastTarget;
         *(__int64*)((char*)((__int64)&sptar)) = v1035;
-        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(v1036, v1034);
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(lastTarget, v1034);
         v1050 = *(__int64*)((char*)((__int64)&sptar));
         if (v1050 != (__int64)0) {
-            v1051 = (*(unsigned char*)((char*)(v1050) + 26) == (unsigned char)65) ? v1050 : v1035;
+            v1051 = (reinterpret_cast<TESObjectREFR*>(v1050)->cFormType == (unsigned char)65) ? v1050 : v1035;
             if (v1051 != (__int64)0) {
                 *(int*)((char*)(afReturnValue)) = 1065353216;
             }
@@ -21645,14 +21149,11 @@ unsigned char Script_IsMyDialogueTargetActorConditionFunction(__int64 arData, __
         }
     }
     if (*Script_m_bSystemOutput != (unsigned char)0) {
-        v1075 = *(float*)((char*)(afReturnValue));
-        v1076 = *(__int64*)BSTSingletonSDMBase_pinstanceS_ConsoleLog;
+        returnValue = *(float*)((char*)(afReturnValue));
         v1077 = (__int64)"Is Current Target actor: %0.f";
-        v1078 = (double)(v1075);
-        ConsoleLog_PrintLine(v1076, v1077, v1078);
+        ConsoleLog_PrintLine(*(__int64*)BSTSingletonSDMBase_pinstanceS_ConsoleLog, v1077, (double)(returnValue));
     }
-    v1092 = (unsigned char)1;
-    return v1092;
+    return (unsigned char)1;
 }
 }   // namespace ns_Script_IsMyDialogueTargetActorConditionFunction
 
@@ -21683,7 +21184,7 @@ bool Script_GetDialogueTargetDistanceConditionFunction(layout::ConditionCheckPar
 {
     uint8_t *v2;
     uint8_t *lastTarget;
-    float v5;
+    float distance;
     uint64_t home_8;
     uint8_t *sptar [2];
 
@@ -21694,8 +21195,8 @@ bool Script_GetDialogueTargetDistanceConditionFunction(layout::ConditionCheckPar
         ResolveHandle((unsigned int const *)(lastTarget), *(SmartPtr *)(sptar));
         v2 = sptar[0];
         if (sptar[0] != nullptr) {
-            v5 = arData->pActionRef->GetDistanceFromReference((TESObjectREFR const *)(sptar[0]), false, false);
-            *afReturnValue = v5;
+            distance = arData->pActionRef->GetDistanceFromReference((TESObjectREFR const *)(sptar[0]), false, false);
+            *afReturnValue = distance;
             DecRefCount(v2 + 0x20);
         }
     }

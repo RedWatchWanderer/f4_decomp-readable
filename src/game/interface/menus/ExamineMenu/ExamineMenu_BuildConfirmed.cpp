@@ -116,13 +116,7 @@ public:
     uint32_t uiTargetIndex;
   };
 
-  class StackDataWriteFunctor {
-  public:
-    virtual void WriteDataImpl(TESBoundObject &arBaseObj, Stack &arStack) = 0;
-
-    bool bShouldSplitStacks;
-    bool bTransferEquippedToSplitStack;
-  };
+  class StackDataWriteFunctor;
 
   char GetQuickkeyIndex(unsigned int auiStackID) const;
   static BGSInventoryItem &GetScratchItem();

@@ -5,6 +5,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "types/BSNavmeshInfo.h"
 #include "types/BSPathingCell.h"
@@ -164,11 +165,6 @@ void MovementNavmeshBoundsManager::Update()
 
 // @f4 0x142532740  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_NavmeshBoundsBuildObstacleOperation {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-
 class BSPathingLocation;
 extern void BSPathingLocation_dtor(BSPathingLocation*);
 class BSPathingLocation {
@@ -201,11 +197,6 @@ class NavmeshBoundsBuildObstacleOperation : public BSIntrusiveRefCounted {
     BSPathingLocation Location;
     float fDistance, fOffset;
 public:
-    static void operator delete(void* object) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
-    }
 };
 struct BSTSmartPointerIntrusiveRefCount;
 template<class T, class Policy> class BSTSmartPointer {
@@ -233,11 +224,6 @@ void BSTArray<ObstaclePointer, BSTArrayHeapAllocator>::DestructItems(unsigned ai
 
 // @f4 0x1425328d0  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_NavmeshBoundsBuildObstacleOperation {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apuiInitFence);
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-
 class BSPathingLocation;
 extern void BSPathingLocation_dtor(BSPathingLocation*);
 class BSPathingLocation {
@@ -271,9 +257,7 @@ class NavmeshBoundsBuildObstacleOperation : public BSIntrusiveRefCounted {
     float fDistance, fOffset;
 public:
     static void operator delete(void* object) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 };
 struct BSTSmartPointerIntrusiveRefCount;

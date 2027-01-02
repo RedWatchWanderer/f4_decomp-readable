@@ -560,12 +560,7 @@ void Scaleform_WaitCondition_dtor(Holder*);
 void Scaleform_Mutex_dtor(void* p);
 void Scaleform_Waitable_dtor(void* p);
 
-struct Event {
-    uint8_t unk00[0x18];
-    void* vtable18;
-    uint8_t unk20[0x08];
-    uint8_t unk28[0x28];
-};
+struct Event;
 
 void Scaleform_Event_dtor(Event* obj)
 {
@@ -632,12 +627,7 @@ void Scaleform_WaitCondition_dtor(Holder*);
 void Scaleform_Mutex_dtor(void* p);
 void Scaleform_Waitable_dtor(void* p);
 
-struct Semaphore {
-    uint8_t unk00[0x18];
-    void* vtable18;
-    uint8_t unk20[0x08];
-    uint8_t unk28[0x28];
-};
+struct Semaphore;
 
 void Scaleform_Semaphore_dtor(Semaphore* obj)
 {
@@ -1092,7 +1082,7 @@ class AcquireInterface
 public:
     virtual ~AcquireInterface();
     virtual void Slot1();
-    virtual bool CanAcquire();      // 0x10
+    virtual bool TryAcquire();      // 0x10
     virtual void Acquire();         // 0x18
     virtual void CancelAcquire();   // 0x20
 };
@@ -1103,7 +1093,7 @@ bool AcquireInterface_TryAcquireAll(AcquireInterface** pacquireList, unsigned in
     unsigned int i = 0;
     for (; i < waitCount; i++)
     {
-        if (!pacquireList[i]->CanAcquire())
+        if (!pacquireList[i]->TryAcquire())
             break;
     }
     if (i == waitCount)
@@ -1135,7 +1125,7 @@ namespace Scaleform
     public:
         virtual ~AcquireInterface();
         virtual void OnReserved();
-        virtual bool CanAcquire();
+        virtual bool TryAcquire();
         virtual bool TryAcquireCommit();
     };
 
@@ -1152,7 +1142,7 @@ namespace Scaleform
         for (unsigned int i = 0; i < waitCount; ++i)
         {
             AcquireInterface* pi = pwaitList[i]->GetAcquireInterface();
-            if (pi->CanAcquire())
+            if (pi->TryAcquire())
             {
                 pi->TryAcquireCommit();
                 return static_cast<int>(i);
@@ -1176,9 +1166,6 @@ typedef long                SInt32;
 }
 namespace Scaleform {
 struct AtomicOpsRawBase
-{
-};
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
 {
 };
 template<class O>
@@ -1220,21 +1207,6 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
 template<int Stat>
 class NewOverrideBase
 {
@@ -1242,9 +1214,6 @@ class NewOverrideBase
 }
 namespace Scaleform {
 class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
@@ -1295,23 +1264,14 @@ class Array : public ArrayBase<ArrayData<T, AllocatorGH<T, SID>, SizePolicy> >
 };
 }
 namespace Scaleform {
-class   AcquireInterface
-{
-};
 class   Waitable : public RefCountBase<Waitable, Stat_Default_Mem>
 {
 public:
     typedef void (*WaitHandler)(void* pdata);
 protected:
-    class   HandlerStruct
-    {
-    };
 public:
      bool          AddWaitHandler(WaitHandler handler, void*  pdata);
      bool          RemoveWaitHandler(WaitHandler handler, void*  pdata);
-};
-class Event : public Waitable, public AcquireInterface
-{
 };
 }
 namespace Scaleform {
@@ -2000,26 +1960,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSSimpleList.h"
@@ -32,10 +32,6 @@
 
 // @f4 0x140e6eaf0  game/ai/AIProcess_MiddleHigh.cpp:703
 namespace ns_EquippedWeaponData_ctor_Actor {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -75,12 +71,6 @@ public:
 class AimModel
 {
 public:
-    void* operator new(size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
-    }
     void operator delete(void* memory);
 
     AimModel(Actor& arActor, const BGSAimModel::Data& arData);
@@ -413,11 +403,6 @@ struct ObjectstoAcquire
         , bKill(arOther.bKill)
     {}
 
-    static void* operator new(size_t auiSize)
-    {
-        return MemoryManager::Instance().Allocate(auiSize, 0, false);
-    }
-
     ObjectRefHandle hRef;               // 0x00
     TESBoundObject* pObject;            // 0x08
     int iamount;                        // 0x10
@@ -485,7 +470,6 @@ static __forceinline void AddTail(BSSimpleList<ObjectstoAcquire*>& arList, Objec
     if (pTail->m_item) {
         struct ListNode : BSSimpleList<ObjectstoAcquire*> {
             ListNode(ObjectstoAcquire* p) { m_item = p; m_pkNext = 0; }
-            static void* operator new(size_t n) { return MemoryManager::Instance().Allocate(n, 0, false); }
         };
         pTail->m_pkNext = new ListNode(apItem);
     } else {
@@ -891,12 +875,12 @@ void AIProcess::ProcessAcquire_MiddleHigh(Actor* apActor)
             }
             else
             {
-                PackageTarget* pTarget = pPack->pPackTarg;
+                PackageTarget* ppackTarg = pPack->pPackTarg;
                 ObjectRefHandle result;
-                const ObjectRefHandle& hPackTarget = *pTarget->GetTargReference(&result);
+                const ObjectRefHandle& hPackTarget = *ppackTarg->GetTargReference(&result);
                 NiPointer<TESObjectREFR> sppacktarget;
                 ObjectRefHandleManager::GetSmartPointer(hPackTarget, sppacktarget);
-                if (pTarget && sppacktarget && sppacktarget == sptarget)
+                if (ppackTarg && sppacktarget && sppacktarget == sptarget)
                     ProcessActivate_MiddleHigh(apActor, true);
                 else
                 {

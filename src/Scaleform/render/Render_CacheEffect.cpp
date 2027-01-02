@@ -1746,12 +1746,7 @@ struct HMatrix
     void* pHandle;
 };
 
-struct SortKeyInterface
-{
-    virtual void vf0();
-    virtual void AddRef();
-    virtual void* Release(void*);
-};
+struct SortKeyInterface;
 
 struct Object7
 {
@@ -1825,41 +1820,74 @@ MaskEffect* Scaleform_Render_MaskEffect_ctor(MaskEffect* apArg1, void* node, int
 }   // namespace ns_Scaleform_Render_MaskEffect_ctor
 
 // @f4 0x14244ec50  Scaleform/render/Render_CacheEffect.cpp:569
+namespace Scaleform
+{
+namespace Render
+{
+struct ProjectionMatrix3DEffect
+{
+    char pad0[0x8];
+    uint8_t * pNext; // +0x8
+    unsigned long Length; // +0x10
+    char pad14[0x4];
+    uint64_t StartEntry_pNextPattern; // +0x18
+    uint64_t StartEntry_pChain; // +0x20
+    char pad28[0x8];
+    int64_t * StartEntry_Key_pImpl; // +0x30
+    uint64_t StartEntry_Key_Data; // +0x38
+    uint64_t StartEntry_pBundle; // +0x40
+    uint8_t StartEntry_Removed; // +0x48
+    char pad49[0x7];
+    uint8_t * StartEntry_pSourceNode; // +0x50
+    uint64_t EndEntry_pNextPattern; // +0x58
+    uint64_t EndEntry_pChain; // +0x60
+    char pad68[0x8];
+    int64_t * EndEntry_Key_pImpl; // +0x70
+    uint64_t EndEntry_Key_Data; // +0x78
+    uint64_t EndEntry_pBundle; // +0x80
+    uint8_t EndEntry_Removed; // +0x88
+    char pad89[0x7];
+    uint8_t * EndEntry_pSourceNode; // +0x90
+};
+}
+}
+
 extern uint8_t* Scaleform_Render_ProjectionMatrix3DEffect_vftable;
 uint64_t Scaleform_Render_SortKey_ctor_Matrix4x4Ref(uint8_t *, uint32_t, uint8_t *);
 
 uint8_t * Scaleform_Render_ProjectionMatrix3DEffect_ctor(uint8_t *self,uint8_t *node,uint8_t *state, uint8_t *next)
 {
+    Scaleform::Render::ProjectionMatrix3DEffect* pThis = reinterpret_cast<Scaleform::Render::ProjectionMatrix3DEffect*>(self);
     struct { int64_t *f0; uint64_t f1; } m_s18;
 
-    *(uint8_t **)(self + 8) = next;
+    pThis->pNext = next;
     *(uint8_t ***)self = &Scaleform_Render_ProjectionMatrix3DEffect_vftable;
-    *(uint32_t *)(self + 0x10) = 0;
+    pThis->Length = 0;
     uint64_t *matrix4x4Ref = (uint64_t *)Scaleform_Render_SortKey_ctor_Matrix4x4Ref((uint8_t *)&m_s18.f0,Scaleform::Render::SortKey_ProjectionMatrix3DStart,*(uint8_t **)(state + 8));
-    *(uint64_t *)(self + 0x18) = 0;
-    *(uint64_t *)(self + 0x20) = 0;
+    pThis->StartEntry_pNextPattern = 0;
+    pThis->StartEntry_pChain = 0;
     *(uint32_t *)(self + 0x28) = 0;
     int64_t *v1 = (int64_t *)*matrix4x4Ref;
-    *(int64_t **)(self + 0x30) = v1;
+    pThis->StartEntry_Key_pImpl = v1;
     uint64_t v2 = matrix4x4Ref[1];
-    *(uint64_t *)(self + 0x38) = v2;
+    pThis->StartEntry_Key_Data = v2;
     (*(void (**)(int64_t *, uint64_t))(*v1 + 8))(v1,v2);
-    *(uint64_t *)(self + 0x40) = 0;
-    *(uint8_t **)(self + 0x50) = node;
-    self[0x48] = (uint8_t)0x0;
+    pThis->StartEntry_pBundle = 0;
+    pThis->StartEntry_pSourceNode = node;
+    pThis->StartEntry_Removed = (uint8_t)0x0;
     (*(void (**)(int64_t *, uint64_t))(*m_s18.f0 + 0x10))(m_s18.f0,m_s18.f1);
     matrix4x4Ref = (uint64_t *)Scaleform_Render_SortKey_ctor_Matrix4x4Ref((uint8_t *)&m_s18.f0,Scaleform::Render::SortKey_ProjectionMatrix3DEnd,(uint8_t *)0x0);
-    *(uint64_t *)(self + 0x58) = 0;
-    *(uint64_t *)(self + 0x60) = 0;
+    pThis->EndEntry_pNextPattern = 0;
+    pThis->EndEntry_pChain = 0;
     *(uint32_t *)(self + 0x68) = 0;
     v1 = (int64_t *)*matrix4x4Ref;
-    *(int64_t **)(self + 0x70) = v1;
+    pThis->EndEntry_Key_pImpl = v1;
     v2 = matrix4x4Ref[1];
-    *(uint64_t *)(self + 0x78) = v2;
+    pThis->EndEntry_Key_Data = v2;
     (*(void (**)(int64_t *, uint64_t))(*v1 + 8))(v1,v2);
-    *(uint64_t *)(self + 0x80) = 0;
-    *(uint8_t **)(self + 0x90) = node;
-    self[0x88] = (uint8_t)0x0;
+    pThis->EndEntry_pBundle = 0;
+    pThis->EndEntry_pSourceNode = node;
+    pThis->EndEntry_Removed = (uint8_t)0x0;
     (*(void (**)(int64_t *, uint64_t))(*m_s18.f0 + 0x10))(m_s18.f0,m_s18.f1);
     return self;
 }
@@ -2696,20 +2724,18 @@ struct FilterEffect   // the members used here
 
 void Scaleform_Render_FilterEffect_GetRange(FilterEffect* self, layout::Render_BundleEntryRange* result)
 {
-    const uint8_t value1 = self->Contributing;
-    if (value1 != 0) {
+    if (self->Contributing != 0) {
         const uint32_t value2 = self->Length;
         result->pFirst = &self->StartEntry;
         result->Length = value2;
         result->pLast = &self->EndEntry;
         return;
     }
-    const uint64_t value2 = reinterpret_cast<uint64_t>(self->EndEntry.pNextPattern);
-    const uint32_t value3 = self->Length;
-    layout::Render_BundleEntry* value4 = self->StartEntry.pNextPattern;
-    result->pFirst = value4;
-    result->pLast = reinterpret_cast<layout::Render_BundleEntry*>(value2);
-    result->Length = value3;
+    const uint64_t nextPattern = reinterpret_cast<uint64_t>(self->EndEntry.pNextPattern);
+    const uint32_t length = self->Length;
+    result->pFirst = self->StartEntry.pNextPattern;
+    result->pLast = reinterpret_cast<layout::Render_BundleEntry*>(nextPattern);
+    result->Length = length;
 }
 }   // namespace ns_Scaleform_Render_FilterEffect_GetRange
 

@@ -1,19 +1,12 @@
 // Functions of gamebryo/corelibs/nianimation/NiStepBoolKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "types/NiStream.h"
 
 // @f4 0x141c50030  gamebryo/corelibs/nianimation/NiStepBoolKey.cpp:116
 namespace ns_NiStepBoolKey_CreateFromStream {
-extern "C" {
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-    void MemoryManager_UpdateInitState(char*, unsigned int*);
-}
-
-
 class NiAnimationKey
 {
 public:
@@ -34,12 +27,6 @@ protected:
 class NiLinBoolKey : public NiBoolKey
 {
 public:
-    static void* operator new[](size_t uiSize)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(uiSize, 0, false);
-    }
 
 protected:
     // src: PC_PDB_2019 0x141c4eb60
@@ -57,21 +44,8 @@ NiAnimationKey* NiLinBoolKey::CreateFromStream(NiStream& stream, unsigned int ui
 
 // @f4 0x141c501b0  gamebryo/corelibs/nianimation/NiStepBoolKey.cpp:60
 // src: PDB 1.10.155 name NiStepBoolKey::CreateArray.
-extern "C" {
-    extern uint32_t MemoryManager_Instance_uiinitFence;
-    extern uint8_t MemoryManager_Instance_cbuffer[];
-    void MemoryManager_UpdateInitState(void* mm, uint32_t* flag);
-}
 
 struct Elem {
-    void* operator new[](size_t bytes)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(bytes, 0, false);
-    }
-
     void operator delete[](void*) {}
 
     uint32_t value;
@@ -93,26 +67,6 @@ namespace ns_NiStepBoolKey_Insert {
 // NiStepBoolKey::Insert: inserts a step bool key at fTime, growing the key array by one and filling the new key
 // with the default interpolated value.
 
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager singleton storage
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its init state
-
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abAligned);
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
 // Gamebryo's checked memcpy.  src: PC_PDB_2019
 inline void NiMemcpy(void* pvDest, size_t uiDestSize, const void* pvSrc, size_t uiCount)
 {
@@ -127,14 +81,6 @@ public:
     NiAnimationKey() : m_fTime(-1.0f) {}
     ~NiAnimationKey() {}
 
-    static void* operator new[](unsigned __int64 uiSize)
-    {
-        return MemoryManager::GetSingleton().Allocate(uiSize, 0, false);
-    }
-    static void operator delete[](void* pvMem)
-    {
-        MemoryManager::GetSingleton().Deallocate(pvMem, false);
-    }
 
     static bool OkayToInsert(float fTime, const NiAnimationKey* pkKeys, unsigned int uiNumKeys,
         unsigned int& uiInsertAt, unsigned char ucSize);

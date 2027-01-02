@@ -30,8 +30,8 @@ public:
     unsigned StyleRight;
     unsigned unk20;
     unsigned unk24;
-    float WidthLeft;
-    float WidthRight;
+    float AaWidthLeft;
+    float AaWidthRight;
     float Tolerance;
     float IntersectionEpsilon;
     bool Closed;
@@ -57,8 +57,8 @@ StrokerAA::StrokerAA(LinearHeap* heap)
     StyleRight = 1;
     unk20 = 0;
     unk24 = 0;
-    WidthLeft = 0.5f;
-    WidthRight = 0.5f;
+    AaWidthLeft = 0.5f;
+    AaWidthRight = 0.5f;
     Tolerance = 1.0f;
     IntersectionEpsilon = 0.01f;
     Closed = false;
@@ -312,13 +312,11 @@ namespace Scaleform {
 class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 public:
@@ -391,12 +389,6 @@ inline bool Intersection(CoordType ax, CoordType ay,
 }
 }}}
 namespace Scaleform {
-class RefCountImplCore
-{
-};
-class RefCountImpl : public RefCountImplCore
-{
-};
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
 {
@@ -2041,9 +2033,22 @@ void Scaleform_Render_ArrayPaged_PushBack_StrokerAA_VertexType(Scaleform_Render_
 
 // @f4 0x14238ab90  Scaleform/render/Render_StrokerAA.cpp:67
 // src: PDB 1.10.155 name Scaleform::Render::StrokerAA::SetToleranceParam; description (ours): copies the observed fields in order.
+namespace Scaleform
+{
+namespace Render
+{
+struct StrokerAA
+{
+    char pad0[0x30];
+    uint32_t Tolerance; // +0x30
+    uint32_t IntersectionEpsilon; // +0x34
+};
+}
+}
+
 void Scaleform_Render_StrokerAA_SetToleranceParam(uint32_t* dest, const uint32_t* src) {
-    dest[12] = src[1];
-    dest[13] = src[3];
+    reinterpret_cast<Scaleform::Render::StrokerAA*>(dest)->Tolerance = src[1];
+    reinterpret_cast<Scaleform::Render::StrokerAA*>(dest)->IntersectionEpsilon = src[3];
 }
 
 // @f4 0x14238aba0  Scaleform/render/Render_StrokerAA.cpp:1444
@@ -2364,7 +2369,6 @@ namespace ns_Scaleform_Render_StrokerAA_addVertex {
 namespace Scaleform { namespace Render {
 
 struct TessBase { char pad00[8]; };
-struct StrokerTypes {};
 
 template <class T, unsigned S, unsigned PageSize>
 class ArrayPaged
@@ -3761,13 +3765,11 @@ namespace Scaleform {
 class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 private:
@@ -3786,9 +3788,6 @@ const CoordType Pi = (CoordType)3.14159265358979323846;
 }}}
 namespace Scaleform {
 class RefCountImplCore
-{
-};
-class RefCountImpl : public RefCountImplCore
 {
 };
 template<class Base, int StatType>

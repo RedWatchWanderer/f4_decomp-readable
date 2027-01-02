@@ -217,17 +217,6 @@ template ConcreteFormFactory<BGSDebris, 91>::~ConcreteFormFactory();
 
 // @f4 0x1402ec470  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSDebris_91_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 class TESForm;
 void TESForm_ctor(TESForm* form);
 
@@ -238,7 +227,7 @@ public:
     }
     virtual ~TESForm();
 
-    static void* operator new(size_t size) { return GetMemoryManager()->Allocate(size, 0, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void* memory);
 
     uint8_t SourceFiles_pArray[0x12];

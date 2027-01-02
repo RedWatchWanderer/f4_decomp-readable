@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysModifierCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <atomic>
@@ -120,11 +120,6 @@ void NiPSysModifierCtlr_RegisterStreamables(void)
 namespace ns_NiPSysModifierCtlr_SaveBinary {
 struct NiPSysModifierCtlr;
 
-struct BSFixedString
-{
-	char pData[0x8];
-};
-
 struct NiPSysModifierCtlr
 {
 	char pad00[0x50];
@@ -168,6 +163,12 @@ bool NiPSysModifierCtlr_IsEqual(NiPSysModifierCtlr* self, NiPSysModifierCtlr* pk
 
 // @f4 0x141c64950  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:34
 namespace ns_NiPSysModifierCtlr_dtor {
+struct NiPSysModifierCtlr
+{
+    char pad0[0x48];
+    uint64_t m_spInterpolator; // +0x48
+};
+
 uint64_t BSFixedString_dtor(uint64_t);
 uint64_t NiTimeController_dtor(uint64_t);
 class NiRefObject {
@@ -182,15 +183,15 @@ uint64_t NiPSysModifierCtlr_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>((self + 0x50) - 0x50) = reinterpret_cast<uintptr_t>(NiPSysModifierCtlr_vftable);
     BSFixedString_dtor((self + 0x50));
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x48);
-    if (value3 == 0) {
+    const uint64_t oldInterpolator =reinterpret_cast<NiPSysModifierCtlr*>(self)->m_spInterpolator;
+    if (oldInterpolator == 0) {
         return NiTimeController_dtor(self);
     }
-    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1;
+    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(oldInterpolator + 0x8)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         return NiTimeController_dtor(self);
     }
-    reinterpret_cast<NiRefObject*>(value3)->DeleteThis();
+    reinterpret_cast<NiRefObject*>(oldInterpolator)->DeleteThis();
     return NiTimeController_dtor(self);
 }
 }   // namespace ns_NiPSysModifierCtlr_dtor
@@ -520,10 +521,6 @@ NiPSysModifierCtlr* NiPSysModifierCtlr_ctor_BSFixedString(NiPSysModifierCtlr* ap
 
 // @f4 0x141c64c10  gamebryo/corelibs/niparticle/NiPSysModifierCtlr.cpp:30
 namespace ns_NiPSysModifierCtlr_ctor {
-struct BSFixedString
-{
-	char pData[0x8];
-};
 
 struct NiPSysModifierCtlr
 {
@@ -593,15 +590,6 @@ struct NiObjectNET : NiObject
     NiTimeController* m_spControllers;          // 0x18
     NiExtraDataContainer* pExtra;                   // 0x20
 };
-
-struct NiTimeController : NiObject
-{
-    char m_kFlagsAndTimes[0x38 - sizeof(NiObject)];
-    NiObjectNET* m_pkTarget;        // 0x38
-    NiTimeController* m_spNext;                 // 0x40
-};
-
-
 
 struct NiPSysModifier : NiObject
 {
@@ -700,11 +688,7 @@ struct NiInterpolator
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char NiPSysModifierCtlr_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*, int);
 void* NiTimeController_dtor(void*);
 
@@ -714,20 +698,16 @@ void* NiPSysModifierCtlr_scalar_deleting_dtor(NiPSysModifierCtlr* apArg1, int ap
     BSFixedString_dtor(&apArg1->m_kModifierName, apArg2);
     if (apArg1->m_spInterpolator != 0)
     {
-        NiInterpolator* value2 = apArg1->m_spInterpolator;
+        NiInterpolator* oldInterpolator = apArg1->m_spInterpolator;
         if (_InterlockedDecrement((long*)&apArg1->m_spInterpolator->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldInterpolator->DeleteThis();
         }
     }
     NiTimeController_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

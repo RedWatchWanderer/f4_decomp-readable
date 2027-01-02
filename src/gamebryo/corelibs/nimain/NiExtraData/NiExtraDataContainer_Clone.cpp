@@ -6,7 +6,7 @@
 #include "BSTArray_inst.h"
 #include "BSReadWriteLock.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "shared/BSTArrayIteratorBase.h"
 
@@ -136,8 +136,7 @@ NiExtraDataContainer* NiExtraDataContainer::Clone(NiCloningProcess& arCloning) {
     }
 
     if (uiCloneable) {
-        void* pMem = MemoryManager::Instance().Allocate(sizeof(NiExtraDataContainer), 0, false);
-        pkClone = pMem ? new (pMem) NiExtraDataContainer(uiCloneable) : 0;
+        pkClone = new NiExtraDataContainer(uiCloneable);
 
         for (auto& rExtra : ExtraA) {
             if (rExtra && rExtra->IsStreamable()) {

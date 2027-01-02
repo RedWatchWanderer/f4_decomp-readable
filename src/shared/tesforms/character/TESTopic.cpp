@@ -9,6 +9,7 @@
 #include <cstdint>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include "TESForm.h"
 #include <new>
@@ -535,14 +536,14 @@ class TESTopic;
 
 extern "C" void TESTopic_SetTopicPriority(TESTopic* self, float afPriority)
 {
-    uint32_t eax = 0;
+    uint32_t uipriority = 0;
     if (afPriority > 100.0f) {
-        eax = 0xFF;
+        uipriority = 0xFF;
     } else if (afPriority >= 1.0f) {
-        eax = static_cast<uint32_t>(static_cast<int64_t>(afPriority));
+        uipriority = static_cast<uint32_t>(static_cast<int64_t>(afPriority));
     }
     uint32_t* field = reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(self) + 0x34);
-    *field = (*field & 0xFFFFFF) | (eax << 24);
+    *field = (*field & 0xFFFFFF) | (uipriority << 24);
 }
 }   // namespace ns_TESTopic_SetTopicPriority
 
@@ -1123,8 +1124,7 @@ uint64_t TESTopic_GetMatchingInfo(uint64_t self, uint64_t apSpeaker, uint64_t ap
 {
     bool bInfoRefusal = false;
     const uint64_t info = TESTopic_GetMatchingInfo_TESTopicInfo(self, reinterpret_cast<uintptr_t>(&bInfoRefusal), apSpeaker, apTarget, static_cast<uint8_t>(0), static_cast<uint64_t>(0), static_cast<uint64_t>(0), static_cast<uint64_t>(0));
-    const uint8_t value3 = bInfoRefusal;
-    return (value3 != static_cast<uint8_t>(0)) ? static_cast<uint64_t>(0) : info;
+    return (bInfoRefusal != static_cast<uint8_t>(0)) ? static_cast<uint64_t>(0) : info;
 }
 }   // namespace ns_TESTopic_GetMatchingInfo
 
@@ -1406,11 +1406,6 @@ bool TESTopic_GetHasSameOwnerQuest(TESForm* pSelf, TESForm* apTopic)
 
 // @f4 0x14061afb0  shared/tesforms/character/TESTopic.cpp:2075
 namespace ns_TESTopic_KillSDM {
-extern uint8_t MemoryManager_Instance_cbuffer[];   // the block allocator
-extern int32_t MemoryManager_Instance_uiinitFence;     // its init state, 2 once ready
-
-void MemoryManager_UpdateInitState(void* allocator, int32_t* state);
-void MemoryManager_Deallocate(void* allocator, void* block, int flags);
 void BSFixedString_dtor(void* str); // releases a fixed string
 
 // src: reasoned (a table entry: an allocated name and its data)
@@ -1432,11 +1427,7 @@ void TESTopic_KillSDM()
         if (name)
         {
             BSFixedString_dtor(name);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, name, 0);
+            operator delete(name);
         }
         ++entry;
     }
@@ -1460,36 +1451,11 @@ void* TESTopic_GetMatchingInfo_BSSimpleList_DialogueItem(void* apTopic, void* ab
 // @f4 0x14061c0d0  shared/tesforms/character/TESTopic.cpp:1924
 namespace ns_TESTopic_InsertTopicInfoAt {
 class TESTopicInfo;
-class MemoryManager {
-public:
-    void MemoryManager_Deallocate(void* block, bool aligned);  // MemoryManager::Deallocate (public modding-community name)
-};
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // allocates from the heap
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // One slot of the owner's list (a pointer), allocated on the engine heap.
 struct C0D0Slot {
     void* item;   // 00
 
-    static void* operator new[](size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-    }
-
-    static void operator delete[](void* block)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(block, false);
-    }
 };
 
 // The owner of the list: its slots at +0x50, size at +0x60 and capacity at +0x64.
@@ -2026,11 +1992,6 @@ InfoTree* InfoTree::TESTopic_InfoTree_ctor(Item** apInfoA, uint32_t auiNumTopicI
 
 // @f4 0x14061d340  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_TESTopic_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_TESTopic_dtor(ListNode* list)
 {
@@ -2040,9 +2001,7 @@ void BSSimpleList_TESTopic_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_TESTopic_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -2086,39 +2045,17 @@ ConcreteFormFactory<TESTopic, 78>::~ConcreteFormFactory()
 
 // @f4 0x14061d7c0  shared/tesforms/character/TESTopic.cpp:195
 namespace ns_TESTopic_InfoTree_operator_new {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* TESTopic_InfoTree_operator_new(size_t auiSize, uint32_t auiNodeCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiSize + static_cast<size_t>(auiNodeCount) * 4, 0, false);
+    return ourMalloc(auiSize + static_cast<size_t>(auiNodeCount) * 4);
 }
 }   // namespace ns_TESTopic_InfoTree_operator_new
 
 // @f4 0x14061d810  shared/tesforms/character/TESTopic.cpp:198
 namespace ns_TESTopic_InfoTree_operator_delete {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void TESTopic_InfoTree_operator_delete(void* apMem)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apMem, false);
+    ourFree(apMem);
 }
 }   // namespace ns_TESTopic_InfoTree_operator_delete
 
@@ -2152,13 +2089,7 @@ template TopicDeletion<TopicForm, TopicFullName>::TopicDeletion();
 
 // @f4 0x14061d900
 namespace ns_BSSimpleList_TESTopic_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSSimpleList_TESTopic_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSSimpleList_TESTopic_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2166,9 +2097,7 @@ void* BSSimpleList_TESTopic_scalar_deleting_dtor(void* object, uint32_t flags)
     BSSimpleList_TESTopic_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -2178,18 +2107,8 @@ void* BSSimpleList_TESTopic_scalar_deleting_dtor(void* object, uint32_t flags)
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_TESTopic_BSTScatterTableDefaultKVStorage {
 struct BSTScatterTableEntry_TESTopic_ptr_unsigned_int { char pad00[0x10]; BSTScatterTableEntry_TESTopic_ptr_unsigned_int* pNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_TESTopic_BSTScatterTableDefaultKVStorage(BSTScatterTableEntry_TESTopic_ptr_unsigned_int* self, uint32_t flags) {
@@ -2206,10 +2125,6 @@ namespace ns_ConcreteFormFactory_TESTopic_78_scalar_deleting_dtor {
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_TESTopic_78_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteFormFactoryOfTESTopic; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteFormFactoryOfTESTopic(void* object, uint32_t flags) {
@@ -2217,10 +2132,7 @@ void* DeleteConcreteFormFactoryOfTESTopic(void* object, uint32_t flags) {
     IFormFactory_UnregisterFormFactory(78);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2228,20 +2140,11 @@ void* DeleteConcreteFormFactoryOfTESTopic(void* object, uint32_t flags) {
 
 // @f4 0x14061da20
 namespace ns_TESTopic_InfoTree_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* TESTopic_InfoTree_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        ourFree(apArg1);
     }
     return apArg1;
 }
@@ -2249,13 +2152,7 @@ void* TESTopic_InfoTree_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 
 // @f4 0x14061da70
 namespace ns_TESTopic_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESTopic_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESTopic_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2263,9 +2160,7 @@ void* TESTopic_scalar_deleting_dtor(void* object, uint32_t flags)
     TESTopic_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -2279,12 +2174,6 @@ template unsigned int BSTObjectArena<TESTopicInfo*, BSTObjectArenaScrapAlloc, 32
 
 // @f4 0x14061db60  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_TESTopic_AddHead {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
 void BSSimpleList_TESTopic_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
                    void* apArg)
@@ -2301,10 +2190,7 @@ void BSSimpleList_TESTopic_AddHead(ValueChainNode* head, void** item, ValueChain
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -2315,12 +2201,6 @@ void BSSimpleList_TESTopic_AddHead(ValueChainNode* head, void** item, ValueChain
 
 // @f4 0x14061dc00  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_TESTopic_AddTail {
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
 // BSSimpleList<T*> node: the item and the next node.
 struct BSSimpleList_TESTopic_ptr {
     explicit BSSimpleList_TESTopic_ptr(void* const& value)
@@ -2355,11 +2235,7 @@ void BSSimpleList_TESTopic_ptr::BSSimpleList_TESTopic_AddTail(void* const& item,
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_TESTopic_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_TESTopic_ptr));
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_TESTopic_ptr(item) : NULL;
         return;
     }
@@ -2441,19 +2317,11 @@ void BSTObjectArena_TESTopicInfo_ptr_BSTObjectArenaScrapAlloc_32::BSTObjectArena
 
 // @f4 0x14061dfd0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESTopic_78_Create {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void TESTopic_ctor(void*, int);
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void ConcreteFormFactory_TESTopic_78_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 120, 0, 0);
+    void* result = operator new(120);
     if (result != 0) {
         TESTopic_ctor(result, DT_PLAYERDIALOGUE);
     }
@@ -2461,7 +2329,6 @@ void ConcreteFormFactory_TESTopic_78_Create()
 }   // namespace ns_ConcreteFormFactory_TESTopic_78_Create
 
 // @f4 0x14061e020  bscore/BSTScatterTable.h:1666
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
@@ -2561,26 +2428,33 @@ template bool BSTArray<DialogueResponse*, BSTArrayHeapAllocator>::Insert(unsigne
 
 // @f4 0x14061e3b0  game/dialogue/DialogueItem.h:72
 namespace ns_DialogueItem_InsertResponse {
+struct DialogueItem
+{
+    uint64_t lResponses_pBuffer; // +0x0
+    unsigned int lResponses_iAllocSize; // +0x8
+};
+
 uint64_t BSTArrayBase_InsertUninitialized(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t, uint32_t);
 
 extern unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];
 
 void DialogueItem_InsertResponse(uint64_t self, uint64_t apResponse)
 {
+    DialogueItem* pThis = reinterpret_cast<DialogueItem*>(self);
     struct LocalHelperState1 {
         uint64_t value1;
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x8);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    const uint32_t allocSize = pThis->lResponses_iAllocSize;
+    const uint64_t value2 = pThis->lResponses_pBuffer;
     localState1.value2 = self;
     localState1.value1 = reinterpret_cast<uintptr_t>(BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable);
-    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 16), reinterpret_cast<uintptr_t>(&localState1), value2, value1, 0, 8);
+    const uint64_t callResult1 = BSTArrayBase_InsertUninitialized((self + 16), reinterpret_cast<uintptr_t>(&localState1), value2, allocSize, 0, 8);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return;
     }
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t value6 = pThis->lResponses_pBuffer;
     if (value6 == 0) {
         return;
     }
@@ -2976,10 +2850,6 @@ void BSSimpleList_TESTopic_RemoveAll(BSSimpleList_TESTopic_ptr* list, NodeCallba
 // @f4 0x14061e9b0  bscore/BSSimpleList.inl:190
 namespace ns_BSSimpleList_TESTopic_RemoveHead {
 extern "C" void BSSimpleList_TESTopic_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct Node {
     Node* next;
@@ -3003,10 +2873,7 @@ extern "C" void BSSimpleList_TESTopic_RemoveHead(BSSimpleList_TESTopic_ptr* self
             return;
         }
         BSSimpleList_TESTopic_dtor(pkNext);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, false);
+        operator delete(pkNext);
         return;
     }
     self->m_item = nullptr;
@@ -3465,22 +3332,14 @@ void atexit_OldFileFormIDMap() { BSTScatterTableBase_dtor_TESTopic_uint(&OldFile
 
 // @f4 0x142b6fa70
 namespace ns_atexit_cResult {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* cResult;
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void atexit_cResult()
 {
     void* rbx = cResult;
     if (rbx != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
+        operator delete[](rbx);
         cResult = 0;
     }
 }
@@ -3488,11 +3347,6 @@ void atexit_cResult()
 
 // @f4 0x142b6fad0
 namespace ns_atexit_cSoundFile {
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern void* cSoundFile;
 
 // Returns the global block to the memory pool and clears the pointer.
@@ -3500,10 +3354,7 @@ void atexit_cSoundFile()
 {
     void* block = cSoundFile;
     if (block) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
+        operator delete[](block);
         cSoundFile = 0;
     }
 }

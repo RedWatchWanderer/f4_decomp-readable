@@ -6,10 +6,10 @@
 // @f4 0x140e25840  game/ai/ActorValueStorage.cpp:57
 bool Modifiers_operator_eq(const float* first, const float* arThat)
 {
-    bool equal = true;
-    for (uint32_t i = 0; i < 3 && equal; ++i)
-        equal = (first[i] == arThat[i]);
-    return equal;
+    bool bsame = true;
+    for (uint32_t i = 0; i < 3 && bsame; ++i)
+        bsame = (first[i] == arThat[i]);
+    return bsame;
 }
 
 // @f4 0x140e258a0  game/ai/ActorValueStorage.cpp:79
@@ -22,15 +22,15 @@ struct Modifiers_GetAllZero_Vector
 
 bool Modifiers_GetAllZero_Vector::Modifiers_GetAllZero() const
 {
-    bool zero = true;
+    bool bresult = true;
     const float* p = fModifiers;
     for (uint32_t i = 0; i < 3; ++i, ++p)
     {
-        if (!zero)
+        if (!bresult)
             break;
-        zero = *p == 0.0f;
+        bresult = *p == 0.0f;
     }
-    return zero;
+    return bresult;
 }
 
 // @f4 0x140e264c0  game/ai/ActorValueStorage.cpp:400

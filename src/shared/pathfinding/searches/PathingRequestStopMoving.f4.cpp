@@ -4,7 +4,7 @@
 #include "NiPoint3.h"
 #include "BSTArray.h"
 #include <float.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray_inst.h"
 #include "shared/IBSTCreator.h"
 #include "types/IMovementParameters.h"
@@ -12,10 +12,6 @@
 #include "types/BSPathingGoal.h"
 
 // @f4 0x140798ff0  bssystem/bstcreatefactory.h:110
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 
 class BSPathingAvoidNodeArray;
 
@@ -59,12 +55,6 @@ extern const void* const PathingRequestStopMoving_vftable[];
 
 class PathingRequestStopMoving : public PathingRequest {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-    }
 
     PathingRequestStopMoving()
     {

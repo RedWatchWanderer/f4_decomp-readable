@@ -6,6 +6,7 @@
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "BSUntypedPointerHandle_21_5.h"
 #include <Windows.h>
@@ -64,7 +65,6 @@ public:
 
 struct FinalizeDismembermentData {
     ~FinalizeDismembermentData();
-    static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 
 namespace {
@@ -444,8 +444,6 @@ public:
   } FinalizeDismembermentMap;
   void AddFinalizeDismembermentObject(ActorHandle, NiAVObject *, bool, bool);
 };
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 struct MarkGeometry {
   int operator()(BSGeometry *geometry) const {
     geometry->m_uFlags |= 0x100000;
@@ -453,10 +451,6 @@ struct MarkGeometry {
   }
 };
 extern int BSVisit_TraverseScenegraphGeometries_lambda_aac01282(NiAVObject *, const MarkGeometry &);
-
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
-                           unsigned int auiAlignment, bool abAlignmentRequired);
 
 // src: PC_PDB_2019 0x1402af400
 void BGSDismembermentManager::AddFinalizeDismembermentObject(
@@ -468,11 +462,7 @@ void BGSDismembermentManager::AddFinalizeDismembermentObject(
   if (map.contains(ahActor)) {
     map.get(ahActor, pfinalizeData);
   } else {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void *mem = MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),
-                              sizeof(FinalizeDismembermentData), 0, false);
-    pfinalizeData = mem ? new (mem) FinalizeDismembermentData : 0;
+    pfinalizeData = new FinalizeDismembermentData;
     map.set(ahActor, pfinalizeData);
   }
   if (abDetach) {
@@ -619,7 +609,6 @@ struct FinalizePartEntry {
 };
 
 struct FinalizeDismembermentData {
-    static void* operator new(size_t sz) { return MemoryManager::Instance().Allocate(sz, 0, false); }
     BSTObjectArena<FinalizeObjectEntry, BSTObjectArenaHeapAlloc, 16> DetachObjects;
     BSTObjectArena<FinalizePartEntry, BSTObjectArenaHeapAlloc, 16> UncullObjects;
     BSTObjectArena<HavokBodySaveLoad, BSTObjectArenaHeapAlloc, 16> CachedHavokPhysicsSaveLoadData;
@@ -1175,8 +1164,6 @@ public:
     enum GEOMETRY_TYPE { };
 
     BSDismembermentLimbExtraData(int aiLimb, GEOMETRY_TYPE aeType);
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
     unsigned char pad00[0x20];
 };
@@ -2092,25 +2079,12 @@ struct BSAutoWriteLockPolicy {
 
 class NiExtraDataContainer;
 
-class MemoryManager {
-    friend class NiExtraDataContainer;
-public:
-    void* Allocate(unsigned long long size, unsigned int align, bool zero);
-protected:
-    static void UpdateInitState(char* mgr, unsigned int* state);
-};
-
-
-
 template <class T, class Alloc>
 class BSTArray {
 public:
     template <class U>
     unsigned int Add(U item);
 };
-
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 
 inline void* operator new(unsigned long long, void* ptr) { return ptr; }
 inline void operator delete(void*, void*) {}
@@ -2135,10 +2109,7 @@ NiExtraData* NiExtraDataContainer::GetOrCreate(const BSFixedString& arKey) {
         return data[static_cast<unsigned int>(idx)];
     }
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Instance_cbuffer.Allocate(0x198, 0, false);
+    void* mem = MemoryManager::Instance().Allocate(0x198, 0, false);
     BSDismembermentExtraData* created = mem ? new (mem) BSDismembermentExtraData() : 0;
     if (created) {
         reinterpret_cast<BSTArray<NiPointer<NiExtraData>, BSTArrayHeapAllocator>*>(this)->Add(
@@ -2151,12 +2122,6 @@ NiExtraData* NiExtraDataContainer::GetOrCreate(const BSFixedString& arKey) {
 
 // @f4 0x1402b9420  gamebryo/corelibs/nimain/NiExtraData.h:166
 namespace ns_NiExtraDataContainer_GetOrCreate_lambda_fef31736 {
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
-
 void BSReadWriteLock_LockForWrite(BSReadWriteLock* a_lock);
 
 // Holds a lock for writing while it lives.
@@ -2209,9 +2174,7 @@ RegistryEntry* NiExtraDataContainer::NiExtraDataContainer_GetOrCreate_lambda_fef
 	int index = NiExtraDataContainer_FindIndex(this, arKey);
 	if (index >= 0)
 		return static_cast<RegistryEntry**>(allocator.data)[static_cast<uint32_t>(index)];
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(RegistryEntry), 0, false);
+	void* memory = MemoryManager::Instance().Allocate(sizeof(RegistryEntry), 0, false);
 	RegistryEntry* entry = memory ? BSDismember_BSShaderDismembermentExtraData_ctor_bool(memory, 0) : 0;
 	if (entry)
 	{

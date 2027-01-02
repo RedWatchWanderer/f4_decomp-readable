@@ -2582,8 +2582,8 @@ layout::ASStringNode* Scaleform_GFx_ASStringManager_CreateConstStringNode(layout
 
 uint64_t Scaleform_GFx_AS3_Impl_GetMethodDefArg_fl_geom(uint64_t arg1, layout::AS3_StringManager* arg2)
 {
-    layout::ASStringManager* value1 = arg2->pStringManager;
-    layout::ASStringNode* callResult1 = Scaleform_GFx_ASStringManager_CreateConstStringNode(value1, reinterpret_cast<uintptr_t>("eulerAngles"), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0xb), 0);
+    layout::ASStringManager* stringManager = arg2->pStringManager;
+    layout::ASStringNode* callResult1 = Scaleform_GFx_ASStringManager_CreateConstStringNode(stringManager, reinterpret_cast<uintptr_t>("eulerAngles"), static_cast<uint32_t>(static_cast<uint64_t>(0) + 0xb), 0);
     *reinterpret_cast<uint64_t*>(arg1) = reinterpret_cast<uint64_t>(callResult1);
     callResult1->RefCount = (callResult1->RefCount + 1);
     return arg1;
@@ -4772,15 +4772,13 @@ extern unsigned char Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_v
 uint64_t Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_ctor(uint64_t self)
 {
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits();
-    const double value2 = 0.4799655442984406;
     *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
     *reinterpret_cast<uint32_t*>(self + 0x40) = 0x437a0000;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_vftable);
     *reinterpret_cast<uint32_t*>(self + 0x44) = 0x437a0000;
     *reinterpret_cast<uint64_t*>(self + 0x50) = 0x404b800000000000ULL;
-    const double callResult2 = tan_2(value2);
-    const double value9 = 250.0;
-    *reinterpret_cast<double*>(self + 0x48) = (value9 / callResult2);
+    const double callResult2 = tan_2(0.4799655442984406);
+    *reinterpret_cast<double*>(self + 0x48) = (250.0 / callResult2);
     return self;
 }
 
@@ -4811,16 +4809,16 @@ namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor {
 // vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
 extern const void* const Scaleform_GFx_AS3_Classes_fl_geom_Point_vftable[];
 
-struct CombatInventoryItem {
+struct Point {
     const void* const* vftable;
 
-    CombatInventoryItem* Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
+    Point* Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t);
 };
 // Base class constructor.
-void Scaleform_GFx_AS3_Class_ctor(CombatInventoryItem* item, Scaleform::GFx::AS3::ClassTraits::Traits&);
+void Scaleform_GFx_AS3_Class_ctor(Point* self, Scaleform::GFx::AS3::ClassTraits::Traits&);
 
 // src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
+Point* Point::Scaleform_GFx_AS3_Classes_fl_geom_Point_ctor(Scaleform::GFx::AS3::ClassTraits::Traits& t)
 {
     Scaleform_GFx_AS3_Class_ctor(this, t);
     vftable = Scaleform_GFx_AS3_Classes_fl_geom_Point_vftable;
@@ -5219,7 +5217,7 @@ struct VM {
     uint8_t HandleException;
 };
 
-struct Value {};
+struct Value;
 
 struct Scaleform_GFx_AS3_UnboxArgV0 {
     VM* Vm;         // +0x00
@@ -5403,14 +5401,7 @@ namespace ns_Scaleform_GFx_AS3_UnboxArgV0_dtor_PerspectiveProjection {
 // Scaleform::GFx::AS3::UnboxArgV0<Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_geom::PerspectiveProjection> >::~UnboxArgV0
 // src: PDB 1.10.155
 
-// ActionScript value: type flags and a 16-byte payload. // src: PDB 1.10.155
-struct Value
-{
-    unsigned int Flags; // +0x00
-    int pad04;          // +0x04
-    void* pad08;        // +0x08
-    void* pad10;        // +0x10
-};
+struct Value;
 
 // ActionScript virtual machine: HandleException is set while an ActionScript
 // exception is pending and no result may be produced. // src: PDB 1.10.155
@@ -6876,6 +6867,27 @@ void Scaleform_GFx_AS3_ClassTraits_fl_geom_Vector3D_dtor(Vector3D* object) {
 
 // @f4 0x1423c7f00
 namespace ns_Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_geom
+{
+struct Vector3D
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+};
+}
+}
+}
+}
+}
+
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* self);
 extern "C" void Scaleform_GFx_AS3_Class_dtor(void* self);
 
@@ -6893,9 +6905,9 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_dtor(Vector3D* self)
         if ((reinterpret_cast<uintptr_t>(p60) & 1) != 0) {
             self->Z_AXIS = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(p60) - 1);
         } else {
-            uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p60) + 0x20);
+            uint32_t v = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*>(p60)->RefCount;
             if ((v & 0x3fffff) != 0) {
-                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p60) + 0x20) = v - 1;
+                reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*>(p60)->RefCount = v - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p60);
             }
         }
@@ -6905,9 +6917,9 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_dtor(Vector3D* self)
         if ((reinterpret_cast<uintptr_t>(p58) & 1) != 0) {
             self->Y_AXIS = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(p58) - 1);
         } else {
-            uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p58) + 0x20);
+            uint32_t v = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*>(p58)->RefCount;
             if ((v & 0x3fffff) != 0) {
-                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p58) + 0x20) = v - 1;
+                reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*>(p58)->RefCount = v - 1;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p58);
             }
         }
@@ -6919,9 +6931,9 @@ extern "C" void Scaleform_GFx_AS3_Classes_fl_geom_Vector3D_dtor(Vector3D* self)
             Scaleform_GFx_AS3_Class_dtor(self);
             return;
         }
-        uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p50) + 0x20);
+        uint32_t v = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*>(p50)->RefCount;
         if ((v & 0x3fffff) != 0) {
-            *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p50) + 0x20) = v - 1;
+            reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_geom::Vector3D*>(p50)->RefCount = v - 1;
             Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p50);
         }
     }
@@ -7199,17 +7211,14 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 uint64_t Scaleform_operator_add_String_GFx(uint64_t arg1, uint64_t l, layout::ASString* r)
 {
     uint64_t outputValue1;
-    layout::ASStringNode* value101 = r->pNode;
-    const uint32_t value191 = value101->Size;
-    const uint64_t value231 = reinterpret_cast<uint64_t>(value101->pData);
-    const uint64_t callResult311 = Scaleform_String_ctor_uint64(reinterpret_cast<uintptr_t>(&outputValue1), value231, value191);
+    const uint32_t nodeSize = r->pNode->Size;
+    const uint64_t value231 = reinterpret_cast<uint64_t>(r->pNode->pData);
+    const uint64_t callResult311 = Scaleform_String_ctor_uint64(reinterpret_cast<uintptr_t>(&outputValue1), value231, nodeSize);
     Scaleform_String_operator_add_SF_String(l, arg1, callResult311);
     const uint64_t value501 = outputValue1;
     const uint32_t atomicValue591 = reinterpret_cast<std::atomic<uint32_t>*>((value501 & 0xfffffffffffffffcULL) + 0x8)->fetch_sub(1) - 1;
     if (atomicValue591 == 0) {
-        const uint64_t value651 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value721 = *reinterpret_cast<const uint64_t*>(value651);
-        reinterpret_cast<MemoryHeap*>(value651)->Free((value501 & 0xfffffffffffffffcULL));
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free((value501 & 0xfffffffffffffffcULL));
     }
     return arg1;
 }
@@ -9295,15 +9304,13 @@ uint64_t Scaleform_GFx_AS3_InstanceTraits_fl_geom_PerspectiveProjection_MakeInst
     if (callResult1 != 0) {
         Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(callResult1, arg2);
         *reinterpret_cast<uint64_t*>(callResult1 + 0x58) = 0;
-        const double value4 = 0.4799655442984406;
         *reinterpret_cast<uint64_t*>(callResult1) = reinterpret_cast<uintptr_t>(Scaleform_GFx_AS3_Instances_fl_geom_PerspectiveProjection_vftable);
         *reinterpret_cast<uint32_t*>(callResult1 + 0x40) = 0x437a0000;
         *reinterpret_cast<uint64_t*>(callResult1 + 0x50) = 0x404b800000000000ULL;
         *reinterpret_cast<uint32_t*>(callResult1 + 0x44) = 0x437a0000;
-        const double callResult3 = tan_2(value4);
-        const double value10 = 250.0;
+        const double callResult3 = tan_2(0.4799655442984406);
         *reinterpret_cast<uint64_t*>(arg1) = callResult1;
-        *reinterpret_cast<double*>(callResult1 + 0x48) = (value10 / callResult3);
+        *reinterpret_cast<double*>(callResult1 + 0x48) = (250.0 / callResult3);
         return arg1;
     }
     *reinterpret_cast<uint64_t*>(arg1) = 0;
@@ -12313,12 +12320,7 @@ public:
 
 namespace Instances { namespace fl_geom {
 
-class Point : public fl::Object
-{
-public:
-    double x; // +0x40
-    double y; // +0x48
-};
+class Point;
 
 class Rectangle : public fl::Object
 {
@@ -13027,9 +13029,8 @@ void Scaleform_GFx_AS3_Instances_fl_geom_Vector3D_normalize(layout::fl_geom_Vect
     const double value3 = self->z;
     const double callResult1 = sqrt_2((((value2 * value2) + (value1 * value1)) + (value3 * value3)), (value1 * value1), (value3 * value3));
     *reinterpret_cast<double*>(result) = callResult1;
-    const double value6 = self->x;
     const double value7 = self->y;
-    self->x = (value6 / callResult1);
+    self->x = (self->x / callResult1);
     const double value9 = *reinterpret_cast<const double*>(result);
     const double value10 = self->z;
     self->y = (value7 / value9);
@@ -13789,15 +13790,7 @@ public:
 
 namespace AS3 {
 
-// A script value.  src: PC_PDB_2019
-class Value
-{
-public:
-    uint32_t Flags;                  // 0x00
-    uint32_t m_pad004;               // 0x04
-    GFx::ASStringNode* m_pStringNode; // 0x08
-    char m_pad010[0x10];             // 0x10
-};
+class Value;
 
 class VM
 {

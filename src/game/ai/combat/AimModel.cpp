@@ -31,6 +31,9 @@
 #include "shared/BSTTuple.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "MemoryManager.h"
+#include "shared/bscoremath.h"
+#include "NewOverloads.h"
 
 // @f4 0x140842090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_AimModel_lambda_3917b636_operator_call {
@@ -291,9 +294,7 @@ void AimModel::ApplyShotRecoil() {
   totalRecoilRad.x += impulse.x;
   totalRecoilRad.y += impulse.y;
   float limit = fAimModelRecoilMaxYawDeg_uValue_str * DEG_TO_RAD_AimModel;
-  totalRecoilRad.x = totalRecoilRad.x > limit   ? limit
-               : totalRecoilRad.x >= 0.0f ? totalRecoilRad.x
-                                    : 0.0f;
+  BSClamp(totalRecoilRad.x, 0.0f, limit);
   TargetRecoilRad = totalRecoilRad;
   float spread = AimModelData_fAimModelConeIncreasePerShot + fFireConeSize;
   fFireConeSize = spread > 1.0f ? 1.0f : spread;
@@ -387,7 +388,7 @@ void AimModel::AimModel_GetFireConeRadiusExtents(float &arfMax, float &arfMin) c
       fironSightsMultiplier = AimModelData_fAimModelConeIronSightsMultiplier;
       CameraState *state = BSTSingletonSDMBase_pinstanceS_PlayerCamera->state;
       if (state && state->id >= 8 && !(pPlayer->flags & 4))
-        fironSightsMultiplier = fironSightsMultiplier > fAimModelPlayer3rdSightsConeMultMin_uValue_str ? fironSightsMultiplier : fAimModelPlayer3rdSightsConeMultMin_uValue_str;
+        fironSightsMultiplier = BSMAX(fironSightsMultiplier, fAimModelPlayer3rdSightsConeMultMin_uValue_str);
     } else {
       fironSightsMultiplier = fAimModelAIIronSightsConeMult_uValue_str;
     }
@@ -438,10 +439,10 @@ struct Blend
 // Interpolates between the two end values by the amount.
 float Blend::AimModel_GetFireConeRadius()
 {
-    float to = 0.0f;
+    float fmaxRadius = 0.0f;
     float fminRadius = 0.0f;
-    AimModel_GetFireConeRadiusExtents(&to, &fminRadius);
-    return (to - fminRadius) * fFireConeSize + fminRadius;
+    AimModel_GetFireConeRadiusExtents(&fmaxRadius, &fminRadius);
+    return (fmaxRadius - fminRadius) * fFireConeSize + fminRadius;
 }
 
 // @f4 0x140843130  game/ai/AIProcess.h:1380
@@ -1029,13 +1030,7 @@ template BSScrapArray<BSTTuple<float,float> >::~BSScrapArray();
 template BSTArray<BSTTuple<float,float>, BSScrapArrayAllocator>::~BSTArray();
 
 // @f4 0x140843b20
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* AimModel_Component_vftable[];
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 struct AimModelComponent
 {
@@ -1049,9 +1044,7 @@ AimModelComponent* AimModelComponent::AimModel_Component_scalar_deleting_dtor(ui
     vtable = AimModel_Component_vftable;
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }

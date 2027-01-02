@@ -8,6 +8,7 @@
 #include "NiObject.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiAVObject.h"
 #include "types/ScrapHeap.h"
 #include "types/NiNode.h"
@@ -281,29 +282,6 @@ namespace ns_BSConnectPoint_ChildOrigin_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x1401b2410
 // Shared/misc/BGSKeywordFunc.cpp: BSConnectPoint::ChildOrigin::`vector deleting destructor'
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-// The global memory manager and its initialization state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
-
-
 namespace BSConnectPoint
 {
 class ChildOrigin : public NiExtraData
@@ -329,7 +307,7 @@ void* BSConnectPoint_ChildOrigin_scalar_deleting_dtor(BSConnectPoint::ChildOrigi
 {
     pOrigin->BSConnectPoint::ChildOrigin::~ChildOrigin();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(pOrigin, false);
+        operator delete(pOrigin);
     return pOrigin;
 }
 }   // namespace ns_BSConnectPoint_ChildOrigin_scalar_deleting_dtor

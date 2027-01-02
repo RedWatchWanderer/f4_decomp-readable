@@ -5,6 +5,7 @@
 #include <new>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "shared/BSTListHeapAllocator.h"
 #include "BSTSingletonSDM.h"
@@ -240,10 +241,6 @@ struct ID : FileID {
 };
 const char *PrepareName(char *, unsigned, const char *, const char *);
 } // namespace BSResource
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool);
 class BSResourceReloadManager {
   struct MaterialReloadData {
     BSFixedString MaterialPath;
@@ -256,10 +253,8 @@ class BSResourceReloadManager {
     Node *pNext, *pPrev;
     MaterialReloadData Data;
     static Node *Allocate() {
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
       return static_cast<Node *>(
-          MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Node), 0, false));
+          MemoryManager::Instance().Allocate(sizeof(Node), 0, false));
     }
   };
   struct IteratorBase {
@@ -387,7 +382,7 @@ public:
   Node *head;
   BSTList() : head(0) {}
   static void freeNode(Node *n) {
-    MemoryManager::Instance().Deallocate(n, false);
+    ourFree(n);
   }
   bool PopFront(T &value) {
     if (!head || head->next == head)
@@ -503,21 +498,6 @@ void BSResourceReloadManager::ApplyMaterial(NiAVObject *apObject) {
 // @f4 0x14289b830  bscore/bstlist.inl:311
 namespace ns_BSTList_BSFixedString_BSTListHeapAllocator_AddBack {
 
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    void* Allocate(size_t bytes, unsigned int alignment, bool alignmentRequired);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
 namespace BSStringPool { struct Entry; }
 template<class T> struct BSTListNode {
     BSTListNode* next;
@@ -527,7 +507,7 @@ template<class T> struct BSTListNode {
 template<class T> class BSTListHeapAllocator {
 protected:
     static BSTListNode<T>* AllocateNode() {
-        return static_cast<BSTListNode<T>*>(MemoryManager::GetSingleton()->Allocate(sizeof(BSTListNode<T>), 0, false));
+        return static_cast<BSTListNode<T>*>(MemoryManager::Instance().Allocate(sizeof(BSTListNode<T>), 0, false));
     }
 };
 template<class T, template<class> class A> class BSTList : public A<T> {

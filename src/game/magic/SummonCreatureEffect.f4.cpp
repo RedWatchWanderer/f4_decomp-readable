@@ -58,7 +58,8 @@
 #include "types/BGSSaveLoadFormHeader.h"
 #include "types/SimpleAnimationGraphManagerHolder.h"
 #include "types/BGSLoadFormBuffer.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/TESObjectCELL.h"
 #include "types/BGSPrimitive.h"
 #include "types/INSTANCE_FILTER.h"
@@ -68,10 +69,6 @@
 
 // @f4 0x140c85af0  game/magic/SummonCreatureEffect.cpp:720
 namespace ns_SummonCreatureEffect_DoSummon {
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char*, unsigned*);
 class ExtraDataList;
 extern void ExtraDataList_dtor(ExtraDataList*);
 class ExtraDataList {
@@ -80,9 +77,7 @@ public:
     void release() {
         if (!_InterlockedDecrement(&uiRefCount)) {
             ExtraDataList_dtor(this);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+            MemoryManager::Instance().Deallocate(this, false);
         }
     }
 };
@@ -815,22 +810,12 @@ namespace ns_SummonCreatureEffect_LoadGame {
 typedef uint64_t vfunc_t(...);
 
 class ActiveEffect;
-class MemoryManager;
 void SummonCreatureEffect_LoadGame(uint8_t *self,uint8_t *a1);
 class ActiveEffect {
 public:
     virtual void LoadGame(BGSLoadFormBuffer *);
 };
-class MemoryManager {
-    friend void SummonCreatureEffect_LoadGame(uint8_t *self,uint8_t *a1);
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 bool BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(uint8_t *, uint8_t *);
 
@@ -866,10 +851,7 @@ void SummonCreatureEffect_LoadGame(uint8_t *self,uint8_t *apLoadGameBuffer)
     bool bvisualExists = '\0';
     ((BGSLoadGameBuffer *)(apLoadGameBuffer))->LoadDataEndian((void *)((uint8_t *)&bvisualExists), 1, 1);
     if (bvisualExists) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        this_00 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0xa0, 0, false)));
+        this_00 = ((uint8_t *)(operator new(0xa0)));
         if (this_00 != nullptr) {
             summonCreatureEffect = (int64_t *)SummonPlacementEffect_ctor_SummonCreatureEffect(this_00);
         }

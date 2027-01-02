@@ -2,6 +2,9 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -30,9 +33,20 @@
 #include "enums/EDGE_EXTRA_INFO_TYPE.h"
 #include "BSTArray.inl"
 #include "BSTObjectArena.h"
+#include "MemoryManager.h"
+#include "BSTSmartPointer.h"
+#include "NewOverloads.h"
 
 // @f4 0x140780b80  shared/pathfinding/searches/NavMeshSearchClosePoint.cpp:87
 namespace ns_NavMeshSearchClosePoint_ctor {
+struct NavMeshSearchClosePoint
+{
+    char pad0[0x168];
+    uint64_t spCurrentRequest; // +0x168
+    char pad170[0x50];
+    uint64_t pFilters; // +0x1C0
+};
+
 extern const void* const NavMeshSearchClosePoint_vftable[];
 extern uint8_t* AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_ctor(uint8_t*);
 
@@ -40,14 +54,20 @@ extern uint8_t* AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_c
 uint8_t* InitializeNavMeshSearchClosePoint(uint8_t* fields) {
     AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_ctor(fields);
     *reinterpret_cast<const void* const**>(fields) = NavMeshSearchClosePoint_vftable;
-    *reinterpret_cast<uint64_t*>(fields + 0x168) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 0x1c0) = 0;
+    reinterpret_cast<NavMeshSearchClosePoint*>(fields)->spCurrentRequest = 0;
+    reinterpret_cast<NavMeshSearchClosePoint*>(fields)->pFilters = 0;
     return fields;
 }
 }   // namespace ns_NavMeshSearchClosePoint_ctor
 
 // @f4 0x140780bc0  shared/pathfinding/searches/NavMeshSearchClosePoint.cpp:92
 namespace ns_NavMeshSearchClosePoint_dtor {
+struct NavMeshSearchClosePoint
+{
+    char pad0[0x168];
+    uint64_t spCurrentRequest; // +0x168
+};
+
 uint64_t AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(uint64_t);
 class PathingRequestClosePoint {
 public:
@@ -60,15 +80,15 @@ extern unsigned char NavMeshSearchClosePoint_vftable[];
 uint64_t NavMeshSearchClosePoint_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NavMeshSearchClosePoint_vftable);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x168);
-    if (value2 == 0) {
+    const uint64_t currentRequest =reinterpret_cast<NavMeshSearchClosePoint*>(self)->spCurrentRequest;
+    if (currentRequest == 0) {
         return AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(self);
     }
-    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1;
+    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(currentRequest + 0x8)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
         return AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(self);
     }
-    delete reinterpret_cast<PathingRequestClosePoint*>(value2);
+    delete reinterpret_cast<PathingRequestClosePoint*>(currentRequest);
     return AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(self);
 }
 }   // namespace ns_NavMeshSearchClosePoint_dtor
@@ -407,8 +427,8 @@ struct Object3
 {
     float m0;
     uint8_t pad4[0x4c];
-    Object4* m50;
-    Object5* m58;
+    Object4* ppPrevNode;
+    Object5* pNextNode;
 };
 
 struct Object4
@@ -434,28 +454,28 @@ extern "C" void BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocati
 
 int AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_CopyConstructNodeHelper(Object* aiKey, void* afCost, float arHelper, void* arpRetNode, Object2* apArg5)
 {
-    int value7;
+    int result;
     if ((BSTBTreePolicy_GetAtImpl_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle(&aiKey->m50, &afCost, apArg5)) != 0)
     {
         if (arHelper >= apArg5->m0->m0)
         {
-            value7 = 2;
+            result = 2;
         }
         else
         {
             Object3* value3 = apArg5->m0;
-            if (value3->m50 != 0)
+            if (value3->ppPrevNode != 0)
             {
-                value3->m50->m0 = value3->m58;
+                value3->ppPrevNode->m0 = value3->pNextNode;
             }
-            if (value3->m58 != 0)
+            if (value3->pNextNode != 0)
             {
-                value3->m58->m50 = value3->m50;
+                value3->pNextNode->m50 = value3->ppPrevNode;
             }
-            value3->m50 = 0;
-            value3->m58 = 0;
+            value3->ppPrevNode = 0;
+            value3->pNextNode = 0;
             apArg5->m0->m0 = arHelper;
-            value7 = 1;
+            result = 1;
         }
     }
     else
@@ -465,9 +485,9 @@ int AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeH
         value->m40 = afCost;
         apArg5->m0->m0 = arHelper;
         BSTBTreePolicy_SetAtImpl_uint64_AStarNode_BSFastNavmeshTriLocation_NavMeshSearchClosePoint_2(&aiKey->m50, &afCost, apArg5);
-        value7 = 0;
+        result = 0;
     }
-    return value7;
+    return result;
 }
 }   // namespace ns_AStarSearch_GetOrCreateAStarNode_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_CopyConstructNodeHelper
 
@@ -1935,55 +1955,21 @@ void NavmeshSearchTriangleFlagFilter::NavmeshSearchTriangleFlagFilter_dtor()
 // @f4 0x140783790  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_NavMeshSearchClosePoint {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct PathingRequestClosePoint {
+struct PathingRequestClosePoint : public BSIntrusiveRefCounted {
     virtual ~PathingRequestClosePoint();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_PathingRequestClosePoint {
-    PathingRequestClosePoint* pPtr;
-
-    BSTSmartPointer_PathingRequestClosePoint* BSTSmartPointer_operator_assign_NavMeshSearchClosePoint(const BSTSmartPointer_PathingRequestClosePoint& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_PathingRequestClosePoint* BSTSmartPointer_PathingRequestClosePoint::BSTSmartPointer_operator_assign_NavMeshSearchClosePoint(const BSTSmartPointer_PathingRequestClosePoint& aRhs)
-{
-    PathingRequestClosePoint* newObject = aRhs.pPtr;
-    PathingRequestClosePoint* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_NavMeshSearchClosePoint
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_NavMeshSearchClosePoint::PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_NavMeshSearchClosePoint::PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_NavMeshSearchClosePoint::PathingRequestClosePoint, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x140783980
 namespace ns_AStarNode_scalar_deleting_dtor_BSFastNavmeshTriLocation {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* AStarNode_scalar_deleting_dtor_BSFastNavmeshTriLocation(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1991,22 +1977,14 @@ void* AStarNode_scalar_deleting_dtor_BSFastNavmeshTriLocation(void* apArg1, unsi
 
 // @f4 0x1407839d0
 namespace ns_AStarSearch_scalar_deleting_dtor_BSFastNavmeshTriLocation {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* AStarSearch_scalar_deleting_dtor_BSFastNavmeshTriLocation(void* apArg1, int apArg2)
 {
     AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2014,13 +1992,7 @@ void* AStarSearch_scalar_deleting_dtor_BSFastNavmeshTriLocation(void* apArg1, in
 
 // @f4 0x140783a30
 namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_64 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTArrayBase_IAllocatorFunctor_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_64(PolymorphicObject* object, uint32_t flags)
@@ -2029,12 +2001,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_6
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -2045,10 +2012,6 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_6
 namespace ns_NavMeshSearchClosePoint_scalar_deleting_dtor {
 extern "C" void* NavMeshSearchClosePoint_vftable;
 extern "C" void AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct NavMeshSearchClosePoint {
     void* vtable;
@@ -2069,10 +2032,7 @@ extern "C" NavMeshSearchClosePoint* NavMeshSearchClosePoint_scalar_deleting_dtor
     }
     AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(self);
     if (f & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2112,10 +2072,9 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_NavMeshS
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x18);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
 	v2->u0 = aValue->pNavMesh;
@@ -2123,7 +2082,7 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_NavMeshS
 	v2->u10 = aValue->iEdgeIndex;
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator_Add_NavMeshSearchClosePoint
 
@@ -2165,10 +2124,9 @@ unsigned int BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_NavMesh
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSScrapArrayAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k18.AddUninitialized(kLocalm18, capacity2, 0x20);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)v1];
+	Elem2_8* v2 = &((Elem2_8*)apThis->k0.data)[(unsigned __int64)iindex];
 	if (v2)
 	{
 	v2->u0 = aValue->pNavMesh;
@@ -2178,7 +2136,7 @@ unsigned int BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_NavMesh
 	v2->u18 = aValue->Location_z;
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_BSFastNavmeshTriLocation_BSScrapArrayAllocator_Add_NavMeshSearchClosePoint
 
@@ -3142,10 +3100,10 @@ public:
 
 uint32_t BSNavmesh_GetKey(uint64_t arhTriangle)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arhTriangle);
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(value1)->QNavmeshID();
-    const uint16_t value4 = *reinterpret_cast<const uint16_t*>(arhTriangle + 0x8);
-    return ((static_cast<uint32_t>(callResult1) << 16) | static_cast<uint32_t>(value4));
+    const uint64_t navMesh = *reinterpret_cast<const uint64_t*>(arhTriangle);
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(navMesh)->QNavmeshID();
+    const uint16_t triangle = *reinterpret_cast<const uint16_t*>(arhTriangle + 0x8);
+    return ((static_cast<uint32_t>(callResult1) << 16) | static_cast<uint32_t>(triangle));
 }
 
 // @f4 0x140784f80  bscore/bstbtree.h:952

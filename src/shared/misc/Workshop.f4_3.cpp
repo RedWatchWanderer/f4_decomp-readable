@@ -8,7 +8,7 @@
 #include <new>
 #include "TESObjectREFR.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "shared/SetForEachConstShimFunctor.h"
 #include "NiPointer.h"
@@ -508,14 +508,14 @@ public:
       m_pObject->Release();
   }
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      m_pObject = value;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              value->IncRefCount();
+          m_pObject = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned I, unsigned A> class BSUntypedPointerHandle {
@@ -1150,8 +1150,6 @@ namespace PowerUtils
     {
     public:
         PowerGrid();
-
-        void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 
         PowerGrid* Split(TESObjectREFR* apNode0, TESObjectREFR* apNode1, BSScrapArray<TESObjectREFR*>* apNodesAdjToAPostSplit);
 

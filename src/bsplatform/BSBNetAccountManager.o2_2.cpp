@@ -10,6 +10,7 @@
 #include <chrono>
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSTArray.h"
 #include "BSTArray_inst.h"
@@ -19,11 +20,24 @@
 
 // @f4 0x1425b2790  bsplatform/BSBNetAccountManager.cpp:47
 // src: REASONED initializes selected object fields from the argument and defaults.
+namespace BSPlatform
+{
+struct BSBNetAccountManager
+{
+    uint64_t pParent; // +0x0
+    int iEntitlementsProductId; // +0x8
+    char padC[0x4];
+    uint64_t upUser_m_ptr; // +0x10
+    uint64_t upUser_m_deleter; // +0x18
+};
+}
+
 uint8_t* InitializeFieldsFromArgumentAt0And8And10And18(uint8_t* fields, uint64_t apParent) {
-    *reinterpret_cast<uint64_t*>(fields + 0) = apParent;
-    *reinterpret_cast<uint32_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 24) = 0;
+    BSPlatform::BSBNetAccountManager* pThis = reinterpret_cast<BSPlatform::BSBNetAccountManager*>(fields);
+    pThis->pParent = apParent;
+    pThis->iEntitlementsProductId = 0;
+    pThis->upUser_m_ptr = 0;
+    pThis->upUser_m_deleter = 0;
     return fields;
 }
 
@@ -142,14 +156,14 @@ struct TargetObject
     uint64_t unk00;
     uint8_t unk08;
     uint8_t unk09;
-    uint8_t unk0a;
+    uint8_t bInitialized;
     uint8_t unk0b;
 };
 
 extern "C" bool BSPlatform_BSBNetAccountManager_IsPlatformInitialized(TargetObject* self)
 {
     TargetObject* target = (TargetObject*)self->unk00;
-    if (target != nullptr && target->unk0a != 0)
+    if (target != nullptr && target->bInitialized != 0)
     {
         return true;
     }
@@ -218,7 +232,7 @@ static inline bool IsStringEmpty(const char* apStr)
 // src: PC_PDB_2019 0x1425b28d0
 bool BSPlatform::BSBNetAccountManager::IsLoggedIn(bool abValidateCDP) const
 {
-    bool bResult = false;
+    bool bloggedIn = false;
     if (pParent && pParent->bInitialized && upUser.get())
     {
         const char* pusername = bnet_User_GetUsername(upUser.get());
@@ -229,13 +243,13 @@ bool BSPlatform::BSBNetAccountManager::IsLoggedIn(bool abValidateCDP) const
             if (!IsStringEmpty(paccessTokenBEAM))
             {
                 if (abValidateCDP)
-                    bResult = !IsStringEmpty(paccessTokenCDP);
+                    bloggedIn = !IsStringEmpty(paccessTokenCDP);
                 else
-                    bResult = true;
+                    bloggedIn = true;
             }
         }
     }
-    return bResult;
+    return bloggedIn;
 }
 }   // namespace ns_BSPlatform_BSBNetAccountManager_IsLoggedIn
 
@@ -637,12 +651,12 @@ public:
     int iEntitlementsProductId;
     bnet::UniquePtr<bnet::User> upUser;
 
-    unsigned __int64 LoginPS4Async(std::function<void (BNetResult, unsigned __int64)> aCallback);
+    unsigned __int64 LoginXboxOneAsync(std::function<void (BNetResult, unsigned __int64)> aCallback);
 };
 }  // namespace BSPlatform
 
 // src: PC_PDB_2019 0x1425b3410
-unsigned __int64 BSPlatform::BSBNetAccountManager::LoginPS4Async(std::function<void (BNetResult, unsigned __int64)> aCallback)
+unsigned __int64 BSPlatform::BSBNetAccountManager::LoginXboxOneAsync(std::function<void (BNetResult, unsigned __int64)> aCallback)
 {
     if (upUser.m_deleter) {
         upUser.m_deleter(upUser.m_ptr);
@@ -717,8 +731,6 @@ namespace ns_BSPlatform_BSBNetAccountManager_IsAccountLinkableAsync {
 
 extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* bnet_CallbackBind_vftable_bool[];
 extern void* bnet_BaseCallback_vftable[];
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
@@ -727,8 +739,6 @@ extern void* BSPlatform_BSAsyncRequest_vftable[];
 
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSBNetAccountManager_OnIsAccountLinkable();
-extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
 extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
 extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
@@ -797,10 +807,6 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     Func kCallback;
-    __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
-    }
     void operator delete(void* p);
     Func&& SetVtbl(Func&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, Func&& arCb)
@@ -981,7 +987,7 @@ struct BSAsyncRequest : public BSAsyncRequestBase {
         : BSAsyncRequestBase(arOp), kCallback(SetVtbl(std::move(arCb))) {}
 };
 
-struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
+struct Platform;
 
 } // namespace BSPlatform
 
@@ -1713,8 +1719,6 @@ namespace ns_BSPlatform_BSBNetAccountManager_VerifyLinkAsync {
 
 extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* bnet_BaseCallback_vftable[];
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* bnet_CallbackBind_vftable_bool[];
@@ -1722,8 +1726,6 @@ extern void* BSPlatform_BSAsyncRequest_vftable[];
 }
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSBNetAccountManager_OnVerifyLink();
-extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
 extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
 extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
@@ -1803,17 +1805,13 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
-    __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
-    }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
         : BSAsyncRequestBase(arOp), kCallback(SetVtbl(std::move(arCb))) {}
 };
 
-struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
+struct Platform;
 
 } // namespace BSPlatform
 
@@ -1861,8 +1859,6 @@ namespace ns_BSPlatform_BSBNetAccountManager_RequestCodeAsync {
 
 extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* bnet_BaseCallback_vftable[];
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* bnet_CallbackBind_vftable_bnet_std_BSBNetAccountManager[];
@@ -1870,8 +1866,6 @@ extern void* BSPlatform_BSAsyncRequest_vftable[];
 }
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSBNetAccountManager_OnAddFingerprint();
-extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
 extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
 extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
@@ -1951,17 +1945,13 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
-    __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
-    }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
         : BSAsyncRequestBase(arOp), kCallback(SetVtbl(std::move(arCb))) {}
 };
 
-struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
+struct Platform;
 
 } // namespace BSPlatform
 
@@ -2006,8 +1996,6 @@ namespace ns_BSPlatform_BSBNetAccountManager_VerifyCodeAsync {
 
 extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* bnet_CallbackBind_vftable_bool[];
 extern void* bnet_BaseCallback_vftable[];
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
@@ -2016,8 +2004,6 @@ extern void* BSPlatform_BSAsyncRequest_vftable[];
 
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSBNetAccountManager_OnVerifyFingerprint();
-extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
 extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
 extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
@@ -2087,8 +2073,7 @@ struct BSAsyncRequestBase {
 struct BSAsyncRequest : public BSAsyncRequestBase {
     Func kCallback;
     __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     void operator delete(void* p);
     Func&& SetVtbl(Func&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable; return std::move(arCb); }
@@ -2152,25 +2137,6 @@ public:
 };
 
 // src: PC_PDB_2019 0x141b0efd0
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton();
-    void* Allocate(size_t size, unsigned alignment, bool aligned);
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned* fence);
-};
-
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager* MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer);
-}
 
 namespace bnet {
 class LegalDocument;
@@ -2421,16 +2387,6 @@ public:
 
     virtual ~BSAsyncRequestBase();
 
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::GetSingleton()->Allocate(size, 0, false);
-    }
-
-    static void operator delete(void* block)
-    {
-        MemoryManager::GetSingleton()->Deallocate(block, false);
-    }
-
 private:
     bnet::AsyncOperationProxy operation;
     int64_t iCreateTime;
@@ -2515,8 +2471,6 @@ namespace ns_BSPlatform_BSBNetAccountManager_AcceptLegalDocumentAsync {
 
 extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* bnet_CallbackBind_vftable_bool[];
 extern void* bnet_BaseCallback_vftable[];
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
@@ -2525,8 +2479,6 @@ extern void* BSPlatform_BSAsyncRequest_vftable[];
 
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSBNetAccountManager_OnAcceptLegalDocument();
-extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
 extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
 extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
@@ -2595,10 +2547,6 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     Func kCallback;
-    __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
-    }
     void operator delete(void* p);
     Func&& SetVtbl(Func&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, Func&& arCb)
@@ -2645,15 +2593,11 @@ namespace ns_BSPlatform_BSBNetAccountManager_GetEntitlementsListAsync {
 
 extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable_BSEntitlement[];
 }
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSBNetAccountManager_OnListEntitlements();
-extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
 extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
 extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
@@ -2742,17 +2686,13 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
-    __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
-    }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_BSEntitlement; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
         : BSAsyncRequestBase(arOp), kCallback(SetVtbl(std::move(arCb))) {}
 };
 
-struct Platform { uint8_t pad00[0x0a]; uint8_t bInitialized; };
+struct Platform;
 
 } // namespace BSPlatform
 
@@ -2896,10 +2836,7 @@ public:
     UniquePtr<User> user;
 };
 
-class AccountAuthenticationStatus {
-public:
-    unsigned char m_systems[3000];
-};
+class AccountAuthenticationStatus;
 } // namespace bnet
 
 extern "C" const char* bnet_User_GetId(bnet::User*);

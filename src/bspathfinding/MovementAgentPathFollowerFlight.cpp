@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "shared/CreatorObject.h"
@@ -816,8 +817,8 @@ struct MovementAgentPathFollowerFlight {
     uint8_t unk00[0x50];
     uint32_t State_ePathFollowerState;         // 50
     float State_fCurveDistanceTraveled;            // 54
-    uint8_t unk58[8];       // 58 (a handle)
-    uint8_t unk60[8];       // 60 (a handle)
+    uint8_t spRequest[8];       // 58 (a handle)
+    uint8_t spPath[8];       // 60 (a handle)
     float fApproximateSolutionDistance;            // 68
     float fSolutionDistanceTraveled;            // 6C
     uint32_t uiCurPathNodeIndex;         // 70
@@ -836,8 +837,8 @@ void MovementAgentPathFollowerFlight_SaveGame(MovementAgentPathFollowerFlight* a
     arStream->WriteUInt32(agent->State_ePathFollowerState);
     arStream->WriteFloat(agent->fApproximateSolutionDistance);
     arStream->WriteFloat(agent->fSolutionDistanceTraveled);
-    arStream->DoWritePathingRequest(agent->unk58);
-    arStream->DoWritePathingSolution(agent->unk60);
+    arStream->DoWritePathingRequest(agent->spRequest);
+    arStream->DoWritePathingSolution(agent->spPath);
     arStream->WriteFloat(agent->State_fCurveDistanceTraveled);
     arStream->WriteUInt32(agent->uiCurPathNodeIndex);
     arStream->WriteUInt32(agent->uiLastPathNodeIndex);
@@ -864,7 +865,7 @@ public:
     virtual void v10();
     virtual void v11();
     virtual void v12();
-    virtual void ReadHandle(void* handle);
+    virtual void DoReadPathingRequest(void* handle);
     virtual void DoReadPathingSolution(void* handle);
 };
 
@@ -897,7 +898,7 @@ void MovementAgentPathFollowerFlight_LoadGame(MovementAgentPathFollowerFlightLoa
     }
     stream->ReadFloat(&agent->fApproximateSolutionDistance);
     stream->ReadFloat(&agent->fSolutionDistanceTraveled);
-    stream->ReadHandle(agent->unk58);
+    stream->DoReadPathingRequest(agent->unk58);
     stream->DoReadPathingSolution(agent->unk60);
     stream->ReadFloat(&agent->State_fCurveDistanceTraveled);
     stream->ReadUInt32(&agent->uiCurPathNodeIndex);
@@ -1207,18 +1208,9 @@ void* IBSTCreator<MovementAgent>::AutoRegisterCreator_scalar_deleting_dtor_Movem
 
 // @f4 0x142542430
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementAgentPathFollowerFlight {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 inline void FreeAllocation(void* allocation)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
+    operator delete(allocation);
 }
 
 extern const void* IBSTCreator_MovementAgent_vftable[];
@@ -1272,19 +1264,9 @@ void* IBSTCreator<MovementAgent>::AutoRegisterMovementAgentCreator_scalar_deleti
 // @f4 0x1425424d0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementAgentPathFollowerFlight {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
-
 inline void ReleaseMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    operator delete(memory);
 }
 
 // The deleting destructor releases the creator when the delete flag is set.
@@ -1310,12 +1292,6 @@ template class IBSTCreator<MovementAgent>;
 
 // @f4 0x142542520
 namespace ns_IMovementQueryFlight_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -1332,9 +1308,7 @@ void* IMovementQueryFlight::IMovementQueryFlight_scalar_deleting_dtor(unsigned i
 {
 	this->IMovementQueryFlight::~IMovementQueryFlight();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1342,10 +1316,6 @@ void* IMovementQueryFlight::IMovementQueryFlight_scalar_deleting_dtor(unsigned i
 
 // @f4 0x142542580
 namespace ns_MovementAgentPathFollowerFlight_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void MovementAgentPathFollowerFlight_dtor(void*, int);
 
 void* MovementAgentPathFollowerFlight_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1353,11 +1323,7 @@ void* MovementAgentPathFollowerFlight_scalar_deleting_dtor(void* apArg1, int apA
     MovementAgentPathFollowerFlight_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

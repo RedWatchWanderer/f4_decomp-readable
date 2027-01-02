@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <d3d11.h>
 #include <DirectXMath.h>
@@ -61,13 +61,6 @@ protected:
 
 class NiObject {
 public:
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
-    static void operator delete(void* p) {
-        MemoryManager::Instance().Deallocate(p, false);
-    }
 
     virtual void _dtorSlot0();
     virtual void DeleteThis() throw(); // Q14:
@@ -359,11 +352,6 @@ void BSDistantTreeShaderProperty_ForEachTexture(BSDistantTreeShaderProperty* pro
 namespace ns_BSDistantTreeShaderProperty_scalar_deleting_dtor {
 extern const void* const BSDistantTreeShaderProperty_vftable[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, void* object, int mode);
 void BSShaderProperty_dtor(void* object);
 
 struct NiRefObject
@@ -415,9 +403,7 @@ void* BSDistantTreeShaderProperty_scalar_deleting_dtor(BSDistantTreeShaderProper
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;

@@ -2424,9 +2424,9 @@ bool Object::BGSGameScriptBasicEventHandler_lambda_ba86ef1f_operator_call(BSScra
     BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(arArgs, 1);
     Variable tmp;
     BSScript_Internal_CreateVarFromValue_TESForm_BGSGameScriptBasicEventHandler(&tmp, arEvt->pObject, __this->pVM);
-    Variable* value2 = arArgs->pBuffer;
-    std::swap(tmp.VarType, value2->VarType);
-    std::swap(tmp.uiValue, value2->uiValue);
+    Variable* argsBuffer = arArgs->pBuffer;
+    std::swap(tmp.VarType, argsBuffer->VarType);
+    std::swap(tmp.uiValue, argsBuffer->uiValue);
     return true;
 }
 }   // namespace ns_BGSGameScriptBasicEventHandler_lambda_ba86ef1f_operator_call
@@ -4169,7 +4169,7 @@ struct BSScript_Variable {
 
 struct Info {
     uint8_t field_00[0x10];
-    uint8_t field_10[8];
+    uint8_t sName[8];
 };
 
 struct IObjectHandlePolicy {
@@ -4286,9 +4286,9 @@ Variable BSScript_Internal_CreateVarFromValue_BGSLocation_BGSGameScriptBasicEven
         Info* info = BSScript_TypeInfo_GetObjectTypeInfo(&type);
         ObjectTypeInfo* pnewObj = 0;
         void* handle = arVM->GetObjectHandlePolicy()->GetHandleForObject(0x6b, name);
-        void* key = BSFixedString_QString(&info->field_10);
+        void* key = BSFixedString_QString(&info->sName);
         if (!arVM->FindBoundObject(handle, key, 0, &pnewObj, false)) {
-            if (arVM->CreateObject(&info->field_10, &pnewObj)) {
+            if (arVM->CreateObject(&info->sName, &pnewObj)) {
                 if (pnewObj != 0)
                     BSScript_Internal_BindCObject_BGSLocation_BGSGameScriptBasicEventHandler(&pnewObj, name, arVM->GetObjectHandlePolicy(), arVM);
             }

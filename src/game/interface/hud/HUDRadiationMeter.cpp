@@ -16,7 +16,7 @@
 #include "shared/OptionalEventValue.h"
 #include "shared/OwnerStandIn.h"
 #include "shared/FixedLengthMemoryManagementPol.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "shared/BSTValueRequestEvent.h"
@@ -25,6 +25,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct CurrentRadsDisplayMagnitude;
@@ -1106,12 +1107,6 @@ bool NamedObject::BSStringT_char_16_FixedLengthMemoryManagementPol_operator_ne(c
 
 // @f4 0x140aa8ab0
 namespace ns_BSTEventSink_CurrentRadsDisplayMagnitude_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 struct CurrentRadsDisplayMagnitude;
 
 // src: RTTI (BSTEventSink<CurrentRadsDisplayMagnitude>, vtable slot 0 is its scalar deleting destructor)
@@ -1129,9 +1124,7 @@ void* BSTEventSink<CurrentRadsDisplayMagnitude>::BSTEventSink_CurrentRadsDisplay
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1139,7 +1132,6 @@ void* BSTEventSink<CurrentRadsDisplayMagnitude>::BSTEventSink_CurrentRadsDisplay
 
 // @f4 0x140aa8b00
 namespace ns_BSTValueEventSink_CurrentRadsDisplayMagnitude_scalar_deleting_dtor {
-struct MemoryManager;
 struct RadDisplaySink;
 
 struct RadDisplayDispatcher
@@ -1162,12 +1154,8 @@ struct RadDisplaySink
 extern const void* BSTValueEventSink_CurrentRadsDisplayMagnitude_vftable;
 extern const void* BSTEventSink_CurrentRadsDisplayMagnitude_vftable;
 extern RadDisplayDispatcher* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSTEventSource_CurrentRadsDisplayMagnitude_UnregisterSink(RadDisplayDispatcher::List* listeners, RadDisplaySink* sink);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 
 RadDisplaySink* BSTValueEventSink_CurrentRadsDisplayMagnitude_scalar_deleting_dtor(RadDisplaySink* sink, uint32_t flags)
 {
@@ -1180,9 +1168,7 @@ RadDisplaySink* BSTValueEventSink_CurrentRadsDisplayMagnitude_scalar_deleting_dt
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -1193,10 +1179,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_CurrentRadsDisplayM
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_CurrentRadsDisplayMagnitude_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfCurrentRadsDisplayMagnitude; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfCurrentRadsDisplayMagnitude(void* object, uint32_t flags) {
@@ -1204,10 +1186,7 @@ void* DeleteEventSourceOfCurrentRadsDisplayMagnitude(void* object, uint32_t flag
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsDisplayMagnitude = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1217,10 +1196,6 @@ void* DeleteEventSourceOfCurrentRadsDisplayMagnitude(void* object, uint32_t flag
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_CurrentRadsDisplayMagnitude_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTGlobalEventEventSourceBSTValueRequestEventCurrentRadsDisplayMagnitude; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventCurrentRadsDisplayMagnitude(void* object, uint32_t flags) {
@@ -1228,32 +1203,21 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventCurrentRadsDisplayMagni
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
 
 // @f4 0x140aa8c70
 namespace ns_HUDRadiationMeter_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDRadiationMeter_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDRadiationMeter_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDRadiationMeter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1646,7 +1610,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsDisplayMagnitude > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -1654,10 +1617,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRad
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsDisplayMagnitude = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsDisplayMagnitude> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_CurrentRadsDisplayMagnitude

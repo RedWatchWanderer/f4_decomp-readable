@@ -19,6 +19,7 @@
 #include "shared/IBSTCreator.h"
 #include "shared/IPackageData.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "types/ScrapHeap.h"
 #include "BSTSingletonImplicit.h"
@@ -54,19 +55,16 @@ public:
 
 void BGSPackageDataList_InitItems(BGSPackageDataList* self, uint64_t apOwner)
 {
-    const uint16_t value231 = self->uiDataSize;
-    if (static_cast<uint16_t>(0) >= value231) {
+    if (static_cast<uint16_t>(0) >= self->uiDataSize) {
         return;
     } else {
         uint32_t loopValue1 = 0;
         for (;;) {
             const uint64_t value321 = reinterpret_cast<uint64_t>(self->pDataA);
             const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value321 + (static_cast<uint64_t>(loopValue1) * 8));
-            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value381);
             reinterpret_cast<DispatchInterface_2d*>(value381)->InitItem(apOwner);
-            const uint16_t value481 = self->uiDataSize;
             loopValue1 = (loopValue1 + 1);
-            if (loopValue1 < static_cast<uint32_t>(value481)) {
+            if (loopValue1 < static_cast<uint32_t>(self->uiDataSize)) {
                 continue;
             } else {
                 return;
@@ -158,14 +156,14 @@ void BGSPackageDataList::RemoveByUID(unsigned char aiUid)
     {
         if (pUIDsA[i] == aiUid)
         {
-            IPackageData* data = pDataA[i];
+            IPackageData* pdata = pDataA[i];
             for (uint32_t j = i + 1; j < uiDataSize; ++j)
             {
                 pDataA[j - 1] = pDataA[j];
                 pUIDsA[j - 1] = pUIDsA[j];
             }
-            if (data)
-                delete data;
+            if (pdata)
+                delete pdata;
             --uiDataSize;
             return;
         }
@@ -338,11 +336,6 @@ bool BGSPackageDataList::BGSPackageDataList_MoveTowardEnd(const IPackageData* ap
 
 // @f4 0x1406a7660  shared/ai/BGSNamedPackageData.cpp:383
 namespace ns_BGSPackageDataList_DeleteData {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint8_t MemoryManager_Instance_uiinitFence[];
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-
 struct BGSPackageDataList {
     void** pDataA;
     void* pUIDsA;
@@ -360,15 +353,9 @@ extern "C" void BGSPackageDataList_DeleteData(BGSPackageDataList* self)
             }
         }
         void** data = self->pDataA;
-        if (*reinterpret_cast<int*>(MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, data, false);
+        operator delete[](data);
         void* unk08 = self->pUIDsA;
-        if (*reinterpret_cast<int*>(MemoryManager_Instance_uiinitFence) != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, unk08, false);
+        operator delete[](unk08);
     }
     self->pDataA = nullptr;
     self->pUIDsA = nullptr;
@@ -525,7 +512,7 @@ public:
     virtual void LoadGame();
     virtual void InitLoadGame();
     virtual void GetDescription();
-    virtual const BSFixedString& GetTypeName() const;
+    virtual const BSFixedString& QType() const;
 };
 
 // src: PC_PDB_2019
@@ -558,9 +545,9 @@ void BGSPackageDataList::SaveGame(BGSSaveFormBuffer* apSaveGameBuffer, const BGS
     for (uint32_t i = 0; i < uiDataSize; ++i) {
         IPackageData* pdata = pDataA[i];
         uint8_t uID = pUIDsA[i];
-        const BSFixedString& typeID = pdata->GetTypeName();
+        const BSFixedString& typeID = pdata->QType();
         IPackageData* pBaseline = apBaselineData->GetByUID(uID);
-        if (!(pBaseline->GetTypeName() == typeID) || pdata->Compare(pBaseline)) {
+        if (!(pBaseline->QType() == typeID) || pdata->Compare(pBaseline)) {
             ++ialteredData;
             apSaveGameBuffer->SaveData(uID);
             apSaveGameBuffer->SaveString(typeID.QString(), 0);
@@ -1628,10 +1615,6 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_IPackageData() {
 }   // namespace ns_BSTScatterTableBase_dtor_IPackageData
 
 // @f4 0x1406a89d0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_IPackageData(void* apArg1, int apArg2)
@@ -1640,22 +1623,13 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_IPackageData(void* apArg1, int a
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 
 // @f4 0x1406a8a30
 namespace ns_BGSPackageDataNameMap_NameMapData_scalar_deleting_dtor {
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 struct NameMapData
 {
@@ -1671,9 +1645,7 @@ NameMapData* NameMapData::BGSPackageDataNameMap_NameMapData_scalar_deleting_dtor
     BSFixedString_dtor(this);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }

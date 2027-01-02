@@ -8,7 +8,7 @@
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "TESForm.h"
 #include "IAnimationGraphManagerHolder.h"
@@ -395,8 +395,6 @@ public:
 class CombatObject : public NiRefObject
 {
 public:
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 class CombatArea : public CombatObject
@@ -469,8 +467,6 @@ class CombatBlackboard
 public:
     CombatBlackboard();
 
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     char cUnk00[0x48];
     unsigned int uiFlags;
@@ -482,8 +478,6 @@ class CombatState
 public:
     CombatState(CombatController* apController);
 
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     char cUnk00[0xc0];
 };
@@ -493,8 +487,6 @@ class CombatInventory
 public:
     CombatInventory(CombatController* apController);
 
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     char cUnk00[0x1f8];
 };
@@ -504,8 +496,6 @@ class CombatBehaviorController
 public:
     CombatBehaviorController(CombatController* apController);
 
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     char cUnk00[0x78];
 };

@@ -14,7 +14,7 @@
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include "Actor.h"
@@ -51,6 +51,13 @@
 #include "BSReadWriteLock.h"
 #include "enums/PACK_LOC_TYPE.h"
 #include "enums/PROCESS_TYPE.h"
+#include "shared/bscoremath.h"
+#include "Actor.h"
+#include "TESObjectREFR.h"
+#include "shared/IAIWorldLocation.h"
+#include "types/EquippedWeaponData.h"
+#include "types/GuardActorPackageData.h"
+#include "types/TBO_InstanceData.h"
 
 // @f4 0x140e28af0  game/ai/AIProcess.cpp:444
 namespace ns_AIProcess_VisitProcedureTree {
@@ -226,14 +233,6 @@ enum FLY_STATE
 	FLY_STATE_NONE = 0,
 	FLY_STATE_TAKEOFF = 1,
 	FLY_STATE_CRUISING = 2
-};
-
-// src: PC_PDB_2019 (TESPackage; PACKAGE_DATA.cPackType at 0x24)
-class TESPackage
-{
-public:
-	char cFormHeader[0x24];  // TESForm part, not used here
-	char cPackType;          // 24
 };
 
 // src: PC_PDB_2019 (class ActorPackage: lock, package, ..., the package flags copied from the base package)
@@ -583,7 +582,7 @@ void AIProcess::InitActorAnimPose(Actor* apActor)
 		ActorPackage* pactorPack = GetActorPackageThatIsRunning();
 		if (pPackage && pactorPack && CanProcessPackage(apActor, pPackage))
 		{
-			if (apActor->DoesFly() && IsFlyingPackageType(pPackage->cPackType) && apActor->Get3D() &&
+			if (apActor->DoesFly() && IsFlyingPackageType(pPackage->PackData.cPackType) && apActor->Get3D() &&
 				!pSaveLoadGame->IsFlagSet(1))
 			{
 				apActor->StartFlight(FLY_STATE_CRUISING);
@@ -1040,7 +1039,6 @@ namespace ns_AIProcess_SavePackageToExtraData {
 // AIProcess::SavePackageToExtraData(Actor* apMob)
 
 class Actor;
-class ActorPackageData;
 class TESObjectREFR;
 
 extern "C" {
@@ -1085,23 +1083,6 @@ struct PackageHandle {
     PackageHandle() {}
     PackageHandle(const PackageHandle& other) : bits(other.bits) {}
 };
-
-class ActorPackageData {
-public:
-    virtual ~ActorPackageData();
-};
-
-
-class ActorPackage {
-public:
-    char pad0[8];
-    TESPackage* pPackage;
-    ActorPackageData* pData;
-    char pad1[4];
-    int iCurrentProcedureIndex;
-    char pad2[16];
-};
-
 
 class Actor {
 public:
@@ -1248,10 +1229,6 @@ class AIProcess;
 extern "C" BSSpinLock* AIProcess_GetEquippedItemArrayLock(const AIProcess* apProcess);
 
 
-
-class EquippedItemData : public NiRefObject
-{
-};
 
 class TESForm;
 class TBO_InstanceData;
@@ -1539,12 +1516,6 @@ public:
 };
 
 
-class EquippedWeaponData : public EquippedItemData
-{
-public:
-    void ReleaseSounds(bool abFade);
-};
-
 template <class T>
 class NiPointer
 {
@@ -1637,7 +1608,6 @@ struct InventoryEvent
 
 extern "C" void AIProcess_NotifyInventoryEvent(AIProcess* apProcess, const InventoryEvent& arEvent);
 
-class MiddleLowProcessData;
 class AIProcess
 {
 public:
@@ -1718,7 +1688,7 @@ public:
     T * pReleased = pObject;
     if (pReleased)
     {
-        const auto t735 = _InterlockedDecrement(& pReleased->uiRefCount);
+        const auto t735 = _InterlockedDecrement((long*)& pReleased->uiRefCount);
         if (t735 == 0)
         {
             delete pReleased;
@@ -1727,10 +1697,6 @@ public:
 }
 
     T* pObject;
-};
-
-class TBO_InstanceData : public BSIntrusiveRefCounted
-{
 };
 
 class EquippedItemData : public NiRefObject
@@ -1744,7 +1710,6 @@ public:
 };
 
 // The base object of an equipped item; only the form type byte is read here.
-class TESFileArray;
 
 // One entry of the equipped item list (40 bytes).
 struct EquippedItem
@@ -1822,7 +1787,6 @@ struct InventoryEvent
     uint32_t EquipIndex; // +0x04
 };
 
-class MiddleLowProcessData;
 class AIProcess
 {
 public:
@@ -1946,7 +1910,7 @@ static inline bool Empty(const LocationList &list) {
 static __forceinline void Push(LocationList &list, TESObjectREFR *const &item) {
   TESObjectREFR *newItem = item;
   if (list.m_item) {
-    void *memory = MemoryManager::Instance().Allocate(sizeof(LocationList), 0, false);
+    void *memory = operator new(sizeof(LocationList));
     LocationList *node = new (memory) LocationNode(list.m_item);
     node->m_pkNext = list.m_pkNext;
     list.m_pkNext = node;
@@ -1962,7 +1926,7 @@ static __forceinline TESObjectREFR *Pop(LocationList &list) {
     list.m_item = next->m_item;
     next->m_pkNext = 0;
     BSSimpleList_TESObjectREFR_dtor(next);
-    MemoryManager::Instance().Deallocate(next, false);
+    operator delete(next);
   } else {
     list.m_item = 0;
   }
@@ -2549,17 +2513,6 @@ public:
 };
 
 
-// TESPackage::Load restores the trailing fields individually.
-struct PACKAGE_DATA
-{
-    unsigned int iPackFlags; // inferred
-    char cPackType; // inferred
-    unsigned char cInterruptOverrideType; // meaning unknown
-    unsigned char ucMaxSpeed; // meaning unknown
-    unsigned short iFOBehaviorFlags; // meaning unknown
-    unsigned short iPackageSpecificFlags; // meaning unknown
-};
-
 class TESPackage : public TESForm
 {
 public:
@@ -2757,11 +2710,6 @@ inline ObjectRefHandle ObjectRefHandleManager::GetHandle(TESObjectREFR* object)
     return CreateHandle(object);
 }
 
-class PackageTarget {
-public:
-    int GetTargValue() const;
-};
-
 class TESPackage {
 public:
     PackageTarget* GetPackageTarget() const { return pPackTarg; }
@@ -2822,8 +2770,6 @@ namespace ns_AIProcess_ProcessGuardStartTravelToLocation {
 #define NIPOINT3_SPECIAL_MEMBERS
 
 class Actor;
-class BSPathingAvoidNodeArray;
-class TESWorldSpace;
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle {
@@ -2894,16 +2840,6 @@ public:
 class PathingRequest : public BSPathingRequest {
 public:
     PathingRequest();
-
-    static __forceinline void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 
 private:
     char followingFlags[0x140 - sizeof(BSPathingRequest)];
@@ -2976,34 +2912,6 @@ public:
     PackageTarget* pPackTarg;
 };
 
-class IAIWorldLocation {
-public:
-    virtual ~IAIWorldLocation();
-    virtual void Clone();
-    virtual void RecycleChildren();
-    virtual void IsInSameSpaceAs();
-    virtual void GetRefDistanceSqFrom();
-    virtual void IsRefAt();
-    virtual void GetOrientation();
-    virtual const NiPoint3& GetPosition() const;
-    virtual TESObjectCELL* GetParentCell() const;
-    virtual TESWorldSpace* GetWorldSpace() const;
-    virtual void GetOuterBoundRadius();
-    virtual float GetRadius() const;
-};
-
-class GuardActorPackageData {
-public:
-    enum GUARD_STATE {
-        GUARD_STATE_WAIT_TO_ATTACK = 1
-    };
-
-    char precedingState[8];
-    GUARD_STATE eState;
-    char precedingWarnFromLoc[0x38 - 0x0c];
-    const IAIWorldLocation* pWarnFromLoc;
-};
-
 struct ActorPackage {
     char PackageLock[8];
     TESPackage* pPackage;
@@ -3058,7 +2966,7 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* apActor, GuardActorPack
 
     const IAIWorldLocation* warnFrom = apData->pWarnFromLoc;
     if (warnFrom) {
-        CopyPosition(location, warnFrom->GetPosition());
+        CopyPosition(location, warnFrom->GetLocationCoord());
         pcell = warnFrom->GetParentCell();
         pworldspace = warnFrom->GetWorldSpace();
         fguardRadius = warnFrom->GetRadius();
@@ -3102,7 +3010,7 @@ void AIProcess::ProcessGuardStartTravelToLocation(Actor* apActor, GuardActorPack
     }
 
     fguardRadius *= 0.5f;
-    fguardRadius = fguardRadius > 15.0f ? fguardRadius : 15.0f;
+    fguardRadius = BSMAX(fguardRadius, 15.0f);
     if (!apActor->IsImmobile()) {
         if (preferenceForLocation) {
             MemoryContextScope context(0x4a);

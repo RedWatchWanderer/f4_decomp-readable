@@ -8,6 +8,7 @@
 #include "BSFixedString.h"
 #include "BSTSingletonSDM.h"
 #include "types/UIMessage.h"
+#include "NewOverloads.h"
 
 // @f4 0x14204cb90  bsmenu/UIMessageQueue.cpp:106
 namespace ns_UIMessageQueue_AddMessage {
@@ -21,31 +22,11 @@ struct MemoryContextScope {
 
 class UIMessage;
 
-class MemoryManager {
-    friend class UIMessage;
-
-protected:
-    static void UpdateInitState(char* a_manager, uint32_t* a_state);
-
-public:
-    void* Allocate(unsigned __int64 a_size, uint32_t a_alignment, bool a_aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 enum UI_MESSAGE_TYPE {};
 
 class UIMessage {
 public:
     UIMessage(const BSFixedString& a_menu, UI_MESSAGE_TYPE a_type);
-    void* operator new(size_t a_size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
-    }
     void operator delete(void* a_memory);
 
     uint8_t unk[0x18];

@@ -373,21 +373,7 @@ namespace Scaleform
 {
     typedef unsigned __int64 UPInt;
 
-    class MemoryHeap
-    {
-    public:
-        virtual void vf00();
-        virtual void vf08();
-        virtual void vf10();
-        virtual void vf18();
-        virtual void vf20();
-        virtual void vf28();
-        virtual void vf30();
-        virtual void vf38();
-        virtual void vf40();
-        virtual void vf48();
-        virtual void* Alloc(UPInt size, unsigned flags);
-    };
+    class MemoryHeap;
 }
 
 // Scaleform::Memory::pGlobalHeap
@@ -802,12 +788,7 @@ void Scaleform_Render_DisplacementMapFilter_dtor(DisplacementMapFilter* apThis)
 
 // @f4 0x142327f60  Scaleform/render/Render_Filters.cpp:180
 namespace ns_Scaleform_Render_FilterSet_dtor {
-// Scaleform's reference-counted core: a vtable pointer followed by the count.
-// src: RTTI (??_7RefCountImplCore@Scaleform@@6B@ seen on the base destructor).
-struct RefCountImplCore {
-    void* vtbl;
-    int32_t RefCount;
-};
+struct RefCountImplCore;
 
 // Decrements the reference count and destroys at zero.  src: RTTI (the only
 // callee that touches [rcx+8] with a locked decrement).
@@ -1278,7 +1259,7 @@ public:
     virtual void Unk07();
     virtual void Unk08();
     virtual void Unk09();
-    virtual void* Allocate(size_t size, uint32_t flags);
+    virtual void* Alloc(size_t size, uint32_t flags);
 };
 
 struct BevelFilter;
@@ -1321,7 +1302,7 @@ void BevelFilter::Scaleform_Render_BevelFilter_Clone(MemoryHeap* heap) {
     if (!heap) {
         heap = Scaleform_Memory_pGlobalHeap->GetAllocHeap(this);
     }
-    void* memory = heap->Allocate(0x48, 0);
+    void* memory = heap->Alloc(0x48, 0);
     if (memory) {
         Scaleform_Render_BevelFilter_ctor_BlurFilterParams(memory, Params, Angle, Distance * 0.05f);
     }
@@ -1762,12 +1743,12 @@ struct GlowFilter
 	char pad00[0x1c];
 	unsigned int Params_Passes;
 	char pad20[0x17];
-	unsigned char u37;
+	unsigned char Params_Colors_0_Channels_Alpha;
 };
 
 unsigned char Scaleform_Render_GlowFilter_IsContributing(GlowFilter* apThis)
 {
-	if (apThis->u37 > 0)
+	if (apThis->Params_Colors_0_Channels_Alpha > 0)
 	{
 	if (apThis->Params_Passes > 0)
 	{

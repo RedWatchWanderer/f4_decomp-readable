@@ -8,24 +8,14 @@
 #include <xmmintrin.h>
 #include <new>
 #include "shared/ScopedObject.h"
+#include "NewOverloads.h"
 
 // @f4 0x141d3ce10  bsgraphics/win32/directxtex/DirectXTexWIC.cpp:590
 namespace ns_DirectX_GetMetadataFromWICMemory {
 
 namespace DirectX
 {
-    struct TexMetadata
-    {
-        size_t width;
-        size_t height;
-        size_t depth;
-        size_t arraySize;
-        size_t mipLevels;
-        uint32_t miscFlags;
-        uint32_t miscFlags2;
-        DXGI_FORMAT format;
-        int dimension;
-    };
+    struct TexMetadata;
 
     IWICImagingFactory* _GetWIC();
 
@@ -87,14 +77,7 @@ namespace ns_DirectX_GetMetadataFromWICFile {
 // src: PC_PDB_2019 0x141d3cfa0 (DirectX::GetMetadataFromWICFile, DirectXTex/DirectXTexWIC.cpp), the public
 // DirectXTex routine: open the file with a WIC decoder, take its first frame and read the image metadata.
 
-// src: Windows SDK (GUID)
-struct _GUID
-{
-    unsigned long Data1;
-    unsigned short Data2;
-    unsigned short Data3;
-    unsigned char Data4[8];
-};
+struct _GUID;
 
 // src: Windows SDK (IUnknown, reduced)
 struct IUnknown
@@ -145,17 +128,7 @@ namespace DirectX
         TEX_DIMENSION_TEXTURE3D = 4
     };
 
-    struct TexMetadata
-    {
-        size_t width;
-        size_t height;
-        size_t depth;
-        size_t arraySize;
-        size_t mipLevels;
-        unsigned int miscFlags;
-        DXGI_FORMAT format;
-        TEX_DIMENSION dimension;
-    };
+    struct TexMetadata;
 
     // src: DirectXTex (ScopedObject: releases the COM object it holds)
     template <class T>
@@ -388,22 +361,6 @@ struct IUnknown {  // src: reasoned
   virtual unsigned long Release() = 0;
 };
 struct IWICBitmapFrameDecode : public IUnknown {};
-struct IWICStream : public IUnknown {
-  virtual long Read() = 0;
-  virtual long Write() = 0;
-  virtual long Seek() = 0;
-  virtual long SetSize() = 0;
-  virtual long CopyTo() = 0;
-  virtual long Commit() = 0;
-  virtual long Revert() = 0;
-  virtual long LockRegion() = 0;
-  virtual long UnlockRegion() = 0;
-  virtual long Stat() = 0;
-  virtual long Clone() = 0;
-  virtual long InitializeFromIStream() = 0;
-  virtual long InitializeFromFilename() = 0;
-  virtual long InitializeFromMemory(uint8_t* buffer, unsigned int size) = 0;
-};
 struct IWICBitmapDecoder : public IUnknown {
   virtual long QueryCapability() = 0;
   virtual long Initialize() = 0;
@@ -765,14 +722,7 @@ long SaveToWICMemory(const Image* images, uint64_t nimages, unsigned long flags,
 
 // @f4 0x141d3d720  bsgraphics/win32/directxtex/DirectXTexWIC.cpp:891
 namespace ns_DirectX_SaveToWICFile_DirectXTexWIC {
-// src: Windows SDK (GUID)
-struct _GUID
-{
-    unsigned long Data1;
-    unsigned short Data2;
-    unsigned short Data3;
-    unsigned char Data4[8];
-};
+struct _GUID;
 
 // src: Windows SDK (IUnknown, reduced)
 struct IUnknown
@@ -898,12 +848,7 @@ long DirectX::SaveToWICFile(const Image& image, unsigned long flags, const _GUID
 
 // @f4 0x141d3d7f0  bsgraphics/win32/directxtex/DirectXTexWIC.cpp:919
 namespace ns_DirectX_SaveToWICFile_uint64 {
-struct _GUID {
-    unsigned long Data1;
-    unsigned short Data2;
-    unsigned short Data3;
-    unsigned char Data4[8];
-};
+struct _GUID;
 
 struct IWICStream {
     virtual long QueryInterface(const _GUID&, void**) = 0;
@@ -943,14 +888,7 @@ struct IWICImagingFactory {
 };
 
 namespace DirectX {
-struct Image {
-    unsigned __int64 width;
-    unsigned __int64 height;
-    unsigned int format;
-    unsigned __int64 rowPitch;
-    unsigned __int64 slicePitch;
-    unsigned char* pixels;
-};
+struct Image;
 
 IWICImagingFactory* _GetWIC();
 }
@@ -1182,29 +1120,9 @@ struct IWICBitmapSource {
   virtual long CopyPixels(const void* rect, unsigned int stride, unsigned int bufferSize, uint8_t* buffer) = 0;
 };
 struct IWICBitmapFrameDecode : public IWICBitmapSource {};
-struct IWICBitmapScaler : public IWICBitmapSource {
-  virtual long Initialize(IWICBitmapSource* source, unsigned int width, unsigned int height,
-                          WICBitmapInterpolationMode mode) = 0;
-};
 struct IWICFormatConverter : public IWICBitmapSource {
   virtual long Initialize(IWICBitmapSource* source, const GUID& dstFormat, WICBitmapDitherType dither, void* palette,
                           double alphaThresholdPercent, int paletteTranslate) = 0;
-};
-struct IWICBitmapDecoder {
-  virtual long QueryInterface(const GUID& riid, void** ppv) = 0;
-  virtual unsigned long AddRef() = 0;
-  virtual unsigned long Release() = 0;
-  virtual long QueryCapability() = 0;
-  virtual long Initialize() = 0;
-  virtual long GetContainerFormat() = 0;
-  virtual long GetDecoderInfo() = 0;
-  virtual long CopyPalette() = 0;
-  virtual long GetMetadataQueryReader() = 0;
-  virtual long GetPreview() = 0;
-  virtual long GetColorContexts() = 0;
-  virtual long GetThumbnail() = 0;
-  virtual long GetFrameCount() = 0;
-  virtual long GetFrame(unsigned int index, IWICBitmapFrameDecode** frame) = 0;
 };
 struct IWICImagingFactory {
   virtual long QueryInterface(const GUID& riid, void** ppv) = 0;
@@ -1553,7 +1471,7 @@ struct IWICImagingFactory {
                                       unsigned int bufferSize, uint8_t* buffer, IWICBitmap** bitmap) = 0;
 };
 
-struct IPropertyBag2 { virtual long QueryInterface(const GUID& riid, void** ppv) = 0; };
+struct IPropertyBag2;
 struct IWICBitmapFrameEncode {
   virtual long QueryInterface(const GUID& riid, void** ppv) = 0;
   virtual unsigned long AddRef() = 0;
@@ -1568,21 +1486,6 @@ struct IWICBitmapFrameEncode {
   virtual long WritePixels(unsigned int lineCount, unsigned int stride, unsigned int bufferSize, uint8_t* pixels) = 0;
   virtual long WriteSource() = 0;
   virtual long Commit() = 0;
-};
-
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-  static MemoryManager& GetSingleton()
-  {
-    if (MemoryManager_Instance_uiinitFence != 2) UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *(MemoryManager*)&MemoryManager_Instance_cbuffer;
-  }
-  void* Allocate(unsigned long long size, unsigned int align, bool aligned);
-  void Deallocate(void* p, bool aligned);
-protected:
-  static void UpdateInitState(char* mm, unsigned int* state);
 };
 
 namespace DirectX {
@@ -1604,21 +1507,6 @@ struct TexMetadata {
   int dimension;
 };
 
-class ScratchImage {
-public:
-  ScratchImage() : _nimages(0), _size(0), _image(0), _memory(0) {}
-  ~ScratchImage() { Release(); }
-  long Initialize2D(DXGI_FORMAT fmt, size_t width, size_t height, size_t arraySize, size_t mipLevels);
-  void Release();
-  const Image* GetImage(size_t mip, size_t item, size_t slice) const;
-private:
-  size_t _nimages;
-  size_t _size;
-  TexMetadata _metadata;
-  Image* _image;
-  uint8_t* _memory;
-};
-
 IWICImagingFactory* _GetWIC();
 bool _DXGIToWIC(DXGI_FORMAT format, GUID& guid);
 size_t _WICBitsPerPixel(const GUID& targetGuid);
@@ -1638,7 +1526,7 @@ inline int GetWICDither(unsigned long flags)  // src: reasoned
 class ScopedByteArray {  // src: reasoned
 public:
   explicit ScopedByteArray(uint8_t* p) : _pointer(p) {}
-  ~ScopedByteArray() { MemoryManager::GetSingleton().Deallocate(_pointer, false); }
+  ~ScopedByteArray() { operator delete[](_pointer); }
   uint8_t* get() const { return _pointer; }
   bool operator!() const { return _pointer == 0; }
 private:
@@ -1851,8 +1739,8 @@ struct IUnknown {  // src: reasoned
   virtual unsigned long AddRef() = 0;
   virtual unsigned long Release() = 0;
 };
-struct IStream : public IUnknown {};
-struct IPropertyBag2 : public IUnknown {};
+struct IStream;
+struct IPropertyBag2;
 struct IWICBitmapFrameEncode : public IUnknown {};
 struct IWICBitmapEncoderInfo : public IUnknown {
   virtual long GetComponentType() = 0;

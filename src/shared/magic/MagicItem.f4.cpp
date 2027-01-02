@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include "TESForm.h"
 #include "shared/EffectSetting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/QueuedFile.h"
 #include "NiPointer.h"
 #include "types/BGSKeywordForm.h"
@@ -157,12 +157,6 @@ MagicItem::~MagicItem()
 
 // @f4 0x140077e20  shared/magic/MagicItem.cpp:398
 namespace ns_MagicItem_LoadEffectItemList {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, unsigned __int64, unsigned, bool);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
-
 enum CHUNK_ID { CHUNK_EFID = 0x44494645 };
 
 class TESFile {
@@ -181,16 +175,6 @@ public:
 
 class EffectItem {
 public:
-  void *operator new(unsigned __int64 aSize) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, aSize, 0, false);
-  }
-  void operator delete(void *apMem) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apMem, false);
-  }
   EffectItem(EffectSetting *apEffectSetting, float afMagnitude, int aiArea,
              int aiDuration);
   ~EffectItem();

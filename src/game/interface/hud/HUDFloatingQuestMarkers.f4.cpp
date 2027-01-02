@@ -9,6 +9,7 @@
 #include "BSSpinLock.h"
 #include "BSTEventSink.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include <memory>
@@ -32,12 +33,6 @@ namespace ns_HUDFloatingQuestMarkers_UpdateFloatingQuestMarkers {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSSCRAPARRAY_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x140003110 (the engine's global release over its memory manager)
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140a36e10 (function name; locals markerDataA, floatingMarkerPoolA, visibleRect, unmatchedMarkerDataA)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout names of the stand-in types; untouched ranges are gaps named by their offset)

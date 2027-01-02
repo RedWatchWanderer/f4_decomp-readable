@@ -11,6 +11,7 @@
 #include <memory>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <stdio.h>
 #include <stdarg.h>
@@ -53,6 +54,10 @@
 #include "BSTScatterTable.h"
 #include "BSTScrapHashMap.h"
 #include "BSTHashMap.h"
+#include "TESObjectREFR.h"
+#include "types/BGSStoryManagerTreeForm.h"
+#include "types/BaseExtraList.h"
+#include "types/ExtraDataList.h"
 
 // @f4 0x140128760  bsresource/BSResourceEntryDB.h:966
 namespace ns_BSResource_EntryDBBase_FlushReleaseQueue_BShkbHkxDB {
@@ -619,15 +624,14 @@ struct Info   // the members used here
 
 uint8_t BSSystemDir_GetInfo(BSSystemDir* self, Info* arInfo)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftCreationTime);
-    *reinterpret_cast<uint64_t*>(&arInfo->CreateTime) = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftLastAccessTime);
-    *reinterpret_cast<uint64_t*>(arInfo) = value3;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftLastWriteTime);
-    *reinterpret_cast<uint64_t*>(&arInfo->ModifyTime) = value5;
-    const uint32_t value7 = self->FindData_.nFileSizeLow;
-    const uint32_t value8 = self->FindData_.nFileSizeHigh;
-    arInfo->uiFileSize = ((static_cast<uint64_t>(value8) << 0x20) | static_cast<uint64_t>(value7));
+    const uint64_t ftCreationTime = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftCreationTime);
+    *reinterpret_cast<uint64_t*>(&arInfo->CreateTime) = ftCreationTime;
+    const uint64_t ftLastAccessTime = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftLastAccessTime);
+    *reinterpret_cast<uint64_t*>(arInfo) = ftLastAccessTime;
+    const uint64_t ftLastWriteTime = *reinterpret_cast<const uint64_t*>(&self->FindData_.ftLastWriteTime);
+    *reinterpret_cast<uint64_t*>(&arInfo->ModifyTime) = ftLastWriteTime;
+    const uint32_t fileSizeHigh = self->FindData_.nFileSizeHigh;
+    arInfo->uiFileSize = ((static_cast<uint64_t>(fileSizeHigh) << 0x20) | static_cast<uint64_t>(self->FindData_.nFileSizeLow));
     return 1;
 }
 }   // namespace ns_BSSystemDir_GetInfo
@@ -635,22 +639,15 @@ uint8_t BSSystemDir_GetInfo(BSSystemDir* self, Info* arInfo)
 // @f4 0x140128cb0  shared/sky/Sky.h:438
 namespace ns_Sky_GetInstance {
 class Sky;
-struct MemoryManager;
 
 extern Sky* Sky_pInstance;
 extern __declspec(thread) int32_t etMemContextS;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 Sky* Sky_ctor(void* memory);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 inline void* AllocateSky()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x480, 0, false);
+    return operator new(0x480);
 }
 
 struct AllocationContextScope
@@ -727,7 +724,7 @@ inline uint8_t * acc_0x18_0(uint8_t *r) { return *(uint8_t * *)(r + 0x18); }
 
 uint8_t * BarterFindFunctor_GetOriginalReference(BarterFindFunctor* self, uint8_t *a1, layout::BGSInventoryItem* a2)
 {
-    int v1;
+    int bits;
     uint8_t *originalReference;
     uint64_t home_8;
 
@@ -735,10 +732,10 @@ uint8_t * BarterFindFunctor_GetOriginalReference(BarterFindFunctor* self, uint8_
     do {
         if (v3 == 0) break;
         originalReference = ExtraDataList_GetOriginalReference(acc_0x18_0((uint8_t *)(v3)),(uint8_t *)(&home_8));
-        v1 = *(int *)originalReference;
-        self->hOriginalRef.iBits = v1;
+        bits = *(int *)originalReference;
+        self->hOriginalRef.iBits = bits;
         v3 = v3->spNextStack.pPtr;
-    } while (v1 == BSUntypedPointerHandle_21_5_hNull);
+    } while (bits == BSUntypedPointerHandle_21_5_hNull);
     *(uint32_t *)a1 = self->hOriginalRef.iBits;
     return a1;
 }
@@ -784,23 +781,21 @@ unsigned int BSSystemFile_GetSizeOfFile(unsigned __int64 apcPath, Arg1* auiSize)
 {
 	Localm18 File;
 	BSSystemFile_ctor_char(&File, apcPath, BSSystemFile::AM_RDONLY, BSSystemFile::OM_NONE, 0, 0, 0);
-	unsigned int v3;
+	unsigned int result;
 	if (!(File.uiFlags & 0x3fffffff))
 	{
 	unsigned int doGetSize = BSSystemFile_DoGetSize(&File, auiSize);
-	unsigned int v0 = doGetSize;
-	unsigned int v1 = (File.uiFlags & 0x80000000) | v0;
-	File.uiFlags = v1;
-	v3 = v0;
+	File.uiFlags = (File.uiFlags & 0x80000000) | doGetSize;
+	result = doGetSize;
 	}
 	else
 	{
 	unsigned int v2 = File.uiFlags & 0x3fffffff;
 	auiSize->u0 = 0;
-	v3 = v2;
+	result = v2;
 	}
 	BSSystemFile_dtor(&File);
-	return v3;
+	return result;
 }
 }   // namespace ns_BSSystemFile_GetSizeOfFile
 
@@ -816,16 +811,10 @@ extern "C" void NEW_REFR_DATA_HandlePre3D(NEW_REFR_DATA*, TESObjectREFR*)
 }   // namespace ns_NEW_REFR_DATA_HandlePre3D
 
 // @f4 0x140129220  shared/tesforms/world/TESObjectREFR.h:1091
-namespace ns_TESObjectREFR_HasInventoryChanges {
-class BGSInventoryList;
-struct TESObjectREFR {
-    char m_pad_0x0[0xf8];
-    BGSInventoryList* pInventoryList;
-    bool HasInventoryChanges();
-};
 
-bool TESObjectREFR::HasInventoryChanges() { return pInventoryList != 0; }
-}   // namespace ns_TESObjectREFR_HasInventoryChanges
+bool TESObjectREFR::HasInventoryChanges() const
+{ return pInventoryList != 0; }
+
 
 // @f4 0x140129230  bscore/BSTScatterTable.h:217
 template BSTDefaultScatterTable<unsigned int, TESForm*>::TableEntry* BSTDefaultScatterTable<unsigned int, TESForm*>::TableKernel::HashToEntry(BSTDefaultScatterTable<unsigned int, TESForm*>::TableEntry*, unsigned int);
@@ -975,36 +964,22 @@ bool NiTListBase_DFALL_NiTListItem_TESForm_TESForm_IsEmpty(NiTListBase_DFALL_NiT
 }   // namespace ns_NiTListBase_DFALL_NiTListItem_TESForm_TESForm_IsEmpty
 
 // @f4 0x1401297e0  shared/extradata/ExtraDataList.h:808
-namespace ns_BaseExtraList_IsExtraListEmpty {
-struct BaseExtraList {
-    long long pHead;
-    bool IsExtraListEmpty();
-};
 
 // src: reasoned — bool test of a qword field at offset 0
-bool BaseExtraList::IsExtraListEmpty()
+bool BaseExtraList::IsExtraListEmpty() const
 {
     return pHead == 0;
 }
-}   // namespace ns_BaseExtraList_IsExtraListEmpty
+
 
 // @f4 0x1401297f0  shared/extradata/ExtraDataList.h:853
-namespace ns_ExtraDataList_IsExtraListEmpty {
-class BSExtraData;
-struct ExtraDataList
-{
-    bool ExtraDataList_IsExtraListEmpty() const;
-
-    uint8_t unk00[0x8];
-    BSExtraData* ExtraData_pHead; // 0x08
-};
 
 // Compares the field with zero.
-bool ExtraDataList::ExtraDataList_IsExtraListEmpty() const
+bool ExtraDataList::IsExtraListEmpty() const
 {
-    return ExtraData_pHead == NULL;
+    return ExtraData.pHead == NULL;
 }
-}   // namespace ns_ExtraDataList_IsExtraListEmpty
+
 
 // @f4 0x140129800  shared/formcomponents/TESFileContainer.h:51
 extern "C" {
@@ -1192,20 +1167,9 @@ template void BSTArray<TESFile*, BSTArrayHeapAllocator>::MoveItems(unsigned int,
 
 // @f4 0x140129ba0  gamebryo/corelibs/nimain/nitpointerlistbase.inl:43
 namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_NewItem {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_NewItem()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 24, 0, false);
+    return operator new(24);
 }
 }   // namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_NewItem
 
@@ -1992,16 +1956,11 @@ int BGSStoryManagerBranchNode_QChildCount(const BGSStoryManagerBranchNode* p) { 
 }   // namespace ns_BGSStoryManagerBranchNode_QChildCount
 
 // @f4 0x14012aa20  shared/radiant story/BGSStoryManagerTreeForm.h:35
-namespace ns_BGSStoryManagerTreeForm_QChildCount {
-// src: RTTI
-class BGSStoryManagerTreeForm {
-public:
-    virtual int QChildCount();
-};
 
 // Base implementation of the tree-form query: reports zero.
-int BGSStoryManagerTreeForm::QChildCount() { return 0; }
-}   // namespace ns_BGSStoryManagerTreeForm_QChildCount
+unsigned int BGSStoryManagerTreeForm::QChildCount() const
+{ return 0; }
+
 
 // @f4 0x14012aa30  shared/radiant story/BGSStoryManagerNodeBase.h:67
 class BGSStoryManagerNodeBase {
@@ -2500,18 +2459,8 @@ namespace ns_BSSimpleList_TESFile_RemoveAll {
 class TESFile;
 struct BSSimpleList_TESFile_ptr { TESFile* m_item; BSSimpleList_TESFile_ptr* m_pkNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void BSSimpleList_TESFile_RemoveAll(BSSimpleList_TESFile_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
@@ -2539,11 +2488,6 @@ void BSSimpleList_TESFile_RemoveAll(BSSimpleList_TESFile_ptr* self, void (*apDea
 
 // @f4 0x14012ba60  gamebryo/corelibs/nimain/nitpointerlistbase.inl:16
 namespace ns_NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_RemoveAll {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_ptr {
     void* m_pkHead;
     void* m_pkTail;
@@ -2564,10 +2508,7 @@ extern "C" void NiTPointerListBase_DFALL_NiTListItem_TESForm_TESForm_RemoveAll(N
             NiTListItem_TESForm_ptr* pkDel = pkCurr;
             pkCurr = pkCurr->m_pkNext;
             pkDel->m_element = 0;
-            if (MemoryManager_Instance_uiinitFence != 2U) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkDel, false);
+            operator delete(pkDel);
         } while (pkCurr != nullptr);
     }
     self->m_kAllocator = 0;
@@ -2730,11 +2671,6 @@ struct NodePool;
 typedef void (*NodeCallback)(BSSimpleList_TESFile_ptr* node, void* context);
 
 void BSSimpleList_TESFile_RemoveAll(BSSimpleList_TESFile_ptr* node, int arg1, int arg2);
-void MemoryManager_UpdateInitState(NodePool* pool, int* initState);
-void MemoryManager_Deallocate(NodePool* pool, void* memory, int flags);
-
-extern NodePool MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSSimpleList_TESFile_RemoveHead(ItemList* list, NodeCallback apDeallocateFn, void* apArg)
 {
@@ -2752,9 +2688,7 @@ void BSSimpleList_TESFile_RemoveHead(ItemList* list, NodeCallback apDeallocateFn
         else
         {
             BSSimpleList_TESFile_RemoveAll(pkNext, 0, 0);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
+            operator delete(pkNext);
         }
     }
     else
@@ -3005,10 +2939,6 @@ template bool BSTDefaultScatterTable<BSFixedString, BSTSmartPointer<BSResource::
 namespace ns_TESObjectREFR_SetExtra {
 extern "C" void BSTSmartPointer_operator_assign_ExtraDataList_BSTSmartPointerIntrusiveRefCount_TESDataHandler(void* self);
 extern "C" void ExtraDataList_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 
 struct ExtraDataList {
@@ -3022,10 +2952,7 @@ extern "C" void TESObjectREFR_SetExtra(TESObjectREFR* self, layout::BSTSmartPoin
     if (obj != nullptr) {
         if (_InterlockedDecrement(&obj->uiRefCount) == 0) {
             ExtraDataList_dtor(obj);
-            if (MemoryManager_Instance_uiinitFence != 2U) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, obj, false);
+            MemoryManager::Instance().Deallocate(obj, false);
         }
     }
 }
@@ -3170,19 +3097,12 @@ void BSImagespaceShaderLensFlare_SetSolarLensFlareDO(void* apSolarLensFlare_DO)
 
 // @f4 0x14012d140  VC/Memory:1442
 namespace ns_std_unique_ptr_InitJL_std_default_delete_InitJL_Delete {
-struct MemoryManager;
-
 struct Reference
 {
     void* _Myptr;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void BSJobs_JobList_dtor(void* object);
-void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
-void MemoryManager_Deallocate(MemoryManager* pool, void* object, int flags);
 
 void std_unique_ptr_InitJL_std_default_delete_InitJL_Delete(Reference* reference)
 {
@@ -3190,27 +3110,17 @@ void std_unique_ptr_InitJL_std_default_delete_InitJL_Delete(Reference* reference
     if (object == NULL)
         return;
     BSJobs_JobList_dtor(object);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    operator delete(object);
 }
 }   // namespace ns_std_unique_ptr_InitJL_std_default_delete_InitJL_Delete
 
 // @f4 0x14012d5e0  VC/Memory:1432
 namespace ns_std_unique_ptr_InitJL_std_default_delete_InitJL_reset {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    operator delete(memory);
 }
 
 
@@ -3494,16 +3404,12 @@ void RegisterExitDestructor_ArchiveClearRegistrationListener()
 
 // @f4 0x1429a9ae0  shared/fileio/TESDataHandler.cpp:1770
 namespace ns_init_StartsEnabledQuestsMap {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint32_t StartsEnabledQuestsMap_uiSize;
 extern uint32_t StartsEnabledQuestsMap_uiFree;
 extern uint32_t StartsEnabledQuestsMap_uiLastFree;
 extern uint8_t* StartsEnabledQuestsMap_pTable;
 extern uint8_t atexit_StartsEnabledQuestsMap[];
 
-extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
-extern "C" void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 extern "C" void atexit_atonexit(void* object);
 
 struct QuestStartEntry {
@@ -3528,10 +3434,7 @@ void init_StartsEnabledQuestsMap()
     StartsEnabledQuestsMap_uiFree = capacity;
     StartsEnabledQuestsMap_uiLastFree = capacity;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    uint8_t* buffer = (uint8_t*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (size_t)capacity << 4, 0, false);
+    uint8_t* buffer = (uint8_t*)ourMalloc((size_t)capacity << 4);
     StartsEnabledQuestsMap_pTable = buffer;
 
     if (buffer) {
@@ -3881,12 +3784,8 @@ void atexit_TESDataHandler_spBarterContainer()
 
 // @f4 0x142b56940
 namespace ns_atexit_InitJL_spInitJL {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* InitJL_spInitJL;
 
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSJobs_JobList_dtor(void*);
 
 void atexit_InitJL_spInitJL()
@@ -3894,10 +3793,7 @@ void atexit_InitJL_spInitJL()
     void* value = InitJL_spInitJL;
     if (value != 0) {
         BSJobs_JobList_dtor(value);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+        operator delete(value);
     }
 }
 }   // namespace ns_atexit_InitJL_spInitJL

@@ -10,6 +10,7 @@
 #include "NiPoint2.h"
 #include <xmmintrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "Actor.h"
@@ -62,6 +63,10 @@
 #include "enums/BSCRC32.h"
 #include "enums/BSContainer.h"
 #include "BSTObjectArena.h"
+#include "types/BSPathingRequest.h"
+#include "types/CombatNavmeshSearchNode.h"
+#include "types/CombatPathingRequest.h"
+#include "types/MovementActorAvoidanceParameters.h"
 
 // @f4 0x1408ab830  game/ai/combat/CombatCoveredPath.cpp:654
 namespace ns_CombatCoveredPath_GetPathDistance {
@@ -154,12 +159,8 @@ bool CombatCoveredPath::GetPathDistance(float& arfPathDistance) const
 
 // @f4 0x1408acc50  game/ai/combat/CombatCoveredPath.cpp:459
 namespace ns_CombatCoveredPath_StartCoveredPath {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern float fCombatCoveredPathCheckCoverLocationTime_uValue_str;
 extern float AITimer_fTimer;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 // src: RTTI
 class NiRefObject {
@@ -193,12 +194,6 @@ class CombatPathController : public NiRefObject { public: char pad[0x30]; };
 // src: RTTI
 class CombatEnterCoverPathController : public CombatPathController {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
-    }
     CombatEnterCoverPathController(CombatCoverLocation* apCoverLocation, float afEnterCoverDistance, float afEnterCoverTweenTime, float afCoverSprintDistanceMin, float afCoverSprintDistanceMax);
 };
 
@@ -466,8 +461,6 @@ public:
     CombatPathBuilder(const BSTSmartPointer<CombatPathingRequest>& arspRequest, const BSTSmartPointer<BSPathingSolution>& arspSolution);
     virtual ~CombatPathBuilder();
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 class CombatPathBuilderCovered : public CombatPathBuilder
@@ -982,17 +975,6 @@ struct __declspec(align(8)) NodeInfo {
     uint8_t Flags;
 };
 
-class CombatNavmeshSearchNode {
-public:
-    CombatNavmeshSearchNode(const CombatNavmeshSearchNode& arSource)
-        : pNavMesh(arSource.pNavMesh), usTriangle(arSource.usTriangle), Position(arSource.Position), Info(arSource.Info) {}
-
-    BSNavmesh* pNavMesh;
-    uint16_t usTriangle;
-    NiPoint3 Position;
-    NodeInfo Info;
-};
-
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase {
 public:
@@ -1226,17 +1208,11 @@ namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingRequestCovere
 // External symbols used by this function
 // ---------------------------------------------------------------------------
 
-extern char MemoryManager_Instance_cbuffer[];            // memory manager instance buffer
-extern unsigned int MemoryManager_Instance_uiinitFence;      // memory manager init fence
 extern unsigned int CombatPathingRequestCovered_GetClassType_uiclassType;      // CombatPathingRequestCovered class type
 extern unsigned int CombatPathingRequestCovered_GetClassType_local_static_guard;      // class type init guard
 
-// MemoryManager::UpdateInitState  // src: PDB 1.10.155
-void MemoryManager_UpdateInitState(void* pBuffer, unsigned int* puiInitFence);
 // BSCRC32::GenerateCRC  // src: PDB 1.10.155
 void BSCRC32_GenerateCRC_char_ForceCaseMode(unsigned int* puiResult, const char* pszString, unsigned int uiForceCase, unsigned int uiSeed);
-// MemoryManager::Deallocate  // src: PDB 1.10.155
-void MemoryManager_Deallocate(void* pBuffer, void* pMemory, bool bAligned);
 
 // ---------------------------------------------------------------------------
 // Types
@@ -1268,9 +1244,7 @@ public:
 
     static void operator delete(void* pMemory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pMemory, false);
+        MemoryManager::Instance().Deallocate(pMemory, false);
     }
 
     unsigned int IncRef() const { return _InterlockedIncrement(&uiRefCount); }
@@ -1442,8 +1416,6 @@ class CombatCoveredPathDebugData : public CombatObjectBase
 public:
     explicit CombatCoveredPathDebugData(const BSFixedString& arName = QEmptyString()) : strName(arName) {}
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     NullPointer<void> spPath;        // 0x10
     BSTArray<void*> PointsA;         // 0x18
@@ -1470,23 +1442,6 @@ CombatObjectBase* BSTDerivedCreator<CombatCoveredPathDebugData, CombatObjectBase
 // @f4 0x1408b8a30  game/ai/combat/CombatPath.h:294
 namespace ns_CombatPathRequest_CombatPathingRequestCovered_CreateRequest {
 // src: PC_PDB_2019 0x1408b8a30
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
 
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T> static void Acquire(T* apPtr) { apPtr->IncRef(); }
@@ -1524,7 +1479,6 @@ class CombatPathingRequest {
 public:
     CombatPathingRequest();
     virtual ~CombatPathingRequest();
-    void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
     void operator delete(void* apMemory);
     void IncRef() { _InterlockedIncrement(&iRefCount); }
     long DecRef() { return _InterlockedDecrement(&iRefCount); }

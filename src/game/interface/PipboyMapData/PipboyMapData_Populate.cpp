@@ -7,7 +7,7 @@
 #include "BSTArray_inst.h"
 #include "BSSpinLock.h"
 #include "BSTEventSink.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "OBJ_REFR.h"
 #include "TESForm.h"
@@ -21,12 +21,6 @@
 
 // src: PC_PDB_2019 0x140c239f0
 // Game/Interface/PipboyMapData.cpp
-
-// The game's global new: its memory comes from the memory manager
-inline void* operator new(size_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
 
 class MapMarkerData;
 class PipboyObject;

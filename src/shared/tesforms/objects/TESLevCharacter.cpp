@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSTArray.h"
 #include "shared/IFormFactory.h"
@@ -293,10 +293,6 @@ void TESLeveledList_SetChanceNone(TESLeveledList*,unsigned char);
 void TESLeveledList_SetSpecialGlobal(TESLeveledList*,unsigned);
 void BGSTypedFormValuePair_Load(void*,TESFile*);
 LEVELED_OBJECT* TESLeveledList_AddLeveledObject(TESLeveledList*,unsigned short,unsigned short,unsigned char,uint64_t,void*);
-void MemoryManager_UpdateInitState(void*,int*);
-void* MemoryManager_Allocate(void*,size_t,unsigned,bool);
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 void* ContainerItemExtra_ctor(void*);
 void ContainerItemExtra_Load(void*,TESFile*);
 void TESForm_LoadForm(TESLevCharacter*, TESFile*);
@@ -427,8 +423,7 @@ bool TESLevCharacter::TESLevCharacter_Load(TESFile* apFile) {
                 if(plastload_TESLevCharacter) {
                     AllocationContext allocation;
                     allocation.Enter(98);
-                    if(MemoryManager_Instance_uiinitFence!=2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
-                    void* memory=MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,24,0,false);
+                    void* memory=operator new(24);
                     void* ownership=memory ? ContainerItemExtra_ctor(memory) : 0;
                     ContainerItemExtra_Load(ownership,apFile);
                     plastload_TESLevCharacter->pItemExtra=ownership;
@@ -675,10 +670,6 @@ ConcreteFormFactory<TESLevCharacter, 46>::~ConcreteFormFactory()
 // @f4 0x14031c320
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESLevCharacter_46_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -700,10 +691,7 @@ ConcreteFormFactory<TESLevCharacter, 46>* ConcreteFormFactory_TESLevCharacter_46
 {
     object->ConcreteFormFactory<TESLevCharacter, 46>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -713,10 +701,6 @@ ConcreteFormFactory<TESLevCharacter, 46>* ConcreteFormFactory_TESLevCharacter_46
 // @f4 0x14031c390
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_TESLevCharacter_46_14_0_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -738,10 +722,7 @@ ConcreteFormFactory<TESLevCharacter, 46>* ConcreteObjectFormFactory_TESLevCharac
 {
     object->ConcreteFormFactory<TESLevCharacter, 46>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -767,16 +748,12 @@ struct Object2
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TESLevCharacter_vftable_TESBoundAnimObject[];
 extern unsigned char TESLevCharacter_vftable_TESLeveledList[];
 extern unsigned char TESLevCharacter_vftable_BGSModelMaterialSwap[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BGSModelMaterialSwap_dtor(Object2*, int);
 void* TESLeveledList_dtor(void*);
 void* TESBoundAnimObject_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* TESLevCharacter_scalar_deleting_dtor(TESLevCharacter* apArg1, int apArg2)
 {
@@ -789,11 +766,7 @@ void* TESLevCharacter_scalar_deleting_dtor(TESLevCharacter* apArg1, int apArg2)
     TESBoundAnimObject_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -801,14 +774,9 @@ void* TESLevCharacter_scalar_deleting_dtor(TESLevCharacter* apArg1, int apArg2)
 
 // @f4 0x14031c590  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESLevCharacter_46_Create {
-class MemoryManager;
 class TESLevCharacter;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESLevCharacter* TESLevCharacter_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -825,12 +793,9 @@ public:
 TESLevCharacter* ConcreteFormFactory<TESLevCharacter, static_cast<ENUM_FORM_ID>(46)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0xd8;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESLevCharacter_ctor(storage);
     }

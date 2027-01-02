@@ -122,13 +122,6 @@ public:
     template <class K>
     void RemoveAlt(const K& key);
 
-    struct Iterator {
-        HashSetBase* pHash;
-        int64_t Index;
-
-        template <class K>
-        void RemoveAlt(const K& key);
-    };
 };
 
 namespace Render { namespace Text { struct Style; } }
@@ -392,7 +385,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase

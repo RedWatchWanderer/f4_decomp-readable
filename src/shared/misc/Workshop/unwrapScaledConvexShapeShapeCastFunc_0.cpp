@@ -186,12 +186,7 @@ struct hknpCollisionQuery
     hkUint8 m_levelOfDetail;
 };
 
-struct hknpClosestPointsQuery : public hknpCollisionQuery
-{
-    hkPadSpu<const hknpShape*> m_shape;
-    hkPadSpu<float> m_maxDistance;
-    hkPadSpu<const hknpBody*> m_body;
-};
+struct hknpClosestPointsQuery;
 
 
 struct hknpShapeCastQuery : public hknpCollisionQuery
@@ -246,15 +241,6 @@ public:
     int m_coreShapeSize;
     hkVector4f m_scale;
     hkVector4f m_translation;
-};
-
-// A shape that exposes only the keys its mask enables.
-class hknpMaskedShape : public hknpShape
-{
-public:
-    __declspec(align(16)) const hknpShape* m_shape;
-    const void* m_maskOwner; // not read by these functions
-    const hknpShapeKeyMask* m_mask;
 };
 
 namespace

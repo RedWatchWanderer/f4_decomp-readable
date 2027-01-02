@@ -22,27 +22,17 @@
 #include "shared/CombatPathingSearchPolicyStandard.h"
 #include "types/CombatPathingGoalPolicyMultiGoal.h"
 #include "enums/BSContainer.h"
+#include "shared/bscoremath.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSNavmesh.h"
+#include "types/CombatNavmeshSearchNode.h"
+#include "types/StaticAvoidNode.h"
 
 // @f4 0x1411f0ab0  bscore/bstarrayalg.h:197
 namespace ns_Find_BSFastNavmeshTriLocation {
 
-class BSNavmesh;
-struct BSFastNavmeshTriHandle {
-    BSNavmesh* pNavMesh;
-    unsigned short usTriangle;
-};
-
-struct BSFastNavmeshTriLocation : BSFastNavmeshTriHandle {
-    NiPoint3 Location;
-};
 
 template<class T> class CombatFlagsT { T value; };
-class CombatNavmeshSearchNode : public BSFastNavmeshTriLocation {
-    float fDistance;
-    unsigned short usUserData;
-    unsigned char ucGoalIndex;
-    CombatFlagsT<char> Flags;
-};
 
 template<class T, class A> class BSTArray : public A, public BSTArrayBase {
 public:
@@ -171,15 +161,6 @@ enum ForEachResult
 };
 } // namespace BSContainer
 
-class BSNavmeshInfo;
-
-// src: PDB 1.10.155 (members, the size, 0x14)
-struct StaticAvoidNode
-{
-    NiPoint3 Location;
-    float fRadius;
-    unsigned int uiFlags;
-};
 
 // src: PDB 1.10.155 (the captured members and their kinds, the call operator and its parameter)
 struct lambda_e9f2ec19a750afb90d69d68b2b6cd245
@@ -420,6 +401,7 @@ void BSTScatterTableBase<AvoidNodeTraits>::ForEachImpl<lambda_e605f7e88eeafd7473
 
 // @f4 0x1411f58b0  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyTunnel {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -601,9 +583,6 @@ public:
   CombatNavmeshSearchNode CreateSearchNode(const BSFastNavmeshTriLocation &,
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
-};
-class CombatPathingGoalPolicyMultiGoal : public CombatPathingGoalPolicy {
-  BSFastNavmeshTriLocation GoalLocation;
 };
 class CombatPathingSearchPolicyStandard {
 public:
@@ -757,6 +736,7 @@ bool CombatNavmeshSearchT<
 
 // @f4 0x1411f5ea0  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyMultiGoal_CombatPathingSearchPolicyStandard {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -938,9 +918,6 @@ public:
   CombatNavmeshSearchNode CreateSearchNode(const BSFastNavmeshTriLocation &,
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
-};
-class CombatPathingGoalPolicyMultiGoal : public CombatPathingGoalPolicy {
-  BSFastNavmeshTriLocation GoalLocation;
 };
 class CombatPathingSearchPolicyStandard {
 public:

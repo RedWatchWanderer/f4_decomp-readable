@@ -9,7 +9,7 @@
 #include <emmintrin.h>
 #include <stddef.h>
 #include <float.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "Setting.h"
 #include <cstdint>
@@ -305,10 +305,10 @@ struct BSFixedString
     const char* pData;
 };
 
-struct ToggleRunHandler
+struct MenuOpenCloseEvent
 {
-    const char* name;
-    uint8_t InputEventHandlingEnabled;
+    const char* MenuName;
+    uint8_t bOpening;
 };
 
 struct ButtonEvent
@@ -344,10 +344,10 @@ struct PlayerControls
     uint8_t field00[0x78];
     uint8_t field78;
     uint8_t field79[0x18f];
-    ToggleRunHandler* pToggleRunHandler;
+    MenuOpenCloseEvent* pToggleRunHandler;
     ActivateHandler* pActivateHandler;
 
-    int ProcessEvent(const ToggleRunHandler& arEvent, void* source);
+    int ProcessEvent(const MenuOpenCloseEvent& arEvent, void* source);
 };
 
 class PlayerCharacter;
@@ -371,10 +371,10 @@ extern "C" void BSFixedString_operator_assign(BSFixedString* string, const void*
 extern "C" void BSFixedString_dtor(BSFixedString* string);
 
 // src: PC_PDB_2019 0x140f42820
-int PlayerControls::ProcessEvent(const ToggleRunHandler& arEvent, void*)
+int PlayerControls::ProcessEvent(const MenuOpenCloseEvent& arEvent, void*)
 {
     BSFixedString* dialogueMenu = InterfaceStrings_QDialogueMenu();
-    if (arEvent.name == dialogueMenu->pData && arEvent.InputEventHandlingEnabled != 0)
+    if (arEvent.MenuName == dialogueMenu->pData && arEvent.bOpening != 0)
     {
         if (Actor_GetWantSprinting(pPlayer))
             PlayerControls_DoAction(BSTSingletonSDMBase_pinstanceS_PlayerControls, DO_ACTION_SPRINT_STOP, ActionInput::AP_TRY);
@@ -415,8 +415,8 @@ int PlayerControls::ProcessEvent(const ToggleRunHandler& arEvent, void*)
     }
 
     BSFixedString* sitWaitMenu = InterfaceStrings_QSitWaitMenu();
-    if (arEvent.name == sitWaitMenu->pData)
-        pToggleRunHandler->InputEventHandlingEnabled = (arEvent.InputEventHandlingEnabled == 0);
+    if (arEvent.MenuName == sitWaitMenu->pData)
+        pToggleRunHandler->bOpening = (arEvent.bOpening == 0);
     return Continue;
 }
 }   // namespace ns_PlayerControls_ProcessEvent_MenuOpenCloseEvent
@@ -427,8 +427,7 @@ uint64_t PlayerControls_SetupHeldStatesForForceRelease(uint64_t);
 
 uint32_t PlayerControls_ProcessEvent_MenuModeChangeEvent(uint64_t self, const MenuModeChangeEvent* arEvent)
 {
-    const uint8_t value1 = arEvent->bEnteringMenuMode;
-    if (value1 != 0) {
+    if (arEvent->bEnteringMenuMode != 0) {
         PlayerControls_SetupHeldStatesForForceRelease((self + 0xffffffffffffffe8ULL));
         return Continue;
     }
@@ -443,9 +442,8 @@ extern uint64_t pPlayer;
 
 uint32_t PlayerControls_ProcessEvent_TESFurnitureEvent(uint64_t self, uint64_t arEvent)
 {
-    const uint64_t value1 = pPlayer;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(arEvent);
-    if (value2 == value1) {
+    const uint64_t actorHandle = *reinterpret_cast<const uint64_t*>(arEvent);
+    if (actorHandle == pPlayer) {
         const uint32_t value3 = *reinterpret_cast<const uint32_t*>(arEvent + 0x10);
         if (value3 == 0) {
             *reinterpret_cast<uint8_t*>(self + 0x68) = static_cast<uint8_t>(0);
@@ -671,6 +669,10 @@ float PlayerControls_GetLerpGraphValue(const SampleTable& table, int channel, fl
 }
 
 // @f4 0x140f42ef0  game/ai/movement/PlayerControls.cpp:2404
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 namespace ns_PlayerControls_CanPerformAction {
 // Private types until the shared headers define them.
 enum DEFAULT_OBJECT { DO_UNUSED01 = 0 };
@@ -693,6 +695,9 @@ protected:
     ActionInput(ACTIONPRIORITY priority, TESObjectREFR* source, BGSAction* action, TESObjectREFR* target, Data data) throw();
 public:
     virtual ~ActionInput() throw();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
     char body[0x20];
 };
 
@@ -712,11 +717,17 @@ struct BGSActionData : ActionInput, ActionStrings {
     BGSActionData(ActionInput::ACTIONPRIORITY priority, TESObjectREFR* source, BGSAction* action, TESObjectREFR* target, ActionInput::Data data)
         : ActionInput(priority, source, action, target, data) {}
     virtual ~BGSActionData() {}
+    virtual BGSActionData* CreateCopy() const;
+    virtual bool DoIt();
 };
 
 struct TESActionData : BGSActionData {
     TESActionData(ActionInput::ACTIONPRIORITY priority, TESObjectREFR* source, BGSAction* action, TESObjectREFR* target, ActionInput::Data data)
         : BGSActionData(priority, source, action, target, data) {}
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt() throw();
 };
 
@@ -879,10 +890,6 @@ void PlayerControls::PlayerControls_ResetRightAttackHeldSeconds()
 
 // @f4 0x140f43c10  game/ai/movement/PlayerControls.cpp:2827
 namespace ns_PlayerControls_GetRightAttackHeldSeconds {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct AttackBlockHandler {
@@ -907,10 +914,6 @@ float PlayerControls::PlayerControls_GetRightAttackHeldSeconds() const
 
 // @f4 0x140f43c40  game/ai/movement/PlayerControls.cpp:2833
 namespace ns_PlayerControls_GetRightAttackLastHeldSeconds {
-// src: reasoned name
-struct Member {
-    char unknown000[1];
-};
 
 // src: PDB 1.10.155 (name)
 struct AttackBlockHandler {
@@ -1177,19 +1180,17 @@ uint64_t PlayerControls_SetupHeldStatesForForceRelease(uint64_t);
 
 void PlayerControls_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
 {
+    PlayerControls* pThis = reinterpret_cast<PlayerControls*>(self);
     bool bflag;
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&bflag), 1, 1);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x1f0);
-    const uint8_t value3 = bflag;
-    reinterpret_cast<HeldStateHandler*>(value2)->SetHeldStateActive(static_cast<uint32_t>(value3));
+    const uint64_t sprintHandler =reinterpret_cast<const uint64_t&>(pThis->pSprintHandler);
+    reinterpret_cast<HeldStateHandler*>(sprintHandler)->SetHeldStateActive(static_cast<uint32_t>(bflag));
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&bflag), 1, 1);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(self + 0x220);
-    const uint8_t value8 = bflag;
-    reinterpret_cast<AttackBlockHandler*>(value7)->SetHeldStateActive(static_cast<uint32_t>(value8));
+    const uint64_t attackHandler =reinterpret_cast<const uint64_t&>(pThis->pAttackHandler);
+    reinterpret_cast<AttackBlockHandler*>(attackHandler)->SetHeldStateActive(static_cast<uint32_t>(bflag));
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, reinterpret_cast<uintptr_t>(&bflag), 1, 1);
-    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(self + 0x228);
-    const uint8_t value13 = bflag;
-    reinterpret_cast<DispatchInterface_85*>(value12)->SetHeldStateActive(static_cast<uint32_t>(value13));
+    const uint64_t runHandler =reinterpret_cast<const uint64_t&>(pThis->pRunHandler);
+    reinterpret_cast<DispatchInterface_85*>(runHandler)->SetHeldStateActive(static_cast<uint32_t>(bflag));
     PlayerControls_SetupHeldStatesForForceRelease(self);
 }
 }   // namespace ns_PlayerControls_LoadGame
@@ -1303,10 +1304,6 @@ struct SettingNode {
         return setting;
     }
 };
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, size_t, bool);
 extern char INISettingCollection_vftable;
 struct INISettingCollection {
     const void* methods;
@@ -1318,10 +1315,6 @@ struct INISettingCollection {
         settings.item = 0;
         settings.next = 0;
         methods = &INISettingCollection_vftable;
-    }
-    static void* operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
     }
     static void operator delete(void*);
     static INISettingCollection* GetSingleton();
@@ -1557,10 +1550,6 @@ unsigned int BSTArrayBase_AddUninitialized(void*, void*, unsigned int, int);
 struct PlayerInputHandler {
     uint64_t unk0;
     uint8_t InputEventHandlingEnabled;
-};
-
-struct HeldStateHandler {
-    uint64_t unk0;
 };
 
 class PtrArray : public BSTArrayHeapAllocator, public BSTArrayBase {
@@ -3433,11 +3422,7 @@ void BSTEventSource_SpellAttack_Event_dtor(BSTEventSource_SpellAttack_Event* obj
 // @f4 0x140f47d00
 namespace ns_ActivateHandler_dtor {
 extern "C" int BSInputEnableLayer_DecRef(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* BSInputEventUser_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" int MemoryManager_Instance_cbuffer;
 
 class BSInputEnableLayer;
 struct ActivateHandler
@@ -3455,10 +3440,7 @@ extern "C" void ActivateHandler_dtor(ActivateHandler* self)
     void* ptr = self->spInputLayer;
     if (ptr != nullptr) {
         if (BSInputEnableLayer_DecRef(ptr) == 0) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+            operator delete(ptr);
         }
     }
     self->vtable = &BSInputEventUser_vftable;
@@ -3481,11 +3463,7 @@ void AttackBlockHandler_dtor(char* self)
 // @f4 0x140f47e80
 namespace ns_TogglePOVHandler_dtor {
 extern "C" int BSInputEnableLayer_DecRef(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* BSInputEventUser_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" int MemoryManager_Instance_cbuffer;
 
 class BSInputEnableLayer;
 struct TogglePOVHandler
@@ -3503,10 +3481,7 @@ extern "C" void TogglePOVHandler_dtor(TogglePOVHandler* self)
     void* ptr = self->spInputLayer;
     if (ptr != nullptr) {
         if (BSInputEnableLayer_DecRef(ptr) == 0) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+            operator delete(ptr);
         }
     }
     self->vtable = &BSInputEventUser_vftable;
@@ -3515,11 +3490,6 @@ extern "C" void TogglePOVHandler_dtor(TogglePOVHandler* self)
 
 // @f4 0x140f48080
 namespace ns_ActivateHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct ActivateHandler;
 
 void ActivateHandler_dtor(ActivateHandler* object);  // ActivateHandler's destructor
@@ -3530,10 +3500,7 @@ void* ScalarDeletingDestructor(ActivateHandler* object, unsigned int flags)
 {
     ActivateHandler_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3541,24 +3508,6 @@ void* ScalarDeletingDestructor(ActivateHandler* object, unsigned int flags)
 
 // @f4 0x140f480e0
 namespace ns_AttackBlockHandler_scalar_deleting_dtor {
-struct MemoryManager
-{
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned); // frees a block
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct BSFixedString
 {
     void BSFixedString_dtor(); // destructor
@@ -3589,7 +3538,7 @@ AttackBlockHandler* AttackBlockHandler::AttackBlockHandler_scalar_deleting_dtor(
     this->BSInputEventUser::~BSInputEventUser();
     if (flags & 1)
     {
-        MemoryManager_Deallocate(&MemoryManager::GetSingleton(), this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3597,11 +3546,6 @@ AttackBlockHandler* AttackBlockHandler::AttackBlockHandler_scalar_deleting_dtor(
 
 // @f4 0x140f48150
 namespace ns_AutoMoveHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSInputEventUser@@)
 class BSInputEventUser {
 public:
@@ -3628,10 +3572,7 @@ void* AutoMoveHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->AutoMoveHandler::~AutoMoveHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3639,11 +3580,6 @@ void* AutoMoveHandler::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140f481a0
 namespace ns_GrabRotationHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSInputEventUser@@)
 class BSInputEventUser {
 public:
@@ -3676,10 +3612,7 @@ void* GrabRotationHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->GrabRotationHandler::~GrabRotationHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3687,12 +3620,6 @@ void* GrabRotationHandler::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140f481f0
 namespace ns_HeldStateHandler_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (BSInputEventUser, vtable slot 0 is its scalar deleting destructor)
 class BSInputEventUser
 {
@@ -3706,9 +3633,7 @@ void* BSInputEventUser::HeldStateHandler_scalar_deleting_dtor(unsigned int flags
 {
 	this->BSInputEventUser::~BSInputEventUser();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3716,11 +3641,6 @@ void* BSInputEventUser::HeldStateHandler_scalar_deleting_dtor(unsigned int flags
 
 // @f4 0x140f48240
 namespace ns_IMovementPlayerControls_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct IMovementPlayerControls;
 
 void IMovementInterface_dtor(IMovementPlayerControls* object);  // IMovementPlayerControls's destructor
@@ -3731,10 +3651,7 @@ void* ScalarDeletingDestructor(IMovementPlayerControls* object, unsigned int fla
 {
     IMovementInterface_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3742,11 +3659,6 @@ void* ScalarDeletingDestructor(IMovementPlayerControls* object, unsigned int fla
 
 // @f4 0x140f482a0
 namespace ns_JumpHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSInputEventUser@@)
 class BSInputEventUser {
 public:
@@ -3773,10 +3685,7 @@ void* JumpHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->JumpHandler::~JumpHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3784,11 +3693,6 @@ void* JumpHandler::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140f482f0
 namespace ns_LookHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSInputEventUser@@)
 class BSInputEventUser {
 public:
@@ -3815,10 +3719,7 @@ void* LookHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->LookHandler::~LookHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3826,11 +3727,6 @@ void* LookHandler::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140f48340
 namespace ns_MeleeThrowHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSInputEventUser@@)
 class BSInputEventUser {
 public:
@@ -3863,10 +3759,7 @@ void* MeleeThrowHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->MeleeThrowHandler::~MeleeThrowHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3874,11 +3767,6 @@ void* MeleeThrowHandler::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140f48390
 namespace ns_MovementHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSInputEventUser@@)
 class BSInputEventUser {
 public:
@@ -3905,10 +3793,7 @@ void* MovementHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->MovementHandler::~MovementHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3916,22 +3801,14 @@ void* MovementHandler::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140f483e0
 namespace ns_PlayerControls_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PlayerControls_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* PlayerControls_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     PlayerControls_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3939,11 +3816,6 @@ void* PlayerControls_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140f48440
 namespace ns_PlayerInputHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSInputEventUser@@)
 class BSInputEventUser {
 public:
@@ -3964,10 +3836,7 @@ void* PlayerInputHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->PlayerInputHandler::~PlayerInputHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3975,11 +3844,6 @@ void* PlayerInputHandler::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140f48490
 namespace ns_ReadyWeaponHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSInputEventUser@@)
 class BSInputEventUser {
 public:
@@ -4006,10 +3870,7 @@ void* ReadyWeaponHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->ReadyWeaponHandler::~ReadyWeaponHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4017,11 +3878,6 @@ void* ReadyWeaponHandler::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140f484e0
 namespace ns_RunHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSInputEventUser@@)
 class BSInputEventUser {
 public:
@@ -4054,10 +3910,7 @@ void* RunHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->RunHandler::~RunHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4065,11 +3918,6 @@ void* RunHandler::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140f48530
 namespace ns_SneakHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSInputEventUser@@)
 class BSInputEventUser {
 public:
@@ -4096,10 +3944,7 @@ void* SneakHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->SneakHandler::~SneakHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4107,11 +3952,6 @@ void* SneakHandler::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140f48580
 namespace ns_SprintHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSInputEventUser@@)
 class BSInputEventUser {
 public:
@@ -4144,10 +3984,7 @@ void* SprintHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->SprintHandler::~SprintHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4155,11 +3992,6 @@ void* SprintHandler::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140f485d0
 namespace ns_TogglePOVHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct TogglePOVHandler;
 
 void TogglePOVHandler_dtor(TogglePOVHandler* object);  // TogglePOVHandler's destructor
@@ -4170,10 +4002,7 @@ void* ScalarDeletingDestructor(TogglePOVHandler* object, unsigned int flags)
 {
     TogglePOVHandler_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4181,11 +4010,6 @@ void* ScalarDeletingDestructor(TogglePOVHandler* object, unsigned int flags)
 
 // @f4 0x140f48630
 namespace ns_ToggleRunHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSInputEventUser@@)
 class BSInputEventUser {
 public:
@@ -4212,10 +4036,7 @@ void* ToggleRunHandler::ScalarDeletingDestructor(unsigned int flags)
 {
     this->ToggleRunHandler::~ToggleRunHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -5273,10 +5094,6 @@ void* UserEvents_QToggleAlwaysRun()
 // @f4 0x140f4c230  game/ai/movement/PlayerControls.cpp:2104
 namespace ns_ActivateHandler_ReenableInput {
 extern "C" int BSInputEnableLayer_DecRef(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 class BSInputEnableLayer;
 struct ActivateHandler {
@@ -5294,10 +5111,7 @@ extern "C" void ActivateHandler_ReenableInput(ActivateHandler* self)
     if (BSInputEnableLayer_DecRef(p) != 0) {
         return;
     }
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    operator delete(p);
 }
 }   // namespace ns_ActivateHandler_ReenableInput
 
@@ -6527,7 +6341,7 @@ template void BSTEventSource<SpellAttack::Event>::UnregisterSink(BSTEventSink<Sp
 struct TargetStruct
 {
     uint8_t unk00[0x20];
-    uint8_t unk20;
+    uint8_t bHeldStateActive;
     uint8_t unk21[0x51];
 };
 
@@ -6535,11 +6349,11 @@ extern "C" void AttackBlockHandler_UpdateHeldStateActive(TargetStruct* self)
 {
     if (self->unk21[0x51] == 0 && self->unk21[0x52] == 0)
     {
-        self->unk20 = 0;
+        self->bHeldStateActive = 0;
     }
     else
     {
-        self->unk20 = 1;
+        self->bHeldStateActive = 1;
     }
 }
 
@@ -6555,41 +6369,41 @@ struct ObservedLayout1 {
 
 float MovementUtils_WrapEulerAngleVector(ObservedLayout1* arAngleVector)
 {
-    const float value61 = arAngleVector->x;
+    const float angleVectorX = arAngleVector->x;
     const float value151 = -3.1415927f;
     const float value371 = 3.1415927f;
     const float value451 = 6.2831855f;
-    if (!(!(value61 > value371))) {
-        const float callResult671 = fmodf_2((value61 - value151), value451);
+    if (!(!(angleVectorX > value371))) {
+        const float callResult671 = fmodf_2((angleVectorX - value151), value451);
         arAngleVector->x = (callResult671 - value371);
     } else {
-        if (!(value61 >= value151)) {
-            const float callResult911 = fmodf_2((value61 - value151), value451);
+        if (!(angleVectorX >= value151)) {
+            const float callResult911 = fmodf_2((angleVectorX - value151), value451);
             arAngleVector->x = (callResult911 + value371);
         }
     }
-    const float value1041 = arAngleVector->y;
-    if (!(!(value1041 > value371))) {
-        const float callResult1221 = fmodf_2((value1041 - value151), value451);
+    const float angleVectorY = arAngleVector->y;
+    if (!(!(angleVectorY > value371))) {
+        const float callResult1221 = fmodf_2((angleVectorY - value151), value451);
         arAngleVector->y = (callResult1221 - value371);
     } else {
-        if (!(value1041 >= value151)) {
-            const float callResult1461 = fmodf_2((value1041 - value151), value451);
+        if (!(angleVectorY >= value151)) {
+            const float callResult1461 = fmodf_2((angleVectorY - value151), value451);
             arAngleVector->y = (callResult1461 + value371);
         }
     }
-    const float value1601 = arAngleVector->z;
-    if (!(!(value1601 > value371))) {
-        const float callResult1781 = fmodf_2((value1601 - value151), value451);
+    const float angleVectorZ = arAngleVector->z;
+    if (!(!(angleVectorZ > value371))) {
+        const float callResult1781 = fmodf_2((angleVectorZ - value151), value451);
         arAngleVector->z = (callResult1781 - value371);
         return (callResult1781 - value371);
     } else {
-        if (!(value1601 >= value151)) {
-            const float callResult2021 = fmodf_2((value1601 - value151), value451);
+        if (!(angleVectorZ >= value151)) {
+            const float callResult2021 = fmodf_2((angleVectorZ - value151), value451);
             arAngleVector->z = (callResult2021 + value371);
             return (callResult2021 + value371);
         } else {
-            return value1601;
+            return angleVectorZ;
         }
     }
 }

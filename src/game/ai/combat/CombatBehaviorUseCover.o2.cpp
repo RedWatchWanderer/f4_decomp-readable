@@ -2347,14 +2347,14 @@ struct CombatCoverLocation
 {
     uint8_t pad0[0x10];
     unsigned char m10; // +0x10
-    void GetCoverEdgeOffset(const NiPoint3& arLocation);
+    float GetCoverEdgeOffset(const NiPoint3& arLocation);
 };
 
-void CombatCoverEdge_GetOffset(void*, const NiPoint3&);
+float CombatCoverEdge_GetOffset(void*, const NiPoint3&);
 
-void CombatCoverLocation::GetCoverEdgeOffset(const NiPoint3& arLocation)
+float CombatCoverLocation::GetCoverEdgeOffset(const NiPoint3& arLocation)
 {
-    CombatCoverEdge_GetOffset(&m10, arLocation);
+    return CombatCoverEdge_GetOffset(&m10, arLocation);
 }
 }   // namespace ns_CombatCoverLocation_GetCoverEdgeOffset
 
@@ -3015,35 +3015,34 @@ struct CombatBehaviorThread {
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_LoadGame(uint64_t self, CombatBehaviorThread* typed2, uint64_t apLoadGameBuffer)
 {
-    const uint32_t value151 = typed2->Stack_uiSize;
-    CombatBehaviorStack_CheckBuffer(reinterpret_cast<uintptr_t>(typed2), (value151 + 0x20));
-    const uint32_t value371 = typed2->Stack_uiSize;
-    typed2->Stack_uiSize = (value151 + 0x20);
+    const uint32_t stackSize = typed2->Stack_uiSize;
+    CombatBehaviorStack_CheckBuffer(reinterpret_cast<uintptr_t>(typed2), (stackSize + 0x20));
+    const uint32_t oldStackSize = typed2->Stack_uiSize;
+    typed2->Stack_uiSize = (stackSize + 0x20);
     const uint64_t value451 = typed2->Stack_pBuffer;
-    if ((static_cast<uint64_t>(value371) + value451) != 0) {
-        CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest((static_cast<uint64_t>(value371) + value451) + 0x1);
-        CombatBehaviorEventSink_ctor_CombatActorHitEvent((static_cast<uint64_t>(value371) + value451) + 0x2);
-        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value371) + value451) + 0x4) = 0xff7fffffu;
-        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value371) + value451) + 0x8) = 0xff7fffffu;
-        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value371) + value451) + 0xc) = 0xff7fffffu;
-        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value371) + value451) + 0x10) = 0xff7fffffu;
-        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value371) + value451) + 0x18) = 0;
+    if ((static_cast<uint64_t>(oldStackSize) + value451) != 0) {
+        CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest((static_cast<uint64_t>(oldStackSize) + value451) + 0x1);
+        CombatBehaviorEventSink_ctor_CombatActorHitEvent((static_cast<uint64_t>(oldStackSize) + value451) + 0x2);
+        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldStackSize) + value451) + 0x4) = 0xff7fffffu;
+        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldStackSize) + value451) + 0x8) = 0xff7fffffu;
+        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldStackSize) + value451) + 0xc) = 0xff7fffffu;
+        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldStackSize) + value451) + 0x10) = 0xff7fffffu;
+        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldStackSize) + value451) + 0x18) = 0;
     }
-    const uint32_t value1041 = typed2->uiStackPosition;
+    const uint32_t stackPosition = typed2->uiStackPosition;
     const uint64_t value1131 = typed2->Stack_pBuffer;
-    AITimer_LoadGame((static_cast<uint64_t>(value1041) + value1131) + 0x4, apLoadGameBuffer);
-    AITimer_LoadGame((static_cast<uint64_t>(value1041) + value1131) + 0xc, apLoadGameBuffer);
+    AITimer_LoadGame((static_cast<uint64_t>(stackPosition) + value1131) + 0x4, apLoadGameBuffer);
+    AITimer_LoadGame((static_cast<uint64_t>(stackPosition) + value1131) + 0xc, apLoadGameBuffer);
     const uint64_t callResult1401 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    const uint64_t value1451 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(value1041) + value1131) + 0x18);
+    const uint64_t value1451 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(stackPosition) + value1131) + 0x18);
     if (value1451 != callResult1401) {
         if (callResult1401 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult1401)->value);
         }
-        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value1041) + value1131) + 0x18) = callResult1401;
+        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(stackPosition) + value1131) + 0x18) = callResult1401;
         if (value1451 != 0) {
             const uint32_t atomicValue1721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1451)->value));
             if (atomicValue1721 == 0) {
-                const uint64_t value1781 = *reinterpret_cast<const uint64_t*>(value1451);
                 reinterpret_cast<NiRefObject*>(value1451)->DeleteThis();
                 return;
             } else {
@@ -3085,35 +3084,34 @@ struct CombatBehaviorThread {
 
 void CombatBehaviorTreeNodeObjectBase_LoadGame_CombatBehaviorBlindFireFromCover(uint64_t self, CombatBehaviorThread* typed2, uint64_t apLoadGameBuffer)
 {
-    const uint32_t value151 = typed2->Stack_uiSize;
-    CombatBehaviorStack_CheckBuffer(reinterpret_cast<uintptr_t>(typed2), (value151 + 0x20));
-    const uint32_t value371 = typed2->Stack_uiSize;
-    typed2->Stack_uiSize = (value151 + 0x20);
+    const uint32_t stackSize = typed2->Stack_uiSize;
+    CombatBehaviorStack_CheckBuffer(reinterpret_cast<uintptr_t>(typed2), (stackSize + 0x20));
+    const uint32_t oldStackSize = typed2->Stack_uiSize;
+    typed2->Stack_uiSize = (stackSize + 0x20);
     const uint64_t value451 = typed2->Stack_pBuffer;
-    if ((static_cast<uint64_t>(value371) + value451) != 0) {
-        CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest((static_cast<uint64_t>(value371) + value451) + 0x1);
-        CombatBehaviorEventSink_ctor_CombatActorHitEvent((static_cast<uint64_t>(value371) + value451) + 0x2);
-        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value371) + value451) + 0x4) = 0xff7fffffu;
-        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value371) + value451) + 0x8) = 0xff7fffffu;
-        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value371) + value451) + 0xc) = 0xff7fffffu;
-        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(value371) + value451) + 0x10) = 0xff7fffffu;
-        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value371) + value451) + 0x18) = 0;
+    if ((static_cast<uint64_t>(oldStackSize) + value451) != 0) {
+        CombatBehaviorEventSink_ctor_CombatBehaviorAttackFromCover_CombatSuppressiveFireRequest((static_cast<uint64_t>(oldStackSize) + value451) + 0x1);
+        CombatBehaviorEventSink_ctor_CombatActorHitEvent((static_cast<uint64_t>(oldStackSize) + value451) + 0x2);
+        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldStackSize) + value451) + 0x4) = 0xff7fffffu;
+        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldStackSize) + value451) + 0x8) = 0xff7fffffu;
+        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldStackSize) + value451) + 0xc) = 0xff7fffffu;
+        *reinterpret_cast<uint32_t*>((static_cast<uint64_t>(oldStackSize) + value451) + 0x10) = 0xff7fffffu;
+        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(oldStackSize) + value451) + 0x18) = 0;
     }
-    const uint32_t value1041 = typed2->uiStackPosition;
+    const uint32_t stackPosition = typed2->uiStackPosition;
     const uint64_t value1131 = typed2->Stack_pBuffer;
-    AITimer_LoadGame((static_cast<uint64_t>(value1041) + value1131) + 0x4, apLoadGameBuffer);
-    AITimer_LoadGame((static_cast<uint64_t>(value1041) + value1131) + 0xc, apLoadGameBuffer);
+    AITimer_LoadGame((static_cast<uint64_t>(stackPosition) + value1131) + 0x4, apLoadGameBuffer);
+    AITimer_LoadGame((static_cast<uint64_t>(stackPosition) + value1131) + 0xc, apLoadGameBuffer);
     const uint64_t callResult1401 = CombatObjectT_Load_CombatObject_CombatObjectSaveLoadManager(apLoadGameBuffer);
-    const uint64_t value1451 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(value1041) + value1131) + 0x18);
+    const uint64_t value1451 = *reinterpret_cast<const uint64_t*>((static_cast<uint64_t>(stackPosition) + value1131) + 0x18);
     if (value1451 != callResult1401) {
         if (callResult1401 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult1401)->value);
         }
-        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(value1041) + value1131) + 0x18) = callResult1401;
+        *reinterpret_cast<uint64_t*>((static_cast<uint64_t>(stackPosition) + value1131) + 0x18) = callResult1401;
         if (value1451 != 0) {
             const uint32_t atomicValue1721 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value1451)->value));
             if (atomicValue1721 == 0) {
-                const uint64_t value1781 = *reinterpret_cast<const uint64_t*>(value1451);
                 reinterpret_cast<NiRefObject*>(value1451)->DeleteThis();
                 return;
             } else {
@@ -3695,7 +3693,7 @@ extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 struct Cls {
     uint8_t unk00[0x08];
     void* data;
-    uint32_t unk10;
+    uint32_t iBufferSize;
     uint32_t size;
 };
 
@@ -3706,7 +3704,7 @@ extern "C" void CombatBehaviorTreeNodeObjectBase_SaveGame_CombatBehaviorFallback
     RandomChanceChildSelector_SaveGame(base + 4, apSaveGameBuffer);
     uint32_t value = *reinterpret_cast<uint32_t*>(base + 8);
     uint32_t newSize = apSaveGameBuffer->size + 4;
-    if (newSize > apSaveGameBuffer->unk10) {
+    if (newSize > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, newSize);
     }
     uint32_t pos = apSaveGameBuffer->size;
@@ -3841,14 +3839,6 @@ public:
     static void CombatObjectT_Save_CombatObject(BGSSaveGameBuffer* buffer, CombatObject* object);
 };
 
-// A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-};
-
 // One running behavior tree.  src: RTTI
 class CombatBehaviorThread {
 public:
@@ -3925,14 +3915,6 @@ class CombatObjectT<CombatSharedObject, CombatObjectSharedSaveLoadManager, BGSSa
 public:
     // CombatObjectT<CombatSharedObject,CombatObjectSharedSaveLoadManager,BGSSaveGameBuffer,BGSLoadGameBuffer>::Save  // src: modding community (Buffout 4 PDB)
     static void Save(BGSSaveGameBuffer* buffer, CombatSharedObject* object);
-};
-
-// A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
 };
 
 // One running behavior tree.  src: RTTI
@@ -4086,16 +4068,14 @@ uint64_t BGSSaveGameBuffer_ExpandBuffer(layout::BGSSaveGameBuffer*, uint32_t);
 void CombatChangePositionPathController_SaveGame(CombatChangePositionPathController* self, layout::BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatPathController_SaveGame();
-    const uint32_t value261 = self->uiDirection;
-    const uint32_t value291 = apSaveGameBuffer->iBufferPosition;
-    const uint32_t value351 = apSaveGameBuffer->iBufferSize;
-    if (!((value291 + 4) <= value351)) {
-        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (value291 + 4));
+    const uint32_t direction = self->uiDirection;
+    const uint32_t bufferPosition = apSaveGameBuffer->iBufferPosition;
+    if (!((bufferPosition + 4) <= apSaveGameBuffer->iBufferSize)) {
+        BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, (bufferPosition + 4));
     }
-    const uint32_t value501 = apSaveGameBuffer->iBufferPosition;
-    const uint64_t value531 = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
-    *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(value501) + value531) = value261;
-    apSaveGameBuffer->iBufferPosition = (value291 + 4);
+    const uint64_t buffer = reinterpret_cast<uint64_t>(apSaveGameBuffer->Buffer.pBuffer);
+    *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(apSaveGameBuffer->iBufferPosition) + buffer) = direction;
+    apSaveGameBuffer->iBufferPosition = (bufferPosition + 4);
 }
 }   // namespace ns_CombatChangePositionPathController_SaveGame
 
@@ -4607,9 +4587,9 @@ extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
 void CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_Update()
 {
-    const uint64_t value321 = CombatBehaviorController_pCurrentThread;
-    CombatBehaviorThread_SetFailed(value321, 0);
-    CombatBehaviorThread_Ascend(value321);
+    const uint64_t currentThread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread_SetFailed(currentThread, 0);
+    CombatBehaviorThread_Ascend(currentThread);
 }
 }   // namespace ns_CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_Update
 
@@ -4650,9 +4630,9 @@ extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
 void CombatBehaviorIgnoreFailure_Update()
 {
-    const uint64_t value321 = CombatBehaviorController_pCurrentThread;
-    CombatBehaviorThread_SetFailed(value321, 0);
-    CombatBehaviorThread_Ascend(value321);
+    const uint64_t currentThread = CombatBehaviorController_pCurrentThread;
+    CombatBehaviorThread_SetFailed(currentThread, 0);
+    CombatBehaviorThread_Ascend(currentThread);
 }
 }   // namespace ns_CombatBehaviorIgnoreFailure_Update
 
@@ -4815,12 +4795,12 @@ class CombatBehaviorAttackFromCover;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackFromCover>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackFromCover>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackFromCover>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorAttackFromCover_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorAttackFromCover>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -4832,12 +4812,12 @@ class CombatBehaviorBlindFireFromCover;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlindFireFromCover>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorBlindFireFromCover(CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlindFireFromCover>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlindFireFromCover>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorBlindFireFromCover(CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlindFireFromCover>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -4849,12 +4829,12 @@ class CombatBehaviorChangeCoverDirection;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverDirection>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChangeCoverDirection(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverDirection>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverDirection>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChangeCoverDirection(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverDirection>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -4866,12 +4846,12 @@ class CombatBehaviorChangeCoverPosition;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverPosition>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChangeCoverPosition(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverPosition>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverPosition>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChangeCoverPosition(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverPosition>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -4883,12 +4863,12 @@ class CombatBehaviorChangeCoverStance;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverStance>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChangeCoverStance(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverStance>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverStance>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_Validate_CombatBehaviorChangeCoverStance(CombatBehaviorTreeNodeObjectBase<CombatBehaviorChangeCoverStance>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -4899,12 +4879,12 @@ class CombatBehaviorCoverAdvance;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverAdvance>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverAdvance>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverAdvance>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverAdvance_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverAdvance>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -4915,12 +4895,12 @@ class CombatBehaviorCoverFlank;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverFlank>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverFlank>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverFlank>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverFlank_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverFlank>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -4932,12 +4912,12 @@ class CombatBehaviorCoverPairedRush;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverPairedRush>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverPairedRush_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverPairedRush>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverPairedRush>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverPairedRush_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverPairedRush>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -4949,12 +4929,12 @@ class CombatBehaviorCoverRush;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverRush>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverRush>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverRush>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorCoverRush_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorCoverRush>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -4966,12 +4946,12 @@ class CombatBehaviorFindCover;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindCover>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindCover>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindCover>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorFindCover_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorFindCover>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }
@@ -4983,12 +4963,12 @@ class CombatBehaviorIgnoreFailure;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorBranch_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 1
+bool CombatBehaviorBranch_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 1
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorIgnoreFailure>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 1.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorIgnoreFailure>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorIgnoreFailure>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 1.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorIgnoreFailure_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorIgnoreFailure>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorBranch_Validate(apNode);
 }
@@ -5000,12 +4980,12 @@ class CombatBehaviorLoop;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorNode_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is above 0
+bool CombatBehaviorNode_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is above 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorLoop>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is above 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorLoop>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorLoop>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is above 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorLoop_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorLoop>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorNode_Validate(apNode);
 }
@@ -5017,12 +4997,12 @@ class CombatBehaviorWaitBehindCover;
 
 template <class T> class CombatBehaviorTreeNodeObjectBase;
 
-struct CombatBehaviorThread;
+struct CombatBehaviorTreeNode;
 
-bool CombatBehaviorAction_Validate(CombatBehaviorThread* thread);  // whether the thread's state (+0x20) is 0
+bool CombatBehaviorAction_Validate(CombatBehaviorTreeNode* apNode);  // whether the node's state (+0x20) is 0
 
-// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitBehindCover>'s vtable); the function's name is not known. It answers whether the thread's state (+0x20) is 0.
-bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitBehindCover>* node, CombatBehaviorThread* apNode)
+// src: RTTI (slot 8 of CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitBehindCover>'s vtable); the function's name is not known. It answers whether the node's state (+0x20) is 0.
+bool CombatBehaviorTreeNodeObjectBase_CombatBehaviorWaitBehindCover_Validate(CombatBehaviorTreeNodeObjectBase<CombatBehaviorWaitBehindCover>* node, CombatBehaviorTreeNode* apNode)
 {
     return CombatBehaviorAction_Validate(apNode);
 }

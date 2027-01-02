@@ -1,4 +1,4 @@
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 namespace BGSMod {
@@ -189,8 +189,7 @@ template <> const Data *Compiler<2048>::Run(const char *apString) {
     Flush(logicStack);
   if (uiLength) {
     unsigned length = uiLength;
-    Data *data = new (MemoryManager::Instance().Allocate(
-        sizeof(Data) + length, 0, false)) Data(length);
+    Data *data = new (operator new[](sizeof(Data) + length)) Data(length);
     memcpy_s(data + 1, data->uiLength, pBuffer, data->uiLength);
     return data;
   }

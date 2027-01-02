@@ -15,7 +15,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <new>
 #include <float.h>
@@ -243,27 +243,7 @@ template BSPathingRequest* BSTDerivedCreator<CombatPathingRequestGeneric<CombatP
 
 // @f4 0x14121f890  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_CombatApproachTargetPathController {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -350,8 +330,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatApproachTargetPathController, CombatObjectBase>::Create()
 {
-    void* memory = GetMemoryManager().MemoryManager_Allocate(0x38, 0, false);  // sizeof(CombatApproachTargetPathController)
-    return memory ? new (memory) CombatApproachTargetPathController : 0;
+    return new CombatApproachTargetPathController;
 }
 }   // namespace ns_BSTDerivedCreator_Create_CombatApproachTargetPathController
 
@@ -422,27 +401,7 @@ CombatObjectBase* BSTDerivedCreator<CombatFollowTargetPathController, CombatObje
 
 // @f4 0x14121f9b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatPathingTweener_CombatObjectBase_Create {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -503,8 +462,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatPathingTweener, CombatObjectBase>::Create()
 {
-    void* memory = GetMemoryManager().MemoryManager_Allocate(0x30, 0, false);  // sizeof(CombatPathingTweener)
-    return memory ? new (memory) CombatPathingTweener : 0;
+    return new CombatPathingTweener;
 }
 }   // namespace ns_BSTDerivedCreator_CombatPathingTweener_CombatObjectBase_Create
 
@@ -522,7 +480,7 @@ const uint8_t* BSTArray_BSPathingStart_BSTArrayHeapAllocator_GetAt(const uint8_t
 
 // @f4 0x1412217d0  game/ai/combat/combatpathingrequestgeneric.h:62
 namespace ns_CombatPathingRequestGeneric_GetBuilderType_CombatPathingGoalPolicyFollow {
-// CombatPathingRequestStandard::GetBuilderType - class type of the path builder
+// CombatPathingRequestGeneric::GetBuilderType - class type of the path builder
 // this request builds.
 // src: PC_PDB_2019 0x1412217d0
 
@@ -538,7 +496,7 @@ struct CombatFlagsT  // src: PDB 1.10.155
     T Flags;
 };
 
-struct CombatPathingRequestStandard  // src: PDB 1.10.155
+struct CombatPathingRequestGeneric  // src: PDB 1.10.155
 {
     virtual unsigned int GetBuilderType() const;
 
@@ -548,7 +506,7 @@ struct CombatPathingRequestStandard  // src: PDB 1.10.155
 
 // Every builder variant of the standard request is a CombatPathBuilderStandard,
 // so each arm hands back its class type, initialised on first use.
-unsigned int CombatPathingRequestStandard::GetBuilderType() const
+unsigned int CombatPathingRequestGeneric::GetBuilderType() const
 {
     unsigned int uiNoneClassType;
     unsigned int uiLastClassType;

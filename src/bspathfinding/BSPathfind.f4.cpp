@@ -15,7 +15,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "BSTSmallArrayHeapAllocator_112.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
 #include "shared/BSPathingSearchParameters.h"
@@ -548,16 +548,6 @@ struct MemoryContext {
   MemoryContext() : previous(etMemContextS) { etMemContextS = 74; }
   ~MemoryContext() { etMemContextS = previous; }
 };
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
-static inline MemoryManager *manager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-  return &MemoryManager_Instance_cbuffer;
-}
 class BSPathingLOSMap {
 public:
   char NavMeshToOffsetMap[48];
@@ -570,10 +560,6 @@ public:
   long iRefCount;
   BSPathingLOSMap(NiPoint3, float);
   ~BSPathingLOSMap();
-  static void *operator new(size_t n) {
-    return MemoryManager_Allocate(manager(), n, 0, false);
-  }
-  static void operator delete(void *p) { MemoryManager_Deallocate(manager(), p, false); }
 };
 struct BSTSmartPointerIntrusiveRefCount {};
 template <class T, class Policy = BSTSmartPointerIntrusiveRefCount>
@@ -696,9 +682,6 @@ template <class T> class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator
 class BSPathingSolution {
 public:
   BSPathingSolution();
-  static void *operator new(size_t n) {
-    return MemoryManager::Instance().Allocate(n, 0, false);
-  }
   void SetLoadedVirtualNodeIndices(int aiFirst, int aiLast);
 
   uint32_t refCount;
@@ -934,15 +917,6 @@ public:
         Goal.Location.uiClientData = uiSaved;
     }
 
-    static void* operator new(size_t aSize)
-    {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
-
-    static void operator delete(void* apMem)
-    {
-        MemoryManager::Instance().Deallocate(apMem, false);
-    }
 };
 
 class BSPathing
@@ -2200,20 +2174,10 @@ SortIntersectingEdgesFunctor::~SortIntersectingEdgesFunctor() {}
 namespace ns_SortIntersectingEdgesFunctor_scalar_deleting_dtor {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(char* buffer, uint32_t* initFence);
-
 namespace BSPathing {
 class EdgeFoundVisitor {
 public:
     virtual ~EdgeFoundVisitor() {}
-    static void operator delete(void* memory) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
-    }
 };
 }
 

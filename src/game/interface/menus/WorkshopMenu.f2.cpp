@@ -768,9 +768,9 @@ bool WorkshopMenuEntryTest::WorkshopMenu_lambda_75145c06_operator_call(BaseLoade
 float EaseOutInterpolator_operator_call(uint8_t *self,float afPercent)
 {
     float v1 = cosf((3.1415927f - afPercent * 3.1415927f) * 0.5f);
-    float v2 = 1.0f;
-    if ((v1 <= 1.0f) && (v2 = 0.0f, 0.0f <= v1)) {
-        v2 = v1;
+    float result = 1.0f;
+    if ((v1 <= 1.0f) && (result = 0.0f, 0.0f <= v1)) {
+        result = v1;
     }
-    return v2;
+    return result;
 }

@@ -1,6 +1,6 @@
 // Functions of bsmain/BSPSysScaleModifier in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -8,11 +8,7 @@
 
 // @f4 0x141cfe190  bsmain/BSPSysScaleModifier.cpp:76
 namespace ns_BSPSysScaleModifier_CreateClone {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
@@ -66,13 +62,6 @@ class BSPSysScaleModifier : public NiPSysModifier
 public:
     BSPSysScaleModifier() throw() {}
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-
-    static void* operator new(size_t size) throw()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
-    }
 
     struct CurvePtr
     {

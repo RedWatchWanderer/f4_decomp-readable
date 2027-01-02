@@ -109,10 +109,6 @@ struct hkcdStaticMeshTreeBase
     };
 };
 
-struct hknpCompressedMeshShapeTree : public hkcdStaticTree::Tree<hkcdStaticTree::DynamicStorage5>
-{
-};
-
 struct hkcdTreeQueriesStacks
 {
     struct Dynamic

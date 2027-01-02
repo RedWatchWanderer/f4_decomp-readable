@@ -118,28 +118,9 @@ namespace StreamContactSolver
         float* normalImpulse(int pi) { return &firstNormalImpulse + pi; }
     };
 
-    // src: PDB 1.10.155 (class and members)
-    struct ConvergeState
-    {
-        hkSimdFloat32 maxDv;
+    struct ConvergeState;
 
-        void update(const hkSimdFloat32& dv) { maxDv.setMax(maxDv, dv); }
-    };
-
-    // src: PDB 1.10.155 (class and members)
-    struct Stats
-    {
-        int iter;
-        unsigned int id;
-        unsigned int solveJacCallCount;
-        unsigned int manifoldCount;
-        unsigned int contactPointCount;
-        unsigned int contactPairPointCount;
-        unsigned int solveSingleNoEarlyOutCount;
-        unsigned int contiguousManifoldCount;
-        unsigned int staticManifoldCount;
-        unsigned int staticContactPointCount;
-    };
+    struct Stats;
 
     // src: PDB 1.10.155
     template <int SINGLE_BODY>

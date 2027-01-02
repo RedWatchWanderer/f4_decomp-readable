@@ -30,7 +30,7 @@
 #include "types/EffectSetting.h"
 #include "types/BGSScene.h"
 #include "types/MenuModeChangeEvent.h"
-#include "types/MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/DEFAULT_OBJECT.h"
 #include "enums/DialogueQueuedControlsSwitch.h"
 #include "NiPoint3.h"
@@ -64,11 +64,6 @@ struct PerkEventSource;
 struct WorldManager;
 struct AuxiliaryManager;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);   // src: symbol map (MemoryManager::Allocate)
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);                        // src: symbol map (MemoryManager::Deallocate)
 void* NiMalloc_uint64(size_t size);
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 void BSTArrayBase_ctor(BSTArrayBase*);
@@ -77,16 +72,7 @@ bool BSTArrayHeapAllocator_Reallocate(BSTArrayHeapAllocator* allocator, uint32_t
 
 static inline void* AllocateGameMemory(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-}
-
-static inline void FreeGameMemory(void* block)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    return operator new(size);
 }
 
 // A spin lock as its constructor leaves it.
@@ -1075,7 +1061,7 @@ PlayerCharacter::PlayerCharacter()
         BSSimpleList<BSPointerHandle>* const node = DroppedRefList.m_pkNext;
         if (node) {
             BSSimpleList_dtor(node);
-            FreeGameMemory(node);
+            operator delete(node);
         }
         DroppedRefList.m_pkNext = next;
     }

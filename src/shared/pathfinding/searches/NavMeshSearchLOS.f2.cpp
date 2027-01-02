@@ -7,7 +7,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray_inst.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSNavmeshTriangle.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "types/BSNavmeshInfo.h"
@@ -105,10 +105,6 @@ public:
   }
 };
 class BSPathingLocation;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 extern void BSPathingLocation_ctor_2(BSPathingLocation *,
                           const BSPathingLocation &) throw();
 extern void BSPathingLocation_dtor(BSPathingLocation *) throw();
@@ -140,11 +136,6 @@ public:
   char mapData[26];
   BSPathingLOSMap(NiPoint3, float) throw();
   static void operator delete(void *) throw();
-  static void *operator new(size_t n) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, n, 0, false);
-  }
 };
 class PathingRequestLOS {
 public:
@@ -340,6 +331,12 @@ void NavMeshSearchLOS::SetNodeData(AStarNode<BSFastNavmeshTriLocation, BSFastNav
 }   // namespace ns_NavMeshSearchLOS_SetNodeData
 
 // @f4 0x14078b630  shared/pathfinding/searches/NavMeshSearchLOS.cpp:305
+struct NavMeshSearchLOS
+{
+    char pad0[0x1E0];
+    float fClosestNodeDistanceSquared; // +0x1E0
+};
+
 struct Point { volatile float x; volatile float y; volatile float z; };
 
 struct vc0 {
@@ -358,7 +355,7 @@ __forceinline void Help_1(float& v1048, float v1046, float& v1049, float v1047, 
 
 static inline bool Cond_1(float v1075, __int64 v1004)
 {
-    return !(v1075 >= *(float*)((char*)(v1004) + 480));
+    return !(v1075 >= reinterpret_cast<NavMeshSearchLOS*>(v1004)->fClosestNodeDistanceSquared);
 }
 
 static __forceinline void Help_2(float& v1068, float v1066, __int64 v1006, float& v1069, float v1065)
@@ -369,116 +366,84 @@ static __forceinline void Help_2(float& v1068, float v1066, __int64 v1006, float
 
 bool NavMeshSearchLOS_IsGoalNode(__int64 self, __int64 apNode)
 {
-    __int64 v1004;
-    __int64 v1005;
-    __int64 v1006;
-    __int64 v1007;
-    __int64 v1008;
-    unsigned int v1013;
-    unsigned int v1022;
-    __int64 v1023;
-    unsigned int v1024;
+    __int64 navMesh;
+    __int64 losMap;
+    unsigned int navmeshID;
+    unsigned int triangle;
     __int64 v1029;
     unsigned int i;
-    unsigned int v1039;
+    unsigned int ignoreLocationsSize;
     float v1040;
-    float v1041;
-    float v1042;
+    float locationX;
+    float locationY;
     float v1043;
-    float v1044;
-    float v1045;
     float v1046;
     float v1047;
     float v1048;
     float v1049;
     float v1050;
-    bool v1051;
-    bool v1055;
-    bool v1059;
     unsigned int v1063;
-    __int64 v1064;
     float v1065;
     float v1066;
     float v1067;
     float v1068;
     float v1069;
     float v1070;
-    float v1071;
-    float v1072;
-    float v1073;
-    float v1074;
     float v1075;
-    bool v1078;
     char vGet;
-    v1004 = self;
-    v1005 = *(__int64*)((char*)(apNode) + 8);
-    v1006 = apNode;
-    v1007 = *(__int64*)((char*)(v1005));
-    v1008 = *(__int64*)((char*)(v1004) + 400);
-    v1013 = ((vc0*)(v1005))->QNavmeshID();
-    v1022 = (unsigned int)(*(unsigned short*)((char*)(v1006) + 16));
-    v1023 = v1008;
-    v1024 = v1013;
-    vGet = BSPathingLOSMap_GetAt(v1023, (int)(v1024), (int)(v1022));
+    navMesh = *(__int64*)((char*)(apNode) + 8);
+    losMap = *(__int64*)((char*)(self) + 400);
+    navmeshID = ((vc0*)(navMesh))->QNavmeshID();
+    triangle = (unsigned int)(*(unsigned short*)((char*)(apNode) + 16));
+    vGet = BSPathingLOSMap_GetAt(losMap, (int)(navmeshID), (int)(triangle));
     if (vGet < 0) {
-        v1029 = *(__int64*)((char*)(v1004) + 360);
+        v1029 = *(__int64*)((char*)(self) + 360);
         i = (unsigned int)0;
-        v1039 = (unsigned int)(*(int*)((char*)(v1029) + 344));
-        if (v1039 != (unsigned int)0) {
+        ignoreLocationsSize = (unsigned int)(*(int*)((char*)(v1029) + 344));
+        if (ignoreLocationsSize != (unsigned int)0) {
             v1040 = *(float*)((char*)(v1029) + 352);
-            v1041 = *(float*)((char*)(v1006) + 24);
-            v1042 = *(float*)((char*)(v1006) + 28);
+            locationX = *(float*)((char*)(apNode) + 24);
+            locationY = *(float*)((char*)(apNode) + 28);
             v1029 = *(__int64*)((char*)(v1029) + 328);
             v1043 = v1040 * v1040;
             do {
-                v1044 = v1041;
-                v1045 = v1042;
-                v1046 = v1044 - *(float*)((char*)(v1029));
-                v1047 = v1045 - *(float*)((char*)(v1029) + 4);
+                v1046 = locationX - *(float*)((char*)(v1029));
+                v1047 = locationY - reinterpret_cast<NiPoint3*>(v1029)->y;
                 Help_1(v1048, v1046, v1049, v1047, v1050);
                 if (v1050 < v1043) goto LocalL;
                 i = i + (unsigned int)1;
                 v1029 = v1029 + (__int64)12;
-            } while (i < v1039);
+            } while (i < ignoreLocationsSize);
         }
-        v1051 = true;
-        return v1051;
+        return true;
         LocalL:;
-        if (*(__int64*)((char*)(v1004) + 456) != (__int64)0) goto LCopy;
-        *(__int64*)((char*)(v1004) + 456) = v1006;
-        v1055 = false;
-        return v1055;
+        if (*(__int64*)((char*)(self) + 456) != (__int64)0) goto LCopy;
+        *(__int64*)((char*)(self) + 456) = apNode;
+        return false;
     }
     if (vGet != 127) {
-        *(__int64*)((char*)(v1004) + 464) = v1006;
-        v1059 = false;
-        return v1059;
+        *(__int64*)((char*)(self) + 464) = apNode;
+        return false;
     }
-    if (*(__int64*)((char*)(v1004) + 464) == (__int64)0) {
-        v1063 = (unsigned int)(*(unsigned short*)((char*)(v1004) + 376));
-        if (*(unsigned short*)((char*)(v1006) + 16) == (unsigned short)(v1063)) {
-            v1029 = *(__int64*)((char*)(v1004) + 368);
-            if (*(__int64*)((char*)(v1006) + 8) == v1029) goto LCopy;
+    if (*(__int64*)((char*)(self) + 464) == (__int64)0) {
+        v1063 = (unsigned int)(*(unsigned short*)((char*)(self) + 376));
+        if (*(unsigned short*)((char*)(apNode) + 16) == (unsigned short)(v1063)) {
+            v1029 = *(__int64*)((char*)(self) + 368);
+            if (*(__int64*)((char*)(apNode) + 8) == v1029) goto LCopy;
         }
-        v1064 = *(__int64*)((char*)(v1004) + 400);
-        v1029 = v1064 + (__int64)96;
+        v1029 = *(__int64*)((char*)(self) + 400) + (__int64)96;
         Point* pt = (Point*)(v1029);
         v1065 = pt->x;
         v1066 = pt->y;
         v1067 = pt->z;
-        Help_2(v1068, v1066, v1006, v1069, v1065);
-        v1070 = v1067 - *(float*)((char*)(v1006) + 32);
-        v1071 = v1068 * v1068;
-        v1072 = v1069 * v1069;
-        v1073 = v1070 * v1070;
-        v1074 = v1071 + v1072;
-        v1075 = v1074 + v1073;
-        if (Cond_1(v1075, v1004)) {
-            *(float*)((char*)(v1004) + 480) = v1075;
-            *(__int64*)((char*)(v1004) + 472) = v1006;
+        Help_2(v1068, v1066, apNode, v1069, v1065);
+        v1070 = v1067 - *(float*)((char*)(apNode) + 32);
+        v1075 = ((v1068 * v1068) + (v1069 * v1069)) + (v1070 * v1070);
+        if (Cond_1(v1075, self)) {
+            *(float*)((char*)(self) + 480) = v1075;
+            *(__int64*)((char*)(self) + 472) = apNode;
         }
     }
     LCopy:;
-    v1078 = false;
-    return v1078;
+    return false;
 }

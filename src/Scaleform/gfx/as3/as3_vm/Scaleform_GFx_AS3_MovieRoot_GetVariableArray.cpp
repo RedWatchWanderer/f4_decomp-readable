@@ -396,10 +396,7 @@ private:
 class FmtResource
 {
 public:
-  struct TAttrs
-  {
-    unsigned int Num; unsigned __int64* Attrs;
-  };
+  struct TAttrs;
   virtual ~FmtResource(); virtual unsigned int Reflect(const TAttrs*& attrs) const;
 };
 class MsgFormat;
@@ -905,10 +902,7 @@ public:
 };
 namespace Instances
 {
-// src: PDB 1.10.155 (class)
-class Function : public Object
-{
-};
+class Function;
 namespace fl
 {
 // src: PDB 1.10.155 (class)

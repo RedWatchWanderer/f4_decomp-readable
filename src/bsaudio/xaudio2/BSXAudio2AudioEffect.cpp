@@ -18,6 +18,7 @@
 #include "shared/ScatterEntry.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "NewOverloads.h"
 
 struct XAPO_REGISTRATION_PROPERTIES;
 
@@ -225,10 +226,6 @@ template bool BSTDefaultScatterTable<unsigned int, BSCXAPOWrapper* (__cdecl*)(vo
 
 // @f4 0x141b03940  bscore/BSTScatterTable.h:962
 struct PoolAllocator;
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 class BSCXAPOWrapper;
 template void BSTDefaultScatterTable<unsigned int, BSCXAPOWrapper* (__cdecl*)(void)>::TableBase::KillTable(void (&)(const unsigned int&, BSCXAPOWrapper*(* const&)(void)), bool);
 
@@ -489,7 +486,7 @@ struct BSStateVariableFilter_XAPO
     void* m60; // +0x60
     void* m68; // +0x68
     int fCenterFrequency; // +0x70
-    float m74; // +0x74
+    float fFrequencyControl; // +0x74
     __int64 m78; // +0x78
     int eFilterMode; // +0x80
 };
@@ -514,7 +511,7 @@ void* BSStateVariableFilter_XAPO_ctor(BSStateVariableFilter_XAPO* apArg1)
     apArg1->m58 = 0;
     apArg1->m60 = 0;
     (&apArg1->m68)[0] = 0;
-    apArg1->m74 = (sinf_2(((*(float*)&apArg1->fCenterFrequency) * 3.1415927f) * 2.0833333e-05f)) * 2.0f;
+    apArg1->fFrequencyControl = (sinf_2(((*(float*)&apArg1->fCenterFrequency) * 3.1415927f) * 2.0833333e-05f)) * 2.0f;
     return apArg1;
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_ctor
@@ -582,21 +579,13 @@ template BSTDefaultScatterTable<unsigned int, BSCXAPOWrapper* (__cdecl*)(void)>:
 
 // @f4 0x141b043e0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSCXAPOWrapper {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSCXAPOWrapper(OwnedObject* object, uint32_t flags)
 {
     object->payload = 0;
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -604,13 +593,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSCXAPOWrapper(OwnedObject* obje
 
 // @f4 0x141b04430
 namespace ns_BSCXAPOWrapper_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void CXAPOBase_dtor(void* object);
 
@@ -627,9 +609,7 @@ void* BSCXAPOWrapper::BSCXAPOWrapper_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BSCXAPOWrapper::~BSCXAPOWrapper();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -637,13 +617,6 @@ void* BSCXAPOWrapper::BSCXAPOWrapper_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x141b04490
 namespace ns_BSDelayEffect_XAPO_scalar_deleting_dtor {
-struct MemoryManager;
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct BSDelayEffect_XAPO
 {
     const void* dispatch;
@@ -654,9 +627,7 @@ void CXAPOBase_dtor(BSDelayEffect_XAPO* wrapper);
 
 inline void FreeWrapper(BSDelayEffect_XAPO* wrapper)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, wrapper, false);
+    operator delete(wrapper);
 }
 
 BSDelayEffect_XAPO* BSDelayEffect_XAPO_scalar_deleting_dtor(BSDelayEffect_XAPO* wrapper, uint32_t flags)
@@ -672,13 +643,6 @@ BSDelayEffect_XAPO* BSDelayEffect_XAPO_scalar_deleting_dtor(BSDelayEffect_XAPO* 
 
 // @f4 0x141b044f0
 namespace ns_BSOverdrive_XAPO_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void CXAPOBase_dtor(void* object);
 
@@ -695,9 +659,7 @@ void* BSCXAPOWrapper::BSOverdrive_XAPO_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BSCXAPOWrapper::~BSCXAPOWrapper();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -705,13 +667,6 @@ void* BSCXAPOWrapper::BSOverdrive_XAPO_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x141b04550
 namespace ns_BSStateVariableFilter_XAPO_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void CXAPOBase_dtor(void* object);
 
@@ -728,9 +683,7 @@ void* BSCXAPOWrapper::BSStateVariableFilter_XAPO_scalar_deleting_dtor(unsigned i
 {
 	this->BSCXAPOWrapper::~BSCXAPOWrapper();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -828,8 +781,7 @@ struct BSStateVariableFilter_XAPO
 void BSStateVariableFilter_XAPO::DoApplyParams(Arg1* arParams)
 {
 	fCenterFrequency = arParams->u8;
-	float v0 = 1.0f / arParams->fc;
-	fInverseQ = v0;
+	fInverseQ = 1.0f / arParams->fc;
 	unsigned int u102 = arParams->u10;
 	eFilterMode = u102;
 }
@@ -848,30 +800,30 @@ class BSCXAPOWrapper;
 template bool BSTDefaultScatterTable<unsigned int, BSCXAPOWrapper* (__cdecl*)(void)>::TableBase::GetAtImpl(const unsigned int&, BSCXAPOWrapper*(*&)(void)) const;
 
 // @f4 0x141b04810  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:288
-void BSAudioEffects_BSDelayEffectParams_GetKeyS();
+unsigned int BSAudioEffects_BSDelayEffectParams_GetKeyS();
 
-void BSDelayEffect_XAPO_GetKey(void)
+unsigned int BSDelayEffect_XAPO_GetKey(void)
 {
-    BSAudioEffects_BSDelayEffectParams_GetKeyS();
+    return BSAudioEffects_BSDelayEffectParams_GetKeyS();
 }
 
 // @f4 0x141b04820  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:59
 namespace ns_BSOverdrive_XAPO_GetKey {
-void BSAudioEffects_BSOverdriveParams_GetKeyS();
+unsigned int BSAudioEffects_BSOverdriveParams_GetKeyS();
 
-void BSOverdrive_XAPO_GetKey(void)
+unsigned int BSOverdrive_XAPO_GetKey(void)
 {
-    BSAudioEffects_BSOverdriveParams_GetKeyS();
+    return BSAudioEffects_BSOverdriveParams_GetKeyS();
 }
 }   // namespace ns_BSOverdrive_XAPO_GetKey
 
 // @f4 0x141b04830  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:167
 namespace ns_BSStateVariableFilter_XAPO_GetKey {
-void BSAudioEffects_BSStateVariableFilterParams_GetKeyS();
+unsigned int BSAudioEffects_BSStateVariableFilterParams_GetKeyS();
 
-void BSStateVariableFilter_XAPO_GetKey(void)
+unsigned int BSStateVariableFilter_XAPO_GetKey(void)
 {
-    BSAudioEffects_BSStateVariableFilterParams_GetKeyS();
+    return BSAudioEffects_BSStateVariableFilterParams_GetKeyS();
 }
 }   // namespace ns_BSStateVariableFilter_XAPO_GetKey
 
@@ -971,17 +923,6 @@ uint64_t BSOverdrive_XAPO_LockForProcess(uint64_t self, uint64_t auiInputParamCo
 
 // @f4 0x141b04a20  bsaudio/xaudio2/BSXAudio2AudioEffect.cpp:216
 namespace ns_BSStateVariableFilter_XAPO_LockForProcess {
-// The audio format block of the Windows SDK (the leading fields used here).
-struct tWAVEFORMATEX
-{
-    unsigned short wFormatTag;        // 0x00
-    unsigned short nChannels;         // 0x02
-    unsigned long nSamplesPerSec;     // 0x04
-    unsigned long nAvgBytesPerSec;    // 0x08
-    unsigned short nBlockAlign;       // 0x0c
-    unsigned short wBitsPerSample;    // 0x0e
-    unsigned short cbSize;            // 0x10
-};
 
 // src: PC_PDB_2019 (XAPO_LOCKFORPROCESS_BUFFER_PARAMETERS: the buffer parameters an audio processing object is locked with)
 struct XAPO_LOCKFORPROCESS_BUFFER_PARAMETERS
@@ -1197,13 +1138,9 @@ struct BSCXAPOCache
 };
 }
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSOverdrive_XAPO_RegPropC[];
 extern unsigned char BSOverdrive_XAPO_vftable[];
 
-void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* initFence);
-void* MemoryManager_Allocate(void* cbuffer, unsigned int size, unsigned int alignment, bool zero);
 void CXAPOBase_ctor(void* object, const void* registrationProperties);
 
 BSOverdrive_XAPO* BSCXAPOCache<BSOverdrive_XAPO, 16>::QFreeObject()
@@ -1232,10 +1169,7 @@ BSOverdrive_XAPO* BSCXAPOCache<BSOverdrive_XAPO, 16>::QFreeObject()
     }
     if (!pfreebie)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        pfreebie = (BSOverdrive_XAPO*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x50, 0, false);
+        pfreebie = (BSOverdrive_XAPO*)operator new(0x50);
         if (!pfreebie)
             return pfreebie;
 
@@ -1290,10 +1224,6 @@ struct BSCXAPOCache
     BSCXAPOWrapper ObjectCacheA[16];
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
 void* BSStateVariableFilter_XAPO_ctor(void* p);
 
 BSCXAPOWrapper* BSCXAPOCache_BSStateVariableFilter_XAPO_16_QFreeObject(BSCXAPOCache* self)
@@ -1323,9 +1253,7 @@ BSCXAPOWrapper* BSCXAPOCache_BSStateVariableFilter_XAPO_16_QFreeObject(BSCXAPOCa
 
     if (p == 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x88, 0, 0);
+        void* mem = operator new(0x88);
         p = mem != 0 ? (BSCXAPOWrapper*)BSStateVariableFilter_XAPO_ctor(mem) : (BSCXAPOWrapper*)0;
     }
     return p;

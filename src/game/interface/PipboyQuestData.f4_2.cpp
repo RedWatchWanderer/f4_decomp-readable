@@ -3,7 +3,10 @@
 #include <new>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/QUEST_TYPE.h"
+#include "types/BGSInstancedQuestObjective.h"
+#include "types/BGSQuestObjective.h"
 
 // @f4 0x140c35e90  game/interface/PipboyQuestData.cpp:356
 class BSFixedString {
@@ -44,19 +47,8 @@ public:
   char elementsAndTracking[0x80-sizeof(PipboyValue)];
 };
 
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-
 static inline void *AllocateValue(unsigned __int64 size) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState((char *)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
-}
-static inline void FreeBlock(void *mem) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState((char *)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Instance_cbuffer.Deallocate(mem, false);
+  return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct BSString {
@@ -67,7 +59,7 @@ struct BSString {
   BSString(const char *text);
   ~BSString() {
     if (pString) {
-      FreeBlock(pString);
+      operator delete[](pString);
       pString = 0;
     }
   }
@@ -105,16 +97,6 @@ public:
     unsigned char ucPriority, ucQuestType;
     bool GetActive() const;
     bool IsCompleted() const { return (static_cast<unsigned char>(usFlags >> 1) & 1) != 0; }
-};
-class BGSQuestObjective {
-public:
-    void *strDisplayText;
-    TESQuest *pOwnerQuest;
-};
-class BGSInstancedQuestObjective {
-public:
-    BGSQuestObjective *pObjective;
-    unsigned uiInstanceID;
 };
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator *);
 extern void BSTArrayBase_ctor(BSTArrayBase *);

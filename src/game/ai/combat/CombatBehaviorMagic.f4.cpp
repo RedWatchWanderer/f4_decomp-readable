@@ -4,6 +4,7 @@
 #include "NiRefObject.h"
 #include "AITimer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSHandleRefObject.h"
@@ -520,7 +521,6 @@ public:
 class CombatProjectileAimController : public NiRefObject
 {
 public:
-    static void* operator new(unsigned __int64 auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void*) {}
 
     CombatProjectileAimController(CombatController* apController, BGSProjectile* apProjectile,
@@ -2318,14 +2318,6 @@ public:
     CombatController* pCombatController;
 };
 
-class CombatBehaviorStack
-{
-public:
-    char* pBuffer;  // src: PDB 1.10.155 (name)
-    unsigned uiBufferSize;  // name inferred from buffer growth
-    unsigned uiSize;  // name inferred from stack allocation
-};
-
 template <class T, class U>
 struct BSTTuple
 {
@@ -3227,10 +3219,6 @@ namespace ns_CombatBehaviorTreeMagic_Initialize {
 // CombatBehaviorTreeMagic, virtual function slot 0: builds the magic casting behavior tree.
 // src: RTTI (node, expression and behavior class names), strings in the executable (node names)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-
 class BSFixedString {
 public:
     BSFixedString(const char* text) throw();
@@ -3274,9 +3262,7 @@ public:
     virtual void Unk00();
 
     void* operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     BSFixedString name;
@@ -3479,11 +3465,6 @@ public:
 	const char* m_data;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 int FormatTextBuffer(char* a_buffer, size_t a_size, const char* a_format, ...);
 
 // src: RTTI (??_7?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6A_NM@Z
@@ -3547,9 +3528,7 @@ TreeNodeResult CombatBehaviorTree_AddRandomNode_CombatBehaviorContextMagic(const
 	condition.m_function = RandomBoolChance;
 	condition.m_argument = *arChance;
 
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	RandomConditionalNode* node = static_cast<RandomConditionalNode*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(RandomConditionalNode), 0, false));
+	RandomConditionalNode* node = static_cast<RandomConditionalNode*>(operator new(sizeof(RandomConditionalNode)));
 	if (node)
 	{
 		CombatBehaviorTreeNode_ctor(node);
@@ -3589,17 +3568,10 @@ struct CombatBehaviorTreeNodeObject1 : CombatBehaviorTreeNode {
     virtual void Run();
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* guard);
-
 CombatBehaviorTreeNode* CombatBehaviorTree_CreateObject_CombatBehaviorCastConcentrationSpell(const bool* arData1)
 {
     typedef CombatBehaviorTreeNodeObject1<CombatBehaviorCastConcentrationSpell, bool> Node;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false);
+    void* mem = operator new(0x30);
     return mem ? new (mem) Node(*arData1) : 0;
 }
 }   // namespace ns_CombatBehaviorTree_CreateObject_CombatBehaviorCastConcentrationSpell_bool
@@ -3756,8 +3728,6 @@ public:
     volatile long uiRefCount;
 };
 
-class CombatObject : public CombatRefBase {};
-class CombatSharedObject : public CombatRefBase {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
 class CombatObjectT {

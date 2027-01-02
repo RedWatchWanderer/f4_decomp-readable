@@ -31,6 +31,7 @@
 #include "types/BSMultiBoundNode.h"
 #include "shared/BSStreamHeader.h"
 #include "types/NiStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141cd84e0  bsmain/BSMultiBoundNode.cpp:139
 namespace ns_BSMultiBoundNode_CopyMembers {
@@ -78,24 +79,23 @@ public:
 void BSMultiBoundNode_CopyMembers(BSMultiBoundNode* self, uint64_t pDest, uint64_t arCloneData)
 {
     BSNiNode_CopyMembers();
-    const uint64_t value291 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<char*>(self) + 0x140);
-    const uint64_t callResult421 = reinterpret_cast<BSMultiBound*>(value291)->CreateClone(arCloneData);
-    const uint64_t value481 = *reinterpret_cast<const uint64_t*>(pDest + 0x140);
-    if (value481 != callResult421) {
+    const uint64_t multiBound =reinterpret_cast<const uint64_t&>(self->spMultiBound);
+    const uint64_t callResult421 = reinterpret_cast<BSMultiBound*>(multiBound)->CreateClone(arCloneData);
+    const uint64_t oldMultiBound =reinterpret_cast<const uint64_t&>(reinterpret_cast<BSMultiBoundNode*>(pDest)->spMultiBound);
+    if (oldMultiBound != callResult421) {
         if (callResult421 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult421)->value);
         }
-        *reinterpret_cast<uint64_t*>(pDest + 0x140) = callResult421;
-        if (value481 != 0) {
-            const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value481)->value));
+reinterpret_cast<uint64_t&>(reinterpret_cast<BSMultiBoundNode*>(pDest)->spMultiBound) = callResult421;
+        if (oldMultiBound != 0) {
+            const uint32_t atomicValue811 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldMultiBound)->value));
             if (atomicValue811 == 0) {
-                const uint64_t value871 = *reinterpret_cast<const uint64_t*>(value481);
-                reinterpret_cast<NiRefObject*>(value481)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(oldMultiBound)->DeleteThis();
             }
         }
     }
-    const uint32_t value931 = self->CullingMode;
-    *reinterpret_cast<uint32_t*>(pDest + 0x148) = value931;
+    const uint32_t cullingMode = self->CullingMode;
+    *reinterpret_cast<uint32_t*>(pDest + 0x148) = cullingMode;
 }
 }   // namespace ns_BSMultiBoundNode_CopyMembers
 
@@ -107,8 +107,7 @@ void BSMultiBoundNode_LoadBinary(uint64_t self, NiStream* arStream)
 {
     NiNode_LoadBinary();
     NiStream_ReadLinkID(arStream);
-    const uint32_t value3 = arStream->m_BSStreamHeader.uiVersion;
-    if (value3 < 0x4e) {
+    if (arStream->m_BSStreamHeader.uiVersion < 0x4e) {
         return;
     }
     arStream->m_pkIstr->Read(reinterpret_cast<void*>(self + 0x148), 4);
@@ -135,23 +134,22 @@ void BSMultiBoundNode_LinkObject(BSMultiBoundNode* self, uint64_t arStream)
 {
     NiNode_LinkObject();
     const uint64_t callResult241 = NiStream_GetObjectFromLinkID(arStream);
-    BSMultiBound* value291 = self->spMultiBound.m_pObject;
-    if (reinterpret_cast<uint64_t>(value291) == callResult241) {
+    BSMultiBound* oldMultiBound = self->spMultiBound.m_pObject;
+    if (reinterpret_cast<uint64_t>(oldMultiBound) == callResult241) {
         return;
     } else {
         if (callResult241 != 0) {
             _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult241)->value);
         }
         self->spMultiBound.m_pObject = reinterpret_cast<BSMultiBound*>(callResult241);
-        if (value291 == 0) {
+        if (oldMultiBound == 0) {
             return;
         } else {
-            const uint32_t atomicValue621 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value291)->value));
+            const uint32_t atomicValue621 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldMultiBound)->value));
             if (atomicValue621 != 0) {
                 return;
             } else {
-                const uint64_t value681 = *reinterpret_cast<const uint64_t*>(value291);
-                reinterpret_cast<NiRefObject*>(value291)->DeleteThis();
+                reinterpret_cast<NiRefObject*>(oldMultiBound)->DeleteThis();
                 return;
             }
         }
@@ -294,12 +292,6 @@ namespace ns_BSMultiBoundNode_CreateObject {
 // small-block pool, builds the NiNode base, installs the vtable and clears the multi-bound
 // fields.
 
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void* MemoryManager_Allocate(InstancePool* a_pool, unsigned long long a_size, unsigned int a_alignment, bool a_aligned);
-
 class BSMultiBound;
 class BSMultiBoundNode
 {
@@ -316,10 +308,7 @@ public:
 
 BSMultiBoundNode* BSMultiBoundNode_CreateObject()
 {
-    if (MemoryManager_Instance_uiinitFence.state != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    BSMultiBoundNode* node = static_cast<BSMultiBoundNode*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x150, 0x10, true));
+    BSMultiBoundNode* node = static_cast<BSMultiBoundNode*>(MemoryManager::Instance().Allocate(0x150, 0x10, true));
     if (node) {
         node->BSNiNode_ctor();
         // The empty destructor emits no vptr store under Clang. The loader
@@ -969,8 +958,6 @@ void NiStreamSaveEnum_BSCullingProcess_BSCPCullingType(NiStream* kStream, const 
 namespace ns_BSMultiBoundNode_scalar_deleting_dtor {
 extern "C" {
 extern const void* const BSMultiBoundNode_vftable[];
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
 }
 
 struct BSMultiBound
@@ -1027,8 +1014,6 @@ struct BSMultiBoundNode
 };
 
 void BSNiNode_dtor(BSMultiBoundNode* object);
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, void* object, bool flag);
 
 void* BSMultiBoundNode_scalar_deleting_dtor(BSMultiBoundNode* object, uint32_t flags)
 {
@@ -1054,9 +1039,7 @@ void* BSMultiBoundNode_scalar_deleting_dtor(BSMultiBoundNode* object, uint32_t f
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

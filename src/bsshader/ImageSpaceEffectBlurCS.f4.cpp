@@ -1,25 +1,17 @@
 // Functions of bsshader/ImageSpaceEffectBlurCS in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stddef.h>
 #include "shared/ImageSpaceEffectParam.h"
 #include "enums/BSGraphics.h"
 
 // @f4 0x1428d3240  bsshader/ImageSpaceEffectBlurCS.cpp:70
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
 
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
   char constantGroupState[0x90];
   ImageSpaceShaderParam();
-  static void *operator new(size_t n) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(n, 0, false);
-  }
 };
 void ImageSpaceShaderParam_ResizeConstantGroup(ImageSpaceShaderParam *, int, int);
 template <class T> struct EffectArray {

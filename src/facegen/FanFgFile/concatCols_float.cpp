@@ -1,12 +1,6 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <vector>
-
-// The game's global delete: frees through the engine's memory manager.
-inline void operator delete(void* memory)
-{
-    MemoryManager::Instance().Deallocate(memory, false);
-}
 
 void fr2Assert(const char* file, int line);
 

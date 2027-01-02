@@ -9,6 +9,7 @@
 #include <new>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "shared/BucketNode.h"
@@ -364,7 +365,7 @@ void BGSLocalizedString::LoadChunk(TESFile &arFile) {
       if (valid)
         info = entry->Value;
       if (!valid || !info) {
-        void *storage = MemoryManager::Instance().Allocate(0x38, 0, false);
+        void *storage = operator new(0x38);
         PersistentStringInfo *created;
         if (storage) {
           info =
@@ -487,15 +488,9 @@ void BGSLocalizedStrings_InitSDM()
 namespace ns_BGSLocalizedStrings_KillSDM {
 struct BSTScatterTableDefaultKVStorage {};
 template <class Entry> struct BSTScatterTableHeapAllocator {};
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
-extern void MemoryManager_Deallocate(MemoryManager* self, void* apMem, bool abAlignmentRequired) throw();
 
 static __forceinline void Free(void* p) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), p, false);
+    MemoryManager::Instance().Deallocate(p, false);
 }
 
 class BSFixedString {
@@ -739,9 +734,9 @@ BGSLocalizedStrings_ScrapStringBuffer* ErrorScrapString(BGSLocalizedStrings_Scra
 	unsigned int uierrorSize = length + 1;
 	unsigned __int64 string = BSFixedStringCS_QString(ErrorStringC);
 	MemoryManager_AutoScrapBuffer_ctor_uint64(apThis, uierrorSize, 8);
-	unsigned __int64 v1 = apThis->Buffer;
+	unsigned __int64 buffer = apThis->Buffer;
 	apThis->Offset = 0;
-	strcpy_s((char*)v1, uierrorSize, (const char*)string);
+	strcpy_s((char*)buffer, uierrorSize, (const char*)string);
 	return apThis;
 }
 }   // namespace ns_ErrorScrapString
@@ -781,9 +776,9 @@ void GetStringsFilePath(char* apBuffer, uint32_t auiBufSize, const char* apTESFi
     const char* pfilename = apTESFilename;
     if (pext)
     {
-        size_t length = pext - apTESFilename;
-        strncpy_s(localNameCopy, length + 1, apTESFilename, length);
-        localNameCopy[length] = 0;
+        size_t uinameLen = pext - apTESFilename;
+        strncpy_s(localNameCopy, uinameLen + 1, apTESFilename, uinameLen);
+        localNameCopy[uinameLen] = 0;
         pfilename = localNameCopy;
     }
     if (abPrependData)
@@ -908,11 +903,6 @@ bool BSTScatterTableKernel_GetAt_BGSLocalizedString_3(BSTScatterTableKernel* tab
 
 // @f4 0x1401b4910  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_uint_BSFixedStringCS {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-
 void BSFixedStringCS_dtor(BSFixedStringCS* value);
 
 struct BSTScatterTableEntry_unsigned_int_BSFixedStringCS {
@@ -949,10 +939,7 @@ void BSTScatterTableBase_KillTable_uint_BSFixedStringCS(HashMap_1401b4910* map, 
         }
         if (abFreeMemory) {
             BSTScatterTableEntry_unsigned_int_BSFixedStringCS* block = map->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(block, false);
+            ourFree(block);
             map->capacity = 0;
             map->entries = 0;
         }
@@ -968,8 +955,8 @@ void BSTScatterTableBase_KillTable_uint_BSFixedStringCS(HashMap_1401b4910* map, 
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_PersistentStringInfo {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct Container {
@@ -982,11 +969,7 @@ struct Container {
     Slot* pTable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 void BSFixedString_dtor(Slot* slot);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_BSFixedString_PersistentStringInfo(Container* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
@@ -994,18 +977,16 @@ void BSTScatterTableBase_KillTable_BSFixedString_PersistentStringInfo(Container*
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSFixedString_dtor(pentry);
             }
             ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+            ourFree(memory);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -1021,8 +1002,8 @@ void BSTScatterTableBase_KillTable_BSFixedString_PersistentStringInfo(Container*
 namespace ns_BSTScatterTableBase_KillTable_BSFixedString_StringFileInfo {
 struct Slot {
     void* field_00;
-    void* field_08;
-    void* field_10;
+    void* Value;
+    void* pNext;
 };
 
 struct Container {
@@ -1035,11 +1016,7 @@ struct Container {
     Slot* pTable;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 void BSFixedString_dtor(Slot* slot);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
 
 // Runs a callback over each occupied slot, optionally frees the storage, then syncs the counters.
 void BSTScatterTableBase_KillTable_BSFixedString_StringFileInfo(Container* container, void (*aFunctor)(Slot*, void**), bool abFreeMemory)
@@ -1047,18 +1024,16 @@ void BSTScatterTableBase_KillTable_BSFixedString_StringFileInfo(Container* conta
     Slot* pentry = container->pTable;
     if (pentry) {
         for (uint32_t uisize = container->uiSize; uisize-- != 0;) {
-            if (pentry->field_10) {
-                aFunctor(pentry, &pentry->field_08);
-                pentry->field_10 = 0;
+            if (pentry->pNext) {
+                aFunctor(pentry, &pentry->Value);
+                pentry->pNext = 0;
                 BSFixedString_dtor(pentry);
             }
             ++pentry;
         }
         if (abFreeMemory) {
             void* memory = container->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+            ourFree(memory);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -1077,12 +1052,7 @@ struct HouseRefEntry;
 struct PersistentStringInfo;
 
 void BSTScatterTableBase_dtor_uint_BSFixedStringCS(void*);
-void MemoryManager_Deallocate(uint64_t*, void*, int);
-void MemoryManager_UpdateInitState(uint64_t*, int*);
 void BSFixedString_dtor(RefSlot*);
-
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 struct HouseRefTable {
     uint32_t unk00;
@@ -1124,11 +1094,7 @@ void BSTScatterTableBase_KillTable_PersistentStringInfo_BSContainer(HouseRefTabl
                 {
                     BSFixedString_dtor((RefSlot*)&object->FilePath);
                     BSTScatterTableBase_dtor_uint_BSFixedStringCS(&object->unk08);
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                    {
-                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    }
-                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+                    operator delete(object);
                 }
                 pentry->pNext = 0;
                 BSFixedString_dtor((RefSlot*)&pentry->slot);
@@ -1138,11 +1104,7 @@ void BSTScatterTableBase_KillTable_PersistentStringInfo_BSContainer(HouseRefTabl
         if (abFreeMemory)
         {
             HouseRefEntry* released = self->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, released, 0);
+            ourFree(released);
             self->uiSize = 0;
             self->pTable = nullptr;
         }
@@ -1158,10 +1120,6 @@ void BSTScatterTableBase_KillTable_PersistentStringInfo_BSContainer(HouseRefTabl
 
 // @f4 0x1401b4c80  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_StringFileInfo_BSContainer {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 class BSFixedString
 {
 public:
@@ -1175,10 +1133,7 @@ void StringFileInfo_dtor(EntryData* a_data);
 
 inline void HeapFree(void* a_ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(a_ptr, false);
+    MemoryManager::Instance().Deallocate(a_ptr, false);
 }
 
 // A named slot; the slot is in use while pNext is set.
@@ -1193,8 +1148,8 @@ struct EntryTable
 {
     uint32_t unk00;
     uint32_t count;
-    uint32_t unk08;
-    uint32_t unk0C;
+    uint32_t uiFree;
+    uint32_t uiLastFree;
     uint64_t EntryPages_Root_pVoidPrev;
     uint64_t EntryPages_Root_pVoidNext;
     Entry* entries;
@@ -1225,8 +1180,8 @@ void BSTScatterTableBase_KillTable_StringFileInfo_BSContainer(EntryTable* a_this
     } else {
         a_this->count = 0;
     }
-    a_this->unk08 = a_this->count;
-    a_this->unk0C = a_this->count;
+    a_this->uiFree = a_this->count;
+    a_this->uiLastFree = a_this->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_StringFileInfo_BSContainer
 
@@ -1723,11 +1678,6 @@ struct PoolTable2;
 
 void BSTScatterTableKernel_NoOpFunctor_uint_BSFixedStringCS(void*, void*);
 void BSFixedStringCS_dtor(void*);
-void MemoryManager_Deallocate(uint64_t*, void*, int);
-void MemoryManager_UpdateInitState(uint64_t*, int*);
-
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 struct PoolTable2
 {
@@ -1769,11 +1719,7 @@ void BSTScatterTableBase_dtor_uint_BSFixedStringCS(void* tablePtr)
             } while (remaining != 0);
         }
         PoolEntry2* released = table->entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, released, 0);
+        ourFree(released);
         table->count = 0;
         table->unk08 = 0;
         table->entries = nullptr;
@@ -1811,17 +1757,10 @@ struct MemoryPool;
 
 void BSTScatterTableKernel_NoOpFunctor_PersistentStringInfo(TableEntry* entry, void** value);
 void BSFixedString_dtor(TableEntry* entry);
-void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
-void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);  // MemoryManager::Deallocate (src: CommonLibF4 id 1582181)
-
-extern MemoryPool MemoryManager_Instance_cbuffer;  // g_mainHeap (src: F4SE 0.6.23 GameAPI.cpp)
-extern int MemoryManager_Instance_uiinitFence;
 
 inline void FreeMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    ourFree(memory);
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
@@ -1879,17 +1818,10 @@ struct MemoryPool;
 
 void BSTScatterTableKernel_NoOpFunctor_StringFileInfo(TableEntry* entry, void** value);
 void BSFixedString_dtor(TableEntry* entry);
-void MemoryManager_UpdateInitState(MemoryPool* pool, int* initState);
-void MemoryManager_Deallocate(MemoryPool* pool, void* memory, int flags);  // MemoryManager::Deallocate (src: CommonLibF4 id 1582181)
-
-extern MemoryPool MemoryManager_Instance_cbuffer;  // g_mainHeap (src: F4SE 0.6.23 GameAPI.cpp)
-extern int MemoryManager_Instance_uiinitFence;
 
 inline void FreeMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    ourFree(memory);
 }
 
 // Releases every used entry, frees the entry block and leaves the table empty.
@@ -1955,11 +1887,6 @@ void PersistentStringInfo::PersistentStringInfo_dtor()
 
 // @f4 0x1401b65e0  shared/misc/BGSLocalizedString.cpp:1542
 namespace ns_StringFileInfo_dtor {
-extern uint8_t MemoryManager_Instance_cbuffer[];   // the block allocator
-extern int32_t MemoryManager_Instance_uiinitFence;     // its init state, 2 once ready
-
-void MemoryManager_UpdateInitState(void* allocator, int32_t* state);
-void MemoryManager_Deallocate(void* allocator, void* block, int flags);
 void BSFixedString_dtor(void* str); // releases a fixed string
 
 // src: reasoned (a shared resource: the reference count lives in the upper 20 bits of the flags)
@@ -1977,11 +1904,7 @@ public:
 // Frees a block back to the shared allocator.
 inline void FreeBlock(void* block)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
+    operator delete[](block);
 }
 
 // src: reasoned
@@ -2091,20 +2014,13 @@ Holder* BSTSmartPointer_operator_assign_BGSLocalizedString(Holder* holder, RefCo
 namespace ns_BSContainer_HashMapDeleter_operator_call_PersistentStringInfo {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSTScatterTableBase_dtor_uint_BSFixedStringCS(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 extern "C" uint32_t BSContainer_HashMapDeleter_operator_call_PersistentStringInfo(void* a, void* b, uint8_t* apItem)
 {
     if (apItem != nullptr) {
         BSFixedString_dtor(apItem + 0x30);
         BSTScatterTableBase_dtor_uint_BSFixedStringCS(apItem + 8);
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apItem, false);
+        operator delete(apItem);
     }
     return BSContainer::Continue;
 }
@@ -2112,22 +2028,14 @@ extern "C" uint32_t BSContainer_HashMapDeleter_operator_call_PersistentStringInf
 
 // @f4 0x1401b6800  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_BSFixedString_StringFileInfo_operator_call {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void StringFileInfo_dtor(void*, void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 int BSContainer_HashMapDeleter_BSFixedString_StringFileInfo_operator_call(void* apArg1, void* apArg2, void* apItem)
 {
     if (apItem != 0)
     {
         StringFileInfo_dtor(apItem, apArg2, apItem);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
+        operator delete(apItem);
     }
     return BSContainer::Continue;
 }
@@ -2135,10 +2043,6 @@ int BSContainer_HashMapDeleter_BSFixedString_StringFileInfo_operator_call(void* 
 
 // @f4 0x1401b6850
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSLocalizedString {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedStringCS_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSLocalizedString(void* apArg1, int apArg2)
@@ -2147,11 +2051,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSLocalizedString(void* apArg1,
     BSFixedStringCS_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2159,10 +2059,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSLocalizedString(void* apArg1,
 
 // @f4 0x1401b68c0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PersistentStringInfo {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_PersistentStringInfo(void* apArg1, int apArg2)
@@ -2171,11 +2067,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_PersistentStringInfo(void* apArg
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2183,10 +2075,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_PersistentStringInfo(void* apArg
 
 // @f4 0x1401b6920
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_StringFileInfo {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_StringFileInfo(void* apArg1, int apArg2)
@@ -2195,11 +2083,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_StringFileInfo(void* apArg1, int
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2207,16 +2091,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_StringFileInfo(void* apArg1, int
 
 // @f4 0x1401b6980
 namespace ns_PersistentStringInfo_scalar_deleting_dtor {
-// The object being destroyed.
-struct PersistentStringInfo
-{
-    unsigned char pad[0x30];
-    unsigned char FilePath[8];    // 0x30
-};
+struct PersistentStringInfo;
 
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 extern "C" void BSFixedString_dtor(void* string);
 extern "C" void BSTScatterTableBase_dtor_uint_BSFixedStringCS(void* field);
 
@@ -2228,9 +2104,7 @@ extern "C" void* PersistentStringInfo_scalar_deleting_dtor(PersistentStringInfo*
 
     if ((deleting & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2238,13 +2112,7 @@ extern "C" void* PersistentStringInfo_scalar_deleting_dtor(PersistentStringInfo*
 
 // @f4 0x1401b69f0
 namespace ns_StringFileInfo_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void StringFileInfo_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* StringFileInfo_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2252,9 +2120,7 @@ void* StringFileInfo_scalar_deleting_dtor(void* object, uint32_t flags)
     StringFileInfo_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -2265,26 +2131,6 @@ template BSTScatterTableEntry<unsigned int, BSFixedStringCS, BSTScatterTableDefa
 
 // @f4 0x1401b6aa0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_PersistentStringInfo {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<BSFixedString, `anonymous_namespace'::PersistentStringInfo*>: one slot of the hash table.
 struct BSFixedStringAnonymous_namespace_PersistentStringInfoEntry {
     void* key;
@@ -2301,32 +2147,12 @@ struct BSFixedStringAnonymous_namespace_PersistentStringInfoEntryAllocator {
 // Allocates the entry block for count entries.
 void* BSFixedStringAnonymous_namespace_PersistentStringInfoEntryAllocator::BSTScatterTableHeapAllocator_Allocate_PersistentStringInfo(uint32_t auiCount)
 {
-    return GetMemoryManager().Allocate(auiCount * sizeof(BSFixedStringAnonymous_namespace_PersistentStringInfoEntry), 0, false);
+    return ourMalloc(auiCount * sizeof(BSFixedStringAnonymous_namespace_PersistentStringInfoEntry));
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PersistentStringInfo
 
 // @f4 0x1401b6af0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_StringFileInfo {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<BSFixedString, `anonymous_namespace'::StringFileInfo*>: one slot of the hash table.
 struct BSFixedStringAnonymous_namespace_StringFileInfoEntry {
     void* key;
@@ -2343,7 +2169,7 @@ struct BSFixedStringAnonymous_namespace_StringFileInfoEntryAllocator {
 // Allocates the entry block for count entries.
 void* BSFixedStringAnonymous_namespace_StringFileInfoEntryAllocator::BSTScatterTableHeapAllocator_Allocate_StringFileInfo(uint32_t auiCount)
 {
-    return GetMemoryManager().Allocate(auiCount * sizeof(BSFixedStringAnonymous_namespace_StringFileInfoEntry), 0, false);
+    return ourMalloc(auiCount * sizeof(BSFixedStringAnonymous_namespace_StringFileInfoEntry));
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_StringFileInfo
 
@@ -2408,39 +2234,17 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BS
 
 // @f4 0x1401b6c70  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_PersistentStringInfo {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_PersistentStringInfo(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_PersistentStringInfo
 
 // @f4 0x1401b6cb0  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_StringFileInfo {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_StringFileInfo(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_StringFileInfo
 
@@ -2696,19 +2500,19 @@ struct SortedArray {
 uint32_t SortedArray::StringFileInfo_GetIndexForID(uint32_t auiID) {
     int iindex = -1;
     if (uiNumEntries) {
-        uint32_t low = 0;
+        uint32_t uilow = 0;
         uint32_t uihigh = uiNumEntries;
         do {
-            uint32_t uimid = (uihigh + low) >> 1;
+            uint32_t uimid = (uihigh + uilow) >> 1;
             uint32_t current = pEntryArray[uimid].uiID;
             if (auiID < current) {
                 uihigh = uimid;
             } else if (auiID > current) {
-                low = uimid + 1;
+                uilow = uimid + 1;
             } else {
                 iindex = uimid;
             }
-        } while (low < uihigh && iindex == -1);
+        } while (uilow < uihigh && iindex == -1);
     }
     return iindex;
 }
@@ -2741,9 +2545,9 @@ BSFixedStringAnonymous_namespace_PersistentStringInfoEntry* BSFixedStringAnonymo
 {
     BSFixedStringAnonymous_namespace_PersistentStringInfoEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -2779,9 +2583,9 @@ BSFixedStringAnonymous_namespace_StringFileInfoEntry* BSFixedStringAnonymous_nam
 {
     BSFixedStringAnonymous_namespace_StringFileInfoEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -2838,11 +2642,6 @@ template void BSTDefaultScatterTable<unsigned int, BSFixedStringCS>::TableBase::
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_PersistentStringInfo {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 extern bool BSTScatterTableKernel_SetAt_BSFixedString_PersistentStringInfo_BSTScatterTableHeapAllocator(unsigned char* table, void* entries, uint32_t hash, const void* item);
 
@@ -2862,10 +2661,7 @@ void BSTScatterTableBase_Rehash_PersistentStringInfo(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(ourMalloc(sizeof(Slot) * uinewsize));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -2885,10 +2681,7 @@ void BSTScatterTableBase_Rehash_PersistentStringInfo(unsigned char* table)
                 BSTScatterTableKernel_SetAt_BSFixedString_PersistentStringInfo_BSTScatterTableHeapAllocator(table, entries, hash, slot->item);
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_PersistentStringInfo
@@ -2899,11 +2692,6 @@ void BSTScatterTableBase_Rehash_PersistentStringInfo(unsigned char* table)
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_StringFileInfo {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 extern bool BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_BSTScatterTableHeapAllocator(unsigned char* table, void* entries, uint32_t hash, const void* item);
 
@@ -2923,10 +2711,7 @@ void BSTScatterTableBase_Rehash_StringFileInfo(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(ourMalloc(sizeof(Slot) * uinewsize));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -2946,10 +2731,7 @@ void BSTScatterTableBase_Rehash_StringFileInfo(unsigned char* table)
                 BSTScatterTableKernel_SetAt_BSFixedString_StringFileInfo_BSTScatterTableHeapAllocator(table, entries, hash, slot->item);
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_StringFileInfo
@@ -2972,45 +2754,27 @@ void atexit_atonexit(__int64);
 
 void PersistentStringInfo_ResolveID(__int64 self, unsigned int auiID, __int64 arString)
 {
-    __int64 v1002;
     unsigned int v1003;
-    unsigned int v1004;
     __int64 v1005;
     __int64 v1006;
-    __int64 v1020;
-    __int64 v1034;
-    __int64 v1035;
-    __int64 v1037;
-    __int64 v1038;
-    unsigned char bSFixedStringCS;
-    __int64 v1052;
-    __int64 v1053;
+    unsigned char found;
     unsigned char t2;
-    v1002 = arString;
     if (auiID == (unsigned int)0) {
         v1003 = (unsigned int)(*(int*)BSFixedStringCS_QEmptyString_local_static_guard);
         t2 = (unsigned char)((unsigned char)(v1003) & (unsigned char)1);
         if (t2 == (unsigned char)0) {
-            v1004 = v1003 | (unsigned int)1;
             v1005 = (__int64)"";
             v1006 = (__int64)BSFixedStringCS_QEmptyString_empty;
-            *(int*)BSFixedStringCS_QEmptyString_local_static_guard = (int)(v1004);
+            *(int*)BSFixedStringCS_QEmptyString_local_static_guard = (int)(v1003 | (unsigned int)1);
             BSFixedStringCS_ctor_char(v1006, v1005);
-            v1020 = (__int64)atexit_BSFixedStringCS_QEmptyString_empty;
-            atexit_atonexit(v1020);
+            atexit_atonexit((__int64)atexit_BSFixedStringCS_QEmptyString_empty);
         }
-        v1034 = (__int64)BSFixedStringCS_QEmptyString_empty;
-        v1035 = v1002;
-        BSFixedStringCS_operator_assign(v1035, v1034);
+        BSFixedStringCS_operator_assign(arString, (__int64)BSFixedStringCS_QEmptyString_empty);
         return;
     }
-    v1037 = (__int64)&auiID;
-    v1038 = self + (__int64)8;
-    bSFixedStringCS = BSTScatterTableBase_GetAtImpl_uint_BSFixedStringCS(v1038, (void*)(v1037));
-    if (bSFixedStringCS == (unsigned char)0) {
-        v1052 = (__int64)ErrorStringC;
-        v1053 = v1002;
-        BSFixedStringCS_operator_assign(v1053, v1052);
+    found = BSTScatterTableBase_GetAtImpl_uint_BSFixedStringCS(self + (__int64)8, (void*)(&auiID));
+    if (found == (unsigned char)0) {
+        BSFixedStringCS_operator_assign(arString, (__int64)ErrorStringC);
         return;
     }
     return;

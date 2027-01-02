@@ -80,9 +80,9 @@ extern "C" void (*bnet_impl_detail_ToValue_ctor_helper)(void* ptr);
 
 struct bnet_Ugc_CreationClubAuthorData_dtor_Struct
 {
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
+    uint64_t m_firstName_m_dynamicBuffer__Myfirst;
+    uint64_t m_firstName_m_dynamicBuffer__Mylast;
+    uint64_t m_firstName_m_dynamicBuffer__Myend;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -92,9 +92,9 @@ struct bnet_Ugc_CreationClubAuthorData_dtor_Struct
     uint64_t unk48;
     uint64_t unk50;
     uint64_t unk58;
-    uint64_t unk60;
-    uint64_t unk68;
-    uint64_t unk70;
+    uint64_t m_lastName_m_dynamicBuffer__Myfirst;
+    uint64_t m_lastName_m_dynamicBuffer__Mylast;
+    uint64_t m_lastName_m_dynamicBuffer__Myend;
     uint64_t unk78;
     uint64_t unk80;
     uint64_t unk88;
@@ -104,32 +104,32 @@ struct bnet_Ugc_CreationClubAuthorData_dtor_Struct
     uint64_t unkA8;
     uint64_t unkB0;
     uint64_t unkB8;
-    uint64_t unkC0;
-    uint64_t unkC8;
-    uint64_t unkD0;
+    uint64_t m_username_m_dynamicBuffer__Myfirst;
+    uint64_t m_username_m_dynamicBuffer__Mylast;
+    uint64_t m_username_m_dynamicBuffer__Myend;
 };
 
 extern "C" void bnet_Ugc_CreationClubAuthorData_dtor(bnet_Ugc_CreationClubAuthorData_dtor_Struct* self)
 {
-    void* ptr = reinterpret_cast<void*>(self->unkC0);
+    void* ptr = reinterpret_cast<void*>(self->m_username_m_dynamicBuffer__Myfirst);
     if (ptr != nullptr) {
         bnet_impl_detail_ToValue_ctor_helper(ptr);
-        self->unkC0 = 0;
-        self->unkC8 = 0;
-        self->unkD0 = 0;
+        self->m_username_m_dynamicBuffer__Myfirst = 0;
+        self->m_username_m_dynamicBuffer__Mylast = 0;
+        self->m_username_m_dynamicBuffer__Myend = 0;
     }
-    ptr = reinterpret_cast<void*>(self->unk60);
+    ptr = reinterpret_cast<void*>(self->m_lastName_m_dynamicBuffer__Myfirst);
     if (ptr != nullptr) {
         bnet_impl_detail_ToValue_ctor_helper(ptr);
-        self->unk60 = 0;
-        self->unk68 = 0;
-        self->unk70 = 0;
+        self->m_lastName_m_dynamicBuffer__Myfirst = 0;
+        self->m_lastName_m_dynamicBuffer__Mylast = 0;
+        self->m_lastName_m_dynamicBuffer__Myend = 0;
     }
-    ptr = reinterpret_cast<void*>(self->unk00);
+    ptr = reinterpret_cast<void*>(self->m_firstName_m_dynamicBuffer__Myfirst);
     if (ptr != nullptr) {
         bnet_impl_detail_ToValue_ctor_helper(ptr);
-        self->unk00 = 0;
-        self->unk08 = 0;
-        self->unk10 = 0;
+        self->m_firstName_m_dynamicBuffer__Myfirst = 0;
+        self->m_firstName_m_dynamicBuffer__Mylast = 0;
+        self->m_firstName_m_dynamicBuffer__Myend = 0;
     }
 }

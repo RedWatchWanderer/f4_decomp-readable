@@ -5,7 +5,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include "BSHandleRefObject.h"
@@ -75,13 +75,8 @@ int BGSLocAlias_lambda_95457f20_helper_func_cdecl(Closable221* apAlias)
 
 // @f4 0x14056a6c0  shared/tesforms/character/BGSLocAlias.cpp:45
 namespace ns_BGSLocAlias_ctor {
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern const void* const BGSBaseAlias_vftable[];
 extern const void* const BGSLocAlias_vftable[];
-
-void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
-void* MemoryManager_Allocate(uint64_t* manager, uint64_t size, uint32_t alignment, bool aligned);
 
 struct AliasData;
 AliasData* TESCondition_ctor(void* memory);
@@ -121,9 +116,7 @@ BGSLocAlias* BGSLocAlias_ctor(BGSLocAlias* alias)
     alias->unk48 = -1;
     alias->unk50 = -1;
     alias->uiClosestToAlias = -1;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 8, 0, false);
+    void* memory = operator new(8);
     alias->pConditions = memory ? TESCondition_ctor(memory) : 0;
     return alias;
 }
@@ -134,8 +127,6 @@ namespace ns_BGSLocAlias_ctor_TESQuest_uint {
 // External data declarations  // src: DECLS.txt
 extern const unsigned char BGSBaseAlias_vftable[]; // BGSBaseAlias::`vftable'  src: PDB 1.10.155
 extern const unsigned char BGSLocAlias_vftable[]; // BGSLocAlias::`vftable'   src: PDB 1.10.155
-extern unsigned int MemoryManager_Instance_uiinitFence;          // MemoryManager fence      src: PDB 1.10.155
-extern unsigned char MemoryManager_Instance_cbuffer[];       // MemoryManager instance   src: PDB 1.10.155
 
 // Forward declarations
 struct TESQuest;
@@ -143,8 +134,6 @@ struct TESQuest;
 
 // Callee declarations
 extern "C" BSFixedString* BSFixedString_ctor_char(BSFixedString* a_string, const char* a_init); // BSFixedString::BSFixedString  src: PDB 1.10.155
-extern "C" void MemoryManager_UpdateInitState(void* a_buffer, unsigned int* a_fence);                 // MemoryManager::UpdateInitState  src: PDB 1.10.155
-extern "C" void* MemoryManager_Allocate(void* a_mgr, size_t a_size, unsigned int a_align, bool a_alignReq); // MemoryManager::Allocate  src: PDB 1.10.155
 extern "C" TESCondition* TESCondition_ctor(TESCondition* a_cond);                         // TESCondition::TESCondition  src: PDB 1.10.155
 
 // BGSBaseAlias  // src: PDB 1.10.155
@@ -194,10 +183,7 @@ BGSLocAlias::BGSLocAlias(TESQuest* apQuest, uint32_t aiID)
     this->pForcedFromAliasFilter = nullptr;
     this->pExternalQuest = nullptr;
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 8, 0, false);
+    void* mem = operator new(8);
     if (mem != nullptr) {
         this->pConditions = TESCondition_ctor((TESCondition*)mem);
     } else {
@@ -208,20 +194,6 @@ BGSLocAlias::BGSLocAlias(TESQuest* apQuest, uint32_t aiID)
 
 // @f4 0x14056a870  shared/tesforms/character/BGSLocAlias.cpp:74
 namespace ns_BGSLocAlias_ctor_BSFixedString {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
-// The engine's heap, set up on first use.
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 struct BSFixedString;
 void BSFixedString_ctor_2(BSFixedString* string, const BSFixedString* source);
 
@@ -277,7 +249,7 @@ public:
 BGSLocAlias::BGSLocAlias(TESQuest* apQuest, uint32_t aiID, const BSFixedString& aName)
     : BGSBaseAlias(apQuest, aiID, aName), pForcedLoc(0), pForcedFromAliasFilter(0), pExternalQuest(0), unk48(-1), unk50(-1), uiClosestToAlias(-1)
 {
-    void* memory = MemoryManager_Allocate(GetMemoryManager(), 8, 0, false);
+    void* memory = operator new(8);
     pConditions = memory ? TESCondition_ctor(static_cast<AliasConditions*>(memory)) : 0;
 }
 }   // namespace ns_BGSLocAlias_ctor_BSFixedString
@@ -497,8 +469,7 @@ void BGSLocAlias::InitItem(void* apOwner)
     int tmp = this->m28;
     if (this->m28 != 0 && apOwner != 0)
     {
-        void* result2 = TESForm_GetFile(apOwner, -1);
-        TESForm_AddCompileIndex(&tmp, result2);
+        TESForm_AddCompileIndex(&tmp, TESForm_GetFile(apOwner, -1));
         void* result4 = TESForm_GetFormByNumericID(tmp);
         void* result5 = RTDynamicCast(result4, 0, TESForm_RTTI_Type_Descriptor, BGSLocation_RTTI_Type_Descriptor, 0);
         (*(void**)&this->m28) = result5;
@@ -506,8 +477,7 @@ void BGSLocAlias::InitItem(void* apOwner)
     tmp = this->m30;
     if (this->m30 != 0 && apOwner != 0)
     {
-        void* result6 = TESForm_GetFile(apOwner, -1);
-        TESForm_AddCompileIndex(&tmp, result6);
+        TESForm_AddCompileIndex(&tmp, TESForm_GetFile(apOwner, -1));
         void* result8 = TESForm_GetFormByNumericID(tmp);
         void* result9 = RTDynamicCast(result8, 0, TESForm_RTTI_Type_Descriptor, BGSKeyword_RTTI_Type_Descriptor, 0);
         (*(void**)&this->m30) = result9;
@@ -515,8 +485,7 @@ void BGSLocAlias::InitItem(void* apOwner)
     tmp = this->m38;
     if (this->m38 != 0 && apOwner != 0)
     {
-        void* result10 = TESForm_GetFile(apOwner, -1);
-        TESForm_AddCompileIndex(&tmp, result10);
+        TESForm_AddCompileIndex(&tmp, TESForm_GetFile(apOwner, -1));
         void* result12 = TESForm_GetFormByNumericID(tmp);
         void* result13 = RTDynamicCast(result12, 0, TESForm_RTTI_Type_Descriptor, TESQuest_RTTI_Type_Descriptor, 0);
         (*(void**)&this->m38) = result13;
@@ -826,13 +795,8 @@ void BGSBaseAliasPtrArray::BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_dtor()
 
 // @f4 0x14056b970
 namespace ns_BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct BSTArray_BGSBaseAlias_ptr {
@@ -851,9 +815,7 @@ void* BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -861,12 +823,6 @@ void* BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_
 
 // @f4 0x14056b9f0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSBaseAlias_BSTScatterTableDefaultKVStorage {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(unsigned char* cbuffer, unsigned* initFence);
-void MemoryManager_Deallocate(unsigned char* cbuffer, void* block, bool aligned);
-
 class BGSBaseAlias;
 
 struct BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int
@@ -882,20 +838,13 @@ BSTScatterTableEntry_BGSBaseAlias_ptr_unsigned_int* BSTScatterTableEntry_scalar_
     entry->pNext = nullptr;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, entry, false);
+        operator delete(entry);
     }
     return entry;
 }
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSBaseAlias_BSTScatterTableDefaultKVStorage
 
 // @f4 0x14056ba40
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, OwnedObject* object, int mode);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSBaseAlias_BSTArray(OwnedObject* object, uint32_t flags)
 {
@@ -903,9 +852,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSBaseAlias_BSTArray(OwnedObjec
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -917,9 +864,6 @@ namespace ns_BGSBaseAlias_scalar_deleting_dtor {
 
 extern "C" {
     extern char BGSBaseAlias_vftable[];
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-    void MemoryManager_UpdateInitState(char*, unsigned int*);
     void Deallocate(void*, bool);
     void BSFixedString_dtor(void*);
 }
@@ -933,9 +877,7 @@ void* BGSBaseAlias_scalar_deleting_dtor(BGSBaseAlias* p, unsigned int flags)
     BSFixedString_dtor(base + 8);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }
@@ -943,17 +885,9 @@ void* BGSBaseAlias_scalar_deleting_dtor(BGSBaseAlias* p, unsigned int flags)
 
 // @f4 0x14056bb00
 namespace ns_BGSLocAlias_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 inline void ReleaseMemory(void* allocation)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, false);
+    operator delete(allocation);
 }
 
 class BGSLocAlias;
@@ -1191,10 +1125,6 @@ void GenerateCRC(unsigned &, unsigned __int64, unsigned) throw();
 }
 extern void BSTArrayBase_dtor(BSTArrayBase *) throw();
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *) throw();
-extern void MemoryManager_UpdateInitState(char *, unsigned *) throw();
-extern void MemoryManager_Deallocate(void *, void *, bool) throw();
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 struct LinkedAliasArray {
   BSTArrayHeapAllocator a;
@@ -1206,11 +1136,6 @@ struct LinkedAliasArray {
     }
     BSTArrayBase_dtor(&b);
     BSTArrayHeapAllocator_dtor(&a);
-  }
-  static void operator delete(void *p) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, false);
   }
 };
 

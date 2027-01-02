@@ -24,16 +24,7 @@ struct TlsSlot {
     uint8_t* limit;
 };
 
-struct JobQueueEntry {
-    uint8_t unk00[0x10];
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    uint8_t unk28[0x20];
-    float unk48;
-    uint8_t unk4c[6];
-    uint8_t unk52;
-};
+struct JobQueueEntry;
 
 extern "C" int hkbCpuBehaviorJob_processGenerateBehaviorGraphJob(void* jobQueue, JobQueueEntry* nextJobOut)
 {
@@ -223,7 +214,8 @@ struct hkbModifierInfo {
   hkbModifier *m_modifier;
   int m_modifierType;
 };
-class hkbGenerator {
+// The original class is not known: the object is bigger than a hkbGenerator (0x88 bytes).
+class UnknownObject_0x90 {
 public:
   char m_pad[0x88];
   hkbNode *m_modifier;
@@ -296,7 +288,7 @@ public:
 void hkbCpuBehaviorJob::initNodeSetup(hkbGenerateNodesJobNodeSetup &nodeSetup, hkbGenerateNodesJob &job,
                                       hkbBehaviorGraph::GenerateWorkingData &data) {
   TIMER_INTERN("TtinitNodeSetup")
-  hkbGenerator *node = static_cast<hkbGenerator *>(static_cast<void *>(nodeSetup.m_node));
+  UnknownObject_0x90 *node = static_cast<UnknownObject_0x90 *>(static_cast<void *>(nodeSetup.m_node));
   nodeSetup.m_data = 0;
   nodeSetup.m_dataSizeBytes = 0;
   switch (nodeSetup.m_nodeType) {

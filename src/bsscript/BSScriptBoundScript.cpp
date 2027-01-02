@@ -13,6 +13,7 @@
 #include <intrin.h>
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BlockTree.h"
 #include "shared/FixedString.h"
 #include "shared/TreeBlock.h"
@@ -41,8 +42,8 @@ struct SimpleValue {
     uint16_t unk00;
     uint16_t unk02;
     uint32_t unk04;
-    void* unk08;
-    void* unk10;
+    void* data_0;
+    void* data_1;
 };
 
 extern "C" SimpleValue* BSScript_BoundScript_SimpleValue_ctor_TypeInfo(SimpleValue* self, uint32_t aeType)
@@ -50,14 +51,14 @@ extern "C" SimpleValue* BSScript_BoundScript_SimpleValue_ctor_TypeInfo(SimpleVal
     self->unk00 = static_cast<uint16_t>(aeType);
     self->unk02 = 1;
     if (aeType == 2) {
-        void** slot = &self->unk08;
+        void** slot = &self->data_0;
         if (slot != nullptr) {
             void* p = BSFixedString_QEmptyString();
             BSFixedString_ctor_2(slot, p);
         }
     } else {
-        self->unk10 = nullptr;
-        self->unk08 = nullptr;
+        self->data_1 = nullptr;
+        self->data_0 = nullptr;
     }
     return self;
 }
@@ -139,7 +140,7 @@ extern "C" {
 struct SimpleValue {
     uint16_t flags;
     uint8_t unk02[6];
-    void* volatile unk08;
+    void* volatile data_0;
     void FromObjectHandle(void* arg_rdx);
 };
 
@@ -150,7 +151,7 @@ void SimpleValue::FromObjectHandle(void* ahHandle) {
     BSScript_BoundScript_SimpleValue_DestructValue(rbx, rdi);
 
     rbx->flags = 1;
-    rbx->unk08 = rdi;
+    rbx->data_0 = rdi;
 }
 }   // namespace ns_BSScript_BoundScript_SimpleValue_FromObjectHandle
 
@@ -542,9 +543,6 @@ extern "C" long _InterlockedIncrement(long volatile *);
 extern "C" long _InterlockedDecrement(long volatile *);
 
 extern __declspec(thread) int etMemContextS;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(MemoryManager *, uint32_t *) throw();
 extern void *BSScript_BoundScript_scalar_deleting_dtor(void *, unsigned) throw();
 
 
@@ -637,7 +635,7 @@ void BoundScript::Create(BoundScriptPtr &arOutResult, const BSFixedString &asTyp
                          DiffType aeDiffType, const ScrapMap &arMap) throw() {
   MemoryContext scope(0x16);
   unsigned count = arMap.capacity - arMap.freeSlots;
-  void *mem = MemoryManager::Instance().Allocate(((unsigned __int64)count << 5) + 0x18, 0, false);
+  void *mem = ourMalloc(((unsigned __int64)count << 5) + 0x18);
   BoundScript *script = mem ? new (mem) BoundScript(asType, aeDiffType, count) : 0;
   BoundScript *old = arOutResult.pPtr;
   if (script != old) {
@@ -716,8 +714,8 @@ bool BoundScript::operator==(const BoundScript& arOther) const
         for (unsigned ui = 0; bretVal && ui < uicount; ++ui) {
             bool bfound = false;
             const PropertySetting& property = properties()[ui];
-            for (unsigned j = 0; !bfound && j < uicount; ++j) {
-                const PropertySetting& other = arOther.properties()[j];
+            for (unsigned uiother = 0; !bfound && uiother < uicount; ++uiother) {
+                const PropertySetting& other = arOther.properties()[uiother];
                 if (property.name.pData == other.name.pData) {
                     bfound = true;
                     bretVal = property.value == other.value;
@@ -827,8 +825,8 @@ struct Object3
     unsigned short m0;
     unsigned short m2;
     uint8_t pad4[0x4];
-    void* m8;
-    void* m10;
+    void* data_0;
+    void* data_1;
 };
 
 void BSFixedString_operator_assign(void*, void*, void*, void*);
@@ -848,11 +846,11 @@ unsigned char BoundScript::ReplaceProperty(unsigned int auiPropToReplaceIndex, v
         int value5 = rproperty->m22;
         rproperty->m22 = value4;
         aNewPropValue->m2 = value5;
-        void* value6 = (&aNewPropValue->m8)[0];
-        aNewPropValue->m8 = rproperty->m28;
+        void* value6 = (&aNewPropValue->data_0)[0];
+        aNewPropValue->data_0 = rproperty->m28;
         rproperty->m28 = value6;
-        void* value8 = aNewPropValue->m10;
-        aNewPropValue->m10 = (&rproperty->m30)[0];
+        void* value8 = aNewPropValue->data_1;
+        aNewPropValue->data_1 = (&rproperty->m30)[0];
         rproperty->m30 = value8;
     }
     BSScript_BoundScript_SimpleValue_DestructValue(aNewPropValue);
@@ -1612,26 +1610,7 @@ void BSTArray_ConstructItems_BoundScript(BSTArray* array, uint32_t aiStartIndex,
 
 // @f4 0x142700150  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_ed52ef63 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -2213,19 +2192,10 @@ void StructElement::BSScript_StructElement_dtor()
 // @f4 0x142700c80  bsscript/BSScriptBoundScript.h:220
 namespace ns_BSScript_BoundScript_operator_new {
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-
 // Allocates base + count 32-byte entries on the engine heap.
 void* BSScript_BoundScript_operator_new(size_t auiObjectSize, uint32_t auiPropCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiObjectSize + (static_cast<size_t>(auiPropCount) << 5), 0, false);
+    return ourMalloc(auiObjectSize + (static_cast<size_t>(auiPropCount) << 5));
 }
 }   // namespace ns_BSScript_BoundScript_operator_new
 
@@ -2372,27 +2342,6 @@ namespace ns_BSScript_BoundScript_SimpleValue_vector_deleting_dtor {
 // src: PC_PDB_2019 0x140042ca0
 // Shared/ExtraData/BGSObjectInstanceExtra.cpp: SimpleValue::`vector deleting destructor'
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-// The global memory manager and its initialization state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct ContainerItemExtra;
 
 namespace BSScript {
@@ -2423,13 +2372,13 @@ void* BSScript_BoundScript_SimpleValue_vector_deleting_dtor(SimpleValue* pObject
         while (--iCount >= 0)
             SimpleValue::Destroy(--pElement);
         if (uiFlags & 1)
-            MemoryManager::GetSingleton().Deallocate(puiBlock, false);
+            MemoryManager::Instance().Deallocate(puiBlock, false);
         return puiBlock;
     }
 
     SimpleValue::Destroy(pObject);
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(pObject, false);
+        MemoryManager::Instance().Deallocate(pObject, false);
     return pObject;
 }
 }
@@ -2458,17 +2407,10 @@ struct CountHeader {
 
 void BSScript_BoundScript_SimpleValue_DestructValue(StringSlot* slot);
 void BSFixedString_dtor(Scratch*);
-void MemoryManager_Deallocate(void*,void*,bool);
-void MemoryManager_UpdateInitState(void*,int*);
-
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 static inline void releaseBlock(void* block)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState((void*)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate((void*)(&MemoryManager_Instance_cbuffer), block, 0);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 void* BSScript_StructElement_vector_deleting_dtor(StructElement* data, int flags)
@@ -2496,10 +2438,6 @@ void* BSScript_StructElement_vector_deleting_dtor(StructElement* data, int flags
 }   // namespace ns_BSScript_StructElement_vector_deleting_dtor
 
 // @f4 0x1427010b0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScrapSet_Entry_scalar_deleting_dtor_BSFixedString(void* apArg1, int apArg2)
@@ -2507,21 +2445,13 @@ void* BSTScrapSet_Entry_scalar_deleting_dtor_BSFixedString(void* apArg1, int apA
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 
 // @f4 0x142701110
 namespace ns_BSScript_BoundScript_PropertySetting_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_BoundScript_SimpleValue_DestructValue(void*, int);
 void BSFixedString_dtor(void*);
 
@@ -2531,11 +2461,7 @@ void* BSScript_BoundScript_PropertySetting_scalar_deleting_dtor(void* apArg1, in
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2543,10 +2469,6 @@ void* BSScript_BoundScript_PropertySetting_scalar_deleting_dtor(void* apArg1, in
 
 // @f4 0x142701180
 namespace ns_BSScript_StructElement_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_BoundScript_SimpleValue_DestructValue(void*, int);
 void BSFixedString_dtor(void*);
 
@@ -2556,11 +2478,7 @@ void* BSScript_StructElement_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2805,11 +2723,10 @@ uint64_t BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(uint64_t, uin
 
 void BSTHashMapBase_GetAt_BoundScript(uint64_t self, ConstIterator* aWhere, uint64_t aKey, uint64_t aValue)
 {
-    layout::BSTScatterTableEntry_BSFixedString_SimpleValue* value1 = aWhere->pCurr;
-    if (value1 == 0) {
+    if (aWhere->pCurr == 0) {
         return;
     }
-    BSFixedString_operator_assign(aKey, reinterpret_cast<uint64_t>(value1));
+    BSFixedString_operator_assign(aKey, reinterpret_cast<uint64_t>(aWhere->pCurr));
     layout::BSTScatterTableEntry_BSFixedString_SimpleValue* value3 = aWhere->pCurr;
     if ((reinterpret_cast<uint64_t>(&value3->Value)) == aValue) {
         return;
@@ -2832,11 +2749,10 @@ uint64_t BSScript_BoundScript_SimpleValue_ctor_BSScriptBoundScript(uint64_t, uin
 
 void BSTScatterTableBase_GetAtImpl_SimpleValue(uint64_t self, ConstIterator* aWhere, uint64_t aKey, uint64_t aValue)
 {
-    layout::BSTScatterTableEntry_BSFixedString_SimpleValue* value1 = aWhere->pCurr;
-    if (value1 == 0) {
+    if (aWhere->pCurr == 0) {
         return;
     }
-    BSFixedString_operator_assign(aKey, reinterpret_cast<uint64_t>(value1));
+    BSFixedString_operator_assign(aKey, reinterpret_cast<uint64_t>(aWhere->pCurr));
     layout::BSTScatterTableEntry_BSFixedString_SimpleValue* value3 = aWhere->pCurr;
     if ((reinterpret_cast<uint64_t>(&value3->Value)) == aValue) {
         return;

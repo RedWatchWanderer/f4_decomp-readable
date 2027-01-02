@@ -23,6 +23,7 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "BSFixedString.h"
 #include "types/MenuControls.h"
+#include "NewOverloads.h"
 
 // @f4 0x1412a7b90  game/interface/MenuControls.cpp:87
 namespace ns_MenuControls_dtor {
@@ -341,22 +342,6 @@ namespace ns_MenuControls_RegisterHandlers {
 // src: PC_PDB_2019 0x1412a80f0
 
 extern __declspec(thread) uint32_t etMemContextS;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned* initFence);
-};
 
 struct MemoryContextScope {
     explicit MemoryContextScope(uint32_t context) : old(etMemContextS) { etMemContextS = context; }
@@ -380,7 +365,6 @@ class BSInputEventUser {
 public:
     BSInputEventUser() : inputEventHandlingEnabled(true) {}
     virtual ~BSInputEventUser();
-    void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
     void operator delete(void*) {}
 
     bool inputEventHandlingEnabled;
@@ -865,10 +849,10 @@ namespace Scaleform {
     struct Key {
         enum Code {
             Left = 37,
-            Up = 38,
-            Right = 39,
-            Down = 40,
-            Escape = 229
+            Up,
+            Right,
+            Down,
+            KeyCount = 229
         };
     };
     namespace GFx {
@@ -919,7 +903,7 @@ void GFxConvertHandler::HandleDirectionalEvent(DIRECTION_VAL aeDir, bool abPress
 {
     AllocatorContext context(66);
 
-    Scaleform::Key::Code code = Scaleform::Key::Escape;
+    Scaleform::Key::Code code = Scaleform::Key::KeyCount;
     Scaleform::GFx::Event::EventType type = abPressed ? Scaleform::GFx::Event::KeyDown : Scaleform::GFx::Event::KeyUp;
     switch (aeDir) {
     case DV_UP:

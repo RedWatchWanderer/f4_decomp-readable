@@ -3,6 +3,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "havok_base.h"
 #include <intrin.h>
 #include "shared/EntryManager.h"
@@ -15,10 +16,6 @@
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
 
 // @f4 0x140d0b160  game/misc/AppMemory.cpp:54
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
 
 struct Part;
 struct Holder;
@@ -31,17 +28,13 @@ void NiMemManager_SDMInit();
 
 static inline Part* CreatePart()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 8, 0, false);
+    void* memory = operator new(8);
     return memory ? BSNiAllocator_ctor(memory) : 0;
 }
 
 void MemoryManager_RegisterMemoryManager()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+    void* memory = operator new(0x10);
     NiStaticDataManager_ms_pkInitOptions = memory ? NiInitOptions_ctor(memory, CreatePart()) : 0;
     NiMemManager_SDMInit();
 }

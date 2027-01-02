@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include <xutility>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <vector>
 #include "BSSpinLock.h"
 #include <stdexcept>
@@ -33,6 +34,9 @@
 #include "enums/BSVisit.h"
 #include "enums/NVFlex_DebrisType.h"
 #include "BSTArray.inl"
+#include <fstream>
+#include <ios>
+#include <memory>
 
 // @f4 0x14025dfc0  shared/nvflex/Debris.cpp:29
 int NVFlex_StringToDebrisType(const char* material)
@@ -90,9 +94,6 @@ int NVFlex_StringToDebrisType(const char* material)
 
 // @f4 0x14025e450  shared/nvflex/Debris.cpp:511
 namespace ns_NVFlex_ShutdownDebris {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
 void BSTArrayBase_dtor(BSTArrayBase *);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *);
 struct FlexExtAsset;
@@ -100,9 +101,7 @@ extern "C" void flexExtDestroyAsset(FlexExtAsset *);
 
 namespace NVFlex {
 inline void Free(void *block) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Instance_cbuffer.Deallocate(block, false);
+  MemoryManager::Instance().Deallocate(block, false);
 }
 
 template <class T> struct DebrisArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -410,11 +409,7 @@ void NVFlex_UnloadDebris(DebrisTemplate* t)
             MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value2, 0);
             value3 = value2;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, t, 0);
+        operator delete(t);
     }
 }
 }   // namespace ns_NVFlex_UnloadDebris
@@ -686,41 +681,32 @@ int NVFlex_CollectMeshes_operator_call(NVFlex::CollectMeshes* visitor, Traversal
 int BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes(TraversalNode* apAVObject, NVFlex::CollectMeshes* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = NVFlex_CollectMeshes_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = NVFlex_CollectMeshes_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_NVFlex_CollectMeshes
 
 // @f4 0x1402605f0  VC/xmemory0:22
 namespace ns_std_Allocate_char_Debris {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 template <class Element>
 Element* AllocateElements(size_t count)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return static_cast<Element*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * sizeof(Element), 0, false));
+    return static_cast<Element*>(operator new(count * sizeof(Element)));
 }
 
 template <class Element>
@@ -744,10 +730,10 @@ char* std_Allocate_char_Debris(size_t _Count)
 // @f4 0x140260650  VC/fstream:37
 bool std_Fgetc_char(uint8_t* out, FILE* stream)
 {
-    int c = fgetc(stream);
-    if (c == -1)
+    int _Meta = fgetc(stream);
+    if (_Meta == -1)
         return false;
-    *out = (uint8_t)c;
+    *out = (uint8_t)_Meta;
     return true;
 }
 
@@ -955,26 +941,7 @@ uint64_t std_basic_filebuf_char_std_char_traits_char_ctor(uint64_t self, uint64_
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_ctor
 
 // @f4 0x140260b90  VC/xstring:791
-namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_Debris {
-struct std_basic_string_char {
-    union { char buf[16]; char* ptr; };
-    uint64_t _Mysize;
-    uint64_t _Myres;
-};
-
-void std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(void* self, const char* s, uint64_t n);
-
-std_basic_string_char* std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_Debris(std_basic_string_char* self, const char* _Ptr)
-{
-    self->_Myres = 15;
-    self->_Mysize = 0;
-    self->buf[0] = 0;
-    uint64_t n;
-    if (!*_Ptr) n = 0; else n = strlen(_Ptr);
-    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(self, _Ptr, n);
-    return self;
-}
-}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_Debris
+template std::basic_string<char,std::char_traits<char>,std::allocator<char> >::basic_string(const char *);
 
 // @f4 0x140260bf0  VC/xstring:805
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_ctor_uint64_Debris {
@@ -1549,13 +1516,8 @@ void std_basic_ofstream_char_std_char_traits_char_vector_deleting_dtor(void* p)
 
 // @f4 0x1402613b0
 namespace ns_BSTArray_scalar_deleting_dtor_NVFlex {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct BSTArray_NVFlex_DebrisTemplate_ptr {
@@ -1574,9 +1536,7 @@ void* BSTArray_scalar_deleting_dtor_NVFlex(BSTArray_NVFlex_DebrisTemplate_ptr* o
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1588,16 +1548,12 @@ namespace ns_std_basic_filebuf_char_std_char_traits_char_scalar_deleting_dtor {
 // std::basic_filebuf<char,std::char_traits<char> >::`scalar deleting destructor'
 
 extern "C" {
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern void* const PTR_142c17608;  // __imp_?eback@?$basic_streambuf@...@std@@IEBAPEADXZ
 extern void* const PTR_142c17628;  // __imp_?setg@?$basic_streambuf@...@std@@IEAAXPEAD00@Z
 extern void* const PTR_142c175e8;  // __imp_??1?$basic_streambuf@...@std@@UEAA@XZ
 }
 
 void std_basic_filebuf_char_std_char_traits_char_close(void* self);                      // std::basic_filebuf<...>::close
-void MemoryManager_UpdateInitState(char* mgr, unsigned int* state);  // MemoryManager::UpdateInitState
-void MemoryManager_Deallocate(char* mgr, void* p, bool align);  // MemoryManager::Deallocate
 
 extern "C" char std_basic_filebuf_char_std_char_traits_char_vftable[];  // ??_7?$basic_filebuf@DU?$char_traits@D@std@@@std@@6B@
 
@@ -1612,12 +1568,6 @@ struct std_basic_filebuf_char
     char pad3[7];      // 0x89..0x8f
     void* _Myfile;     // 0x90
     ~std_basic_filebuf_char() {}
-    void operator delete(void* p)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, false);
-    }
 };
 
 void* std_basic_filebuf_char_std_char_traits_char_scalar_deleting_dtor(void* p, unsigned int flags)
@@ -1673,13 +1623,7 @@ void* __stdcall std_basic_ofstream_char_std_char_traits_char_scalar_deleting_dto
 
 // @f4 0x140261560
 namespace ns_std_Generic_error_category_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_error_category_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_Generic_error_category_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1688,12 +1632,7 @@ void* std_Generic_error_category_scalar_deleting_dtor(PolymorphicObject* object,
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -1702,30 +1641,19 @@ void* std_Generic_error_category_scalar_deleting_dtor(PolymorphicObject* object,
 
 // @f4 0x1402615b0
 namespace ns_std_Iostream_error_category_scalar_deleting_dtor {
-struct MemoryManager;
-
 struct _Iostream_error_category
 {
     const void* const* vtable;
 };
 
 extern const void* const std_error_category_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 _Iostream_error_category* std_Iostream_error_category_scalar_deleting_dtor(_Iostream_error_category* category, uint32_t deletionFlags)
 {
     category->vtable = std_error_category_vftable;
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, category, false);
+        operator delete(category);
     }
     return category;
 }
@@ -1733,13 +1661,7 @@ _Iostream_error_category* std_Iostream_error_category_scalar_deleting_dtor(_Iost
 
 // @f4 0x140261600
 namespace ns_std_error_category_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char std_error_category_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* std_error_category_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1748,12 +1670,7 @@ void* std_error_category_scalar_deleting_dtor(PolymorphicObject* object, uint32_
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -1849,10 +1766,10 @@ template unsigned int BSTArray<NiPoint3, BSTArrayHeapAllocator>::AddUninitialize
 // src: tests corresponding flags in two groups whose starting bits are 44 and 54.
 int BSGeometry_CalculateVertexAttributeStreamExt(uint64_t auiVertexDesc, unsigned int aiAttrib)
 {
-    uint64_t mask = (uint64_t(1) << (44 + aiAttrib)) |
+    uint64_t uimask = (uint64_t(1) << (44 + aiAttrib)) |
                     (uint64_t(1) << (54 + aiAttrib));
-    uint64_t uimaskeddesc = auiVertexDesc & mask;
-    return uimaskeddesc == mask || uimaskeddesc == 0;
+    uint64_t uimaskeddesc = auiVertexDesc & uimask;
+    return uimaskeddesc == uimask || uimaskeddesc == 0;
 }
 
 // @f4 0x140261a80  bscore/BSTArray.inl:1188
@@ -1999,20 +1916,35 @@ __m128 DirectX_XMLoadFloat4(const float* pSource)
 }
 
 // @f4 0x140261d40  WindowsKits/8.0/include/um/directxpackedvector.inl:703
+namespace DirectX
+{
+namespace PackedVector
+{
+struct XMHALF4
+{
+    unsigned short x; // +0x0
+    unsigned short y; // +0x2
+    unsigned short z; // +0x4
+    unsigned short w; // +0x6
+};
+}
+}
+
 float DirectX_PackedVector_XMConvertHalfToFloat(uint32_t);
 
 __m128 DirectX_PackedVector_XMLoadHalf4(uint64_t pSource)
 {
+    DirectX::PackedVector::XMHALF4* pXMHALF4 = reinterpret_cast<DirectX::PackedVector::XMHALF4*>(pSource);
     __m128 vectorValue1;
-    const uint16_t value91 = *reinterpret_cast<const uint16_t*>(pSource);
+    const uint16_t value91 = pXMHALF4->x;
     const float callResult121 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value91));
-    const uint16_t value171 = *reinterpret_cast<const uint16_t*>(pSource + 0x2);
+    const uint16_t value171 = pXMHALF4->y;
     *reinterpret_cast<float*>(reinterpret_cast<uintptr_t>(&vectorValue1)) = callResult121;
     const float callResult271 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value171));
-    const uint16_t value321 = *reinterpret_cast<const uint16_t*>(pSource + 0x4);
+    const uint16_t value321 = pXMHALF4->z;
     *reinterpret_cast<float*>(reinterpret_cast<uintptr_t>(&vectorValue1) + 4) = callResult271;
     const float callResult421 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value321));
-    const uint16_t value471 = *reinterpret_cast<const uint16_t*>(pSource + 0x6);
+    const uint16_t value471 = pXMHALF4->w;
     *reinterpret_cast<float*>(reinterpret_cast<uintptr_t>(&vectorValue1) + 8) = callResult421;
     const float callResult571 = DirectX_PackedVector_XMConvertHalfToFloat(static_cast<uint32_t>(value471));
     *reinterpret_cast<float*>(reinterpret_cast<uintptr_t>(&vectorValue1) + 12) = callResult571;
@@ -2021,45 +1953,7 @@ __m128 DirectX_PackedVector_XMLoadHalf4(uint64_t pSource)
 }
 
 // @f4 0x140261db0  VC/xstring:2174
-namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Chassign {
-namespace std
-{
-    struct char_traits_char;
-    template<class _Ty>
-    struct allocator;
-}
-
-namespace std
-{
-    template<class _Elem, class _Traits, class _Alloc>
-    class basic_string
-    {
-    public:
-        void _Chassign(unsigned __int64 _Off, unsigned __int64 _Count, char _Ch);
-    };
-}
-
-extern "C" void* memset(void*, int, size_t);
-
-// src: PC_PDB_2019 0x140261db0
-void std::basic_string<char, std::char_traits_char, std::allocator<char> >::_Chassign(unsigned __int64 _Off, unsigned __int64 _Count, char _Ch)
-{
-    unsigned __int64 off = _Off;
-    if (_Count == 1)
-    {
-        char* data = reinterpret_cast<char*>(this);
-        if (*reinterpret_cast<unsigned __int64*>(reinterpret_cast<uint8_t*>(this) + 0x18) >= 0x10)
-            data = *reinterpret_cast<char**>(this);
-        data[off] = _Ch;
-        return;
-    }
-
-    char* data = reinterpret_cast<char*>(this);
-    if (*reinterpret_cast<unsigned __int64*>(reinterpret_cast<uint8_t*>(this) + 0x18) >= 0x10)
-        data = *reinterpret_cast<char**>(this);
-    memset(data + off, static_cast<int>(static_cast<signed char>(_Ch)), _Count);
-}
-}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Chassign
+template void std::basic_string<char,std::char_traits<char>,std::allocator<char> >::_Chassign(unsigned __int64, unsigned __int64, char);
 
 // @f4 0x1402621d0  VC/xstring:2223
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_Grow {
@@ -2187,10 +2081,9 @@ void std_basic_filebuf_char_std_char_traits_char_Lock(FileHolder* holder)
 // @f4 0x1402623a0  VC/xstring:521
 uint64_t std_String_val_std_Simple_types_char_Myptr(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    if (!(value1 < 16)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-        return value2;
+    const uint64_t myres = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    if (!(myres < 16)) {
+        return *reinterpret_cast<const uint64_t*>(self);
     }
     return self;
 }
@@ -2286,20 +2179,7 @@ void std_basic_filebuf_char::std_basic_filebuf_char_std_char_traits_char_Set_bac
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_Set_back
 
 // @f4 0x140262450  VC/fstream:361
-namespace ns_std_basic_filebuf_char_std_char_traits_char_Unlock {
-struct std_basic_filebuf_char
-{
-    uint8_t unknown000[0x90];
-    FILE* _Myfile;
-};
-
-void std_basic_filebuf_char_std_char_traits_char_Unlock(std_basic_filebuf_char* object)
-{
-    FILE* file = object->_Myfile;
-    if (file != nullptr)
-        _unlock_file(file);
-}
-}   // namespace ns_std_basic_filebuf_char_std_char_traits_char_Unlock
+template void std::basic_filebuf<char,std::char_traits<char> >::_Unlock(void);
 
 // @f4 0x140262470  VC/xstring:2270
 // src: the executable passes "string too long" to the Visual C++ runtime.
@@ -2316,85 +2196,10 @@ void ReportInvalidStringPosition()
 }
 
 // @f4 0x1402624b0  VC/xmemory0:875
-namespace ns_std_Wrap_alloc_std_allocator_char_allocate_Debris {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
-namespace std
-{
-    __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
-
-    template <class T>
-    struct allocator
-    {
-    };
-
-    template <class Allocator>
-    struct _Wrap_alloc;
-
-    template <>
-    struct _Wrap_alloc<allocator<char> > : allocator<char>
-    {
-        char* allocate(size_t _Count);
-    };
-}
-
-// src: PC_PDB_2019 0x1402624b0
-char* std::_Wrap_alloc<std::allocator<char> >::allocate(size_t _Count)
-{
-    char* result = 0;
-    if (_Count != 0)
-    {
-        if (_Count <= (size_t)-1)
-        {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            result = (char*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, _Count, 0, false);
-        }
-        if (!result)
-            std::_Xbad_alloc();
-    }
-    return result;
-}
-}   // namespace ns_std_Wrap_alloc_std_allocator_char_allocate_Debris
+template char *std::_Wrap_alloc<std::allocator<char> >::allocate(unsigned __int64);
 
 // @f4 0x140262510  VC/xmemory0:590
-namespace ns_std_allocator_char_allocate_Debris {
-extern "C" void* MemoryManager_Allocate(void* manager, unsigned __int64 size, unsigned int flags, bool clear);
-extern "C" void MemoryManager_UpdateInitState(char* buffer, unsigned int* fence);
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-namespace std {
-    __declspec(noreturn) void __declspec(dllimport) _Xbad_alloc(void);
-
-    template <class T>
-    class allocator {
-    public:
-        T* allocate(unsigned __int64 count);
-    };
-}
-
-// src: PC_PDB_2019 0x140262510
-char* std::allocator<char>::allocate(unsigned __int64 _Count)
-{
-    char* block = 0;
-    if (_Count != 0) {
-        if (_Count <= (unsigned __int64)-1) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            block = static_cast<char*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, _Count, 0, false));
-        }
-        if (block == 0)
-            std::_Xbad_alloc();
-    }
-    return block;
-}
-}   // namespace ns_std_allocator_char_allocate_Debris
+template char *std::allocator<char>::allocate(unsigned __int64);
 
 // @f4 0x140262570  VC/xstring:1066
 namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_append_Debris {
@@ -2428,20 +2233,20 @@ String& String::Append(size_t _Count, char _Ch)
     if ((size_t)-1 - length <= _Count)
         std::_Xlength_error("string too long");
     if (0 < _Count) {
-        size_t newLength = length + _Count;
-        if ((size_t)-2 < newLength)
+        size_t _Num = length + _Count;
+        if ((size_t)-2 < _Num)
             std::_Xlength_error("string too long");
-        if (reserved < newLength)
-            std_basic_string_char_std_char_traits_char_std_allocator_char_Copy(newLength, length);
-        else if (newLength == 0)
+        if (reserved < _Num)
+            std_basic_string_char_std_char_traits_char_std_allocator_char_Copy(_Num, length);
+        else if (_Num == 0)
             SetEnd(0);
-        if (0 < newLength) {
+        if (0 < _Num) {
             size_t end = length;
             if (_Count == 1)
                 Data()[end] = _Ch;
             else
                 memset(Data() + end, _Ch, _Count);
-            SetEnd(newLength);
+            SetEnd(_Num);
         }
     }
     return *this;
@@ -2449,94 +2254,7 @@ String& String::Append(size_t _Count, char _Ch)
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_append_Debris
 
 // @f4 0x140262900  VC/xstring:1148
-namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2 {
-struct std_basic_string_char
-{
-    union
-    {
-        char buffer[16];
-        char* allocation;
-    };
-    size_t _Mysize;
-    size_t _Myres;
-
-    char* Data()
-    {
-        return sizeof(buffer) <= _Myres ? std::addressof(*allocation) : buffer;
-    }
-
-    void EndAt(size_t count)
-    {
-        _Mysize = count;
-        char* destination;
-        if (_Myres >= sizeof(buffer))
-        {
-            destination = allocation;
-        }
-        else
-        {
-            destination = buffer;
-        }
-        destination[count] = char();
-    }
-
-    void Fill(size_t offset, size_t count, char value)
-    {
-        if (count == 1)
-        {
-            std::char_traits<char>::assign(*(Data() + offset), value);
-        }
-        else
-        {
-            char* destination;
-            if (_Myres >= sizeof(buffer))
-            {
-                destination = allocation;
-            }
-            else
-            {
-                destination = buffer;
-            }
-            std::char_traits<char>::assign(destination + offset, count, value);
-        }
-    }
-
-    bool Grow(size_t count);
-};
-
-void std_basic_string_char_std_char_traits_char_std_allocator_char_Copy(std_basic_string_char* string, size_t requestedCapacity, size_t oldLength);
-
-__forceinline bool std_basic_string_char::Grow(size_t count)
-{
-    if (count > SIZE_MAX - 1)
-    {
-        std::_Xlength_error("string too long");
-    }
-    if (_Myres < count)
-    {
-        std_basic_string_char_std_char_traits_char_std_allocator_char_Copy(this, count, _Mysize);
-    }
-    else if (count == 0)
-    {
-        std::char_traits<char>::assign(Data()[_Mysize = count], char());
-    }
-    return 0 < count;
-}
-
-std_basic_string_char* std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2(std_basic_string_char* string, size_t _Count, char _Ch)
-{
-    if (_Count == SIZE_MAX)
-    {
-        std::_Xlength_error("string too long");
-    }
-    if (string->Grow(_Count))
-    {
-        string->Fill(0, _Count, _Ch);
-        string->EndAt(_Count);
-    }
-    return string;
-}
-}   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris_2
+template std::basic_string<char,std::char_traits<char>,std::allocator<char> > &std::basic_string<char,std::char_traits<char>,std::allocator<char> >::assign(unsigned __int64, char);
 
 // @f4 0x140262a00  VC/iosfwd:558
 // src: fills count characters with one value and returns the destination.
@@ -2567,14 +2285,14 @@ public:
 
 std_basic_filebuf_char* std_basic_filebuf_char::std_basic_filebuf_char_std_char_traits_char_close()
 {
-    std_basic_filebuf_char* result = this;
+    std_basic_filebuf_char* _Ans = this;
     if (_Myfile == 0)
-        result = 0;
+        _Ans = 0;
     else {
         if (!std_basic_filebuf_char_std_char_traits_char_Endwrite())
-            result = 0;
+            _Ans = 0;
         if (fclose(_Myfile) != 0)
-            result = 0;
+            _Ans = 0;
     }
     _Closef = false;
     _Wrotesome = false;
@@ -2582,7 +2300,7 @@ std_basic_filebuf_char* std_basic_filebuf_char::std_basic_filebuf_char_std_char_
     _Myfile = 0;
     _State = std_basic_filebuf_char_std_char_traits_char_Init_Stinit;
     _Pcvt = 0;
-    return result;
+    return _Ans;
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_close
 
@@ -2648,29 +2366,7 @@ std::string& EraseStringSuffix(std::string& text, std::string::size_type _Off)
 }   // namespace ns_std_basic_string_char_std_char_traits_char_std_allocator_char_erase_Debris_2
 
 // @f4 0x140262cf0  VC/fstream:597
-namespace ns_std_basic_filebuf_char_std_char_traits_char_imbue {
-std::codecvt_base* std_use_facet_std_codecvt_char_char_int(const std::locale& locale);
-
-struct std_basic_filebuf_char {
-    uint8_t unknown000[0x78];
-    std::codecvt_base* _Pcvt;
-};
-
-struct InitAccess : std::basic_streambuf<char> {
-    using std::basic_streambuf<char>::_Init;
-};
-
-void std_basic_filebuf_char_std_char_traits_char_imbue(std_basic_filebuf_char* object, const std::locale& _Loc)
-{
-    std::codecvt_base* facet = std_use_facet_std_codecvt_char_char_int(_Loc);
-    if (facet->always_noconv())
-        object->_Pcvt = 0;
-    else {
-        object->_Pcvt = facet;
-        ((InitAccess*)object)->_Init();
-    }
-}
-}   // namespace ns_std_basic_filebuf_char_std_char_traits_char_imbue
+template void std::basic_filebuf<char,std::char_traits<char> >::imbue(const std::locale &);
 
 // @f4 0x140262da0  VC/system_error:590
 namespace ns_std_Generic_error_category_message {
@@ -2692,21 +2388,20 @@ struct _Generic_error_category {
 
 std_basic_string_char* _Generic_error_category::message(std_basic_string_char* out, int _Errcode)
 {
-    const char* s = std::_Syserror_map(_Errcode);
-    if (!s) s = "unknown error";
+    const char* _Name = std::_Syserror_map(_Errcode);
+    if (!_Name) _Name = "unknown error";
     out->_Myres = 15;
     out->_Mysize = 0;
     out->buf[0] = 0;
     uint64_t n;
-    if (!*s) n = 0; else n = strlen(s);
-    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(out, s, n);
+    if (!*_Name) n = 0; else n = strlen(_Name);
+    std_basic_string_char_std_char_traits_char_std_allocator_char_assign_Debris(out, _Name, n);
     return out;
 }
 }   // namespace ns_std_Generic_error_category_message
 
 // @f4 0x140262ea0  VC/system_error:585
 namespace ns_std_Generic_error_category_name {
-namespace std { class error_category; }
 
 // src: MSVC generic error category RTTI, name virtual slot and returned literal.
 const char* GetGenericErrorCategoryName(const std::error_category*)
@@ -2717,7 +2412,6 @@ const char* GetGenericErrorCategoryName(const std::error_category*)
 
 // @f4 0x140262eb0  VC/system_error:606
 namespace ns_std_Iostream_error_category_name {
-namespace std { class error_category; }
 
 // src: MSVC iostream error category RTTI, name virtual slot and returned literal.
 const char* GetIostreamErrorCategoryName(const std::error_category*)
@@ -2847,10 +2541,10 @@ void std_basic_filebuf_char_std_char_traits_char_Reset_back(std_basic_filebuf_ch
 std_fpos_int std_basic_filebuf_char::SeekPos(std_fpos_int _Pos)
 {
     fpos_t _Fileposition = _Pos._Fpos;
-    long long offset = _Pos._Myoff;
+    long long _Off = _Pos._Myoff;
     if (this->_Myfile == 0 || !std_basic_filebuf_char_std_char_traits_char_Endwrite(this)
         || fsetpos(this->_Myfile, &_Fileposition) != 0
-        || (offset != 0 && _fseeki64(this->_Myfile, offset, SEEK_CUR) != 0)
+        || (_Off != 0 && _fseeki64(this->_Myfile, _Off, SEEK_CUR) != 0)
         || fgetpos(this->_Myfile, &_Fileposition) != 0) {
         return std_fpos_int(std::_BADOFF, 0, 0);
     }
@@ -2947,27 +2641,7 @@ std::basic_filebuf<char, std::char_traits<char> >::setbuf(char* _Buffer, __int64
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_setbuf
 
 // @f4 0x1402636c0  VC/fstream:590
-namespace ns_std_basic_filebuf_char_std_char_traits_char_sync {
-// The file stream buffer of the C++ runtime, as far as this function uses it.
-struct std_basic_filebuf_char
-{
-    virtual void unk00();
-    virtual void _Lock();
-    virtual void _Unlock();
-    virtual int  overflow(int character); // slot 3
-
-    int std_basic_filebuf_char_std_char_traits_char_sync();
-
-    uint8_t unk08[0x88];
-    FILE*   _Myfile; // 0x90
-};
-
-// sync: flushes the put area and the C stream; -1 only when the C stream fails to flush.
-int std_basic_filebuf_char::std_basic_filebuf_char_std_char_traits_char_sync()
-{
-    return (_Myfile == NULL || overflow(EOF) == EOF || 0 <= fflush(_Myfile)) ? 0 : -1;
-}
-}   // namespace ns_std_basic_filebuf_char_std_char_traits_char_sync
+template int std::basic_filebuf<char,std::char_traits<char> >::sync(void);
 
 // @f4 0x140263a50  VC/fstream:455
 namespace ns_std_basic_filebuf_char_std_char_traits_char_underflow {
@@ -2992,11 +2666,11 @@ int std_basic_filebuf_char_std_char_traits_char_underflow(StreamBuffer* streamBu
         if (imp_gptr_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ(streamBuf) < end)
             return (unsigned char)*imp_gptr_basic_streambuf_DU_char_traits_D_std_std_IEBAPEADXZ(streamBuf);
     }
-    int result = streamBuf->uflow();
-    if (result == -1)
-        return result;
-    streamBuf->pbackfail(result);
-    return result;
+    int _Meta = streamBuf->uflow();
+    if (_Meta == -1)
+        return _Meta;
+    streamBuf->pbackfail(_Meta);
+    return _Meta;
 }
 }   // namespace ns_std_basic_filebuf_char_std_char_traits_char_underflow
 

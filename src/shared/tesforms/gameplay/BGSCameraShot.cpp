@@ -18,6 +18,7 @@
 #include "shared/ScrapBuffer.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/IFormFactory.h"
 #include "NiAVObject.h"
 #include "shared/FixedString.h"
@@ -27,6 +28,8 @@
 #include "shared/TESCondition.h"
 #include "layout/BGSCameraShot.h"
 #include "layout/BGSCameraShot_CAMERA_SHOT_DATA.h"
+#include "types/NiTransformData.h"
+#include "types/NiTransformInterpolator.h"
 
 // @f4 0x1404a2b30  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSCameraShot_lambda_3917b636_operator_call {
@@ -186,8 +189,7 @@ uint64_t BGSCameraShot_dtor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESForm);
     *reinterpret_cast<uint64_t*>(self + 0x20) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESModel);
     *reinterpret_cast<uint64_t*>(self + 0x50) = reinterpret_cast<uintptr_t>(BGSCameraShot_vftable_TESImageSpaceModifiableForm);
-    const uint64_t value4 = BGSCameraShot_rContext;
-    BGSCameraShotContext_ResetCamera(value4);
+    BGSCameraShotContext_ResetCamera(BGSCameraShot_rContext);
     TESCondition_dtor(self + 0xa0);
     *reinterpret_cast<uint64_t*>(self + 0x50) = reinterpret_cast<uintptr_t>(BaseFormComponent_vftable);
     TESModel_dtor(self + 0x20);
@@ -414,32 +416,6 @@ public:
 };
 
 
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    BSFixedString m_textureName;    // 08
-};
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();                           // slot 8
-    void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
-};
-
 // src: symbol map (TESCondition::Load)
 class TESConditionItem;
 class TESCondition
@@ -545,16 +521,15 @@ extern uint64_t BGSCameraShot_rContext;
 bool BGSCameraShot_IsInitialized(layout::BGSCameraShot* self)
 {
     bool result;
-    const uint32_t value41 = self->Data.eCameraAction;
-    if (value41 == 3) {
+    const uint32_t cameraAction = self->Data.eCameraAction;
+    if (cameraAction == 3) {
         result = static_cast<bool>(0);
     } else {
         const uint64_t callResult211 = BSFixedString_QLength((reinterpret_cast<uint64_t>(&self->cModel)));
         if (static_cast<uint32_t>(callResult211) == 0) {
             result = static_cast<bool>(1);
         } else {
-            const uint64_t value371 = BGSCameraShot_rContext;
-            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(value371 + 0xf8);
+            const uint64_t value441 = *reinterpret_cast<const uint64_t*>(BGSCameraShot_rContext + 0xf8);
             result = value441 != 0;
         }
     }
@@ -634,10 +609,6 @@ struct CameraNodeRef {
     }
   }
 };
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, int *);
-void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 int FormatTextBuffer(char *, size_t, const char *, ...);
 struct ShotState {
   char settings[0x44];
@@ -691,10 +662,8 @@ void BGSCameraShot::SetCameraTarget(NiAVObject *apTarget) {
                        apTarget->m_kName.QString()
                            ? apTarget->m_kName.QString()
                            : "NO NAME");
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
       NiAVObject *node = static_cast<NiAVObject *>(
-          MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x140, 16, true));
+          MemoryManager::Instance().Allocate(0x140, 16, true));
       BGSCameraShot_rContext->follow = node ? node->NiNode_ctor(0) : 0;
       BGSCameraShot_rContext->follow.node->NiObjectNET_SetName(apTarget->m_kName);
       NiAVObject *follow = BGSCameraShot_rContext->follow.node;
@@ -709,12 +678,6 @@ void BGSCameraShot::SetCameraTarget(NiAVObject *apTarget) {
 
 // @f4 0x1404a3c50  shared/tesforms/gameplay/BGSCameraShot.cpp:573
 namespace ns_BGSCameraShot_SetCameraLocationRef {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
-                           unsigned int auiAlignment, bool abAlignmentRequired);
-
 class BSFixedString {
 public:
   BSFixedString(const char *apString) throw();
@@ -803,9 +766,7 @@ class NiNode : public NiAVObject {
 public:
   NiNode(unsigned int uiChildArraySize = 0) throw();
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 16, true);
+    return MemoryManager::Instance().Allocate(size, 16, true);
   }
   char nodeData[0x140 - 0xc0];
 };
@@ -1058,15 +1019,14 @@ struct Type;
 struct Type
 {
 	char pad00[0x12c];
-	unsigned char u12c;
+	unsigned char bEnableFOVChange;
 };
 
 extern Type* BGSCameraShot_rContext;
 
 void BGSCameraShot_SetEnableFOVChange(bool abEnable)
 {
-	Type* v0 = BGSCameraShot_rContext;
-	BGSCameraShot_rContext->u12c = (unsigned char)abEnable;
+	BGSCameraShot_rContext->bEnableFOVChange = (unsigned char)abEnable;
 }
 }   // namespace ns_BGSCameraShot_SetEnableFOVChange
 
@@ -1483,10 +1443,6 @@ ConcreteFormFactory<BGSCameraShot, 99>::~ConcreteFormFactory()
 // @f4 0x1404a6020
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSCameraShot_99_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1508,10 +1464,7 @@ ConcreteFormFactory<BGSCameraShot, 99>* ConcreteFormFactory_BGSCameraShot_99_sca
 {
     object->ConcreteFormFactory<BGSCameraShot, 99>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1521,10 +1474,6 @@ ConcreteFormFactory<BGSCameraShot, 99>* ConcreteFormFactory_BGSCameraShot_99_sca
 // @f4 0x1404a6090
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSCameraShot_99_43_6_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1546,10 +1495,7 @@ ConcreteFormFactory<BGSCameraShot, 99>* ConcreteObjectFormFactory_BGSCameraShot_
 {
     object->ConcreteFormFactory<BGSCameraShot, 99>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1559,24 +1505,15 @@ ConcreteFormFactory<BGSCameraShot, 99>* ConcreteObjectFormFactory_BGSCameraShot_
 // @f4 0x1404a6100
 namespace ns_BGSCameraShot_scalar_deleting_dtor {
 class BGSCameraShot;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BGSCameraShot_dtor(BGSCameraShot* shot);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 BGSCameraShot* BGSCameraShot_scalar_deleting_dtor(BGSCameraShot* shot, unsigned int flags)
 {
     BGSCameraShot_dtor(shot);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, shot, false);
+        operator delete(shot);
     }
     return shot;
 }
@@ -1584,14 +1521,9 @@ BGSCameraShot* BGSCameraShot_scalar_deleting_dtor(BGSCameraShot* shot, unsigned 
 
 // @f4 0x1404a6160  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSCameraShot_99_Create {
-class MemoryManager;
 class BGSCameraShot;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSCameraShot* BGSCameraShot_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -1608,12 +1540,9 @@ public:
 BGSCameraShot* ConcreteFormFactory<BGSCameraShot, static_cast<ENUM_FORM_ID>(99)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0xa8;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSCameraShot_ctor(storage);
     }
@@ -1867,14 +1796,12 @@ uint64_t NiTransformInterpolator_GetRotData(uint64_t self, uint64_t uiNumKeys, u
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     if (value1 != 0) {
-        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x10);
-        *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(value2);
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value1 + 0x18);
-        *reinterpret_cast<uint32_t*>(eType) = value4;
-        const uint8_t value6 = *reinterpret_cast<const uint8_t*>(value1 + 0x24);
-        *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value1 + 0x28);
-        return value8;
+        const uint16_t numRotKeys = *reinterpret_cast<const uint16_t*>(value1 + 0x10);
+        *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(numRotKeys);
+        *reinterpret_cast<uint32_t*>(eType) = *reinterpret_cast<const uint32_t*>(value1 + 0x18);
+        const uint8_t rotSize = *reinterpret_cast<const uint8_t*>(value1 + 0x24);
+        *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(static_cast<uint32_t>(rotSize));
+        return *reinterpret_cast<const uint64_t*>(value1 + 0x28);
     }
     *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(value1);
     *reinterpret_cast<uint32_t*>(eType) = static_cast<uint32_t>(value1);
@@ -2250,9 +2177,10 @@ void NiAVObject::SetWorldRotate(const NiMatrix3& kRot)
 // @f4 0x1404a6880  gamebryo/corelibs/nimain/NiAVObject.inl:289
 // src: PDB 1.10.155 name NiAVObject::SetWorldTranslate; description (ours): copies the observed fields in order.
 void NiAVObject_SetWorldTranslate(uint32_t* dest, const uint32_t* kTrn) {
-    dest[40] = kTrn[0];
-    dest[41] = kTrn[1];
-    dest[42] = kTrn[2];
+    NiAVObject* pThis = reinterpret_cast<NiAVObject*>(dest);
+    reinterpret_cast<uint32_t&>(pThis->m_kWorld.m_Translate.x) = kTrn[0];
+    reinterpret_cast<uint32_t&>(pThis->m_kWorld.m_Translate.y) = kTrn[1];
+    reinterpret_cast<uint32_t&>(pThis->m_kWorld.m_Translate.z) = kTrn[2];
 }
 
 // @f4 0x1429cf6b0  bsmain/bspointerhandlemanager.h:615

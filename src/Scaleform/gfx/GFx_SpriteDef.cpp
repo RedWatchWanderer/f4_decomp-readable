@@ -780,10 +780,10 @@ struct Settings_142314750
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
-    uint32_t unk30;
+    uint32_t Pos_Matrix_1_M_1_0;
     uint32_t unk34;
     uint32_t unk38;
-    uint32_t unk3c;
+    uint32_t Pos_Matrix_1_M_1_3;
     uint64_t Pos_pFilters;
     uint64_t unk48;
     uint32_t Pos_CharacterId;
@@ -799,8 +799,8 @@ Settings_142314750* Scaleform_GFx_GFxPlaceObjectBase_UnpackedData_ctor(Settings_
     Scaleform_Render_Cxform_ctor(self);
 
     self->unk28 = 0;
-    self->unk30 = 0;
-    self->unk3c = 0;
+    self->Pos_Matrix_1_M_1_0 = 0;
+    self->Pos_Matrix_1_M_1_3 = 0;
     self->Pos_pFilters = 0;
     self->unk20 = 0x3f800000;
     *(uint64_t*)&self->unk34 = 0x3f800000;
@@ -971,8 +971,7 @@ uint64_t Scaleform_GFx_TimelineIODef_scalar_deleting_dtor(uint64_t arg1, uint64_
     if ((static_cast<uint8_t>(arg2) & 1) == 0) {
         return arg1;
     }
-    const uint64_t value2 = Scaleform_Memory_pGlobalHeap;
-    reinterpret_cast<MemoryHeap*>(value2)->Free(arg1);
+    reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(arg1);
     return arg1;
 }
 }   // namespace ns_Scaleform_GFx_TimelineIODef_scalar_deleting_dtor
@@ -2016,12 +2015,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2087,16 +2081,10 @@ namespace Scaleform {
 class RefCountImplCore
 {
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
 {
 };
 class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -2185,23 +2173,6 @@ namespace Scaleform { namespace Render {
     {
     };
 }}
-namespace Scaleform { namespace GFx {
-class Resource : public NewOverrideBase<Stat_Default_Mem>
-{
-};
-}}
-namespace Scaleform {
-namespace GFx {
-class CharacterDef : public Resource
-{
-};
-class TimelineDef : public CharacterDef
-{
-};
-class TimelineIODef : public TimelineDef
-{
-};
-}}
 namespace Scaleform { namespace Render {
 class Image;
 }}
@@ -2209,12 +2180,8 @@ namespace Scaleform {
 template<class T, int PageSize, class Allocator> class ListAllocBase
 {
 private:
-    struct PageType
-    {
-    };
-    struct NodeType
-    {
-    };
+    struct PageType;
+    struct NodeType;
 private:
     PageType*   FirstPage;
     PageType*   LastPage;
@@ -3012,13 +2979,25 @@ void Scaleform_GFx_GFxPlaceObjectUnpacked_Execute(GFxPlaceObjectUnpacked* self, 
 }   // namespace ns_Scaleform_GFx_GFxPlaceObjectUnpacked_Execute
 
 // @f4 0x142315d00  Scaleform/gfx/GFx_SpriteDef.cpp:1458
+namespace Scaleform
+{
+namespace GFx
+{
+struct RemoveObject2Tag
+{
+    char pad0[0x8];
+    unsigned short Depth; // +0x8
+};
+}
+}
+
 uint64_t Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(uint64_t, uint32_t, uint64_t);
 
 void Scaleform_GFx_RemoveObject2Tag_Execute(uint64_t self, uint64_t m)
 {
-    const uint16_t value1 = *reinterpret_cast<const uint16_t*>(self + 0x8);
+    const uint16_t depth =reinterpret_cast<Scaleform::GFx::RemoveObject2Tag*>(self)->Depth;
     uint32_t outputValue1 = 0x40000;
-    Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(m, static_cast<uint32_t>(value1), reinterpret_cast<uintptr_t>(&outputValue1));
+    Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_int(m, static_cast<uint32_t>(depth), reinterpret_cast<uintptr_t>(&outputValue1));
 }
 
 // @f4 0x142315d30  Scaleform/gfx/GFx_SpriteDef.cpp:1432
@@ -3310,10 +3289,21 @@ uint32_t* RecordOwner::Scaleform_GFx_SpriteDef_GetFileURL()
 }
 
 // @f4 0x142316530  Scaleform/gfx/GFx_SpriteDef.cpp:747
+namespace Scaleform
+{
+namespace GFx
+{
+struct CharPosInfoFlags
+{
+    unsigned short Flags; // +0x0
+};
+}
+}
+
 uint64_t Scaleform_GFx_PlaceObject2Tag_GetFlags(uint64_t arg1, uint64_t arg2)
 {
     const uint8_t value1 = *reinterpret_cast<const uint8_t*>(arg1 + 0x8);
-    *reinterpret_cast<uint16_t*>(arg2) = static_cast<uint16_t>(static_cast<uint32_t>((static_cast<uint8_t>(static_cast<uint32_t>(value1)) & 0x5f)));
+    reinterpret_cast<Scaleform::GFx::CharPosInfoFlags*>(arg2)->Flags = static_cast<uint16_t>(static_cast<uint32_t>((static_cast<uint8_t>(static_cast<uint32_t>(value1)) & 0x5f)));
     return arg2;
 }
 
@@ -3608,7 +3598,7 @@ public:
     char m_base[8];
 };
 
-class PlaceObject3Tag : public GFxPlaceObjectBase
+class PlaceObject2Tag : public GFxPlaceObjectBase
 {
 public:
     PlaceActionType GetPlaceType() const;
@@ -3622,7 +3612,7 @@ public:
 using namespace Scaleform::GFx;
 
 Scaleform::GFx::GFxPlaceObjectBase::PlaceActionType
-Scaleform::GFx::PlaceObject3Tag::GetPlaceType() const
+Scaleform::GFx::PlaceObject2Tag::GetPlaceType() const
 {
     const unsigned char po2Flags = pData[0];
     const bool hasChar = (po2Flags & 2) != 0;
@@ -4296,17 +4286,14 @@ uint64_t Scaleform_ArrayBase_RemoveAt_TimelineSnapshot(uint64_t, uint64_t, uint6
 
 void Scaleform_GFx_TimelineSnapshot_RemoveAtIndex(uint64_t self, uint64_t idx)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + (idx * 8));
+    const uint64_t snapshotSortedArray = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(snapshotSortedArray + (idx * 8));
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
-    *reinterpret_cast<uint64_t*>(value3 + 0x8) = value4;
+    *reinterpret_cast<uint64_t*>(value3 + 0x8) = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
     const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value2);
-    *reinterpret_cast<uint64_t*>(value6) = value7;
+    *reinterpret_cast<uint64_t*>(value6) = *reinterpret_cast<const uint64_t*>(value2);
     Scaleform_ArrayBase_RemoveAt_TimelineSnapshot((self + 0x28), idx, value6);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    *reinterpret_cast<uint64_t*>(value2) = value10;
+    *reinterpret_cast<uint64_t*>(value2) = *reinterpret_cast<const uint64_t*>(self + 0x18);
     *reinterpret_cast<uint64_t*>(self + 0x18) = value2;
 }
 
@@ -4573,12 +4560,12 @@ uint64_t Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(uint64_t, uint64_t, ui
 
 void Scaleform_ArrayDataDH_Resize_TimelineSnapshot(uint64_t self, uint64_t newSize)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (!(newSize >= value2)) {
+    const uint64_t heap = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t oldSize = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (!(newSize >= oldSize)) {
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         if (!(newSize >= (value3 >> 1))) {
-            const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(self, value1, newSize);
+            const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(self, heap, newSize);
             *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
             return;
         }
@@ -4587,7 +4574,7 @@ void Scaleform_ArrayDataDH_Resize_TimelineSnapshot(uint64_t self, uint64_t newSi
     }
     const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
     if (!(newSize <= value3)) {
-        const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(self, value1, ((newSize >> 2) + newSize));
+        const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_TimelineSnapshot(self, heap, ((newSize >> 2) + newSize));
         *reinterpret_cast<uint64_t*>(self + 0x8) = newSize;
         return;
     }
@@ -4705,8 +4692,7 @@ public:
 
 void Scaleform_GFx_MovieImpl_SetBackgroundColorByTag(layout::MovieImpl* self, uint64_t color)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(color);
-    uint32_t outputValue1 = value1;
+    uint32_t outputValue1 = *reinterpret_cast<const uint32_t*>(color);
     reinterpret_cast<DispatchInterface_17*>(self)->SetBackgroundColor(reinterpret_cast<uintptr_t>(&outputValue1));
     self->Flags = (self->Flags | 0x20000);
 }
@@ -4996,12 +4982,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -5062,9 +5043,6 @@ class RefCountImpl : public RefCountImplCore
 {
 };
 class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -5151,9 +5129,6 @@ class ResourceId
 public:
     inline explicit ResourceId(UInt32 resId)                  { Id = resId; }
 };
-class Resource : public NewOverrideBase<Stat_Default_Mem>
-{
-};
 }}
 namespace Scaleform { namespace Render {
 class Image;
@@ -5174,11 +5149,6 @@ public:
     typedef ContextImpl::Entry          Entry;
 };
 }}}
-namespace Scaleform { namespace Render {
-class TreeNode : public Context::Entry
-{
-};
-}}
 namespace Scaleform { namespace Render {
 class FilterSet : public RefCountBase<FilterSet, Stat_Default_Mem>
 {

@@ -4,29 +4,11 @@
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 
 // @f4 0x141ba4b90  gamebryo/corelibs/nimain/NiTexture.cpp:74
 namespace ns_NiTexture_Create_BSFixedString {
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t uiSize, unsigned int uiAlignment, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
 {
@@ -80,7 +62,6 @@ public:
 class NiObject : public NiRefObject
 {
 public:
-    static void* operator new(size_t uiSize) { return MemoryManager::GetSingleton().Allocate(uiSize, 0, false); }
     static void operator delete(void* pMemory);
 
 protected:
@@ -196,10 +177,7 @@ private:
 typedef BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount> ResourceStreamPtr;
 
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) bool NiTextureThreadData_AllowDegrade;
-void MemoryManager_UpdateInitState(char* buffer, unsigned int* initFence);
 
 // src: PC_PDB_2019 base layout and constructor signature.
 class NiObject : public NiRefObject {
@@ -241,13 +219,6 @@ class NiTexture : public NiObject {
 public:
     static NiTexture* Create(ResourceStreamPtr const& arspStream, char const* apFileName,
                              bool abIsDDXHint, bool abIsSRGB, bool aAllowDegrade);
-
-    static void* operator new(size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
-    }
 
     virtual ~NiTexture();
 

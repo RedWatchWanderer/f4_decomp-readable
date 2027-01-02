@@ -1,7 +1,7 @@
 // Functions of game/interface/companionapp/commands/SetQuickkeyCommand in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "shared/HandleEntry.h"
@@ -168,10 +168,6 @@ void SetQuickkeyCommand::Init(Json::Value& arParams)
 
 // @f4 0x1409fa720  game/interface/companionapp/commands/SetQuickkeyCommand.cpp:54
 namespace ns_SetQuickkeyCommand_DoValidate {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
-
 struct Config
 {
     char pad00[0x358];
@@ -222,9 +218,7 @@ void* SetQuickkeyCommand_DoValidate(SetQuickkeyCommand* self)
             bisValid = false;
         }
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
+    void* memory = operator new(0x10);
     if (memory)
         return PipboyCommandResult_ctor(memory, self->uiId, bisValid, 0);
     return memory;
@@ -240,41 +234,33 @@ struct SetQuickkeyCommand
     uint8_t pad0[0x8];
     int uiId; // +0x8
     uint8_t padc[0x1c];
-    unsigned char m28; // +0x28
+    unsigned char uiItemHandleId; // +0x28
     uint8_t pad29[0x7];
     int iQuickkeySlot; // +0x30
     uint8_t pad34[0x4];
-    unsigned char m38; // +0x38
+    unsigned char StackIds; // +0x38
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 void* InventoryInterface_Handle_ctor_uint(void*, void*);
 void* InventoryInterface_Handle_dtor(void*);
 void* PipboyCommandResult_ctor(void*, int, unsigned char, int);
 void* FavoritesManager_SetQuickkeyItem_BSTArray(void*, void*, void*, int);
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* SetQuickkeyCommand_DoExecute(SetQuickkeyCommand* apArg1)
 {
     {
         __int64 tmp;
-        InventoryInterface_Handle_ctor_uint(&tmp, &apArg1->m28);
-        FavoritesManager_SetQuickkeyItem_BSTArray(BSTSingletonSDMBase_pinstanceS_FavoritesManager, &tmp, &apArg1->m38, apArg1->iQuickkeySlot);
+        InventoryInterface_Handle_ctor_uint(&tmp, &apArg1->uiItemHandleId);
+        FavoritesManager_SetQuickkeyItem_BSTArray(BSTSingletonSDMBase_pinstanceS_FavoritesManager, &tmp, &apArg1->StackIds, apArg1->iQuickkeySlot);
         InventoryInterface_Handle_dtor(&tmp);
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
+    void* memory = operator new(0 + 0x10);
+    if (memory != 0)
     {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return PipboyCommandResult_ctor(memory, apArg1->uiId, 1, 0);
     }
-    void* result5 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x10, 0, 0);
-    if (result5 != 0)
-    {
-        return PipboyCommandResult_ctor(result5, apArg1->uiId, 1, 0);
-    }
-    return result5;
+    return memory;
 }
 }   // namespace ns_SetQuickkeyCommand_DoExecute
 
@@ -450,11 +436,7 @@ struct SetQuickkeyCommand
     int StackIds_iSize; // +0x48
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* PipboyCommand_dtor(SetQuickkeyCommand*);
-void* MemoryManager_Deallocate(void*, SetQuickkeyCommand*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -471,11 +453,7 @@ SetQuickkeyCommand* SetQuickkeyCommand_scalar_deleting_dtor(SetQuickkeyCommand* 
     PipboyCommand_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

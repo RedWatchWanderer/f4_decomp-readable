@@ -94,14 +94,7 @@ enum CommentPlacement {
   commentAfter,
   numberOfCommentPlacement
 };
-class StaticString {
- public:
-  explicit StaticString(const char* czstring) : c_str_(czstring) {}
-  operator const char*() const { return c_str_; }
-  const char* c_str() const { return c_str_; }
- private:
-  const char* c_str_;
-};
+class StaticString;
 class Value {
   friend class ValueIteratorBase;
  public:
@@ -290,12 +283,7 @@ class Value {
   void initBasic(ValueType type, bool allocated = false);
   Value& resolveReference(const char* key);
   Value& resolveReference(const char* key, const char* end);
-  struct CommentInfo {
-    CommentInfo();
-    ~CommentInfo();
-    void setComment(const char* text, size_t len);
-    char* comment_;
-  };
+  struct CommentInfo;
   union ValueHolder {
     LargestInt int_;
     LargestUInt uint_;
@@ -309,45 +297,6 @@ class Value {
   CommentInfo* comments_;
   size_t start_;
   size_t limit_;
-};
-class PathArgument {
- public:
-  friend class Path;
-  PathArgument();
-  PathArgument(ArrayIndex index);
-  PathArgument(const char* key);
-  PathArgument(const std::string& key);
- private:
-  enum Kind {
-    kindNone = 0,
-    kindIndex,
-    kindKey
-  };
-  std::string key_;
-  ArrayIndex index_;
-  Kind kind_;
-};
-class Path {
- public:
-  Path(const std::string& path,
-       const PathArgument& a1 = PathArgument(),
-       const PathArgument& a2 = PathArgument(),
-       const PathArgument& a3 = PathArgument(),
-       const PathArgument& a4 = PathArgument(),
-       const PathArgument& a5 = PathArgument());
-  const Value& resolve(const Value& root) const;
-  Value resolve(const Value& root, const Value& defaultValue) const;
-  Value& make(Value& root) const;
- private:
-  typedef std::vector<const PathArgument*> InArgs;
-  typedef std::vector<PathArgument> Args;
-  void makePath(const std::string& path, const InArgs& in);
-  void addPathInArg(const std::string& path,
-                    const InArgs& in,
-                    InArgs::const_iterator& itInArg,
-                    PathArgument::Kind kind);
-  void invalidPath(const std::string& path, int location);
-  Args args_;
 };
 class ValueIteratorBase {
  public:
@@ -578,22 +527,7 @@ class CharReader {
   virtual bool parse(
       char const* beginDoc, char const* endDoc,
       Value* root, std::string* errs) = 0;
-  class Factory {
-  public:
-    virtual ~Factory() {}
-    virtual CharReader* newCharReader() const = 0;
-  };
-};
-class CharReaderBuilder : public CharReader::Factory {
- public:
-  Json::Value settings_;
-  CharReaderBuilder();
-  virtual ~CharReaderBuilder();
-  virtual CharReader* newCharReader() const;
-  bool validate(Json::Value* invalid) const;
-  Value& operator[](std::string key);
-  static void setDefaults(Json::Value* settings);
-  static void strictMode(Json::Value* settings);
+  class Factory;
 };
 bool parseFromStream(
     CharReader::Factory const&,
@@ -622,99 +556,9 @@ class StreamWriter {
   StreamWriter();
   virtual ~StreamWriter();
   virtual int write(Value const& root, std::ostream* sout) = 0;
-  class Factory {
-  public:
-    virtual ~Factory();
-    virtual StreamWriter* newStreamWriter() const = 0;
-  };
+  class Factory;
 };
 std::string writeString(StreamWriter::Factory const& factory, Value const& root);
-class StreamWriterBuilder : public StreamWriter::Factory {
- public:
-  Json::Value settings_;
-  StreamWriterBuilder();
-  virtual ~StreamWriterBuilder();
-  virtual StreamWriter* newStreamWriter() const;
-  bool validate(Json::Value* invalid) const;
-  Value& operator[](std::string key);
-  static void setDefaults(Json::Value* settings);
-};
-class Writer {
- public:
-  virtual ~Writer();
-  virtual std::string write(const Value& root) = 0;
-};
-class FastWriter : public Writer {
- public:
-  FastWriter();
-  virtual ~FastWriter() {}
-  void enableYAMLCompatibility();
-  void dropNullPlaceholders();
-  void omitEndingLineFeed();
- public:
-  virtual std::string write(const Value& root);
- private:
-  void writeValue(const Value& value);
-  std::string document_;
-  bool yamlCompatiblityEnabled_;
-  bool dropNullPlaceholders_;
-  bool omitEndingLineFeed_;
-};
-class StyledWriter : public Writer {
- public:
-  StyledWriter();
-  virtual ~StyledWriter() {}
- public:
-  virtual std::string write(const Value& root);
- private:
-  void writeValue(const Value& value);
-  void writeArrayValue(const Value& value);
-  bool isMultineArray(const Value& value);
-  void pushValue(const std::string& value);
-  void writeIndent();
-  void writeWithIndent(const std::string& value);
-  void indent();
-  void unindent();
-  void writeCommentBeforeValue(const Value& root);
-  void writeCommentAfterValueOnSameLine(const Value& root);
-  bool hasCommentForValue(const Value& value);
-  static std::string normalizeEOL(const std::string& text);
-  typedef std::vector<std::string> ChildValues;
-  ChildValues childValues_;
-  std::string document_;
-  std::string indentString_;
-  int rightMargin_;
-  int indentSize_;
-  bool addChildValues_;
-};
-class StyledStreamWriter {
- public:
-  StyledStreamWriter(std::string indentation = "\t");
-  ~StyledStreamWriter() {}
- public:
-  void write(std::ostream& out, const Value& root);
- private:
-  void writeValue(const Value& value);
-  void writeArrayValue(const Value& value);
-  bool isMultineArray(const Value& value);
-  void pushValue(const std::string& value);
-  void writeIndent();
-  void writeWithIndent(const std::string& value);
-  void indent();
-  void unindent();
-  void writeCommentBeforeValue(const Value& root);
-  void writeCommentAfterValueOnSameLine(const Value& root);
-  bool hasCommentForValue(const Value& value);
-  static std::string normalizeEOL(const std::string& text);
-  typedef std::vector<std::string> ChildValues;
-  ChildValues childValues_;
-  std::ostream* document_;
-  std::string indentString_;
-  int rightMargin_;
-  std::string indentation_;
-  bool addChildValues_ : 1;
-  bool indented_ : 1;
-};
 #if defined(JSON_HAS_INT64)
 std::string valueToString(Int value);
 std::string valueToString(UInt value);

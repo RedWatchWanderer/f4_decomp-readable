@@ -10,6 +10,7 @@
 #include "BSTArray.h"
 #include "NiObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <windows.h>
 #include <new>
@@ -29,23 +30,6 @@
 
 // @f4 0x141cc2e90  bsmain/BSMultiStreamInstanceTriShape.cpp:34
 namespace ns_BSMultiStreamInstanceTriShape_CreateClone {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    void* Allocate(size_t bytes, unsigned int alignment, bool alignmentRequired);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
-
-
 extern __declspec(thread) unsigned int etMemContextS;
 class MemoryContext {
 public:
@@ -65,7 +49,7 @@ public:
     struct InstanceGroup;
     BSMultiStreamInstanceTriShape();
     virtual NiObject* CreateClone(NiCloningProcess& kCloning);
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton()->Allocate(size, 16, true); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 16, true); }
     virtual ~BSMultiStreamInstanceTriShape();
     BSTArray<InstanceGroup*, BSTArrayHeapAllocator> GroupsA;
     unsigned int uiNumTrianglesPerInstance, uiMaxInstancesPerGroup;
@@ -157,13 +141,6 @@ public:
 
 class BSGeometry;
 extern "C" void BSGeometry_SetVertexDesc(BSGeometry*, uint64_t);
-
-class NiObjectNET : public NiObject {
-public:
-    const char* name;
-    class NiTimeController* controllers;
-    class NiExtraDataContainer* extra;
-};
 
 class BSGeometry : public NiAVObject {
 public:
@@ -301,12 +278,8 @@ namespace ns_BSMultiStreamInstanceTriShape_dtor {
 
 extern "C" void BSTArrayBase_dtor(void*);
 extern "C" void BSTArrayHeapAllocator_dtor(void*);
-extern "C" void MemoryManager_UpdateInitState(char*, unsigned int*);
 
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 extern "C" volatile long NiRefObject_ms_uiObjects;
-
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 
 class NiRefObject {
 public:
@@ -373,9 +346,7 @@ BSMultiStreamInstanceTriShape::~BSMultiStreamInstanceTriShape() {
         IRendererResourceManager_pInstance->DecRefVertexBuffer(group->attachNode);
         typedef ns_BSMultiStreamInstanceTriShape_dtor::NiRefObject Base;
         group->Base::~Base();
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(group, false);
+        operator delete(group);
     }
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_dtor
@@ -404,21 +375,6 @@ private:
     LONG owner;
 };
 extern "C" BSNonReentrantSpinLock BSMultiStreamInstanceTriShape_AddGroupLock;
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    void* Allocate(size_t bytes, unsigned int alignment, bool alignmentRequired);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
 
 
 template<class T, class Allocator> class BSTArray {
@@ -499,7 +455,6 @@ public:
         bool bVisible, bHidden;
 
         InstanceGroup(const NiPoint3&, const NiPoint3&, bool, unsigned int, unsigned int, unsigned short*, unsigned int);
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton()->Allocate(size, 0, false); }
     };
     unsigned int AddGroup(const GroupHeader& arGroupHeader, unsigned short* apfInstanceData);
     virtual ~BSMultiStreamInstanceTriShape();
@@ -556,21 +511,6 @@ private:
     LONG owner;
 };
 extern "C" BSNonReentrantSpinLock BSMultiStreamInstanceTriShape_AddGroupLock;
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    void* Allocate(size_t bytes, unsigned int alignment, bool alignmentRequired);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
 
 
 template<class T, class Allocator> class BSTArray {
@@ -657,7 +597,6 @@ public:
         bool bVisible, bHidden;
 
         InstanceGroup(const NiPoint3&, const NiPoint3&, bool, unsigned int, unsigned int, BSIStream*, unsigned int);
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton()->Allocate(size, 0, false); }
     };
     unsigned int AddGroup(BSIStream* apIStream);
     virtual ~BSMultiStreamInstanceTriShape();
@@ -715,21 +654,6 @@ private:
     LONG owner;
 };
 extern "C" BSNonReentrantSpinLock BSMultiStreamInstanceTriShape_AddGroupLock;
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    void* Allocate(size_t bytes, unsigned int alignment, bool alignmentRequired);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
 
 
 template<class T, class Allocator> class BSTArray {
@@ -800,7 +724,6 @@ public:
         bool bVisible, bHidden;
 
         InstanceGroup(const NiPoint3&, const NiPoint3&, bool, unsigned int, unsigned int, unsigned short*, unsigned int);
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton()->Allocate(size, 0, false); }
     };
     struct GroupAttachTask {
         BSMultiStreamInstanceTriShape* shape;
@@ -965,8 +888,6 @@ public:
     // One group of instances and its bound.  src: PC_PDB_2019 (type and constructor)
     struct InstanceGroup
     {
-        static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-
         // @f4-second-body 0x141cc5110
         InstanceGroup(const NiPoint3& arCenter, const NiPoint3& arHalfExtents, bool abVisible, unsigned int auiNumTriangles,
             unsigned int auiNumInstances, unsigned short* apfInstanceData, unsigned int auiFloatsPerInstance)
@@ -1085,21 +1006,6 @@ private:
     LONG owner;
 };
 extern "C" BSNonReentrantSpinLock BSMultiStreamInstanceTriShape_AddGroupLock;
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    void* Allocate(size_t bytes, unsigned int alignment, bool alignmentRequired);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
 
 
 template<class T, class Allocator> class BSTArray {
@@ -1176,7 +1082,6 @@ public:
         bool bVisible, bHidden;
 
         InstanceGroup(const NiPoint3&, const NiPoint3&, bool, unsigned int, unsigned int, BSIStream*, unsigned int);
-        static void* operator new(size_t size) { return MemoryManager::GetSingleton()->Allocate(size, 0, false); }
     };
     struct GroupAttachTask {
         BSMultiStreamInstanceTriShape* shape;
@@ -1238,20 +1143,7 @@ private:
     LONG owner;
 };
 
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" LONG NiRefObject_ms_uiObjects;
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void Deallocate(void*, bool);
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
 
 class NiRefObject {
 public:
@@ -1298,7 +1190,6 @@ public:
         bool bVisible, bHidden;
 
         ~InstanceGroup() { IRendererResourceManager_pInstance->vtable->releaseVertexStream(IRendererResourceManager_pInstance, pVertexStream); }
-        static void operator delete(void* p) { MemoryManager::GetSingleton()->Deallocate(p, false); }
     };
     struct GroupAttachTask {
         BSMultiStreamInstanceTriShape* shape;
@@ -1350,22 +1241,6 @@ public:
 };
 
 
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    ScrapHeap* GetThreadScrapHeap();
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
-
 struct InstanceRenderer;
 struct InstanceRendererVTable {
     void* earlierMethods[40];
@@ -1397,9 +1272,9 @@ BSMultiStreamInstanceTriShape::InstanceGroup::InstanceGroup(
     bVisible(abVisible), bHidden(false)
 {
     unsigned int uisize = auiInstanceCount * auiFloatsPerInstance * sizeof(unsigned short);
-    void* buffer = MemoryManager::GetSingleton()->GetThreadScrapHeap()->Allocate(0x40000, 8);
+    void* buffer = MemoryManager::Instance().GetThreadScrapHeap()->Allocate(0x40000, 8);
     apIStream->traits.Read(buffer, uisize);
     pVertexStream = IRendererResourceManager_pInstance->vtable->createVertexStream(IRendererResourceManager_pInstance, &uisize, buffer, 0, 0);
-    MemoryManager::GetSingleton()->GetThreadScrapHeap()->Deallocate(buffer);
+    MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(buffer);
 }
 }   // namespace ns_BSMultiStreamInstanceTriShape_InstanceGroup_ctor_BSIStream

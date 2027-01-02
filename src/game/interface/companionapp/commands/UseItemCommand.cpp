@@ -8,7 +8,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/RegistryHost.h"
 #include "shared/RegistryKey.h"
-#include "types/MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/UseItemCommand.h"
 
 // @f4 0x1409fc640  bsmain/BSQueuedResourceCollection.h:216
@@ -90,11 +90,6 @@ void UseItemCommand_Init(UseItemCommand* self, uint64_t arParams)
 
 // @f4 0x1409fc780  game/interface/companionapp/commands/UseItemCommand.cpp:51
 namespace ns_UseItemCommand_DoValidate {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 struct CountTable;
 struct Entry;
 
@@ -125,9 +120,7 @@ static __forceinline bool IsSatisfied(UseItemCommand* request)
 void* UseItemCommand_DoValidate(UseItemCommand* request)
 {
     bool satisfied = IsSatisfied(request);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+    void* memory = operator new(0x10);
     if (memory)
         return PipboyCommandResult_ctor(memory, request->uiId, satisfied, 0);
     return 0;
@@ -155,10 +148,6 @@ struct TESForm
 
 // Pooled heap used for small game objects.
 struct HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
-void* MemoryManager_Allocate(HeapManager* heap, size_t size, uint32_t alignment, bool aligned);
 
 struct FormLookup
 {
@@ -250,9 +239,7 @@ Message* UseItemCommand::UseItemCommand_DoExecute()
         if (!handled)
             PipboyInventoryMenu_UseItem(uiItemHandleId, uiStackId, &success, &updated);
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+    void* memory = operator new(0x10);
     if (memory)
         return static_cast<Message*>(memory)->PipboyCommandResult_ctor(uiId, success, false);
     return 0;
@@ -508,22 +495,14 @@ bool UseItemCommand_lambda_eae61cca_helper_func_cdecl(void* aHandle) {
 
 // @f4 0x1409fcf20
 namespace ns_UseItemCommand_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PipboyCommand_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* UseItemCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     PipboyCommand_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

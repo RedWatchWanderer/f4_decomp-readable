@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "BSSpinLock.h"
 #include <new>
@@ -96,7 +97,7 @@ struct BSFaceGenMorphDataHead
 struct Object2
 {
     uint8_t pad0[0x8];
-    void* m8;
+    void* pfData;
 };
 
 struct Object3
@@ -104,7 +105,7 @@ struct Object3
     int m0;
     uint8_t pad4[0x4];
     void* m8;
-    int m10;
+    int DynamicMorphA_iSize;
 };
 
 extern int MemoryManager_Instance_uiinitFence;
@@ -128,7 +129,7 @@ void* BSFaceGenMorphDataHead_dtor(BSFaceGenMorphDataHead* apThis)
             Object2* entry = (Object2*)(*(void**)((uint8_t*)apThis->pWrinkleWeightData + index));
             if (entry != 0)
             {
-                void* block = entry->m8;
+                void* block = entry->pfData;
                 if (MemoryManager_Instance_uiinitFence != 2)
                 {
                     void* savedBlock = block;
@@ -136,7 +137,7 @@ void* BSFaceGenMorphDataHead_dtor(BSFaceGenMorphDataHead* apThis)
                     block = savedBlock;
                 }
                 MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
-                entry->m8 = 0;
+                entry->pfData = 0;
                 if (MemoryManager_Instance_uiinitFence != 2)
                 {
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
@@ -161,7 +162,7 @@ void* BSFaceGenMorphDataHead_dtor(BSFaceGenMorphDataHead* apThis)
     if (data != 0)
     {
         BSTSmallArrayHeapAllocatorCore_Deallocate(dyn);
-        dyn->m10 = 0;
+        dyn->DynamicMorphA_iSize = 0;
     }
     BSTArrayBase_dtor((uint8_t*)dyn + 0x10);
     apThis->m0 = NiRefObject_vftable;
@@ -366,16 +367,16 @@ public:
 // src: PC_PDB_2019 0x140683e40
 bool BSFaceGenMorphDataHead::MorphExists(unsigned char aeIndex) const
 {
-    bool bFound = false;
+    bool bresult = false;
     for (unsigned int i = 0; i < sizeof(MorphMapping) / 2; ++i)
     {
-        if (bFound)
+        if (bresult)
         {
             break;
         }
-        bFound = MorphMapping[i * 2] == aeIndex;
+        bresult = MorphMapping[i * 2] == aeIndex;
     }
-    return bFound;
+    return bresult;
 }
 }   // namespace ns_BSFaceGenMorphDataHead_MorphExists
 
@@ -615,19 +616,11 @@ void BSFaceGenBaseMorphExtraData::AllocateBaseVerts()
 
 // @f4 0x140684280  shared/facegen/BSFaceGenMorphData.cpp:617
 namespace ns_BSFaceGenBaseMorphExtraData_FreeBaseVerts {
-extern "C" void MemoryManager_UpdateInitState(void* self, void* arg);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, uint8_t flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 extern "C" void BSFaceGenBaseMorphExtraData_FreeBaseVerts(BSFaceGenBaseMorphExtraData* self)
 {
     void* ptr = self->pBaseVerts;
     if (ptr != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, 0);
+        operator delete[](ptr);
     }
 }
 }   // namespace ns_BSFaceGenBaseMorphExtraData_FreeBaseVerts
@@ -770,10 +763,7 @@ struct BSFaceGenBaseMorphExtraData
 	unsigned __int64 pBaseVerts;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSFaceGenBaseMorphExtraData_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void NiExtraData_dtor(BSFaceGenBaseMorphExtraData*);
 
 void BSFaceGenBaseMorphExtraData_dtor(BSFaceGenBaseMorphExtraData* apThis)
@@ -782,11 +772,7 @@ void BSFaceGenBaseMorphExtraData_dtor(BSFaceGenBaseMorphExtraData* apThis)
 	apThis->pVtable = BSFaceGenBaseMorphExtraData_vftable;
 	if (u182)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u182, false);
+	operator delete[]((void*)u182);
 	}
 	NiExtraData_dtor(apThis);
 }
@@ -1014,12 +1000,8 @@ template <class T, class TManager>
 class BSTCreateFactoryManager;
 
 // The factory manager's registration guard state word, and the manager object.
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 
 // Takes the guard for the manager once, then adds or removes a creator.
-void MemoryManager_UpdateInitState(void* manager, int32_t* guardState);
-void MemoryManager_Deallocate(void* manager, void* creator, bool remove);
 
 // Wrapper that owns the creator it registers with the manager.
 class WrinkleWeightData {
@@ -1033,29 +1015,14 @@ public:
 void WrinkleWeightData::WrinkleWeightData_dtor()
 {
     void* creator = this->pfData;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, false);
+    operator delete[](creator);
     this->pfData = 0;
 }
 }   // namespace ns_WrinkleWeightData_dtor
 
 // @f4 0x140684bc0
 namespace ns_BSFaceGenBaseMorphExtraData_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
 void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
-inline void* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
 
 struct NiExtraData_dtor_ {
     virtual ~NiExtraData_dtor_() throw();
@@ -1070,14 +1037,9 @@ struct BSFaceGenBaseMorphExtraData : NiExtraData_dtor_ {
     {
         void* buffer = pBaseVerts;
         if (buffer) {
-            void* manager = GetMemoryManager();
+            void* manager = &MemoryManager::Instance();
             MemoryManager_Deallocate(manager, buffer, false);
         }
-    }
-
-    static void operator delete(void* memory)
-    {
-        MemoryManager_Deallocate(GetMemoryManager(), memory, false);
     }
 
     void* BSFaceGenBaseMorphExtraData_scalar_deleting_dtor(uint32_t flags);
@@ -1097,10 +1059,6 @@ void* BSFaceGenBaseMorphExtraData::BSFaceGenBaseMorphExtraData_scalar_deleting_d
 namespace ns_BSFaceGenMorphData_scalar_deleting_dtor {
 extern char NiRefObject_vftable;
 extern long NiRefObject_ms_uiObjects;
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
 class BSFaceGenMorphData {
@@ -1115,10 +1073,7 @@ BSFaceGenMorphData* BSFaceGenMorphData::BSFaceGenMorphData_scalar_deleting_dtor(
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
     return this;
 }
@@ -1128,10 +1083,6 @@ BSFaceGenMorphData* BSFaceGenMorphData::BSFaceGenMorphData_scalar_deleting_dtor(
 namespace ns_BSFaceGenMorphDataHair_scalar_deleting_dtor {
 extern char NiRefObject_vftable;
 extern long NiRefObject_ms_uiObjects;
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
 class BSFaceGenMorphDataHair {
@@ -1146,10 +1097,7 @@ BSFaceGenMorphDataHair* BSFaceGenMorphDataHair::BSFaceGenMorphDataHair_scalar_de
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
     return this;
 }
@@ -1157,13 +1105,7 @@ BSFaceGenMorphDataHair* BSFaceGenMorphDataHair::BSFaceGenMorphDataHair_scalar_de
 
 // @f4 0x140684d30
 namespace ns_BSFaceGenMorphDataHead_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSFaceGenMorphDataHead_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSFaceGenMorphDataHead_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1171,9 +1113,7 @@ void* BSFaceGenMorphDataHead_scalar_deleting_dtor(void* object, uint32_t flags)
     BSFaceGenMorphDataHead_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1181,28 +1121,16 @@ void* BSFaceGenMorphDataHead_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x140684d90
 namespace ns_WrinkleWeightData_scalar_deleting_dtor {
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-extern "C" void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
-
-
 WrinkleWeightData* WrinkleWeightData_scalar_deleting_dtor(WrinkleWeightData* object, int flags)
 {
     void* block = object->pfData;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(block, false);
+    MemoryManager::Instance().Deallocate(block, false);
     object->pfData = 0;
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;

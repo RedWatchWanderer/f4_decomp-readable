@@ -98,7 +98,7 @@ void hkFreeList::freeAllMemory()
 void hkFreeList_freeAll(uint64_t *self)
 {
   int64_t value2;
-  uint64_t value3;
+  uint64_t oldActiveBlocks;
 
   self[0xd] = self[0xc];
   int64_t *value1 = (int64_t *)self[3];
@@ -110,12 +110,12 @@ void hkFreeList_freeAll(uint64_t *self)
       value2 = *value1;
     }
     *value1 = self[4];
-    value3 = self[3];
+    oldActiveBlocks = self[3];
     self[3] = 0;
     self[8] = 0;
     self[9] = 0;
     self[2] = 0;
-    self[4] = value3;
+    self[4] = oldActiveBlocks;
   }
 }
 
@@ -572,11 +572,11 @@ void* hkFreeList_bestBlockSize(void* base, uint64_t index)
 // @f4 0x1419e93c0  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:175
 int hkFreeList_calcNumBlocks(layout::hkFreeList_Block* blocks)
 {
-  int value1 = 0;
+  int result = 0;
   for (; blocks != 0; blocks = blocks->m_next) {
-    ++value1;
+    ++result;
   }
-  return value1;
+  return result;
 }
 
 // @f4 0x1419e93f0  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:980
@@ -617,10 +617,7 @@ class hkFreeList
 {
 	public:
 
-		struct Element
-		{
-			Element* m_next;
-		};
+		struct Element;
 
 		struct Block
 		{
@@ -761,17 +758,17 @@ int64_t hkFreeList_calcNumFreeElements(uint64_t *self)
 {
   uint64_t *value1;
 
-  int64_t value2 = 0;
+  int64_t result = 0;
   for (value1 = (uint64_t *)*self; value1 != nullptr; value1 = (uint64_t *)*value1)
   {
-    ++value2;
+    ++result;
   }
-  value2 += (self[9] - self[8]) / self[1];
+  result += (self[9] - self[8]) / self[1];
   for (value1 = (uint64_t *)self[4]; value1 != nullptr;
       value1 = (uint64_t *)*value1) {
-    value2 += value1[3];
+    result += value1[3];
   }
-  return value2;
+  return result;
 }
 
 // @f4 0x1419e9690  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:528
@@ -809,11 +806,11 @@ unsigned __int64 hkFreeList::_calcTotalNumElements() const
 // @f4 0x1419e96d0  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:486
 int64_t hkFreeList_calcTotalNumElements(layout::hkFreeList_Block* cur)
 {
-  int64_t value1 = 0;
+  int64_t result = 0;
   for (; cur != 0; cur = cur->m_next) {
-    value1 += cur->m_numElements;
+    result += cur->m_numElements;
   }
-  return value1;
+  return result;
 }
 
 // @f4 0x1419e9700  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:243
@@ -906,6 +903,12 @@ size_t hkFreeList::_calculateBlockAllocatedSize(Block* cur) const
 
 // @f4 0x1419e9870  Havok/common/base/memory/allocator/freelist/hkFreeList.cpp:121
 namespace ns_hkFreeList_init_2 {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    void* m_heap; // +0x58
+};
+
 class hkMemoryAllocator;
 extern DWORD hkMemoryRouter_s_memoryRouter;
 
@@ -932,7 +935,7 @@ void hkFreeList_init(hkFreeList* allocator, uint64_t elementSize, uint64_t end, 
     void* tls = elementAllocator;
     if (tls == 0) {
         tls = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls = *(void**)((uint8_t*)tls + 0x58);
+        tls = reinterpret_cast<hkMemoryRouter*>(tls)->m_heap;
     }
 
     allocator->m_elementAllocator = tls;
@@ -1246,10 +1249,7 @@ namespace ns_hkAlgorithm_quickSortRecursive_hkFreeList {
 class hkFreeList
 {
 public:
-    struct Element
-    {
-        Element* m_next;
-    };
+    struct Element;
 };
 
 namespace hkAlgorithm

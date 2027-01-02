@@ -75,13 +75,13 @@ struct hclBufferDefinition
 hkBool* hclBufferDefinition_checkBufferValidity(hclBufferDefinition* apArg1, hkBool* __restrict apArg2, hclBuffer* buffer)
 {
     unsigned int value = buffer->m_positions_m_numElements;
-    unsigned int value2 = buffer->m_biTangents_m_numElements;
-    unsigned int value3 = buffer->m_tangents_m_numElements;
-    unsigned int value4 = buffer->m_normals_m_numElements;
-    unsigned int value5 = value3 > value2 ? value3 : value2;
-    if (value4 > value5)
+    unsigned int numElements = buffer->m_biTangents_m_numElements;
+    unsigned int numElements2 = buffer->m_tangents_m_numElements;
+    unsigned int numElements3 = buffer->m_normals_m_numElements;
+    unsigned int value5 = numElements2 > numElements ? numElements2 : numElements;
+    if (numElements3 > value5)
     {
-        value5 = value4;
+        value5 = numElements3;
     }
     if (value > value5)
     {
@@ -96,23 +96,23 @@ hkBool* hclBufferDefinition_checkBufferValidity(hclBufferDefinition* apArg1, hkB
             apArg2->m_bool = (uint8_t)zero;
         }
     }
-    if (value4 != 0)
+    if (numElements3 != 0)
     {
-        if (value4 != value5)
+        if (numElements3 != value5)
         {
             apArg2->m_bool = (uint8_t)zero;
         }
     }
-    if (value3 != 0)
+    if (numElements2 != 0)
     {
-        if (value3 != value5)
+        if (numElements2 != value5)
         {
             apArg2->m_bool = (uint8_t)zero;
         }
     }
-    if (value2 != 0)
+    if (numElements != 0)
     {
-        if (value2 != value5)
+        if (numElements != value5)
         {
             apArg2->m_bool = (uint8_t)zero;
         }
@@ -121,10 +121,9 @@ hkBool* hclBufferDefinition_checkBufferValidity(hclBufferDefinition* apArg1, hkB
     {
         apArg2->m_bool = (uint8_t)zero;
     }
-    unsigned int value6 = apArg1->m_numTriangles;
-    if (value6 != 0)
+    if (apArg1->m_numTriangles != 0)
     {
-        if (buffer->m_triangles_m_numElements != value6)
+        if (buffer->m_triangles_m_numElements != apArg1->m_numTriangles)
         {
             apArg2->m_bool = (uint8_t)zero;
         }
@@ -171,8 +170,7 @@ struct Object
 
 unsigned char buffersOverlap(Object* bufferA, hclVectorBuffer* bufferB)
 {
-	unsigned __int64 v0 = (unsigned __int64)bufferB->m_stride + bufferB->m_bufferStart;
-	if (bufferA->m_bufferStart >= (v0))
+	if (bufferA->m_bufferStart >= ((unsigned __int64)bufferB->m_stride + bufferB->m_bufferStart))
 	{
 	return 0;
 	}

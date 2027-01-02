@@ -70,38 +70,31 @@ extern uint64_t IRendererResourceManager_pInstance;
 void NiParticles_CopyMembers(NiParticles* self, NiParticles* pDest)
 {
     BSGeometry_CopyMembers();
-    const uint16_t value2 = self->sFarFadeBegin;
-    const uint64_t value3 = reinterpret_cast<uint64_t>(pDest->pRendererData);
-    pDest->sFarFadeBegin = static_cast<uint16_t>(static_cast<uint32_t>(value2));
-    const uint16_t value5 = self->sFarFadeEnd;
-    pDest->sFarFadeEnd = static_cast<uint16_t>(static_cast<uint32_t>(value5));
-    const uint16_t value7 = self->sNearFadeBegin;
-    pDest->sNearFadeBegin = static_cast<uint16_t>(static_cast<uint32_t>(value7));
-    const uint16_t value9 = self->sNearFadeEnd;
-    pDest->sNearFadeEnd = static_cast<uint16_t>(static_cast<uint32_t>(value9));
-    if (value3 == 0) {
+    const uint64_t destRendererData = reinterpret_cast<uint64_t>(pDest->pRendererData);
+    pDest->sFarFadeBegin = static_cast<uint16_t>(static_cast<uint32_t>(self->sFarFadeBegin));
+    pDest->sFarFadeEnd = static_cast<uint16_t>(static_cast<uint32_t>(self->sFarFadeEnd));
+    pDest->sNearFadeBegin = static_cast<uint16_t>(static_cast<uint32_t>(self->sNearFadeBegin));
+    pDest->sNearFadeEnd = static_cast<uint16_t>(static_cast<uint32_t>(self->sNearFadeEnd));
+    if (destRendererData == 0) {
         const uint64_t value11 = reinterpret_cast<uint64_t>(self->pRendererData);
         if (value11 == 0) {
             return;
         }
         const uint64_t value12 = IRendererResourceManager_pInstance;
-        const uint64_t value13 = *reinterpret_cast<const uint64_t*>(value12);
         const uint64_t callResult2 = reinterpret_cast<DispatchInterface141bb6a10_7f*>(value12)->IncRefParticleShape(value11);
         const uint64_t value15 = reinterpret_cast<uint64_t>(self->pRendererData);
         const uint64_t callResult3 = BSGeometry_SetRendererData(reinterpret_cast<uint64_t>(pDest), value15);
         return;
     }
     const uint64_t value11 = IRendererResourceManager_pInstance;
-    const uint64_t value12 = *reinterpret_cast<const uint64_t*>(value11);
-    const uint64_t callResult2 = reinterpret_cast<IRendererResourceManager*>(value11)->DecRefParticleShape(value3);
-    const uint64_t value14 = reinterpret_cast<uint64_t>(self->pRendererData);
-    if (value14 == 0) {
+    const uint64_t callResult2 = reinterpret_cast<IRendererResourceManager*>(value11)->DecRefParticleShape(destRendererData);
+    const uint64_t rendererData = reinterpret_cast<uint64_t>(self->pRendererData);
+    if (rendererData == 0) {
         return;
     }
     const uint64_t value15 = IRendererResourceManager_pInstance;
-    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141bb6a10_7f*>(value15)->IncRefParticleShape(value14);
-    const uint64_t value18 = reinterpret_cast<uint64_t>(self->pRendererData);
-    BSGeometry_SetRendererData(reinterpret_cast<uint64_t>(pDest), value18);
+    const uint64_t callResult3 = reinterpret_cast<DispatchInterface141bb6a10_7f*>(value15)->IncRefParticleShape(rendererData);
+    BSGeometry_SetRendererData(reinterpret_cast<uint64_t>(pDest), reinterpret_cast<uint64_t>(self->pRendererData));
 }
 }   // namespace ns_NiParticles_CopyMembers
 
@@ -439,25 +432,7 @@ public:
 
 // Gamebryo's object stream: virtual slots 00-0B and the output stream after CommonLibF4 NiStream.h (overloads are
 // declared in reverse, the order Visual C++ gives their slots).
-class NiStream
-{
-public:
-    virtual ~NiStream();
-    virtual bool Load(const char* fileName);
-    virtual bool Load(char* buffer, uint64_t bufferSize);
-    virtual bool Load(NiBinaryStream* input);
-    virtual bool Save(const char* fileName);
-    virtual bool Save(char*& buffer, uint64_t& bufferSize);
-    virtual bool Save(NiBinaryStream* output);
-    virtual bool RegisterFixedString(const BSFixedString& string);
-    virtual bool RegisterSaveObject(NiObject* object);
-    virtual void ChangeObject(NiObject* newObject);
-    virtual uint32_t GetLinkIDFromObject(const NiObject* object) const;
-    virtual void SaveLinkID(const NiObject* object);
-
-    unsigned char unknown008[0x398];
-    NiBinaryStream* m_pkOstr;        // src: CommonLibF4 NiStream.h
-};
+class NiStream;
 
 // src: RTTI (BSGeometry)
 class BSGeometry : public NiObject
@@ -497,7 +472,7 @@ public:
     virtual void Unk03();
     virtual void Unk04();
     virtual void Unk05();
-    virtual uint64_t Read(void* destination, uint32_t size);
+    virtual uint64_t DoWrite(void* destination, uint32_t size);
 
     uint64_t m_uiAbsoluteCurrentPos;
 };
@@ -536,22 +511,22 @@ void NiParticles_SaveBinary(Record_141bb6d80* record, Loader_141bb6d80* loader)
 {
     BSGeometry_SaveBinary(record, loader);
     Stream_141bb6d80* stream = loader->m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->Read(&record->sFarFadeBegin, 2);
+    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->sFarFadeBegin, 2);
     stream = loader->m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->Read(&record->sFarFadeEnd, 2);
+    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->sFarFadeEnd, 2);
     stream = loader->m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->Read(&record->sNearFadeBegin, 2);
+    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->sNearFadeBegin, 2);
     stream = loader->m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->Read(&record->sNearFadeEnd, 2);
+    stream->m_uiAbsoluteCurrentPos += stream->DoWrite(&record->sNearFadeEnd, 2);
     loader->SaveLinkID(record->m_spModelData);
 }
 
 // @f4 0x141bb6e50  gamebryo/corelibs/nimain/NiParticles.cpp:163
-void BSGeometry_IsEqual();
+bool BSGeometry_IsEqual();
 
-void NiParticles_IsEqual(void)
+bool NiParticles_IsEqual(void)
 {
-    BSGeometry_IsEqual();
+    return BSGeometry_IsEqual();
 }
 
 // @f4 0x141bb6e60  gamebryo/corelibs/nimain/NiParticles.cpp:86
@@ -858,37 +833,13 @@ NiParticles* NiParticles::NiParticles_ctor()
 
 // @f4 0x141bb72b0  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_NiParticlesData_operator_assign {
-// Smart pointer assignment from a raw pointer: takes a reference to the new object and releases the old one.
-
-class NiRefObject  // src: RTTI
-{
-public:
-	virtual void Unk00();
-	virtual void DeleteThis();
-
-	long m_uiRefCount;  // 08
-};
-
-struct NiRefPointer
-{
-	NiRefPointer& NiPointer_NiParticlesData_operator_assign(NiRefObject* a_object);
-
-	NiRefObject* object;  // 00
-};
-
-NiRefPointer& NiRefPointer::NiPointer_NiParticlesData_operator_assign(NiRefObject* apObject)
-{
-	NiRefObject* ptmp = object;
-	if (ptmp != apObject) {
-		if (apObject)
-			_InterlockedIncrement(&apObject->m_uiRefCount);
-		object = apObject;
-		if (ptmp && _InterlockedDecrement(&ptmp->m_uiRefCount) == 0)
-			ptmp->DeleteThis();
-	}
-	return *this;
-}
+// Only the counted base of the class matters here.
+class NiParticlesData : public NiRefObject {};
 }   // namespace ns_NiPointer_NiParticlesData_operator_assign
+template NiPointer<ns_NiPointer_NiParticlesData_operator_assign::NiParticlesData>&
+    NiPointer<ns_NiPointer_NiParticlesData_operator_assign::NiParticlesData>::operator=(
+        ns_NiPointer_NiParticlesData_operator_assign::NiParticlesData*);
+
 
 // @f4 0x141bb7310
 namespace ns_NiParticles_scalar_deleting_dtor {

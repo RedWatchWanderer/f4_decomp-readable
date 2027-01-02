@@ -887,7 +887,7 @@ hkGeometryUtils::Node::Edge::Edge(const Edge& other)
 namespace ns_hkGeometryUtils_Node_Edge_hasTriangleSameWinding {
 namespace hkGeometryUtils {
 struct Node {
-    struct Triangle { int m_a, m_b, m_c, m_d, m_e, m_f; };
+    struct Triangle { int m_a, m_indices_1, m_c, m_d, m_e, m_f; };
     struct Edge {
         bool hasTriangleSameWinding(const Triangle& triangle, int& triIndex);
         uint64_t m_key;                     // 00
@@ -902,7 +902,7 @@ bool hkGeometryUtils::Node::Edge::hasTriangleSameWinding(const Triangle& triangl
     triIndex = -1;
     for (int i = 0; i < m_triangles.getSize(); i++) {
         const Triangle& t = m_triangles[i];
-        if (triangle.m_a == t.m_a && triangle.m_b == t.m_b && triangle.m_c == t.m_c) {
+        if (triangle.m_a == t.m_a && triangle.m_indices_1 == t.m_indices_1 && triangle.m_c == t.m_c) {
             triIndex = m_triangleIndices[i];
             return true;
         }
@@ -2317,11 +2317,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkGeometryUtils_Node_Edge_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x38);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x38);
   }
 }
 }   // namespace ns_hkGeometryUtils_Node_Edge_operator_delete
@@ -2544,12 +2544,12 @@ struct Triangle
 
 struct Object3
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
-    int mc; // +0xc
-    int m10; // +0x10
-    int m14; // +0x14
+    int m_indices_0; // +0x0
+    int m_indices_1; // +0x4
+    int m_indices_2; // +0x8
+    int m_sortedIndices_0; // +0xc
+    int m_sortedIndices_1; // +0x10
+    int m_sortedIndices_2; // +0x14
 };
 
 void hkArrayUtil_reserveMore(void*, hkArrayBase_hkGeometryUtils_Node_Triangle*, int);
@@ -2563,12 +2563,12 @@ void hkArrayBase_hkGeometryUtils_Node_Triangle_pushBack(hkArrayBase_hkGeometryUt
     if (((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 24) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 24);
-        sub->m0 = t->m_indices[0];
-        sub->m4 = t->m_indices[1];
-        sub->m8 = t->m_indices[2];
-        sub->mc = t->m_sortedIndices[0];
-        sub->m10 = t->m_sortedIndices[1];
-        sub->m14 = t->m_sortedIndices[2];
+        sub->m_indices_0 = t->m_indices[0];
+        sub->m_indices_1 = t->m_indices[1];
+        sub->m_indices_2 = t->m_indices[2];
+        sub->m_sortedIndices_0 = t->m_sortedIndices[0];
+        sub->m_sortedIndices_1 = t->m_sortedIndices[1];
+        sub->m_sortedIndices_2 = t->m_sortedIndices[2];
     }
     ++apArg1->m_size;
 }

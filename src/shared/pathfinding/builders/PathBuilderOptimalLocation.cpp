@@ -6,6 +6,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include "shared/IPathBuilderFactoryBase.h"
+#include "MemoryManager.h"
 
 // @f4 0x1407a6390  bspathfinding/BSPathfind.h:553
 namespace ns_AutoRegisterPathBuilderFactory_ctor_PathingRequestOptimalLocation {
@@ -65,15 +66,6 @@ public:
 	class PathBuilderOptimalLocationPath;
 };
 
-struct MemoryManager
-{
-	void MemoryManager_UpdateInitState(int32_t* a_state);
-	void MemoryManager_Deallocate(void* a_memory, bool a_aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 template <class Request, class Builder>
 class AutoRegisterPathBuilderFactory : public IPathBuilderFactoryBase  // src: RTTI
 {
@@ -82,9 +74,7 @@ public:
 
 	static void operator delete(void* a_memory)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(a_memory, false);
+		MemoryManager::Instance().Deallocate(a_memory, false);
 	}
 };
 

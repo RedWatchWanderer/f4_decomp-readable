@@ -11,6 +11,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
@@ -170,7 +171,7 @@ struct Object2
     uint8_t pad0[0x8];
     unsigned char m8;
     uint8_t pad9[0x7];
-    void* m10;
+    void* pNext;
 };
 
 struct Table
@@ -204,10 +205,10 @@ void BGSAudio_KillSDM()
             do
             {
                 --value2;
-                if ((&cur->m10)[0] != 0)
+                if ((&cur->pNext)[0] != 0)
                 {
                     BSTScatterTableKernel_NoOpFunctor_uint_TESForm(cur, &cur->m8);
-                    cur->m10 = 0;
+                    cur->pNext = 0;
                 }
                 cur = (Object2*)((uint8_t*)cur + 0x18);
             } while (value2 != 0);
@@ -420,15 +421,15 @@ void BGSAudio_PlayOneShot_BGSSoundDescriptorForm(const BGSSoundDescriptorForm* a
 {
     if (apSound == 0) return;
 
-    float distance;
+    float fdistance;
     if (apPosition != 0)
     {
         void* mgr = BSAudioManager_QInstance();
-        distance = BSAudioManager_GetListenerDistance(mgr, apPosition);
+        fdistance = BSAudioManager_GetListenerDistance(mgr, apPosition);
     }
     else
     {
-        distance = 0.0f;
+        fdistance = 0.0f;
     }
 
     struct { uint32_t a; uint8_t b; uint8_t c; } soundHand;
@@ -438,7 +439,7 @@ void BGSAudio_PlayOneShot_BGSSoundDescriptorForm(const BGSSoundDescriptorForm* a
 
     aiOtherFlags |= 0x10;
 
-    BSAudioManager_GetSoundHandle((BSAudioManager_QInstance()), &soundHand, (uint8_t*)apSound + 0x20, distance, aiOtherFlags, 0);
+    BSAudioManager_GetSoundHandle((BSAudioManager_QInstance()), &soundHand, (uint8_t*)apSound + 0x20, fdistance, aiOtherFlags, 0);
 
     if (apToFollow != 0)
     {
@@ -1604,17 +1605,6 @@ uint32_t BGSAudio_lambda_3bd7ec2c_operator_call(ScrapCollectVisitor* visitor, BS
 
 // @f4 0x140830530  shared/audio/BGSAudio.cpp:170
 namespace ns_BGSAudio_lambda_e6371a22_operator_call {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-inline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -1635,7 +1625,7 @@ uint32_t BGSAudio_lambda_e6371a22_operator_call(void* unused, KeywordStringSearc
         }
         BSTArrayBase_dtor(&apNode->base);
         BSTArrayHeapAllocator_dtor(&apNode->allocator);
-        GetMemoryManager().Deallocate(apNode, false);
+        operator delete(apNode);
     }
     return BSContainer::Continue;
 }
@@ -1766,8 +1756,7 @@ extern unsigned char SKMSearchTree[];
 
 uint32_t BGSAudio_lambda_58e8db15_operator_call(uint64_t self, TESForm* apForm)
 {
-    const uint32_t value1 = apForm->iFormFlags;
-    if ((static_cast<uint8_t>((value1 >> 5)) & 1) != 0) {
+    if ((static_cast<uint8_t>((apForm->iFormFlags >> 5)) & 1) != 0) {
         return 1;
     }
     KeywordStringSearchTree_Insert(reinterpret_cast<uintptr_t>(SKMSearchTree));
@@ -2703,22 +2692,21 @@ bool FormToSoundDescriptor_BGSSoundDescriptorForm(TESForm* apForm, uint64_t arpD
 {
     *reinterpret_cast<uint64_t*>(arpDescriptor) = static_cast<uint64_t>(0);
     if (apForm != 0) {
-        const uint8_t value311 = apForm->cFormType;
-        if (static_cast<uint8_t>(static_cast<uint32_t>(value311)) == 0x12) {
-            const uint32_t value391 = apForm->iFormFlags;
-            if ((static_cast<uint8_t>((value391 >> 3)) & 1) == 0) {
+        const uint8_t formType = apForm->cFormType;
+        if (static_cast<uint8_t>(static_cast<uint32_t>(formType)) == 0x12) {
+            if ((static_cast<uint8_t>((apForm->iFormFlags >> 3)) & 1) == 0) {
                 TESForm_InitItem();
             }
             const uint64_t value541 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<uint64_t>(apForm) + 0x68);
             *reinterpret_cast<uint64_t*>(arpDescriptor) = value541;
         } else {
-            if (static_cast<uint8_t>(static_cast<uint32_t>(value311)) == 0x84) {
+            if (static_cast<uint8_t>(static_cast<uint32_t>(formType)) == 0x84) {
                 *reinterpret_cast<uint64_t*>(arpDescriptor) = reinterpret_cast<uint64_t>(apForm);
             }
         }
     }
-    const uint64_t value701 = *reinterpret_cast<const uint64_t*>(arpDescriptor);
-    bool result = value701 != static_cast<uint64_t>(0);
+    const uint64_t descriptor = *reinterpret_cast<const uint64_t*>(arpDescriptor);
+    bool result = descriptor != static_cast<uint64_t>(0);
     return result;
 }
 
@@ -2956,13 +2944,7 @@ void LooseAudioRegistrar_dtor(LooseAudioRegistrar* apThis)
 
 // @f4 0x140831940
 namespace ns_BSTEventSink_BSResource_NameFoundEvent_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTEventSink_BSResource_NameFoundEvent_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_BSResource_NameFoundEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -2971,12 +2953,7 @@ void* BSTEventSink_BSResource_NameFoundEvent_scalar_deleting_dtor(PolymorphicObj
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -2993,11 +2970,6 @@ struct PooledArray {
 
 void BSTArrayBase_dtor(BSTArrayBase* array);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 
 // Original: (anonymous namespace)::KeywordStringSearchNode::scalar deleting destructor. src: reasoned name (scalar deleting destructor of a pooled array)
 PooledArray* DestroyPooledArray(PooledArray* array, uint32_t flags)
@@ -3009,9 +2981,7 @@ PooledArray* DestroyPooledArray(PooledArray* array, uint32_t flags)
     BSTArrayBase_dtor(&array->count);
     BSTArrayHeapAllocator_dtor(&array->allocator);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, array, 0);
+        operator delete(array);
     }
     return array;
 }
@@ -3026,13 +2996,9 @@ struct LooseAudioRegistrar
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSTEventSink_BSResource_NameFoundEvent_vftable[];
 extern unsigned char LooseAudioRegistrar_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_LooseAudioRegistrar;
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSResource_UnregisterNameFoundEventSink(LooseAudioRegistrar*, int);
 
 void* LooseAudioRegistrar_scalar_deleting_dtor(LooseAudioRegistrar* apArg1, int apArg2)
@@ -3043,11 +3009,7 @@ void* LooseAudioRegistrar_scalar_deleting_dtor(LooseAudioRegistrar* apArg1, int 
     apArg1->m0 = BSTEventSink_BSResource_NameFoundEvent_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3891,11 +3853,7 @@ struct ScatterTable {
 };
 
 extern ScatterTable SoundLookupMap;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 int atexit_atonexit(void (*function)());
 void atexit_SoundLookupMap();
 
@@ -3913,11 +3871,8 @@ void init_SoundLookupMap()
     SoundLookupMap.free = capacity;
     SoundLookupMap.good = capacity;
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
     ScatterTableEntry* entries =
-        static_cast<ScatterTableEntry*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ScatterTableEntry) * capacity, 0, false));
+        static_cast<ScatterTableEntry*>(MemoryManager::Instance().Allocate(sizeof(ScatterTableEntry) * capacity, 0, false));
     SoundLookupMap.entries = entries;
 
     if (entries) {

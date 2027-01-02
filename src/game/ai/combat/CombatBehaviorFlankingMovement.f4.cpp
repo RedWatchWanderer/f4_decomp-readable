@@ -13,6 +13,7 @@
 #include <xmmintrin.h>
 #include <float.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Actor.h"
 #include "AITimer.h"
 #include "NiPointer.h"
@@ -104,7 +105,7 @@ public:
         IN_USE_BIT = 1 << (INDEX_BITS + AGE_BITS)
     };
 
-    bool IsInUse() const { return (iBits & IN_USE_BIT) != 0; }
+    unsigned int IsInUse() const { return iBits & IN_USE_BIT; }
     uint32_t QAge() const { return iBits & AGE_MASK; }
 
     uint32_t iBits;
@@ -354,7 +355,7 @@ public:
 		IN_USE_BIT = 1 << (INDEX_BITS + AGE_BITS)
 	};
 
-	bool IsInUse() const { return (iBits & IN_USE_BIT) != 0; }
+	unsigned int IsInUse() const { return iBits & IN_USE_BIT; }
 	uint32_t QAge() const { return iBits & AGE_MASK; }
 
 	uint32_t iBits;
@@ -569,7 +570,7 @@ public:
 		IN_USE_BIT = 1 << (INDEX_BITS + AGE_BITS)
 	};
 
-	bool IsInUse() const { return (iBits & IN_USE_BIT) != 0; }
+	unsigned int IsInUse() const { return iBits & IN_USE_BIT; }
 	uint32_t QAge() const { return iBits & AGE_MASK; }
 
 	uint32_t iBits;
@@ -1707,10 +1708,6 @@ public:
   AITimer UpdateTimer;
   bool IsClear(unsigned bit) const { return ((~(Flags >> bit)) & 1) != 0; }
   CombatDisableAimController(void *, unsigned, CommandOptions);
-  // The caller checks for allocation failure before calling the constructor.
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 class CombatBehaviorFlankDistant {
 public:
@@ -2336,12 +2333,6 @@ void* CombatPathUtilities_CreateGenericPath_CombatPathingGoalPolicyFlank(void* a
 
 // @f4 0x14112b5d0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyDistract {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, size_t flags);
-
 struct BSPathingSolution {
     int uiRefCount;
     void Release() {
@@ -2357,10 +2348,7 @@ void BSPathingSolution_dtor(BSPathingSolution* object);
 inline void BSPathingSolution::Destroy()
 {
     BSPathingSolution_dtor(this);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+    MemoryManager::Instance().Deallocate(this, false);
 }
 
 struct BSTSmartPointer_BSPathingSolution {
@@ -2423,12 +2411,6 @@ bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyDistract(Ow
 
 // @f4 0x14112b6d0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFlank {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, size_t flags);
-
 struct BSPathingSolution {
     int uiRefCount;
     void Release() {
@@ -2444,10 +2426,7 @@ void BSPathingSolution_dtor(BSPathingSolution* object);
 inline void BSPathingSolution::Destroy()
 {
     BSPathingSolution_dtor(this);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+    MemoryManager::Instance().Deallocate(this, false);
 }
 
 struct BSTSmartPointer_BSPathingSolution {
@@ -2510,12 +2489,6 @@ bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFlank(Owner
 
 // @f4 0x14112b7d0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFlankDistant {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, size_t flags);
-
 struct BSPathingSolution {
     int uiRefCount;
     void Release() {
@@ -2531,10 +2504,7 @@ void BSPathingSolution_dtor(BSPathingSolution* object);
 inline void BSPathingSolution::Destroy()
 {
     BSPathingSolution_dtor(this);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+    MemoryManager::Instance().Deallocate(this, false);
 }
 
 struct BSTSmartPointer_BSPathingSolution {
@@ -3712,7 +3682,6 @@ public:
 };
 
 class CombatObject : public NiRefObject {};
-class CombatSharedObject : public NiRefObject {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
 class CombatObjectT {

@@ -18,6 +18,7 @@
 #include "types/NiRTTI.h"
 #include "types/ScreenSplatter.h"
 #include "BSTArray.inl"
+#include "NewOverloads.h"
 
 // @f4 0x1401e4ab0  shared/misc/ScreenSplatter.cpp:47
 namespace ns_BSSplatterExtraData_InitSDM {
@@ -284,23 +285,15 @@ NiPoint2* NiPoint2_operator_add(const NiPoint2* object, NiPoint2* output, const 
 // @f4 0x1401e64d0
 namespace ns_BSSplatterExtraData_scalar_deleting_dtor {
 struct NiExtraData;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void NiExtraData_dtor(NiExtraData* data);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 NiExtraData* BSSplatterExtraData_scalar_deleting_dtor(NiExtraData* data, uint32_t flags)
 {
     NiExtraData_dtor(data);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, data, false);
+        operator delete(data);
     }
     return data;
 }
@@ -315,12 +308,11 @@ extern uint64_t sBloodSplatterFlare01Filename_uValue_str;
 
 void ScreenSplatterTextureManager_Begin(uint64_t self)
 {
-    const uint64_t value1 = sBloodSplatterAlpha01OPTFilename_uValue_str;
-    BSTextureDB_Request_char(value1, self + 0x8, 1, 0, 0, 0, 0, 0, 1);
-    const uint64_t value3 = sBloodSplatterColor01OPTFilename_uValue_str;
-    BSTextureDB_Request_char(value3, self, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
-    const uint64_t value5 = sBloodSplatterFlare01Filename_uValue_str;
-    BSTextureDB_Request_char(value5, self + 0x10, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
+    BSTextureDB_Request_char(sBloodSplatterAlpha01OPTFilename_uValue_str, self + 0x8, 1, 0, 0, 0, 0, 0, 1);
+    const uint64_t bloodSplatterColor01OPTFilename = sBloodSplatterColor01OPTFilename_uValue_str;
+    BSTextureDB_Request_char(bloodSplatterColor01OPTFilename, self, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
+    const uint64_t bloodSplatterFlare01Filename = sBloodSplatterFlare01Filename_uValue_str;
+    BSTextureDB_Request_char(bloodSplatterFlare01Filename, self + 0x10, 1, 0, 0, 0, static_cast<uint8_t>(0), static_cast<uint8_t>(0), 1);
 }
 
 // @f4 0x1401e65e0  bscore/BSRandom.h:56

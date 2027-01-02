@@ -1,4 +1,5 @@
 // Functions of Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection in the original source (src: PDB 1.10.155).
+#define HKARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <cstdint>
@@ -6,6 +7,7 @@
 #include <stdint.h>
 #include "shared/AllocatorVtable.h"
 #include "shared/hkArr.h"
+#include "shared/hkArray.h"
 
 // @f4 0x141a5e840  Havok/geometry/internal/classes/reflections/InternalhkcdDynamicTreeReflection.cpp:91
 void finishLoadedObjecthkcdDynamicTreeDefaultTree32Storage()
@@ -481,41 +483,14 @@ template struct hkArray<Elem>;
 
 // @f4 0x141a5eeb0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkcdDynamicTree_CodecInt16_hkContainerHeapAllocator_dtor {
-// src: PC_PDB_2019 0x140060630 (twin 0x141a5eeb0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
+// hkcdDynamicTree::CodecInt16
+struct CodecInt16
+{
+    char unknown[0x20];
 };
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f[4];
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    void clearAndDeallocate() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hkcdDynamicTree_CodecInt16_hkContainerHeapAllocator_dtor
+template hkArray<ns_hkArray_hkcdDynamicTree_CodecInt16_hkContainerHeapAllocator_dtor::CodecInt16, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x141a5ef20
 namespace ns_hkcdDynamicTree_DefaultTree48Storage_dtor {
@@ -916,8 +891,8 @@ hkcdDynamicTree_Tree_hkcdDynamicTree_DynamicStorage32* hkcdDynamicTree_Tree_scal
     apArg1->m_nodes_m_capacityAndFlags = 0x80000000;
     if ((apArg2 & 1) != 0)
     {
-        Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(apArg1, 0x28);
+        Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, 0x28);
     }
     return apArg1;
 }

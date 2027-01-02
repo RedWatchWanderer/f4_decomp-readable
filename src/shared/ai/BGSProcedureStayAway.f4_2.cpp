@@ -6,7 +6,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <float.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "TESObjectREFR.h"
 #include "BSPointerHandle.h"
@@ -19,6 +19,7 @@
 #include "shared/BGSTypedItem.h"
 #include "shared/BSPathingRequest.h"
 #include "BSHandleRefObject.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140028070  shared/ai/BGSProcedureStayAway.cpp:259
 namespace ns_BGSProcedureStayAwayExecState_GetClosestAvoidedRef {
@@ -31,15 +32,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) throw() {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }
@@ -478,9 +479,6 @@ struct AvoidNodeStorage : BSTArrayHeapAllocator, BSTArrayBase {};
 
 class BSPathingAvoidNodeArray : public AvoidNodeStorage, public BSIntrusiveRefCounted {
 public:
-  static void *operator new(size_t bytes) {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
   BSPathingAvoidNodeArray() { uiRefCount = 0; }
   void Reserve(unsigned count) {
     unsigned allocated = capacity;
@@ -562,7 +560,7 @@ BSPathingAvoidNodeArray *BGSProcedureStayAwayExecState::CreateAvoidNodeArray() {
     }
     const float cost = fAvoidNodeRadius * fAvoidNodeRadius;
     BSPathingAvoidNode avoidNode(ref->data.Location, fAvoidNodeRadius,
-                                 cost > 100.0f ? cost : 100.0f);
+                                 BSMAX(cost, 100.0f));
     nodes->Add(avoidNode);
     ++index;
   }

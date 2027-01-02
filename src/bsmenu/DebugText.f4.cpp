@@ -4,6 +4,7 @@
 #include "BSTArray_inst.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <algorithm>
 #include "BSTArray.h"
@@ -273,7 +274,6 @@ public:
 struct DebugTextData
 {
 	~DebugTextData();
-	static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 	void* pUnk00;
 	void* pUnk08;
@@ -286,7 +286,6 @@ template <class T>
 class NiTListItem
 {
 public:
-	static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 	NiTListItem* m_pkNext;
 	NiTListItem* m_pkPrev;
@@ -447,12 +446,7 @@ DebugText::~DebugText()
 
 // @f4 0x14211b100  bsmenu/DebugText.cpp:572
 namespace ns_DebugText_Print {
-struct DrawText {
-  virtual void Destroy();
-  virtual void AddRef();
-  virtual void Release();
-  virtual void SetText(const char *, size_t);
-};
+struct DrawText;
 class NiNode;
 struct DebugTextData {
   float fX, fY;
@@ -464,17 +458,10 @@ struct DebugTextData {
   DrawText *pDrawText;
   DebugTextData();
 };
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) unsigned etMemContextS;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 extern bool BSStringT_char_1_DynamicMemoryManagementPol_Set(void *, const char *, size_t);
 static inline void *allocate(size_t size) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), size,
-                       0, false);
+  return operator new(size);
 }
 struct MemoryContext {
   unsigned previous;
@@ -515,11 +502,11 @@ int DebugText::Print(const char *apText, int aiIndex) {
   {
     BSAutoLock<BSSpinLock> guard(PrintLock);
 
-    for (unsigned i = 0; !found && i < xPrintData.size; ++i) {
-      if (xPrintData[i]->iIndex == aiIndex) {
-        BSStringT_char_1_DynamicMemoryManagementPol_Set(xPrintData[i]->pTextData->pText, apText, 0);
+    for (unsigned iprintItemCt = 0; !found && iprintItemCt < xPrintData.size; ++iprintItemCt) {
+      if (xPrintData[iprintItemCt]->iIndex == aiIndex) {
+        BSStringT_char_1_DynamicMemoryManagementPol_Set(xPrintData[iprintItemCt]->pTextData->pText, apText, 0);
         found = true;
-        xPrintData[i]->eType = 0;
+        xPrintData[iprintItemCt]->eType = 0;
       }
     }
     if (!found) {
@@ -1253,25 +1240,6 @@ DebugTextData::DebugTextData() {
 
 // @f4 0x14211c590  bsmenu/DebugText.cpp:65
 namespace ns_DebugTextData_dtor {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 template <class T, int N>
 class DynamicMemoryManagementPol
 {
@@ -1283,7 +1251,7 @@ protected:
         T* pBuffer = rpBuffer;
         if (pBuffer)
         {
-            MemoryManager::GetSingleton().Deallocate(pBuffer, false);
+            MemoryManager::Instance().Deallocate(pBuffer, false);
             rpBuffer = 0;
         }
     }

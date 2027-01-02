@@ -297,7 +297,7 @@ extern "C" void* imp_strtoi64;
 struct BSUserContent {
     uint8_t unk00[0x48];
     uint8_t unk48[0x10];
-    uint32_t unk58;
+    uint32_t iContentId;
 };
 
 extern "C" void BSPlatform_BSUserContent_SetContentIdString(BSUserContent* self, const char* apContentId)
@@ -305,12 +305,12 @@ extern "C" void BSPlatform_BSUserContent_SetContentIdString(BSUserContent* self,
     if (apContentId != nullptr && *apContentId != 0) {
         BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk48, apContentId, 0);
         typedef long long (__cdecl *StrToI64Fn)(const char*, char**, int);
-        self->unk58 = static_cast<uint32_t>(
+        self->iContentId = static_cast<uint32_t>(
             reinterpret_cast<StrToI64Fn>(imp_strtoi64)(apContentId, nullptr, 10));
         return;
     }
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk48, "", 0);
-    self->unk58 = 0;
+    self->iContentId = 0;
 }
 }   // namespace ns_BSPlatform_BSUserContent_SetContentIdString
 
@@ -2373,12 +2373,12 @@ struct BSSearchParams
 struct Object2
 {
     uint8_t pad0[0x10];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 struct Object3
 {
-    void* m0; // +0x0
+    void* pString; // +0x0
 };
 
 void operator_delete_array(void*);
@@ -2392,18 +2392,16 @@ void BSSearchParams::ClearCategories()
     {
         Object2* sub = (Object2*)&Categories_pBuffer;
         Object3* value6 = (Object3*)Categories_pBuffer;
-        if (sub->m10 != 0)
+        if (sub->iSize != 0)
         {
-            void* value2 = Categories_pBuffer;
-            int value3 = sub->m10;
-            Object3* cur = (Object3*)value2;
-            unsigned __int64 cur2 = (unsigned int)value3;
+            Object3* cur = (Object3*)Categories_pBuffer;
+            unsigned __int64 cur2 = (unsigned int)sub->iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->pString != 0)
                 {
-                    operator_delete_array(cur->m0);
-                    cur->m0 = 0;
+                    operator_delete_array(cur->pString);
+                    cur->pString = 0;
                 }
                 cur = (Object3*)((uint8_t*)cur + 0x10);
                 --cur2;
@@ -2411,7 +2409,7 @@ void BSSearchParams::ClearCategories()
             value6 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->m10 = 0;
+        sub->iSize = 0;
         value7 = value6;
         value8 = sub;
     }
@@ -3139,7 +3137,7 @@ struct BNetImage;
 
 struct BNetImage
 {
-	unsigned __int64 u0;
+	unsigned __int64 sImageURL_pString;
 	unsigned int u8;
 	char pad0c[0x4];
 	unsigned __int64 uiImageSize;
@@ -3149,7 +3147,7 @@ void BSStringT_char_1_DynamicMemoryManagementPol_Set(BNetImage*, unsigned __int6
 
 BNetImage* BSPlatform_BNetImage_ctor_char(BNetImage* apThis, unsigned __int64 apImageURL, unsigned __int64 auiImageSize)
 {
-	apThis->u0 = 0;
+	apThis->sImageURL_pString = 0;
 	apThis->u8 = 0;
 	BSStringT_char_1_DynamicMemoryManagementPol_Set(apThis, apImageURL, 0);
 	apThis->uiImageSize = auiImageSize;
@@ -3241,14 +3239,14 @@ namespace ns_BSPlatform_BNetImage_operator_assign {
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_Set(void* self, void* str, uint32_t flags);
 
 struct Cls {
-    void* unk00;
+    void* sImageURL_pString;
     uint64_t unk08;
     uint64_t unk10;
 };
 
 extern "C" Cls* BSPlatform_BNetImage_operator_assign(Cls* self, Cls* src)
 {
-    void* str = src->unk00;
+    void* str = src->sImageURL_pString;
     void* p = str != nullptr ? str : "";
     BSStringT_char_1_DynamicMemoryManagementPol_Set(self, p, 0);
     self->unk10 = src->unk10;
@@ -3262,8 +3260,8 @@ uint64_t BSStringT_char_1_DynamicMemoryManagementPol_Set(uint64_t, uint64_t, uin
 
 layout::BSUserContent_ReleaseNote* BSPlatform_BSUserContent_ReleaseNote_operator_assign(layout::BSUserContent_ReleaseNote* arg1, layout::BSUserContent_ReleaseNote* arg2)
 {
-    const uint64_t value1 = reinterpret_cast<uint64_t>(arg2->sDescription.pString);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(arg1), (value1 != 0) ? value1 : reinterpret_cast<uintptr_t>(""), 0);
+    const uint64_t sDescription = reinterpret_cast<uint64_t>(arg2->sDescription.pString);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(arg1), (sDescription != 0) ? sDescription : reinterpret_cast<uintptr_t>(""), 0);
     const uint64_t value3 = reinterpret_cast<uint64_t>(arg2->sVersionName.pString);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(&arg1->sVersionName), (value3 != 0) ? value3 : reinterpret_cast<uintptr_t>(""), 0);
     const uint64_t value5 = reinterpret_cast<uint64_t>(arg2->sPublished.pString);
@@ -3272,8 +3270,8 @@ layout::BSUserContent_ReleaseNote* BSPlatform_BSUserContent_ReleaseNote_operator
     BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(&arg1->sUpdated), (value7 != 0) ? value7 : reinterpret_cast<uintptr_t>(""), 0);
     const uint64_t value9 = reinterpret_cast<uint64_t>(arg2->sId.pString);
     BSStringT_char_1_DynamicMemoryManagementPol_Set(reinterpret_cast<uint64_t>(&arg1->sId), (value9 != 0) ? value9 : reinterpret_cast<uintptr_t>(""), 0);
-    const uint32_t value11 = arg2->iVersion;
-    arg1->iVersion = value11;
+    const uint32_t version = arg2->iVersion;
+    arg1->iVersion = version;
     return arg1;
 }
 
@@ -3403,7 +3401,6 @@ unsigned __int64 BSStringT_char_1_DynamicMemoryManagementPol_Set(BNetImage*, voi
 void BNetImage::Clear()
 {
 	unsigned __int64 set = BSStringT_char_1_DynamicMemoryManagementPol_Set(this, "", 0);
-	unsigned __int64 v0 = set;
 	u10 = 0;
 }
 }   // namespace ns_BSPlatform_BNetImage_Clear
@@ -3885,8 +3882,8 @@ const Price* GetPrice(const ArrayView<Price>& priceArray, const char* externalCu
 const Price* GetPrice(const ArrayView<Price>& priceArray, const char* externalCurrencyId)
 {
     const Price* price = priceArray.m_array;
-    const Price* end = price + priceArray.m_size;
-    for (; price != end; ++price)
+    const Price* itEnd = price + priceArray.m_size;
+    for (; price != itEnd; ++price)
     {
         if (price->GetCurrencyInfo() && bnet_impl_StringUtil_AsciiCaseCompare(price->GetCurrencyInfo()->GetExternalId(), externalCurrencyId) == 0)
             return price;
@@ -4596,7 +4593,7 @@ struct Arr : BSTArrayHeapAllocator, BSTArrayBase {
 
 // src: PC_PDB_2019 0x142571610
 bool Arr::SetSize(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             uint32_t count = size;
@@ -4608,14 +4605,14 @@ bool Arr::SetSize(uint32_t aiNewSize) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(BSStr));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(BSStr));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSStr));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSStr));
         }
-        if (ok) {
+        if (bres) {
             ConstructDefaultItems(size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -4623,10 +4620,10 @@ bool Arr::SetSize(uint32_t aiNewSize) {
     } else {
         ConstructDefaultItems(size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_BSStringT
 
@@ -4670,21 +4667,21 @@ private:
 template <>
 bool BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::SetSize(uint32_t aiNewSize)
 {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             DestructItems(0, size);
             size = 0;
         }
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else {
         if (aiNewSize > capacity) {
             if (capacity == 0)
-                ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(BSPlatform::BNetImage));
+                bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(BSPlatform::BNetImage));
             else
-                ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSPlatform::BNetImage));
-            if (ok)
+                bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(BSPlatform::BNetImage));
+            if (bres)
                 ConstructDefaultItems(size, aiNewSize - size);
         } else if (aiNewSize < size) {
             DestructItems(aiNewSize, size - aiNewSize);
@@ -4692,9 +4689,9 @@ bool BSTArray<BSPlatform::BNetImage, BSTArrayHeapAllocator>::SetSize(uint32_t ai
             ConstructDefaultItems(size, aiNewSize - size);
         }
     }
-    if (ok)
+    if (bres)
         size = aiNewSize;
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetImage_BSTArrayHeapAllocator_SetSize
 
@@ -4727,7 +4724,7 @@ struct Arr : BSTArrayHeapAllocator, BSTArrayBase {
 
 // src: PC_PDB_2019 0x142571830
 bool Arr::SetSize(uint32_t aiNewSize) {
-    bool ok = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             uint32_t count = size;
@@ -4743,14 +4740,14 @@ bool Arr::SetSize(uint32_t aiNewSize) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        ok = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            ok = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(ReleaseNote));
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, sizeof(ReleaseNote));
         } else {
-            ok = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ReleaseNote));
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, sizeof(ReleaseNote));
         }
-        if (ok) {
+        if (bres) {
             BSTArray_ConstructDefaultItems_ReleaseNote(this, size, aiNewSize - size);
         }
     } else if (aiNewSize < size) {
@@ -4758,10 +4755,10 @@ bool Arr::SetSize(uint32_t aiNewSize) {
     } else {
         BSTArray_ConstructDefaultItems_ReleaseNote(this, size, aiNewSize - size);
     }
-    if (ok) {
+    if (bres) {
         size = aiNewSize;
     }
-    return ok;
+    return bres;
 }
 }   // namespace ns_BSTArray_SetSize_BSPlatform
 
@@ -4782,24 +4779,24 @@ struct BSPlatform_BNetPlatformArray : BSTArrayHeapAllocator, BSTArrayBase {
 // the block could not grow.
 bool BSPlatform_BNetPlatformArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 4  /* sizeof(BSPlatform::BNetPlatform) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 4  /* sizeof(BSPlatform::BNetPlatform) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(BSPlatform::BNetPlatform) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(BSPlatform::BNetPlatform) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_SetSize
 
@@ -4820,24 +4817,24 @@ struct BSPlatform_BSUserContent_DLCArray : BSTArrayHeapAllocator, BSTArrayBase {
 // the block could not grow.
 bool BSPlatform_BSUserContent_DLCArray::SetSize(uint32_t aiNewSize)
 {
-    bool result = true;
+    bool bres = true;
     if (aiNewSize == 0) {
         if (data) {
             size = 0;
         }
     } else if (aiNewSize == size) {
-        result = true;
+        bres = true;
     } else if (aiNewSize > capacity) {
         if (capacity == 0) {
-            result = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 4  /* sizeof(BSPlatform::BSUserContent::DLC) */);
+            bres = BSTArrayHeapAllocator_Allocate(this, aiNewSize, 4  /* sizeof(BSPlatform::BSUserContent::DLC) */);
         } else {
-            result = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(BSPlatform::BSUserContent::DLC) */);
+            bres = BSTArrayHeapAllocator_Reallocate(this, aiNewSize, size, 0, 0, 4  /* sizeof(BSPlatform::BSUserContent::DLC) */);
         }
     }
-    if (result) {
+    if (bres) {
         size = aiNewSize;
     }
-    return result;
+    return bres;
 }
 }   // namespace ns_BSTArray_BSPlatform_BSUserContent_DLC_BSTArrayHeapAllocator_SetSize
 
@@ -4865,17 +4862,17 @@ void* BSTArray_BSPlatform_BNetPlatform_BSTArrayHeapAllocator_begin_BSUserContent
 // @f4 0x142571b30  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_10_1 {
 struct StandInStruct {
-    void* field0;
+    void* m_dynamicBuffer__Myfirst;
     uint8_t pad8[0x8];
-    void* field10;
+    void* m_dynamicBuffer__Myend;
     uint8_t pad18[0x8];
     void* field20;
 };
 
 void* bnet_impl_detail_FixedString_c_str_10_1(StandInStruct* obj)
 {
-    void* rax = obj->field0;
-    if (obj->field10 != rax) {
+    void* rax = obj->m_dynamicBuffer__Myfirst;
+    if (obj->m_dynamicBuffer__Myend != rax) {
         return rax;
     }
     return &obj->field20;
@@ -4885,17 +4882,17 @@ void* bnet_impl_detail_FixedString_c_str_10_1(StandInStruct* obj)
 // @f4 0x142571b40  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_256_1 {
 struct StandInStruct {
-    void* field0;
+    void* m_dynamicBuffer__Myfirst;
     uint8_t pad8[0x8];
-    void* field10;
+    void* m_dynamicBuffer__Myend;
     uint8_t pad18[0x8];
     void* field20;
 };
 
 void* bnet_impl_detail_FixedString_c_str_256_1(StandInStruct* obj)
 {
-    void* rax = obj->field0;
-    if (obj->field10 != rax) {
+    void* rax = obj->m_dynamicBuffer__Myfirst;
+    if (obj->m_dynamicBuffer__Myend != rax) {
         return rax;
     }
     return &obj->field20;
@@ -4905,17 +4902,17 @@ void* bnet_impl_detail_FixedString_c_str_256_1(StandInStruct* obj)
 // @f4 0x142571b50  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_300_1 {
 struct StandInStruct {
-    void* field0;
+    void* m_dynamicBuffer__Myfirst;
     uint8_t pad8[0x8];
-    void* field10;
+    void* m_dynamicBuffer__Myend;
     uint8_t pad18[0x8];
     void* field20;
 };
 
 void* bnet_impl_detail_FixedString_c_str_300_1(StandInStruct* obj)
 {
-    void* rax = obj->field0;
-    if (obj->field10 != rax) {
+    void* rax = obj->m_dynamicBuffer__Myfirst;
+    if (obj->m_dynamicBuffer__Myend != rax) {
         return rax;
     }
     return &obj->field20;
@@ -4925,17 +4922,17 @@ void* bnet_impl_detail_FixedString_c_str_300_1(StandInStruct* obj)
 // @f4 0x142571b60  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_512_0 {
 struct StandInStruct {
-    void* field0;
+    void* m_dynamicBuffer__Myfirst;
     uint8_t pad8[0x8];
-    void* field10;
+    void* m_dynamicBuffer__Myend;
     uint8_t pad18[0x8];
     void* field20;
 };
 
 void* bnet_impl_detail_FixedString_c_str_512_0(StandInStruct* obj)
 {
-    void* rax = obj->field0;
-    if (obj->field10 != rax) {
+    void* rax = obj->m_dynamicBuffer__Myfirst;
+    if (obj->m_dynamicBuffer__Myend != rax) {
         return rax;
     }
     return &obj->field20;
@@ -4945,17 +4942,17 @@ void* bnet_impl_detail_FixedString_c_str_512_0(StandInStruct* obj)
 // @f4 0x142571b70  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_33_1 {
 struct StandInStruct {
-    void* field0;
+    void* m_dynamicBuffer__Myfirst;
     uint8_t pad8[0x8];
-    void* field10;
+    void* m_dynamicBuffer__Myend;
     uint8_t pad18[0x8];
     void* field20;
 };
 
 void* bnet_impl_detail_FixedString_c_str_33_1(StandInStruct* obj)
 {
-    void* rax = obj->field0;
-    if (obj->field10 != rax) {
+    void* rax = obj->m_dynamicBuffer__Myfirst;
+    if (obj->m_dynamicBuffer__Myend != rax) {
         return rax;
     }
     return &obj->field20;
@@ -4965,17 +4962,17 @@ void* bnet_impl_detail_FixedString_c_str_33_1(StandInStruct* obj)
 // @f4 0x142571b80  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_64_1 {
 struct StandInStruct {
-    void* field0;
+    void* m_dynamicBuffer__Myfirst;
     uint8_t pad8[0x8];
-    void* field10;
+    void* m_dynamicBuffer__Myend;
     uint8_t pad18[0x8];
     void* field20;
 };
 
 void* bnet_impl_detail_FixedString_c_str_64_1(StandInStruct* obj)
 {
-    void* rax = obj->field0;
-    if (obj->field10 != rax) {
+    void* rax = obj->m_dynamicBuffer__Myfirst;
+    if (obj->m_dynamicBuffer__Myend != rax) {
         return rax;
     }
     return &obj->field20;
@@ -4985,17 +4982,17 @@ void* bnet_impl_detail_FixedString_c_str_64_1(StandInStruct* obj)
 // @f4 0x142571b90  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_80_1 {
 struct StandInStruct {
-    void* field0;
+    void* m_dynamicBuffer__Myfirst;
     uint8_t pad8[0x8];
-    void* field10;
+    void* m_dynamicBuffer__Myend;
     uint8_t pad18[0x8];
     void* field20;
 };
 
 void* bnet_impl_detail_FixedString_c_str_80_1(StandInStruct* obj)
 {
-    void* rax = obj->field0;
-    if (obj->field10 != rax) {
+    void* rax = obj->m_dynamicBuffer__Myfirst;
+    if (obj->m_dynamicBuffer__Myend != rax) {
         return rax;
     }
     return &obj->field20;
@@ -5005,17 +5002,17 @@ void* bnet_impl_detail_FixedString_c_str_80_1(StandInStruct* obj)
 // @f4 0x142571ba0  sdk/bethesdanet/bnet-sdk-cpp/include/impl/container/detail/FixedString.h:336
 namespace ns_bnet_impl_detail_FixedString_c_str_128_1 {
 struct StandInStruct {
-    void* field0;
+    void* m_dynamicBuffer__Myfirst;
     uint8_t pad8[0x8];
-    void* field10;
+    void* m_dynamicBuffer__Myend;
     uint8_t pad18[0x8];
     void* field20;
 };
 
 void* bnet_impl_detail_FixedString_c_str_128_1(StandInStruct* obj)
 {
-    void* rax = obj->field0;
-    if (obj->field10 != rax) {
+    void* rax = obj->m_dynamicBuffer__Myfirst;
+    if (obj->m_dynamicBuffer__Myend != rax) {
         return rax;
     }
     return &obj->field20;
@@ -5136,14 +5133,14 @@ struct Object;
 
 struct Object
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
+	unsigned __int64 m_array;
+	unsigned __int64 m_size;
 };
 
 unsigned __int64 bnet_ArrayView_bnet_VCCS_Price_cend(Object* apThis)
 {
 
-	return (apThis->u8 * 0x710) + apThis->u0;
+	return (apThis->m_size * 0x710) + apThis->m_array;
 }
 }   // namespace ns_bnet_ArrayView_bnet_VCCS_Price_cend
 
@@ -5200,10 +5197,10 @@ int64_t * bnet_impl_FixedVector_cend_128_16(int64_t *self)
 uint64_t bnet_impl_FixedVector_cend_MediaImage(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value2 != value3) {
-        return ((value1 * 0x4f0) + value2);
+    const uint64_t myfirst = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t mylast = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (myfirst != mylast) {
+        return ((value1 * 0x4f0) + myfirst);
     }
     return (((value1 * 0x4f0) + 0x20) + self);
 }
@@ -5213,10 +5210,10 @@ namespace ns_bnet_impl_FixedVector_cend_UgcReleaseNote {
 uint64_t bnet_impl_FixedVector_cend_UgcReleaseNote(uint64_t self)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    if (value2 != value3) {
-        return ((value1 * 0x330) + value2);
+    const uint64_t myfirst = *reinterpret_cast<const uint64_t*>(self);
+    const uint64_t mylast = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    if (myfirst != mylast) {
+        return ((value1 * 0x330) + myfirst);
     }
     return (((value1 * 0x330) + 0x20) + self);
 }
@@ -5443,14 +5440,14 @@ struct Object;
 
 struct Object
 {
-	unsigned __int64 u0;
-	unsigned __int64 u8;
+	unsigned __int64 m_array;
+	unsigned __int64 m_size;
 };
 
 unsigned __int64 bnet_ArrayView_bnet_VCCS_Price_end(Object* apThis)
 {
 
-	return (apThis->u8 * 0x710) + apThis->u0;
+	return (apThis->m_size * 0x710) + apThis->m_array;
 }
 }   // namespace ns_bnet_ArrayView_bnet_VCCS_Price_end
 

@@ -370,21 +370,21 @@ double Scaleform::GFx::NumberUtil::NEGATIVE_ZERO()
 
 // @f4 0x1421ae900  Scaleform/gfx/GFx_ASUtils.cpp:461
 namespace ns_Scaleform_GFx_NumberUtil_NaN {
-// The 8-byte word that holds positive infinity.
+// The 8-byte word that holds the value "not a number".
 extern unsigned __int64 GFxNaN_Bytes;
 
 namespace Scaleform {
 namespace GFx {
 namespace NumberUtil {
 
-double POSITIVE_INFINITY();
+double NaN();
 
 } // namespace NumberUtil
 } // namespace GFx
 } // namespace Scaleform
 
 // src: PC_PDB_2019 0x1421ae900
-double Scaleform::GFx::NumberUtil::POSITIVE_INFINITY()
+double Scaleform::GFx::NumberUtil::NaN()
 {
     unsigned __int64 v = GFxNaN_Bytes;
     return *(double*)&v;

@@ -1,7 +1,7 @@
 // Functions of game/ai/movement/MovementHandlerAgentStairsHelper in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray.h"
@@ -275,10 +275,7 @@ struct Actor
     uint32_t id;                        // 0x41c
 };
 
-struct Target
-{
-    char pad00;
-};
+struct Target;
 
 Actor* Actor_GetCharController(Target* target);
 bool bhkUtilFunctions_GetMaterialIsStairs(uint32_t id);
@@ -471,11 +468,6 @@ CreatorObject* AutoRegisterMovementAgentCreator_MovementHandlerAgentStairsHelper
 
 // @f4 0x140f3aef0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentStairsHelper {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSFixedString;
 
 class MovementAgent;
@@ -526,10 +518,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementHandlerAgentStairsHel
 {
     object->AutoRegisterCreator<MovementHandlerAgentStairsHelper, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -537,11 +526,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementHandlerAgentStairsHel
 
 // @f4 0x140f3af40
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentStairsHelper {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSFixedString;
 
 class MovementAgent;
@@ -583,10 +567,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementHan
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -594,11 +575,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementHan
 
 // @f4 0x140f3af90
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentStairsHelper {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSFixedString;
 
 class MovementAgent;
@@ -658,10 +634,7 @@ void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementHandlerA
 {
     object->AutoRegisterMovementAgentCreator<MovementHandlerAgentStairsHelper>::~AutoRegisterMovementAgentCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -669,11 +642,6 @@ void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementHandlerA
 
 // @f4 0x140f3afe0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentStairsHelper {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementAgent;
 
 class MovementHandlerAgentStairsHelper;
@@ -702,10 +670,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementHandlerAgentStairsHelpe
 {
     object->BSTDerivedCreator<MovementHandlerAgentStairsHelper, MovementAgent>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -713,11 +678,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementHandlerAgentStairsHelpe
 
 // @f4 0x140f3b030
 namespace ns_MovementHandlerAgentStairsHelper_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // MovementHandlerAgentStairsHelper (src: RTTI)
 struct MovementHandlerAgentStairsHelper {
     const void* const* vtable;
@@ -738,9 +698,7 @@ MovementHandlerAgentStairsHelper* MovementHandlerAgentStairsHelper_ScalarDeletin
     object->vtableIMovementHandlerAgent = MovementHandlerAgentStairsHelper_vftable_IMovementHandlerAgent;
     MovementHandlerAgent_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -748,24 +706,6 @@ MovementHandlerAgentStairsHelper* MovementHandlerAgentStairsHelper_ScalarDeletin
 
 // @f4 0x140f3b0a0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementHandlerAgentStairsHelper_MovementAgent_Create {
-struct MemoryManager
-{
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void  MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state) throw();
-void* MemoryManager_Allocate(MemoryManager* manager, uint64_t size, uint32_t alignment, bool aligned) throw();
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 extern uint8_t MovementHandlerAgentStairsHelper_vftable_IMovementHandlerAgent[]; // the helper's default settings
 
 class MovementHandlerAgentStairsHelper;
@@ -801,7 +741,7 @@ struct StairsHelperCreator
 MovementHandlerAgentStairsHelper* StairsHelperCreator::Create()
 {
     MovementHandlerAgentStairsHelper* helper =
-        static_cast<MovementHandlerAgentStairsHelper*>(MemoryManager_Allocate(&MemoryManager::GetSingleton(), sizeof(MovementHandlerAgentStairsHelper), 0, false));
+        static_cast<MovementHandlerAgentStairsHelper*>(operator new(sizeof(MovementHandlerAgentStairsHelper)));
     if (helper)
     {
         MovementHandlerAgent_ctor(helper);

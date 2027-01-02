@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <new>
 #include <memory>
@@ -103,26 +104,10 @@ extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 
-// The engine heap and its initialisation state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-// MemoryManager::UpdateInitState.  src: f4decomp_symbols.json
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int32_t* apState);
-
-// The engine heap, initialised on first use.
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 // The heap policy of a BSStringT.  src: PC_PDB_2019 DynamicMemoryManagementPol
 class DynamicMemoryManagementPol {
 public:
-    static void Deallocate(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+    static void Deallocate(void* apMemory) { operator delete[](apMemory); }
 };
 
 // The empty string.
@@ -352,7 +337,7 @@ class BSStringT : public Policy<T, MaxLen> {
 
     ~BSStringT() {
         if (pString)
-            MemoryManager::Instance().Deallocate(pString, false);
+            operator delete[](pString);
     }
     unsigned short StoredLength() const { return sLen; }
     const T *QData() const { return pString; }
@@ -470,7 +455,6 @@ class UIMessage {
 class MessageBoxData : public UIMessage {
   public:
     virtual ~MessageBoxData();
-    static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     BSString header, body;
     BSTArray<BSString, BSTArrayHeapAllocator> buttonNames;
     WARNING_TYPES _WarningContext;
@@ -712,12 +696,7 @@ enum UI_MESSAGE_TYPE {
     kMessage_Reshow = 2,
     kMessage_Hide = 3,
 };
-// The queue of messages to the menus.  src: PC_PDB_2019 (class name)
-class UIMessageQueue {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
-};
+class UIMessageQueue;
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -905,12 +884,7 @@ namespace ns_MessageBoxMenu_FXMessageBoxMenu_ctor {
 namespace Scaleform {
 namespace GFx {
 
-// A movie.  src: PC_PDB_2019 (class name)
-class Movie {
-public:
-    // Scaleform::GFx::Movie::CreateString  src: PC_PDB_2019 (bound name)
-    void CreateString(class Value* value, const char* string);
-};
+class Movie;
 
 // A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
 class Value {
@@ -1015,10 +989,7 @@ public:
 // movie object at +8)
 class BSGFxDisplayObject : public BSGFxObject {
 public:
-    // How a display object is created inside its parent.  src: PC_PDB_2019 (struct name); size src: reasoned
-    struct DisplayObjectInit {
-        uint8_t pad00[0x110];
-    };
+    struct DisplayObjectInit;
 
     virtual ~BSGFxDisplayObject();
     uint8_t pad40[0x10];
@@ -1092,15 +1063,6 @@ public:
 };
 
 // The HUD modes a HUD part shows in.  src: PC_PDB_2019 (struct name)
-
-// One part of the HUD.  src: PC_PDB_2019 (class name); size src: reasoned (the first member of each part at +0xF8)
-class HUDComponentBase : public BSGFxShaderFXTarget {
-public:
-    // HUDComponentBase::HUDComponentBase  // src: PC_PDB_2019 0x140a22a70
-    HUDComponentBase(const Scaleform::GFx::Value& value, const char* name, const HUDModeInitParams& params);
-
-    uint8_t padB0[0x48];
-};
 
 namespace MessageBoxMenu {
     // The message box's movie root.  src: PC_PDB_2019 (class name); layout src: PC_PDB_2019

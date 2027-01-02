@@ -1,5 +1,7 @@
 // Functions of shared/facegen/BSFaceGenManager in the original source (src: PDB 1.10.155).
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -9,6 +11,7 @@
 #include <atomic>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiObject.h"
 #include "NiPoint3.h"
@@ -48,6 +51,8 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
 #include "BSTObjectArena.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1406784e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BSFaceGenManager_lambda_3917b636_operator_call {
@@ -105,11 +110,11 @@ struct BSFaceGenManager
     uint8_t pad88[0x3078];
     void* PendingCustomizationQueue_pLLQueue; // +0x3100
     uint8_t pad3108[0x78];
-    unsigned char m3180; // +0x3180
+    unsigned char PendingCustomizationOverflowA; // +0x3180
     uint8_t pad3181[0x37];
-    unsigned char m31b8; // +0x31b8
+    unsigned char CurrentPendingCustomization; // +0x31b8
     uint8_t pad31b9[0x37];
-    unsigned char m31f0; // +0x31f0
+    unsigned char NextPendingCustomization; // +0x31f0
     uint8_t pad31f1[0x3f];
     void* pCustomizationBuffer; // +0x3230
     int OwnCustomizationData_uiRefCount; // +0x3238
@@ -119,7 +124,7 @@ struct BSFaceGenManager
     uint8_t pad3488[0x8];
     int CachedNPCsA_iSize; // +0x3490
     uint8_t pad3494[0x1c];
-    unsigned char m34b0; // +0x34b0
+    unsigned char ModelMap; // +0x34b0
 };
 
 struct FaceGenData
@@ -158,7 +163,7 @@ void* BSFaceGenManager_dtor(BSFaceGenManager* apThis)
         value5 = value3;
     }
     _InterlockedDecrement((long*)&apThis->OwnCustomizationData_uiRefCount);
-    BSFaceGenModelMap_dtor(&apThis->m34b0);
+    BSFaceGenModelMap_dtor(&apThis->ModelMap);
     if (apThis->CachedNPCsA_pBuffer != 0)
     {
         BSTArrayHeapAllocator_Deallocate(&apThis->CachedNPCsA_pBuffer);
@@ -169,22 +174,18 @@ void* BSFaceGenManager_dtor(BSFaceGenManager* apThis)
     void* value14 = apThis->spCachedFaceGenData_pPtr;
     if (apThis->spCachedFaceGenData_pPtr != 0)
     {
-        void* value10 = apThis->spCachedFaceGenData_pPtr;
+        void* oldCachedFaceGenData = apThis->spCachedFaceGenData_pPtr;
         if (_InterlockedDecrement((long*)&apThis->spCachedFaceGenData_pPtr->uiRefCount) == 0)
         {
-            BSFaceGenUtils_FaceGenData_dtor(value10);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value10, 0);
+            BSFaceGenUtils_FaceGenData_dtor(oldCachedFaceGenData);
+            MemoryManager::Instance().Deallocate(oldCachedFaceGenData, false);
         }
-        value14 = value10;
+        value14 = oldCachedFaceGenData;
     }
     BSFaceGenUtils_FaceGenData_dtor(&apThis->OwnCustomizationData_uiRefCount);
-    BSFaceGenManager_PendingCustomizationData_dtor(&apThis->m31f0);
-    BSFaceGenManager_PendingCustomizationData_dtor(&apThis->m31b8);
-    BSTObjectArena_dtor_BSFaceGenManager(&apThis->m3180);
+    BSFaceGenManager_PendingCustomizationData_dtor(&apThis->NextPendingCustomization);
+    BSFaceGenManager_PendingCustomizationData_dtor(&apThis->CurrentPendingCustomization);
+    BSTObjectArena_dtor_BSFaceGenManager(&apThis->PendingCustomizationOverflowA);
     apThis->PendingCustomizationQueue_pLLQueue = 0;
     apThis->m80 = BSTMessageQueue_BSFaceGenManager_PendingCustomizationData_vftable;
     BSTSingletonSDMBase_pinstanceS_BSFaceGenManager = 0;
@@ -409,11 +410,6 @@ namespace ns_BSFaceGenManager_UnloadPresetsTextures {
 // addr: 0x140678db0
 // src: reasoned; PC_PDB_2019 0x140678db0 (BSFaceGenManager::UnloadPresetsTextures)
 
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-extern "C" void MemoryManager_UpdateInitState(void* mgr, int* state);
-extern "C" void MemoryManager_Deallocate(void* mgr, void* p, bool a);
-
 struct FaceGenData {
     long uiRefCount;
 };
@@ -451,10 +447,7 @@ void BSFaceGenManager::UnloadPresetsTextures() {
         holder->pPtr = 0;
         if (_InterlockedDecrement(&p->uiRefCount) == 0) {
             BSFaceGenUtils_FaceGenData_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 }
@@ -791,37 +784,31 @@ struct InterlockedWord4At8 {
 
 uint64_t BSFaceGenManager_PendingCustomizationData_ctor(uint64_t self, uint64_t arRhs)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arRhs);
-    *reinterpret_cast<uint64_t*>(self) = value1;
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(arRhs + 0x8);
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value61;
-    const uint64_t value141 = *reinterpret_cast<const uint64_t*>(arRhs + 0x8);
-    if (value141 != 0) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value141)->value);
+    *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<const uint64_t*>(arRhs);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(arRhs + 0x8);
+    const uint64_t geom = *reinterpret_cast<const uint64_t*>(arRhs + 0x8);
+    if (geom != 0) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(geom)->value);
     }
-    *reinterpret_cast<uint64_t*>(self + 0x8) = value141;
-    const uint64_t value311 = *reinterpret_cast<const uint64_t*>(arRhs + 0x10);
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value311;
-    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(arRhs + 0x10);
-    if (value391 != 0) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At30*>(value391)->value);
+    *reinterpret_cast<uint64_t*>(self + 0x8) = geom;
+    *reinterpret_cast<uint64_t*>(self + 0x10) = *reinterpret_cast<const uint64_t*>(arRhs + 0x10);
+    const uint64_t pendingHeadData = *reinterpret_cast<const uint64_t*>(arRhs + 0x10);
+    if (pendingHeadData != 0) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At30*>(pendingHeadData)->value);
     }
-    *reinterpret_cast<uint64_t*>(self + 0x10) = value391;
-    const uint64_t value561 = *reinterpret_cast<const uint64_t*>(arRhs + 0x18);
-    *reinterpret_cast<uint64_t*>(self + 0x18) = value561;
-    const uint64_t value641 = *reinterpret_cast<const uint64_t*>(arRhs + 0x20);
-    *reinterpret_cast<uint64_t*>(self + 0x20) = value641;
-    const uint8_t value721 = *reinterpret_cast<const uint8_t*>(arRhs + 0x28);
-    *reinterpret_cast<uint8_t*>(self + 0x28) = static_cast<uint8_t>(static_cast<uint32_t>(value721));
-    const uint8_t value791 = *reinterpret_cast<const uint8_t*>(arRhs + 0x29);
-    *reinterpret_cast<uint8_t*>(self + 0x29) = static_cast<uint8_t>(static_cast<uint32_t>(value791));
-    const uint8_t value861 = *reinterpret_cast<const uint8_t*>(arRhs + 0x2a);
-    *reinterpret_cast<uint8_t*>(self + 0x2a) = static_cast<uint8_t>(static_cast<uint32_t>(value861));
-    const uint64_t value931 = *reinterpret_cast<const uint64_t*>(arRhs + 0x30);
-    *reinterpret_cast<uint64_t*>(self + 0x30) = value931;
-    const uint64_t value1011 = *reinterpret_cast<const uint64_t*>(arRhs + 0x30);
-    if (value1011 != 0) {
-        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(value1011)->value);
+    *reinterpret_cast<uint64_t*>(self + 0x10) = pendingHeadData;
+    *reinterpret_cast<uint64_t*>(self + 0x18) = *reinterpret_cast<const uint64_t*>(arRhs + 0x18);
+    *reinterpret_cast<uint64_t*>(self + 0x20) = *reinterpret_cast<const uint64_t*>(arRhs + 0x20);
+    const uint8_t updateBodyTint = *reinterpret_cast<const uint8_t*>(arRhs + 0x28);
+    *reinterpret_cast<uint8_t*>(self + 0x28) = static_cast<uint8_t>(static_cast<uint32_t>(updateBodyTint));
+    const uint8_t initialize = *reinterpret_cast<const uint8_t*>(arRhs + 0x29);
+    *reinterpret_cast<uint8_t*>(self + 0x29) = static_cast<uint8_t>(static_cast<uint32_t>(initialize));
+    const uint8_t blocking = *reinterpret_cast<const uint8_t*>(arRhs + 0x2a);
+    *reinterpret_cast<uint8_t*>(self + 0x2a) = static_cast<uint8_t>(static_cast<uint32_t>(blocking));
+    *reinterpret_cast<uint64_t*>(self + 0x30) = *reinterpret_cast<const uint64_t*>(arRhs + 0x30);
+    const uint64_t faceGenData = *reinterpret_cast<const uint64_t*>(arRhs + 0x30);
+    if (faceGenData != 0) {
+        _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At0*>(faceGenData)->value);
     }
     return self;
 }
@@ -831,10 +818,6 @@ uint64_t BSFaceGenManager_PendingCustomizationData_ctor(uint64_t self, uint64_t 
 namespace ns_BSFaceGenManager_PendingCustomizationData_dtor {
 // src: PC_PDB_2019 0x14067a3d0
 extern "C" void BSFaceGenUtils_FaceGenData_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* buffer, void* fence);
-extern "C" void MemoryManager_Deallocate(void* mgr, void* ptr, bool free);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void* MemoryManager_Instance_cbuffer;
 struct FaceGenData { volatile long uiRefCount; };
 struct IOTask {
     uint8_t pad[0x28];
@@ -850,8 +833,7 @@ void BSFaceGenManager_PendingCustomizationData_dtor(PendingCustomizationData* se
         uint32_t left = (uint32_t)_InterlockedDecrement(&f->uiRefCount);
         if (left == 0) {
             BSFaceGenUtils_FaceGenData_dtor(f);
-            if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, f, false);
+            MemoryManager::Instance().Deallocate(f, false);
         }
     }
     IOTask* a = self->spPendingHeadData;
@@ -872,11 +854,6 @@ void BSFaceGenManager_PendingCustomizationData_dtor(PendingCustomizationData* se
 
 // @f4 0x14067a470  shared/facegen/BSFaceGenManager.cpp:806
 namespace ns_BSFaceGenManager_PendingCustomizationData_operator_assign {
-struct NiRefObject {
-    virtual ~NiRefObject() {}
-    virtual void DeleteThis() {}
-    uint32_t m_uiRefCount; // +8
-};
 
 struct IOTask {
     virtual ~IOTask() {}
@@ -890,7 +867,7 @@ struct CopyPart {
 
 struct BSFaceGenManager_PendingCustomizationData {
     uint64_t pNPC;     // +0
-    NiRefObject* spGeom;   // +8
+    NiPointer<NiRefObject> spGeom;   // +8
     IOTask* spPendingHeadData;   // +0x10
     uint64_t pOnFinish; // +0x18
     uint64_t pOnFinishData; // +0x20
@@ -906,16 +883,7 @@ extern void BSTSmartPointer_operator_assign_BSFaceGenManager(CopyPart* dst, cons
 BSFaceGenManager_PendingCustomizationData* BSFaceGenManager_PendingCustomizationData_operator_assign(BSFaceGenManager_PendingCustomizationData* self, const BSFaceGenManager_PendingCustomizationData* arRhs)
 {
     self->pNPC = arRhs->pNPC;
-    NiRefObject* oldA = self->spGeom;
-    NiRefObject* newA = arRhs->spGeom;
-    if (oldA != newA) {
-        if (newA) _InterlockedIncrement((long*)&newA->m_uiRefCount);
-        self->spGeom = newA;
-        if (oldA) {
-            uint32_t remaining = _InterlockedDecrement((long*)&oldA->m_uiRefCount);
-            if (remaining == 0) oldA->DeleteThis();
-        }
-    }
+    self->spGeom = arRhs->spGeom;
     IOTask* oldB = self->spPendingHeadData;
     IOTask* newB = arRhs->spPendingHeadData;
     if (oldB != newB) {
@@ -1080,11 +1048,6 @@ struct UpdateVisitor {
 };
 
 void BSVisit_TraverseScenegraphGeometries_lambda_32f222b5(NiAVObject* apRoot, UpdateVisitor& arVisitor);
-
-struct BSFaceGenPendingHeadData {
-    uint8_t unk00[0x83];
-    bool bCustomizationPending;
-};
 
 class BSFaceGenManager {
 public:
@@ -1530,8 +1493,8 @@ int32_t RenderVisitor::BSFaceGenManager_lambda_32f222b5_operator_call(RenderObje
         RenderProperty* pprop = apGeom->property;
         if (pprop && pprop->GetRuntimeType() == &BSLightingShaderProperty_ms_RTTI)
         {
-            BSLightingShaderMaterialBase* material = pprop->material;
-            if (material && (material->GetKind() == 5 || material->GetKind() == 4))
+            BSLightingShaderMaterialBase* pmat = pprop->material;
+            if (pmat && (pmat->GetKind() == 5 || pmat->GetKind() == 4))
                 BSShaderUtil_ClearRenderPasses(apGeom);
         }
     }
@@ -2335,7 +2298,7 @@ int BSVisit_TraverseScenegraphAVObjects_lambda_b137e7bb(TraversalNode* apAVObjec
         if (result == 2) {
             result = 0;
         } else {
-            TraversalChildren* group = apAVObject->GetChildren();
+            TraversalChildren* group = apAVObject->IsNode();
             if (group) {
                 unsigned int count = group->childCount;
                 for (; index < count && result != 1; ++index) {
@@ -2849,12 +2812,6 @@ void BSTSmallArray_dtor_BSFaceGenDB(void* apArg1)
 
 // @f4 0x14067d060  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_BSFaceGenUtils {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct FaceGenData
 {
     long uiRefCount;
@@ -2875,9 +2832,7 @@ void BSTSmartPointer_BSFaceGenUtils_FaceGenData::BSTSmartPointer_dtor_BSFaceGenU
     if (shared && !_InterlockedDecrement(&shared->uiRefCount))
     {
         BSFaceGenUtils_FaceGenData_dtor(shared);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, shared, false);
+        return MemoryManager::Instance().Deallocate(shared, false);
     }
 }
 }   // namespace ns_BSTSmartPointer_dtor_BSFaceGenUtils
@@ -2963,19 +2918,13 @@ void BSFaceGenDB_TRI_QueuedHandles_dtor(QueuedHandles* self)
 
 // @f4 0x14067d260  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSFaceGenManager {
-struct BSFaceGenUtils_FaceGenData {
-    uint32_t uiRefCount;
-};
+struct BSFaceGenUtils_FaceGenData : public BSIntrusiveRefCounted {};
 
 struct BSTSmartPointer_BSFaceGenUtils_FaceGenData {
     BSFaceGenUtils_FaceGenData* pPtr;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
 void BSFaceGenUtils_FaceGenData_dtor(BSFaceGenUtils_FaceGenData* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
 BSTSmartPointer_BSFaceGenUtils_FaceGenData* BSTSmartPointer_operator_assign_BSFaceGenManager(BSTSmartPointer_BSFaceGenUtils_FaceGenData* handle, BSTSmartPointer_BSFaceGenUtils_FaceGenData* aRhs)
@@ -2983,14 +2932,10 @@ BSTSmartPointer_BSFaceGenUtils_FaceGenData* BSTSmartPointer_operator_assign_BSFa
     BSFaceGenUtils_FaceGenData* incoming = aRhs->pPtr;
     BSFaceGenUtils_FaceGenData* ptmp = handle->pPtr;
     if (incoming != ptmp) {
-        if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
-        handle->pPtr = incoming;
+        handle->pPtr = BSTSmartPointerIntrusiveRefCount<BSFaceGenUtils_FaceGenData>::Acquire(incoming);
         if (ptmp && _InterlockedDecrement(reinterpret_cast<long*>(&ptmp->uiRefCount)) == 0) {
             BSFaceGenUtils_FaceGenData_dtor(ptmp);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(ptmp, false);
+            MemoryManager::Instance().Deallocate(ptmp, false);
         }
     }
     return handle;
@@ -3000,18 +2945,11 @@ BSTSmartPointer_BSFaceGenUtils_FaceGenData* BSTSmartPointer_operator_assign_BSFa
 // @f4 0x14067d2e0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_BSFaceGenManager_2 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void BSFaceGenUtils_FaceGenData_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void** BSTSmartPointer_operator_assign_BSFaceGenManager_2(void** self, long* apRhs) {
@@ -3063,77 +3001,17 @@ BSTSmartPointer* BSTSmartPointer::BSTSmartPointer_operator_assign_TRI_QueuedHand
 
 // @f4 0x14067d390  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSFaceGenModel_operator_assign_BSFaceGenManager {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-
-struct NiPointer_BSFaceGenModel {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSFaceGenModel* NiPointer_BSFaceGenModel_operator_assign_BSFaceGenManager(NiPointer_BSFaceGenModel* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
+// Only the counted base of the class matters here.
+class BSFaceGenModel : public NiRefObject {};
 }   // namespace ns_NiPointer_BSFaceGenModel_operator_assign_BSFaceGenManager
+template NiPointer<ns_NiPointer_BSFaceGenModel_operator_assign_BSFaceGenManager::BSFaceGenModel>&
+    NiPointer<ns_NiPointer_BSFaceGenModel_operator_assign_BSFaceGenManager::BSFaceGenModel>::operator=(
+        ns_NiPointer_BSFaceGenModel_operator_assign_BSFaceGenManager::BSFaceGenModel*);
+
 
 // @f4 0x14067d3d0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSFaceGenNiNode_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSFaceGenNiNode>& NiPointer<BSFaceGenNiNode>::operator=(BSFaceGenNiNode*);
 
-struct NiPointer_BSFaceGenNiNode {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSFaceGenNiNode* NiPointer_BSFaceGenNiNode_operator_assign(NiPointer_BSFaceGenNiNode* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSFaceGenNiNode_operator_assign
 
 // @f4 0x14067d410  gamebryo/corelibs/nimain/nismartpointer.h:143
 struct RefCounted
@@ -3198,11 +3076,6 @@ public:
 	volatile long iRefCount;  // 30
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 // The constructor of the object created here (0xd0 bytes): takes the owner's word at +0x18 and pointer at +0x10.
 IOTask* BSFaceGenDB_TRI_QueuedHandles_ctor(void* a_memory, unsigned int a_value, void* a_pointer);
 
@@ -3222,9 +3095,7 @@ struct LazyObjectOwner67d4d0
 NiPointer<IOTask>& LazyObjectOwner67d4d0::BSAutoQueuedResourceCollection_operator_arrow_BSFaceGenDB()
 {
 	if (!m_object.m_object) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		void* memory = MemoryManager_Instance_cbuffer.Allocate(0xd0, 0, false);
+		void* memory = operator new(0xd0);
 		IOTask* object = memory ? BSFaceGenDB_TRI_QueuedHandles_ctor(memory, m_value, m_pointer) : 0;
 		IOTask* old = m_object.m_object;
 		if (object != old) {
@@ -3350,10 +3221,6 @@ template void InstantiateVtable<BSFaceGenDB::TRI::QueuedHandles>();
 // @f4 0x14067d630
 namespace ns_BSAutoQueuedResourceCollection_scalar_deleting_dtor_BSFaceGenDB {
 extern "C" void* BSAutoQueuedResourceCollection_BSFaceGenDB_TRI_QueuedHandles_vftable[];
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern "C" void MemoryManager_Deallocate(void* mgr, void* ptr, bool zero);
 extern "C" void QueuedFile_QueueMe(void* handles);
 
 // Reference-counted handle block owned by a queued resource collection.
@@ -3371,13 +3238,6 @@ struct BSAutoQueuedResourceCollection_BSFaceGenDB_TRI_QueuedHandles {
     void* DeletingDtor(uint32_t flags);
 };
 
-static inline void* GetMemMgr() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 // Releases the queued handles, drops the handle block reference and
 // optionally frees the collection itself.
 // Original: BSAutoQueuedResourceCollection<BSFaceGenDB::TRI::QueuedHandles>::scalar deleting destructor. src: reasoned name
@@ -3392,7 +3252,7 @@ void* BSAutoQueuedResourceCollection_BSFaceGenDB_TRI_QueuedHandles::DeletingDtor
         delete block;
     }
     if (flags & 1) {
-        MemoryManager_Deallocate(GetMemMgr(), this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3403,11 +3263,6 @@ namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSFaceGenDB {
 // src: PC_PDB_2019 0x14067d6c0
 // BSQueuedResourceCollection<BSResource::EntryDB<BSFaceGenDB::TRI::DBTraits>,2>::scalar deleting destructor
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState) throw();
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned) throw();
 void BSTArray_Clear_BSFaceGenDB(void* state, bool flag) throw();
 void BSTArrayBase_dtor(void* array) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(void* subObject) throw();
@@ -3464,9 +3319,7 @@ struct FaceQueuedCollection : QueuedFile, PostFlushNotify {
 };
 
 static inline void HeapFree(void* block) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // Destroys the queued face collection and, when asked, returns its memory to the heap.
@@ -3481,18 +3334,11 @@ FaceQueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_BSFaceGenD
 // @f4 0x14067d750
 namespace ns_BSTCommonStaticMessageQueue_scalar_deleting_dtor_BSFaceGenManager {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTMessageQueue_BSFaceGenManager_PendingCustomizationData_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTCommonStaticMessageQueue_scalar_deleting_dtor_BSFaceGenManager(void** self, uint32_t flags) {
@@ -3507,13 +3353,7 @@ void* BSTCommonStaticMessageQueue_scalar_deleting_dtor_BSFaceGenManager(void** s
 
 // @f4 0x14067d7b0
 namespace ns_BSTMessageQueue_scalar_deleting_dtor_BSFaceGenManager {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTMessageQueue_BSFaceGenManager_PendingCustomizationData_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTMessageQueue_scalar_deleting_dtor_BSFaceGenManager(PolymorphicObject* object, uint32_t flags)
@@ -3522,12 +3362,7 @@ void* BSTMessageQueue_scalar_deleting_dtor_BSFaceGenManager(PolymorphicObject* o
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -3536,13 +3371,7 @@ void* BSTMessageQueue_scalar_deleting_dtor_BSFaceGenManager(PolymorphicObject* o
 
 // @f4 0x14067d800
 namespace ns_BSFaceGenPendingHeadData_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSFaceGenPendingHeadData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSFaceGenPendingHeadData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -3550,9 +3379,7 @@ void* BSFaceGenPendingHeadData_scalar_deleting_dtor(void* object, uint32_t flags
     BSFaceGenPendingHeadData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -3560,13 +3387,7 @@ void* BSFaceGenPendingHeadData_scalar_deleting_dtor(void* object, uint32_t flags
 
 // @f4 0x14067d860
 namespace ns_BSFaceGenUtils_FaceGenData_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSFaceGenUtils_FaceGenData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSFaceGenUtils_FaceGenData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -3574,9 +3395,7 @@ void* BSFaceGenUtils_FaceGenData_scalar_deleting_dtor(void* object, uint32_t fla
     BSFaceGenUtils_FaceGenData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -3656,8 +3475,6 @@ namespace BSResource
 }
 
 class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 class MemoryManager
 {
@@ -3666,11 +3483,7 @@ public:
 
     static void Free(void* apObject, bool abFlag)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(apObject, abFlag);
+        ::MemoryManager::Instance().Deallocate(apObject, abFlag);
     }
 
 protected:
@@ -3718,13 +3531,7 @@ void* HandleEntry::BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_B
 
 // @f4 0x14067d970
 namespace ns_BSFaceGenManager_PendingCustomizationData_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSFaceGenManager_PendingCustomizationData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSFaceGenManager_PendingCustomizationData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -3732,9 +3539,7 @@ void* BSFaceGenManager_PendingCustomizationData_scalar_deleting_dtor(void* objec
     BSFaceGenManager_PendingCustomizationData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -3755,11 +3560,6 @@ void BSResource_IEntryDB_PostFlushNotify_dtor(LockBase* lock) throw();
 void BSTArray_Clear_BSFaceGenDB(HandleArray* array, bool freeMemory) throw();
 void BSTArrayBase_dtor(ArrayBase* base) throw();
 
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned) throw();
 
 // src: RTTI QueuedFile
 struct QueueBase {
@@ -3809,9 +3609,7 @@ QueuedHandles* BSFaceGenDB_TRI_QueuedHandles_scalar_deleting_dtor(QueuedHandles*
 {
     self->~QueuedHandles();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }

@@ -6,7 +6,7 @@
 #include "BSScrapArray.h"
 #include "BSTArray.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
@@ -451,10 +451,6 @@ bool CommandEffect_lambda_ee3b429f_helper_func_cdecl(ManagedObject* const& aHand
 
 // @f4 0x140c58890
 namespace ns_CommandEffect_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct CommandEffect
 {
 	void** pVtable;
@@ -470,9 +466,7 @@ CommandEffect* CommandEffect_scalar_deleting_dtor(CommandEffect* apThis, unsigne
 	ActiveEffect_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

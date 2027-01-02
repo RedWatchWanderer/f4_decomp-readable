@@ -1,14 +1,10 @@
 // Functions of game/script/bindings/BGSBGSTerminalBindings in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 
 // @f4 0x1413b8570  game/script/bindings/BGSBGSTerminalBindings.cpp:45
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 struct ScopedMemoryContext
 {
@@ -105,9 +101,7 @@ void GameScript_mem_Terminal_ShowOnPipboy(void* self);
 void GameScript_BindBGSTerminalToScript(IVirtualMachine** apVM)
 {
     ScopedMemoryContext scope(0x17);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x58, 0, false);
+    void* memory = operator new(0x58);
     BSScript::NativeFunction0<BGSTerminal, void>* fn;
     if (memory)
         fn = new (memory) BSScript::NativeFunction0<BGSTerminal, void>("ShowOnPipboy", "Terminal", GameScript_mem_Terminal_ShowOnPipboy);

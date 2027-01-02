@@ -2,6 +2,7 @@
 #define NIPOINT4_SPECIAL_MEMBERS
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiMatrix3.h"
 #include "NiPoint3.h"
 #include "NiPointer.h"
@@ -9,12 +10,7 @@
 #include "NiTransform.h"
 #include <DirectXMath.h>
 #include <new>
-
-class ScrapHeap {
-public:
-    void *Allocate(unsigned __int64 aSize, unsigned __int64 aAlignment);
-    void Deallocate(void *apMem);
-};
+#include "types/ScrapHeap.h"
 
 template <class T> struct ScrapBuffer {
     T *pPtr;
@@ -593,8 +589,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
         BSGraphics::gRenderer.ReleaseTriShapeDataAccess(pIndexTSDA);
 
     if (pdecalSubIndexTri) {
-        void *pPropMem = MemoryManager::Instance().Allocate(sizeof(BSEffectShaderProperty), 0, false);
-        BSEffectShaderProperty *pshaderProp = pPropMem ? new (pPropMem) BSEffectShaderProperty() : 0;
+        BSEffectShaderProperty *pshaderProp = new BSEffectShaderProperty();
         pshaderProp->SetFlag(1, true);
         pshaderProp->SetFlag(0x1B, true);
 
@@ -612,8 +607,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
         pshaderProp->SetupGeometry(pdecalSubIndexTri);
         pdecalSubIndexTri->spShaderProperty = pshaderProp;
 
-        void *pAlphaMem = MemoryManager::Instance().Allocate(sizeof(NiAlphaProperty), 0, false);
-        NiAlphaProperty *pAlphaProp = pAlphaMem ? new (pAlphaMem) NiAlphaProperty() : 0;
+        NiAlphaProperty *pAlphaProp = new NiAlphaProperty();
         pAlphaProp->flags.flags |= 1;
         pAlphaProp->flags.flags = static_cast<unsigned short>((pAlphaProp->flags.flags & ~0x1E) | (1 << 1));
         pAlphaProp->flags.flags = static_cast<unsigned short>((pAlphaProp->flags.flags & ~0x1E0) | (2 << 5));
@@ -631,7 +625,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
     if (pCSData) {
         pCSData->~SkinnedDecalCSData();
         SkinnedDecalCSData *pFree = pCSData; // Q14: local reloads pCSData into rdi before MemoryManager::Instance() fence
-        MemoryManager::Instance().Deallocate(pFree, false);
+        operator delete(pFree);
         pCSData = 0;
     }
 }

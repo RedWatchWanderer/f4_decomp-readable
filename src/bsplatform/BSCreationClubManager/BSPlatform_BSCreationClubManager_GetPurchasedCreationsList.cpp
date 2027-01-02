@@ -4,31 +4,9 @@
 #include <functional>
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/BSStringT.h"
-
-extern char MemoryManager_Instance_cbuffer;           // src: PC_PDB_2019 cbuffer
-extern unsigned MemoryManager_Instance_uiinitFence;      // src: PC_PDB_2019 uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager&>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned alignment, bool aligned); // src: PC_PDB_2019 0x141b0efd0
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned* fence); // src: PC_PDB_2019 0x141b0f450
-};
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x1400030d0
-inline void* operator new(size_t size)
-{
-    return MemoryManager::GetSingleton().Allocate(size, 0, false);
-}
 
 // src: RTTI
 

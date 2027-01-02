@@ -19,6 +19,8 @@
 #include "enums/NV_COOLER_ACTIVITY_LEVEL.h"
 #include "enums/CREATE_ASTARNODE_RESULT.h"
 #include "BSTObjectArena.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1424fba90  bspathfinding/BSNavmeshInfoSearch.cpp:52
 namespace ns_BSNavmeshInfoSearch_ctor {
@@ -1725,11 +1727,6 @@ void BSTSmallArray::BSTSmallArray_dtor_BSNavmeshInfo()
 
 // @f4 0x1424fdb50
 namespace ns_AStarNode_scalar_deleting_dtor_BSNavmeshInfo {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct BSPathingDoor {
     void** vtable;
     volatile long uiRefCount;
@@ -1750,20 +1747,13 @@ extern "C" AStarNode* AStarNode_scalar_deleting_dtor_BSNavmeshInfo(AStarNode* se
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
 }   // namespace ns_AStarNode_scalar_deleting_dtor_BSNavmeshInfo
 
 // @f4 0x1424fdbc0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void AStarSearch_dtor(void*, int);
 
 void* AStarSearch_scalar_deleting_dtor_BSNavmeshInfo(void* apArg1, int apArg2)
@@ -1771,24 +1761,13 @@ void* AStarSearch_scalar_deleting_dtor_BSNavmeshInfo(void* apArg1, int apArg2)
     AStarSearch_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 
 // @f4 0x1424fdc20
 namespace ns_BSNavmeshInfoSearch_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void AStarSearch_dtor(void* object);
 
@@ -1805,9 +1784,7 @@ void* BSNavmeshInfoSearch::BSNavmeshInfoSearch_scalar_deleting_dtor(unsigned int
 {
 	this->BSNavmeshInfoSearch::~BSNavmeshInfoSearch();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1815,13 +1792,6 @@ void* BSNavmeshInfoSearch::BSNavmeshInfoSearch_scalar_deleting_dtor(unsigned int
 
 // @f4 0x1424fdc80
 namespace ns_BSPrecomputedNavmeshInfoSearch_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void AStarSearch_dtor(void* object);
 
@@ -1838,9 +1808,7 @@ void* BSNavmeshInfoSearch::BSPrecomputedNavmeshInfoSearch_scalar_deleting_dtor(u
 {
 	this->BSNavmeshInfoSearch::~BSNavmeshInfoSearch();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2581,19 +2549,19 @@ struct CopyConstructNodeHelper {
 // Helper in another unit of the movement module.
 extern "C" int AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch(void* owner, void* path, float radius, const CopyConstructNodeHelper& context, void* request);
 
-// src: reasoned name from the neighbouring MovementPathManagerArbiter::RemoveAgent (modding community)
+// src: PDB 1.10.155 (the name)
 class IMovementState;
-struct MovementPathManagerArbiter {
+struct AStarSearch {
     void* field0;
     void* field8;
-    IMovementState* pMovementState;
+    IMovementState* NodeHeap_Arena_pHead;
 
     int TrackAgent(void* path, float radius, void* agent, void* request);
 };
 
-int MovementPathManagerArbiter::TrackAgent(void* aiKey, float afCost, void* arNodeData, void* arpRetNode) {
+int AStarSearch::TrackAgent(void* aiKey, float afCost, void* arNodeData, void* arpRetNode) {
     CopyConstructNodeHelper constructNodeHelper;
-    constructNodeHelper.rHeap = &this->pMovementState;
+    constructNodeHelper.rHeap = &this->NodeHeap_Arena_pHead;
     constructNodeHelper.rNodeData = arNodeData;
     return AStarSearch_GetOrCreateAStarNode_BSNavmeshInfo_BSTSmartPointer_BSPathingDoor_BSNavmeshInfoSearch(this, aiKey, afCost, constructNodeHelper, arpRetNode);
 }

@@ -508,14 +508,14 @@ template <class C> class Ptr { public: C* operator->() const { return pObject; }
 namespace Render {
 struct VectorGlyphKey {
     bool operator==(const VectorGlyphKey& k) const {
-        return pFont == k.pFont && GlyphIndex == k.GlyphIndex && HintedVector == k.HintedVector && HintedRaster == k.HintedRaster && Outline == k.Outline && Flags == k.Flags;
+        return pFont == k.pFont && GlyphIndex == k.GlyphIndex && HintedVector == k.HintedVector && HintedRaster == k.HintedRaster && Flags == k.Flags && Outline == k.Outline;
     }
     void* pFont;          // 00
     uint16_t GlyphIndex;  // 08
     uint8_t HintedVector; // 0a
     uint8_t HintedRaster; // 0b
-    uint16_t Outline;     // 0c
-    uint16_t Flags;       // 0e
+    uint16_t Flags;     // 0c
+    uint16_t Outline;       // 0e
 };
 struct VectorGlyphShape {
     struct PtrHashFunctor {};
@@ -1918,32 +1918,25 @@ struct GlyphTextureMapper {
 
 uint64_t Scaleform_Render_GlyphTextureMapper_dtor(const GlyphTextureMapper* typed1)
 {
-    const uint64_t value91 = typed1->pFill;
-    if (value91 != 0) {
-        Scaleform_RefCountNTSImpl_Release(value91);
+    if (typed1->pFill != 0) {
+        Scaleform_RefCountNTSImpl_Release(typed1->pFill);
     }
-    const uint64_t value231 = typed1->pTexImg;
-    if (value231 != 0) {
-        const uint64_t value321 = *reinterpret_cast<const uint64_t*>(value231);
-        reinterpret_cast<RefCountVImpl*>(value231)->Release();
+    if (typed1->pTexImg != 0) {
+        reinterpret_cast<RefCountVImpl*>(typed1->pTexImg)->Release();
     }
-    const uint64_t value381 = typed1->pRawImg;
-    if (value381 != 0) {
-        const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
-        reinterpret_cast<DispatchInterface_32*>(value381)->Release();
+    if (typed1->pRawImg != 0) {
+        reinterpret_cast<DispatchInterface_32*>(typed1->pRawImg)->Release();
     }
     const uint64_t callResult571 = Scaleform_Render_ImageData_freePlanes(reinterpret_cast<uintptr_t>(typed1) + 0x20);
-    const uint64_t value621 = typed1->Data_pPalette;
-    if (value621 == 0) {
+    const uint64_t oldPalette = typed1->Data_pPalette;
+    if (oldPalette == 0) {
         return callResult571;
     } else {
-        const uint32_t atomicValue711 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At0*>(value621)->value));
+        const uint32_t atomicValue711 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At0*>(oldPalette)->value));
         if (atomicValue711 != 0) {
             return callResult571;
         } else {
-            const uint64_t value761 = Scaleform_Memory_pGlobalHeap;
-            const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value761);
-            return reinterpret_cast<MemoryHeap*>(value761)->Free(value621);
+            return reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(oldPalette);
         }
     }
 }
@@ -3139,9 +3132,21 @@ void Scaleform_Render_StrokeScaler_Clear()
 
 // @f4 0x142433b00  Scaleform/render/Render_GlyphCache.h:201
 // src: PDB 1.10.155 name Scaleform::Render::TextureUpdatePacker::Clear; description (ours): initializes the selected object fields to their observed default values.
+namespace Scaleform
+{
+namespace Render
+{
+struct TextureUpdatePacker
+{
+    char pad0[0x10];
+    unsigned int LastMaxHeight; // +0x10
+};
+}
+}
+
 void Scaleform_Render_TextureUpdatePacker_Clear(uint8_t* fields) {
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint32_t*>(fields + 16) = 0;
+    reinterpret_cast<Scaleform::Render::TextureUpdatePacker*>(fields)->LastMaxHeight = 0;
 }
 
 // @f4 0x142433b10  Scaleform/kernel/sf_arraypaged.h:155
@@ -3410,25 +3415,13 @@ namespace Scaleform
         ArrayData<T, AllocatorLH<T, SID>, SizePolicy> Data;
     };
 
-    class StringLH
-    {
-    public:
-        StringLH();
-
-        void* pData;
-    };
-
     namespace Render
     {
         class Texture;
         template <class T>
         class Matrix2x4;
 
-        class ImageUpdateSync
-        {
-        public:
-            virtual ~ImageUpdateSync();
-        };
+        class ImageUpdateSync;
 
         enum ImageFormat
         {
@@ -4757,6 +4750,19 @@ uint32_t Object_1424352c0::Scaleform_Render_Font_HasNativeHinting() const
 
 // @f4 0x1424352d0  Scaleform/render/Render_GlyphCache.cpp:424
 namespace ns_Scaleform_Render_GlyphCache_Initialize {
+namespace Scaleform
+{
+namespace Render
+{
+struct GlyphCache
+{
+    char pad0[0x60];
+    uint64_t pRenderer; // +0x60
+    uint64_t pFillMan; // +0x68
+};
+}
+}
+
 class HAL {
 public:
     virtual void ReservedSlot0() = 0;
@@ -4769,8 +4775,8 @@ uint64_t Scaleform_Render_GlyphCache_initialize(uint64_t);
 
 uint64_t Scaleform_Render_GlyphCache_Initialize(uint64_t self, uint64_t ren, uint64_t fillMan)
 {
-    *reinterpret_cast<uint64_t*>(self + 0x60) = ren;
-    *reinterpret_cast<uint64_t*>(self + 0x68) = fillMan;
+    reinterpret_cast<Scaleform::Render::GlyphCache*>(self)->pRenderer = ren;
+    reinterpret_cast<Scaleform::Render::GlyphCache*>(self)->pFillMan = fillMan;
     const uint64_t callResult1 = reinterpret_cast<HAL*>(ren)->IsInitialized();
     if (static_cast<uint8_t>(callResult1) == 0) {
         return callResult1;
@@ -5219,12 +5225,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
-struct AtomicOpsRaw_8ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -5303,12 +5303,10 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -5447,9 +5445,7 @@ protected:
 };
 }
 namespace Scaleform {
-class Log : public RefCountBase<Log, Stat_Default_Mem>
-{
-};
+class Log;
 }
 namespace Scaleform { namespace Render {
 template <class T>
@@ -5483,9 +5479,7 @@ public:
 namespace Scaleform { namespace Render {
 class LinearHeap
 {
-    struct PageType
-    {
-    };
+    struct PageType;
 private:
     MemoryHeap*     pHeap;
     UPInt           Granularity;
@@ -5821,20 +5815,14 @@ class Context
 };
 }}}
 namespace Scaleform { namespace Render {
-class ShapeDataInterface : public RefCountBase<ShapeDataInterface, StatRender_TreeCache_Mem>
-{
-};
+class ShapeDataInterface;
 }}
 namespace Scaleform {
 template<class T, int PageSize, class Allocator> class ListAllocBase
 {
 private:
-    struct PageType
-    {
-    };
-    struct NodeType
-    {
-    };
+    struct PageType;
+    struct NodeType;
 private:
     PageType*   FirstPage;
     PageType*   LastPage;
@@ -7468,34 +7456,20 @@ uint64_t Scaleform_Render_GlyphCache_initialize(uint64_t);
 
 uint8_t Scaleform_Render_GlyphCache_SetParams(uint64_t self, uint64_t params)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(params);
-    *reinterpret_cast<uint32_t*>(self + 0x8) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(params + 0x4);
-    *reinterpret_cast<uint32_t*>(self + 0xc) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(params + 0x8);
-    *reinterpret_cast<uint32_t*>(self + 0x10) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(params + 0xc);
-    *reinterpret_cast<uint32_t*>(self + 0x14) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(params + 0x10);
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value9;
-    const uint32_t value11 = *reinterpret_cast<const uint32_t*>(params + 0x14);
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = value11;
-    const uint32_t value13 = *reinterpret_cast<const uint32_t*>(params + 0x18);
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value13;
-    const uint32_t value15 = *reinterpret_cast<const uint32_t*>(params + 0x1c);
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value15;
-    const uint32_t value17 = *reinterpret_cast<const uint32_t*>(params + 0x20);
-    *reinterpret_cast<uint32_t*>(self + 0x28) = value17;
-    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(params + 0x24);
-    *reinterpret_cast<uint32_t*>(self + 0x2c) = value19;
-    const uint32_t value21 = *reinterpret_cast<const uint32_t*>(params + 0x28);
-    *reinterpret_cast<uint32_t*>(self + 0x30) = value21;
-    const uint32_t value23 = *reinterpret_cast<const uint32_t*>(params + 0x2c);
-    *reinterpret_cast<uint32_t*>(self + 0x34) = value23;
-    const uint32_t value25 = *reinterpret_cast<const uint32_t*>(params + 0x30);
-    *reinterpret_cast<uint32_t*>(self + 0x38) = value25;
-    const uint32_t value27 = *reinterpret_cast<const uint32_t*>(params + 0x34);
-    *reinterpret_cast<uint32_t*>(self + 0x3c) = value27;
+    *reinterpret_cast<uint32_t*>(self + 0x8) = *reinterpret_cast<const uint32_t*>(params);
+    *reinterpret_cast<uint32_t*>(self + 0xc) = *reinterpret_cast<const uint32_t*>(params + 0x4);
+    *reinterpret_cast<uint32_t*>(self + 0x10) = *reinterpret_cast<const uint32_t*>(params + 0x8);
+    *reinterpret_cast<uint32_t*>(self + 0x14) = *reinterpret_cast<const uint32_t*>(params + 0xc);
+    *reinterpret_cast<uint32_t*>(self + 0x18) = *reinterpret_cast<const uint32_t*>(params + 0x10);
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = *reinterpret_cast<const uint32_t*>(params + 0x14);
+    *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(params + 0x18);
+    *reinterpret_cast<uint32_t*>(self + 0x24) = *reinterpret_cast<const uint32_t*>(params + 0x1c);
+    *reinterpret_cast<uint32_t*>(self + 0x28) = *reinterpret_cast<const uint32_t*>(params + 0x20);
+    *reinterpret_cast<uint32_t*>(self + 0x2c) = *reinterpret_cast<const uint32_t*>(params + 0x24);
+    *reinterpret_cast<uint32_t*>(self + 0x30) = *reinterpret_cast<const uint32_t*>(params + 0x28);
+    *reinterpret_cast<uint32_t*>(self + 0x34) = *reinterpret_cast<const uint32_t*>(params + 0x2c);
+    *reinterpret_cast<uint32_t*>(self + 0x38) = *reinterpret_cast<const uint32_t*>(params + 0x30);
+    *reinterpret_cast<uint32_t*>(self + 0x3c) = *reinterpret_cast<const uint32_t*>(params + 0x34);
     const uint64_t value29 = *reinterpret_cast<const uint64_t*>(self + 0x48);
     if (value29 == 0) {
         return 1;
@@ -7597,9 +7571,9 @@ struct Arg1
 {
 	unsigned __int64 u0;
 	unsigned __int64 u8;
-	unsigned int u10;
+	unsigned int M_1_0;
 	unsigned __int64 u14;
-	unsigned int u1c;
+	unsigned int M_1_3;
 };
 #pragma pack(pop)
 
@@ -7608,8 +7582,8 @@ Arg1* Scaleform_Render_StrokeScaler_StretchTo(void*, Arg1* apArg1)
 	apArg1->u0 = 0x3f800000;
 	apArg1->u14 = 0x3f800000;
 	apArg1->u8 = 0;
-	apArg1->u10 = 0;
-	apArg1->u1c = 0;
+	apArg1->M_1_0 = 0;
+	apArg1->M_1_3 = 0;
 	return apArg1;
 }
 
@@ -7836,12 +7810,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
-struct AtomicOpsRaw_8ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -7903,9 +7871,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
 class Memory
@@ -7913,7 +7879,7 @@ class Memory
 public:
     static MemoryHeap*  __stdcall GetGlobalHeap()                 ;
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -8195,9 +8161,6 @@ public:
     virtual bool            Update();
 };
 class ImageUpdate;
-class ImageUpdateSync
-{
-};
 class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
 {
 public:
@@ -8249,11 +8212,6 @@ class TextureImage : public Image
 {
 };
 }}
-namespace Scaleform { namespace Render { namespace ContextImpl {
-class Entry
-{
-};
-}}}
 namespace Scaleform { namespace Render {
 class PrimitiveFill : public RefCountBaseNTS<PrimitiveFill, StatRender_TreeCache_Mem>
 {
@@ -8266,17 +8224,7 @@ namespace Scaleform { namespace Render {
 class GlyphCache;
 }}
 namespace Scaleform { namespace Render {
-class TessBase
-{
-};
-}}
-namespace Scaleform { namespace Render {
 class GlyphCacheConfig
-{
-};
-}}
-namespace Scaleform { namespace Render {
-class StrokerTypes
 {
 };
 }}
@@ -8702,8 +8650,7 @@ uint64_t Scaleform_Render_GlyphCache_LogWarning(layout::Render_GlyphCache*, uint
 
 void Scaleform_Render_GlyphCache_cacheFullWarning(layout::Render_GlyphCache* self)
 {
-    const uint8_t value1 = self->RasterCacheWarning;
-    if (value1 == 0) {
+    if (self->RasterCacheWarning == 0) {
         return;
     }
     Scaleform_Render_GlyphCache_LogWarning(self, reinterpret_cast<uintptr_t>("Warning: Increase raster glyph cache capacity - see GlyphCacheParams"));
@@ -9346,8 +9293,7 @@ uint64_t Scaleform_Render_GlyphCache_LogWarning(layout::Render_GlyphCache*, uint
 
 void Scaleform_Render_GlyphCache_rasterTooBigWarning(layout::Render_GlyphCache* self)
 {
-    const uint8_t value1 = self->RasterTooBigWarning;
-    if (value1 == 0) {
+    if (self->RasterTooBigWarning == 0) {
         return;
     }
     Scaleform_Render_GlyphCache_LogWarning(self, reinterpret_cast<uintptr_t>("Warning: Raster glyph is too big - increase GlyphCacheParams.MaxSlotHeight"));

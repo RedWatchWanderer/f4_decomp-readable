@@ -12,7 +12,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/CreatorObject.h"
 #include "shared/FactoryBase.h"
@@ -612,8 +612,8 @@ public:
 struct MovementPathManagerAgentStaticAvoider {
     uint8_t unk00[0x40];
     uint8_t unk40[0x38];   // 40
-    uint8_t unk78[0x38];   // 78
-    uint8_t unkB0[8];      // B0 (a handle)
+    uint8_t AvoidNodes[0x38];   // 78
+    uint8_t spRequest[8];      // B0 (a handle)
     float fErrorDistanceThreshold;           // B8
     float fErrorTimeThreshold;           // BC
     uint32_t eState;        // C0
@@ -627,8 +627,8 @@ void BSPathingStream_Trait_Write_BSPathingAvoidNode(BSPathingStreamWrite* stream
 void MovementPathManagerAgentStaticAvoider_SaveGame(MovementPathManagerAgentStaticAvoider* agent, BSPathingStreamWrite* arStream)
 {
     MovementErrorTracker_Write(agent->unk40, arStream);
-    BSPathingStream_Trait_Write_BSPathingAvoidNode(arStream, agent->unk78);
-    arStream->DoWritePathingRequest(agent->unkB0);
+    BSPathingStream_Trait_Write_BSPathingAvoidNode(arStream, agent->AvoidNodes);
+    arStream->DoWritePathingRequest(agent->spRequest);
     arStream->WriteFloat(agent->fErrorDistanceThreshold);
     arStream->WriteFloat(agent->fErrorTimeThreshold);
     arStream->WriteUInt32(agent->eState);
@@ -661,8 +661,8 @@ public:
 struct MovementPathManagerAgentStaticAvoider {
     uint8_t unk00[0x40];
     uint8_t unk40[0x38];   // 40
-    uint8_t unk78[0x38];   // 78
-    uint8_t unkB0[8];      // B0 (a handle)
+    uint8_t AvoidNodes[0x38];   // 78
+    uint8_t spRequest[8];      // B0 (a handle)
     float fErrorDistanceThreshold;           // B8
     float fErrorTimeThreshold;           // BC
     uint32_t eState;        // C0
@@ -677,8 +677,8 @@ void BSPathingStream_Trait_Read_BSPathingAvoidNode(BSPathingStreamRead* stream, 
 void MovementPathManagerAgentStaticAvoider_LoadGame(MovementPathManagerAgentStaticAvoider* agent, BSPathingStreamRead& arStream)
 {
     MovementErrorTracker_Read(agent->unk40, &arStream);
-    BSPathingStream_Trait_Read_BSPathingAvoidNode(&arStream, agent->unk78);
-    arStream.DoReadPathingRequest(agent->unkB0);
+    BSPathingStream_Trait_Read_BSPathingAvoidNode(&arStream, agent->AvoidNodes);
+    arStream.DoReadPathingRequest(agent->spRequest);
     arStream.ReadFloat(&agent->fErrorDistanceThreshold);
     arStream.ReadFloat(&agent->fErrorTimeThreshold);
     uint32_t value;
@@ -852,12 +852,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<MovementPathManagerAgentStaticAvoider, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -865,10 +859,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementPathManagerAgentStaticAv
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -946,12 +937,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<MovementPathManagerAgentStaticAvoider, MovementAgent>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -959,22 +944,13 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementPathManagerAgentStaticAvoi
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
 
 // @f4 0x14252f250
 namespace ns_IMovementQueryStaticAvoider_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -991,9 +967,7 @@ void* IMovementQueryStaticAvoider::IMovementQueryStaticAvoider_scalar_deleting_d
 {
 	this->IMovementQueryStaticAvoider::~IMovementQueryStaticAvoider();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1001,12 +975,6 @@ void* IMovementQueryStaticAvoider::IMovementQueryStaticAvoider_scalar_deleting_d
 
 // @f4 0x14252f2b0
 namespace ns_IMovementSetStaticAvoider_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -1023,9 +991,7 @@ void* IMovementSetStaticAvoider::IMovementSetStaticAvoider_scalar_deleting_dtor(
 {
 	this->IMovementSetStaticAvoider::~IMovementSetStaticAvoider();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1033,10 +999,6 @@ void* IMovementSetStaticAvoider::IMovementSetStaticAvoider_scalar_deleting_dtor(
 
 // @f4 0x14252f310
 namespace ns_MovementPathManagerAgentStaticAvoider_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void MovementPathManagerAgentStaticAvoider_dtor(void*, int);
 
 void* MovementPathManagerAgentStaticAvoider_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1044,11 +1006,7 @@ void* MovementPathManagerAgentStaticAvoider_scalar_deleting_dtor(void* apArg1, i
     MovementPathManagerAgentStaticAvoider_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

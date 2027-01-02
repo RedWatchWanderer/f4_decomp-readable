@@ -1,7 +1,7 @@
 #include "f4_common.h"
 #include "BSTEventSource.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <intrin.h>
 #include <string.h>
@@ -158,17 +158,6 @@ enum BSTaskManagerWaitAction
     BSTM_WA_RESUME_MANAGER = 3
 };
 
-
-// src: PDB 1.10.155 (struct IOManagerScheduleAccess, the size, 0x1)
-struct IOManagerScheduleAccess
-{
-    static IOTask* QParent(const IOTask* apNode);
-    static IOTask* QLeftChild(const IOTask* apNode);
-    static IOTask* QRightChild(const IOTask* apNode);
-
-    static const unsigned __int64 uiBlackBitMaskC;
-    static const unsigned __int64 uiMaxKeyValueC;
-};
 
 // src: PDB 1.10.155 (class template BSTIntrusiveRBTree<IOTask,unsigned __int64,IOManagerScheduleAccess>, the size, 0x1)
 template <class T0, class TA, class TB>
@@ -356,7 +345,7 @@ void IOManager::ProcessQueue::ConsumeAdds()
                 AutoMemContext memContext(MC_FILE_DBOVERHEAD, false, __FILE__, __LINE__);
                 unsigned int uinewSize = uiTableSize ? uiTableSize * 2 : 512;
                 void* pNewMemoryRoot =
-                    MemoryManager::Instance().Allocate(uinewSize * (sizeof(IOTask*) + sizeof(unsigned int)), 0, false);
+                    ourMalloc(uinewSize * (sizeof(IOTask*) + sizeof(unsigned int)));
                 unsigned int* pNewLinkA =
                     reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pNewMemoryRoot) + uinewSize * sizeof(IOTask*));
                 if (pMemoryRoot)
@@ -366,7 +355,7 @@ void IOManager::ProcessQueue::ConsumeAdds()
                     memcpy_s(pNewMemoryRoot, uicpyTaskSize, TaskA, uicpyTaskSize);
                     memcpy_s(pNewLinkA, uicpyLinkSize, LinkA, uicpyLinkSize);
                     void* pOldMemoryRoot = pMemoryRoot; // Q14: the old memory root handed to the deallocation, kept for the bytes (679 B with it, 676 B without; the PDB lists no such local)
-                    MemoryManager::Instance().Deallocate(pOldMemoryRoot, false);
+                    ourFree(pOldMemoryRoot);
                 }
                 uiindex = uiTableSize;
                 LinkA = pNewLinkA;

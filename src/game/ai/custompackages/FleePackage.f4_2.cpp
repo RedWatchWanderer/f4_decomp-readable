@@ -82,19 +82,13 @@ FleePackage::~FleePackage()
 
 // @f4 0x140f55350  game/ai/custompackages/FleePackage.cpp:350
 namespace ns_FleePackage_CreateAvoidNodeArray {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* apInstanceBuffer, unsigned* apuiInitFence) throw();
-extern void* MemoryManager_Allocate(MemoryManager* self, unsigned __int64 aSize, unsigned auiAlignment, bool abAlignmentRequired) throw();
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* self) throw();
 extern void BSTArrayBase_ctor(BSTArrayBase* self) throw();
 
 
 struct BSPathingAvoidNodeArray {
     static void* operator new(size_t) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSPathingAvoidNodeArray), 0, false);
+        return MemoryManager::Instance().Allocate(sizeof(BSPathingAvoidNodeArray), 0, false);
     }
     BSPathingAvoidNodeArray() {
         BSTArrayHeapAllocator_ctor(&allocator);

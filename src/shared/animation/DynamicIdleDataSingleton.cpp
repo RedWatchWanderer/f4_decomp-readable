@@ -43,6 +43,9 @@
 #include "BSScrapArray.inl"
 #include "BSTScatterTable.h"
 #include "BSTObjectArena.h"
+#include "MemoryManager.h"
+#include "BSTSingletonSDM.h"
+#include "NewOverloads.h"
 
 // @f4 0x1400376e0  bsmain/BSModelDB.h:365
 namespace ns_DynamicIdleDataSingleton_lambda_3763db3e_ctor {
@@ -113,17 +116,12 @@ void DynamicIdleDataSingleton_InitSDM()
 // @f4 0x140037790  shared/animation/DynamicIdleDataSingleton.cpp:369
 namespace ns_DynamicIdleDataSingleton_KillSDM {
 struct DynamicIdleDataSingletonHelper {
-    virtual void vf0(uint32_t);
+    virtual ~DynamicIdleDataSingletonHelper();
 };
-extern DynamicIdleDataSingletonHelper* BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
 
 void DynamicIdleDataSingleton_KillSDM()
 {
-    DynamicIdleDataSingletonHelper* p = BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper;
-    if (p) {
-        p->vf0(0);
-        BSTSingletonSDMBase_pinstanceS_DynamicIdleDataSingletonHelper = nullptr;
-    }
+    BSTSingletonSDM<DynamicIdleDataSingletonHelper, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 }
 }   // namespace ns_DynamicIdleDataSingleton_KillSDM
 
@@ -967,10 +965,6 @@ struct BSTScatterTableBase {
 };
 
 extern void BSTArray_dtor_DynamicIdleDataSingletonHelper(void* object);
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(void* heap, void* state);
-extern void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
 
 // Releases the data of every entry in a container and optionally the entry storage.
 void BSTScatterTableBase_KillTable_BSTArray_DynamicIdleDataSingletonHelper_FileInfo_BSContainer(BSTScatterTableBase* container, int aFunctor, bool abFreeMemory)
@@ -986,9 +980,7 @@ void BSTScatterTableBase_KillTable_BSTArray_DynamicIdleDataSingletonHelper_FileI
                     void* data = entry->Value;
                     if (data) {
                         BSTArray_dtor_DynamicIdleDataSingletonHelper(data);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, data, false);
+                        operator delete(data);
                     }
                     entry->pNext = 0;
                 }
@@ -997,9 +989,7 @@ void BSTScatterTableBase_KillTable_BSTArray_DynamicIdleDataSingletonHelper_FileI
         }
         if (abFreeMemory) {
             void* storage = container->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
+            ourFree(storage);
             container->uiSize = 0;
             container->pTable = 0;
         }
@@ -1445,22 +1435,14 @@ void* BSStaticStringT_260_operator_assign_char(void* self, void* apString)
 
 // @f4 0x140039550  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_operator_call_DynamicIdleDataSingletonHelper {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTArray_dtor_DynamicIdleDataSingletonHelper(void*, void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 int BSContainer_HashMapDeleter_operator_call_DynamicIdleDataSingletonHelper(void* apArg1, void* apArg2, void* apItem)
 {
     if (apItem != 0)
     {
         BSTArray_dtor_DynamicIdleDataSingletonHelper(apItem, apArg2, apItem);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apItem, 0);
+        operator delete(apItem);
     }
     return BSContainer::Continue;
 }
@@ -1535,20 +1517,13 @@ BSStringT_char_260_FixedLengthMemoryManagementPol& BSStringT_char_260_FixedLengt
 
 // @f4 0x140039750
 namespace ns_BSTArray_scalar_deleting_dtor_DynamicIdleDataSingletonHelper {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSTArray_dtor_DynamicIdleDataSingletonHelper(void* object);
 
 void* BSTArray_scalar_deleting_dtor_DynamicIdleDataSingletonHelper(void* object, unsigned int flags)
 {
     BSTArray_dtor_DynamicIdleDataSingletonHelper(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1556,26 +1531,6 @@ void* BSTArray_scalar_deleting_dtor_DynamicIdleDataSingletonHelper(void* object,
 
 // @f4 0x1400397b0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_DynamicIdleDataSingletonHelper {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, BSTArray<DynamicIdleDataSingletonHelper::FileInfo,BSTArrayHeapAllocator>*>: one slot of the hash table.
 struct BSTScatterTableEntry {
     uint32_t Key;
@@ -1591,7 +1546,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1604,20 +1559,13 @@ public:
     void* DynamicIdleDataSingletonHelper_scalar_deleting_dtor(unsigned int flags);
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void DynamicIdleDataSingletonHelper_dtor(void* object);
 
 void* DynamicIdleDataSingletonHelper::DynamicIdleDataSingletonHelper_scalar_deleting_dtor(unsigned int flags)
 {
     DynamicIdleDataSingletonHelper_dtor(this);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1626,10 +1574,6 @@ void* DynamicIdleDataSingletonHelper::DynamicIdleDataSingletonHelper_scalar_dele
 // @f4 0x140039860
 extern "C" {
     void BSFixedString_dtor(void* p);
-    extern int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer;
-    void MemoryManager_UpdateInitState(void* a, void* b);
-    void MemoryManager_Deallocate(void* a, void* b, int c);
 }
 
 void* DynamicIdleDataSingletonHelper_FileInfo_scalar_deleting_dtor(void* self, uint32_t b)
@@ -1637,9 +1581,7 @@ void* DynamicIdleDataSingletonHelper_FileInfo_scalar_deleting_dtor(void* self, u
     BSFixedString_dtor((char*)self + 8);
     BSFixedString_dtor(self);
     if (b & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        operator delete(self);
     }
     return self;
 }
@@ -2330,12 +2272,7 @@ template void BSTDefaultScatterTable<unsigned int, BSTArray<ns_BSTScatterTableKe
 // @f4 0x14003aa70  shared/animation/DynamicIdleDataSingleton.cpp:105
 namespace ns_DynamicIdleDataSingletonHelper_ProcessEvent_AnimationDataCleanupEvent {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSTArray_dtor_DynamicIdleDataSingletonHelper(void* object);
-void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-void MemoryManager_Deallocate(void* manager, void* object, uint32_t flags);
 }
 
 struct EntryCleanupSlot {
@@ -2366,10 +2303,7 @@ int ClearOccupiedEntries(EntryCleanupState* self)
                     void* object = entry->object;
                     if (object) {
                         BSTArray_dtor_DynamicIdleDataSingletonHelper(object);
-                        if (MemoryManager_Instance_uiinitFence != 2) {
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+                        MemoryManager::Instance().Deallocate(object, false);
                     }
                     entry->occupied = 0;
                 }

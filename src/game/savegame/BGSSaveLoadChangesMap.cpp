@@ -8,7 +8,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/HashMap.h"
 #include "shared/BGSChangeFlags.h"
 #include "types/BGSFormChanges.h"
@@ -611,12 +611,6 @@ template void BSTDefaultScatterTable<unsigned int, BGSFormChanges>::TableBase::K
 
 // @f4 0x140cd8e20  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_DeleteFormChangesBufferFunctor {
-// The process memory manager and its one-time-init state.  src: reasoned name
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" void MemoryManager_UpdateInitState(void* pManager, int* pState);
-extern "C" void MemoryManager_Deallocate(void* pManager, void* pBlock, bool bAligned);
-
 // One slot of the block table.  src: reasoned name
 struct BSTScatterTableEntry_unsigned_int_BGSFormChanges
 {
@@ -649,9 +643,7 @@ void BSTScatterTableBase_KillTable_DeleteFormChangesBufferFunctor(BlockTable* se
             if (pentry->pNext != 0)
             {
                 void* pBlock = pentry->Value_UnloadedFormBuffer;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pBlock, false);
+                operator delete[](pBlock);
                 pentry->Value_UnloadedFormBuffer = NULL;
                 pentry->pNext = 0;
             }
@@ -661,9 +653,7 @@ void BSTScatterTableBase_KillTable_DeleteFormChangesBufferFunctor(BlockTable* se
         if (abFreeMemory)
         {
             void* pSlots = self->m_pSlots;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pSlots, false);
+            ourFree(pSlots);
             self->m_uiCount = 0;
             self->m_pSlots = NULL;
         }
@@ -686,7 +676,6 @@ template BSTDefaultScatterTable<unsigned int, BGSFormChanges>::TableBase::~BSTSc
 
 // @f4 0x140cd9450  game/savegame/BGSSaveLoadChangesMap.cpp:25
 namespace ns_DeleteFormChangesBufferFunctor_operator_call {
-struct MemoryManager;
 struct DeleteFormChangesBufferFunctor;
 struct ReleaseEvent;
 
@@ -696,19 +685,9 @@ struct BGSFormChanges
     void* UnloadedFormBuffer;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, uint32_t options);
-
 inline void ReleaseAllocation(void* allocation)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, allocation, 0);
+    operator delete[](allocation);
 }
 
 void DeleteFormChangesBufferFunctor_operator_call(DeleteFormChangesBufferFunctor* context, const ReleaseEvent* event, BGSFormChanges* arChanges)
@@ -720,12 +699,6 @@ void DeleteFormChangesBufferFunctor_operator_call(DeleteFormChangesBufferFunctor
 
 // @f4 0x140cd94b0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSFormChanges {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 struct BSTScatterTableEntry_unsigned_int_BGSFormChanges
 {
     uint8_t pad0[0x18];
@@ -737,11 +710,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSFormChanges(BSTScatterTableEn
     apObject->pNext = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apObject, 0);
+        operator delete(apObject);
     }
     return apObject;
 }
@@ -751,29 +720,16 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSFormChanges(BSTScatterTableEn
 template BSTScatterTableEntry<unsigned int, BGSFormChanges, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSFormChanges, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140cd9580  bscore/BSTScatterTable.h:1666
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, BGSFormChanges, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, BGSFormChanges, BSTScatterTableDefaultKVStorage>*) const;
 
 // @f4 0x140cd95c0  game/savegame/buffers/BGSUnloadedFormBuffer.h:76
 namespace ns_BGSUnloadedFormBuffer_DeleteBuffer {
 class BGSUnloadedFormBuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BGSUnloadedFormBuffer_DeleteBuffer(BGSUnloadedFormBuffer* apArg1)
 {
     void* lValue = *(void**)apArg1;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, lValue, 0);
+    operator delete[](lValue);
     *(void**)apArg1 = 0;
 }
 }   // namespace ns_BGSUnloadedFormBuffer_DeleteBuffer

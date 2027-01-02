@@ -179,11 +179,6 @@ void HelpMessageManager_LoadGame(Task* self, Source* source)
 
 // @f4 0x141277050  game/interface/HelpMessageManager.cpp:364
 namespace ns_HelpMessageManager_Revert {
-class BSFixedString {
-public:
-    ~BSFixedString() throw();
-    const char* text;
-};
 
 void BSSpinLock_Lock(BSSpinLock* lock, const char* name) throw();     // BSSpinLock::Lock
 

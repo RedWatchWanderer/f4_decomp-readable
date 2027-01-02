@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiExtraData.h"
 #include <string.h>
 #include "BSTArray_inst.h"
@@ -38,6 +39,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "BSTScatterTable.h"
 #include "BSTObjectArena.h"
+#include "types/NiStream.h"
 
 // @f4 0x142843080  bsshader/BSPackedCombinedGeomDataExtra.cpp:1516
 namespace ns_BSPackedCombinedGeomDataExtra_LinkObject {
@@ -133,10 +135,6 @@ bool BSPackedCombinedGeomDataExtra_IsEqual(const BSPackedCombinedGeomDataExtra*)
 // @f4 0x1428431d0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1361
 namespace ns_BSPackedCombinedGeomDataExtra_CreateObject {
 extern "C" {
-    extern int MemoryManager_Instance_uiinitFence;
-    extern int MemoryManager_Instance_cbuffer;
-    void MemoryManager_UpdateInitState(void* a, void* b);
-    void* MemoryManager_Allocate(void* a, unsigned long b, unsigned long c, unsigned long d);
     void* BSPackedCombinedGeomDataExtra_ctor(void* a);
 }
 
@@ -153,9 +151,7 @@ struct Guard {
 void* BSPackedCombinedGeomDataExtra_CreateObject()
 {
     Guard oldGuard(0x3b);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* block = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, 0);
+    void* block = operator new(0xb0);
     if (block) {
         void* r = BSPackedCombinedGeomDataExtra_ctor(block);
         return r;
@@ -480,21 +476,10 @@ void BSPackedSharedGeometryBuilder_dtor(BSPackedSharedGeometryBuilder *builder) 
 
 // @f4 0x1428459f0  bsshader/BSPackedCombinedGeomDataExtra.cpp:1599
 namespace ns_BSPackedSharedGeometryBuilder_Build {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 struct ShapeID
 {
     void* value;
 
-    static void* operator new[](size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
-    }
 };
 
 struct BSPackedCombinedSharedGeomDataExtra
@@ -576,32 +561,33 @@ void BSTScatterTableBase_ForEachImpl_lambda_113c176a(void*, void*);
 
 void BSPackedCombinedSharedGeomDataExtra_SaveBinary(int64_t self, int64_t arStream)
 {
+    NiStream* pNiStream = reinterpret_cast<NiStream*>(arStream);
     struct Inner { void* a; void* b; };
     struct Outer { void* a; Inner* p; };
     Inner inner;
     Outer outer;
 
     NiExtraData_SaveBinary();
-    int64_t* pl1 = *(int64_t**)(arStream + 0x3a0);
+    int64_t* pl1 = reinterpret_cast<int64_t*&>(pNiStream->m_pkOstr);
     int64_t l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite((const void *)(self + 0x90), 8));
     pl1[1] += l2;
     pl1 = *(int64_t**)(0x3a0 + arStream);
     l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite((const void *)(self + 0x98), 4));
     pl1[1] += l2;
-    pl1 = *(int64_t**)(arStream + 0x3a0);
+    pl1 = reinterpret_cast<int64_t*&>(pNiStream->m_pkOstr);
     l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite((const void *)(self + 0x9c), 4));
     pl1[1] += l2;
-    pl1 = *(int64_t**)(arStream + 0x3a0);
+    pl1 = reinterpret_cast<int64_t*&>(pNiStream->m_pkOstr);
     l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite((const void *)(self + 0xa0), 4));
     pl1[1] += l2;
-    pl1 = *(int64_t**)(arStream + 0x3a0);
+    pl1 = reinterpret_cast<int64_t*&>(pNiStream->m_pkOstr);
     l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite((const void *)(self + 0xa4), 4));
     pl1[1] += l2;
     int count = *(int32_t *)&((fields::BSPackedCombinedSharedGeomDataExtra *)self)->ShapeDataA_iSize;
-    pl1 = *(int64_t**)(arStream + 0x3a0);
+    pl1 = reinterpret_cast<int64_t*&>(pNiStream->m_pkOstr);
     l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite(&count, 4));
     pl1[1] += l2;
-    pl1 = *(int64_t**)(arStream + 0x3a0);
+    pl1 = reinterpret_cast<int64_t*&>(pNiStream->m_pkOstr);
     uint32_t n = ((fields::BSPackedCombinedSharedGeomDataExtra *)self)->ShapeDataA_iSize;
     void* buf = *&((fields::BSPackedCombinedSharedGeomDataExtra *)self)->pGeomDataIDA;
     l2 = (int64_t)(((NiBinaryStream *)pl1)->DoWrite(buf, n * 8));
@@ -647,10 +633,6 @@ BSPackedCombinedSharedGeomDataExtra* BSPackedCombinedSharedGeomDataExtra_ctor(BS
 // @f4 0x142846480  bsshader/BSPackedCombinedGeomDataExtra.cpp:1629
 namespace ns_BSPackedCombinedSharedGeomDataExtra_dtor {
 extern "C" void* BSPackedCombinedSharedGeomDataExtra_vftable;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void BSPackedCombinedGeomDataExtra_dtor(void* self);
 
 struct BSPackedCombinedSharedGeomDataExtra {
@@ -663,10 +645,7 @@ extern "C" void BSPackedCombinedSharedGeomDataExtra_dtor(BSPackedCombinedSharedG
 {
     void* p = self->pGeomDataIDA;
     self->vtable = &BSPackedCombinedSharedGeomDataExtra_vftable;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    operator delete[](p);
     BSPackedCombinedGeomDataExtra_dtor(self);
 }
 }   // namespace ns_BSPackedCombinedSharedGeomDataExtra_dtor
@@ -677,10 +656,6 @@ extern "C" void BSStaticTriShapeDB_DecRef(void* self);
 extern "C" void BSTAlignedHeapArrayAllocatorBase_Deallocate(void* self);
 extern "C" void BSTArrayBase_dtor(void* self);
 extern "C" void BSTAlignedHeapArrayAllocatorBase_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* self, void* other);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct Cls {
     uint8_t unk00[0x78];
@@ -688,7 +663,7 @@ struct Cls {
 };
 
 struct Entry {
-    void* unk00;
+    void* pBuffer;
     uint8_t unk08[8];
     uint32_t unk10;
 };
@@ -704,16 +679,13 @@ extern "C" int BSPackedCombinedGeomDataExtra_lambda_39f59bf9_operator_call(Cls* 
     void** table = *reinterpret_cast<void***>(reinterpret_cast<uint8_t*>(vtbl2) + 0x78);
     Entry* entry = reinterpret_cast<Entry*>(table[idx]);
     if (entry != nullptr) {
-        if (entry->unk00 != nullptr) {
+        if (entry->pBuffer != nullptr) {
             BSTAlignedHeapArrayAllocatorBase_Deallocate(entry);
             entry->unk10 = 0;
         }
         BSTArrayBase_dtor(&entry->unk10);
         BSTAlignedHeapArrayAllocatorBase_dtor(entry);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entry, false);
+        operator delete(entry);
     }
     return BSContainer::Continue;
 }
@@ -1775,9 +1747,9 @@ void BSCRC32_GenerateCRC_uint64(uint32_t*, uint64_t, uint32_t);
 
 uint32_t BSCRC32_CRC_BSStaticTriShapeDB_CpuBuffer_BSIntToType(uint64_t* aData, uint32_t aInitialValue, uint32_t count)
 {
-    uint32_t value;
-    BSCRC32_GenerateCRC_uint64(&value, *aData, aInitialValue);
-    return value;
+    uint32_t uiCRC;
+    BSCRC32_GenerateCRC_uint64(&uiCRC, *aData, aInitialValue);
+    return uiCRC;
 }
 
 // @f4 0x142847d30  bscore/BSCRC32.h:107
@@ -2674,12 +2646,7 @@ struct BSTScatterTableBase
 // The object that receives each entry.  src: reasoned name
 struct EntryOwner;
 
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void BSPackedCombinedGeomDataExtra_lambda_39f59bf9_operator_call(EntryOwner* owner, void* key, uint32_t value);
-void MemoryManager_UpdateInitState(uint64_t* global, int* flag);
-void MemoryManager_Deallocate(uint64_t* global, OwnedObject* block, int mode);
 
 // Hands every chained entry to the owner, then frees the bucket block when asked to.
 void BSTScatterTableBase_KillTable_lambda_39f59bf9(BSTScatterTableBase* map, EntryOwner* aFunctor, bool abFreeMemory)
@@ -2695,9 +2662,7 @@ void BSTScatterTableBase_KillTable_lambda_39f59bf9(BSTScatterTableBase* map, Ent
         }
         if (abFreeMemory) {
             entry = map->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)entry, false);
+            ourFree((OwnedObject*)entry);
             map->uiSize = 0;
             map->pTable = 0;
         }
@@ -2719,20 +2684,6 @@ namespace BSGraphics
 {
     class TriShape;
 }
-
-class MemoryManager
-{
-public:
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apState);
-
-    friend struct Table;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;   // the engine memory manager
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation state
 
 class IRendererResourceManager
 {
@@ -2773,9 +2724,7 @@ struct Table
 {
     static void Free(void* apMemory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(apMemory, false);
+        ourFree(apMemory);
     }
 
     void BSTScatterTableBase_KillTable_lambda_ac2aa2e0(Killer& aFunctor, bool abFreeMemory);
@@ -2914,10 +2863,6 @@ struct PooledArray {
 void BSTAlignedHeapArrayAllocatorBase_Deallocate(BSTArray* allocator);
 void BSTArrayBase_dtor(BSTArrayBase* array);
 void BSTAlignedHeapArrayAllocatorBase_dtor(BSTArray* allocator);
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 
 // Original: BSTArray<BSPackedCombinedGeomDataExtra::GeomData,BSTAlignedHeapArrayAllocator<16>::Allocator>::scalar deleting destru.... src: reasoned name (scalar deleting destructor of a pooled array)
 PooledArray* DestroyPooledArray(PooledArray* array, uint32_t flags)
@@ -2929,9 +2874,7 @@ PooledArray* DestroyPooledArray(PooledArray* array, uint32_t flags)
     BSTArrayBase_dtor(&array->count);
     BSTAlignedHeapArrayAllocatorBase_dtor(&array->allocator);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, array, 0);
+        operator delete(array);
     }
     return array;
 }
@@ -2940,8 +2883,6 @@ PooledArray* DestroyPooledArray(PooledArray* array, uint32_t flags)
 // @f4 0x142848fc0
 namespace ns_BSPackedCombinedSharedGeomDataExtra_scalar_deleting_dtor {
 extern const unsigned char BSPackedCombinedSharedGeomDataExtra_vftable[];  // BSPackedCombinedSharedGeomDataExtra vftable  // src: RTTI
-extern unsigned char MemoryManager_Instance_cbuffer[];        // MemoryManager cbuffer
-extern unsigned MemoryManager_Instance_uiinitFence;               // MemoryManager initFence
 
 // BSPackedCombinedSharedGeomDataExtra  // src: PDB 1.10.155
 struct BSPackedCombinedSharedGeomDataExtra
@@ -2951,8 +2892,6 @@ struct BSPackedCombinedSharedGeomDataExtra
     void* pGeomDataIDA;            // +0xb0
 };
 
-extern void MemoryManager_UpdateInitState(void* cbuffer, void* initFence);       // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_Deallocate(void* cbuffer, void* ptr, bool zero);  // MemoryManager::Deallocate  // src: PDB 1.10.155
 extern void BSPackedCombinedGeomDataExtra_dtor(void* self);                           // ~BSPackedCombinedGeomDataExtra  // src: PDB 1.10.155
 
 // BSPackedCombinedSharedGeomDataExtra::`scalar deleting destructor'  // src: PDB 1.10.155
@@ -2960,15 +2899,11 @@ BSPackedCombinedSharedGeomDataExtra* BSPackedCombinedSharedGeomDataExtra_scalar_
 {
     void* pGeomDataIDA = self->pGeomDataIDA;
     self->vftable = BSPackedCombinedSharedGeomDataExtra_vftable;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pGeomDataIDA, false);
+    MemoryManager::Instance().Deallocate(pGeomDataIDA, false);
     BSPackedCombinedGeomDataExtra_dtor(self);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -2976,10 +2911,6 @@ BSPackedCombinedSharedGeomDataExtra* BSPackedCombinedSharedGeomDataExtra_scalar_
 
 // @f4 0x142849070
 namespace ns_BSPackedSharedGeometryBuilder_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPackedSharedGeometryBuilder_dtor(void*, int);
 
 void* BSPackedSharedGeometryBuilder_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2987,11 +2918,7 @@ void* BSPackedSharedGeometryBuilder_scalar_deleting_dtor(void* apArg1, int apArg
     BSPackedSharedGeometryBuilder_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

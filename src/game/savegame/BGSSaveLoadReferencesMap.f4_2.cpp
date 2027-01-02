@@ -4,29 +4,11 @@
 #include "BSSpinLock.h"
 #include <cstdint>
 #include "BSTArray.h"
+#include "NewOverloads.h"
 
 // @f4 0x140cfd120  game/savegame/BGSSaveLoadReferencesMap.cpp:123
 void BSTArrayBase_dtor(BSTArrayBase* apBase);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);
-
-class MemoryManager {
-public:
-    void Deallocate(void* apMemory, bool abAligned);
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-public:
-    static MemoryManager& GetSingleton();
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
 
 namespace BSCRC32 {
     void GenerateCRC(uint32_t& arCRC, uint32_t auiData, uint32_t auiSeed);
@@ -54,7 +36,6 @@ struct BSTArray : BSTArrayHeapAllocatorPart, BSTArrayBasePart {
 
     T& operator[](uint32_t auiIndex) { return static_cast<T*>(data)[auiIndex]; }
 
-    static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
 };
 
 template <class Key, class Value>

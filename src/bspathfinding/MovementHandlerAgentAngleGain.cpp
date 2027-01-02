@@ -13,7 +13,7 @@
 #include "shared/FactoryBase.h"
 #include "shared/MovementAgent.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142546f70  bspathfinding/MovementHandlerAgentAngleGain.cpp:74
 namespace ns_MovementHandlerAgentAngleGain_ctor {
@@ -249,10 +249,6 @@ void* IBSTCreator<MovementAgent>::BSTDerivedCreator_scalar_deleting_dtor_Movemen
 
 // @f4 0x142547940
 namespace ns_MovementHandlerAgentAngleGain_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void MovementHandlerAgent_dtor(void*, int);
 
 void* MovementHandlerAgentAngleGain_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -260,11 +256,7 @@ void* MovementHandlerAgentAngleGain_scalar_deleting_dtor(void* apArg1, int apArg
     MovementHandlerAgent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -272,12 +264,6 @@ void* MovementHandlerAgentAngleGain_scalar_deleting_dtor(void* apArg1, int apArg
 
 // @f4 0x1425479a0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementHandlerAgentAngleGain_MovementAgent_Create {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 // src: RTTI vtable ??_7MovementHandlerAgentAngleGain@@6B@
 extern const void* const MovementHandlerAgentAngleGain_vftable_MovementAgent[];
 // src: RTTI vtable ??_7MovementHandlerAgentAngleGain@@6BIMovementHandlerAgent@@@
@@ -296,9 +282,7 @@ void MovementHandlerAgent_ctor(MovementHandlerAgentAngleGain* object);
 // src: RTTI (allocates and constructs a MovementHandlerAgentAngleGain)
 MovementHandlerAgentAngleGain* CreateMovementHandlerAgentAngleGain()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MovementHandlerAgentAngleGain* object = static_cast<MovementHandlerAgentAngleGain*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MovementHandlerAgentAngleGain), 0, false));
+    MovementHandlerAgentAngleGain* object = static_cast<MovementHandlerAgentAngleGain*>(operator new(sizeof(MovementHandlerAgentAngleGain)));
     if (object) {
         MovementHandlerAgent_ctor(object);
         object->vtable = MovementHandlerAgentAngleGain_vftable_MovementAgent;

@@ -2,7 +2,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "Setting.h"
 #include <intrin.h>
@@ -216,8 +216,6 @@ public:
     // src: PC_PDB_2019 0x14251f740
     BSPathingLOSMap(NiPoint3 aCenter, float afRadius);
 
-    void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     uint8_t unk00[0x78];    // 00
 };

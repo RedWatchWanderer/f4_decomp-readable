@@ -149,7 +149,7 @@ template <class T> class hkBlockStream : public hkBlockStreamBase::Stream {
         __forceinline T *write16(const T *__restrict data) { return write16(data, data->m_sizeDiv16 << 4); }
     };
 };
-class hknpCollisionCacheStream : public hkBlockStream<hknpCollisionCache> {};
+class hknpCollisionCacheStream;
 class hknpCollisionCacheConsumer : public hkBlockStream<hknpCollisionCache>::Consumer {};
 class hknpCollisionCacheWriter : public hkBlockStream<hknpCollisionCache>::Writer {};
 // Range in the shared header has no setEndPoint declaration.

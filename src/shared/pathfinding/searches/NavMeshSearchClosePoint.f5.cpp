@@ -24,6 +24,7 @@
 #include "types/BSNavmeshVertex.h"
 #include "types/PathingRequestClosePoint.h"
 #include "enums/CREATE_ASTARNODE_RESULT.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140780c10  shared/pathfinding/searches/NavMeshSearchClosePoint.cpp:107
 #pragma push_macro("BSSCRAPARRAY_SPECIAL_MEMBERS")
@@ -326,11 +327,7 @@ bool NavMeshSearchClosePoint::BuildNodePath(const BSTSmartPointer<PathingRequest
         startNode.Location.z = center.z;
         bAllowWater = (requestFlags & 2) || (requestFlags & 8) || (triangle && (triangle->usFlags & 4));
         float fstartHeuristic = fDistanceUpperBound - (startNode.Location - avoidCenter).Length(); // Q14: the heuristic, kept for the bytes (the PDB lists no such local)
-        if (fstartHeuristic > fDistanceUpperBound) {
-            fstartHeuristic = fDistanceUpperBound;
-        } else if (fstartHeuristic < 0.0f) {
-            fstartHeuristic = 0.0f;
-        }
+        BSClamp(fstartHeuristic, 0.0f, fDistanceUpperBound);
         fstartHeuristic *= fPreferredTriangleMultiplierSC.uValue.f;
         AStarNode<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle>* node = AddNode(MakeNodeKey(startNode), startNode, 0.0f, fstartHeuristic); // Q14: the added start node, kept for the bytes (the PDB lists no such local)
         if (!pStartNode) {

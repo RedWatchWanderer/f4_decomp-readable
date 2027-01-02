@@ -5,6 +5,9 @@
 #define BSTEVENTSOURCE_SPECIAL_MEMBERS
 #define BSTARRAYITERATORS_SPECIAL_MEMBERS
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include "BSReadWriteLock.h"
@@ -23,6 +26,7 @@
 #include "shared/BGSObjectInstance.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSExtraData.h"
 #include "shared/HandleManager.h"
 #include "fields/BGSInventoryItem.h"
@@ -41,6 +45,8 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1401a5530  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -212,11 +218,7 @@ BGSInventoryItem::Stack::Stack(const Stack& arSourceStack)
 // @f4 0x1401a56d0  shared/misc/BGSInventoryItem.cpp:531
 namespace ns_BGSInventoryItem_Stack_dtor {
 extern "C" void ExtraDataList_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool a);
 extern "C" void* BGSInventoryItem_Stack_vftable;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct ExtraDataList {
     volatile long uiRefCount;
@@ -241,10 +243,7 @@ extern "C" void BGSInventoryItem_Stack_dtor(Stack* self)
     if (rdi != nullptr) {
         if (_InterlockedDecrement(&rdi->uiRefCount) == 0) {
             ExtraDataList_dtor(rdi);
-            if (MemoryManager_Instance_uiinitFence != 2U) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rdi, false);
+            MemoryManager::Instance().Deallocate(rdi, false);
         }
     }
     RefCounted2_1401a56d0* rcx = self->spNextStack;
@@ -379,9 +378,9 @@ void Stack::MakeDeepCopy(BSTSmartPointer_BGSInventoryItem_Stack* arspOutCopy) co
         BGSInventoryItem_Stack* value7 = arspOutCopy->pPtr;
         if (value5 != 0)
         {
-            void* value6 = arspOutCopy->pPtr;
+            void* outCopy = arspOutCopy->pPtr;
             _InterlockedIncrement((long*)&value5->m8);
-            value7 = (BGSInventoryItem_Stack*)value6;
+            value7 = (BGSInventoryItem_Stack*)outCopy;
         }
         arspOutCopy->pPtr = (BGSInventoryItem_Stack*)value5;
         if (value7 != 0)
@@ -489,11 +488,6 @@ bool BGSInventoryItem_Stack::HaveEquivalentStackData(
 
 // @f4 0x1401a5980  shared/misc/BGSInventoryItem.cpp:575
 namespace ns_BGSInventoryItem_Stack_HasKeyword {
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword*, const TBO_InstanceData*) const = 0;
-};
 class BGSKeywordForm : public BaseFormComponent, public IKeywordFormBase {};
 class BGSInventoryItem {
 public:
@@ -563,16 +557,11 @@ class BGSLoadFormBuffer;
 class BSExtraData;
 class ExtraDataList;
 
-extern uint8_t MemoryManager_Instance_cbuffer[];        // the memory manager instance
-extern unsigned int MemoryManager_Instance_uiinitFence;     // its init fence
-
 extern "C" void BaseExtraList_RemoveExtra_BSExtraData(void* apBaseExtraList, void* apExtra, bool abArg);
 extern "C" void* ExtraDataList_GetOutfitItem(void* apExtraList);
 extern "C" void ExtraDataList_LoadGame(void* apExtraList, BGSLoadFormBuffer* apLoadGameBuffer);
 extern "C" void* TESForm_GetFormByNumericID(unsigned int auiFormID);
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(BGSLoadFormBuffer* apLoadGameBuffer, void* apData, unsigned int auiSize, unsigned int auiCount);
-extern "C" void* MemoryManager_Allocate(void* apManager, unsigned __int64 auiSize, unsigned int auiAlignment, bool abZero);
-extern "C" void MemoryManager_UpdateInitState(void* apManager, unsigned int* apuiInitFence);
 extern "C" void BSReadWriteLock_LockForWrite(void* apLock);
 extern "C" void BSReadWriteLock_UnlockWrite(void* apLock);
 
@@ -607,13 +596,6 @@ class ExtraDataList
 {
 public:
     __declspec(nothrow) ExtraDataList();
-
-    static void* operator new(size_t auiSize)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, auiSize, 0, false);
-    }
 
     virtual void Unk_00();
 
@@ -697,19 +679,9 @@ void BGSInventoryItem::Stack::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 // @f4 0x1401a5ca0  shared/misc/BGSInventoryItem.cpp:535
 namespace ns_BGSInventoryItem_Stack_operator_assign {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 inline void* Allocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return operator new(size);
 }
 
 // Extra data shared between stacks; the reference count is its first member.
@@ -812,7 +784,7 @@ uint64_t BGSInventoryItem_Stack_MakeDeepCopy(uint64_t, uint64_t);
 
 uint64_t BGSInventoryItem_ctor_Stack(uint64_t self, uint64_t apObject, uint64_t arStack)
 {
-    *reinterpret_cast<uint64_t*>(self) = apObject;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<fields::BGSInventoryItem*>(self)->pObject) = apObject;
     *reinterpret_cast<uint64_t*>(self + 0x8) = 0;
     BGSInventoryItem_Stack_MakeDeepCopy(arStack, self + 0x8);
     return self;
@@ -1357,13 +1329,6 @@ bool BGSInventoryItem::IsQuestObject(unsigned int auiStackID) const
 // @f4 0x1401a63e0  shared/misc/BGSInventoryItem.cpp:271
 namespace ns_BGSInventoryItem_CanBePickedUp {
 
-class ExtraDataList
-{
-public:
-    bool HasQuestObjectAlias() const;
-    TBO_InstanceData* GetInstanceData() const;
-};
-
 struct Stack
 {
     uint8_t pad00[0x10];
@@ -1704,14 +1669,10 @@ extern "C" {
 extern const unsigned char BGSInventoryItem_Stack_vftable[];
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 extern unsigned char TESBoundObject_RTTI_Type_Descriptor[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 __int64 RTDynamicCast(__int64, int, __int64, __int64, int);
 void BGSLoadGameBuffer_LoadFormID(void*, unsigned int*);
 void* TESForm_GetFormByNumericID(unsigned int);
 void BGSLoadGameBuffer_LoadDataEndian(void*, unsigned int*, unsigned int, unsigned int);
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_Allocate(void*, unsigned int, int, int);
 ExtraDataList* ExtraDataList_ctor(ExtraDataList*);
 void BGSInventoryItem_Stack_LoadGame(void*, void*);
 }
@@ -1757,13 +1718,9 @@ void BGSInventoryItem::LoadGame(BGSLoadFormBuffer* loadBuffer) {
     BGSLoadGameBuffer_LoadDataEndian(loadBuffer, &istackCount, 4, 4);
     loadBuffer->pForm = pObject;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Stack* firstStack = (Stack*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+    Stack* firstStack = (Stack*)operator new(0x28);
     if (firstStack != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ExtraDataList* extraMem = (ExtraDataList*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+        ExtraDataList* extraMem = (ExtraDataList*)operator new(0x28);
         ExtraDataList* extra = extraMem != nullptr ? ExtraDataList_ctor(extraMem) : nullptr;
         firstStack->uiRefCount = 0;
         firstStack->vtable = (void**)BGSInventoryItem_Stack_vftable;
@@ -1789,13 +1746,9 @@ void BGSInventoryItem::LoadGame(BGSLoadFormBuffer* loadBuffer) {
     for (Stack* pcurStack = spStackData; pcurStack != nullptr; pcurStack = pcurStack->spNextStack) {
         BGSInventoryItem_Stack_LoadGame(pcurStack, loadBuffer);
         if (--istackCount != 0) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            Stack* newStack = (Stack*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+            Stack* newStack = (Stack*)operator new(0x28);
             if (newStack != nullptr) {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                ExtraDataList* extraMem = (ExtraDataList*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, 0);
+                ExtraDataList* extraMem = (ExtraDataList*)operator new(0x28);
                 ExtraDataList* extra = extraMem != nullptr ? ExtraDataList_ctor(extraMem) : nullptr;
                 newStack->uiRefCount = 0;
                 newStack->vtable = (void**)BGSInventoryItem_Stack_vftable;
@@ -1890,11 +1843,7 @@ struct Record;
 void ClearEmbeddedList(Record* aList);
 
 extern "C" {
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
     extern unsigned int BSUntypedPointerHandle_21_5_hNull;
-    void MemoryManager_UpdateInitState(char* buffer, unsigned int* fence);
-    void MemoryManager_Deallocate(void* manager, void* object, bool freeIt);
 }
 
 struct BSHandleRefObject {
@@ -1965,9 +1914,7 @@ void BGSInventoryItem::InitLoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
                 if (oldExtra) {
                     if (_InterlockedDecrement(&oldExtra->refCount) == 0) {
                         ClearEmbeddedList((Record*)oldExtra);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, oldExtra, false);
+                        operator delete(oldExtra);
                     }
                 }
             }
@@ -2198,8 +2145,7 @@ uint32_t BGSInventoryItem_GetEquippedSlots(uint64_t self, uint64_t arEquipSlotAr
     localState1.value2 = arEquipSlotArray;
     localState1.value1 = self;
     BGSInventoryItem_ForEachStack_lambda_5cf4822e(self, reinterpret_cast<uintptr_t>(&localState1));
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(arEquipSlotArray + 0x18);
-    return value4;
+    return *reinterpret_cast<const uint32_t*>(arEquipSlotArray + 0x18);
 }
 
 // @f4 0x1401a6cd0  shared/misc/BGSInventoryItem.cpp:370
@@ -2783,6 +2729,12 @@ void BGSInventoryItem::ToggleFavorite(unsigned auiStackID) {
 
 // @f4 0x1401a74f0  shared/misc/BGSInventoryItem.cpp:1142
 namespace ns_BGSInventoryItem_GetInventoryValue {
+struct BGSInventoryItem
+{
+    uint64_t pObject; // +0x0
+    uint64_t spStackData; // +0x8
+};
+
 int BGSInventoryItemUtils_GetInventoryValue(uint64_t, uint64_t);
 
 static inline bool HasStack(uint64_t p, uint64_t q)
@@ -2792,13 +2744,13 @@ static inline bool HasStack(uint64_t p, uint64_t q)
 
 int BGSInventoryItem_GetInventoryValue(uint64_t* self, bool abScale)
 {
-    uint64_t l2 = self[1];
+    uint64_t l2 = reinterpret_cast<BGSInventoryItem*>(self)->spStackData;
     uint8_t scale = abScale;
     uint64_t* p = self;
     int ivalue = 0;
     while (HasStack(l2, l2))
     {
-        int i1 = BGSInventoryItemUtils_GetInventoryValue(p[0], *(uint64_t*)(l2 + 0x18));
+        int i1 = BGSInventoryItemUtils_GetInventoryValue(reinterpret_cast<BGSInventoryItem*>(p)->pObject, *(uint64_t*)(l2 + 0x18));
         if (scale != 0)
         {
             i1 *= *(int32_t*)(l2 + 0x20);
@@ -3078,11 +3030,7 @@ struct BGSInventoryItem
     void Enchant(EnchantmentItem* apEnch) const;
 };
 
-struct Item
-{
-    void* pObject;
-    BGSInventoryItem::StackPointer spStackData;
-};
+struct Item;
 
 struct BSTSmartPointer_BGSInventoryItem_Stack
 {
@@ -3514,9 +3462,9 @@ void BGSInventoryItem::BGSInventoryItem_MergeStacks() throw() {
   Stack *current = hold(stackData.pPtr);
   while (current) {
     Stack *other = hold(current->nextStack.pPtr);
-    bool restart = false;
+    bool brestart = false;
     if (!current->uiCount) {
-      restart = RemoveStack(current);
+      brestart = RemoveStack(current);
     } else {
       if (current->usFlags & 7)
         equipped.reset(current);
@@ -3530,14 +3478,14 @@ void BGSInventoryItem::BGSInventoryItem_MergeStacks() throw() {
           if (cQKIndex != 0xfe)
             current->extra->SetFavorite(cQKIndex);
           if (RemoveStack(other)) {
-            restart = true;
+            brestart = true;
             break;
           }
         }
         assign(other, other->nextStack.pPtr);
       }
     }
-    assign(current, (restart ? stackData : current->nextStack).pPtr);
+    assign(current, (brestart ? stackData : current->nextStack).pPtr);
     drop(other);
   }
   if (equipped.pPtr && stackData.pPtr != equipped.pPtr) {
@@ -3615,10 +3563,9 @@ unsigned char ExtraDataList_CompareListForContainer(unsigned __int64, unsigned _
 
 unsigned char BGSInventoryItem_CompareExtraDataFunctor_CompareData(CompareExtraDataFunctor* apThis, Stack* arStack)
 {
-	unsigned __int64 v0 = apThis->pExtra;
-	if (v0)
+	if (apThis->pExtra)
 	{
-	unsigned char u182 = ExtraDataList_CompareListForContainer(v0, arStack->spExtra);
+	unsigned char u182 = ExtraDataList_CompareListForContainer(apThis->pExtra, arStack->spExtra);
 	unsigned __int64 v1 = u182;
 	if ((unsigned char)v1)
 	{
@@ -3832,7 +3779,7 @@ private:
 
 extern void ExtraDataList_SetHealthPerc(ExtraDataList* extra, float timeLeft);
 
-class SetTimeLeftFunctor : public StackDataWriteFunctor
+class SetHealthFunctor : public StackDataWriteFunctor
 {
 public:
     void BGSInventoryItem_SetHealthFunctor_WriteDataImpl(TESBoundObject&, BGSInventoryItem_Stack& stack);
@@ -3840,7 +3787,7 @@ private:
     float fHealth;
 };
 
-void SetTimeLeftFunctor::BGSInventoryItem_SetHealthFunctor_WriteDataImpl(TESBoundObject&, BGSInventoryItem_Stack& arStack)
+void SetHealthFunctor::BGSInventoryItem_SetHealthFunctor_WriteDataImpl(TESBoundObject&, BGSInventoryItem_Stack& arStack)
 {
     ExtraDataList_SetHealthPerc(arStack.spExtra, fHealth);
 }
@@ -3905,7 +3852,7 @@ void TaskQueueInterface_QueueInventoryItemStackUpdated(uint8_t *, uint8_t *, uin
 bool BGSInventoryItem_FindAndWriteStackData(uint8_t *self,int64_t *arCompareFunc,uint64_t arWriteFunc,bool abManualMerge, uint8_t *ahListOwner)
 {
     char v1;
-    bool v2;
+    bool result;
 
     int64_t pstack = *(int64_t *)&((fields::BGSInventoryItem *)self)->spStackData_pPtr;
     do {
@@ -3921,12 +3868,12 @@ LocalLAB:
                 if (!abManualMerge && (((BGSInventoryItem *)(self))->MergeStacks(), *(int *)ahListOwner != BSUntypedPointerHandle_21_5_hNull)) {
                     TaskQueueInterface_QueueInventoryItemStackUpdated(TaskQueueInterface_pInstance,ahListOwner,*(uint8_t **)self);
                 }
-                v2 = true;
+                result = true;
             }
             else {
-                v2 = false;
+                result = false;
             }
-            return v2;
+            return result;
         }
         v1 = (*(char (**)(int64_t *, int64_t))*arCompareFunc)(arCompareFunc,pstack);
         if (v1 != '\0') {
@@ -4326,8 +4273,7 @@ void BGSInventoryItemEvent_NotifyOfItemStackUpdated(BSPointerHandle_TESObjectREF
         event.hOwner = apThis->iBits;
         InventoryInterface_Handle_ctor_BGSInventoryInterface(&event.hItem, result);
         InventoryInterface_Handle_dtor(result);
-        void* result4 = BGSInventoryItemEvent_QEventSource();
-        BSTEventSource_BGSInventoryItemEvent_Event_Notify(result4, &event);
+        BSTEventSource_BGSInventoryItemEvent_Event_Notify(BGSInventoryItemEvent_QEventSource(), &event);
         InventoryInterface_Handle_dtor(&event.hItem);
     }
     InventoryInterface_Handle_dtor(ahItem);
@@ -5006,26 +4952,7 @@ template BSContainer::ForEachResult BGSInventoryItem::ForEachExtraList<FindExtra
 
 // @f4 0x1401a94c0  shared/misc/BGSInventoryItem.h:274
 namespace ns_BGSInventoryItem_ForEachExtraList_GetItemOwnershipFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -5218,26 +5145,7 @@ int BGSInventoryItem::BGSInventoryItem_ForEachStack_GetStealValueFunctor(GetStea
 
 // @f4 0x1401a9830  shared/misc/BGSInventoryItem.h:256
 namespace ns_BGSInventoryItem_ForEachStack_GetValueFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -5577,38 +5485,13 @@ void BSTEventSource_BGSInventoryItemEvent_Event::BSTEventSource_BGSInventoryItem
 // @f4 0x1401a9f30  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BGSInventoryItem {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct Stack {
+struct Stack : public BSIntrusiveRefCounted {
     virtual ~Stack();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_BGSInventoryItem_Stack {
-    Stack* pPtr;
-
-    BSTSmartPointer_BGSInventoryItem_Stack* BSTSmartPointer_operator_assign_BGSInventoryItem(const BSTSmartPointer_BGSInventoryItem_Stack& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_BGSInventoryItem_Stack* BSTSmartPointer_BGSInventoryItem_Stack::BSTSmartPointer_operator_assign_BGSInventoryItem(const BSTSmartPointer_BGSInventoryItem_Stack& aRhs)
-{
-    Stack* newObject = aRhs.pPtr;
-    Stack* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_BGSInventoryItem
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BGSInventoryItem::Stack, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x1401a9f70  bssystem/BSTSmartPointer.h:175
 // A counted pointer.  src: modding community (BSTSmartPointer)
@@ -5712,8 +5595,7 @@ unsigned int GetValueFunctor_operator_call(Object* apThis, BGSInventoryItem_Stac
 {
 	unsigned int u202 = arStack->uiCount;
 	unsigned __int64 u182 = ExtraDataList_GetInstanceData(arStack->spExtra);
-	unsigned __int64 v1 = u182;
-	unsigned int formValue = TESValueForm_GetFormValue(apThis->pObject, v1);
+	unsigned int formValue = TESValueForm_GetFormValue(apThis->pObject, u182);
 	apThis->iValue += (formValue * u202);
 	return BSContainer::Continue;
 }
@@ -5761,8 +5643,6 @@ extern unsigned int MemoryManager_Instance_uiinitFence;
 
 // BGSInventoryItem::Stack::~Stack  // src: PDB 1.10.155
 void BGSInventoryItem_Stack_dtor(void* stack);
-// MemoryManager::Deallocate  // src: PDB 1.10.155
-void MemoryManager_Deallocate(void* cbuffer, void* memory, bool aligned);
 // MemoryManager::UpdateInitState  // src: PDB 1.10.155
 void MemoryManager_UpdateInitState(void* cbuffer, void* initFence);
 
@@ -5772,9 +5652,7 @@ void* BGSInventoryItem_Stack_scalar_deleting_dtor(void* thisPtr, unsigned int fl
     BGSInventoryItem_Stack_dtor(thisPtr);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -5943,6 +5821,12 @@ template void BSTEventSource<BGSInventoryItemEvent::Event>::UnregisterSink(BSTEv
 
 // @f4 0x1401aae60  shared/misc/BGSInventoryItem.cpp:592
 namespace ns_MatchEquippedAndFavoriteDataFunctor_WriteDataImpl {
+struct MatchEquippedAndFavoriteDataFunctor
+{
+    char pad0[0x10];
+    __int64 spSourceStack; // +0x10
+};
+
 int ExtraDataList_SetFavorite(__int64, int);
 unsigned char ExtraDataList_IsFavorite(__int64);
 unsigned char ExtraDataList_GetQuickkeyIndex(__int64);
@@ -5971,9 +5855,7 @@ static __forceinline void Help_3(unsigned int& v1009, __int64& v1008, unsigned s
 void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 self, __int64 a1, __int64 arStack)
 {
     __int64 v1003;
-    __int64 v1004;
-    __int64 v1005;
-    unsigned int v1006;
+    unsigned int flags;
 
     __int64 v1008;
     unsigned int v1009;
@@ -5989,14 +5871,12 @@ void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 self, __int64 a1,
     __int64 v1043;
     unsigned int v1044;
     unsigned char t1;
-    v1003 = *(__int64*)((char*)(self) + 16);
-    v1004 = arStack;
+    v1003 = reinterpret_cast<MatchEquippedAndFavoriteDataFunctor *>(self)->spSourceStack;
     t1 = (unsigned char)(*(unsigned char*)((char*)(v1003) + 36) & (unsigned char)7);
-    v1005 = self;
     if (t1 != (unsigned char)0) {
         unsigned int v1007;
-        v1006 = (unsigned int)(*(unsigned short*)((char*)(arStack) + 36));
-        v1007 = v1006 & (unsigned int)(-8);
+        flags = (unsigned int)(*(unsigned short*)((char*)(arStack) + 36));
+        v1007 = flags & (unsigned int)(-8);
         Help_2(arStack, v1007, v1008, self);
         {
             unsigned int& v1009_in1 = v1009;
@@ -6011,13 +5891,13 @@ void MatchEquippedAndFavoriteDataFunctor_WriteDataImpl(__int64 self, __int64 a1,
             *(unsigned short*)((char*)(a2_in1) + 36) = v1011_in1;
         }
     }
-    v1012 = *(__int64*)((signed char*)(self) + 16);
-    __int64 v1013;
-    v1013 = *(__int64*)((char*)(v1012) + 24);
-    favorite = ExtraDataList_IsFavorite(v1013);
+    v1012 = reinterpret_cast<MatchEquippedAndFavoriteDataFunctor *>(self)->spSourceStack;
+    __int64 extra;
+    extra = *(__int64*)((char*)(v1012) + 24);
+    favorite = ExtraDataList_IsFavorite(extra);
     __int64 v1029;
     if (favorite != (unsigned char)0) {
-        Help_1(v1027, v1005, v1028, v1004, v1029, v1034);
+        Help_1(v1027, self, v1028, arStack, v1029, v1034);
         v1043 = v1028;
         v1044 = (unsigned int)(v1034);
         ExtraDataList_SetFavorite(v1043, (int)(v1044));

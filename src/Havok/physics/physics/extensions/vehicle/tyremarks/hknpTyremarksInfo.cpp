@@ -255,13 +255,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -360,9 +353,9 @@ void hknpThreadSafetyCheck_releaseReadAccess(void*);
 void* hknpVehicleInstance_getChassisTransform(Object* apArg1)
 {
     Object2* value = apArg1->m_world;
-    __int64 value2 = (__int64)apArg1->m_bodyId;
+    __int64 bodyId = (__int64)apArg1->m_bodyId;
     hknpThreadSafetyCheck_acquireReadAccess(apArg1->m_world->m_threadSafetyCheck);
-    void* value3 = (uint8_t*)value->m_bodyManager_m_bodies_m_data + (value2 * 144);
+    void* value3 = (uint8_t*)value->m_bodyManager_m_bodies_m_data + (bodyId * 144);
     hknpThreadSafetyCheck_releaseReadAccess(value->m_threadSafetyCheck);
     return value3;
 }

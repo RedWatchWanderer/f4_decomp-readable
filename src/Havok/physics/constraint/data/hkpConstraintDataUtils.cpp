@@ -511,11 +511,6 @@ public:
     hkpConstraintData* m_constraintData; // src: reasoned name
 };
 
-struct hkpConstraintAtom
-{
-    uint16_t m_type; // src: reasoned name
-};
-
 struct hkpSetLocalTransformsConstraintAtom : public hkpConstraintAtom
 {
     hkTransformf m_transformA;
@@ -1916,7 +1911,6 @@ class hkpStiffSpringConstraintData : public hkpConstraintData {};
 class hkpWheelConstraintData : public hkpConstraintData {};
 class hkpPointToPlaneConstraintData : public hkpConstraintData {};
 class hkpPulleyConstraintData : public hkpConstraintData {};
-class hkpHingeLimitsData : public hkpConstraintData {};
 class hkpRagdollLimitsData : public hkpConstraintData {};
 class hkpLimitedHingeConstraintData : public hkpConstraintData {
 public:
@@ -1932,7 +1926,7 @@ public:
 };
 class hkpRagdollConstraintData : public hkpConstraintData {
 public:
-    hkpConstraintMotor* getPlaneMotor() const;
+    hkpConstraintMotor* getTwistMotor() const;
 };
 class hkpParametricCurve : public hkReferencedObject {
 public:
@@ -2008,7 +2002,7 @@ hkpConstraintData* hkpConstraintDataUtils::deepClone(const hkpConstraintData* da
     }
     case 7: {
         hkpRagdollConstraintData* result=hkpConstraintDataUtils_copyAtoms_hkpRagdollConstraintData(static_cast<const hkpRagdollConstraintData*>(data));
-        if (result->getPlaneMotor()) result->getPlaneMotor()->addReference();
+        if (result->getTwistMotor()) result->getTwistMotor()->addReference();
         if (hkpRagdollConstraintData_getConeMotor(result)) hkpRagdollConstraintData_getConeMotor(result)->addReference();
         if (hkpRagdollConstraintData_getPlaneMotor(result)) hkpRagdollConstraintData_getPlaneMotor(result)->addReference();
         return result;
@@ -2332,9 +2326,7 @@ struct TlsSlot {
     void* allocator;
 };
 
-struct Allocator {
-    void** vtbl;
-};
+struct Allocator;
 
 struct hkpPulleyConstraintData {
     char unk00[0x20];
@@ -2454,7 +2446,7 @@ struct hkpPointToPathConstraintData;
 struct Object
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -2483,12 +2475,11 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 hkpPointToPathConstraintData* hkpConstraintDataUtils_copyAtoms_hkpPointToPathConstraintData(Object3* constraintIn)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result2 = result->m58->blockAlloc(0xd0);
+    void* memory = result->m_heap->blockAlloc(0xd0);
     hkpPointToPathConstraintData* value5;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        hkpPointToPathConstraintData* result3 = hkpPointToPathConstraintData_ctor(result2);
-        value5 = result3;
+        value5 = hkpPointToPathConstraintData_ctor(memory);
     }
     else
     {
@@ -2509,11 +2500,6 @@ struct Object {
     void* m_userData;
     void* unk18;
     uint8_t data[0xf8];
-};
-
-struct hkMemoryAllocator {
-    virtual void unk00();
-    virtual void* blockAlloc(uint32_t size);
 };
 
 struct ThreadData {
@@ -2593,13 +2579,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -2622,13 +2601,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -2653,13 +2625,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -2682,13 +2647,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -2713,13 +2671,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -2742,13 +2693,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -2773,13 +2717,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -2803,13 +2740,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -2832,13 +2762,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -2887,13 +2810,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -2916,13 +2832,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -2947,13 +2856,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -2976,13 +2878,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -3229,7 +3124,6 @@ struct hkpConeLimitConstraintAtom   // the members used here
     float m_angularLimitsTauFactor;   // 0x10
     unsigned char m_padding[12];   // 0x14
 };
-struct hkVector4f { char pad00[0x10]; };   // the members used here
 struct hkMatrix3f { char pad00[0x10]; hkVector4f m_col1; hkVector4f m_col2; };   // the members used here
 struct hkpRagdollMotorConstraintAtom   // the members used here
 {

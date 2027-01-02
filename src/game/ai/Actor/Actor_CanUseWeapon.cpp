@@ -36,7 +36,6 @@ extern "C" BGSAnimationSubGraphDataSingleton* BSTSingletonSDMBase_pinstanceS_BGS
 
 #include <stddef.h>
 
-enum WEAPON_TYPE { WEAPON_TYPE_GRENADE = 10, WEAPON_TYPE_MINE = 11 };
 
 // Only fields used in this routine are described below. The flag names are inferred.
 class TESRace : public TESForm
@@ -156,7 +155,7 @@ __forceinline void ActorWithWeapon::CanUseImpl(const BGSObjectInstanceT<TESObjec
         bool bCanUse = pRace->QCanUseWeaponType((WEAPON_TYPE)arWeapon.pObject->QWeaponType())
             || (Actor_GetUnarmedWeapon() == arWeapon);
         if (bCanUse) {
-            if ((unsigned char)(arWeapon.pObject->QWeaponType() - WEAPON_TYPE_GRENADE) <= 1)
+            if ((unsigned char)(arWeapon.pObject->QWeaponType() - WEAPON_GRENADE) <= 1)
             {
                 arResult = true;
                 return;

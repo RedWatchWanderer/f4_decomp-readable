@@ -29,8 +29,6 @@ public:
 struct hknpMaterialId : hkHandle<hkUint16, 65535, struct hknpMaterialIdBaseDiscriminant> {};
 
 
-struct hknpCollisionFlags : hkFlags<void, int> {};
-
 class hknpBody {
 public:
   hkTransformf m_transform;
@@ -327,11 +325,11 @@ void hknpManifoldCollisionCache::fireManifoldDestroyed(hknpSimulationThreadConte
     uint32_t *v4;
     int index;
 
-    uint32_t *v2 = *(uint32_t **)(a1 + 0x30);
+    uint32_t *modifierManager = *(uint32_t **)(a1 + 0x30);
     w_v1.v = *(uint32_t *)(self + 0x24);
-    if ((*v2 & w_v1.v) != 0) {
+    if ((*modifierManager & w_v1.v) != 0) {
         index = 0;
-        v4 = v2;
+        v4 = modifierManager;
         do {
             if ((v4[2] & w_v1.v) != 0) {
                 v3 = *(int64_t **)(v4 + 4);
@@ -339,7 +337,7 @@ void hknpManifoldCollisionCache::fireManifoldDestroyed(hknpSimulationThreadConte
             }
             ++index;
             v4 += 4;
-        } while (index < (int)v2[1]);
+        } while (index < (int)modifierManager[1]);
     }
 }
 }   // namespace ns_hknpManifoldCollisionCache_fireManifoldDestroyed_hknpConvexConvexCollisionCache

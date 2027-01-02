@@ -39,6 +39,7 @@
 #include "types/LOADED_REF_DATA.h"
 #include "enums/BUMP_TYPE.h"
 #include "ActorValueOwner.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140e3bf70  game/ai/AIProcess_High.cpp:7154
 struct Node
@@ -62,11 +63,9 @@ void AIProcess_DelayPackAndProcEval(Container* object, float value)
     {
         float fpackEvalTimer = node->fPackageEvalTimer;
         float fprocEvalTimer = node->fProcedureEvalTimer;
-        if (fpackEvalTimer <= value)
-            fpackEvalTimer = value;
+        fpackEvalTimer = BSMAX(fpackEvalTimer, value);
         object->pHigh->fPackageEvalTimer = fpackEvalTimer;
-        if (fprocEvalTimer <= value)
-            fprocEvalTimer = value;
+        fprocEvalTimer = BSMAX(fprocEvalTimer, value);
         object->pHigh->fProcedureEvalTimer = fprocEvalTimer;
     }
 }
@@ -173,8 +172,8 @@ struct AIProcess {
 struct Sub {
     uint8_t unk00[0x220];
     int32_t field220;
-    float field224;
-    uint64_t field228;
+    float fFadeAlpha;
+    uint64_t pTeleportFadeRef;
 };
 
 extern "C" void AIProcess_FadeAndDisable(AIProcess* self, Actor* apActor)
@@ -186,10 +185,10 @@ extern "C" void AIProcess_FadeAndDisable(AIProcess* self, Actor* apActor)
     Sub* sub = reinterpret_cast<Sub*>(p);
     sub->field220 = 5;
     sub = reinterpret_cast<Sub*>(self->pHigh);
-    sub->field228 = 0;
+    sub->pTeleportFadeRef = 0;
     sub = reinterpret_cast<Sub*>(self->pHigh);
-    if (!(0.0f < sub->field224)) {
-        sub->field224 = 1.0f;
+    if (!(0.0f < sub->fFadeAlpha)) {
+        sub->fFadeAlpha = 1.0f;
     }
     Actor_StopMoving(apActor, 1.0f);
 }
@@ -207,8 +206,8 @@ struct AIProcess {
 struct Obj {
     uint8_t unk00[0x220];
     int32_t unk220;
-    float unk224;
-    uint64_t unk228;
+    float fFadeAlpha;
+    uint64_t pTeleportFadeRef;
 };
 
 extern "C" void AIProcess_FadeAndDelete(AIProcess* self, Actor* apActor)
@@ -217,10 +216,10 @@ extern "C" void AIProcess_FadeAndDelete(AIProcess* self, Actor* apActor)
     if (p != nullptr) {
         p->unk220 = 6;
         p = static_cast<Obj*>(self->pHigh);
-        p->unk228 = 0;
+        p->pTeleportFadeRef = 0;
         p = static_cast<Obj*>(self->pHigh);
-        if (!(0.0f < p->unk224)) {
-            p->unk224 = 1.0f;
+        if (!(0.0f < p->fFadeAlpha)) {
+            p->fFadeAlpha = 1.0f;
         }
         apActor->StopCombat();
         Actor_StopMoving(apActor, 1.0f);
@@ -725,10 +724,7 @@ bool AIProcess_ComputeMotionFeedbackSpeedAndDirection(AIProcess *tracker, const 
         } else {
           float fmaxRotThisFrame = dt * TWOPI_AIProcess_High;
           float lower = -fmaxRotThisFrame;
-          if (turn > fmaxRotThisFrame)
-            turn = fmaxRotThisFrame;
-          else if (turn < lower)
-            turn = lower;
+          BSClamp(turn, lower, fmaxRotThisFrame);
         }
         out.fSpeed = fspeed;
         out.fDirection = turn + sample.fPreviousDirection;
@@ -768,15 +764,15 @@ public:
       m_pObject->ReleaseHandle();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->ReleaseHandle();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->ReleaseHandle();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }
@@ -1033,12 +1029,6 @@ namespace ns_CheckShouldHelp {
 
 class Actor;
 
-
-class AITimeStamp
-{
-public:
-    float fTimeStamp;
-};
 
 class AIProcess
 {
@@ -1432,13 +1422,6 @@ class BGSInventoryList;
 
 struct __declspec(align(16)) NiPoint3A : public NiPoint3
 {
-};
-
-struct OBJ_REFR
-{
-    NiPoint3A Angle;                    // +00 guess
-    NiPoint3A Location;                 // +10 guess
-    TESBoundObject* pObjectReference;   // +20 guess
 };
 
 class TESObjectREFR : public TESForm,

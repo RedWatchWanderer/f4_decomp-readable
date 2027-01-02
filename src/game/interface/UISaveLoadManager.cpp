@@ -18,6 +18,7 @@
 #include "Scaleform_GFx_Value.h"
 #include "types/UISaveLoadManager.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "MemoryManager.h"
 
 // @f4 0x1412bc0e0  game/interface/UISaveLoadManager.cpp:142
 namespace ns_UISaveLoadManager_Shutdown {
@@ -329,15 +330,14 @@ unsigned char UISaveLoadManager_IsSaveValid(void*, unsigned __int64 aiSaveIndex)
 {
 	if ((int)((unsigned int)aiSaveIndex) >= 0)
 	{
-	Type* v0 = pSaveLoadManager;
-	unsigned int u182 = v0->u18;
+	unsigned int u182 = pSaveLoadManager->u18;
 	if ((int)((unsigned int)aiSaveIndex) < (int)u182)
 	{
-	unsigned __int64 v2 = v0->p8->a0[(unsigned __int64)((u182 - (unsigned int)aiSaveIndex) - 1)];
-	unsigned __int64 v4 = (unsigned __int64)v0->p8;
+	unsigned __int64 v2 = pSaveLoadManager->p8->a0[(unsigned __int64)((u182 - (unsigned int)aiSaveIndex) - 1)];
+	unsigned __int64 v4 = (unsigned __int64)pSaveLoadManager->p8;
 	if (v2)
 	{
-	unsigned char corrupt = BGSSaveLoadFileEntry_IsCorrupt(v2, aiSaveIndex, v0);
+	unsigned char corrupt = BGSSaveLoadFileEntry_IsCorrupt(v2, aiSaveIndex, pSaveLoadManager);
 	unsigned __int64 v3 = corrupt;
 	if (!corrupt)
 	{
@@ -402,11 +402,7 @@ union GfxPayload {
 namespace Scaleform {
 namespace GFx {
 
-class Movie {
-public:
-    uint8_t unk00[0x18];
-    void* pASMovieRoot;
-};
+class Movie;
 
 class Value {
 public:
@@ -727,11 +723,11 @@ struct BGSSaveLoadFileEntry;
 struct Object
 {
     bool pad0[0x8];
-    void* m8; // +0x8
+    void* SaveGameListA_pBuffer; // +0x8
     uint8_t pad10[0x8];
-    int m18; // +0x18
+    int SaveGameListA_iSize; // +0x18
     uint8_t pad1c[0x24];
-    uint32_t m40; // +0x40
+    uint32_t uiQueuedTasks; // +0x40
     uint8_t pad44[0x4];
     void* __restrict m48; // +0x48
 };
@@ -752,26 +748,26 @@ void BGSSaveLoadFileEntry_LoadData(void*, unsigned int, void*);
 
 void UISaveLoadManager_LoadSavedGame(void* __restrict apArg1, int auiSaveIndex)
 {
-    if (0 <= auiSaveIndex && auiSaveIndex < pSaveLoadManager->m18)
+    if (0 <= auiSaveIndex && auiSaveIndex < pSaveLoadManager->SaveGameListA_iSize)
     {
-        auto t3 = (void**)pSaveLoadManager->m8;
-        auto t7 = pSaveLoadManager->m18;
+        auto t3 = (void**)pSaveLoadManager->SaveGameListA_pBuffer;
+        auto t7 = pSaveLoadManager->SaveGameListA_iSize;
         void* __restrict value4 = (t3)[(unsigned int)((t7 - auiSaveIndex) - 1)];
-        if (0 != (((void**)pSaveLoadManager->m8)[(unsigned int)((pSaveLoadManager->m18 - auiSaveIndex) - 1)]))
+        if (0 != (((void**)pSaveLoadManager->SaveGameListA_pBuffer)[(unsigned int)((pSaveLoadManager->SaveGameListA_iSize - auiSaveIndex) - 1)]))
         {
-            auto t5 = (&pSaveLoadManager->m18)[0];
-            auto t2 = (void**)pSaveLoadManager->m8;
-            auto t1 = pSaveLoadManager->m18;
+            auto t5 = (&pSaveLoadManager->SaveGameListA_iSize)[0];
+            auto t2 = (void**)pSaveLoadManager->SaveGameListA_pBuffer;
+            auto t1 = pSaveLoadManager->SaveGameListA_iSize;
             BGSSaveLoadFileEntry* value = (BGSSaveLoadFileEntry*)((t2)[(unsigned int)(((t5) - auiSaveIndex) - 1)]);
-            auto t6 = (void**)pSaveLoadManager->m8;
+            auto t6 = (void**)pSaveLoadManager->SaveGameListA_pBuffer;
             BGSSaveLoadFileEntry_LoadData((t6)[(unsigned int)((t1 - auiSaveIndex) - 1)], auiSaveIndex, pSaveLoadManager);
-            float value2 = value->fLevelThreshold;
-            float value3 = value->fLevelProgress;
+            float levelThreshold = value->fLevelThreshold;
+            float levelProgress = value->fLevelProgress;
             LoadingMenu_uiLoadGameLevel = BGSSaveLoadFileEntry_GetPlayerLevel(value);
-            LoadingMenu_fLoadGameLevelProgress = value3;
-            LoadingMenu_fLoadGameLevelThreshold = value2;
+            LoadingMenu_fLoadGameLevelProgress = levelProgress;
+            LoadingMenu_fLoadGameLevelThreshold = levelThreshold;
             pSaveLoadManager->m48 = value;
-            (pSaveLoadManager->m40) |= 64;
+            (pSaveLoadManager->uiQueuedTasks) |= 64;
             value4 = value;
         }
     }
@@ -1041,7 +1037,7 @@ struct BGSSaveLoadFileEntry {
     unsigned int iScreenshotHeight;
     unsigned int iScreenshotOffset;
 
-    bool IsAutosave();
+    bool IsExitsave();
     bool IsQuicksave();
     bool IsModded();
     // LoadData called by placeholder below
@@ -1075,7 +1071,7 @@ void SetLocationName(Scaleform::GFx::Value& arPanelObj, BGSSaveLoadFileEntry* ap
     const char* location;
     if (apEntry->IsQuicksave()) {
         location = sMenuDisplayQuicksaveName_uValue_str;
-    } else if (apEntry->IsAutosave()) {
+    } else if (apEntry->IsExitsave()) {
         location = sMenuDisplayExitsaveName_uValue_str;
     } else {
         const char* loc = EnsureLocation(apEntry);
@@ -1207,26 +1203,8 @@ bool UISaveLoadManager_lambda_3c50c1a0_helper_func_cdecl(void* entry)
 }
 
 // @f4 0x1412bd940  bscore/BSTScatterTable.h:1505
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
 
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned

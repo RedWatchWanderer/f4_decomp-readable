@@ -19,6 +19,7 @@
 #include "types/HUDModeType.h"
 #include "types/IUIMessageData.h"
 #include "enums/UserEvents.h"
+#include "NewOverloads.h"
 
 // @f4 0x140b33280  game/interface/menus/GenericMenu.cpp:64
 #pragma push_macro("SF_INLINE")
@@ -215,19 +216,6 @@ enum BackgroundColorTypes {
 };
 
 
-// A movie object the game holds.  src: PC_PDB_2019 (class name)
-class BSGFxObject {
-public:
-    // Makes a T from the arguments and gives it to the pointer.  src: PC_PDB_2019 (bound names)
-    template <class T, class A>
-    static void make_unique_ptr(std::unique_ptr<T>& pointer, A& argument);
-    template <class T, class A, class B>
-    static void make_unique_ptr(std::unique_ptr<T>& pointer, A& argument1, B& argument2);
-    // Makes a T, held through its base.  src: PC_PDB_2019 (bound name)
-    template <class T, class Base, class A>
-    static void make_unique_ptr(std::unique_ptr<Base>& pointer, A& argument);
-};
-
 // A BSTArray of pointers.  src: PC_PDB_2019 (class name BSTArray)
 template <class T>
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -270,12 +258,7 @@ enum UI_MESSAGE_TYPE {
     kMessage_Reshow = 2,
     kMessage_Hide = 3,
 };
-// The queue of messages to the menus.  src: PC_PDB_2019 (class name)
-class UIMessageQueue {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
-};
+class UIMessageQueue;
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -327,35 +310,11 @@ public:
     uint32_t saved;
 };
 
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-    // src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // The compiler of console scripts.  src: PC_PDB_2019 (class name)
 class ScriptCompiler {
 public:
     // src: PC_PDB_2019 (bound name)
     ScriptCompiler();
-    // The game's heap.  src: reasoned
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
     static void operator delete(void*) {}
     uint8_t pad00;
 };

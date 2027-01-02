@@ -32,6 +32,7 @@
 #include <new>
 #include <utility>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BGSEquipIndex.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/CFilter.h"
@@ -160,9 +161,6 @@ void InventoryKill_UnregisterSink(Object* apSink)
 namespace ns_Projectile_ImpactCreation_ctor {
 // Minimal stand-ins for engine types not yet modelled in the shared headers.
 // src: Havok Content Tools 2012.1.0
-struct hkVector4f {
-    __m128 m_quad;
-};
 
 struct hknpBodyId {
     unsigned int m_value;
@@ -187,13 +185,9 @@ struct hknpCollisionResult {
     unsigned int m_hitResult;                    // 0x5c
 };
 
-struct hknpRayCastQueryResult {
-    hknpCollisionResult m_result;
-};
+struct hknpRayCastQueryResult;
 
-struct hknpShapeCastQueryResult {
-    hknpCollisionResult m_result;
-};
+struct hknpShapeCastQueryResult;
 
 struct hknpThreadSafetyCheck {
     void acquireReadAccess();                    // 0x1414b2500
@@ -341,20 +335,18 @@ void Projectile_ImpactData_dtor(const ImpactData* typed1)
     if (value171 != 0xffffffffffffffffULL) {
         bhkCollisionQuery_CancelQuery((reinterpret_cast<uintptr_t>(typed1) + 0x18));
     }
-    const uint64_t value281 = typed1->spClosestBone;
-    if (value281 != 0) {
-        const uint32_t atomicValue371 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value281)->value));
+    const uint64_t oldClosestBone = typed1->spClosestBone;
+    if (oldClosestBone != 0) {
+        const uint32_t atomicValue371 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldClosestBone)->value));
         if (atomicValue371 == 0) {
-            const uint64_t value431 = *reinterpret_cast<const uint64_t*>(value281);
-            reinterpret_cast<NiRefObject*>(value281)->DeleteThis();
+            reinterpret_cast<NiRefObject*>(oldClosestBone)->DeleteThis();
         }
     }
-    const uint64_t value491 = typed1->spColObj;
-    if (value491 != 0) {
-        const uint32_t atomicValue581 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value491)->value));
+    const uint64_t oldColObj = typed1->spColObj;
+    if (oldColObj != 0) {
+        const uint32_t atomicValue581 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldColObj)->value));
         if (atomicValue581 == 0) {
-            const uint64_t value641 = *reinterpret_cast<const uint64_t*>(value491);
-            reinterpret_cast<DispatchInterface_43*>(value491)->DeleteThis();
+            reinterpret_cast<DispatchInterface_43*>(oldColObj)->DeleteThis();
         }
     }
 }
@@ -371,24 +363,24 @@ struct ImpactData
 {
     void LoadGame(BGSLoadFormBuffer* apLoadGameBuffer);
     uint8_t pad0[0xc];
-    unsigned char mc; // +0xc
+    unsigned char kNormal; // +0xc
     uint8_t padd[0x13];
-    unsigned char m20; // +0x20
+    unsigned char hCollidee; // +0x20
     uint8_t pad21[0xf];
     void* pMaterialType; // +0x30
-    unsigned char m38; // +0x38
+    unsigned char eDamageLimb; // +0x38
     uint8_t pad39[0x3];
-    unsigned char m3c; // +0x3c
+    unsigned char eCollisionLayer; // +0x3c
     uint8_t pad3d[0xb];
-    unsigned char m48; // +0x48
+    unsigned char eResultOverride; // +0x48
     uint8_t pad49[0x3];
-    unsigned char m4c; // +0x4c
+    unsigned char fDecalSize; // +0x4c
     uint8_t pad4d[0x3];
-    unsigned char m50; // +0x50
+    unsigned char iCollisionShapeKey; // +0x50
     uint8_t pad51[0x3];
-    unsigned char m54; // +0x54
+    unsigned char sTargetWorldObjectCount; // +0x54
     uint8_t pad55[0x1];
-    unsigned char m56; // +0x56
+    unsigned char sTargetWorldObjectIndex; // +0x56
     uint8_t pad57[0x1];
     unsigned char bProcessed; // +0x58
     unsigned char bSpellCast; // +0x59
@@ -408,27 +400,27 @@ void* RTDynamicCast(void*, int, void*, void*, int);
 void ImpactData::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer)
 {
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, this, 4 + 8, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->mc, 4 + 8, 4);
-    void* result4;
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->kNormal, 4 + 8, 4);
+    void* form;
     {
         int tmp = 0;
         BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &tmp);
-        result4 = TESForm_GetFormByNumericID(tmp);
+        form = TESForm_GetFormByNumericID(tmp);
     }
-    void* result5 = RTDynamicCast(result4, 0, TESForm_RTTI_Type_Descriptor, BGSMaterialType_RTTI_Type_Descriptor, 0);
+    void* result5 = RTDynamicCast(form, 0, TESForm_RTTI_Type_Descriptor, BGSMaterialType_RTTI_Type_Descriptor, 0);
     this->pMaterialType = result5;
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m38, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->eDamageLimb, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->bProcessed, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m54, 2, 2);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m56, 2, 2);
-    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &this->m20);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m3c, 4, 4);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m48, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->sTargetWorldObjectCount, 2, 2);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->sTargetWorldObjectIndex, 2, 2);
+    BGSLoadGameBuffer_LoadFormID_TESObjectREFR_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &this->hCollidee);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->eCollisionLayer, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->eResultOverride, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->bSpellCast, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m4c, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->fDecalSize, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->bEffectSpawned, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->bBackface, 1, 1);
-    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->m50, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &this->iCollisionShapeKey, 4, 4);
 }
 }   // namespace ns_Projectile_ImpactData_LoadGame
 
@@ -829,9 +821,9 @@ bool Projectile::WobbleControl::CalcWobble(float afPower, float& arfWobbleOut) c
         fT = fElapsedTime / (fArrowWobbleDuration_uValue_str * afPower);
     else
         fT = 1.0f;
-    float fAmp = (1.0f - fT) / (fArrowWobbleCurve_uValue_str + fT) * (fArrowWobbleAmplitude_uValue_str * afPower) * fArrowWobbleCurve_uValue_str;
-    bool bcontinue = fAmp > 0.0f;
-    arfWobbleOut = bcontinue ? sinf(fElapsedTime / fArrowWobblePeriod_uValue_str * TWOPI_Projectile) * fAmp : 0.0f;
+    float fenvelope = (1.0f - fT) / (fArrowWobbleCurve_uValue_str + fT) * (fArrowWobbleAmplitude_uValue_str * afPower) * fArrowWobbleCurve_uValue_str;
+    bool bcontinue = fenvelope > 0.0f;
+    arfWobbleOut = bcontinue ? sinf(fElapsedTime / fArrowWobblePeriod_uValue_str * TWOPI_Projectile) * fenvelope : 0.0f;
     return bcontinue;
 }
 }   // namespace ns_Projectile_WobbleControl_CalcWobble
@@ -925,10 +917,9 @@ struct TESObjectCELL
 
 unsigned char Projectile_Manager_IsProjectileCellAttached(BSPointerHandleSmartPointer* aspProjectile)
 {
-	Projectile* v0 = aspProjectile->m_pObject;
-	if (v0)
+	if (aspProjectile->m_pObject)
 	{
-	TESObjectCELL* pb82 = v0->pParentCell;
+	TESObjectCELL* pb82 = aspProjectile->m_pObject->pParentCell;
 	if (pb82)
 	{
 	if (pb82->cCellState == ::TESObjectCELL::CS_ATTACHED)
@@ -1163,7 +1154,7 @@ bool Projectile_IsBarrierProjectile(const ArrowProjectile*)
 
 // @f4 0x140fcb600  game/ai/combat/Projectile.cpp:971
 namespace ns_Projectile_Kill {
-struct Node { virtual void V0(); virtual void V8(); virtual void V10(); virtual void V18(); virtual Node* Get20(); };
+struct Node;
 struct NiObject { virtual void V0(); virtual void V8(); virtual void V10(); virtual void V18(); virtual Node* IsNode(); };
 
 void BSSoundHandle_ClearFollowedObject(void* p);
@@ -2330,11 +2321,9 @@ void Projectile_InitLoadGame(Projectile* apThis)
 	if (u1c82)
 	{
 	unsigned __int64 aVEffect = MagicItem_GetAVEffect(u1c82);
-	unsigned __int64 v2 = aVEffect;
-	apThis->pAVEffect = v2;
+	apThis->pAVEffect = aVEffect;
 	return;
 	}
-	unsigned __int64 v3 = initLoadGame;
 	apThis->pAVEffect = 0;
 }
 }   // namespace ns_Projectile_InitLoadGame
@@ -3183,24 +3172,23 @@ public:
 
 extern uint64_t BSShaderManager_St;
 
-void Projectile_DetachLight(uint64_t self)
+void Projectile_DetachLight(Projectile* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x198);
-    if (value1 == 0) {
+    const uint64_t light = reinterpret_cast<const uint64_t&>(self->spLight);
+    if (light == 0) {
         return;
     }
-    const uint64_t value2 = BSShaderManager_St;
-    ShadowSceneNode_RemoveLight_NiLight(value2, value1);
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x198);
-    if (value4 == 0) {
+    ShadowSceneNode_RemoveLight_NiLight(BSShaderManager_St, light);
+    const uint64_t light2 =reinterpret_cast<const uint64_t&>(self->spLight);
+    if (light2 == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(self + 0x198) = 0;
-    const uint32_t atomicValue6 = reinterpret_cast<std::atomic<uint32_t>*>(value4 + 0x8)->fetch_sub(1) - 1;
+    reinterpret_cast<uint64_t&>(self->spLight) = 0;
+    const uint32_t atomicValue6 = reinterpret_cast<std::atomic<uint32_t>*>(light2 + 0x8)->fetch_sub(1) - 1;
     if (atomicValue6 != 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface_46*>(value4)->DeleteThis();
+    reinterpret_cast<DispatchInterface_46*>(light2)->DeleteThis();
 }
 
 // @f4 0x140fceb10  game/ai/combat/Projectile.cpp:5096
@@ -3965,11 +3953,11 @@ void Projectile_CleanUpPointersOnDisable(Projectile* self)
 
 // @f4 0x140fd0840  game/ai/combat/Projectile.cpp:667
 namespace ns_Projectile_GetMagicCaster {
-void Projectile_DetermineMagicCaster();
+MagicCaster* Projectile_DetermineMagicCaster();
 
-void Projectile_GetMagicCaster(void)
+MagicCaster* Projectile_GetMagicCaster(void)
 {
-    Projectile_DetermineMagicCaster();
+    return Projectile_DetermineMagicCaster();
 }
 }   // namespace ns_Projectile_GetMagicCaster
 
@@ -4057,8 +4045,7 @@ uint64_t bhkWorld_SetMotion(uint64_t, uint32_t, uint8_t, uint32_t, uint8_t);
 
 void Projectile_HandleNew3D(layout::Projectile* self, uint64_t ap3D)
 {
-    bhkNPCollisionObject* value1 = self->spCollisionObject.m_pObject;
-    reinterpret_cast<DispatchInterface_13*>(value1)->SetSceneGraphObject();
+    reinterpret_cast<DispatchInterface_13*>(self->spCollisionObject.m_pObject)->SetSceneGraphObject();
     bhkWorld_EnableCollision(ap3D, 0, 1, 0);
     bhkWorld_SetMotion(ap3D, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x2), 1, 0, 1);
 }
@@ -4106,8 +4093,7 @@ unsigned char Projectile_GetAllowMovement(const Projectile* apThis)
 	unsigned int u1202 = apThis->ImpactsA_iSize;
 	if (u1202)
 	{
-	unsigned __int64 v1 = apThis->uiFlags >> 0x26;
-	if (!((unsigned char)(v1) & 1) || u1202 >= 3)
+	if (!((unsigned char)(apThis->uiFlags >> 0x26) & 1) || u1202 >= 3)
 	{
 	return 0;
 	}
@@ -4141,9 +4127,10 @@ bool Projectile::Projectile_ShouldBeRemoved()
 // @f4 0x140fd0d10  game/ai/combat/Projectile.cpp:4898
 // src: PDB 1.10.155 name Projectile::GetLinearVelocity; description (ours): copies the observed fields in order.
 void Projectile_GetLinearVelocity(const uint32_t* src, uint32_t* dest) {
-    dest[0] = src[99];
-    dest[1] = src[100];
-    dest[2] = src[101];
+    NiPoint3* arVelocity = reinterpret_cast<NiPoint3*>(dest);
+    reinterpret_cast<uint32_t&>(arVelocity->x) = src[99];
+    reinterpret_cast<uint32_t&>(arVelocity->y) = src[100];
+    reinterpret_cast<uint32_t&>(arVelocity->z) = src[101];
 }
 
 // @f4 0x140fd0d40  game/ai/combat/Projectile.cpp:4902
@@ -4198,7 +4185,7 @@ class NiNode;
 
 namespace BGSBodyPartDefs {
 enum LIMB_ENUM {
-    LIMB_NONE = 0
+    LIMB_NONE = -1
 };
 }
 
@@ -4781,16 +4768,6 @@ public:
     const hknpBody* GetBody() const;
 };
 
-
-// src: PDB 1.10.155 (the virtual destructor; the size, 0x20)
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-private:
-    uint8_t unknown008[0x18];
-};
 
 // src: PDB 1.10.155 (base, member, both Move overloads and their parameters); a private stand-in until include/ has it
 class Projectile : public TESObjectREFR
@@ -5661,7 +5638,6 @@ void Projectile::DropRef(Tag)
         TESObjectREFR_Enable(spDroppedRefr, 1);
         TESObjectREFR_SetLocationOnReference(spDroppedRefr, &md0);
         TESObjectREFR_SetAngleOnReference(spDroppedRefr, &mc0);
-        TESObjectREFR* value4 = spDroppedRefr;
         spDroppedRefr->iFormFlags |= 0x8000000;
         spshooter = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(&m1a8, &spshooter);
@@ -5678,8 +5654,8 @@ void Projectile::DropRef(Tag)
         {
             spDroppedRefr = 0;
             NiRefObject* sub = (NiRefObject*)((char*)value9 + 0x20);
-            long result6 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-            if (((result6 - 1) & 0x3ff) == 0)
+            long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+            if (((oldRefCount - 1) & 0x3ff) == 0)
             {
                 sub->DeleteThis();
             }
@@ -5712,8 +5688,7 @@ void Projectile_OnEnterTrigger(ArrowProjectile* object)
 
 // @f4 0x140fd5210  game/ai/combat/Projectile.cpp:1830
 namespace ns_Projectile_AddInitialVelocity {
-struct TESDataHandler {
-};
+class TESDataHandler;
 extern "C" bool TESDataHandler_IsFormIDCreated(TESDataHandler* handler, unsigned int formID);
 extern "C" TESDataHandler* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 
@@ -7054,11 +7029,6 @@ struct hknpCollisionQuery {
     hkUint8 m_pad19[7];                        // 0x19
 };
 
-struct hknpShapeKeyPath {
-    hkUint32 m_key;  // 0x00
-    hkInt32 m_size;  // 0x04
-};
-
 class hknpBody {
 public:
     hkTransformf m_transform;                 // 0x00
@@ -7104,7 +7074,7 @@ public:
 struct hknpShapeCastQuery : public hknpCollisionQuery {
     const hknpConvexShape* m_shape;           // 0x20
     hkUint8 m_pad28[0x18];                    // 0x28
-    hkVector4f m_ray;                         // 0x40
+    hkVector4f m_ray_m_direction;                         // 0x40
     hkUint8 m_pad50[0x10];                    // 0x50
     hkFloat32 m_maxExtraPenetration;          // 0x60
     hkFloat32 m_startFraction;                // 0x64
@@ -7547,7 +7517,7 @@ void hknpCastShapeFuncs_castShapeConvex_Projectile(
             hitFound = true;
             break;
         }
-        curBToA.getTranslation() = query.m_ray;
+        curBToA.getTranslation() = query.m_ray_m_direction;
         hkSimdFloat32 proj = curBToA.getTranslation().dot3(hitNormal);
         if (proj >= zero) {
             break;
@@ -8566,11 +8536,11 @@ int Projectile_lambda_f0055337_operator_call(Object2* apArg1, EnchantmentItem* a
         int result = apEnch->GetCastingType();
         if (result == 1)
         {
-            int result2 = apEnch->GetDelivery();
-            if (result2 == 1)
+            int delivery = apEnch->GetDelivery();
+            if (delivery == 1)
             {
-                MagicCaster* result3 = apArg1->ptargetActor->m0->GetMagicCaster(3);
-                result3->CastSpellImmediate(apEnch, 0, apArg1->ptargetActor->m0, 1.0f, 0, 0.0f, 0);
+                MagicCaster* magicCaster = apArg1->ptargetActor->m0->GetMagicCaster(3);
+                magicCaster->CastSpellImmediate(apEnch, 0, apArg1->ptargetActor->m0, 1.0f, 0, 0.0f, 0);
             }
         }
     }
@@ -9743,18 +9713,6 @@ extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
 
 // A form; its type sits at 0x1a.  src: PC_PDB_2019 (TESForm layout)
 class TESFileArray;
-class TESForm {
-public:
-    void* vtable;
-    TESFileArray* SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
-
-class TESBoundObject : public TESForm {
-};
 
 // The scrap-heap block of a BSScrapArray.  src: RTTI (BSScrapArrayAllocator)
 struct Unknown_Allocator {
@@ -9889,7 +9847,7 @@ extern void BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_00d81b
 
 void TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3(uint64_t apForm,int64_t apExtra,int64_t *apData,lambda_00d81bc3* arFunc)
 {
-  int64_t value3;
+  int64_t enchantmentArray;
 
   int64_t rTDynamicCast = (int64_t)__RTDynamicCast((void *)(apForm), 0, (void *)(TESForm_RTTI_Type_Descriptor), (void *)(TESEnchantableForm_RTTI_Type_Descriptor), 0);
   if (rTDynamicCast == 0) {
@@ -9897,8 +9855,8 @@ void TESEnchantableForm_ForEachEnchantingOnForm_lambda_00d81bc3(uint64_t apForm,
   }
   if (((apData != nullptr) ||
       (apExtra != 0 && (apData = (int64_t *)ExtraDataList_GetInstanceData((uint64_t)(apExtra)), apData != nullptr))
-      ) && (value3 = (uint64_t)((TBO_InstanceData *)apData)->GetEnchantmentArray(), value3 != 0)) {
-    BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_00d81bc3((uint64_t)(value3), (uint64_t)(arFunc));
+      ) && (enchantmentArray = (uint64_t)((TBO_InstanceData *)apData)->GetEnchantmentArray(), enchantmentArray != 0)) {
+    BSTArray_EnchantmentItem_BSTArrayHeapAllocator_ForEach_lambda_00d81bc3((uint64_t)(enchantmentArray), (uint64_t)(arFunc));
   }
   int64_t *value4 = *(int64_t **)(rTDynamicCast + 8);
   if (value4 == nullptr) {
@@ -9930,7 +9888,7 @@ struct TBO_InstanceData {
     virtual void* GetEnchantmentArray();
 };
 
-struct ExtraDataList {};
+class ExtraDataList;
 
 TBO_InstanceData* ExtraDataList_GetInstanceData(ExtraDataList* owner);
 void* ExtraDataList_GetEnchantment(ExtraDataList* owner);
@@ -10528,30 +10486,30 @@ uint32_t Projectile_lambda_cbc23d4a_operator_call(Visitor* visitor, NiNode* node
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_cbc23d4a(NiAVObject* ap3D, Visitor* visitor)
 {
-    uint32_t result = 0;
+    uint32_t econtrol = 0;
     if (ap3D)
     {
         NiNode* pnode = ap3D->IsNode();
         if (pnode)
         {
-            result = Projectile_lambda_cbc23d4a_operator_call(visitor, pnode);
-            if (result == 2)
+            econtrol = Projectile_lambda_cbc23d4a_operator_call(visitor, pnode);
+            if (econtrol == 2)
             {
-                result = 0;
+                econtrol = 0;
             }
             else
             {
                 uint32_t icount = pnode->m_kChildren.m_usSize;
-                for (uint32_t i = 0; i < icount && result != 1; ++i)
+                for (uint32_t i = 0; i < icount && econtrol != 1; ++i)
                 {
                     NiAVObject* pthing = pnode->m_kChildren.m_pBase[i];
                     if (pthing)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_cbc23d4a(pthing, visitor);
+                        econtrol = BSVisit_TraverseScenegraphNodes_lambda_cbc23d4a(pthing, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_cbc23d4a
 
@@ -11221,6 +11179,12 @@ void BSTEventSource_ProjectileBeginUpdateEvent_dtor(BSTEventSource_ProjectileBeg
 
 // @f4 0x140fdd5b0  game/ai/combat/Projectile.cpp:2876
 namespace ns_ApplyTypedDamageFunctor_operator_call {
+struct EffectSetting
+{
+    char pad0[0x78];
+    void* data_pAssociatedForm; // +0x78
+};
+
 extern "C" float EffectItem_GetMagnitude(void* self);
 extern "C" void TESObjectREFR_DamageObject_BGSDamageType(void* self, void* a, float f, int c);
 
@@ -11239,7 +11203,7 @@ extern "C" int ApplyTypedDamageFunctor_operator_call(Cls* self, EffectItem* apIt
     if (apItem != nullptr) {
         uint8_t* p = apItem->pEffectSetting;
         if (*reinterpret_cast<int*>(p + 0xd0) == 0x2d) {
-            void* pdamageType = *reinterpret_cast<void**>(p + 0x78);
+            void* pdamageType = reinterpret_cast<EffectSetting*>(p)->data_pAssociatedForm;
             float f = EffectItem_GetMagnitude(apItem);
             TESObjectREFR_DamageObject_BGSDamageType(self->pTarget, pdamageType, f, 0);
         }
@@ -11250,11 +11214,6 @@ extern "C" int ApplyTypedDamageFunctor_operator_call(Cls* self, EffectItem* apIt
 
 // @f4 0x140fdd680
 namespace ns_BSPointerHandleSmartPointer_scalar_deleting_dtor_Projectile {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
-
 typedef void (*FUN_VTABLE_DTOR)(void*);
 
 struct Projectile {
@@ -11280,10 +11239,7 @@ extern "C" BSPointerHandleSmartPointer* BSPointerHandleSmartPointer_scalar_delet
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -11291,11 +11247,6 @@ extern "C" BSPointerHandleSmartPointer* BSPointerHandleSmartPointer_scalar_delet
 
 // @f4 0x140fdd700
 namespace ns_ApplyTypedDamageFunctor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVApplyTypedDamageFunctor@?A0x3b4f66ec@@; in an anonymous namespace in the original)
 class ApplyTypedDamageFunctor : public MagicItemTraversalFunctor {
 public:
@@ -11310,10 +11261,7 @@ void* ApplyTypedDamageFunctor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->ApplyTypedDamageFunctor::~ApplyTypedDamageFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -11321,22 +11269,14 @@ void* ApplyTypedDamageFunctor::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140fdd750
 namespace ns_BSClonePools_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSClonePools_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSClonePools_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSClonePools_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -11344,11 +11284,6 @@ void* BSClonePools_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140fdd7b0
 namespace ns_HealthDamageFunctor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVHealthDamageFunctor@@)
 class HealthDamageFunctor : public MagicItemTraversalFunctor {
 public:
@@ -11363,10 +11298,7 @@ void* HealthDamageFunctor::ScalarDeletingDestructor(unsigned int flags)
 {
     this->HealthDamageFunctor::~HealthDamageFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -11374,11 +11306,6 @@ void* HealthDamageFunctor::ScalarDeletingDestructor(unsigned int flags)
 
 // @f4 0x140fdd800
 namespace ns_Projectile_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class Projectile;
 
 void Projectile_dtor(Projectile* object);  // Projectile's destructor
@@ -11389,10 +11316,7 @@ void* ScalarDeletingDestructor(Projectile* object, unsigned int flags)
 {
     Projectile_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

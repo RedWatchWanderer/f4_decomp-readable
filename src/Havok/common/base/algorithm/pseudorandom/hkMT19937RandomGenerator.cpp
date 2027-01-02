@@ -31,11 +31,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkMT19937RandomGenerator_dtor(hkMT19937RandomGenerator* self)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (self->m_state != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)(self->m_state), 0x9c0);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)(self->m_state), 0x9c0);
     self->m_state = 0;
   }
 }

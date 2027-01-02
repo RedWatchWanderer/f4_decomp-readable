@@ -1,7 +1,7 @@
 // Functions of game/magic/CureEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "shared/ManagedObject.h"
@@ -111,14 +111,9 @@ CureEffect* CureEffect_ctor_EffectArchetypes(CureEffect* apThis, void*, void*, v
 namespace ns_CureEffect_InstantiateCureAddiction {
 class Actor;
 class EffectItem;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
 
 static inline void* HeapAllocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return operator new(size);
 }
 
 extern __declspec(thread) uint32_t etMemContextS;
@@ -319,11 +314,6 @@ bool CureEffect_lambda_bcc02ac3_helper_func_cdecl(ManagedObject* const& object)
 
 // @f4 0x140c59680
 namespace ns_CureEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CureEffect;
 
 void ActiveEffect_dtor(CureEffect* object);  // CureEffect's destructor
@@ -334,10 +324,7 @@ void* ScalarDeletingDestructor(CureEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Actor.h"
 #include "AITimer.h"
 #include <type_traits>
@@ -132,7 +132,7 @@ public:
   virtual void vf14();
   virtual void SetAccelerationDecelerationMult();
   virtual void GetPathRequest();
-  virtual PathState *GetState();
+  virtual PathState *GetRequest();
 };
 struct CombatPathingSearchPolicyStandard {
   void *pSearch, *pRequest;
@@ -214,10 +214,6 @@ public:
   bool IsClear(unsigned bit) const { return ((~(Flags >> bit)) & 1) != 0; }
   // The constructor takes the current controller as an opaque pointer.
   CombatDisableAimController(void *, unsigned, CommandOptions);
-  // Allocation failure skips the constructor.
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 class CombatBehaviorFleeBase {
 public:
@@ -252,10 +248,10 @@ void CombatBehaviorFlee::Enter() {
         destination, parameters);
     spPath = path;
     CombatBehaviorContextFlee_AddFleeAvoidNodes(spPath, fAvoidNodeCost);
-    spPath->GetState()->pathFlags |= 1;
+    spPath->GetRequest()->pathFlags |= 1;
     CombatPath *fleePath = spPath;
     bool walk = Actor_DoesSwim(spattacker.pObject);
-    PathState *movement = fleePath->GetState();
+    PathState *movement = fleePath->GetRequest();
     if (walk)
       movement->movementFlags |= 2;
     else
@@ -296,9 +292,8 @@ public:
 
     __forceinline NiPointer& operator=(T* apObject)
     {
-        T* const pOld = m_pObject;
-        if (pOld != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
             m_pObject = apObject;

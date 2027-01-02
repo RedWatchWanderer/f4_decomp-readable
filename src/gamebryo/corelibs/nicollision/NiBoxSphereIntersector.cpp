@@ -3,7 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <float.h>
 #include "NiTransform.h"
@@ -115,15 +115,6 @@ public:
     float m_afExtent[3];
 };
 
-// src: PDB 1.10.155 (members)
-class NiSphere
-{
-public:
-    NiPoint3 m_kCenter;
-    float m_fRadius;
-};
-
-
 // src: PDB 1.10.155 (base, member, GetBox)
 class NiBoxBV : public NiBoundingVolume
 {
@@ -185,10 +176,6 @@ float NiBoxSphereIntersector::Pseudodistance(const NiPoint3& kV0, const NiPoint3
 }   // namespace ns_NiBoxSphereIntersector_Pseudodistance
 
 // @f4 0x141bfc960
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class NiBoxSphereIntersector;
 
@@ -200,10 +187,7 @@ void* ScalarDeletingDestructor(NiBoxSphereIntersector* object, unsigned int flag
 {
     NiIntersector_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

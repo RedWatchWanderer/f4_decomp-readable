@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSTValueEventSourceSingleton.h"
@@ -37,6 +37,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class Event> class BSTValueRequestEvent;
@@ -2583,10 +2584,8 @@ uint64_t QuickContainerStateData_operator_assign();
 BSTOptional_QuickContainerStateData* BSTOptional_QuickContainerStateData_operator_assign(BSTOptional_QuickContainerStateData* self, BSTOptional_QuickContainerStateData* arRHS)
 {
     if (arRHS != self) {
-        const uint8_t value1 = arRHS->hasValue;
-        if (value1 != 0) {
-            const uint8_t value2 = self->hasValue;
-            if (value2 != 0) {
+        if (arRHS->hasValue != 0) {
+            if (self->hasValue != 0) {
                 const uint64_t callResult1 = QuickContainerStateData_operator_assign();
                 return self;
             }
@@ -2594,8 +2593,7 @@ BSTOptional_QuickContainerStateData* BSTOptional_QuickContainerStateData_operato
             self->hasValue = true;
             return self;
         }
-        const uint8_t value2 = self->hasValue;
-        if (value2 != 0) {
+        if (self->hasValue != 0) {
             const uint64_t callResult1 = BSFixedStringCS_dtor((reinterpret_cast<uint64_t>(self) + 0xa0));
             BSFixedString_dtor(reinterpret_cast<uint64_t>(self) + 0x98);
             BSFixedStringCS_dtor(reinterpret_cast<uint64_t>(self) + 0x90);
@@ -2611,18 +2609,13 @@ BSTOptional_QuickContainerStateData* BSTOptional_QuickContainerStateData_operato
 
 // @f4 0x140a8d120
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTArrayBase_IAllocatorFunctor_vftable[];
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
 void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_280(void** self, uint32_t flags) {
@@ -2635,12 +2628,6 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_2
 
 // @f4 0x140a8d170
 namespace ns_BSTEventSink_ControlsRemappedEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class ControlsRemappedEvent;
 
 // src: RTTI (BSTEventSink<ControlsRemappedEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -2658,9 +2645,7 @@ void* BSTEventSink<ControlsRemappedEvent>::BSTEventSink_ControlsRemappedEvent_sc
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2668,12 +2653,6 @@ void* BSTEventSink<ControlsRemappedEvent>::BSTEventSink_ControlsRemappedEvent_sc
 
 // @f4 0x140a8d1c0
 namespace ns_BSTEventSink_QuickContainerStateEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 class QuickContainerStateEvent;
 
 // src: RTTI (BSTEventSink<QuickContainerStateEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -2691,9 +2670,7 @@ void* BSTEventSink<QuickContainerStateEvent>::BSTEventSink_QuickContainerStateEv
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2765,22 +2742,14 @@ BSTValueEventSink<ControlsRemappedEvent>* BSTValueEventSink_ControlsRemappedEven
 
 // @f4 0x140a8d2a0
 namespace ns_BSTValueEventSink_QuickContainerStateEvent_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTValueEventSink_QuickContainerStateEvent_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTValueEventSink_QuickContainerStateEvent_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSTValueEventSink_QuickContainerStateEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2791,10 +2760,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ControlsRemappedEve
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_ControlsRemappedEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTGlobalEventEventSourceBSTValueRequestEventControlsRemappedEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventControlsRemappedEvent(void* object, uint32_t flags) {
@@ -2802,10 +2767,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventControlsRemappedEvent(v
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ControlsRemappedEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2816,10 +2778,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_QuickContainerState
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_QuickContainerStateEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTGlobalEventEventSourceBSTValueRequestEventQuickContainerStateEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventQuickContainerStateEvent(void* object, uint32_t flags) {
@@ -2827,10 +2785,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventQuickContainerStateEven
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_QuickContainerStateEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2841,10 +2796,6 @@ namespace ns_BSTGlobalEvent_EventSource_ControlsRemappedEvent_scalar_deleting_dt
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_ControlsRemappedEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfControlsRemappedEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfControlsRemappedEvent(void* object, uint32_t flags) {
@@ -2852,10 +2803,7 @@ void* DeleteEventSourceOfControlsRemappedEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2866,10 +2814,6 @@ namespace ns_BSTGlobalEvent_EventSource_QuickContainerStateEvent_scalar_deleting
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_QuickContainerStateEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfQuickContainerStateEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfQuickContainerStateEvent(void* object, uint32_t flags) {
@@ -2877,10 +2821,7 @@ void* DeleteEventSourceOfQuickContainerStateEvent(void* object, uint32_t flags) 
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2888,22 +2829,14 @@ void* DeleteEventSourceOfQuickContainerStateEvent(void* object, uint32_t flags) 
 
 // @f4 0x140a8d550
 namespace ns_HUDQuickContainer_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDQuickContainer_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDQuickContainer_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDQuickContainer_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2920,9 +2853,6 @@ struct DeletePool
 	void MemoryManager_Deallocate(void* a_memory, int32_t a_flags);
 };
 
-extern DeletePool MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 struct InventoryItemDisplayData
 {
 	void BSFixedStringCS_dtor();
@@ -2935,9 +2865,7 @@ InventoryItemDisplayData* InventoryItemDisplayData::InventoryItemDisplayData_sca
 {
 	BSFixedStringCS_dtor();
 	if (a_flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this, 0);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2948,15 +2876,8 @@ namespace ns_QuickContainerStateData_scalar_deleting_dtor {
 extern "C" void BSFixedStringCS_dtor(void* self);
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
-struct QuickContainerStateData {
-    virtual ~QuickContainerStateData();
-    void operator delete(void* ptr);
-};
+struct QuickContainerStateData;
 
 extern "C" void* QuickContainerStateData_scalar_deleting_dtor(QuickContainerStateData* self, uint32_t flags)
 {
@@ -2966,10 +2887,7 @@ extern "C" void* QuickContainerStateData_scalar_deleting_dtor(QuickContainerStat
     BSFixedStringCS_dtor(p + 0x90);
     BSTArray_InventoryItemDisplayData_BSTSmallArrayHeapAllocator_120_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -4212,7 +4130,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ControlsRemappedEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -4220,10 +4137,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ControlsRemappedEvent >::Proces
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_ControlsRemappedEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<ControlsRemappedEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ControlsRemappedEvent_ProcessEvent
@@ -4272,7 +4186,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<QuickContainerStateEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -4280,10 +4193,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<QuickContainerStateEvent >::Pro
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_QuickContainerStateEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<QuickContainerStateEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_QuickContainerStateEvent_ProcessEvent

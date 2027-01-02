@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <xmmintrin.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "shared/FixedString.h"
 #include "fields/BSSkyShaderProperty.h"
@@ -10,18 +10,9 @@
 
 // @f4 0x14287beb0  bsshader/shaders/BSSkyShaderProperty.cpp:150
 namespace ns_BSSkyShaderProperty_CreateClone {
-class MemoryManager;
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class NiCloningProcess;
 
-// src: RTTI (.?AVBSSkyShaderProperty@@); the fields this function copies
-struct BSSkyShaderProperty {
-    uint8_t unk00[8];
-};
+class BSSkyShaderProperty;
 
 BSSkyShaderProperty* BSSkyShaderProperty_ctor(void* memory);   // the constructor; returns the object
 void BSSkyShaderProperty_CopyMembers(BSSkyShaderProperty* object, BSSkyShaderProperty* clone, NiCloningProcess& process);  // copies the members
@@ -29,10 +20,7 @@ void BSSkyShaderProperty_CopyMembers(BSSkyShaderProperty* object, BSSkyShaderPro
 // src: RTTI (slot 26 of BSSkyShaderProperty's vtable) and Gamebryo (CreateClone): a new BSSkyShaderProperty on the engine heap (0xb0 bytes) with the base members copied.
 BSSkyShaderProperty* CreateClone(BSSkyShaderProperty* object, NiCloningProcess& arCloneData)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSSkyShaderProperty* pprop = memory ? BSSkyShaderProperty_ctor(memory) : 0;
     BSSkyShaderProperty_CopyMembers(object, pprop, arCloneData);
     return pprop;
@@ -50,7 +38,7 @@ void BSShaderProperty_CopyMembers();
 
 void BSSkyShaderProperty_CopyMembers(__int64 obj, __int64 pDest)
 {
-    __int64 ptr2;
+    __int64 texture;
     __int64 ptr3;
     int value;
     BSShaderProperty_CopyMembers();
@@ -58,17 +46,17 @@ void BSSkyShaderProperty_CopyMembers(__int64 obj, __int64 pDest)
     __int64 count = 3;
     __int64 ptr = pDest - obj;
     do {
-        ptr2 = *(__int64*)cursor;
+        texture = *(__int64*)cursor;
         ptr3 = *(__int64*)(ptr + cursor);
-        if (ptr2 != ptr3) {
+        if (texture != ptr3) {
             if (ptr3 != 0) {
                 _InterlockedIncrement((long*)(ptr3 + 8));
             }
             *(__int64*)cursor = ptr3;
-            if (ptr2 != 0) {
-                value = _InterlockedDecrement((long*)(ptr2 + 8));
+            if (texture != 0) {
+                value = _InterlockedDecrement((long*)(texture + 8));
                 if (value == 0) {
-                    ((NiRefObject*)ptr2)->DeleteThis();
+                    ((NiRefObject*)texture)->DeleteThis();
                 }
             }
         }
@@ -183,11 +171,11 @@ void BSSkyShaderProperty::SaveBinary(NiStream& kStream)
 }   // namespace ns_BSSkyShaderProperty_SaveBinary
 
 // @f4 0x14287c110  bsshader/shaders/BSSkyShaderProperty.cpp:56
-void BSShaderProperty_IsEqual();
+bool BSShaderProperty_IsEqual();
 
-void BSSkyShaderProperty_IsEqual(void)
+bool BSSkyShaderProperty_IsEqual(void)
 {
-    BSShaderProperty_IsEqual();
+    return BSShaderProperty_IsEqual();
 }
 
 // @f4 0x14287c120  bsshader/shaders/BSSkyShaderProperty.cpp:19
@@ -337,7 +325,7 @@ struct BSSkyShaderProperty
 
 struct Object2
 {
-    NiRefObject* m0;
+    NiRefObject* m_pObject;
 };
 
 struct NiRefObject
@@ -374,10 +362,10 @@ void BSSkyShaderProperty_dtor(BSSkyShaderProperty* apArg1)
     uintptr_t count = (uintptr_t)zero + 3;
     do
     {
-        if (cur->m0 != 0)
+        if (cur->m_pObject != 0)
         {
-            NiRefObject* value = cur->m0;
-            cur->m0 = 0;
+            NiRefObject* value = cur->m_pObject;
+            cur->m_pObject = 0;
             long refCount = _InterlockedDecrement((long*)&value->m_uiRefCount);
             if (refCount == 0)
             {
@@ -455,7 +443,6 @@ void CreateNS_BSSkyShaderProperty_Create(void)
 // @f4 0x14287c690
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSSkyShaderProperty_dtor(void*, int);
 
@@ -464,11 +451,7 @@ void* BSSkyShaderProperty_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSSkyShaderProperty_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

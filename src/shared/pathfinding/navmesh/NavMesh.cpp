@@ -2,8 +2,12 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -52,6 +56,8 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "BSTObjectArena.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -122,6 +128,7 @@ extern "C" void NavMesh_dtor(NavMesh* self)
 
 // @f4 0x14073dab0  shared/pathfinding/navmesh/NavMesh.cpp:141
 namespace ns_NavMesh_GetParentCell {
+struct TESObjectCELL;
 struct NavMesh;
 
 struct Member208_Object
@@ -133,15 +140,15 @@ struct NavMesh
 {
 	char pad00[0x208];
 	Member208_Object spParentCell;
-    void GetParentCell();
+    TESObjectCELL* GetParentCell();
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_Pathing;
-void Pathing_GetCell(unsigned __int64, void*);
+TESObjectCELL* Pathing_GetCell(unsigned __int64, void*);
 
-void NavMesh::GetParentCell()
+TESObjectCELL* NavMesh::GetParentCell()
 {
-	Pathing_GetCell(BSTSingletonSDMBase_pinstanceS_Pathing, &spParentCell);
+	return Pathing_GetCell(BSTSingletonSDMBase_pinstanceS_Pathing, &spParentCell);
 }
 }   // namespace ns_NavMesh_GetParentCell
 
@@ -171,31 +178,32 @@ void NavMesh_GetSaveParentCell(NavMesh* apThis)
 
 // @f4 0x14073daf0  shared/pathfinding/navmesh/NavMesh.cpp:174
 namespace ns_NavMesh_GetParentSpace {
+struct TESObjectCELL
+{
+    char pad0[0xC8];
+    uint64_t pWorldSpace; // +0xC8
+};
+
 uint64_t Pathing_GetCell(uint64_t, uint64_t);
 
 extern uint64_t BSTSingletonSDMBase_pinstanceS_Pathing;
 
 uint64_t NavMesh_GetParentSpace(uint64_t self)
 {
-    const uint64_t value131 = BSTSingletonSDMBase_pinstanceS_Pathing;
-    const uint64_t callResult231 = Pathing_GetCell(value131, self + 0x208);
+    const uint64_t callResult231 = Pathing_GetCell(BSTSingletonSDMBase_pinstanceS_Pathing, self + 0x208);
     if (callResult231 != 0) {
-        const uint64_t value331 = BSTSingletonSDMBase_pinstanceS_Pathing;
-        const uint64_t callResult431 = Pathing_GetCell(value331, self + 0x208);
+        const uint64_t callResult431 = Pathing_GetCell(BSTSingletonSDMBase_pinstanceS_Pathing, self + 0x208);
         const uint8_t value481 = *reinterpret_cast<const uint8_t*>(callResult431 + 0x40);
-        if (((value481 & 1) == 0) && ((*reinterpret_cast<const uint64_t*>(callResult431 + 0xc8)) != 0)) {
-            const uint64_t value641 = BSTSingletonSDMBase_pinstanceS_Pathing;
-            const uint64_t callResult741 = Pathing_GetCell(value641, self + 0x208);
+        if (((value481 & 1) == 0) && ((reinterpret_cast<TESObjectCELL*>(callResult431)->pWorldSpace) != 0)) {
+            const uint64_t callResult741 = Pathing_GetCell(BSTSingletonSDMBase_pinstanceS_Pathing, self + 0x208);
             const uint8_t value791 = *reinterpret_cast<const uint8_t*>(callResult741 + 0x40);
             if ((value791 & 1) == 0) {
-                const uint64_t value851 = *reinterpret_cast<const uint64_t*>(callResult741 + 0xc8);
-                return value851;
+                return *reinterpret_cast<const uint64_t*>(callResult741 + 0xc8);
             } else {
                 return static_cast<uint64_t>(0);
             }
         } else {
-            const uint64_t value981 = BSTSingletonSDMBase_pinstanceS_Pathing;
-            return Pathing_GetCell(value981, self + 0x208);
+            return Pathing_GetCell(BSTSingletonSDMBase_pinstanceS_Pathing, self + 0x208);
         }
     } else {
         return static_cast<uint64_t>(0);
@@ -1944,10 +1952,6 @@ bool Lambda::NavMesh_lambda_280e6e12_operator_call(const BSTSmartPointer_NavMesh
 
 // @f4 0x1407421b0  shared/pathfinding/navmesh/NavMesh.cpp:2063
 namespace ns_NavMesh_lambda_5553ead6_operator_call {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 void BSCRC32_GenerateCRC_2(uint32_t& crc, uint32_t key, uint32_t seed);
@@ -1999,9 +2003,7 @@ int IndexMapUpdater::NavMesh_lambda_5553ead6_operator_call(uint32_t aFormID, Ind
 {
     if (source && source->base.size > 0) {
         uint32_t id = aFormID;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        IndexArray* copy = static_cast<IndexArray*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(IndexArray), 0, false));
+        IndexArray* copy = static_cast<IndexArray*>(operator new(sizeof(IndexArray)));
         if (copy) {
             BSTArrayHeapAllocator_ctor(&copy->allocator);
             BSTArrayBase_ctor(&copy->base);
@@ -4095,74 +4097,24 @@ ConcreteFormFactory<NavMesh, 76>::~ConcreteFormFactory()
 // @f4 0x1407455b0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSPathingCell_NavMesh {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct BSPathingCell {
+struct BSPathingCell : public BSIntrusiveRefCounted {
     virtual ~BSPathingCell();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_BSPathingCell {
-    BSPathingCell* pPtr;
-
-    BSTSmartPointer_BSPathingCell* BSTSmartPointer_operator_assign_BSPathingCell_NavMesh(const BSTSmartPointer_BSPathingCell& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_BSPathingCell* BSTSmartPointer_BSPathingCell::BSTSmartPointer_operator_assign_BSPathingCell_NavMesh(const BSTSmartPointer_BSPathingCell& aRhs)
-{
-    BSPathingCell* newObject = aRhs.pPtr;
-    BSPathingCell* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_BSPathingCell_NavMesh
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingCell_NavMesh::BSPathingCell, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingCell_NavMesh::BSPathingCell, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingCell_NavMesh::BSPathingCell, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x1407455f0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct BSPathingDoor {
+struct BSPathingDoor : public BSIntrusiveRefCounted {
     virtual ~BSPathingDoor();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_BSPathingDoor {
-    BSPathingDoor* pPtr;
-
-    BSTSmartPointer_BSPathingDoor* BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh(const BSTSmartPointer_BSPathingDoor& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_BSPathingDoor* BSTSmartPointer_BSPathingDoor::BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh(const BSTSmartPointer_BSPathingDoor& aRhs)
-{
-    BSPathingDoor* newObject = aRhs.pPtr;
-    BSPathingDoor* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh::BSPathingDoor, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh::BSPathingDoor, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingDoor_NavMesh::BSPathingDoor, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x140745630  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign {
@@ -4196,38 +4148,14 @@ BSTSmartPointer_NavMesh* BSTSmartPointer_NavMesh::BSTSmartPointer_NavMesh_BSTSma
 }   // namespace ns_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_operator_assign
 
 // @f4 0x140745670  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSNavmeshObstacleData_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<BSNavmeshObstacleData>&
+    NiPointer<BSNavmeshObstacleData>::operator=(const NiPointer<BSNavmeshObstacleData>&);
+
 
 // @f4 0x1407456b0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSNavmeshObstacleUndoData_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<BSNavmeshObstacleUndoData>&
+    NiPointer<BSNavmeshObstacleUndoData>::operator=(const NiPointer<BSNavmeshObstacleUndoData>&);
+
 
 // @f4 0x1407456f0  bspathfinding/BSNavmeshPortal.h:293
 namespace ns_BSNavmeshClosedDoorInfo_operator_assign {
@@ -4397,18 +4325,8 @@ int Ref::Transformer_operator_call(NiPoint3* aVert)
 
 // @f4 0x140745d40
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NavMesh {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_NavMesh(void** self, uint32_t flags) {
@@ -4423,10 +4341,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NavMesh(void** self, uint32_t fl
 // @f4 0x140745d90
 namespace ns_ConcreteFormFactory_NavMesh_76_scalar_deleting_dtor {
 struct HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(HeapManager* manager, int* state);
-void MemoryManager_Deallocate(HeapManager* manager, void* block, bool aligned);
 
 // The vtable of ConcreteFormFactory<NavMesh, 76>.  src: RTTI
 extern const void* ConcreteFormFactory_NavMesh_76_vftable[];
@@ -4451,10 +4365,7 @@ NavMeshFormFactory* NavMeshFormFactory::ConcreteFormFactory_NavMesh_76_scalar_de
     IFormFactory_UnregisterFormFactory(76);
     IFormFactory_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -4464,18 +4375,8 @@ NavMeshFormFactory* NavMeshFormFactory::ConcreteFormFactory_NavMesh_76_scalar_de
 namespace ns_NiPointer_BSNavmeshObstacleUndoData_scalar_deleting_dtor {
 struct NiPointer_BSNavmeshObstacleUndoData { BSNavmeshObstacleUndoData* m_pObject; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* NiPointer_BSNavmeshObstacleUndoData_scalar_deleting_dtor(NiPointer_BSNavmeshObstacleUndoData* self, uint32_t flags) {
@@ -4492,18 +4393,8 @@ void* NiPointer_BSNavmeshObstacleUndoData_scalar_deleting_dtor(NiPointer_BSNavme
 
 // @f4 0x140745e70
 namespace ns_BSNavmeshClosedDoorInfo_scalar_deleting_dtor {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSNavmeshClosedDoorInfo_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -4520,18 +4411,8 @@ void* BSNavmeshClosedDoorInfo_scalar_deleting_dtor(void** self, uint32_t flags) 
 
 // @f4 0x140745ee0
 namespace ns_BSNavmeshTriangleDoorPortal_scalar_deleting_dtor {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSNavmeshTriangleDoorPortal_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -4548,22 +4429,14 @@ void* BSNavmeshTriangleDoorPortal_scalar_deleting_dtor(void** self, uint32_t fla
 
 // @f4 0x140745f50
 namespace ns_NavMesh_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void NavMesh_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* NavMesh_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     NavMesh_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4658,22 +4531,21 @@ unsigned int BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_Add(Object* 
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = (unsigned int)iindex;
 	if ((unsigned int)iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
-	if (v2)
+	Elem2_0* ploc = (Elem2_0*)&((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->p0 = aValue->spDoor;
-	BSPathingDoor* v3 = aValue->spDoor;
-	if (v3)
+	ploc->p0 = aValue->spDoor;
+	BSPathingDoor* door = aValue->spDoor;
+	if (door)
 	{
-	_InterlockedIncrement(&v3->uiRefCount);
+	_InterlockedIncrement(&door->uiRefCount);
 	}
-	v2->u8 = (unsigned short)aValue->iTriangleIndex;
+	ploc->u8 = (unsigned short)aValue->iTriangleIndex;
 	}
 	}
-	return v1;
+	return (unsigned int)iindex;
 }
 }   // namespace ns_BSTArray_BSNavmeshClosedDoorInfo_BSTArrayHeapAllocator_Add
 
@@ -5092,7 +4964,6 @@ template BSTScatterTableEntry<unsigned short, unsigned short, BSTScatterTableDef
 template BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned short, NiPointer<BSNavmeshObstacleData>, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x140746980  bscore/BSTScatterTable.h:1665
-class MemoryManager;
 class ArrayAllocator;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;

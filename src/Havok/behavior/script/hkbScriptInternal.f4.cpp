@@ -210,10 +210,7 @@ int Debugger::OnCFunctionCall(DebugInstance* instance, const cclosure* callee)
 namespace ns_hkbInternal_hks_debug_hook_call {
 namespace hkbInternal {
 
-struct hksInstruction
-{
-    unsigned int code;
-};
+struct hksInstruction;
 
 struct lua_State;
 
@@ -1821,10 +1818,7 @@ inline void lua_settop(lua_State* L, int idx)
 
 namespace LuaPlus
 {
-// src: PC_PDB_2019 hkbInternal::LuaPlus::LuaState (empty: stands for lua_State)
-class LuaState
-{
-};
+class LuaState;
 
 void ReportError(lua_State* L);
 
@@ -2019,10 +2013,7 @@ inline void lua_settop(lua_State* L, int idx)
 
 namespace LuaPlus
 {
-// src: PC_PDB_2019 hkbInternal::LuaPlus::LuaState (empty: stands for lua_State)
-class LuaState
-{
-};
+class LuaState;
 
 void ReportError(lua_State* L);
 
@@ -2245,9 +2236,7 @@ namespace hkbInternal
 {
     namespace LPCD
     {
-        struct LuaNil
-        {
-        };
+        struct LuaNil;
 
         inline void Push(lua_State* L, int value) { hks_pushnumber(L, static_cast<float>(value)); }
         inline void Push(lua_State* L, float value) { hks_pushnumber(L, value); }
@@ -2438,9 +2427,7 @@ namespace hkbInternal
 {
     namespace LPCD
     {
-        struct LuaNil
-        {
-        };
+        struct LuaNil;
 
         inline void Push(lua_State* L, int value) { hks_pushnumber(L, static_cast<float>(value)); }
         inline void Push(lua_State* L, float value) { hks_pushnumber(L, value); }

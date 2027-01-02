@@ -2,7 +2,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSReadWriteLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "BSFixedString.h"
 #include "BSNonReentrantSpinLock.h"
@@ -180,9 +180,6 @@ class BSFaceGenModelMap {
 public:
     class Entry : public NiRefObject {
     public:
-        static void* operator new(size_t auiSize) {
-            return MemoryManager::Instance().Allocate(auiSize, 0, false);
-        }
 
         Entry(BSFaceGenModel* apModel, uint64_t auiTime)
             : spModel(apModel)
@@ -931,34 +928,6 @@ bool ScatterTable::ConditionalRemoveAt(BSTScatterTableEntry* apTable, uint32_t a
 
 // @f4 0x140680de0  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BSFaceGenModelMap {
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
-
-
-
 namespace BSFaceGenModelMap {
 // src: PC_PDB_2019
 class Entry : public NiRefObject {
@@ -981,7 +950,7 @@ struct BSTScatterTableEntry {
 // src: PC_PDB_2019
 template <class Entry>
 struct BSTScatterTableHeapAllocator {
-    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+    void Deallocate(Entry* block) { ourFree(block); }
 
     uint64_t unk00;
 };

@@ -12,9 +12,16 @@
 #include "fields/hkInspectProcess.h"
 #include "types/hkClass.h"
 #include "types/hkVtableClassRegistry.h"
+#include "fields/hkVisualDebugger.h"
 
 // @f4 0x141a8dab0  Havok/common/visualize/process/hkInspectProcess.cpp:40
 namespace ns_hkInspectProcess_create {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern uint64_t hkInspectProcess_ctor(uint64_t, uint64_t);
@@ -22,7 +29,7 @@ extern uint64_t hkInspectProcess_ctor(uint64_t, uint64_t);
 int64_t hkInspectProcess_create(uint64_t contexts)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x60);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0x60);
   if (value1 != 0) {
     value1 = hkInspectProcess_ctor((uint64_t)(value1), contexts);
     if (value1 != 0) {
@@ -95,11 +102,7 @@ struct Source {
     uint32_t unk3c;
 };
 
-struct hkInspectProcess {
-    uint64_t unk00;
-    uint64_t unk08;
-    Source source;
-};
+class hkInspectProcess;
 
 extern uint8_t hkContainerHeapAllocator_s_alloc;
 
@@ -148,119 +151,63 @@ void hkInspectProcess_addTopLevelObject(__int64, __int64, __int64, __int64);
 
 void hkInspectProcess_init(__int64 self)
 {
-    __int64 v1005;
-    __int64 v1006;
-    unsigned int v1007;
-    __int64 v1021;
-    unsigned char v1022;
     __int64 v1036;
-    __int64 v1037;
-    __int64 v1038;
-    __int64 v1052;
-    __int64 v1053;
     __int64 v1054;
     __int64 get;
-    __int64 v1068;
-    __int64 v1069;
-    unsigned int v1083;
-    __int64 v1084;
     unsigned int v1098;
-    __int64 v1099;
     unsigned int v1113;
-    __int64 v1114;
     unsigned int v1128;
-    __int64 v1129;
-    __int64 v1143;
-    unsigned int v1144;
     __int64 v1158;
     __int64 v1159;
     __int64 v1160;
-    __int64 v1161;
-    __int64 v1162;
     __int64 v1176;
-    __int64 v1177;
-    __int64 v1178;
-    __int64 v1191;
-    __int64 v1192;
     __int64 write64u;
     __int64 v1206;
     unsigned int v1207;
     __int64 v1208;
     unsigned __int64 v1209;
     __int64 v1210;
-    __int64 v1211;
-    __int64 v1212;
-    __int64 v1213;
-    __int64 v1214;
     __int64 v_lh0;
-    v1005 = self;
     if (*(__int64*)((char*)(self) + 64) != (__int64)0) {
-        v1006 = *(__int64*)((char*)(self) + 24);
-        v1007 = (unsigned int)(47);
-        hkOArchive_write32u(v1006, (int)(v1007));
-        v1021 = *(__int64*)((char*)(v1005) + 24);
-        v1022 = (unsigned char)32;
-        hkOArchive_write8u(v1021, v1022);
+        hkOArchive_write32u(*(__int64*)((char*)(self) + 24), (int)(47));
+        hkOArchive_write8u(*(__int64*)((char*)(self) + 24), (unsigned char)32);
         v1036 = (__int64)hkClassClass;
-        if (*(__int64*)((char*)(v1005) + 72) != (__int64)0) {
-            v1037 = (__int64)hkStructureLayout_MsvcWin32LayoutRules;
-            v1038 = (__int64)&v_lh0;
-            hkStructureLayout_ctor_LayoutRules(v1038, v1037);
-            v1052 = *(__int64*)((char*)(v1005) + 72);
-            v1053 = (__int64)&v_lh0;
+        if (*(__int64*)((char*)(self) + 72) != (__int64)0) {
+            hkStructureLayout_ctor_LayoutRules((__int64)&v_lh0, (__int64)hkStructureLayout_MsvcWin32LayoutRules);
             v1054 = v1036;
-            get = hkPlatformObjectWriter_Cache_get(v1052, v1054, v1053);
+            get = hkPlatformObjectWriter_Cache_get(*(__int64*)((char*)(self) + 72), v1054, (__int64)&v_lh0);
             v1036 = get;
         }
-        v1068 = *(__int64*)((char*)(v1005) + 24);
-        v1069 = v1036;
-        hkOArchive_write64u(v1068, v1069);
-        v1083 = (unsigned int)(*hkStructureLayout_HostLayoutRules);
-        v1084 = *(__int64*)((char*)(v1005) + 24);
-        hkOArchive_write8u(v1084, (int)(v1083));
+        hkOArchive_write64u(*(__int64*)((char*)(self) + 24), v1036);
+        hkOArchive_write8u(*(__int64*)((char*)(self) + 24), (int)(*hkStructureLayout_HostLayoutRules));
         v1098 = (unsigned int)(*hkStructureLayout_HostLayoutRules_m_littleEndian);
-        v1099 = *(__int64*)((char*)(v1005) + 24);
-        hkOArchive_write8u(v1099, (int)(v1098));
+        hkOArchive_write8u(*(__int64*)((char*)(self) + 24), (int)(v1098));
         v1113 = (unsigned int)(*hkStructureLayout_HostLayoutRules_m_reusePaddingOptimization);
-        v1114 = *(__int64*)((char*)(v1005) + 24);
-        hkOArchive_write8u(v1114, (int)(v1113));
+        hkOArchive_write8u(*(__int64*)((char*)(self) + 24), (int)(v1113));
         v1128 = (unsigned int)(*hkStructureLayout_HostLayoutRules_m_emptyBaseClassOptimization);
-        v1129 = *(__int64*)((char*)(v1005) + 24);
-        hkOArchive_write8u(v1129, (int)(v1128));
-        v1143 = *(__int64*)((char*)(v1005) + 24);
-        v1144 = (unsigned int)(4);
-        hkOArchive_write16u(v1143, (int)(v1144));
+        hkOArchive_write8u(*(__int64*)((char*)(self) + 24), (int)(v1128));
+        hkOArchive_write16u(*(__int64*)((char*)(self) + 24), (int)(4));
         v1158 = (__int64)hkInspectProcess_s_specialClassClasses;
         v1159 = (__int64)"!\"#$%";
         do {
             v1160 = *(__int64*)((char*)(v1158));
-            if (*(__int64*)((char*)(v1005) + 72) != (__int64)0) {
-                v1161 = (__int64)hkStructureLayout_MsvcWin32LayoutRules;
-                v1162 = (__int64)&v_lh0;
-                hkStructureLayout_ctor_LayoutRules(v1162, v1161);
+            if (*(__int64*)((char*)(self) + 72) != (__int64)0) {
+                hkStructureLayout_ctor_LayoutRules((__int64)&v_lh0, (__int64)hkStructureLayout_MsvcWin32LayoutRules);
                 v1176 = *(__int64*)((char*)(v1158));
-                v1177 = *(__int64*)((char*)(v1005) + 72);
-                v1178 = (__int64)&v_lh0;
-                v1160 = hkPlatformObjectWriter_Cache_get(v1177, v1176, v1178);
+                v1160 = hkPlatformObjectWriter_Cache_get(*(__int64*)((char*)(self) + 72), v1176, (__int64)&v_lh0);
             }
-            v1191 = *(__int64*)((char*)(v1005) + 24);
-            v1192 = v1160;
-            write64u = hkOArchive_write64u(v1191, v1192);
+            write64u = hkOArchive_write64u(*(__int64*)((char*)(self) + 24), v1160);
             v1158 = v1158 + (__int64)8;
         } while (v1158 < v1159);
-        v1206 = *(__int64*)((char*)(v1005) + 64);
+        v1206 = *(__int64*)((char*)(self) + 64);
         v1207 = (unsigned int)0;
         if (*(int*)((char*)(v1206) + 72) > (int)(v1207)) {
-            v1208 = v1005 + (__int64)(-16);
+            v1208 = self + (__int64)(-16);
             v1209 = v1207;
             do {
                 v1210 = *(__int64*)((char*)(v1206) + 64);
-                v1211 = v1208;
                 ObjectPair* pair = (ObjectPair*)((char*)(v1210) + v1209);
-                v1212 = pair->m2;
-                v1213 = pair->m1;
-                v1214 = pair->m0;
-                hkInspectProcess_addTopLevelObject(v1211, v1214, v1213, v1212);
+                hkInspectProcess_addTopLevelObject(v1208, pair->m0, pair->m1, pair->m2);
                 v1207 = v1207 + (unsigned int)1;
                 v1209 = (__int64)(v1209 + (__int64)24);
             } while ((int)(v1207) < *(int*)((char*)(v1206) + 72));
@@ -367,16 +314,16 @@ extern void hkOArchive_write64u(uint64_t, uint64_t);
 
 uint64_t hkInspectProcess_addTopLevelObject(int64_t self,uint64_t ptr,int64_t klass,uint64_t tag)
 {
-  int64_t *value1;
+  int64_t *classReg;
   char *value2;
   uint8_t buffer8 [8];
 
   hkOArchive_write32u(*(uint64_t *)&((fields::hkInspectProcess *)self)->m_outStream, (uint64_t)(0x19));
   int64_t value3 = klass;
-  if ((*(int64_t *)(*(int64_t *)&((fields::hkInspectProcess *)self)->m_vdb + 0x70) != 0) &&
+  if (((int64_t)((fields::hkVisualDebugger*)((fields::hkInspectProcess *)self)->m_vdb)->m_classReg != 0) &&
      (value2 = (char *)hkClass_hasVtable((uint64_t)(klass), (uint64_t)(buffer8)), *value2 != '\0')) {
-    value1 = *(int64_t **)(*(int64_t *)&((fields::hkInspectProcess *)self)->m_vdb + 0x70);
-    value3 = (uint64_t)((hkVtableClassRegistry *)value1)->getClassFromVirtualInstance((const void *)ptr);
+    classReg = (int64_t*)((fields::hkVisualDebugger*)((fields::hkInspectProcess *)self)->m_vdb)->m_classReg;
+    value3 = (uint64_t)((hkVtableClassRegistry *)classReg)->getClassFromVirtualInstance((const void *)ptr);
     if (value3 == 0) {
       value3 = klass;
     }
@@ -657,13 +604,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

@@ -2727,7 +2727,7 @@ extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
 void Scaleform_StringBuffer_AppendString_char(layout::StringBuffer* self,int64_t putf8str,int64_t utf8StrSz)
 {
-  int64_t value1;
+  int64_t size;
 
   if ((putf8str != 0) && (utf8StrSz != 0)) {
     if (utf8StrSz == -1) {
@@ -2736,9 +2736,9 @@ void Scaleform_StringBuffer_AppendString_char(layout::StringBuffer* self,int64_t
         ++utf8StrSz;
       } while (*(char *)(putf8str + utf8StrSz) != '\0');
     }
-    value1 = self->Size;
-    Scaleform_StringBuffer_Resize((uint64_t)(self), (uint64_t)(value1 + utf8StrSz));
-    memcpy((void *)(reinterpret_cast<int64_t>(self->pData) + value1), (const void *)(putf8str), (size_t)(utf8StrSz));
+    size = self->Size;
+    Scaleform_StringBuffer_Resize((uint64_t)(self), (uint64_t)(size + utf8StrSz));
+    memcpy((void *)(reinterpret_cast<int64_t>(self->pData) + size), (const void *)(putf8str), (size_t)(utf8StrSz));
   }
 }
 
@@ -2749,14 +2749,14 @@ extern void Scaleform_StringBuffer_Resize(uint64_t, uint64_t);
 
 void Scaleform_StringBuffer_AppendString_wchar_t(layout::StringBuffer* self,int64_t pstr,uint64_t len)
 {
-  int64_t value1;
+  int64_t size;
   int64_t encodeStringSize;
 
   if (pstr != 0) {
     encodeStringSize = Scaleform_UTF8Util_GetEncodeStringSize((uint64_t)(pstr), len);
-    value1 = self->Size;
-    Scaleform_StringBuffer_Resize((uint64_t)(self), (uint64_t)(value1 + encodeStringSize));
-    Scaleform_UTF8Util_EncodeString((uint64_t)(reinterpret_cast<int64_t>(self->pData) + value1), (uint64_t)(pstr), len);
+    size = self->Size;
+    Scaleform_StringBuffer_Resize((uint64_t)(self), (uint64_t)(size + encodeStringSize));
+    Scaleform_UTF8Util_EncodeString((uint64_t)(reinterpret_cast<int64_t>(self->pData) + size), (uint64_t)(pstr), len);
   }
 }
 
@@ -4310,24 +4310,6 @@ namespace Scaleform
     typedef unsigned long UInt32;
 
     struct AllocInfo;
-
-    class MemoryHeap
-    {
-    public:
-        virtual ~MemoryHeap();
-        virtual void VirtualSlot01();
-        virtual void VirtualSlot02();
-        virtual void VirtualSlot03();
-        virtual void VirtualSlot04();
-        virtual void VirtualSlot05();
-        virtual void VirtualSlot06();
-        virtual void VirtualSlot07();
-        virtual void VirtualSlot08();
-        virtual void VirtualSlot09();
-        virtual void* Alloc(UPInt size, const AllocInfo* info = 0);
-        virtual void* Realloc(void* oldPtr, UPInt newSize);
-        virtual void Free(void* ptr);
-    };
 
     namespace UTF8Util
     {

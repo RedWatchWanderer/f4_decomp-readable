@@ -10,7 +10,7 @@
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <string.h>
 #include "NiPoint3.h"
@@ -32,6 +32,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HUDNotificationEvent.h"
 #include "BSTEventSource.inl"
+#include "fields/PlayerCharacter.h"
 
 // @f4 0x140ae1ff0  game/interface/hud/SendHUDMessage.cpp:210
 namespace ns_SendHUDMessage_PushHudMode {
@@ -568,7 +569,7 @@ extern "C" uint8_t HUDCRC32_HDT_SET_MODE;
 extern "C" void SendHUDMessage_SetCharGenHUDMode(unsigned int aCharGenMode)
 {
     uint8_t* base = static_cast<uint8_t*>(pPlayer);
-    *reinterpret_cast<int*>(base + 0xdf8) = aCharGenMode;
+    reinterpret_cast<fields::PlayerCharacter*>(base)->CharGenHUDMode = aCharGenMode;
 
     void* p1 = nsHUDModes_GetCharGenHUDMode(1);
     void* q1 = HUDMode_QInvalid();
@@ -1184,18 +1185,11 @@ struct Object
 	unsigned __int64 _Myptr;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 HUDData_ctor(unsigned __int64);
 
 Object* UIMessageDataFactory_CreateT_HUDData(Object* apThis)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x50, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x50);
 	if (r1)
 	{
 	unsigned __int64 r2 = HUDData_ctor(r1);
@@ -1420,7 +1414,7 @@ struct HUDData {
     void* vtable;
     uint64_t Menu_pData;
     uint64_t unk10;
-    uint32_t unk18;
+    uint32_t MessageType;
     uint32_t unk1c;
     uint32_t eClassType;
     uint8_t unk24[0x4];
@@ -1437,7 +1431,7 @@ extern "C" HUDData* HUDData_ctor(HUDData* self)
 {
     UIMessage_ctor(self);
     self->vtable = &HUDDataBase_vftable;
-    BSFixedString_ctor_char(&self->unk18, 0);
+    BSFixedString_ctor_char(&self->MessageType, 0);
     self->vtable = &HUDData_vftable;
     self->eClassType = HUD_DATA;
     BSFixedStringCS_ctor(&self->String_pData);
@@ -1549,12 +1543,8 @@ struct HUDData
     void* FixedStringData; // +0x30
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IUIMessageData_vftable[];
 extern unsigned char HUDData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* BSFixedStringCS_dtor(void*);
 void* UIMessage_dtor(void*);
@@ -1569,11 +1559,7 @@ void* HUDData_scalar_deleting_dtor(HUDData* apArg1, int apArg2)
     UIMessage_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1582,11 +1568,7 @@ void* HUDData_scalar_deleting_dtor(HUDData* apArg1, int apArg2)
 // @f4 0x140ae3f20
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void UIMessage_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* IUIMessageData_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 extern "C" void* HUDDataBase_scalar_deleting_dtor(void* self, int flags)
 {
@@ -1595,10 +1577,7 @@ extern "C" void* HUDDataBase_scalar_deleting_dtor(void* self, int flags)
     *reinterpret_cast<void**>(p) = &IUIMessageData_vftable;
     UIMessage_dtor(p);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+        operator delete(p);
     }
     return p;
 }

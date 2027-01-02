@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <string.h>
 #include "NiAVObject.h"
@@ -33,16 +34,14 @@ extern unsigned char NiOBBNode_vftable[];
 uint64_t NiOBBNode_dtor(NiOBBNode* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiOBBNode_vftable);
-    NiOBBNode* value2 = self->m_pLeft;
-    if (value2 == 0) {
+    if (self->m_pLeft == 0) {
         return reinterpret_cast<uintptr_t>(NiOBBNode_vftable);
     }
-    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_27*>(value2)->Invoke(1);
-    NiOBBNode* value5 = self->m_pRight;
-    if (value5 == 0) {
+    const uint64_t callResult1 = reinterpret_cast<DispatchInterface_27*>(self->m_pLeft)->Invoke(1);
+    if (self->m_pRight == 0) {
         return callResult1;
     }
-    return reinterpret_cast<DispatchInterface_42*>(value5)->Invoke(1);
+    return reinterpret_cast<DispatchInterface_42*>(self->m_pRight)->Invoke(1);
 }
 
 // @f4 0x141c035d0  gamebryo/corelibs/nicollision/NiOBBNode.cpp:450
@@ -63,7 +62,7 @@ struct SceneData
     uintptr_t unk58;
     uintptr_t unk60;
     uintptr_t unk68;
-    uintptr_t unk70;
+    uintptr_t m_kWorld;
 };
 
 struct OBBContext
@@ -126,13 +125,13 @@ bool OBBNode::TestCollision(OBBNode* pTestNode, SceneData* pkObj0, SceneData* pk
 
     if (uiChangeStamp0 != this->m_uiChangeStamp)
     {
-        this->context.NiOBBox_Transform(&pkObj0->unk70);
+        this->context.NiOBBox_Transform(&pkObj0->m_kWorld);
         this->m_uiChangeStamp = uiChangeStamp0;
     }
 
     if (uiChangeStamp1 != pTestNode->m_uiChangeStamp)
     {
-        pTestNode->context.NiOBBox_Transform(&pkObj1->unk70);
+        pTestNode->context.NiOBBox_Transform(&pkObj1->m_kWorld);
         pTestNode->m_uiChangeStamp = uiChangeStamp1;
     }
 
@@ -179,44 +178,10 @@ bool OBBNode::TestCollision(OBBNode* pTestNode, SceneData* pkObj0, SceneData* pk
 }
 
 // @f4 0x141c038c0  gamebryo/corelibs/nicollision/NiOBBNode.cpp:532
-namespace ns_NiOBBNode_FindCollisions {
-class NiNode;
 
-
-class NiOBBox
-{
-public:
-    void Transform(const NiTransform& kXform);
-    int TestIntersection(const NiOBBox& kTestBox);
-
-    float m_afBoxData[32];
-};
-
-class NiOBBNode
-{
-public:
-    virtual ~NiOBBNode();
-    virtual bool IsLeaf();
-    virtual void TransformTree();
-    virtual int FindCollisions(NiOBBNode* pTestNode, NiAVObject* pkRoot0, NiAVObject* pkRoot1, NiAVObject* pkObj0,
-        NiAVObject* pkObj1, int iMaxDepth, int iTestMaxDepth, unsigned int uiChangeStamp0,
-        unsigned int uiChangeStamp1, bool& bCollision);
-
-protected:
-    int BoxBoxCollision(NiOBBNode* pTestNode, NiAVObject* pkRoot0, NiAVObject* pkRoot1, NiAVObject* pkObj0,
-        NiAVObject* pkObj1, bool& bCollision);
-
-public:
-    NiOBBox m_box;
-    NiOBBNode* m_pLeft;
-    NiOBBNode* m_pRight;
-    unsigned int m_uiChangeStamp;
-};
 
 // src: PC_PDB_2019 0x141c038c0
-int NiOBBNode::FindCollisions(NiOBBNode* pTestNode, NiAVObject* pkRoot0, NiAVObject* pkRoot1, NiAVObject* pkObj0,
-    NiAVObject* pkObj1, int iMaxDepth, int iTestMaxDepth, unsigned int uiChangeStamp0, unsigned int uiChangeStamp1,
-    bool& bCollision)
+int NiOBBNode::FindCollisions(NiOBBNode* pTestNode, NiAVObject* pkRoot0, NiAVObject* pkRoot1, NiAVObject* pkObj0, NiAVObject* pkObj1, int iMaxDepth, int iTestMaxDepth, unsigned int uiChangeStamp0, unsigned int uiChangeStamp1, bool& bCollision)
 {
     if (!pTestNode)
         return 0;
@@ -292,7 +257,7 @@ int NiOBBNode::FindCollisions(NiOBBNode* pTestNode, NiAVObject* pkRoot0, NiAVObj
     }
     return 0;
 }
-}   // namespace ns_NiOBBNode_FindCollisions
+
 
 // @f4 0x141c03cb0  gamebryo/corelibs/nicollision/NiOBBNode.cpp:662
 struct QueryContext
@@ -398,12 +363,11 @@ int RayNode::NiOBBNode_FindIntersections(void* origin, void* dir, void* pick, vo
 
 // @f4 0x141c03da0  gamebryo/corelibs/nicollision/NiOBBNode.cpp:87
 namespace ns_NiOBBNode_CreateRecursive {
-extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
+
 struct Leaf_NiOBBLeaf_ctor;
 struct NiOBBNode{
 void* field0;void* field8;void* field10;void* field18;void* field20;void* field28;void* field30;void* field38;void* field40;void* field48;void* field50;void* field58;void* field60;void* field68;void* field70;void* field78;void* m_box_m_pRoot;NiOBBNode* m_pLeft;NiOBBNode* m_pRight;void* field98;
-NiOBBNode() throw();static void* operator new(size_t size) throw(){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.Allocate(size,0,false);}
-void NiOBBNode_ComputeOBB(void*,const unsigned short*,const NiPoint3*,float*,NiPoint3*,int,int,int*);
+NiOBBNode() throw();void NiOBBNode_ComputeOBB(void*,const unsigned short*,const NiPoint3*,float*,NiPoint3*,int,int,int*);
 void NiOBBNode_DivideTriangles(NiPoint3*,int,int,int*,int*,int*,int*);
 void NiOBBNode_CreateRecursive(NiOBBRoot*,const unsigned short*,const NiPoint3*,const NiPoint3*,float*,NiPoint3*,int,int,int*,int*,int);
 };
@@ -728,12 +692,6 @@ NiOBBox::NiOBBox(NiOBBRoot* pRoot) : m_center(NiPoint3_ZERO), m_wCenter(NiPoint3
 // @f4 0x141c052d0
 namespace ns_NiOBBNode_scalar_deleting_dtor {
 // Scalar deleting destructor of NiOBBNode. src: RTTI (??_7NiOBBNode@@6B@, vftable slot 0).
-extern "C" {
-    extern int  MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer;
-    void MemoryManager_UpdateInitState(void* heap, int* flag);
-    void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-}
 
 // Owned child node: slot 0 is the scalar deleting destructor. src: RTTI
 struct IBoundsNode {
@@ -753,9 +711,7 @@ public:
 
     static void operator delete(void* block)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        MemoryManager::Instance().Deallocate(block, false);
     }
 
 private:

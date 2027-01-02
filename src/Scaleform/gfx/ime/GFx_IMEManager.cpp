@@ -827,7 +827,7 @@ namespace ns_Scaleform_Hash_Add_Movie {
 // Scaleform::Hash<...>::Add(const C& key, const U& value), key size 8
 // src: PC_PDB_2019 0x1422e2d00
 struct Key { char bytes[8]; };
-struct Value { void* pObject; };
+struct Value;
 
 // HashNode<C, U, HashF>::NodeRef
 struct Scaleform_HashNode_NodeRef
@@ -873,11 +873,11 @@ void Scaleform_Hash::Scaleform_Hash_Add_Movie(const Key& key, const Value& value
 namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow {
 void Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow(int64_t self)
 {
-  int64_t *value1 = *(int64_t **)(self + 0x18);
-  if (value1 == nullptr) {
+  int64_t *asimeManager = *(int64_t **)(self + 0x18);
+  if (asimeManager == nullptr) {
     return;
   }
-                     ((Scaleform::GFx::ASIMEManager *)value1)->BroadcastDisplayStatusWindow("");
+                     ((Scaleform::GFx::ASIMEManager *)asimeManager)->BroadcastDisplayStatusWindow("");
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastDisplayStatusWindow
 
@@ -928,11 +928,11 @@ void Scaleform::GFx::IMEManagerBase::BroadcastIMEConversion(const wchar_t* pStri
 namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow {
 void Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow(int64_t self)
 {
-  int64_t *value1 = *(int64_t **)(self + 0x18);
-  if (value1 == nullptr) {
+  int64_t *asimeManager = *(int64_t **)(self + 0x18);
+  if (asimeManager == nullptr) {
     return;
   }
-                     ((Scaleform::GFx::ASIMEManager *)value1)->BroadcastRemoveStatusWindow("");
+                     ((Scaleform::GFx::ASIMEManager *)asimeManager)->BroadcastRemoveStatusWindow("");
 }
 }   // namespace ns_Scaleform_GFx_IMEManagerBase_BroadcastRemoveStatusWindow
 
@@ -1735,7 +1735,7 @@ public:
     char unk1D;
     char unk1E;
     char unk1F;
-    void * unk20;
+    void * pMovie;
 
     void * Scaleform_GFx_IMEManagerBase_GetActiveMovie();
 };
@@ -1743,7 +1743,7 @@ public:
 // Scaleform_GFx_IMEManagerBase_GetActiveMovie: returns the pointer stored at offset 0x20 of the object.
 void * Object20::Scaleform_GFx_IMEManagerBase_GetActiveMovie()
 {
-    return this->unk20;
+    return this->pMovie;
 }
 
 // @f4 0x1422e3230  Scaleform/kernel/sf_hash.h:1240
@@ -1969,10 +1969,10 @@ void* Scaleform_GFx_IMEManagerBase_GetCompositionString(IMEManagerBase* apArg1)
                 if (result2 == 4)
                 {
                     ++value3->RefCount;
-                    void* result3 = Scaleform_GFx_TextField_GetCompositionString(value3);
+                    void* compositionString = Scaleform_GFx_TextField_GetCompositionString(value3);
                     Scaleform_RefCountNTSImpl_Release(value3);
                     Scaleform_RefCountNTSImpl_Release(value3);
-                    return result3;
+                    return compositionString;
                 }
                 Scaleform_RefCountNTSImpl_Release(value3);
                 return 0;
@@ -2007,14 +2007,14 @@ int64_t Scaleform_HashNode_GetHash_Movie(int64_t self)
 {
   int64_t value1;
 
-  int64_t value2 = 0x1505;
-  int64_t value3 = 8;
+  int64_t result = 0x1505;
+  int64_t i = 8;
   do {
-    value1 = value3 - 1;
-    --value3;
-    value2 = value2 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + self);
-  } while (value3 != 0);
-  return value2;
+    value1 = i - 1;
+    --i;
+    result = result * 0x1003f + (uint64_t)*(uint8_t *)(value1 + self);
+  } while (i != 0);
+  return result;
 }
 
 // @f4 0x1422e33d0  Scaleform/kernel/sf_hash.h:1141

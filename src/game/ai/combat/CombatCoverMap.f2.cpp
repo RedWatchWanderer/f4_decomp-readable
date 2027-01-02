@@ -19,6 +19,7 @@
 #include "types/CombatCoverEdgeSegment.h"
 #include "types/CombatCoverSegment.h"
 #include "types/CombatCoverReservation.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141003ba0  game/ai/combat/CombatCoverMap.cpp:43
 struct TargetStruct
@@ -248,8 +249,7 @@ bool CombatCoverReservation::FindCoverReservations(const CombatCoverEdge& arCove
     {
         float fedgeLength = arCoverEdgeSegment.fOffsetArray[1] - arCoverEdgeSegment.fOffsetArray[0];
         float fCount = FloorFloat(fedgeLength / fReservationWidth);
-        if (fCount <= real_3f800000)
-            fCount = real_3f800000;
+        fCount = BSMAX(fCount, real_3f800000);
         float fStep = fedgeLength / fCount;
         float freservationRadius = fStep * 0.5f;
 
@@ -271,8 +271,7 @@ bool CombatCoverReservation::FindCoverReservations(const CombatCoverEdge& arCove
             int iIdx = (int)fScaled;
             iIdx += (int)(fScaled - (float)iIdx >= 0.5f);
             float fOffset = (float)iIdx * fStep;
-            if (fOffset >= fMaxStart)
-                fOffset = fMaxStart;
+            fOffset = BSMIN(fOffset, fMaxStart);
             fOffset = (fOffset + freservationRadius) + arCoverEdgeSegment.fOffsetArray[0];
 
             if (SegmentArray.empty())
@@ -376,17 +375,6 @@ class CombatFlagsT
 public:
     T0 Flags;
 };
-
-// src: PDB 1.10.155 (members at their offsets, the size, 0x8)
-class CombatCoverData
-{
-public:
-    COVER_TYPE eCoverType;                    // 00
-    unsigned char ucMinCoverHeight;           // 04
-    unsigned char ucMaxCoverHeight;           // 05
-    CombatFlagsT<short> Flags;                // 06
-};
-
 
 class CombatCoverLocation;
 
@@ -566,12 +554,10 @@ bool CombatCoverReservation::FindSegmentIntersection(const CombatCoverSegment& a
     afWidth *= 0.5f;
     float start = arSegment1.fStart;
     float lower = afWidth + arSegment2.fStart;
-    if (!(start > lower))
-        start = lower;
+    start = BSMAX(start, lower);
     float end = arSegment1.fEnd;
     float upper = arSegment2.fEnd - afWidth;
-    if (!(end < upper))
-        end = upper;
+    end = BSMIN(end, upper);
     if (!(start >= end))
     {
         CombatCoverSegment segment;

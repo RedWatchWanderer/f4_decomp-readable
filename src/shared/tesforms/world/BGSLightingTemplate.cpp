@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "TESObjectREFR.h"
 #include "BSScrapArray.h"
@@ -966,10 +966,6 @@ ConcreteFormFactory<BGSLightingTemplate, 112>::ConcreteFormFactory(const char* n
 
 // @f4 0x140379610  shared/tesforms/world/TESObjectCELL.h:288
 namespace ns_INTERIOR_DATA_ctor {
-struct BGSDirectionalAmbientLightingColors
-{
-	char data[0x20];
-};
 
 #pragma pack(push, 1)
 struct INTERIOR_DATA
@@ -1050,10 +1046,6 @@ ConcreteFormFactory<BGSLightingTemplate, 112>::~ConcreteFormFactory()
 // @f4 0x140379700
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSLightingTemplate_112_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1075,10 +1067,7 @@ ConcreteFormFactory<BGSLightingTemplate, 112>* ConcreteFormFactory_BGSLightingTe
 {
     object->ConcreteFormFactory<BGSLightingTemplate, 112>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1088,10 +1077,6 @@ ConcreteFormFactory<BGSLightingTemplate, 112>* ConcreteFormFactory_BGSLightingTe
 // @f4 0x140379770
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSLightingTemplate {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1113,10 +1098,7 @@ ConcreteFormFactory<BGSLightingTemplate, 112>* ConcreteObjectFormFactory_scalar_
 {
     object->ConcreteFormFactory<BGSLightingTemplate, 112>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1125,13 +1107,6 @@ ConcreteFormFactory<BGSLightingTemplate, 112>* ConcreteObjectFormFactory_scalar_
 
 // @f4 0x1403797e0
 namespace ns_BGSLightingTemplate_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void TESForm_dtor(void* object);
 
@@ -1148,9 +1123,7 @@ void* BGSLightingTemplate::BGSLightingTemplate_scalar_deleting_dtor(unsigned int
 {
 	this->BGSLightingTemplate::~BGSLightingTemplate();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1181,21 +1154,14 @@ struct Result1
 	Memberb8_Result1 kb8;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BGSLightingTemplate_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void TESForm_ctor(Result1*);
 void INTERIOR_DATA_ctor(void*);
 void BGSDirectionalAmbientLightingColors_ctor(void*);
 
 Result1* ConcreteFormFactory_BGSLightingTemplate_112_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0xd8, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0xd8));
 	if (r1)
 	{
 	TESForm_ctor(r1);

@@ -1465,15 +1465,7 @@ class ProgressEvent : public Object
 }
 }
 
-struct ThunkInfo
-{
-    void* Method;
-    const void* ArgType;
-    const char* Name;
-    const char* NamespaceName;
-    unsigned long long Flags;
-    const void* DefArgValue;
-};
+struct ThunkInfo;
 
 class Value
 {
@@ -1821,14 +1813,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 struct ThunkInfo;
 struct TypeInfo;
 
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    unsigned char unk000[0xa8];
-    bool HandleException;
-};
+class VM;
 
 class Value
 {
@@ -1918,14 +1903,7 @@ namespace Scaleform { namespace GFx { namespace AS3 {
 struct ThunkInfo;
 struct TypeInfo;
 
-class VM
-{
-public:
-    bool IsException() const { return HandleException; }
-
-    unsigned char unk000[0xa8];
-    bool HandleException;
-};
+class VM;
 
 class Value
 {
@@ -2555,15 +2533,7 @@ namespace Scaleform
                 } value;
             };
 
-            class Multiname
-            {
-            public:
-                Multiname(Instances::fl::Namespace& ns, const Value& name);
-
-                unsigned int Kind;
-                SPtr<Instances::fl::Namespace> Obj;
-                Value Name;
-            };
+            class Multiname;
 
             class Traits;
             class VMAbcFile;
@@ -3244,15 +3214,7 @@ namespace Scaleform
                 } value;
             };
 
-            class Multiname
-            {
-            public:
-                Multiname(Instances::fl::Namespace& ns, const Value& name);
-
-                unsigned int Kind;
-                SPtr<Instances::fl::Namespace> Obj;
-                Value Name;
-            };
+            class Multiname;
 
             class Traits;
             class VMAbcFile;
@@ -3738,12 +3700,7 @@ ErrorEvent::~ErrorEvent()
 // @f4 0x142219480
 namespace ns_Scaleform_GFx_AS3_ClassTraits_fl_events_GesturePhase_dtor {
 namespace Scaleform {
-class MemoryHeap {
-public:
-    virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
-    virtual void v6(); virtual void v7(); virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
-    virtual void Free(void* p);   // 60
-};
+class MemoryHeap;
 }
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
 
@@ -4238,9 +4195,7 @@ namespace Scaleform
                 {
                     class Object;
 
-                    class Namespace : public GASRefCountBase
-                    {
-                    };
+                    class Namespace;
                 }
             }
 
@@ -4327,15 +4282,7 @@ namespace Scaleform
                 } value;
             };
 
-            class Multiname
-            {
-            public:
-                Multiname(Instances::fl::Namespace& ns, const Value& name);
-
-                unsigned int Kind;
-                SPtr<Instances::fl::Namespace> Obj;
-                Value Name;
-            };
+            class Multiname;
 
             class Traits;
             class VMAbcFile;
@@ -5117,12 +5064,7 @@ namespace Scaleform
             uint8_t unknown018[0x10];
         };
 
-        // src: PDB 1.10.155 (members, ReleaseNode, Release)
-        struct ASStringNode
-        {
-            uint8_t unknown000[0x18];
-            unsigned long RefCount;
-        };
+        struct ASStringNode;
 
         // src: PDB 1.10.155 (member)
         struct ASStringNodeHolder
@@ -7511,10 +7453,6 @@ public:
     uint64_t unk78;
     VM* pVM;   // 80
 };
-class ArrayBase {
-public:
-    ASString ToString(const ASString& sep) const;
-};
 class Object {
 public:
     virtual ~Object();
@@ -7613,7 +7551,7 @@ virtual void* Alloc(UPInt size, const AllocInfo* info = 0) = 0;
 virtual void* Alloc(UPInt size, UPInt align, const AllocInfo* info = 0) = 0; }; }
 namespace Scaleform { class Memory { public:
 static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size) { return heap->Alloc(size); } };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr; template<int Stat>
 class NewOverrideBase { public:
 void* operator new(UPInt sz, Scaleform::MemoryHeap* heap) { void *p = Scaleform::Memory::AllocInHeap((heap),(sz)); return p; } void operator delete(void *p, Scaleform::MemoryHeap*) ;
@@ -7755,7 +7693,6 @@ class RefCountImplCore { protected: int RefCount; public:
 virtual ~RefCountImplCore(); };
 class RefCountNTSImplCore { };
 class RefCountImpl : public RefCountImplCore { };
-class RefCountVImpl : public RefCountImplCore { };
 class RefCountNTSImpl : public RefCountNTSImplCore { };
 class RefCountWeakSupportImpl : public RefCountNTSImpl { };
 template<class Base, int StatType>
@@ -8636,7 +8573,7 @@ public:
     virtual ~Event();
 
     // Returns a fresh event object of this event's runtime type.
-    virtual SPtr<Event> CreateCopy() const;
+    virtual SPtr<Event> Clone() const;
 };
 
 class AppLifecycleEvent : public Event
@@ -8650,7 +8587,7 @@ public:
 void Scaleform::GFx::AS3::Instances::fl_events::AppLifecycleEvent::clone(
     Scaleform::GFx::AS3::SPtr<Scaleform::GFx::AS3::Instances::fl_events::Event>& result) const
 {
-    result.SetPtr(this->CreateCopy().GetPtr());
+    result.SetPtr(this->Clone().GetPtr());
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_events_AppLifecycleEvent_clone_SPtr
 

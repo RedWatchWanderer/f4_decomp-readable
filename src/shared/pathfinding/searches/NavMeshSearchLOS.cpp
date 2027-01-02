@@ -31,6 +31,10 @@
 #include "types/BSFastNavmeshTriLocation.h"
 #include "types/BSFastNavmeshEdgeHandle.h"
 #include "AStarSearch.inl"
+#include "MemoryManager.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NewOverloads.h"
 
 // @f4 0x14078a8d0  shared/pathfinding/searches/NavMeshSearchLOS.cpp:46
 namespace ns_NavMeshSearchLOS_ctor {
@@ -131,12 +135,8 @@ NavMeshSearchLOS::NavMeshSearchLOS()
 // @f4 0x14078a940  shared/pathfinding/searches/NavMeshSearchLOS.cpp:51
 namespace ns_NavMeshSearchLOS_dtor {
 extern "C" void BSPathingLOSMap_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool a);
 extern "C" void AStarSearch_BSFastNavmeshTriLocation_BSFastNavmeshEdgeHandle_3_dtor(void* self);
 extern "C" void* NavMeshSearchLOS_vftable;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSPathingLOSMap {
     uint8_t unk00[0x70];
@@ -163,10 +163,7 @@ extern "C" void NavMeshSearchLOS_dtor(NavMeshSearchLOS* self)
     if (rdi != nullptr) {
         if (_InterlockedDecrement(&rdi->iRefCount) == 0) {
             BSPathingLOSMap_dtor(rdi);
-            if (MemoryManager_Instance_uiinitFence != 2U) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rdi, false);
+            operator delete(rdi);
         }
     }
     void* rcx = self->spCurrentRequest;
@@ -400,10 +397,6 @@ template bool AStarSearch<BSFastNavmeshTriLocation, BSFastNavmeshEdgeHandle, 3>:
 // @f4 0x14078bbc0  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_BSPathingLOSMap_BSTSmartPointerIntrusiveRefCount_dtor {
 extern "C" void BSPathingLOSMap_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSTSmartPointer_BSPathingLOSMap {
     void* pPtr;
@@ -420,10 +413,7 @@ extern "C" void BSTSmartPointer_BSPathingLOSMap_BSTSmartPointerIntrusiveRefCount
     if (obj != nullptr) {
         if (_InterlockedDecrement(&obj->iRefCount) == 0) {
             BSPathingLOSMap_dtor(obj);
-            if (MemoryManager_Instance_uiinitFence != 2U) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, obj, false);
+            operator delete(obj);
         }
     }
 }
@@ -432,10 +422,6 @@ extern "C" void BSTSmartPointer_BSPathingLOSMap_BSTSmartPointerIntrusiveRefCount
 // @f4 0x14078bc40  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_NavMeshSearchLOS {
 extern "C" void BSPathingLOSMap_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSTSmartPointer_BSPathingLOSMap {
     void* pPtr;
@@ -457,10 +443,7 @@ extern "C" BSTSmartPointer_BSPathingLOSMap* BSTSmartPointer_operator_assign_NavM
         if (ptmp != nullptr) {
             if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(ptmp)->refCount) == 0) {
                 BSPathingLOSMap_dtor(ptmp);
-                if (MemoryManager_Instance_uiinitFence != 2U) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptmp, false);
+                MemoryManager::Instance().Deallocate(ptmp, false);
             }
         }
     }
@@ -471,38 +454,13 @@ extern "C" BSTSmartPointer_BSPathingLOSMap* BSTSmartPointer_operator_assign_NavM
 // @f4 0x14078bcb0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_PathingRequestLOS {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct PathingRequestLOS {
+struct PathingRequestLOS : public BSIntrusiveRefCounted {
     virtual ~PathingRequestLOS();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_PathingRequestLOS {
-    PathingRequestLOS* pPtr;
-
-    BSTSmartPointer_PathingRequestLOS* BSTSmartPointer_operator_assign_PathingRequestLOS(const BSTSmartPointer_PathingRequestLOS& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_PathingRequestLOS* BSTSmartPointer_PathingRequestLOS::BSTSmartPointer_operator_assign_PathingRequestLOS(const BSTSmartPointer_PathingRequestLOS& aRhs)
-{
-    PathingRequestLOS* newObject = aRhs.pPtr;
-    PathingRequestLOS* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_PathingRequestLOS
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_PathingRequestLOS::PathingRequestLOS, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_PathingRequestLOS::PathingRequestLOS, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_PathingRequestLOS::PathingRequestLOS, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x14078bd40
 namespace ns_BSPathingLOSMap_scalar_deleting_dtor {
@@ -511,41 +469,25 @@ namespace ns_BSPathingLOSMap_scalar_deleting_dtor {
 struct BSPathingLOSMap; // src: PDB 1.10.155
 
 void __fastcall BSPathingLOSMap_dtor(BSPathingLOSMap* thisptr);
-void __fastcall MemoryManager_UpdateInitState(unsigned char* cbuffer, unsigned* uiInitFence);
-void __fastcall MemoryManager_Deallocate(unsigned char* cbuffer, void* ptr, int a3);
-
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 BSPathingLOSMap* __fastcall BSPathingLOSMap_scalar_deleting_dtor(BSPathingLOSMap* thisptr, int deallocate) {
   BSPathingLOSMap_dtor(thisptr);
   if (deallocate & 1) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisptr, 0);
+    operator delete(thisptr);
   }
   return thisptr;
 }
 }   // namespace ns_BSPathingLOSMap_scalar_deleting_dtor
 
 // @f4 0x14078bda0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void NavMeshSearchLOS_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* NavMeshSearchLOS_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     NavMeshSearchLOS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -583,18 +525,17 @@ unsigned int BSTArray_BSFastNavmeshEdgeHandle_BSTArrayHeapAllocator_Add(Object* 
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x18);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->u0 = apArg1->pNavMesh;
-	v2->u8 = apArg1->usTriangle;
-	v2->u10 = apArg1->iEdgeIndex;
+	ploc->u0 = apArg1->pNavMesh;
+	ploc->u8 = apArg1->usTriangle;
+	ploc->u10 = apArg1->iEdgeIndex;
 	}
 	}
-	return v1;
+	return iindex;
 }
 
 // @f4 0x14078bea0  bscore/BSTArray.inl:731
@@ -796,10 +737,6 @@ char BSPathingLOSMap::GetAt(unsigned int aNavMeshID, unsigned short ausTriangle)
 // @f4 0x14078c0c0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSPathingLOSMap_Release {
 extern "C" void BSPathingLOSMap_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSPathingLOSMap {
     uint8_t unk00[0x70];
@@ -813,10 +750,7 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_BSPathingLOSMap_Release(BSPathi
     }
     if (_InterlockedDecrement(&apPtr->iRefCount) == 0) {
         BSPathingLOSMap_dtor(apPtr);
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSPathingLOSMap_Release

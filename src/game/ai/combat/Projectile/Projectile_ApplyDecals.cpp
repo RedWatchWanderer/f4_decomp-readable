@@ -174,8 +174,8 @@ class hknpAllHitsCollector : public hknpCollisionQueryCollector {
     __forceinline hknpAllHitsCollector() { reset(); }
     ~hknpAllHitsCollector() { reset(); }
     void reset() {
-        m_hits.clear();
         m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
+        m_hits.clear();
     }
 };
 

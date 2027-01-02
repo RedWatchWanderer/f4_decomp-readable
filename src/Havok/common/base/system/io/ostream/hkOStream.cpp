@@ -166,7 +166,7 @@ struct hkOstream
 struct Object2
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58;
+    hkMemoryAllocator* m_heap;
 };
 
 struct hkMemoryAllocator
@@ -205,12 +205,11 @@ hkOstream* hkOstream_ctor_hkArray(hkOstream* apArg1, void* buf)
     (&apArg1->m0)[0] = hkOstream_vftable;
     apArg1->m_writer = 0;
     Object2* result = TlsGetValue(hkMemoryRouter_s_memoryRouter, buf);
-    void* result2 = result->m58->blockAlloc(0 + 0x28);
+    void* memory = result->m_heap->blockAlloc(0 + 0x28);
     void* value4 = 0;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        void* result3 = hkArrayStreamWriter_ctor(result2, buf, 0 + 1);
-        value4 = result3;
+        value4 = hkArrayStreamWriter_ctor(memory, buf, 0 + 1);
     }
     if (apArg1->m_writer != 0 && apArg1->m_writer != value4)
     {
@@ -1191,13 +1190,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -1220,13 +1212,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -1293,11 +1278,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkMemoryTrack_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x20);
   }
 }
 }   // namespace ns_hkMemoryTrack_operator_delete

@@ -226,6 +226,18 @@ GradientRamp::GradientRamp(const GradientRecord *records, unsigned recordCount,
 
 // @f4 0x142366f80  Scaleform/render/Render_Gradients.cpp:46
 namespace ns_Scaleform_Render_GradientData_dtor {
+namespace Scaleform
+{
+namespace Render
+{
+struct GradientData
+{
+    char pad0[0x18];
+    uint64_t pRecords; // +0x18
+};
+}
+}
+
 uint64_t Scaleform_RefCountImplCore_dtor(uint64_t);
 class MemoryHeap {
 public:
@@ -249,12 +261,10 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 uint64_t Scaleform_Render_GradientData_dtor(uint64_t self)
 {
-    const uint64_t value61 = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    const uint64_t oldRecords =reinterpret_cast<Scaleform::Render::GradientData*>(self)->pRecords;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_Render_GradientData_vftable);
-    if (value61 != 0) {
-        const uint64_t value281 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value281);
-        reinterpret_cast<MemoryHeap*>(value281)->Free(value61);
+    if (oldRecords != 0) {
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(oldRecords);
     }
     return Scaleform_RefCountImplCore_dtor(self);
 }
@@ -967,12 +977,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -986,9 +991,6 @@ protected:
     int    RefCount;
 public:
      virtual ~RefCountImplCore();
-};
-class RefCountNTSImplCore
-{
 };
 class RefCountImpl : public RefCountImplCore
 {
@@ -1531,12 +1533,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -1547,13 +1544,7 @@ protected:
 public:
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 template<class Base, int StatType>

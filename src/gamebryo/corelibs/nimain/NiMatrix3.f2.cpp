@@ -430,10 +430,10 @@ bool NiMatrix3::Tridiagonal(float* const afDiag, float* const afSubd)
         float fInvLength = 1.0f / afSubd[0];
         fM01 *= fInvLength;
         fM02 *= fInvLength;
-        float fQ = 2.0f * fM01 * fM12 + fM02 * (fM22 - fM11);
-        afDiag[1] = fM11 + fM02 * fQ;
-        afDiag[2] = fM22 - fM02 * fQ;
-        afSubd[1] = fM12 - fM01 * fQ;
+        float fTmp = 2.0f * fM01 * fM12 + fM02 * (fM22 - fM11);
+        afDiag[1] = fM11 + fM02 * fTmp;
+        afDiag[2] = fM22 - fM02 * fTmp;
+        afSubd[1] = fM12 - fM01 * fTmp;
 
         m_pEntry[0].Set(1.0f, 0.0f, 0.0f, 0.0f);
         m_pEntry[1].Set(0.0f, fM01, fM02, 0.0f);
@@ -459,34 +459,34 @@ bool NiMatrix3::Tridiagonal(float* const afDiag, float* const afSubd)
 // @f4 0x141b92ed0  gamebryo/corelibs/nimain/NiMatrix3.cpp:596
 bool NiMatrix3_QLAlgorithm(float basis[][4], float afDiag[3], float afSubd[2]) {
     for (int i = 0; i < 32; ++i) {
-        float c, s, previous, sum;
+        float fCos, fSin, previous, fSum;
         // A negligible subdiagonal leaves at most one two-dimensional block.
-        sum = fabsf(afDiag[0]) + fabsf(afDiag[1]);
-        if (fabsf(afSubd[0]) + sum == sum) {
+        fSum = fabsf(afDiag[0]) + fabsf(afDiag[1]);
+        if (fabsf(afSubd[0]) + fSum == fSum) {
             afSubd[0] = 0.0f;
-            sum = fabsf(afDiag[1]) + fabsf(afDiag[2]);
-            if (fabsf(afSubd[1]) + sum != sum) {
+            fSum = fabsf(afDiag[1]) + fabsf(afDiag[2]);
+            if (fabsf(afSubd[1]) + fSum != fSum) {
                 float delta = afDiag[1] - afDiag[2];
-                sum = afDiag[1] + afDiag[2];
+                fSum = afDiag[1] + afDiag[2];
                 float root = sqrtf(delta * delta + 4.0f * afSubd[1] * afSubd[1]);
-                float lower = 0.5f * (sum - root);
-                float upper = 0.5f * (sum + root);
+                float lower = 0.5f * (fSum - root);
+                float upper = 0.5f * (fSum + root);
 
                 if (delta >= 0.0f) {
-                    c = afSubd[1];
-                    s = afDiag[1] - lower;
+                    fCos = afSubd[1];
+                    fSin = afDiag[1] - lower;
                 } else {
-                    c = afDiag[2] - lower;
-                    s = afSubd[1];
+                    fCos = afDiag[2] - lower;
+                    fSin = afSubd[1];
                 }
-                float inverseLength = 1.0f / sqrtf(c * c + s * s);
-                c *= inverseLength;
-                s *= inverseLength;
+                float inverseLength = 1.0f / sqrtf(fCos * fCos + fSin * fSin);
+                fCos *= inverseLength;
+                fSin *= inverseLength;
 
                 for (int axis = 0; axis < 3; ++axis) {
                     previous = basis[2][axis];
-                    basis[2][axis] = s * basis[1][axis] + c * previous;
-                    basis[1][axis] = c * basis[1][axis] - s * previous;
+                    basis[2][axis] = fSin * basis[1][axis] + fCos * previous;
+                    basis[1][axis] = fCos * basis[1][axis] - fSin * previous;
                 }
 
                 afDiag[1] = lower;
@@ -495,32 +495,32 @@ bool NiMatrix3_QLAlgorithm(float basis[][4], float afDiag[3], float afSubd[2]) {
             afSubd[1] = 0.0f;
             return true;
         }
-        sum = fabsf(afDiag[1]) + fabsf(afDiag[2]);
-        if (fabsf(afSubd[1]) + sum == sum) {
+        fSum = fabsf(afDiag[1]) + fabsf(afDiag[2]);
+        if (fabsf(afSubd[1]) + fSum == fSum) {
             afSubd[1] = 0.0f;
-            sum = fabsf(afDiag[0]) + fabsf(afDiag[1]);
-            if (fabsf(afSubd[0]) + sum != sum) {
+            fSum = fabsf(afDiag[0]) + fabsf(afDiag[1]);
+            if (fabsf(afSubd[0]) + fSum != fSum) {
                 float delta = afDiag[0] - afDiag[1];
-                sum = afDiag[0] + afDiag[1];
+                fSum = afDiag[0] + afDiag[1];
                 float root = sqrtf(delta * delta + 4.0f * afSubd[0] * afSubd[0]);
-                float lower = 0.5f * (sum - root);
-                float upper = 0.5f * (sum + root);
+                float lower = 0.5f * (fSum - root);
+                float upper = 0.5f * (fSum + root);
 
                 if (delta >= 0.0f) {
-                    c = afSubd[0];
-                    s = afDiag[0] - lower;
+                    fCos = afSubd[0];
+                    fSin = afDiag[0] - lower;
                 } else {
-                    c = afDiag[1] - lower;
-                    s = afSubd[0];
+                    fCos = afDiag[1] - lower;
+                    fSin = afSubd[0];
                 }
-                float inverseLength = 1.0f / sqrtf(c * c + s * s);
-                c *= inverseLength;
-                s *= inverseLength;
+                float inverseLength = 1.0f / sqrtf(fCos * fCos + fSin * fSin);
+                fCos *= inverseLength;
+                fSin *= inverseLength;
 
                 for (int axis = 0; axis < 3; ++axis) {
                     previous = basis[1][axis];
-                    basis[1][axis] = s * basis[0][axis] + c * previous;
-                    basis[0][axis] = c * basis[0][axis] - s * previous;
+                    basis[1][axis] = fSin * basis[0][axis] + fCos * previous;
+                    basis[0][axis] = fCos * basis[0][axis] - fSin * previous;
                 }
 
                 afDiag[0] = lower;
@@ -540,51 +540,51 @@ bool NiMatrix3_QLAlgorithm(float basis[][4], float afDiag[3], float afSubd[2]) {
             fA += afSubd[0] / (ratio - rootLength);
 
         if (fabsf(fB) >= fabsf(fA)) {
-            c = fA / fB;
-            s = 1.0f / sqrtf(1.0f + c * c);
-            c *= s;
+            fCos = fA / fB;
+            fSin = 1.0f / sqrtf(1.0f + fCos * fCos);
+            fCos *= fSin;
         } else {
-            s = fB / fA;
-            c = 1.0f / sqrtf(1.0f + s * s);
-            s *= c;
+            fSin = fB / fA;
+            fCos = 1.0f / sqrtf(1.0f + fSin * fSin);
+            fSin *= fCos;
         }
 
         for (int axis = 0; axis < 3; ++axis) {
             previous = basis[2][axis];
-            basis[2][axis] = s * basis[1][axis] + c * previous;
-            basis[1][axis] = c * basis[1][axis] - s * previous;
+            basis[2][axis] = fSin * basis[1][axis] + fCos * previous;
+            basis[1][axis] = fCos * basis[1][axis] - fSin * previous;
         }
 
-        float fTmp0 = (afDiag[1] - afDiag[2]) * s + 2.0f * afSubd[1] * c;
-        float fTmp1 = c * afSubd[0];
-        fB = s * afSubd[0];
-        fA = c * fTmp0 - afSubd[1];
-        fTmp0 *= s;
+        float fTmp0 = (afDiag[1] - afDiag[2]) * fSin + 2.0f * afSubd[1] * fCos;
+        float fTmp1 = fCos * afSubd[0];
+        fB = fSin * afSubd[0];
+        fA = fCos * fTmp0 - afSubd[1];
+        fTmp0 *= fSin;
         if (fabsf(fB) >= fabsf(fA)) {
             ratio = fA / fB;
             rootLength = sqrtf(1.0f + ratio * ratio);
             afSubd[1] = fB * rootLength;
-            s = 1.0f / rootLength;
-            c = ratio * s;
+            fSin = 1.0f / rootLength;
+            fCos = ratio * fSin;
         } else {
             ratio = fB / fA;
             rootLength = sqrtf(1.0f + ratio * ratio);
             afSubd[1] = fA * rootLength;
-            c = 1.0f / rootLength;
-            s = ratio * c;
+            fCos = 1.0f / rootLength;
+            fSin = ratio * fCos;
         }
 
         for (int axis = 0; axis < 3; ++axis) {
             previous = basis[1][axis];
-            basis[1][axis] = s * basis[0][axis] + c * previous;
-            basis[0][axis] = c * basis[0][axis] - s * previous;
+            basis[1][axis] = fSin * basis[0][axis] + fCos * previous;
+            basis[0][axis] = fCos * basis[0][axis] - fSin * previous;
         }
 
         float fTmp2 = afDiag[1] - fTmp0;
         afDiag[2] += fTmp0;
-        fTmp0 = (afDiag[0] - fTmp2) * s + 2.0f * fTmp1 * c;
-        afSubd[0] = c * fTmp0 - fTmp1;
-        fTmp0 *= s;
+        fTmp0 = (afDiag[0] - fTmp2) * fSin + 2.0f * fTmp1 * fCos;
+        afSubd[0] = fCos * fTmp0 - fTmp1;
+        fTmp0 *= fSin;
         afDiag[1] = fTmp2 + fTmp0;
         afDiag[0] -= fTmp0;
     }

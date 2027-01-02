@@ -2,16 +2,12 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 
 // @f4 0x141c6c990  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:63
 namespace ns_NiPSysBoxEmitter_CreateClone {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-
 enum MEM_CONTEXT : int { kParticle = 0x3e };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
@@ -27,14 +23,6 @@ private:
 class NiObject : public NiRefObject
 {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 
@@ -76,27 +64,7 @@ NiObject* NiPSysBoxEmitter::CreateClone(NiCloningProcess& kCloning)
 
 // @f4 0x141c6cc60  gamebryo/corelibs/niparticle/NiPSysBoxEmitter.cpp:85
 namespace ns_NiPSysBoxEmitter_CreateObject {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -133,10 +101,6 @@ public:
 NiObject* NiPSysBoxEmitter::CreateObject()
 {
     MemoryContextScope context(0x3E);
-    void* memory = GetMemoryManager().Allocate(sizeof(NiPSysBoxEmitter), 0, false);
-    if (memory) {
-        return new (memory) NiPSysBoxEmitter;
-    }
-    return 0;
+    return new NiPSysBoxEmitter;
 }
 }   // namespace ns_NiPSysBoxEmitter_CreateObject

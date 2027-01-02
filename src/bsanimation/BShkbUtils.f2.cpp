@@ -12,6 +12,7 @@
 #include "shared/hkbEventProperty.h"
 #include "types/BSTObjectArenaScrapAlloc.h"
 #include "types/hkbEventPayload.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141704fc0  bsanimation/BShkbUtils.cpp:1112
 namespace ns_BShkbUtils_GetActiveSyncInfo {
@@ -285,17 +286,13 @@ float GetTimeUntilEvent(const hkbBehaviorGraph& arBehaviorGraph)
             float ftriggerTime = triggers[j].getTriggerTime(fduration);
             if (ftriggerTime < flocalTime)
             {
-                if (ffirstEventTime >= ftriggerTime)
-                    ffirstEventTime = ftriggerTime;
-                if (fprevEventTime <= ftriggerTime)
-                    fprevEventTime = ftriggerTime;
+                ffirstEventTime = BSMIN(ffirstEventTime, ftriggerTime);
+                fprevEventTime = BSMAX(fprevEventTime, ftriggerTime);
             }
             else
             {
-                if (flastEventTime <= ftriggerTime)
-                    flastEventTime = ftriggerTime;
-                if (fnextEventTime >= ftriggerTime)
-                    fnextEventTime = ftriggerTime;
+                flastEventTime = BSMAX(flastEventTime, ftriggerTime);
+                fnextEventTime = BSMIN(fnextEventTime, ftriggerTime);
             }
         }
         if (fspeed < 0.0f)
@@ -309,16 +306,14 @@ float GetTimeUntilEvent(const hkbBehaviorGraph& arBehaviorGraph)
         switch (pclip->m_mode)
         {
         case hkbClipGenerator::MODE_LOOPING: {
-            float direct = (fnextEventTime - flocalTime) / fspeed;
-            float wrapped = ((fduration - flocalTime) + ffirstEventTime) / fspeed;
-            delay = direct < wrapped ? direct : wrapped;
-            if (delay < best)
-                best = delay;
+            float ftimeToNext = (fnextEventTime - flocalTime) / fspeed;
+            float fwrappedTimeToFirst = ((fduration - flocalTime) + ffirstEventTime) / fspeed;
+            delay = ftimeToNext < fwrappedTimeToFirst ? ftimeToNext : fwrappedTimeToFirst;
+            best = BSMIN(delay, best);
             break;
         }
         default:
-            if (fduration < fnextEventTime)
-                fnextEventTime = fduration;
+            fnextEventTime = BSMIN(fduration, fnextEventTime);
             delay = (fnextEventTime - flocalTime) / fspeed;
             if (delay < best)
                 best = delay;

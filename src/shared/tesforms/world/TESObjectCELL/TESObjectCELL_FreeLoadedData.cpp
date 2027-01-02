@@ -13,19 +13,13 @@
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "shared/BSIntToType.h"
 #include "BSFixedString.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 class NiAVObject;
 class NiNode;
@@ -98,7 +92,7 @@ public:
             const unsigned int uiEntryAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
             spSmartPointerOut = static_cast<T*>(rentry.spPointer.getPtr());
-            if (!rentry.IsValid(uiEntryAge) || spSmartPointerOut->QHandleEntryIndex() != uiEntryIndex)
+            if (!rentry.IsValid(uiEntryAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiEntryIndex)
             {
                 aHandle = 0;
                 spSmartPointerOut = 0;
@@ -743,7 +737,7 @@ void TESObjectCELL::FreeLoadedData()
             if (discard)
             {
                 discard->RemoveAll(0, 0);
-                MemoryManager::Instance().Deallocate(discard, false);
+                operator delete(discard);
             }
             activatingRefs.m_pkNext = pNextItem;
         }

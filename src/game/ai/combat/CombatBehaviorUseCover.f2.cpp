@@ -85,6 +85,11 @@
 #include "types/CombatBehaviorThread.h"
 #include "types/CombatPath.h"
 #include "NiPointer.h"
+#include "shared/bscoremath.h"
+#include "types/BSFastNavmeshEdgeHandle.h"
+#include "types/BSNavmesh.h"
+#include "types/CombatAIFormulas.h"
+#include "types/CombatUtilities.h"
 
 // @f4 0x1411b9eb0  game/ai/combat/CombatBehaviorUseCover.cpp:263
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -741,36 +746,6 @@ public:
 extern const ActorHandle BSUntypedPointerHandle_21_5_hNull;
 
 class CombatController;
-class CombatInventoryItem;
-
-// src: PC_PDB_2019 CombatInventory  (game/ai/combat/combatinventory.h)
-class CombatInventory
-{
-public:
-    CombatController* pCombatController;         // +0x000
-    uint64_t InventoryArray[21];                 // +0x008
-    uint64_t PrimaryItemArray[3];                // +0x0b0
-    uint64_t SecondaryItemArray[3];              // +0x0c8
-    uint64_t pEquipSlotArray;                    // +0x0e0
-    uint64_t ItemDataMap[6];                     // +0x0e8
-    uint64_t DefaultEquipmentArray[3];           // +0x118
-    uint64_t DesiredEquipment[6];                // +0x130
-    uint64_t CurrentEquipment[6];                // +0x160
-    uint64_t EquippedItemArray[3];               // +0x190
-    AITimer UpdateTimer;                         // +0x1a8
-    float fMaxRange;                             // +0x1b0
-    float fOptimalMinRange;                      // +0x1b4
-    float fOptimalMaxRange;                      // +0x1b8
-    float fActorExtents;                         // +0x1bc
-    float fActorCollisionExtents;                // +0x1c0
-    float fEffectiveDistanceMin;                 // +0x1c4
-    float fEffectiveDistanceMax;                 // +0x1c8
-    float fMaximumOffensiveRange;                // +0x1cc
-    float fMaximumOptimalOffensiveRange;         // +0x1d0
-    float fMinimumRange;                         // +0x1d4
-    float fOptimalRangeMult;                     // +0x1d8
-    float fDetectionRange;                       // +0x1dc
-};
 
 class CombatBehaviorController;
 
@@ -937,23 +912,6 @@ public:
     }
 };
 
-class CombatUtilities
-{
-public:
-    // src: PC_PDB_2019 0x1410b6b10
-    static float CalculateDistanceSquared(const TESObjectREFR* apRef, const NiPoint3& arLocation);
-};
-
-class CombatAIFormulas
-{
-public:
-    // src: PC_PDB_2019 0x14123ba50 (maps a value from one range onto another, clamped)
-    static float Interpolate(float afValue, float afFromMin, float afFromMax, float afToMin,
-                             float afToMax);
-    // src: PC_PDB_2019 0x14123bb50 (moves a value towards another by a fraction)
-    static float Approach(float afFrom, float afTo, float afFraction);
-};
-
 // CombatAIFormulas::CalcCoverAdvanceChance: the attacker's own base chance to advance on cover.
 // The shared symbol map has no name for this address, so it keeps its placeholder.
 float CombatAIFormulas_CalcCoverAdvanceChance(Actor* apActor);
@@ -967,8 +925,6 @@ extern SettingT<GameSettingCollection> fCombatCoverAdvanceOptimalRangeChanceMax;
 extern SettingT<GameSettingCollection> fCombatCoverAdvanceInvalidAttackFailedBonus;
 extern SettingT<GameSettingCollection> fCombatCoverAdvanceThreatenedBonus;
 
-class CombatCoverLocation;
-class CombatSuppressiveFireBehavior;
 
 // src: PC_PDB_2019 CombatBehaviorContextCover  (game/ai/combat/combatbehaviorusecover.h)
 class CombatBehaviorContextCover
@@ -2901,17 +2857,6 @@ public:
     static bool Execute(Actor* apActor, ANIM aeAnim, ActionInput::Data aActionData);
 };
 
-// src: PC_PDB_2019 CombatAIFormulas  (game/ai/combat/combataiformulas.h)
-class CombatAIFormulas
-{
-public:
-    // src: PC_PDB_2019 0x14123ba30
-    static float Interpolate(float afValue, float afOutputRangeMin, float afOutputRangeMax);
-
-    // src: PC_PDB_2019 0x14123cdf0
-    static float CalcCoverAttackStopChance(Actor* apAttacker);
-};
-
 // src: PC_PDB_2019 BSRandom  (bscore/bsrandom.h)
 namespace BSRandom
 {
@@ -2919,8 +2864,6 @@ namespace BSRandom
     float Float0To1();                          // 0x141b12ec0
 }
 
-class CombatCoverLocation;
-class CombatSuppressiveFireBehavior;
 
 // src: PC_PDB_2019 CombatBehaviorContextCover  (game/ai/combat/combatbehaviorusecover.h)
 class CombatBehaviorContextCover
@@ -2951,7 +2894,6 @@ class CombatBehaviorContextAction
 {
 };
 
-class CombatPath;
 
 // How far into its wait the actor must be before it reconsiders attacking, the chance band for one
 // more blind fire, and the time band the attack is pushed out by.
@@ -3487,19 +3429,9 @@ public:
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
 
-class CombatBehaviorTreeNode {
-public:
-    virtual void Exit(CombatBehaviorThread*) const = 0;
-    const char* Name;
-    CombatBehaviorTreeNode* pParent;
-    CombatBehaviorTreeNode** pChildArray;
-    unsigned uiChildCount;
-};
-
 class CombatBehaviorAttackFromCover;
 extern void CombatBehaviorContextCover_SetAttackFromCoverResult(CombatBehaviorContextCover*, bool);
 extern void CombatBehaviorAttackFromCover_dtor(CombatBehaviorAttackFromCover*);
-class CombatPath;
 class CombatBehaviorAttackFromCover {
 public:
     unsigned eventSinks;
@@ -3535,6 +3467,7 @@ void CombatBehaviorTreeNodeObjectBase<CombatBehaviorBlindFireFromCover>::Exit(Co
 
 // @f4 0x1411d22b0  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyTunnel {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -3870,6 +3803,7 @@ bool CombatNavmeshSearchT<
 
 // @f4 0x1411d28a0  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindFlankCover_CombatPathingSearchPolicyStandard {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;

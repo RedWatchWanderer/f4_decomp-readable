@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <windows.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <new>
 #include "BSPathingLocation.h"
@@ -179,8 +180,6 @@ class PathManagerImpl : public BSThread
 {
 public:
     PathManagerImpl();
-
-    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 
     // Forgets the request being served and the request counters.
     void ClearRequests()
@@ -681,7 +680,6 @@ public:
     unsigned char pathData[0xb0 - sizeof(long)];
     BSPathingSolution();
     ~BSPathingSolution();
-    static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 
@@ -899,13 +897,7 @@ enum RAYCAST_REQUEST_TYPE
     RAYCAST_REQUEST_TYPE_0 = 0
 };
 
-struct BSRayCastPathRequest
-{
-    RAYCAST_REQUEST_TYPE eType;
-    uint8_t unknown004[4];
-    BSTSmartPointer<BSPathingRequest, BSTSmartPointerIntrusiveRefCount> spInitialPathRequest;
-    uint8_t unknown018[0x70];
-};
+struct BSRayCastPathRequest;
 
 struct BSRayCastPath
 {
@@ -1166,15 +1158,8 @@ struct BSRayCastPath {
   BSTArray<BSPathingNode> Nodes;
 };
 extern bool BSTArray_CopyTo_BSPathManager(void *, void *);
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 template <class T> inline T *allocatePathObject() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  void *p = MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),
-                          sizeof(T), 0, false);
+  void *p = operator new(sizeof(T));
   return p ? new (p) T : 0;
 }
 class PathingTaskData {
@@ -1303,15 +1288,8 @@ struct BSRayCastPath {
 };
 extern bool BSTArray_CopyTo_BSNavmeshEdgeLocation(const void *, void *);
 extern bool BSTArray_CopyTo_BSPathManager(void *, void *);
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 template <class T> inline T *allocatePathObject() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  void *p = MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),
-                          sizeof(T), 0, false);
+  void *p = operator new(sizeof(T));
   return p ? new (p) T : 0;
 }
 class PathingTaskData {
@@ -1470,9 +1448,6 @@ public:
       bFirstOfJobBatch;
   PathingTaskData(const RequestPtr &, const QueuePtr &);
   ~PathingTaskData();
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 typedef BSTSmartPointer<PathingTaskData> TaskPtr;
@@ -1846,6 +1821,10 @@ struct Unk1000 {
 // virtual functions of its base are used here
 class NodeMessageQueue : public BSTMessageQueue<NiPointer<NiAVObject> > {
 public:
+    virtual bool Push(const NiPointer<NiAVObject>&);
+    virtual bool TryPush(const NiPointer<NiAVObject>&);
+    virtual bool Pop(NiPointer<NiAVObject>&);
+    virtual bool TryPop(NiPointer<NiAVObject>&);
     void* unk0008;
     void* unk0010;
     void* unk0018;
@@ -1883,10 +1862,7 @@ public:
 namespace BSJobs {
 class JobListLocal;
 
-class JobList {
-public:
-    JobListLocal* pJob;
-};
+class JobList;
 }
 
 // Q14: stand-ins for the three lambdas this function passes to BSTHashMap::ForEach, and for the scatter table whose
@@ -2026,24 +2002,6 @@ void PathManagerImpl::Update(BSJobs::JobList* apPhysicsPathingJobList)
 namespace ns_PathManagerImpl_GetRayCastPath {
 
 
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* allocation, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
-
 class BSPathingNode;
 template <class T> class BSScrapArray;
 
@@ -2057,7 +2015,7 @@ public:
 
     static void operator delete(void* allocation)
     {
-        MemoryManager::GetSingleton().Deallocate(allocation, false);
+        MemoryManager::Instance().Deallocate(allocation, false);
     }
 
     long refCount;
@@ -2185,24 +2143,6 @@ RAYCASTPATH_RESULT PathManagerImpl::GetRayCastPath(const BSTSmartPointer<BSPathi
 namespace ns_PathManagerImpl_GetRayCastPathToNavmesh {
 
 
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* allocation, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
-
 struct BSNavmeshEdgeLocation;
 class BSPathingNode;
 template <class T> class BSScrapArray;
@@ -2217,7 +2157,7 @@ public:
 
     static void operator delete(void* allocation)
     {
-        MemoryManager::GetSingleton().Deallocate(allocation, false);
+        MemoryManager::Instance().Deallocate(allocation, false);
     }
 
     long refCount;
@@ -2347,32 +2287,13 @@ RAYCASTPATH_RESULT PathManagerImpl::GetRayCastPathToNavmesh(const BSTSmartPointe
 namespace ns_PathManagerImpl_QueueHavokPathRequest {
 
 
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* allocation, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
-
-
 class PathingTaskData {
 public:
     ~PathingTaskData();
 
     static void operator delete(void* allocation)
     {
-        MemoryManager::GetSingleton().Deallocate(allocation, false);
+        MemoryManager::Instance().Deallocate(allocation, false);
     }
 
     long refCount;
@@ -3071,32 +2992,13 @@ void PathManagerImpl::SetRequestPathBuilder(const BSTSmartPointer<BSPathingReque
 namespace ns_PathManagerImpl_GetRequestPathBuilder {
 
 
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* allocation, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
-
-
 class PathingTaskData {
 public:
     ~PathingTaskData();
 
     static void operator delete(void* allocation)
     {
-        MemoryManager::GetSingleton().Deallocate(allocation, false);
+        MemoryManager::Instance().Deallocate(allocation, false);
     }
 
     long refCount;
@@ -3537,29 +3439,6 @@ struct BSTObjectArenaScrapAlloc : public BSTObjectArenaScrapAllocBase {
     void Deallocate(void* block) const;
 };
 
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // A reference count kept inside the object.  src: PC_PDB_2019 (class name)
 class BSIntrusiveRefCounted {
 public:
@@ -3596,7 +3475,7 @@ class PathingTaskData : public BSIntrusiveRefCounted {
 public:
     // PathingTaskData::~PathingTaskData  // src: PC_PDB_2019 0x1424a53b0
     ~PathingTaskData();
-    void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 };
 
 // An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
@@ -3701,26 +3580,6 @@ BSTObjectArena<BSTSmartPointer<PathingTaskData, BSTSmartPointerIntrusiveRefCount
 namespace ns_ClearDataMapFunctor_operator_call {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
-
 struct BSTSmartPointerIntrusiveRefCount
 {
     template<class T>
@@ -3755,7 +3614,7 @@ class BSPathingSolution : public BSIntrusiveRefCounted
 public:
     ~BSPathingSolution();
 
-    static void operator delete(void* memory) { MemoryManager::GetSingleton().Deallocate(memory, false); }
+    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 };
 
 class BSPathingRequest : public BSIntrusiveRefCounted
@@ -3864,9 +3723,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall
 WaitForSingleObject(HANDLE, unsigned long);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(HANDLE);
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
 class PathingTaskData;
 extern void PathingTaskData_dtor(PathingTaskData *);
 extern void PathingTaskData_Process(PathingTaskData *);
@@ -3880,9 +3736,7 @@ public:
   void release() {
     if (!_InterlockedDecrement(&uiRefCount)) {
       PathingTaskData_dtor(this);
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-      MemoryManager_Instance_cbuffer.Deallocate(this, false);
+      MemoryManager::Instance().Deallocate(this, false);
     }
   }
 };

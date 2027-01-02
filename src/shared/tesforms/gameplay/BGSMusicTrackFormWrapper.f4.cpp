@@ -1,7 +1,7 @@
 // Functions of shared/tesforms/gameplay/BGSMusicTrackFormWrapper in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/FormFactoryBase.h"
 #include "ENUM_FORM_ID.h"
 
@@ -83,26 +83,12 @@ template void ConcreteFormFactory<BGSMusicTrackFormWrapper, 120>::ConcreteObject
 
 // @f4 0x1404baf30  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSMusicTrackFormWrapper_120_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState (protected static in the game)
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class TESFileArray;
 class TESForm
 {
 public:
     TESForm();
     virtual ~TESForm();
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
 
     TESFileArray* SourceFiles;
     unsigned int iFormFlags;

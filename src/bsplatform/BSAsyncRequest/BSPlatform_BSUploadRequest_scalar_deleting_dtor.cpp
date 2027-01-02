@@ -1,22 +1,9 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <memory>
 #include <functional>
 #include "shared/BSStorage.h"
 
-extern char MemoryManager_Instance_cbuffer[];                                  // MemoryManager::cbuffer (PC_PDB_2019 data name)
-extern unsigned int MemoryManager_Instance_uiinitFence;                            // MemoryManager::uiinitFence
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apInitFence); // MemoryManager::UpdateInitState
-
-inline MemoryManager& QMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
-inline void __cdecl operator delete(void* apMemory) throw() { QMemoryManager().Deallocate(apMemory, false); }
-inline void __cdecl operator delete[](void* apMemory) throw() { QMemoryManager().Deallocate(apMemory, false); }
 
 
 namespace BSPlatform

@@ -10,20 +10,13 @@
 // @f4 0x141cc0340  bsmain/BSBlastNode.cpp:33
 namespace ns_BSBlastNode_CreateClone {
 class BSBlastNode;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, uint8_t flag);
 extern "C" void BSRangeNode_ctor(void* self);
 extern "C" void BSRangeNode_CopyMembers(void* self, void* node, void* arg);
 extern "C" void* BSBlastNode_vftable;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 extern "C" void* BSBlastNode_CreateClone(BSBlastNode* self, void* arCloneData)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* node = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x150, 0x10, 1);
+    void* node = MemoryManager::Instance().Allocate(0x150, 0x10, true);
     if (node != nullptr) {
         BSRangeNode_ctor(node);
         *reinterpret_cast<void**>(node) = &BSBlastNode_vftable;
@@ -81,11 +74,11 @@ void BSBlastNode_SaveBinary(void)
 }
 
 // @f4 0x141cc0430  bsmain/BSBlastNode.cpp:120
-void BSRangeNode_IsEqual();
+bool BSRangeNode_IsEqual();
 
-void BSBlastNode_IsEqual(void)
+bool BSBlastNode_IsEqual(void)
 {
-    BSRangeNode_IsEqual();
+    return BSRangeNode_IsEqual();
 }
 
 // @f4 0x141cc0440  bsmain/BSBlastNode.cpp:131
@@ -97,19 +90,12 @@ struct NiObject
 	void** pVtable;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSBlastNode_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void BSRangeNode_ctor(NiObject*);
 
 NiObject* BSBlastNode_CreateObject()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	NiObject* r1 = static_cast<NiObject*>(MemoryManager_Instance_cbuffer.Allocate(0x150, 0x10, true));
+	NiObject* r1 = static_cast<NiObject*>(MemoryManager::Instance().Allocate(0x150, 0x10, true));
 	if (r1)
 	{
 	BSRangeNode_ctor(r1);
@@ -131,19 +117,19 @@ void CreateNS_BSBlastNode_Create(void)
 
 // @f4 0x141cc04c0  bsmain/BSBlastNode.h:43
 namespace ns_BSBlastNode_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of BSBlastNode.  src: RTTI
 extern const void* const BSBlastNode_vftable[];
 
-struct CombatInventoryItem {
+struct BSBlastNode {
     const void* const* vftable;
 
-    CombatInventoryItem* BSBlastNode_ctor();
+    BSBlastNode* BSBlastNode_ctor();
 };
 // Base class constructor.
-void BSRangeNode_ctor(CombatInventoryItem* item);
+void BSRangeNode_ctor(BSBlastNode* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::BSBlastNode_ctor()
+// src: RTTI - BSBlastNode constructor.
+BSBlastNode* BSBlastNode::BSBlastNode_ctor()
 {
     BSRangeNode_ctor(this);
     vftable = BSBlastNode_vftable;
@@ -153,10 +139,6 @@ CombatInventoryItem* CombatInventoryItem::BSBlastNode_ctor()
 
 // @f4 0x141cc0500
 namespace ns_BSBlastNode_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSNiNode_dtor(void*, int);
 
 void* BSBlastNode_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -164,11 +146,7 @@ void* BSBlastNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSNiNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

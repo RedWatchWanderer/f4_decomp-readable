@@ -3,6 +3,7 @@
 #include <string.h>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
+#include "NewOverloads.h"
 
 // @f4 0x14031c270  shared/formcomponents/TESForm.h:231
 namespace ns_ConcreteObjectFormFactory_TESLevCharacter_46_14_0_ctor {
@@ -82,24 +83,6 @@ template void ConcreteFormFactory<TESLevCharacter, 46>::ConcreteObjectFormFactor
 
 // @f4 0x14031c4a0  shared/formcomponents/TESLeveledList.h:333
 // src: the import's mangled name
-class MemoryManager
-{
-public:
-    void* Allocate(uint64_t size, uint32_t alignment, bool aligned);
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 // One slot of the table (24 bytes; the array keeps its count in front, so the slot has a destructor).
 struct TESLeveledList_AllocateNewLeveledListArray_Slot
@@ -107,7 +90,6 @@ struct TESLeveledList_AllocateNewLeveledListArray_Slot
     TESLeveledList_AllocateNewLeveledListArray_Slot() : pForm(NULL), pItemExtra(NULL), unk10(0x10001), cChanceNone(0) {}
     ~TESLeveledList_AllocateNewLeveledListArray_Slot() {}
 
-    static void* operator new[](size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
     static void  operator delete[](void*) {}
 
     void*    pForm;

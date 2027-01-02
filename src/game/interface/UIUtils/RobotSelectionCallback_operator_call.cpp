@@ -5,6 +5,7 @@
 #include "Actor.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSPointerHandle.h"
 #include <math.h>
 #include <new>
@@ -29,13 +30,25 @@ template <class T> class NiPointer {
 public:
     NiPointer() : m_pObject(0) {}
     ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
+    NiPointer& operator=(T* apObject)
+    {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
+            m_pObject = apObject;
+            if (pOld)
+                pOld->DecRefCount();
+        }
+        return *this;
+    }
     T* m_pObject;
 };
 
 struct HandleEntry {
     uint32_t iHandleEntryBits;
     uint32_t pad04;
-    TESObjectREFR* pObject;
+    BSHandleRefObject* pObject;
 };
 extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[];
 template <class T, class Manager>
@@ -51,27 +64,18 @@ bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
     if (iBits != 0) {
         uint32_t iIndex = iBits & 0x1fffff;
         HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-        T* pObj = rEntry.pObject;
-        if (pObj != 0)
-            pObj->IncRefCount();
-        T* pOld = arSmartPointer.m_pObject;
-        arSmartPointer.m_pObject = pObj;
-        if (pOld != 0)
-            pOld->DecRefCount();
-        if (!(rEntry.iHandleEntryBits & 0x4000000) ||
-            (rEntry.iHandleEntryBits & 0x3e00000) != (iBits & 0x3e00000) ||
-            (arSmartPointer.m_pObject && (arSmartPointer.m_pObject->iFormID >> 11) != iIndex)) {
+        uint32_t iAge = iBits & 0x3e00000;
+        arSmartPointer = static_cast<T*>(rEntry.pObject);
+
+        // the entry must still be in use, of the handle's age, and the object must still name this entry
+        uint32_t iState = rEntry.iHandleEntryBits;
+        if (!(iState & 0x4000000) || (iState & 0x3e00000) != iAge ||
+            (arSmartPointer.m_pObject->m_uiRefCount >> 11) != iIndex) {
             arHandle.iBits = 0;
-            T* pClear = arSmartPointer.m_pObject;
-            arSmartPointer.m_pObject = 0;
-            if (pClear != 0)
-                pClear->DecRefCount();
+            arSmartPointer = 0;
         }
     } else {
-        T* pOld = arSmartPointer.m_pObject;
-        arSmartPointer.m_pObject = 0;
-        if (pOld != 0)
-            pOld->DecRefCount();
+        arSmartPointer = 0;
     }
     return arSmartPointer.m_pObject != 0;
 }
@@ -460,8 +464,7 @@ void RobotSelectionCallback::operator()(char acButtonPressed)
             NiMatrix3 rotMat = { { { 1.0f, 0.0f, 0.0f, 0.0f }, { 0.0f, 1.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 1.0f, 0.0f } } };
             NiMatrix3_FromEulerAnglesXYZ(&rotMat, 0.0f, 0.0f, robotHeading);
             TESObjectREFR_SetOrientation(hrobotRef, rotMat);
-            void* mem = MemoryManager::Instance().Allocate(0x28, 0, false);
-            WorkbenchMenuBase::InitParams* params = mem ? new (mem) WorkbenchMenuBase::InitParams() : 0;
+            WorkbenchMenuBase::InitParams* params = new WorkbenchMenuBase::InitParams();
             params->hWorkbench = hWorkbench.iBits;
             TESObjectREFR* old = (&params->pRef)[0];
             if (old != hrobotRef) {

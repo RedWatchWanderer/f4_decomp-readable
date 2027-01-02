@@ -8,7 +8,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
@@ -156,27 +156,28 @@ uint64_t *
 TrespassPackage_ctor_Actor(uint64_t *self,uint64_t apCriminal,uint64_t apOwner,uint32_t aiwarninglevel)
 
 {
+  fields::TrespassPackage* pThis = reinterpret_cast<fields::TrespassPackage*>(self);
   uint8_t newtarget [24];
   uint8_t loc [40];
 
   TESPackage_ctor();
   self[0x19] = 0;
   *self = (uint64_t)TrespassPackage_vftable;
-  self[0x1a] = apOwner;
+  reinterpret_cast<uint64_t&>(pThis->pOwner) = apOwner;
   TESPackage_SetPackType((uint64_t)(self),(uint64_t)(0x17));
-  *(uint32_t *)(self + 4) |= 6;
+  pThis->PackData_iPackFlags |= 6;
   PackageLocation_ctor((uint64_t)(loc));
   PackageLocation_SetLocReference((uint64_t)(loc),apCriminal);
   TESPackage_SetPackageLocation((uint64_t)(self),(uint64_t)(loc));
   PackageTarget_ctor((uint64_t)(newtarget));
   TESPackage_SetPackageTarget((uint64_t)(self),(uint64_t)(newtarget));
   *(uint32_t *)(self + 0x18) = 0x12;
-  PackageTarget_SetTargType(self[8],(uint64_t)(0));
-  PackageTarget_SetTargReference(self[8],apCriminal);
-  PackageTarget_SetTargValue(self[8],(uint32_t)(400));
-  *(uint32_t *)(self + 0x1b) = 0xffffffff;
+  PackageTarget_SetTargType(reinterpret_cast<uint64_t&>(pThis->pPackTarg),(uint64_t)(0));
+  PackageTarget_SetTargReference(reinterpret_cast<uint64_t&>(pThis->pPackTarg),apCriminal);
+  PackageTarget_SetTargValue(reinterpret_cast<uint64_t&>(pThis->pPackTarg),(uint32_t)(400));
+  pThis->iCrimeNumber = 0xffffffff;
   *(uint32_t *)&((fields::TrespassPackage *)self)->iwarninglevel = aiwarninglevel;
-  *(uint32_t *)(self + 0x1c) = 0;
+  pThis->iNumberActors = 0;
   PackageTarget_dtor((uint64_t)(newtarget));
   PackageLocation_dtor((uint64_t)(loc));
   return self;
@@ -185,6 +186,12 @@ TrespassPackage_ctor_Actor(uint64_t *self,uint64_t apCriminal,uint64_t apOwner,u
 
 // @f4 0x140f5bdf0  game/ai/custompackages/TrespassPackage.cpp:82
 namespace ns_TrespassPackage_dtor {
+struct PlayerCharacter
+{
+    char pad0[0x100];
+    void* spExtraList; // +0x100
+};
+
 extern "C" void* TrespassPackage_vftable;
 extern "C" void* pPlayer;
 extern "C" void ExtraDataList_ClearTrespassPackage(void* self, void* obj);
@@ -195,7 +202,7 @@ extern "C" void TrespassPackage_dtor(void* self)
     *reinterpret_cast<void**>(self) = &TrespassPackage_vftable;
     void* global = pPlayer;
     if (global != nullptr) {
-        ExtraDataList_ClearTrespassPackage(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(global) + 0x100), self);
+        ExtraDataList_ClearTrespassPackage(reinterpret_cast<PlayerCharacter*>(global)->spExtraList, self);
     }
     TESPackage_dtor(self);
 }
@@ -689,33 +696,25 @@ struct TrespassPackage
 struct Object2
 {
     uint8_t pad0[0x100];
-    void* m100; // +0x100
+    void* spExtraList; // +0x100
 };
 
 extern Object2* pPlayer;
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TrespassPackage_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* ExtraDataList_ClearTrespassPackage(void*, void*);
 void* TESPackage_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* TrespassPackage_scalar_deleting_dtor(TrespassPackage* apArg1, int apArg2)
 {
     apArg1->m0 = TrespassPackage_vftable;
     if (pPlayer != 0)
     {
-        ExtraDataList_ClearTrespassPackage(pPlayer->m100, apArg1);
+        ExtraDataList_ClearTrespassPackage(pPlayer->spExtraList, apArg1);
     }
     TESPackage_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

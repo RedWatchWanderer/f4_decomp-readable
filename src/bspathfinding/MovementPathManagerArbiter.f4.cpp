@@ -5,6 +5,7 @@
 #include "BSReadWriteLock.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include "BSTArray.h"
 #include <intrin.h>
@@ -159,30 +160,9 @@ bool MovementPathManagerArbiter::SetGoal(const RequestPtr& aspRequest) {
 
 // @f4 0x1424ff830  bspathfinding/MovementPathManagerArbiter.cpp:556
 namespace ns_MovementPathManagerArbiter_ClearGoal {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-
-public:
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-    static inline MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-};
-
 static inline void* AllocateMemory(size_t size)
 {
-    return MemoryManager::GetSingleton()->Allocate(size, 0, false);
+    return operator new(size);
 }
 
 
@@ -575,9 +555,7 @@ void MovementPathManagerArbiter::MovementPathManagerArbiter_ForceRepath()
         spPath = nullptr;
         if (!_InterlockedDecrement(&held->uiRefCount)) {
             BSPathingSolution_dtor(held);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(held, false);
+            MemoryManager::Instance().Deallocate(held, false);
         }
     }
 }
@@ -585,24 +563,6 @@ void MovementPathManagerArbiter::MovementPathManagerArbiter_ForceRepath()
 
 // @f4 0x1424ffb50  bspathfinding/MovementPathManagerArbiter.cpp:658
 namespace ns_MovementPathManagerArbiter_SetPath {
-extern char MemoryManager_Instance_cbuffer;        // MemoryManager cbuffer (the singleton's storage)
-extern uint32_t MemoryManager_Instance_uiinitFence;    // MemoryManager uiInitFence (2 = ready)
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)&MemoryManager_Instance_cbuffer;
-    }
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* initFence);
-};
-
-
 class BSAutoWriteLock
 {
 public:
@@ -650,7 +610,6 @@ class BSActorPathingMessageQueue
 public:
     BSActorPathingMessageQueue() : uiRefCount(0) {}
     void* BSActorPathingMessageQueue_scalar_deleting_dtor(unsigned int auiFlags);     // scalar deleting destructor
-    void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
 
     volatile long uiRefCount;                       // 0x00
     MessageArray MessagesA;                // 0x08 (BSTSmallArray of an unknown element type)
@@ -817,12 +776,7 @@ public:
     virtual IMovementQueryPathFollowing* GetInterface(const MovementInterfaceID& arID);
 };
 
-struct MovementPathManagerUpdateData {
-    enum UPDATE_TYPE { UPDATE_NORMAL = 0 };
-
-    float fTimeDelta;
-    UPDATE_TYPE eUpdateType;
-};
+struct MovementPathManagerUpdateData;
 
 class BSPathingRequest;
 class BSPathingSolution;
@@ -880,24 +834,7 @@ void MovementPathManagerArbiter::Update(const MovementPathManagerUpdateData& arU
 
 // @f4 0x142500700  bspathfinding/MovementPathManagerArbiter.cpp:426
 namespace ns_MovementPathManagerArbiter_SetCurrentPath {
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
-public:
-    static __forceinline MemoryManager* GetSingleton();
-    void* Allocate(unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-    void Deallocate(void* apMem, bool abAlignmentRequired);
-};
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern char IMovementMessageInterface_TypeString[];
-
-__forceinline MemoryManager* MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return (MemoryManager*)MemoryManager_Instance_cbuffer;
-}
 
 struct BSTSmartPointerIntrusiveRefCount {
     template<class T> static void Acquire(T* p) { _InterlockedIncrement(&p->uiRefCount); }
@@ -927,7 +864,6 @@ public:
 class BSPathingSolution {
 public:
     ~BSPathingSolution();
-    static void operator delete(void* p) { MemoryManager::GetSingleton()->Deallocate(p, false); }
     long uiRefCount;
 };
 
@@ -950,8 +886,6 @@ public:
     MovementMessageNewPath(const BSTSmartPointer<BSPathingRequest>& aspRequest, const BSTSmartPointer<BSPathingSolution>& aspPath)
         : MovementMessagePathEvent(aspRequest), spPath(aspPath) {}
     virtual ~MovementMessageNewPath() {}
-    static void* operator new(size_t aSize) { return MemoryManager::GetSingleton()->Allocate(aSize, 0, false); }
-    static void operator delete(void* p) { MemoryManager::GetSingleton()->Deallocate(p, false); }
     BSTSmartPointer<BSPathingSolution> spPath;
 };
 
@@ -1043,23 +977,6 @@ void MovementPathManagerArbiter::SetCurrentPath(const BSTSmartPointer<BSPathingS
 
 // @f4 0x142500bb0  bspathfinding/MovementPathManagerArbiter.cpp:1069
 namespace ns_MovementPathManagerArbiter_CompletePath {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* memory, unsigned int* state);
-
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-};
-
 struct BSTSmartPointerIntrusiveRefCount {
     template <class T> static void Acquire(T* object) { object->IncRef(); }
     template <class T> static void Release(T* object)
@@ -1135,7 +1052,6 @@ class MovementMessagePathComplete : public MovementMessagePathEvent {
 public:
     MovementMessagePathComplete(const BSTSmartPointer<BSPathingRequest>& request,
                                 const BSTSmartPointer<BSPathingSolution>& solution);
-    void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
 
 private:
     BSTSmartPointer<BSPathingSolution> solution;
@@ -1232,9 +1148,6 @@ extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
 
 class BSActorPathingMessageQueue {
 public:
-  static void *operator new(size_t size) {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   void IncRef() { _InterlockedIncrement(&uiRefCount); }
   void DecRef() {
     if (_InterlockedDecrement(&uiRefCount) == 0)
@@ -1268,7 +1181,7 @@ public:
   void DecRef() {
     if (_InterlockedDecrement(&uiRefCount) == 0) {
       BSPathingSolution_dtor(this);
-      MemoryManager::Instance().Deallocate(this, false);
+      operator delete(this);
     }
   }
 };
@@ -1290,7 +1203,6 @@ public:
     if (!_InterlockedDecrement(&uiRefCount))
       delete this;
   }
-  static void *operator new(size_t n) { return MemoryManager::Instance().Allocate(n, 0, false); }
 };
 class MovementMessagePathFailed : public MovementMessage {
 public:

@@ -59,11 +59,11 @@ void* LoadProcess::AllocTag()
     if ((unsigned __int64)pLoadData->TagMemAllocator_BytesLeft >= 0x10)
     {
         LoadTaskData* value = pLoadData;
-        void* value2 = pLoadData->TagMemAllocator_BytesLeft;
-        void* value3 = pLoadData->TagMemAllocator_pCurrent;
+        void* bytesLeft = pLoadData->TagMemAllocator_BytesLeft;
+        void* oldCurrent = pLoadData->TagMemAllocator_pCurrent;
         pLoadData->TagMemAllocator_pCurrent = (Object3*)&pLoadData->TagMemAllocator_pCurrent->m10;
-        value->TagMemAllocator_BytesLeft = ((uint8_t*)value2 - 0x10);
-        value6 = (Scaleform_GFx_AS3_DoAbc*)value3;
+        value->TagMemAllocator_BytesLeft = ((uint8_t*)bytesLeft - 0x10);
+        value6 = (Scaleform_GFx_AS3_DoAbc*)oldCurrent;
     }
     else
     {
@@ -201,7 +201,7 @@ struct MemoryHeap
     virtual void GetMemoryStats() = 0;
     virtual void ContainsBlockImpl() = 0;
     virtual void AllocateAlignImpl() = 0;
-    virtual void DeallocateAlignImpl(int arg) = 0;
+    virtual void SetLimitHandler(int arg) = 0;
 };
 
 struct MemoryContextImpl
@@ -218,7 +218,7 @@ struct MemoryContextImpl
 void Scaleform_GFx_AS3_MemoryContextImpl_dtor(MemoryContextImpl* state)
 {
     state->unk00 = &Scaleform_GFx_AS3_MemoryContextImpl_vftable;
-    state->Heap->DeallocateAlignImpl(0);
+    state->Heap->SetLimitHandler(0);
 
     void** slot = &state->unk30;
     *slot = &Scaleform_MemoryHeap_LimitHandler_vftable;
@@ -1115,8 +1115,7 @@ void* Scaleform_GFx_AS3Support_CreateASIMEManager(void* apArg1, Scaleform_Ptr_Sc
     void* result = Scaleform_Memory_pGlobalHeap->Alloc(0xe0, 0);
     if (result != 0)
     {
-        void* result2 = Scaleform_GFx_AS3_IMEManager_ctor(result);
-        apArg2->pObject = result2;
+        apArg2->pObject = Scaleform_GFx_AS3_IMEManager_ctor(result);
         return apArg2;
     }
     apArg2->pObject = 0;

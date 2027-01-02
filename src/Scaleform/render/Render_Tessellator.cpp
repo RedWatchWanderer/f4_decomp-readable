@@ -153,13 +153,7 @@ uint64_t Scaleform_Render_Math2D_LinePointDistance_float(float, float, float, fl
 
 void Scaleform_Render_Math2D_LinePointDistance_TessVertex(TessVertex* v1, TessVertex* v2, TessVertex* v)
 {
-    const float value1 = v->y;
-    const float value2 = v->x;
-    const float value3 = v2->y;
-    const float value4 = v2->x;
-    const float value5 = v1->x;
-    const float value6 = v1->y;
-    Scaleform_Render_Math2D_LinePointDistance_float(value5, value6, value4, value3, value2, value1);
+    Scaleform_Render_Math2D_LinePointDistance_float(v1->x, v1->y, v2->x, v2->y, v->x, v->y);
 }
 }   // namespace ns_Scaleform_Render_Math2D_LinePointDistance_TessVertex
 
@@ -905,8 +899,7 @@ extern "C" uint64_t Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoC
 
 // @f4 0x142372060  Scaleform/render/render_containers.h:230
 namespace ns_Scaleform_Render_ArrayPaged_operator_index_Tessellator_MonoVertexType_16_Render_Tessellator {
-// src: PDB 1.10.155
-struct MonoVertexType {};
+struct MonoVertexType;
 
 // src: PDB 1.10.155
 class Scaleform_Render_ArrayPaged
@@ -2062,8 +2055,8 @@ uint32_t Scaleform_Render_Tessellator_GetMeshTriangleCount_Table::Scaleform_Rend
 // @f4 0x1423731f0  Scaleform/render/Render_Tessellator.h:285
 uint32_t Scaleform_Render_Tessellator_GetMeshVertexCount(uint64_t self, uint64_t meshIdx)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x378);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1 + ((static_cast<uint64_t>(static_cast<uint32_t>(meshIdx)) >> 4) * 8));
+    const uint64_t pages = *reinterpret_cast<const uint64_t*>(self + 0x378);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(pages + ((static_cast<uint64_t>(static_cast<uint32_t>(meshIdx)) >> 4) * 8));
     const uint32_t value3 = *reinterpret_cast<const uint32_t*>(value2 + (static_cast<uint64_t>((static_cast<uint32_t>(meshIdx) & 15)) * 0x1c) + 0x18);
     return value3;
 }
@@ -5077,11 +5070,7 @@ inline bool Intersection(CoordType ax, CoordType ay,
 }
 }}}
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-public:
-private:
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 public:
@@ -5456,11 +5445,7 @@ inline CoordType CrossProduct(const V1& v1, const V2& v2, const V3& v)
 
 } // namespace Math2D
 
-class LinearHeap
-{
-public:
-    void* Alloc(UPInt size);
-};
+class LinearHeap;
 
 // Page-based array used by the tessellator. Pages are fixed-size blocks of
 // 1 << PageSh elements; a page is allocated on first use.
@@ -7252,16 +7237,10 @@ struct OuterEdgeType { EdgeAAType* edge; };   // the members used here
 
 bool Scaleform_Render_Tessellator_cmpOuterEdges(OuterEdgeType* a, OuterEdgeType* b)
 {
-    EdgeAAType* value1 = a->edge;
-    EdgeAAType* value2 = b->edge;
-    MonoVertexType* value3 = value1->cntVer;
-    MonoVertexType* value4 = value2->cntVer;
-    if (value3 != value4) {
-        return reinterpret_cast<uint64_t>(value3) < reinterpret_cast<uint64_t>(value4);
+    if (a->edge->cntVer != b->edge->cntVer) {
+        return reinterpret_cast<uint64_t>(a->edge->cntVer) < reinterpret_cast<uint64_t>(b->edge->cntVer);
     }
-    MonoVertexType* value5 = value2->rayVer;
-    MonoVertexType* value6 = value1->rayVer;
-    return reinterpret_cast<uint64_t>(value6) < reinterpret_cast<uint64_t>(value5);
+    return reinterpret_cast<uint64_t>(a->edge->rayVer) < reinterpret_cast<uint64_t>(b->edge->rayVer);
 }
 }   // namespace ns_Scaleform_Render_Tessellator_cmpOuterEdges
 
@@ -7407,9 +7386,7 @@ namespace Scaleform { namespace Render {
 typedef float CoordType;
 }}
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 public:
@@ -10466,9 +10443,7 @@ namespace Scaleform { namespace Render {
 typedef float CoordType;
 }}
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 public:
@@ -11870,9 +11845,7 @@ namespace Scaleform { namespace Render {
 typedef float CoordType;
 }}
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 private:
@@ -12077,7 +12050,7 @@ struct Tessellator {
 
 struct Entry {
     uint8_t unk00[0x10];
-    uint32_t unk10;
+    uint32_t vertex;
 };
 
 extern "C" uint32_t Scaleform_Render_Tessellator_nextChainInBundle(Tessellator* self, uint32_t below, uint32_t above, uint32_t vertex)
@@ -12104,18 +12077,18 @@ extern "C" uint32_t Scaleform_Render_Tessellator_nextChainInBundle(Tessellator* 
     }
     if (r10 != nullptr) {
         if (r11 != nullptr) {
-            if (r10->unk10 == r11->unk10) {
+            if (r10->vertex == r11->vertex) {
                 return 0;
             }
         }
     }
     if (r11 != nullptr) {
-        if (r11->unk10 == vertex) {
+        if (r11->vertex == vertex) {
             return 2;
         }
     }
     if (r10 != nullptr) {
-        if (r10->unk10 == vertex) {
+        if (r10->vertex == vertex) {
             return 3;
         }
     }
@@ -13906,9 +13879,9 @@ void Scaleform_Render_Tessellator_removeLastMonoVertex(uint64_t self, uint64_t m
     if (value1 != 0xffffffffu) {
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x2f8);
         if (value1 == (value2 - 1)) {
-            const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x2f8);
-            if (value3 != 0) {
-                *reinterpret_cast<uint64_t*>(self + 0x2f8) = (value3 - 1);
+            const uint64_t monoVerticesSize = *reinterpret_cast<const uint64_t*>(self + 0x2f8);
+            if (monoVerticesSize != 0) {
+                *reinterpret_cast<uint64_t*>(self + 0x2f8) = (monoVerticesSize - 1);
                 const uint32_t value5 = *reinterpret_cast<const uint32_t*>(m + 0xc);
                 const uint32_t value6 = *reinterpret_cast<const uint32_t*>(m + 0x10);
                 *reinterpret_cast<uint32_t*>(m + 0x10) = 0xffffffffu;
@@ -13971,7 +13944,7 @@ MonotoneType* Scaleform_Render_Tessellator_startMonotone(uint64_t, uint32_t);
 void Scaleform_Render_Tessellator_replaceMonotone_PendingEndType(uint64_t self,PendingEndType* pe,unsigned int style)
 
 {
-  MonotoneType* value1;
+  MonotoneType* monotone2;
   uint64_t startMonotone;
   MonotoneType* destination3;
   MonotoneType* destination4;
@@ -13985,11 +13958,11 @@ void Scaleform_Render_Tessellator_replaceMonotone_PendingEndType(uint64_t self,P
     }
     if ((static_cast<int>(destination4->style) != style) && (destination4->start != 0)) {
       destination3 = Scaleform_Render_Tessellator_startMonotone(self,style);
-      value1 = pe->monotone;
-      destination3->start = value1->start;
-      reinterpret_cast<uint64_t*>(destination3)[1] = reinterpret_cast<uint64_t*>(value1)[1];
-      reinterpret_cast<uint64_t*>(destination3)[2] = reinterpret_cast<uint64_t*>(value1)[2];
-      destination3->lowerBase = value1->lowerBase;
+      monotone2 = pe->monotone;
+      destination3->start = monotone2->start;
+      reinterpret_cast<uint64_t*>(destination3)[1] = reinterpret_cast<uint64_t*>(monotone2)[1];
+      reinterpret_cast<uint64_t*>(destination3)[2] = reinterpret_cast<uint64_t*>(monotone2)[2];
+      destination3->lowerBase = monotone2->lowerBase;
       destination4 = pe->monotone;
       destination4->start = nullptr;
       reinterpret_cast<int64_t*>(destination4)[1] = -1;
@@ -14788,9 +14761,7 @@ namespace Scaleform { namespace Render {
 typedef float CoordType;
 }}
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 public:
@@ -14843,9 +14814,7 @@ private:
 };
 }}
 namespace Scaleform { namespace Render {
-struct TessMesh
-{
-};
+struct TessMesh;
 struct TessVertex
 {
     CoordType x, y;
@@ -15717,11 +15686,7 @@ namespace Render {
 
 typedef float CoordType;
 
-class LinearHeap
-{
-public:
-    void* Alloc(UPInt size);
-};
+class LinearHeap;
 
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {

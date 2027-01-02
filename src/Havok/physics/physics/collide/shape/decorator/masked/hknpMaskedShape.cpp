@@ -19,6 +19,12 @@
 
 // @f4 0x141e14310  Havok/physics/physics/collide/shape/decorator/masked/hknpMaskedShape.cpp:18
 namespace ns_hknpMaskedShape_ctor_hknpShape {
+struct hknpMaskedShape
+{
+    char pad0[0x30];
+    uint64_t m_coreShape; // +0x30
+};
+
 typedef uint64_t code_t(...);
 
 
@@ -52,7 +58,7 @@ uint64_t * hknpMaskedShape_ctor_hknpShape(uint64_t * __restrict self)
   int64_t l2 = self[6];
   HkAddReference((void *)l2);
   *(uint8_t *)(0x12 + (int64_t)self) = 0;
-  auto t1 = *(self + 6);
+  auto t1 = reinterpret_cast<hknpMaskedShape*>(self)->m_coreShape;
   uint64_t u3 = (**(code_t **)(*(int64_t *)self[6] + 0x98))(t1);
   *(self + 10) = (uint64_t)(self);
   *(uint32_t *)(self + 7) = 0;
@@ -378,11 +384,7 @@ public:
     __forceinline void operator=(const hkVector4f& o) { m_quad = o.m_quad; }
 };
 
-class hkAabb {
-public:
-    hkVector4f m_min;
-    hkVector4f m_max;
-};
+class hkAabb;
 
 
 template <typename T>
@@ -496,17 +498,7 @@ struct hknpShapeQueryInfo {
     }
 };
 
-struct hknpCollisionQuery {
-    uint64_t m_filter;
-    uint64_t m_word1;
-    uint64_t m_filterData_m_userData;
-    uint8_t m_levelOfDetail;
-    uint8_t m_flagsAndPad[7];
-};
-
-struct hknpAabbQuery : public hknpCollisionQuery {
-    hkAabb m_aabb;
-};
+struct hknpAabbQuery;
 
 class hknpDecoratorShape : public hknpShape {
 public:
@@ -662,17 +654,7 @@ struct hknpShapeQueryInfo {
     }
 };
 
-struct hknpCollisionQuery {
-    uint64_t m_filter;
-    uint64_t m_word1;
-    uint64_t m_filterData_m_userData;
-    uint8_t m_levelOfDetail;
-    uint8_t m_flagsAndPad[7];
-};
-
-struct hknpAabbQuery : public hknpCollisionQuery {
-    hkAabb m_aabb;
-};
+struct hknpAabbQuery;
 
 class hknpDecoratorShape : public hknpShape {
 public:
@@ -769,13 +751,13 @@ class hknpMaskedShape : public hknpDecoratorShape
 public:
     virtual void castRayImpl(hknpCollisionQueryContext* queryContext, const hknpRayCastQuery& query, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo, hknpCollisionQueryCollector* collector) const;
     char pad38[8];
-    const hknpShapeKeyMask* m_maskWrapper; // +0x40
+    const hknpShapeKeyMask* m_mask; // +0x40
 };
 
 void hknpMaskedShape::castRayImpl(hknpCollisionQueryContext* queryContext, const hknpRayCastQuery& query, const hknpQueryFilterData& targetShapeFilterData, const hknpShapeQueryInfo& targetShapeInfo, hknpCollisionQueryCollector* collector) const
 {
     hknpShapeQueryInfo maskedTargetShapeInfo(targetShapeInfo);
-    maskedTargetShapeInfo.m_shapeKeyMask = m_maskWrapper;
+    maskedTargetShapeInfo.m_shapeKeyMask = m_mask;
     m_coreShape->castRayImpl(queryContext, query, targetShapeFilterData, maskedTargetShapeInfo, collector);
 }
 }   // namespace ns_hknpMaskedShape_castRayImpl
@@ -814,9 +796,7 @@ hknpShapeSignals* hknpMaskedShape::getMutationSignals()
 namespace ns_hknpMaskedShape_buildSurfaceGeometry {
 // src: PC_PDB_2019 (real names from the f4decomp shared symbol map)
 
-struct BuildSurfaceGeometryConfig {
-    uint8_t unknown000[0x18];
-};
+struct BuildSurfaceGeometryConfig;
 
 struct hkGeometry {
     uint64_t unknown000;
@@ -1111,12 +1091,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpMaskedShape_MaskWrapper_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }

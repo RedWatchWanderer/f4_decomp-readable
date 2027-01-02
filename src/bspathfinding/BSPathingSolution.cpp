@@ -18,6 +18,7 @@
 #include <cstdint>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <xlocale>
 #include "shared/ArrayCount.h"
@@ -977,8 +978,7 @@ float BSPathingSolution_FindMinimumTurnRadius(uint64_t self, float afParameter, 
     const float value1 = real_7f7fffff;
     float radiusFunctor = value1;
     BSPathingSolution_IterateOverPathTangentAndAcceleration(value1, reinterpret_cast<uintptr_t>(&radiusFunctor), afParameter, afMaxLookAheadDistance);
-    const float value4 = radiusFunctor;
-    return value4;
+    return radiusFunctor;
 }
 
 // @f4 0x1424a0500  bspathfinding/BSPathingSolution.cpp:1831
@@ -1408,10 +1408,6 @@ public:
 
 class BSPathingSpline {
 public:
-    class SqrLengthFromPointFunctor {
-    public:
-        const NiPoint3& rPoint;
-    };
 
     BSPathingSpline();
     void SetKeys(
@@ -2211,12 +2207,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<BSPathingSolution, BSTSmartPointerPathingFactoryManager<BSPathingSolution, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -2224,10 +2214,7 @@ IBSTCreator<BSPathingSolution>* AutoRegisterCreator_BSPathingSolution_BSTSmartPo
 {
     object->IBSTCreator<BSPathingSolution>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -2306,12 +2293,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<BSPathingSolution, BSPathingSolution>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -2319,10 +2300,7 @@ IBSTCreator<BSPathingSolution>* BSTDerivedCreator_BSPathingSolution_ScalarDeleti
 {
     creator->IBSTCreator<BSPathingSolution>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2339,21 +2317,12 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI (IBSTCreator<BSPathingSolution> vtable slot 0, the scalar deleting destructor)
 IBSTCreator<BSPathingSolution>* IBSTCreator_BSPathingSolution_ScalarDeletingDestructor(IBSTCreator<BSPathingSolution>* creator, uint32_t flags)
 {
     creator->IBSTCreator<BSPathingSolution>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -2361,10 +2330,6 @@ IBSTCreator<BSPathingSolution>* IBSTCreator_BSPathingSolution_ScalarDeletingDest
 
 // @f4 0x1424a3310
 namespace ns_BSVirtualPathingNode_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSVirtualPathingNode_dtor(void*, int);
 
 void* BSVirtualPathingNode_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2372,11 +2337,7 @@ void* BSVirtualPathingNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSVirtualPathingNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2387,22 +2348,22 @@ template void BSTArray<BSPathingNode*, BSScrapArrayAllocator>::Clear(bool);
 
 // @f4 0x1424a3440  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_SmoothHeights {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_SmoothHeights(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_SmoothHeights(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_SmoothHeights(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -2525,26 +2486,18 @@ extern "C" void BSTArray_ConstructDefaultItems_BSVirtualPathingNode(Cls* self, u
 }   // namespace ns_BSTArray_ConstructDefaultItems_BSVirtualPathingNode
 
 // @f4 0x1424a35d0  bssystem/bstcreatefactory.h:110
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class BSPathingSolution;
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 BSPathingSolution* BSPathingSolution_ctor(void* memory);  // BSPathingSolution's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<BSPathingSolution, BSPathingSolution>'s vtable, shared by the factory classes built on it). Makes a new BSPathingSolution on the
 // engine heap for this creator.
 BSPathingSolution* Create(BSTDerivedCreator<BSPathingSolution, BSPathingSolution>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = operator new(0xb0);
     if (memory) {
         return BSPathingSolution_ctor(memory);
     }
@@ -2554,12 +2507,8 @@ BSPathingSolution* Create(BSTDerivedCreator<BSPathingSolution, BSPathingSolution
 // @f4 0x1424a3620  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_BSPathingSolution_BSPathingSolution_Destroy {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSPathingSolution_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Runs the finaliser and hands the block to the default allocator.
 void BSTDerivedCreator_BSPathingSolution_BSPathingSolution_Destroy(void* unused, void* apCreatedObject)
@@ -2569,10 +2518,7 @@ void BSTDerivedCreator_BSPathingSolution_BSPathingSolution_Destroy(void* unused,
 
     BSPathingSolution_dtor(apCreatedObject);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apCreatedObject, false);
+    operator delete(apCreatedObject);
 }
 }   // namespace ns_BSTDerivedCreator_BSPathingSolution_BSPathingSolution_Destroy
 
@@ -2700,9 +2646,9 @@ BSTScatterTableEntry* BSTScatterTableKernel::GetNewEntry(BSTScatterTableEntry* a
 {
     BSTScatterTableEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

@@ -2,32 +2,12 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 
 // @f4 0x141bd91b0  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:929
 namespace ns_NiAdditionalGeometryData_CreateObject {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -70,29 +50,12 @@ public:
 NiObject* NiAdditionalGeometryData::CreateObject()
 {
     MemoryContextScope context(0x3B);
-    void* memory = GetMemoryManager().Allocate(sizeof(NiAdditionalGeometryData), 0, false);
-    if (memory) {
-        return new (memory) NiAdditionalGeometryData;
-    }
-    return 0;
+    return new NiAdditionalGeometryData;
 }
 }   // namespace ns_NiAdditionalGeometryData_CreateObject
 
 // @f4 0x141bd94d0  gamebryo/corelibs/nimain/NiAdditionalGeometryData.cpp:833
 namespace ns_NiAdditionalGeometryData_SetDataStreamCount {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(char* buffer, unsigned int* initFence);
-
-inline MemoryManager& GeometryMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
-
-
 class NiAdditionalGeometryData : public NiObject
 {
 public:
@@ -111,16 +74,6 @@ private:
             m_ucDataBlock = 0;
             m_uiStride = m_uiOffset = 0;
             m_ucAccess = 2;
-        }
-
-        static void* operator new[](size_t size)
-        {
-            return GeometryMemoryManager().Allocate(size, 0, false);
-        }
-
-        static void operator delete[](void* memory)
-        {
-            GeometryMemoryManager().Deallocate(memory, false);
         }
 
     private:

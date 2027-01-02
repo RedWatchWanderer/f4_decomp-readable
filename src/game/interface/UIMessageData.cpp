@@ -18,6 +18,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/PoolState.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/FixedString.h"
 #include "types/IFadeDoneCallback.h"
 #include "types/IUIMessageData.h"
@@ -28,6 +29,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "BSTEventSource.inl"
+#include "types/FaderData.h"
 
 // @f4 0x1412b92a0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_UIMessageData_lambda_3917b636_operator_call {
@@ -77,18 +79,10 @@ namespace ns_ConsoleData_dtor {
 extern const void* const ConsoleData_vftable[];
 extern const void* const IUIMessageData_vftable[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void MemoryManager_Deallocate(uint64_t* heap, void* block, int mode);
-
 // Returns a block to the shared heap.
 static inline void Free(void* block)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, 0);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 struct NiBinaryStream
@@ -140,7 +134,6 @@ void ConsoleData_dtor(ConsoleData* message)
 
 // @f4 0x1412b95b0  game/interface/UIMessageData.cpp:68
 namespace ns_SendUIMessage_SetImmediateWhiteFullFade {
-struct MemoryManager;
 struct FaderMessage;
 struct FixedString;
 struct UIMessageQueue;
@@ -181,14 +174,10 @@ struct FaderMessage : UIMessage
     bool applyImmediately;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const MessageDispatch FaderData_vftable;
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern __declspec(thread) int32_t etMemContextS;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 UIMessage* UIMessage_ctor(UIMessage* message);
 const FixedString* InterfaceStrings_QFaderMenu();
 void UIMessageQueue_AddMessage_FaderData(UIMessageQueue* queue, const FixedString* menu, uint32_t operation,
@@ -224,10 +213,8 @@ void SendUIMessage_SetImmediateWhiteFullFade()
 {
     AllocationContextScope context;
     context.Enter(0x42);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     FaderMessage* memory = static_cast<FaderMessage*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(FaderMessage), 0, false));
+        MemoryManager::Instance().Allocate(sizeof(FaderMessage), 0, false));
     FaderMessage* data = memory ? InitializeFaderMessage(memory) : 0;
     data->state.flags |= 2;
     FaderMessage* pdata = data;
@@ -639,11 +626,7 @@ struct LoadingMenuData
     uint64_t payloadState;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* LoadingMenuData_vftable[];
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 UIMessage* UIMessage_ctor(UIMessage* message);
 FixedString* BSFixedString_ctor(FixedString* string);
 
@@ -657,11 +640,8 @@ inline LoadingMenuData* InitializeLoadingMenuData(LoadingMenuData* data)
 
 LoadingMenuData** UIMessageDataFactory_CreateT_LoadingMenuData(LoadingMenuData** result)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     LoadingMenuData* data = static_cast<LoadingMenuData*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(LoadingMenuData), 0, false));
+        operator new(sizeof(LoadingMenuData)));
     *result = data ? InitializeLoadingMenuData(data) : 0;
     return result;
 }
@@ -672,9 +652,6 @@ namespace ns_UIMessageDataFactory_CreateT_RefHandleUIData {
 
 extern const void* const RefHandleUIData_vftable[];
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 // src: RTTI
 struct RefHandleUIData
 {
@@ -684,16 +661,11 @@ struct RefHandleUIData
     int hRef_iBits;
 };
 
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, int alignment, int flags);
 void UIMessage_ctor(ConstructedObject*);
 
 RefHandleUIData** UIMessageDataFactory_CreateT_RefHandleUIData(RefHandleUIData** out)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    RefHandleUIData* data = (RefHandleUIData*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+    RefHandleUIData* data = (RefHandleUIData*)operator new(0x20);
     if (data)
     {
         UIMessage_ctor((ConstructedObject*)data);
@@ -714,8 +686,6 @@ RefHandleUIData** UIMessageDataFactory_CreateT_RefHandleUIData(RefHandleUIData**
 namespace ns_UIMessageDataFactory_CreateT_TESFormUIData {
 // src: PC_PDB_2019 0x1412bb1b0
 extern const char TESFormUIData_vftable;
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
 
 struct TESFormUIData
 {
@@ -725,16 +695,11 @@ struct TESFormUIData
     uint64_t pForm;
 };
 
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, int alignment, int flags);
 void UIMessage_ctor(ConstructedObject* data);
 
 TESFormUIData** UIMessageDataFactory_CreateT_TESFormUIData(TESFormUIData** out)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    TESFormUIData* data = (TESFormUIData*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, 0);
+    TESFormUIData* data = (TESFormUIData*)operator new(0x20);
     if (data)
     {
         UIMessage_ctor((ConstructedObject*)data);
@@ -897,9 +862,6 @@ ConstructedObject* TESFormUIData_ctor(ConstructedObject* object)
 // @f4 0x1412bb680
 namespace ns_DialogueMenuUtils_DialogueMessageData_dtor {
 struct BSFixedString { void* pData; ~BSFixedString(); };
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, PoolState*);
 class IUIMessageData {
 public:
     virtual ~IUIMessageData() {}
@@ -915,8 +877,7 @@ void DialogueMessageData::DialogueMenuUtils_DialogueMessageData_dtor() {
     strAction.~BSFixedString();
     void* p = strInfoText_pString;
     if (p) {
-        if (MemoryManager_Instance_uiinitFence.state != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        operator delete[](p);
         strInfoText_pString = 0;
     }
     this->IUIMessageData::~IUIMessageData();
@@ -932,11 +893,11 @@ extern char IUIMessageData_vftable[];
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void FaderData_dtor(char* self)
 {
-    char* value1 = *reinterpret_cast<char**>((self + 0x18));
-    if (value1 != 0) {
-        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((value1 + 0x8)));
+    char* oldCallback =reinterpret_cast<char*&>(reinterpret_cast<FaderData*>(self)->spCallback);
+    if (oldCallback != 0) {
+        long interlockedDecrement = _InterlockedDecrement(reinterpret_cast<long*>((oldCallback + 0x8)));
         if (interlockedDecrement == 0) {
-            delete reinterpret_cast<IFadeDoneCallback*>(value1);
+            delete reinterpret_cast<IFadeDoneCallback*>(oldCallback);
         }
     }
     *reinterpret_cast<char**>(self) = IUIMessageData_vftable;
@@ -962,22 +923,14 @@ void LoadingMenuData_dtor(void* param) {
 
 // @f4 0x1412bb910
 namespace ns_DialogueMenuUtils_DialogueMessageData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void DialogueMenuUtils_DialogueMessageData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* DialogueMenuUtils_DialogueMessageData_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     DialogueMenuUtils_DialogueMessageData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1002,11 +955,7 @@ struct IFadeDoneCallback
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IUIMessageData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* UIMessage_dtor(void*);
 
 void* FaderData_scalar_deleting_dtor(FaderData* apArg1, int apArg2)
@@ -1023,11 +972,7 @@ void* FaderData_scalar_deleting_dtor(FaderData* apArg1, int apArg2)
     UIMessage_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1040,11 +985,6 @@ struct BSFixedString;
 
 void BSFixedString_dtor(BSFixedString* str) throw();
 void UIMessage_dtor(IUIMessageData* data) throw();
-void MemoryManager_UpdateInitState(void* pool, int32_t* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int32_t alignment);
-
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 
 // Interned engine string handle.  src: modding community
 struct BSFixedString {
@@ -1072,9 +1012,7 @@ StringUIMessageData* LoadingMenuData_scalar_deleting_dtor(StringUIMessageData* d
 {
     data->StringUIMessageData::~StringUIMessageData();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, data, 0);
+        operator delete(data);
     }
     return data;
 }
@@ -1082,34 +1020,20 @@ StringUIMessageData* LoadingMenuData_scalar_deleting_dtor(StringUIMessageData* d
 
 // @f4 0x1412bba60
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void UIMessage_dtor(IUIMessageData*);
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, IUIMessageData*, int);
 
 IUIMessageData* RefHandleUIData_scalar_deleting_dtor(IUIMessageData* self, uint32_t flags)
 {
     self->IUIMessageData::IUIMessageData();
     UIMessage_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        operator delete(self);
     }
     return self;
 }
 
 // @f4 0x1412bbac0
 namespace ns_TESFormUIData_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void UIMessage_dtor(void* object);
 
@@ -1126,9 +1050,7 @@ void* IUIMessageData::TESFormUIData_scalar_deleting_dtor(unsigned int flags)
 {
 	this->IUIMessageData::~IUIMessageData();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }

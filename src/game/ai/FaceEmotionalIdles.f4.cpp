@@ -5,7 +5,7 @@
 #include <new>
 #include "Setting.h"
 #include <stdlib.h>
-#include "types/MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 
 // @f4 0x1409c25f0  game/ai/FaceEmotionalIdles.cpp:567
@@ -70,17 +70,6 @@ StateMachineResult SetupStateMachineData(unsigned char* apData, unsigned int aui
 // Loads the emotional idle states from a file: reads the whole file into a buffer, parses it and rebuilds the
 // phoneme and modifier tables from the states.
 
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSResource {
 
@@ -205,7 +194,7 @@ void FaceEmotionalIdles::ReadFromFilename(const char* fileName)
         FreeRawData();
         if (stream->Open() == BSResource::kNone) {
             uint32_t size = stream->totalSize;
-            pRawData = static_cast<char*>(MemoryManager::Instance().Allocate(size, 0, false));
+            pRawData = static_cast<char*>(operator new[](size));
             size = stream->totalSize;
             uint64_t totalRead = 0;
             if (!(stream->flags & 1) && stream->DoRead(pRawData, size, totalRead) == BSResource::kNone) {

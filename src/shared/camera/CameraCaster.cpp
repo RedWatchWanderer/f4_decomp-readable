@@ -5,7 +5,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "hkPlanarPrelude.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
@@ -126,18 +126,11 @@ struct CameraCollisionRig
     void Init();
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 unsigned __int64 CameraCollisionRigImpl_ctor(unsigned __int64);
 
 void CameraCollisionRig::Init()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r1 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x220, 0, false);
+	unsigned __int64 r1 = (unsigned __int64)operator new(0x220);
 	if (r1)
 	{
 	unsigned __int64 r2 = CameraCollisionRigImpl_ctor(r1);
@@ -1142,11 +1135,6 @@ struct hknpCollisionQuery {
     hkUint8 m_pad19[7];                        // 0x19
 };
 
-struct hknpShapeKeyPath {
-    hkUint32 m_key;  // 0x00
-    hkInt32 m_size;  // 0x04
-};
-
 class hknpBody {
 public:
     hkTransformf m_transform;                 // 0x00
@@ -1192,7 +1180,7 @@ public:
 struct hknpShapeCastQuery : public hknpCollisionQuery {
     const hknpConvexShape* m_shape;           // 0x20
     hkUint8 m_pad28[0x18];                    // 0x28
-    hkVector4f m_ray;                         // 0x40
+    hkVector4f m_ray_m_direction;                         // 0x40
     hkUint8 m_pad50[0x10];                    // 0x50
     hkFloat32 m_maxExtraPenetration;          // 0x60
     hkFloat32 m_startFraction;                // 0x64
@@ -1635,7 +1623,7 @@ void hknpCastShapeFuncs_castShapeConvex_CameraCaster(
             hitFound = true;
             break;
         }
-        curBToA.getTranslation() = query.m_ray;
+        curBToA.getTranslation() = query.m_ray_m_direction;
         hkSimdFloat32 proj = curBToA.getTranslation().dot3(hitNormal);
         if (proj >= zero) {
             break;
@@ -1735,8 +1723,8 @@ struct hknpShapeCastQueryResult {
     int32_t m_hitBodyInfo_m_shapeCollisionFilterInfo;
 };
 
-struct bhkWorld {};
-struct Camera {};
+class bhkWorld;
+struct Camera;
 struct Global {
     uint8_t unk00[0x40];
     uint32_t flag;
@@ -2315,8 +2303,8 @@ public:
 unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster(Object* apThis, Arg1* apArg1, unsigned __int64 auiArg2, Arg3* apArg3, Arg4* apArg4, unsigned char auiArg5)
 {
 	Localm78 kLocalm78;
-	Type5_0* v0 = apThis->m_filter;
-	if (v0)
+	Type5_0* filter = apThis->m_filter;
+	if (filter)
 	{
 	kLocalm78.u38 = apThis->m_filterData_m_materialId;
 	kLocalm78.u3c = apThis->m_filterData_m_collisionFilterInfo;
@@ -2334,7 +2322,7 @@ unsigned char isCollisionEnabled_4_hknpClosestPointsQuery_CameraCaster(Object* a
 	kLocalm78.u20 = apArg4->m_parentShape;
 	kLocalm78.u28 = apArg4->m_shapeKeyPath_m_key;
 	kLocalm78.u30 = auiArg2;
-	unsigned char r0 = v0->isCollisionEnabled(4, !auiArg5, &kLocalm78.u38, &kLocalm78);
+	unsigned char r0 = filter->isCollisionEnabled(4, !auiArg5, &kLocalm78.u38, &kLocalm78);
 	if (!r0)
 	{
 	return r0;
@@ -5056,15 +5044,6 @@ public:
     hkVector4f m_translation;
 };
 
-// A shape that exposes only the keys its mask enables.
-class hknpMaskedShape : public hknpShape
-{
-public:
-    __declspec(align(16)) const hknpShape* m_shape;
-    const void* m_maskOwner; // not read by these functions
-    const hknpShapeKeyMask* m_mask;
-};
-
 namespace
 {
 __forceinline void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatcherBase::DispatchTable<ClosestPointsFunc>& dispatchTable,
@@ -5426,15 +5405,6 @@ public:
     hkVector4f m_translation;
 };
 
-// A shape that exposes only the keys its mask enables.
-class hknpMaskedShape : public hknpShape
-{
-public:
-    __declspec(align(16)) const hknpShape* m_shape;
-    const void* m_maskOwner; // not read by these functions
-    const hknpShapeKeyMask* m_mask;
-};
-
 namespace
 {
 __forceinline void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatcherBase::DispatchTable<ClosestPointsFunc>& dispatchTable,
@@ -5763,18 +5733,6 @@ void bhkCollisionQueryRequest_dtor(HalfCountedHolder38* holder)
 
 // @f4 0x14082bd70
 namespace ns_CameraCollisionRigImpl_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-// Returns the memory manager, initialising it on first use.
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 struct BSTextureSlot;
 void bhkCollisionQuery_CancelQuery(BSTextureSlot* slot);
 
@@ -5800,7 +5758,7 @@ struct CameraCollisionRigImpl {
 CameraCollisionRigImpl* CameraCollisionRigImpl_scalar_deleting_dtor(CameraCollisionRigImpl* set, uint32_t flags) {
     set->Clear();
     if (flags & 1) {
-        GetMemoryManager()->Deallocate(set, false);
+        operator delete(set);
     }
     return set;
 }
@@ -5837,11 +5795,11 @@ NiPoint2 CameraCollisionRigImpl::CameraCollisionRigImpl_CalculateAdjustment() {
   if (eSampleState == CameraCollisionRigImpl_SAMPLE_STATE::SAMPLES_READY) {
     NiPoint2 adjustment = NiPoint2_ZERO;
     float ftotalSampleWeight = 0.0f;
-    for (unsigned row = 0; row < 4; ++row) {
+    for (unsigned uirow = 0; uirow < 4; ++uirow) {
       for (unsigned column = 0; column < 5; ++column) {
-        if (!(SampleHitFractions[row][column] < 1.0f)) {
+        if (!(SampleHitFractions[uirow][column] < 1.0f)) {
           adjustment.x += CameraCollisionRigImpl_fStartColOffsetRad + CameraCollisionRigImpl_fColSpreadRad * column;
-          adjustment.y += CameraCollisionRigImpl_fStartRowOffsetRad + CameraCollisionRigImpl_fRowSpreadRad * row;
+          adjustment.y += CameraCollisionRigImpl_fStartRowOffsetRad + CameraCollisionRigImpl_fRowSpreadRad * uirow;
           ftotalSampleWeight += 1.0f;
         }
       }
@@ -6106,12 +6064,6 @@ struct hknpQueryFilterData
     hknpMaterialId m_materialId;
     hkUint32 m_collisionFilterInfo;
     hkUint64 m_userData;
-};
-
-struct hknpShapeKeyPath
-{
-    hknpShapeKey m_key;
-    int m_size;
 };
 
 struct hknpShapeQueryInfo

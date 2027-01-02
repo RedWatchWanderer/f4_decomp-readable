@@ -18,7 +18,7 @@ struct hkpWrappedConstraintData;
 struct hkpWrappedConstraintData
 {
     void* m0; // +0x0
-    unsigned int m8; // +0x8
+    unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
     void* m_userData; // +0x10
     void* m_constraintData; // +0x18
@@ -43,7 +43,7 @@ static inline void HkAddReference(void* p)
 
 void* hkpWrappedConstraintData_ctor_hkpConstraintData(hkpWrappedConstraintData* apArg1, hkpConstraintData* wrappedConstraintData)
 {
-    apArg1->m8 = 0xffff0001;
+    apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m_userData = 0;
     apArg1->m0 = hkpWrappedConstraintData_vftable;
     if (wrappedConstraintData != 0)
@@ -169,11 +169,7 @@ public:
 class hkpConstraintData : public hkReferencedObject
 {
 public:
-    struct RuntimeInfo
-    {
-        int m_sizeOfExternalRuntime;
-        int m_numSolverResults;
-    };
+    struct RuntimeInfo;
 
     // The engine's virtual order is fixed ABI: getRuntimeInfo is slot 18 (vtable + 0x90).
     // The hierarchy's engine header is not part of the shared include set, so the slots this

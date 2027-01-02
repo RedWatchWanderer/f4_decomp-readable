@@ -9,6 +9,8 @@
 #include <string.h>
 #include "BSFixedString.h"
 #include "types/ScrapHeap.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141af1880  bsaudio/xaudio2/BSXAudio2Audio.cpp:995
 struct MonitorAPO {
@@ -58,11 +60,7 @@ struct Backend {
 };
 extern Backend *spMainGraph;
 extern BSSpinLock MonitorLock;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[], BSTArrayAllocatorFunctor_BSTSmallArrayHeapAllocator_128_vftable[];
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool);
 extern MonitorAPO *MonitorAPO_ctor(void *, float);
 extern void BSTArrayBase_ctor(BSTArrayBase *);
 extern void BSTArrayBase_dtor(BSTArrayBase *);
@@ -140,9 +138,7 @@ unsigned BSXAudio2Audio::CreateMonitor(float afDecayHalflife) {
                                  sizeof(Monitor));
     --InactiveMonitorsA.base.size;
   } else {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void *storage = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MonitorAPO), 0, false);
+    void *storage = operator new(sizeof(MonitorAPO));
     newMonitor.pDSP = storage ? MonitorAPO_ctor(storage, afDecayHalflife) : 0;
     EffectDescriptor effectsA = {newMonitor.pDSP, 1, 1};
     EffectChain effectChain(1, &effectsA);

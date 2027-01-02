@@ -21,6 +21,12 @@
 #include "types/hkBlockStreamCommandWriter.h"
 #include "types/hkCommand.h"
 #include "types/hkCriticalSection.h"
+#include "types/hknpDeactivationStepInfo.h"
+#include "types/hknpIdxRange.h"
+#include "types/hknpShapeTagCodec.h"
+#include "types/hknpSpaceSplitterData.h"
+#include "types/hknpImmediateConstraintIdDiscriminant.h"
+#include "types/hkpConstraintAtom.h"
 
 // @f4 0x1418f3df0  Havok/physics/physics/dynamics/solver/hknpSolverData.cpp:35
 namespace ns_hknpSolverData_ctor {
@@ -287,23 +293,15 @@ namespace hkBlockStreamBase {
     class Writer;
 }
 class hkIntSpaceUtil;
-class hkPrimaryCommandDispatcher;
-class hkRefCountedProperties;
-class hkSecondaryCommandDispatcher;
 struct hkTaskGraph;
-class hkThreadLocalBlockStreamAllocator;
-class hkUnionFind;
 class hknpActionManager;
-struct hknpBodyCinfo;
 struct hknpBodyIdBaseDiscriminant;
 class hknpBodyManager;
 class hknpBodyQualityLibrary;
 class hknpBroadPhaseConfig;
 class hknpCdPairStream;
 class hknpCollisionCacheManager;
-class hknpCollisionDetector;
 class hknpCollisionDispatcher;
-class hknpCollisionFilter;
 struct hknpCollisionPair;
 class hknpCollisionQueryDispatcherBase;
 class hknpCommandGrid;
@@ -311,36 +309,24 @@ class hknpConstraint;
 class hknpConstraintAtomSolver;
 class hknpConstraintCinfo;
 class hknpConstraintManager;
-class hknpConstraintSolver;
 class hknpContactConstraintSolver;
 struct hknpContactJacobian;
 class hknpCsAbstractJacGrid;
 class hknpCsAtomJacGrid;
 class hknpCsAtomJacRange;
 class hknpCsContactJacGrid;
-struct hknpCsContactJacInjector;
 class hknpCsContactJacRange;
 class hknpCsContactJacWriter;
 class hknpCsJacAndTempsRange;
 class hknpCsJacRange;
 class hknpDeactivationManager;
 struct hknpDeactivationState;
-class hknpDeactivationStepInfo;
 struct hknpDeactivationThreadData;
 class hknpEventDispatcher;
-struct hknpIdxRange;
-struct hknpImmediateConstraintIdDiscriminant;
-class hknpInplaceTriangleShape;
 class hknpInternalCommandProcessor;
-struct hknpManifold;
-class hknpMaterial;
 class hknpMaterialLibrary;
-class hknpModifier;
-class hknpModifierManager;
-class hknpMotion;
 struct hknpMotionCinfo;
 struct hknpMotionId;
-struct hknpMotionIdBaseDiscriminant;
 class hknpMotionManager;
 class hknpMotionProperties;
 class hknpMotionPropertiesLibrary;
@@ -349,7 +335,6 @@ class hknpPostCollideTask;
 class hknpPostSolveTask;
 class hknpShape;
 class hknpShapeManager;
-class hknpShapeTagCodec;
 class hknpSimulation;
 class hknpSimulationContext;
 class hknpSimulationThreadContext;
@@ -358,17 +343,12 @@ struct hknpSolverIdDiscriminant;
 class hknpSolverStepInfo;
 class hknpSolverSumVelocity;
 class hknpSolverVelocity;
-class hknpSpaceSplitter;
-struct hknpSpaceSplitterData;
 struct hknpStepInput;
-class hknpSurfaceVelocity;
 class hknpThreadSafetyCheck;
 class hknpTriangleShape;
-class hknpWeldingModifier;
 class hknpWorld;
 struct hknpWorldCinfo;
 struct hknpWorldSignals;
-struct hkpConstraintAtom;
 class hkpConstraintData;
 struct hkpConstraintRuntime;
 namespace hkBlockStreamBase {
@@ -511,24 +491,8 @@ public:
     unsigned char pad_0158[0x8];
 };
 namespace hkBlockStreamBase {
-    struct Block
-    {
-        unsigned int m_numElementsAndBytesUsed;   // 0x0
-        int m_blockIndexInStream;   // 0x4
-        hkBlockStreamBase::Block* m_next;   // 0x8
-        hkBlockStreamAllocator* m_allocator;   // 0x10
-        hkBlockStreamBase::Stream* m_blockStream;   // 0x18
-        unsigned char m_data[4064];   // 0x20
-    };
+    struct Block;
 }
-class hkThreadLocalBlockStreamAllocator
-{
-public:
-    int m_threadId;   // 0x0
-    hkPadSpu<hkBlockStreamAllocator *> m_blockStreamAllocator;   // 0x8
-    hkPadSpu<int> m_numFreeBlocks;   // 0x10
-    hkBlockStreamBase::Block* m_freeBlocks[8];   // 0x18
-};
 struct hknpSolverIdDiscriminant
 {
 };
@@ -544,11 +508,6 @@ public:
 class hknpCommandGrid : public hknpGrid<hkBlockStreamBase::LinkedRange>
 {
 public:
-};
-class hknpInplaceTriangleShape
-{
-public:
-    unsigned char m_buffer[240];   // 0x0
 };
 class hknpSimulationThreadContext
 {
@@ -596,13 +555,7 @@ public:
     hkThreadLocalBlockStreamAllocator* m_deferredCommandStreamAllocator;   // 0x2fa0
     unsigned char pad_2fa8[0x8];
 };
-struct hkTaskGraph
-{
-    struct Dependency;
-    struct TaskInfo;
-    hkArray<hkTaskGraph::TaskInfo,hkContainerHeapAllocator> m_tasks;   // 0x0
-    hkArray<hkTaskGraph::Dependency,hkContainerHeapAllocator> m_dependencies;   // 0x10
-};
+struct hkTaskGraph;
 class hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> > >
 {
 public:
@@ -958,35 +911,6 @@ public:
     hkEnum<hknpWorldCinfo::LeavingBroadPhaseBehavior,unsigned char> m_leavingBroadPhaseBehavior;   // 0x68a
     hknpThreadSafetyCheck m_threadSafetyCheck;   // 0x690
 };
-class hknpMaterial
-{
-public:
-    enum CombinePolicy {};
-    enum MassChangerCategory {};
-    enum TriggerType {};
-    hkStringPtr m_name;   // 0x0
-    unsigned int m_isExclusive;   // 0x8
-    hknpCollisionFlags m_flags;   // 0xc
-    hkEnum<hknpMaterial::TriggerType,unsigned char> m_triggerType;   // 0x10
-    hkUFloat8 m_triggerManifoldTolerance;   // 0x11
-    hkHalf m_dynamicFriction;   // 0x12
-    hkHalf m_staticFriction;   // 0x14
-    hkHalf m_restitution;   // 0x16
-    hkEnum<hknpMaterial::CombinePolicy,unsigned char> m_frictionCombinePolicy;   // 0x18
-    hkEnum<hknpMaterial::CombinePolicy,unsigned char> m_restitutionCombinePolicy;   // 0x19
-    hkHalf m_weldingTolerance;   // 0x1a
-    float m_maxContactImpulse;   // 0x1c
-    float m_fractionOfClippedImpulseToApply;   // 0x20
-    hkEnum<hknpMaterial::MassChangerCategory,unsigned char> m_massChangerCategory;   // 0x24
-    hkHalf m_massChangerHeavyObjectFactor;   // 0x26
-    hkHalf m_softContactForceFactor;   // 0x28
-    hkHalf m_softContactDampFactor;   // 0x2a
-    hkUFloat8 m_softContactSeperationVelocity;   // 0x2c
-    hknpSurfaceVelocity* m_surfaceVelocity;   // 0x30
-    hkHalf m_disablingCollisionsBetweenCvxCvxDynamicObjectsDistance;   // 0x38
-    unsigned __int64 m_userData;   // 0x40
-    hkBool m_isShared;   // 0x48
-};
 class hknpMotionProperties
 {
 public:
@@ -1011,38 +935,6 @@ public:
     unsigned char m_minimumPathingVelocityScaleSquare;   // 0x3a
     unsigned char m_spikingVelocityScaleThresholdSquared;   // 0x3b
     unsigned char m_minimumSpikingVelocityScaleSquared;   // 0x3c
-};
-class hknpModifierManager
-{
-public:
-    struct ModifierEntries;
-    struct ModifierEntry;
-    struct ModifierEntry
-    {
-        hknpCollisionFlags m_enablingFlags;   // 0x0
-        hknpModifier* m_modifier;   // 0x8
-    };
-    struct ModifierEntries
-    {
-        int m_allEnablingFlags;   // 0x0
-        int m_numModifiers;   // 0x4
-        hknpModifierManager::ModifierEntry m_entries[8];   // 0x8
-    };
-    hknpModifierManager::ModifierEntries m_modifiersPerFunction[10];   // 0x0
-    hknpWeldingModifier* m_neighborWeldingModifier;   // 0x550
-    hknpWeldingModifier* m_motionWeldingModifier;   // 0x558
-    hknpWeldingModifier* m_triangleWeldingModifier;   // 0x560
-    hknpConstraintSolver* m_constraintSolvers[8];   // 0x568
-    hknpCollisionDetector* m_collisionDetectors[8];   // 0x5a8
-    hkRefPtr<hknpCollisionFilter> m_collisionFilter;   // 0x5e8
-    hknpCollisionFlags m_globalBodyFlags;   // 0x5f0
-    unsigned char m_globalBodyFlagCounts[32];   // 0x5f4
-};
-class hknpShapeTagCodec : public hkReferencedObject
-{
-public:
-    enum Type {};
-    hkEnum<hknpShapeTagCodec::Type,unsigned char> m_type;   // 0x10
 };
 class hknpShape : public hkReferencedObject
 {
@@ -1093,35 +985,6 @@ public:
     unsigned int m_numBodyChunksUpdatedVar;   // 0xc0
     unsigned char pad_00c4[0xc];
 };
-class hknpDeactivationStepInfo
-{
-public:
-    hkUnionFind* m_unionFind;   // 0x0
-    hkFixedArray<int>* m_buffer;   // 0x8
-    hknpDeactivationThreadData m_data[12];   // 0x10
-    int m_numBodies;   // 0x190
-    int m_numThreads;   // 0x194
-    bool m_canAddEdges;   // 0x198
-};
-struct hknpIdxRange
-{
-    int m_start;   // 0x0
-    int m_numElements;   // 0x4
-};
-struct hknpSpaceSplitterData
-{
-    class Int64Vector4;
-    class Int64Vector4
-    {
-    public:
-        __int64 m_values[4];   // 0x0
-    };
-    hknpSpaceSplitterData::Int64Vector4 m_cellCenter[16];   // 0x0
-};
-class hkSecondaryCommandDispatcher : public hkReferencedObject
-{
-public:
-};
 struct hknpBodyIdBaseDiscriminant
 {
 };
@@ -1130,9 +993,6 @@ class hkpConstraintData : public hkReferencedObject
 public:
     enum ConstraintType {};
     unsigned __int64 m_userData;   // 0x10
-};
-struct hknpImmediateConstraintIdDiscriminant
-{
 };
 class hknpConstraint
 {
@@ -1157,11 +1017,6 @@ public:
     unsigned short m_runtimeSize;   // 0x26
     hkpConstraintRuntime* m_runtime;   // 0x28
     unsigned __int64 m_userData;   // 0x30
-};
-struct hkpConstraintAtom
-{
-    enum AtomType {};
-    hkEnum<hkpConstraintAtom::AtomType,unsigned short> m_type;   // 0x0
 };
 namespace hknpConstraintAtomSolverSetup {
     void buildJacobianMt(hknpSimulationThreadContext const & tl, hknpWorld * world, hknpConstraint * constraint, hknpCsAtomJacGrid & grid, hkBlockStream<unsigned char> * stream, hkBlockStream<unsigned char> * tempsStream, hknpCdPairStream * activeStream);   // callee 0x1418f83f0

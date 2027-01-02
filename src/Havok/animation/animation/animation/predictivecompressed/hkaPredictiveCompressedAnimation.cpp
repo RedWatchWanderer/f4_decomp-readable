@@ -168,9 +168,9 @@ void hkaPredictiveCompressedAnimation_getDataChunks(hkaPredictiveCompressedAnima
     {
         value = apArg1->m_intData_m_data;
     }
-    int value2 = apArg1->m_intData_m_size;
+    int intDataSize = apArg1->m_intData_m_size;
     apArg4->m20 = value;
-    apArg4->m28 = value2 + value2;
+    apArg4->m28 = intDataSize + intDataSize;
     void* value3 = 0;
     if (apArg1->m_floatData_m_size != 0)
     {
@@ -929,14 +929,14 @@ struct TrackCompressionParams
 
 struct Object3
 {
-    int m0;
-    int m4;
-    int m8;
-    int mc;
-    int m10;
-    int m14;
-    int m18;
-    int m1c;
+    int m_staticTranslationTolerance;
+    int m_staticRotationTolerance;
+    int m_staticScaleTolerance;
+    int m_staticFloatTolerance;
+    int m_dynamicTranslationTolerance;
+    int m_dynamicRotationTolerance;
+    int m_dynamicScaleTolerance;
+    int m_dynamicFloatTolerance;
 };
 
 void hkArrayUtil_reserveMore(void*, hkArrayBase*, int);
@@ -950,14 +950,14 @@ void hkArrayBase_pushBack_hkaPredictiveCompressedAnimation(hkArrayBase* apArg1, 
     if (((uint8_t*)apArg1->m_data + ((__int64)apArg1->m_size * 0x20)) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + ((__int64)apArg1->m_size * 0x20));
-        sub->m0 = t->m_staticTranslationTolerance;
-        sub->m4 = t->m_staticRotationTolerance;
-        sub->m8 = t->m_staticScaleTolerance;
-        sub->mc = t->m_staticFloatTolerance;
-        sub->m10 = t->m_dynamicTranslationTolerance;
-        sub->m14 = t->m_dynamicRotationTolerance;
-        sub->m18 = t->m_dynamicScaleTolerance;
-        sub->m1c = t->m_dynamicFloatTolerance;
+        sub->m_staticTranslationTolerance = t->m_staticTranslationTolerance;
+        sub->m_staticRotationTolerance = t->m_staticRotationTolerance;
+        sub->m_staticScaleTolerance = t->m_staticScaleTolerance;
+        sub->m_staticFloatTolerance = t->m_staticFloatTolerance;
+        sub->m_dynamicTranslationTolerance = t->m_dynamicTranslationTolerance;
+        sub->m_dynamicRotationTolerance = t->m_dynamicRotationTolerance;
+        sub->m_dynamicScaleTolerance = t->m_dynamicScaleTolerance;
+        sub->m_dynamicFloatTolerance = t->m_dynamicFloatTolerance;
     }
     ++apArg1->m_size;
 }
@@ -990,14 +990,14 @@ struct TrackCompressionParams
 
 struct Object3
 {
-    int m0;
-    int m4;
-    int m8;
-    int mc;
-    int m10;
-    int m14;
-    int m18;
-    int m1c;
+    int m_staticTranslationTolerance;
+    int m_staticRotationTolerance;
+    int m_staticScaleTolerance;
+    int m_staticFloatTolerance;
+    int m_dynamicTranslationTolerance;
+    int m_dynamicRotationTolerance;
+    int m_dynamicScaleTolerance;
+    int m_dynamicFloatTolerance;
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -1012,14 +1012,14 @@ void hkArray_pushBack_hkaPredictiveCompressedAnimation(hkArray_hkaPredictiveComp
     if (((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 32) != 0)
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 32);
-        sub->m0 = e->m_staticTranslationTolerance;
-        sub->m4 = e->m_staticRotationTolerance;
-        sub->m8 = e->m_staticScaleTolerance;
-        sub->mc = e->m_staticFloatTolerance;
-        sub->m10 = e->m_dynamicTranslationTolerance;
-        sub->m14 = e->m_dynamicRotationTolerance;
-        sub->m18 = e->m_dynamicScaleTolerance;
-        sub->m1c = e->m_dynamicFloatTolerance;
+        sub->m_staticTranslationTolerance = e->m_staticTranslationTolerance;
+        sub->m_staticRotationTolerance = e->m_staticRotationTolerance;
+        sub->m_staticScaleTolerance = e->m_staticScaleTolerance;
+        sub->m_staticFloatTolerance = e->m_staticFloatTolerance;
+        sub->m_dynamicTranslationTolerance = e->m_dynamicTranslationTolerance;
+        sub->m_dynamicRotationTolerance = e->m_dynamicRotationTolerance;
+        sub->m_dynamicScaleTolerance = e->m_dynamicScaleTolerance;
+        sub->m_dynamicFloatTolerance = e->m_dynamicFloatTolerance;
     }
     ++apArg1->m_size;
 }

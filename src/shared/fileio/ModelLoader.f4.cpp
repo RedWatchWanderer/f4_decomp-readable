@@ -14,6 +14,7 @@
 #include "TESForm.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSSimpleList.h"
 #include "BSHandleRefObject.h"
@@ -114,76 +115,6 @@ namespace ns_QueuedReference_GetDescription {
 int FormatTextBuffer(char* apBuffer, size_t auiBufferSize, const char* apFormat, ...);
 
 
-class TESForm
-{
-public:
-    virtual void vfunc00();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void vfunc05();
-    virtual void vfunc06();
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual void Load();
-    virtual void LoadPartial();
-    virtual void LoadEdit();
-    virtual void CreateDuplicateForm();
-    virtual void AddChange();
-    virtual void RemoveChange();
-    virtual void FindInFileFast();
-    virtual void CheckSaveGame();
-    virtual void SaveGame();
-    virtual void LoadGame();
-    virtual void InitLoadGame();
-    virtual void FinishLoadGame();
-    virtual void Revert();
-    virtual void InitItemImpl();
-    virtual void GetRevertFile();
-    virtual void GetDescriptionOwnerFile();
-    virtual void GetSavedFormType();
-    virtual void GetFormDetailedString();
-    virtual void GetKnown();
-    virtual void GetRandomAnim();
-    virtual void GetPlayable();
-    virtual void IsHeadingMarker();
-    virtual void IsHeadtrackMarker();
-    virtual void GetDangerous();
-    virtual void QHasCurrents();
-    virtual void GetObstacle();
-    virtual void QIsLODLandObject();
-    virtual void GetOnLocalMap();
-    virtual void GetMustUpdate();
-    virtual void SetOnLocalMap();
-    virtual void GetIgnoredBySandbox();
-    virtual void SetDelete();
-    virtual void SetAltered();
-    virtual void SaveObjectBound();
-    virtual void LoadObjectBound();
-    virtual void SavePreviewTransform();
-    virtual void LoadPreviewTransform();
-    virtual void IsBoundObject();
-    virtual void IsObject();
-    virtual void IsMagicItem();
-    virtual void IsWater();
-    virtual void vfunc50();
-    virtual void vfunc51();
-    virtual void GetRefCount();
-    virtual void GetTextForParsedSubTag();
-    virtual void Copy();
-    virtual void BelongsInGroup();
-    virtual void CreateGroupData();
-    virtual void GetFormEditorIDLength();
-    virtual const char* GetFormEditorID() const;
-
-    uint64_t SourceFiles;
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
-
 class TESObjectREFR : public TESForm, public BSHandleRefObject
 {
 public:
@@ -231,18 +162,13 @@ struct SmartPtr
 
     SmartPtr& operator=(TESObjectREFR* apObject)
     {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-            {
-                apObject->IncRefCount();
-            }
+        if (m_pObject != apObject) {
             TESObjectREFR* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
             m_pObject = apObject;
             if (pOld)
-            {
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -1536,15 +1462,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }
@@ -1936,25 +1862,6 @@ bool QueuedReference::PopulateProjectToLoadArray(const TESObjectREFR &arRefr, co
 
 // @f4 0x1400e30a0  shared/fileio/ModelLoader.cpp:998
 namespace ns_QueuedReference_CreateAnimationGraph {
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
 {
@@ -1992,17 +1899,6 @@ private:
 template <int N>
 class BSStaticStringT : public BSStringT<char, N, FixedLengthMemoryManagementPol> {};
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-};
-
-
-
 class BSIntrusiveRefCounted
 {
 public:
@@ -2019,7 +1915,7 @@ public:
     {
         if (_InterlockedDecrement(&uiRefCount) == 0) {
             this->~BipedAnim();
-            MemoryManager::GetSingleton().Deallocate(this, false);
+            MemoryManager::Instance().Deallocate(this, false);
         }
     }
 };
@@ -2397,11 +2293,6 @@ namespace ns_ModelLoader_ctor {
 class BSThread;
 class ModelLoader;
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned auiAlignment, bool abAlignmentRequired);
-
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
     unsigned previous;
@@ -2459,9 +2350,7 @@ public:
 class BackgroundProcessThread : public BSThread {
 public:
     static void *operator new(size_t aSize) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), aSize, 0x40, true);
+        return MemoryManager::Instance().Allocate(aSize, 0x40, true);
     }
     BackgroundProcessThread();
     char threadData[0x1400];
@@ -2544,15 +2433,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   NiPointer &operator=(const NiPointer &aRhs) { return *this = aRhs.m_pObject; }
   operator T *() const { return m_pObject; }
@@ -2587,21 +2476,26 @@ public:
 
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(
-    HandleType &aHandle, NiPointer<T> &spSmartPointerOut) throw() {
-  const unsigned iBits = aHandle.iBits;
-  if (iBits) {
-    const unsigned iIndex = iBits & 0x1fffff;
-    const unsigned iAge = iBits & 0x3e00000;
-    HandleEntry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.pObject);
-    if (!(rEntry.iHandleEntryBits & 0x4000000) ||
-        (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        ((unsigned)spSmartPointerOut.m_pObject->uiRefCount >> 11) != iIndex)
-      spSmartPointerOut = 0;
-  } else {
-    spSmartPointerOut = 0;
-  }
-  return spSmartPointerOut.m_pObject != 0;
+    HandleType &aHandle, NiPointer<T> &spSmartPointerOut) throw()
+{
+    const unsigned int bits = aHandle.iBits;
+    if (bits)
+    {
+        const unsigned int index = bits & 0x1fffff;
+        const unsigned int age = bits & 0x3e00000;
+        HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+        spSmartPointerOut = static_cast<T*>(rEntry.pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->uiRefCount) >> 11) != index)
+        {
+            aHandle.iBits = 0;
+            spSmartPointerOut = 0;
+        }
+    }
+    else
+    {
+        spSmartPointerOut = 0;
+    }
+    return spSmartPointerOut.m_pObject != 0;
 }
 
 typedef BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>
@@ -2649,9 +2543,6 @@ class BSFaceGenPendingHeadData : public QueuedFile {
 public:
   BSFaceGenPendingHeadData(TESNPC *, ObjectRefHandle, bool, bool, bool,
                            IO_TASK_PRIORITY, QueuedFile *);
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 
   TESNPC *pNPC;
   ObjectRefHandle hRef;
@@ -3295,9 +3186,6 @@ struct FilenameNode : FilenameList {
         m_pkNext = 0;
     }
 
-    static void *operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 class ModelLoader {
@@ -3312,7 +3200,7 @@ FilenameList *ModelLoader::CopyFilenameList(FilenameList *apList, FilenameList *
     for (; apList; apList = apList->m_pkNext) {
         const char *pName = apList->m_item;
         size_t uiLen = strlen(pName) + 1;
-        char *pCopy = static_cast<char *>(MemoryManager::Instance().Allocate(uiLen, 0, false));
+        char *pCopy = static_cast<char *>(operator new[](uiLen));
         strcpy_s(pCopy, uiLen, pName);
         if (pCopy) {
             if (dest->m_item) {
@@ -7734,13 +7622,6 @@ class TESObjectREFR : public TESForm, public BSHandleRefObject
 };
 
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase() throw();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const throw();
-};
-
 class TESNPC
 {
 public:
@@ -7800,22 +7681,22 @@ bool QueuedHead::TryCompleteTask()
 {
     ScopedMemoryContext scope(0x4d);
     BSPointerHandleSmartPointer<RefManager> spref(hRef);
-    TESNPC* pBaseNPC = pNPC;
-    if (spref.getPtr() && pBaseNPC)
+    TESNPC* pnpc = pNPC;
+    if (spref.getPtr() && pnpc)
     {
         if (!bGeneticsApplied)
         {
-            if (pBaseNPC->kKeywords.HasKeyword(PlayerChildKeyword_pForm, 0))
+            if (pnpc->kKeywords.HasKeyword(PlayerChildKeyword_pForm, 0))
             {
                 TESNPC* pMale = PlayerSpouseFemale_pForm;
                 TESNPC* pFemale = PlayerSpouseMale_pForm;
-                const TESNPC* pFaceNPC = TESNPC_GetRootFaceNPC(pBaseNPC);
+                const TESNPC* pFaceNPC = TESNPC_GetRootFaceNPC(pnpc);
                 if (pMale && pFemale && pFaceNPC)
                 {
                     if (pPlayer->GetSex() == SEX_MALE)
-                        BSFaceGenUtils::ApplyGeneticsToActor(*pFemale, *pMale, const_cast<TESNPC&>(*pFaceNPC), pBaseNPC);
+                        BSFaceGenUtils::ApplyGeneticsToActor(*pFemale, *pMale, const_cast<TESNPC&>(*pFaceNPC), pnpc);
                     else
-                        BSFaceGenUtils::ApplyGeneticsToActor(*pMale, *pFemale, const_cast<TESNPC&>(*pFaceNPC), pBaseNPC);
+                        BSFaceGenUtils::ApplyGeneticsToActor(*pMale, *pFemale, const_cast<TESNPC&>(*pFaceNPC), pnpc);
                     bFaceChanged = true;
                 }
             }
@@ -7823,7 +7704,7 @@ bool QueuedHead::TryCompleteTask()
         }
         if (!bCustomMorphsApplied)
         {
-            if (!BSFaceGenManager::CheckNPCUsesPreCalcFace(pBaseNPC))
+            if (!BSFaceGenManager::CheckNPCUsesPreCalcFace(pnpc))
                 bFaceChanged = true;
             bCustomMorphsApplied = true;
         }

@@ -8,7 +8,7 @@
 #include "Actor.h"
 #include "AITimer.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <float.h>
 #include "shared/CombatObjectBase.h"
@@ -572,10 +572,10 @@ void CombatTargetSelectorStandard_FinishLoadGame(CombatTargetSelectorStandard* a
 	if (apThis->pCombatController)
 	{
 	CombatPtr_ctor(&kLocalm28, apThis);
-	unsigned int v0 = CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
+	unsigned int eventID = CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
 	unsigned __int64 u102 = apThis->pCombatController;
 	kLocalm28.pfn10 = CombatDelegateUtilities_CombatDelegateFactory1_EvaluateFunction_CombatTargetSelectorStandard;
-	CombatEventSource_Register(u102, v0, &kLocalm28);
+	CombatEventSource_Register(u102, eventID, &kLocalm28);
 	}
 }
 }   // namespace ns_CombatTargetSelectorStandard_FinishLoadGame
@@ -860,7 +860,7 @@ struct CombatTargetSelectorPreferred {
     uint32_t hTarget;       // 18 (a form ID)
     uint32_t ePriority;       // 1C
     uint8_t unk20[8];     // 20
-    uint8_t unk28[8];     // 28
+    uint8_t UpdateTimer[8];     // 28
     uint32_t hPreferredTarget;       // 30 (a form ID)
 };
 
@@ -876,7 +876,7 @@ void CombatTargetSelectorPreferred_LoadGame(CombatTargetSelectorPreferred* selec
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &selector->hTarget);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &selector->ePriority, 4, 4);
     CombatFlagsT_int_LoadGame(selector->unk20, apLoadGameBuffer);
-    AITimer_LoadGame(selector->unk28, apLoadGameBuffer);
+    AITimer_LoadGame(selector->UpdateTimer, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(apLoadGameBuffer, &selector->hPreferredTarget);
 }
 }   // namespace ns_CombatTargetSelectorPreferred_LoadGame
@@ -1552,11 +1552,6 @@ void CombatTargetSelectorRandom_dtor(CombatTargetSelectorRandom* object)
 
 // @f4 0x1410a5570
 namespace ns_AutoRegisterCombatObject_CombatTargetSelectorFixed_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatTargetSelectorFixed;
@@ -1614,10 +1609,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatTargetSelectorFixe
 {
     object->AutoRegisterCombatObject<CombatTargetSelectorFixed>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1625,11 +1617,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatTargetSelectorFixe
 
 // @f4 0x1410a55c0
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatTargetSelectorPreferred {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatTargetSelectorPreferred;
@@ -1687,10 +1674,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatTargetSelectorPref
 {
     object->AutoRegisterCombatObject<CombatTargetSelectorPreferred>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1698,11 +1682,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatTargetSelectorPref
 
 // @f4 0x1410a5610
 namespace ns_AutoRegisterCombatObject_CombatTargetSelectorRandom_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatTargetSelectorRandom;
@@ -1760,10 +1739,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatTargetSelectorRand
 {
     object->AutoRegisterCombatObject<CombatTargetSelectorRandom>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1771,11 +1747,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatTargetSelectorRand
 
 // @f4 0x1410a5660
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatTargetSelectorStandard {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatTargetSelectorStandard;
@@ -1833,10 +1804,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatTargetSelectorStan
 {
     object->AutoRegisterCombatObject<CombatTargetSelectorStandard>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1844,11 +1812,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatTargetSelectorStan
 
 // @f4 0x1410a56b0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelectorFixed {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatTargetSelectorFixed;
@@ -1897,10 +1860,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatTargetSelectorFixed, BS
 {
     object->AutoRegisterCreator<CombatTargetSelectorFixed, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1908,11 +1868,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatTargetSelectorFixed, BS
 
 // @f4 0x1410a5700
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelectorPreferred {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatTargetSelectorPreferred;
@@ -1961,10 +1916,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatTargetSelectorPreferred
 {
     object->AutoRegisterCreator<CombatTargetSelectorPreferred, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1973,19 +1925,9 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatTargetSelectorPreferred
 // @f4 0x1410a5750
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelectorRandom {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
-
 inline void ReleaseMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    operator delete(memory);
 }
 
 // Creator base for CombatObjectBase factories: the virtual destructor releases the object when the delete flag is set.
@@ -2011,11 +1953,6 @@ template class IBSTCreator<CombatObjectBase>;
 
 // @f4 0x1410a57a0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTargetSelectorStandard {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatTargetSelectorStandard;
@@ -2064,10 +2001,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatTargetSelectorStandard,
 {
     object->AutoRegisterCreator<CombatTargetSelectorStandard, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2075,11 +2009,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatTargetSelectorStandard,
 
 // @f4 0x1410a57f0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTargetSelectorFixed {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatTargetSelectorFixed;
@@ -2119,10 +2048,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatTarge
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorFixed, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2130,11 +2056,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatTarge
 
 // @f4 0x1410a5840
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTargetSelectorPreferred {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatTargetSelectorPreferred;
@@ -2174,10 +2095,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatTarge
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorPreferred, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2185,11 +2103,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatTarge
 
 // @f4 0x1410a5890
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTargetSelectorRandom {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatTargetSelectorRandom;
@@ -2229,10 +2142,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatTarge
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorRandom, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2240,11 +2150,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatTarge
 
 // @f4 0x1410a58e0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTargetSelectorStandard {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatTargetSelectorStandard;
@@ -2284,10 +2189,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatTarge
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatTargetSelectorStandard, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2295,11 +2197,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatTarge
 
 // @f4 0x1410a5930
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTargetSelectorFixed {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatTargetSelectorFixed;
@@ -2328,10 +2225,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatTargetSelectorFixed, Comb
 {
     object->BSTDerivedCreator<CombatTargetSelectorFixed, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2339,11 +2233,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatTargetSelectorFixed, Comb
 
 // @f4 0x1410a5980
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTargetSelectorPreferred {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatTargetSelectorPreferred;
@@ -2372,10 +2261,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatTargetSelectorPreferred, 
 {
     object->BSTDerivedCreator<CombatTargetSelectorPreferred, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2383,11 +2269,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatTargetSelectorPreferred, 
 
 // @f4 0x1410a59d0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTargetSelectorRandom {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatTargetSelectorRandom;
@@ -2416,10 +2297,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatTargetSelectorRandom, Com
 {
     object->BSTDerivedCreator<CombatTargetSelectorRandom, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2427,11 +2305,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatTargetSelectorRandom, Com
 
 // @f4 0x1410a5a20
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTargetSelectorStandard {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatTargetSelectorStandard;
@@ -2460,10 +2333,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatTargetSelectorStandard, C
 {
     object->BSTDerivedCreator<CombatTargetSelectorStandard, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2474,11 +2344,6 @@ namespace ns_CombatTargetSelector_scalar_deleting_dtor {
 class CombatTargetSelector;
 struct CombatTargetSelectorOwner;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState) throw();
-void MemoryManager_Deallocate(void* pool, void* block, uint32_t flags) throw();
 void CombatController_RemoveTargetSelector(CombatTargetSelectorOwner* owner, CombatTargetSelector* selector) throw();  // detaches the selector
 void CombatObjectBase_dtor(CombatTargetSelector* selector) throw();                                   // base destructor
 
@@ -2502,10 +2367,7 @@ CombatTargetSelector* CombatTargetSelector_scalar_deleting_dtor(CombatTargetSele
 {
     selector->CombatTargetSelector::~CombatTargetSelector();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, selector, 0);
+        operator delete(selector);
     }
     return selector;
 }
@@ -2516,11 +2378,6 @@ namespace ns_CombatTargetSelectorFixed_scalar_deleting_dtor {
 class CombatTargetSelector;
 struct CombatTargetSelectorOwner;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState) throw();
-void MemoryManager_Deallocate(void* pool, void* block, uint32_t flags) throw();
 void CombatController_RemoveTargetSelector(CombatTargetSelectorOwner* owner, CombatTargetSelector* selector) throw();  // detaches the selector
 void CombatObjectBase_dtor(CombatTargetSelector* selector) throw();                                   // base destructor
 
@@ -2544,10 +2401,7 @@ CombatTargetSelector* CombatTargetSelectorFixed_scalar_deleting_dtor(CombatTarge
 {
     selector->CombatTargetSelector::~CombatTargetSelector();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, selector, 0);
+        operator delete(selector);
     }
     return selector;
 }
@@ -2565,17 +2419,13 @@ struct CombatTargetSelectorPreferred
     CombatController* pCombatController; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
 extern unsigned char CombatTargetSelector_vftable[];
 extern unsigned char CombatTargetSelectorStandard_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* CombatEventSource_Unregister(void*, int, void*);
 void* CombatController_RemoveTargetSelector(void*, CombatTargetSelectorPreferred*);
 void* CombatPtr_ctor(void*, CombatTargetSelectorPreferred*);
 void* CombatObjectBase_dtor(CombatTargetSelectorPreferred*);
-void* MemoryManager_Deallocate(void*, CombatTargetSelectorPreferred*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 CombatTargetSelectorPreferred* CombatTargetSelectorPreferred_scalar_deleting_dtor(CombatTargetSelectorPreferred* apArg1, int apArg2)
 {
@@ -2586,20 +2436,16 @@ CombatTargetSelectorPreferred* CombatTargetSelectorPreferred_scalar_deleting_dto
         CombatPtr_ctor(tmp, apArg1);
         CombatEventSource_Unregister(apArg1->pCombatController, CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID, tmp);
     }
-    void* value3 = apArg1->pCombatController;
+    void* combatController = apArg1->pCombatController;
     apArg1->m0 = CombatTargetSelector_vftable;
-    if (value3 != 0)
+    if (combatController != 0)
     {
-        CombatController_RemoveTargetSelector(value3, apArg1);
+        CombatController_RemoveTargetSelector(combatController, apArg1);
     }
     CombatObjectBase_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2610,11 +2456,6 @@ namespace ns_CombatTargetSelectorRandom_scalar_deleting_dtor {
 class CombatTargetSelector;
 struct CombatTargetSelectorOwner;
 
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void* pool, int* initState) throw();
-void MemoryManager_Deallocate(void* pool, void* block, uint32_t flags) throw();
 void CombatController_RemoveTargetSelector(CombatTargetSelectorOwner* owner, CombatTargetSelector* selector) throw();  // detaches the selector
 void CombatObjectBase_dtor(CombatTargetSelector* selector) throw();                                   // base destructor
 
@@ -2638,10 +2479,7 @@ CombatTargetSelector* CombatTargetSelectorRandom_scalar_deleting_dtor(CombatTarg
 {
     selector->CombatTargetSelector::~CombatTargetSelector();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, selector, 0);
+        operator delete(selector);
     }
     return selector;
 }
@@ -2649,12 +2487,7 @@ CombatTargetSelector* CombatTargetSelectorRandom_scalar_deleting_dtor(CombatTarg
 
 // @f4 0x1410a5ca0
 namespace ns_CombatTargetSelectorStandard_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern uint32_t CombatEventT_CombatUnreachableTargetAddedEvent_uiEventID;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 struct Handle
 {
@@ -2688,12 +2521,6 @@ public:
 class CombatTargetSelectorStandard : public CombatTargetSelector
 {
 public:
-    static void operator delete(void* memory)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
-    }
 
     virtual ~CombatTargetSelectorStandard() throw()
     {
@@ -2731,10 +2558,6 @@ void CombatTargetSelector_ClearCombatController(CombatTargetSelector* self)
 
 // @f4 0x1410a5d60  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatTargetSelectorFixed_CombatObjectBase_Create {
-extern "C" void MemoryManager_UpdateInitState(void* owner, void* lock);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t a3, bool a4);
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" uint8_t NiRefObject_vftable[];
 extern "C" uint8_t CombatTargetSelectorFixed_vftable[];
 extern "C" long NiRefObject_ms_uiObjects;
@@ -2753,10 +2576,7 @@ struct Obj
 // src: reasoned name — creates a combat target selector.
 Obj* BSTDerivedCreator_CombatTargetSelectorFixed_CombatObjectBase_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    Obj* object = (Obj*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x28, 0, false);
+    Obj* object = (Obj*)operator new(0x28);
     if (object)
     {
         object->m_pVtable = NiRefObject_vftable;
@@ -2776,12 +2596,6 @@ Obj* BSTDerivedCreator_CombatTargetSelectorFixed_CombatObjectBase_Create()
 
 // @f4 0x1410a5dd0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatTargetSelectorPreferred_CombatObjectBase_Create {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-
 extern long NiRefObject_ms_uiObjects;
 
 class NiRefObject {
@@ -2851,10 +2665,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x1410a5dd0
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Derived), 0, false);
+    void* storage = operator new(sizeof(Derived));
     return new (storage) Derived;
 }
 
@@ -2863,23 +2674,11 @@ template CombatObjectBase* BSTDerivedCreator<CombatTargetSelectorPreferred, Comb
 
 // @f4 0x1410a5e50  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatTargetSelectorRandom_CombatObjectBase_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 extern volatile long NiRefObject_ms_uiObjects;
 
 // src: RTTI
 class NiRefObject {
 public:
-    static void* operator new(size_t size) { return GetMemoryManager()->Allocate(size, 0, false); }
     static void operator delete(void* memory);
 
     NiRefObject() : refCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
@@ -2925,17 +2724,6 @@ CombatTargetSelector* BSTDerivedCreator_CombatTargetSelectorRandom_CombatObjectB
 
 // @f4 0x1410a5ee0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatTargetSelectorStandard_CombatObjectBase_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 extern volatile long NiRefObject_ms_uiObjects;
 
 class NiRefObject {
@@ -2945,7 +2733,6 @@ public:
     }
     virtual ~NiRefObject();
 
-    static void* operator new(size_t size) { return GetMemoryManager()->Allocate(size, 0, false); }
     static void operator delete(void* memory);
 
     uint32_t refCount;

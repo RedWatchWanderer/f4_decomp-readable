@@ -22,28 +22,10 @@
 #include "types/BSAnimationGraphEvent.h"
 #include "NiPointer.h"
 #include "BSHandleRefObject.h"
+#include "NewOverloads.h"
 
 // @f4 0x140c8a960  game/magic/ValueModifierEffect.cpp:86
 namespace ns_ValueModifierEffect_Instantiate {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    __forceinline static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer;
-    }
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apState);
-};
-
 struct MemoryContextGuard
 {
     MemoryContextGuard(uint32_t ctx) : uiOld(etMemContextS) { etMemContextS = ctx; }
@@ -77,7 +59,6 @@ public:
     ActiveEffect(Actor* apCaster, MagicItem* apSpell, EffectItem* apEffect);
     virtual ~ActiveEffect();
 
-    __forceinline static void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
     static void operator delete(void*) {}
 
     char pad08[0x80 - 0x08];
@@ -212,13 +193,6 @@ public:
     MagicTarget::SpellDispelData* pPostUpdateDispelList;
     unsigned char ucFlags;
 };
-
-// src: PC_PDB_2019 IMovementState
-class IMovementState {
-public:
-    virtual ~IMovementState();
-};
-
 
 // src: RTTI (Actor), PC_PDB_2019 (bases)
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState {

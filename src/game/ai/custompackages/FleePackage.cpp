@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "BSSimpleList.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -1483,10 +1483,6 @@ void UInt32Array::ForEachRemovable(void* aFunctor, bool abRemoveFast) {
 }   // namespace ns_BSTArray_ConditionalRemove_lambda_9205c370
 
 // @f4 0x140f56530
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class FleePackage;
 
@@ -1498,10 +1494,7 @@ void* ScalarDeletingDestructor(FleePackage* object, unsigned int flags)
 {
     FleePackage_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

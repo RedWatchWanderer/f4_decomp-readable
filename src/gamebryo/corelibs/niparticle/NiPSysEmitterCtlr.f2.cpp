@@ -5,7 +5,7 @@
 #include "NiRefObject.h"
 #include <math.h>
 #include <cmath>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/NiStream.h"
 #include "types/NiFloatKey.h"
 #include "types/NiBoolKey.h"
@@ -124,19 +124,11 @@ class NiBoolInterpolator;
 class NiPSysModifierCtlr;
 extern bool NiPSysModifierCtlr_LinkObject(NiPSysModifierCtlr *self, NiStream &kStream);
 extern NiObject *NiStream_GetObjectFromLinkID(NiStream *self);
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, size_t aSize, unsigned auiAlignment, bool abAlignmentRequired);
 extern void NiFloatInterpolator_ReplaceKeys(NiFloatInterpolator *self, NiFloatKey *pkKeys, unsigned uiNumKeys, int eType);
 extern void NiBoolInterpolator_ReplaceKeys(NiBoolInterpolator *self, NiBoolKey *pkKeys, int eType, unsigned uiNumKeys);
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 class NiInterpolator : public NiObject {
     char interpolatorState[0x20];
 public:
-    static void *operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), size, 0, false);
-    }
 };
 class NiFloatInterpolator : public NiInterpolator {
 public:

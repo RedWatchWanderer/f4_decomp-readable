@@ -1,13 +1,9 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <functional>
 #include <memory>
 
 // @f4-second-body 0x140021bd0
-inline void operator delete[](void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 template<class T, int N> class DynamicMemoryManagementPol {};
 

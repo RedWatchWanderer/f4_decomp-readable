@@ -20,6 +20,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "NewOverloads.h"
 
 // @f4 0x1414467f0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -294,10 +295,6 @@ void BSScript_Object_dtor(Object* object);
 
 // The pool script objects live in.
 struct ObjectPool;
-extern ObjectPool MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(ObjectPool* pool, int32_t* initState);
-void MemoryManager_Deallocate(ObjectPool* pool, void* block, uint32_t flags);
 
 // Holds a reference to a bound script object.
 struct BSTSmartPointer_BSScript_Object
@@ -308,9 +305,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+            ourFree(object);
         }
     }
 
@@ -583,10 +578,6 @@ void BSScript_Internal_BindCObject_TESAmmo(PayloadLink** self, void* akCObj, IOb
 
 // @f4 0x141447430
 namespace ns_BSScript_NativeFunction0_TESObjectWEAP_TESAmmo_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_TESObjectWEAP_TESAmmo_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -594,11 +585,7 @@ void* BSScript_NativeFunction0_TESObjectWEAP_TESAmmo_scalar_deleting_dtor(void* 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -606,13 +593,6 @@ void* BSScript_NativeFunction0_TESObjectWEAP_TESAmmo_scalar_deleting_dtor(void* 
 
 // @f4 0x141447490
 namespace ns_BSScript_NativeFunction2_scalar_deleting_dtor_TESObjectWEAP {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 struct ScriptObject
 {
     void BSScript_NF_util_NativeFunctionBase_dtor();
@@ -624,9 +604,7 @@ ScriptObject* ScriptObject::BSScript_NativeFunction2_scalar_deleting_dtor_TESObj
     BSScript_NF_util_NativeFunctionBase_dtor();
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -942,18 +920,7 @@ namespace BSScript {
 class IVirtualMachine;
 class Stack;
 
-class Variable {
-public:
-    uint64_t VarType;
-    union {
-        int32_t i;
-        uint32_t u;
-        float f;
-        bool b;
-        void* p;
-        uint64_t raw;
-    } uiValue;
-};
+class Variable;
 
 class StackFrame {
 public:

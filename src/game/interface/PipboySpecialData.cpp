@@ -6,6 +6,7 @@
 #include <new>
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <atomic>
 #include "shared/EntryManager.h"
@@ -626,11 +627,7 @@ namespace ns_MainStatusHandler_scalar_deleting_dtor_PipboySpecialData {
 extern "C" {
     extern char MainStatusHandler_vftable_2[];
     extern char BSTEventSink_MainStatus_StageEvent_vftable[];
-    extern int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
     void MainStatus_UnregisterForStageEvents(void*);
-    void MemoryManager_UpdateInitState(void*, void*);
-    void MemoryManager_Deallocate(void*, void*, void*);
 }
 
 struct MainStatusHandler_scalar_deleting_dtor_PipboySpecialData {
@@ -645,9 +642,7 @@ MainStatusHandler_scalar_deleting_dtor_PipboySpecialData::MainStatusHandler_scal
     MainStatus_UnregisterForStageEvents(this);
     vptr = BSTEventSink_MainStatus_StageEvent_vftable;
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
 }
 }   // namespace ns_MainStatusHandler_scalar_deleting_dtor_PipboySpecialData
@@ -655,11 +650,8 @@ MainStatusHandler_scalar_deleting_dtor_PipboySpecialData::MainStatusHandler_scal
 // @f4 0x140c40400
 namespace ns_PipboySpecialData_scalar_deleting_dtor {
 extern "C" {
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
     extern char PipboyDataGroup_vftable[];
     extern char BSTEventSink_ActorValueEvents_ActorValueChangedEvent_vftable[];
-    void MemoryManager_UpdateInitState(char*, unsigned int*);
 }
 
 struct PipboyValueChangedEvent;
@@ -680,9 +672,7 @@ extern "C" void* PipboySpecialData_scalar_deleting_dtor(void* p, unsigned int fl
     DeleteCriticalSection((CRITICAL_SECTION*)(self + 0x60));
     ((BSTEventSource<PipboyValueChangedEvent>*)(self + 8))->~BSTEventSource();
     if (f & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+        operator delete(p);
     }
     return p;
 }

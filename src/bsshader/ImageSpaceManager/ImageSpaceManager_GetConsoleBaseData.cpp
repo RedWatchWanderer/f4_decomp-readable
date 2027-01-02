@@ -1,22 +1,13 @@
 #include "f4_common.h"
+#include "NewOverloads.h"
 
 struct ImageSpaceBaseData;
 class ImageSpaceManager;
-class MemoryManager;
 class ImageSpaceManager {
 public:
     ::ImageSpaceBaseData * GetConsoleBaseData();
 };
-class MemoryManager {
-    friend class ::ImageSpaceManager;
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope {
@@ -35,10 +26,7 @@ public:
 
     MemoryContextScope ctx0(0x1f);
     if (*(int64_t *)(self + 0x78) == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-        }
-        v4 = (uint32_t *)(((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x58, 0, false))));
+        v4 = (uint32_t *)(((uint8_t *)(operator new(0x58))));
         if (v4 != (uint32_t *)0x0) {
             v2 = *(uint32_t **)(self + 0x60);
             *v4 = *v2;

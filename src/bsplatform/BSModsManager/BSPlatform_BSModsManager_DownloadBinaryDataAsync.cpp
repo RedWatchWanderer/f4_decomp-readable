@@ -1,12 +1,12 @@
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <functional>
 #include <memory>
 #include "shared/DynamicMemoryManagementPol.h"
 #include "types/BSStorage.h"
 
 extern void *AllocateDefaultAlignedBytes(size_t);
-inline void operator delete[](void *p) { MemoryManager::Instance().Deallocate(p, false); }
 
 class BSSystemFile {
   public:

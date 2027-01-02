@@ -1,9 +1,45 @@
-// NewOverloads.h: the engine's global operator new and operator delete (in the original: bscore/newoverloads.inl), inline
-// calls of the memory manager. The game keeps one copy of each, at 0x1400030d0 and 0x140003110.
-// Do not use it in a file that has a global operator new or operator delete of its own.
+// NewOverloads.h: the engine's global operator new and delete and its malloc family. All of them go to the memory
+// manager. Inline, as in the game: each body compiles to the bytes of the kept copy whose address stands beside it.
 #pragma once
-#include "f4_common.h"
 #include "MemoryManager.h"
 
-inline void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-inline void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
+inline void* operator new(size_t size)                                                   // 0x1400030d0
+{
+    return MemoryManager::Instance().Allocate(size, 0, false);
+}
+
+inline void* operator new[](size_t size)                                                 // 0x140042ee0
+{
+    return MemoryManager::Instance().Allocate(size, 0, false);
+}
+
+inline void operator delete(void* memory)                                                // 0x140003110
+{
+    MemoryManager::Instance().Deallocate(memory, false);
+}
+
+inline void operator delete[](void* memory)                                              // 0x140021bd0
+{
+    MemoryManager::Instance().Deallocate(memory, false);
+}
+
+inline void* ourMalloc(size_t size)                                                      // 0x140027370
+{
+    return MemoryManager::Instance().Allocate(size, 0, false);
+}
+
+inline void ourFree(void* memory)                                                        // 0x140027330
+{
+    MemoryManager::Instance().Deallocate(memory, false);
+}
+
+inline void* ourMemalign(unsigned int alignment, size_t size)                            // 0x1400f40c0
+{
+    return MemoryManager::Instance().Allocate(size, alignment, true);
+}
+
+inline void ourMemalignFree(void* memory)                                                // 0x1400f4110
+{
+    if (memory)
+        MemoryManager::Instance().Deallocate(memory, true);
+}

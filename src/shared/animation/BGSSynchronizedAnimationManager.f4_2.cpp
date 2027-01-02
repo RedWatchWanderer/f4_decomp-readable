@@ -16,6 +16,7 @@
 #include "types/SyncData.h"
 #include "types/ScrapHeap.h"
 #include "BSHandleRefObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x14080e450  shared/animation/BGSSynchronizedAnimationManager.cpp:1380
 namespace ns_BGSSynchronizedAnimationInstance_GetAnimTransformForCharacter {
@@ -82,15 +83,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) throw() {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   T *operator->() const throw() { return m_pObject; }
   operator T *() const throw() { return m_pObject; }
@@ -390,14 +391,8 @@ struct Scene {
   char table[40];
 };
 extern void BSTScatterTableBase_dtor_BGSSynchronizedAnimationManager(void *), BSTObjectArena_Clear_BSFixedString(void *, bool);
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *),
-    MemoryManager_Deallocate(void *, void *, bool);
 inline void freeStorage(void *p) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, false);
+  MemoryManager::Instance().Deallocate(p, false);
 }
 struct SceneEntry {
   unsigned __int64 key;

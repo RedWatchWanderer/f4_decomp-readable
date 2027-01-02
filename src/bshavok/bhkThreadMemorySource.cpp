@@ -13,6 +13,7 @@
 #include "shared/CriticalSection.h"
 #include "types/HeapStats.h"
 #include "types/HeapBlock.h"
+#include "MemoryManager.h"
 
 // @f4 0x141e21cd0  bshavok/bhkThreadMemorySource.cpp:338
 namespace ns_bhkThreadMemorySource_dtor {
@@ -75,10 +76,6 @@ void bhkThreadMemorySource_blockAlloc(bhkThreadMemorySource* object, uint32_t ai
 // @f4 0x141e21db0  bshavok/bhkThreadMemorySource.cpp:1511
 namespace ns_bhkThreadMemorySource_blockFree {
 extern "C" void bhkThreadMemorySource_BaseFree(void* self, void* ptr, int64_t index);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct bhkThreadMemorySource {
     uint8_t unk00[0x78];
@@ -93,20 +90,13 @@ extern "C" void bhkThreadMemorySource_blockFree(bhkThreadMemorySource* self, voi
         bhkThreadMemorySource_BaseFree(self, apPtr, static_cast<int64_t>(ainBytes));
         return;
     }
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, true);
+    MemoryManager::Instance().Deallocate(apPtr, true);
 }
 }   // namespace ns_bhkThreadMemorySource_blockFree
 
 // @f4 0x141e21f70  bshavok/bhkThreadMemorySource.cpp:1552
 namespace ns_bhkThreadMemorySource_bufFree {
 extern "C" void bhkThreadMemorySource_BaseFree(void* self, void* ptr, int64_t index);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct bhkThreadMemorySource {
     uint8_t unk00[0x78];
@@ -121,10 +111,7 @@ extern "C" void bhkThreadMemorySource_bufFree(bhkThreadMemorySource* self, void*
         bhkThreadMemorySource_BaseFree(self, apPtr, static_cast<int64_t>(aiNumBytes));
         return;
     }
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, true);
+    MemoryManager::Instance().Deallocate(apPtr, true);
 }
 }   // namespace ns_bhkThreadMemorySource_bufFree
 
@@ -132,10 +119,6 @@ extern "C" void bhkThreadMemorySource_bufFree(bhkThreadMemorySource* self, void*
 namespace ns_bhkThreadMemorySource_bufRealloc {
 extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dst, size_t dstSize, const void* src, size_t count);
 extern "C" void bhkThreadMemorySource_BaseFree(void* self, void* ptr, int64_t size);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct bhkThreadMemorySource {
     uint8_t unk00[0x78];
@@ -155,10 +138,7 @@ extern "C" void* bhkThreadMemorySource_bufRealloc(bhkThreadMemorySource* self, v
     if (pold >= self->pAllocBase && pold < self->pAddressSpaceEnd) {
         bhkThreadMemorySource_BaseFree(self, pold, static_cast<int64_t>(oldNumBytes));
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pold, true);
+        MemoryManager::Instance().Deallocate(pold, true);
     }
     return presult;
 }
@@ -622,8 +602,7 @@ struct BlockPage { char pad00[0x10]; FreeBlock* pBlocks; char pad18[0x2]; unsign
 FreeBlock* bhkThreadMemorySource_BlockPage_PopBlock(BlockPage* self)
 {
     FreeBlock* pblock = self->pBlocks;
-    FreeBlock* value2 = pblock->pNext;
-    self->pBlocks = value2;
+    self->pBlocks = pblock->pNext;
     self->usFreeElem = (self->usFreeElem + static_cast<uint16_t>(0xffff));
     return pblock;
 }
@@ -659,9 +638,9 @@ struct Node {
 struct List {
     Node* head;
     Node* tail;
-    uint32_t unk10;
+    uint32_t iTotalFreeBlocks;
     uint32_t unk14;
-    uint32_t unk18;
+    uint32_t iTotalBytes;
     uint32_t unk1c;
     uint32_t unk20;
     uint32_t unk24;
@@ -688,8 +667,8 @@ extern "C" void bhkThreadMemorySource_Row_RemoveFullPage(List* self, Node* node)
     uint32_t size = node->usTotalElem;
     node->pRight = nullptr;
     node->pLeft = nullptr;
-    self->unk10 -= size;
-    self->unk18 += 0xFFFFE000U;
+    self->iTotalFreeBlocks -= size;
+    self->iTotalBytes += 0xFFFFE000U;
 }
 
 // @f4 0x141e22a40  bshavok/bhkThreadMemorySource.cpp:230
@@ -1408,10 +1387,9 @@ struct CriticalSectionGuard {
 HeapBlock* __fastcall bhkThreadMemorySource_BaseAllocate(bhkThreadMemorySource* thisPtr, unsigned __int64 ainBytes, int& arOutBytes) {
     CriticalSectionGuard guard(&thisPtr->Lock);
     HeapBlock* result = bhkThreadMemorySource_BaseBlockAllocate(thisPtr, (ainBytes + 15) & 0xFFFFFFFFFFFFFFF0ULL, &arOutBytes);
-    HeapBlock* v8 = result;
     if (guard.section != nullptr) {
         LeaveCriticalSection(&guard.section->CriticalSection);
-        return v8;
+        return result;
     }
     return result;
 }
@@ -2256,17 +2234,17 @@ void bhkThreadMemorySource::ClearFullPages(Row* apRow)
     BlockPage* pstartPage = apRow->pPageList;
     if (!pstartPage)
         return;
-    BlockPage* cur = pstartPage;
+    BlockPage* ppage = pstartPage;
     do {
-        if (cur->usFreeElem == cur->usTotalElem) {
-            BlockPage* page = cur;
+        if (ppage->usFreeElem == ppage->usTotalElem) {
+            BlockPage* page = ppage;
             BlockPage* pleftPage = page->pLeft;
-            if (cur == pleftPage) {
-                cur = 0;
+            if (ppage == pleftPage) {
+                ppage = 0;
             } else {
-                if (cur == pstartPage)
+                if (ppage == pstartPage)
                     pstartPage = pleftPage;
-                cur = cur->pRight;
+                ppage = ppage->pRight;
             }
             BlockPage* next = page->pRight;
             if (next == page) {
@@ -2288,9 +2266,9 @@ void bhkThreadMemorySource::ClearFullPages(Row* apRow)
             BlockPageAllocator_FreeBlock(this, page,
                 (BlockPage*)((((char*)page - pAllocBase) & 0xffffffffffe00000ULL) + (uintptr_t)pAllocBase));
         } else {
-            cur = cur->pRight;
+            ppage = ppage->pRight;
         }
-    } while (cur && cur != pstartPage);
+    } while (ppage && ppage != pstartPage);
 }
 }   // namespace ns_bhkThreadMemorySource_ClearFullPages
 

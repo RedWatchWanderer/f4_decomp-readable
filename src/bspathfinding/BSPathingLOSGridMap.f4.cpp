@@ -5,6 +5,7 @@
 #include <new>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSIntrusiveRefCounted.h"
 #include "BSReadWriteLock.h"
@@ -22,6 +23,7 @@
 #include "types/BSPathingStreamWrite.h"
 #include "enums/BSContainer.h"
 #include "BSTObjectArena.h"
+#include "types/BSNavmesh.h"
 
 // @f4 0x14251b6d0  bspathfinding/BSPathingLOSGridMap.cpp:529
 namespace ns_BSPathingLOSGridMap_SetLOSMapFromSeenTriangles {
@@ -172,25 +174,6 @@ bool BSPathingLOSGridMap::SetLOSMapFromSeenTriangles(
 
 // @f4 0x14251b9a0  bspathfinding/BSPathingLOSGridMap.cpp:585
 namespace ns_BSPathingLOSGridMap_SetSeenTrianglesFromLOSMap {
-class MemoryManager {
-public:
-    void* Allocate(uint64_t aSize, uint32_t aAlignment, bool abAligned);
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-public:
-    static MemoryManager& GetSingleton();
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 namespace BSCRC32 {
     void GenerateCRC(uint32_t& arCRC, uint32_t auiData, uint32_t auiSeed);
 }
@@ -244,7 +227,6 @@ public:
 class BSPathingLOSGrid {
 public:
     BSPathingLOSGrid(BSNavmeshInfo* apInfo);
-    __forceinline void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
     bool SetSeenTrianglesFromLOSMap(BSTSmartPointer<BSPathingLOSMap, BSTSmartPointerIntrusiveRefCount>& aspLOSMap);
 
     char pad[0x28];
@@ -320,44 +302,68 @@ struct BSTScatterTableKernel : BSTScatterTableBase<Traits> {
     template <class Functor>
     bool SetAt(entry_type* apTable, unsigned int aHashValue, const key_type& aKey, const mapped_type& aValue, Functor& arFunctor)
     {
-        if (!apTable)
-            return false;
-        entry_type* entry = &apTable[aHashValue & (this->uiSize - 1)];
-        if (!entry->pNext) {
-            entry->key = aKey;
-            entry->value = aValue;
-            entry->pNext = this->pTerminator;
-            --this->uiFree;
-            return true;
-        }
-        entry_type* p = entry;
-        do {
-            if (p->key == aKey) {
-                p->value = aValue;
-                return true;
+        bool result = false;
+        if (apTable)
+        {
+            entry_type* head = &apTable[aHashValue & (this->uiSize - 1)];
+            if (!head->pNext)
+            {
+                entry_type* const next = this->pTerminator;
+                head->key = aKey;
+                head->value = aValue;
+                head->pNext = next;
+                --this->uiFree;
+                result = true;
             }
-            p = p->pNext;
-        } while (p != this->pTerminator);
-        entry_type* fresh = BSTScatterTableKernel_GetNewEntry_BSPathingLOSGrid(apTable);
-        if (!fresh)
-            return false;
-        unsigned int hash = Traits::hash_policy::CalculateHash(entry->key);
-        entry_type* home = &apTable[hash & (this->uiSize - 1)];
-        if (entry == home) {
-            fresh->key = aKey;
-            fresh->value = aValue;
-            fresh->pNext = entry->pNext;
-            entry->pNext = fresh;
-        } else {
-            while (home->pNext != entry)
-                home = home->pNext;
-            memcpy_s(fresh, sizeof(entry_type), entry, sizeof(entry_type));
-            home->pNext = fresh;
-            entry->key = aKey;
-            entry->value = aValue;
-            entry->pNext = this->pTerminator;
+            else
+            {
+                entry_type* entry = head;
+                do
+                {
+                    if (entry->key == aKey)
+                    {
+                        entry->value = aValue;
+                        result = true;
+                    }
+                    else
+                    {
+                        entry = entry->pNext;
+                    }
+                } while (!result && entry != this->pTerminator);
+                if (!result)
+                {
+                    entry = BSTScatterTableKernel_GetNewEntry_BSPathingLOSGrid(apTable);
+                    if (entry)
+                    {
+                        unsigned int hash = Traits::hash_policy::CalculateHash(head->key);
+                        entry_type* home = &apTable[hash & (this->uiSize - 1)];
+                        if (head == home)
+                        {
+                            // the slot holds the head of this key's own chain: the new entry becomes its second
+                            entry_type* const next = head->pNext;
+                            entry->key = aKey;
+                            entry->value = aValue;
+                            entry->pNext = next;
+                            head->pNext = entry;
+                        }
+                        else
+                        {
+                            // the slot holds an entry of another chain: that one moves to the free slot
+                            while (home->pNext != head)
+                                home = home->pNext;
+                            memcpy_s(entry, sizeof(entry_type), head, sizeof(entry_type));
+                            home->pNext = entry;
+                            entry_type* const next = this->pTerminator;
+                            head->key = aKey;
+                            head->value = aValue;
+                            head->pNext = next;
+                        }
+                        result = true;
+                    }
+                }
+            }
         }
-        return true;
+        return result;
     }
 };
 
@@ -461,10 +467,6 @@ public:
   BSPathingLOSGrid(const MeshPointer &mesh) : pNavMeshInfo(0) {
     Setup(mesh);
   }
-  // Allocation can return null, in which case construction is skipped.
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 extern void BSCRC32_GenerateCRC_2(unsigned &, unsigned, unsigned);
 struct GridTable {
@@ -567,18 +569,10 @@ bool BSPathingLOSGridMap::Setup(const MeshArena &aNavMeshes) {
 namespace ns_BSPathingLOSGrid_Setup_BSTSmartPointer {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-class BSNavmeshInfo;
-class BSPathingStreamWrite;
 
-class BSNavmesh;
 BSNavmeshInfo* BSNavmesh_QNavmeshInfo(BSNavmesh* navMesh);
 
 // src: PC_PDB_2019 0x1424b6fa0
-class BSNavmesh {
-public:
-    uint32_t GetGridCellCount() const;
-    BSNavmeshInfo* QNavmeshInfo() { return BSNavmesh_QNavmeshInfo(this); }
-};
 
 // src: PC_PDB_2019 0x14251c1c0
 struct BSTSmartPointerIntrusiveRefCount;
@@ -591,10 +585,6 @@ public:
 private:
     T* pPtr;
 };
-
-void MemoryManager_UpdateInitState(char* buffer, unsigned int* initFence);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 // src: PC_PDB_2019 0x14251c1c0 and shared array bases
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -668,10 +658,7 @@ void BSPathingLOSGrid::Setup(const BSTSmartPointer<BSNavmesh>& aspNavMesh)
     uint32_t i = 0;
     if (igridCellCount) {
         do {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            MemoryManager& manager = MemoryManager_Instance_cbuffer;
-            void* memory = manager.Allocate(sizeof(BSPathingLOSGridCell), 0, false);
+            void* memory = operator new(sizeof(BSPathingLOSGridCell));
             LOSGridCells.Add(new (memory) BSPathingLOSGridCell(
                 aspNavMesh->QNavmeshInfo(), i));
         } while (++i < igridCellCount);
@@ -1178,12 +1165,6 @@ struct FlagArray
     BSTArrayBase base;                 // 0x10
 };
 
-struct BSPathingLocation
-{
-    char pad00[0x28];
-    uint16_t usTriangle;                 // 0x28
-};
-
 struct Source;
 bool BSNavmeshInfo_GetNavMesh_BSTSmartPointer(Source* source, BSTSmartPointer_BSNavmesh* result);
 IdArray* BSNavmesh_GetTrianglesForGridCell(BSNavmesh* object, uint32_t id);
@@ -1266,16 +1247,6 @@ public:
         bAllSeen = false;
         pNavMeshInfo = nullptr;
         iNavMeshGridCellIndex = UINT32_MAX;
-    }
-
-    void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
-
-    void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     virtual ~BSPathingLOSGridCell();
@@ -1482,7 +1453,6 @@ class BSPathingLOSGridCell {
 public:
     virtual ~BSPathingLOSGridCell();
     virtual void Read(BSPathingStreamRead& stream);
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     BSPathingLOSGridCell() { bAllSeen = false; pNavMeshInfo = 0; iNavMeshGridCellIndex = ~0u; }
     bool bAllSeen;
     BSTArray<char, BSTArrayHeapAllocator> SeenTriangleList;

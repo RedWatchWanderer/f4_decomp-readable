@@ -1239,13 +1239,13 @@ void hkbWorld_updateCharacter(float deltaTime, void* context, hkbCharacter& char
     {
         hkbRagdollDriver_preGenerate(character.m_ragdollDriver, context, 0.0f);
     }
-    Object* result8 = TlsGetValue(hkMonitorStream_m_instance);
-    if (result8->m8 < result8->m18)
+    Object* monitorStream = TlsGetValue(hkMonitorStream_m_instance);
+    if (monitorStream->m8 < monitorStream->m18)
     {
-        Object2* value14 = result8->m8;
-        result8->m8->m0 = "Et";
+        Object2* value14 = monitorStream->m8;
+        monitorStream->m8->m0 = "Et";
         value14->m8 = (int)__rdtsc();
-        result8->m8 = (Object2*)&value14->m10;
+        monitorStream->m8 = (Object2*)&value14->m10;
     }
 }
 }   // namespace ns_hkbWorld_updateCharacter
@@ -1332,12 +1332,6 @@ extern unsigned int hkMemoryRouter_s_memoryRouter;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
-struct hkMemoryAllocator
-{
-    virtual void* v00();
-    virtual void* blockAlloc(unsigned int bytes);
-};
-
 struct ThreadData
 {
     char before[0x58];
@@ -1360,12 +1354,6 @@ namespace ns_hkAllocateChunk_hkbContext {
 extern unsigned int hkMemoryRouter_s_memoryRouter;
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
-
-struct hkMemoryAllocator
-{
-    virtual void* v00();
-    virtual void* blockAlloc(unsigned int bytes);
-};
 
 struct ThreadData
 {
@@ -1525,13 +1513,6 @@ void* hkAllocateStack_hkbSceneCharacters_SceneCharacterInfo(int n)
 namespace ns_hkDeallocateChunk_hkbWorld_StepWorkingData {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct hkMemoryAllocator
-{
-    virtual void unk00();
-    virtual void blockAlloc();
-    virtual void blockFree(void* arg, uint32_t offset);
-};
-
 struct ThreadData
 {
     uint64_t unk00;
@@ -1626,13 +1607,6 @@ void hkDeallocateChunk_hkbContext(void* ptr, uint32_t numberOfObjects)
 // @f4 0x1418c45c0  Havok/common/base/memory/router/hkMemoryRouter.h:327
 namespace ns_hkDeallocateChunk_hkbGeneratorOutput {
 extern uint32_t hkMemoryRouter_s_memoryRouter;
-
-struct hkMemoryAllocator
-{
-    virtual void unk00() = 0;
-    virtual void blockAlloc() = 0;
-    virtual void blockFree(void* arg, uint32_t tableIndex) = 0;
-};
 
 struct ThreadContext
 {
@@ -2534,13 +2508,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -2561,8 +2528,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbAttachmentManager_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x20);
 }
 }   // namespace ns_hkbAttachmentManager_operator_new
 
@@ -2575,13 +2542,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -2606,13 +2566,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -2635,13 +2588,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -2666,13 +2612,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -2695,13 +2634,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -2726,13 +2658,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -2756,13 +2681,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -2783,8 +2701,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbSharedEventQueue_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x38);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x38);
 }
 }   // namespace ns_hkbSharedEventQueue_operator_new
 
@@ -2825,11 +2743,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbAttachmentManager_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x20);
   }
 }
 }   // namespace ns_hkbAttachmentManager_operator_delete
@@ -2841,11 +2759,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbContext_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x60);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x60);
   }
 }
 }   // namespace ns_hkbContext_operator_delete
@@ -2936,11 +2854,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbSharedEventQueue_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x38);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x38);
   }
 }
 }   // namespace ns_hkbSharedEventQueue_operator_delete
@@ -2989,13 +2907,13 @@ extern void hkMapBase_clearAndDeallocate_uint64(uint64_t, uint64_t);
 
 int64_t hkbBehaviorGraph_GenerateWorkingData_scalar_deleting_dtor(int64_t argument1,uint32_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   hkMapBase_clearAndDeallocate_uint64((uint64_t)(argument1), (uint64_t)(hkContainerHeapAllocator_s_alloc));
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x60);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x60);
   }
   return argument1;
 }
@@ -3068,7 +2986,7 @@ struct TlsData {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    hkMemoryAllocator* unk58;
+    hkMemoryAllocator* m_heap;
 };
 
 void* hkbContext_scalar_deleting_dtor(void* arg, uint32_t flags)
@@ -3076,7 +2994,7 @@ void* hkbContext_scalar_deleting_dtor(void* arg, uint32_t flags)
     hkbContext_dtor(arg, flags);
     if ((flags & 1) != 0 && arg != 0) {
         TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->unk58->blockFree(arg, 0x60);
+        tls->m_heap->blockFree(arg, 0x60);
     }
     return arg;
 }
@@ -3273,18 +3191,18 @@ extern "C" __declspec(dllimport) Object3* __stdcall TlsGetValue(int);
 void* hkbSharedEventQueue_scalar_deleting_dtor(hkbSharedEventQueue* apArg1, int apArg2)
 {
     DeleteCriticalSection(apArg1->m_criticalSection, apArg2);
-    int value2 = apArg1->m_queue_m_capacityAndFlags;
+    int oldQueueCapacityAndFlags = apArg1->m_queue_m_capacityAndFlags;
     apArg1->m_queue_m_size = 0;
-    if (value2 >= 0)
+    if (oldQueueCapacityAndFlags >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_queue_m_data, ((value2 & 0x3fffffff) + (value2 & 0x3fffffff) * 4) * 8);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_queue_m_data, ((oldQueueCapacityAndFlags & 0x3fffffff) + (oldQueueCapacityAndFlags & 0x3fffffff) * 4) * 8);
     }
     apArg1->m_queue_m_data = 0;
     apArg1->m_queue_m_capacityAndFlags = 0x80000000;
     if ((apArg2 & 1) != 0)
     {
-        Object3* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result3->m58->blockFree(apArg1, 0x38);
+        Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, 0x38);
     }
     return apArg1;
 }

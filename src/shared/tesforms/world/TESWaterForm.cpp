@@ -9,7 +9,7 @@
 #include "Setting.h"
 #include <math.h>
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include <stdlib.h>
 #include "shared/DispatchSink.h"
@@ -397,13 +397,13 @@ struct TESWaterForm
     void* m0; // +0x0
     uint8_t pad8[0x18];
     void* m20; // +0x20
-    unsigned char m28; // +0x28
+    unsigned char strFullName; // +0x28
     uint8_t pad29[0x3f];
-    unsigned char m68; // +0x68
+    unsigned char NoiseTexture0; // +0x68
     uint8_t pad69[0xf];
-    unsigned char m78; // +0x78
+    unsigned char NoiseTexture1; // +0x78
     uint8_t pad79[0xf];
-    unsigned char m88; // +0x88
+    unsigned char NoiseTexture2; // +0x88
     uint8_t pad89[0x147];
     NiTexture* spNoiseTexture0_m_pObject; // +0x1d0
     NiRefObject* spNoiseTexture1_m_pObject; // +0x1d8
@@ -493,35 +493,35 @@ void TESWaterForm_dtor(TESWaterForm* apThis)
     {
         delete pPlaceableLODWater2;
     }
-    Object4* value10 = apThis->spNoiseTexture2_m_pObject;
+    Object4* noiseTexture2 = apThis->spNoiseTexture2_m_pObject;
     apThis->pPlaceableLODWater = 0;
-    if (value10 != 0)
+    if (noiseTexture2 != 0)
     {
-        if (_InterlockedDecrement((long*)&value10->m_uiRefCount) == 0)
+        if (_InterlockedDecrement((long*)&noiseTexture2->m_uiRefCount) == 0)
         {
-            value10->DeleteThis();
+            noiseTexture2->DeleteThis();
         }
     }
     if (apThis->spNoiseTexture1_m_pObject != 0)
     {
-        NiRefObject* value12 = apThis->spNoiseTexture1_m_pObject;
+        NiRefObject* oldNoiseTexture1 = apThis->spNoiseTexture1_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spNoiseTexture1_m_pObject->m_uiRefCount) == 0)
         {
-            value12->DeleteThis();
+            oldNoiseTexture1->DeleteThis();
         }
     }
     if (apThis->spNoiseTexture0_m_pObject != 0)
     {
-        NiTexture* value14 = apThis->spNoiseTexture0_m_pObject;
+        NiTexture* oldNoiseTexture0 = apThis->spNoiseTexture0_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spNoiseTexture0_m_pObject->m_uiRefCount) == 0)
         {
-            value14->DeleteThis();
+            oldNoiseTexture0->DeleteThis();
         }
     }
-    TESTexture_dtor(&apThis->m88);
-    TESTexture_dtor(&apThis->m78);
-    TESTexture_dtor(&apThis->m68);
-    BSFixedStringCS_dtor(&apThis->m28);
+    TESTexture_dtor(&apThis->NoiseTexture2);
+    TESTexture_dtor(&apThis->NoiseTexture1);
+    TESTexture_dtor(&apThis->NoiseTexture0);
+    BSFixedStringCS_dtor(&apThis->strFullName);
     apThis->m20 = BaseFormComponent_vftable;
     TESForm_dtor(apThis);
 }
@@ -985,8 +985,7 @@ void TESWaterForm_InitSpellItem(uint64_t self, uint64_t apSpell)
     }
     const uint64_t callResult1 = TESForm_GetFile(self, (static_cast<uint32_t>(apSpell) | 0xffffffffu));
     TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&uitempInt), callResult1);
-    const uint32_t value5 = uitempInt;
-    const uint64_t callResult3 = TESForm_GetFormByNumericID(value5);
+    const uint64_t callResult3 = TESForm_GetFormByNumericID(uitempInt);
     const uint64_t callResult4 = RTDynamicCast(callResult3, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(SpellItem_RTTI_Type_Descriptor), 0);
     *reinterpret_cast<uint64_t*>(apSpell) = callResult4;
 }
@@ -1151,11 +1150,17 @@ uint32_t TESWaterForm_GetDangerous(const uint8_t* fields) {
 
 // @f4 0x14048a6e0  shared/tesforms/world/TESWaterForm.cpp:452
 // src: PDB 1.10.155 name TESWaterForm::SetDangerous; description (ours): sets or clears one field bit according to the requested state.
+struct TESWaterForm
+{
+    char pad0[0x99];
+    unsigned char cFlags; // +0x99
+};
+
 void TESWaterForm_SetDangerous(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[153] |= 0x1;
+        reinterpret_cast<TESWaterForm*>(fields)->cFlags |= 0x1;
     } else {
-        fields[153] &= ~0x1;
+        reinterpret_cast<TESWaterForm*>(fields)->cFlags &= ~0x1;
     }
 }
 
@@ -1178,9 +1183,9 @@ uint32_t Flags::TESWaterForm_GetSoundDirectional() const
 // src: PDB 1.10.155 name TESWaterForm::SetSoundDirectional; description (ours): sets or clears one field bit according to the requested state.
 void TESWaterForm_SetSoundDirectional(uint8_t* fields, bool enabled) {
     if (enabled) {
-        fields[153] |= 0x4;
+        reinterpret_cast<TESWaterForm*>(fields)->cFlags |= 0x4;
     } else {
-        fields[153] &= ~0x4;
+        reinterpret_cast<TESWaterForm*>(fields)->cFlags &= ~0x4;
     }
 }
 
@@ -1278,14 +1283,6 @@ void TESWaterForm::SetNoiseTextureName(unsigned int auiWhich, const char* apText
 
 // @f4 0x14048a990  shared/tesforms/world/TESWaterForm.cpp:579
 namespace ns_TESWaterForm_GetProceduralWater {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 struct TESWaterForm;
 struct TESObjectACTI;
 
@@ -1305,9 +1302,7 @@ struct TESObjectACTI
 // Allocates memory from the game heap, setting the heap up first if needed.
 inline void* GameHeapAllocate(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return operator new(size);
 }
 
 struct TESWaterForm
@@ -1514,6 +1509,12 @@ extern "C" void TESWaterForm_SetWaterMaterial(void* self, RefCounted* value)
 
 // @f4 0x14048b0d0  shared/tesforms/world/TESWaterForm.cpp:715
 namespace ns_TESWaterForm_TryReleaseWaterMaterial {
+struct BSWaterShaderMaterial
+{
+    char pad0[0x8];
+    unsigned int uiRefCount; // +0x8
+};
+
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSMaterialManager;
 extern "C" void BSMaterialManager_UnregisterMaterial(void* self, void* ptr);
 
@@ -1526,7 +1527,7 @@ struct TESWaterForm {
 extern "C" void TESWaterForm_TryReleaseWaterMaterial(TESWaterForm* self)
 {
     void* ptr = self->pWaterShaderMaterial;
-    if (ptr != nullptr && *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(ptr) + 8) == 1) {
+    if (ptr != nullptr && reinterpret_cast<BSWaterShaderMaterial*>(ptr)->uiRefCount == 1) {
         BSMaterialManager_UnregisterMaterial(BSTSingletonSDMBase_pinstanceS_BSMaterialManager, ptr);
         self->pWaterShaderMaterial = nullptr;
     }
@@ -2017,15 +2018,10 @@ struct WaterFormFactory
     const void* vtable;
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* const ConcreteFormFactory_TESWaterForm_87_vftable[];
 
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 void IFormFactory_dtor(WaterFormFactory* factory);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 WaterFormFactory* ConcreteFormFactory_TESWaterForm_87_scalar_deleting_dtor(WaterFormFactory* factory, uint32_t deleteFlags)
 {
@@ -2036,9 +2032,7 @@ WaterFormFactory* ConcreteFormFactory_TESWaterForm_87_scalar_deleting_dtor(Water
 
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -2047,10 +2041,6 @@ WaterFormFactory* ConcreteFormFactory_TESWaterForm_87_scalar_deleting_dtor(Water
 // @f4 0x14048b890
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_TESWaterForm_87_29_7_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -2072,10 +2062,7 @@ ConcreteFormFactory<TESWaterForm, 87>* ConcreteObjectFormFactory_TESWaterForm_87
 {
     object->ConcreteFormFactory<TESWaterForm, 87>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2083,13 +2070,8 @@ ConcreteFormFactory<TESWaterForm, 87>* ConcreteObjectFormFactory_TESWaterForm_87
 #pragma pop_macro("CONCRETE_FORM_FACTORY_DECLARED")
 
 // @f4 0x14048b900
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void TESWaterForm_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESWaterForm_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2097,23 +2079,16 @@ void* TESWaterForm_scalar_deleting_dtor(void* object, uint32_t flags)
     TESWaterForm_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
 
 // @f4 0x14048b960  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESWaterForm_87_Create {
-class MemoryManager;
 class TESWaterForm;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESWaterForm* TESWaterForm_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -2130,12 +2105,9 @@ public:
 TESWaterForm* ConcreteFormFactory<TESWaterForm, static_cast<ENUM_FORM_ID>(87)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x228;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESWaterForm_ctor(storage);
     }
@@ -2213,17 +2185,11 @@ float powf_2(float, float);
 
 uint64_t NiColorA_Linearize(NiColorA* arg1, uint64_t arg2)
 {
-    const float value1 = 2.2f;
-    const float value2 = arg1->r;
-    const float callResult1 = powf_2(value2, value1);
-    const float value4 = 2.2f;
+    const float callResult1 = powf_2(arg1->r, 2.2f);
     *reinterpret_cast<float*>(arg2) = callResult1;
-    const float value6 = arg1->g;
-    const float callResult2 = powf_2(value6, value4);
-    const float value8 = 2.2f;
+    const float callResult2 = powf_2(arg1->g, 2.2f);
     *reinterpret_cast<float*>(arg2 + 0x4) = callResult2;
-    const float value10 = arg1->b;
-    const float callResult3 = powf_2(value10, value8);
+    const float callResult3 = powf_2(arg1->b, 2.2f);
     const uint32_t value12 = *reinterpret_cast<uint32_t*>(&arg1->a);
     *reinterpret_cast<float*>(arg2 + 0x8) = callResult3;
     *reinterpret_cast<uint32_t*>(arg2 + 0xc) = value12;
@@ -2433,11 +2399,6 @@ void DestroyINISetting_iWaterNoiseResolution_Water()
 
 // @f4 0x14048aa30  shared/tesforms/world/TESWaterForm.cpp:602
 namespace ns_TESWaterForm_GetPlaceableLODWater {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(unsigned char* cbuffer, unsigned* initFence);   // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-void* MemoryManager_Allocate(void* cbuffer, unsigned size, unsigned align, bool zeroed);  // MemoryManager::Allocate  // src: PDB 1.10.155
 struct TESWaterForm;  // src: PDB 1.10.155
 struct TESObjectACTI* TESObjectACTI_ctor(struct TESObjectACTI* self);  // TESObjectACTI::TESObjectACTI  // src: PDB 1.10.155
 void TESForm_SetTemporary(struct TESForm* self);  // TESForm::SetTemporary  // src: PDB 1.10.155
@@ -2462,10 +2423,7 @@ TESObjectACTI* TESWaterForm::GetPlaceableLODWater()
 {
     if (this->pPlaceableLODWater == nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        TESObjectACTI* placeable = (TESObjectACTI*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x148, 0, false);
+        TESObjectACTI* placeable = (TESObjectACTI*)operator new(0x148);
         if (placeable != nullptr)
             placeable = TESObjectACTI_ctor(placeable);
 

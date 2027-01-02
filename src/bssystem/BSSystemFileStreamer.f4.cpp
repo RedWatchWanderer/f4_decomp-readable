@@ -6,6 +6,7 @@
 #include <new>
 #include <windows.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "shared/BSTScatterTableHeapAllocator.h"
@@ -113,16 +114,7 @@ __declspec(dllimport) void *__stdcall VirtualAlloc(void *, size_t, unsigned long
 __declspec(dllimport) int __stdcall VirtualFree(void *, size_t, unsigned long);
 }
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
-__forceinline MemoryManager &heap() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Instance_cbuffer;
-}
-
-__forceinline void Free(void *memory) { heap().Deallocate(memory, false); }
+__forceinline void Free(void *memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
 struct BSFixedString {
   ~BSFixedString();
@@ -196,7 +188,6 @@ struct Entry {
       : pLeft(0), pRight(0), uiPageNo(0), uiTotalBytes(0), ppTableSlot(0), pBuffer(0), pWaiting(0), uiFileVersion(~0ULL), pReloadRight(0), uiID(-1), uiBusy(0),
         l(0), IsHot(0) {}
   ~Entry() {}
-  static void *operator new[](size_t n) { return heap().Allocate(n, 0, false); }
   static void operator delete[](void *p) { Free(p); }
 };
 extern void BSTLocklessQueue_ObjQueueBase_ctor_ControlRequest(struct ControlQueue *);
@@ -204,19 +195,19 @@ extern void BSTLocklessQueue_ObjQueueBase_ctor_PtrSingleProdCons(struct Physical
 struct ControlQueue {
   char data[0x170400];
   ControlQueue() { BSTLocklessQueue_ObjQueueBase_ctor_ControlRequest(this); }
-  static void *operator new(size_t n) { return heap().Allocate(n, 0x80, true); }
+  static void *operator new(size_t n) { return MemoryManager::Instance().Allocate(n, 0x80, true); }
   static void operator delete(void *p) {
     if (p)
-      heap().Deallocate(p, true);
+      MemoryManager::Instance().Deallocate(p, true);
   }
 };
 struct PhysicalQueue {
   char data[0x400];
   PhysicalQueue() { BSTLocklessQueue_ObjQueueBase_ctor_PtrSingleProdCons(this); }
-  static void *operator new(size_t n) { return heap().Allocate(n, 0x80, true); }
+  static void *operator new(size_t n) { return MemoryManager::Instance().Allocate(n, 0x80, true); }
   static void operator delete(void *p) {
     if (p)
-      heap().Deallocate(p, true);
+      MemoryManager::Instance().Deallocate(p, true);
   }
 };
 struct CompletedQueue {
@@ -228,10 +219,10 @@ struct CompletedQueue {
     uiQueueStart = 0;
     uiQueueEnd = 0;
   }
-  static void *operator new(size_t n) { return heap().Allocate(n, 0x80, true); }
+  static void *operator new(size_t n) { return MemoryManager::Instance().Allocate(n, 0x80, true); }
   static void operator delete(void *p) {
     if (p)
-      heap().Deallocate(p, true);
+      MemoryManager::Instance().Deallocate(p, true);
   }
 };
 } // namespace BSSystemFileStreamer
@@ -316,7 +307,7 @@ void Streamer::Enable(bool abEnable) {
     HotEntryCount = 0;
     pAllocEnd = entries + 0x2000;
     pTombstone = pAllocEnd;
-    CacheTable = (Entry **)heap().Allocate(0x20000, 0, false);
+    CacheTable = (Entry **)ourMalloc(0x20000);
     memset(CacheTable, 0, 0x20000);
     pControlRequestQueue = new ControlQueue;
     pPhysicalRequestQueue = new PhysicalQueue;

@@ -15,6 +15,8 @@
 #include "shared/NiQuaternion.h"
 #include "NiPoint3.h"
 #include "shared/NiColorA.h"
+#include "NewOverloads.h"
+#include "NiPointer.h"
 
 // @f4 0x141cfe280  bsmain/BSPSysScaleModifier.cpp:80
 uint64_t NiPSysModifier_CopyMembers();
@@ -31,18 +33,17 @@ public:
 void BSPSysScaleModifier_CopyMembers(uint64_t self, uint64_t pkDest)
 {
     NiPSysModifier_CopyMembers();
-    const uint64_t value211 = *reinterpret_cast<const uint64_t*>(pkDest + 0x30);
-    const uint64_t value251 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-    if (value211 != value251) {
-        if (value251 != 0) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value251)->value);
+    const uint64_t oldTableCurve = *reinterpret_cast<const uint64_t*>(pkDest + 0x30);
+    const uint64_t tableCurve = *reinterpret_cast<const uint64_t*>(self + 0x30);
+    if (oldTableCurve != tableCurve) {
+        if (tableCurve != 0) {
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(tableCurve)->value);
         }
-        *reinterpret_cast<uint64_t*>(pkDest + 0x30) = value251;
-        if (value211 != 0) {
-            const uint32_t atomicValue521 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value211)->value));
+        *reinterpret_cast<uint64_t*>(pkDest + 0x30) = tableCurve;
+        if (oldTableCurve != 0) {
+            const uint32_t atomicValue521 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldTableCurve)->value));
             if (atomicValue521 == 0) {
-                const uint64_t value581 = *reinterpret_cast<const uint64_t*>(value211);
-                reinterpret_cast<DispatchInterface_3d*>(value211)->DeleteThis();
+                reinterpret_cast<DispatchInterface_3d*>(oldTableCurve)->DeleteThis();
             }
         }
     }
@@ -74,10 +75,6 @@ struct BSTableCurve
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiPSysModifier_LoadBinary(void*, void*);
 Object2* BSTableCurve_ctor(void*);
 void BSTableCurve_LoadBinary(void*, void*);
@@ -85,25 +82,20 @@ void BSTableCurve_LoadBinary(void*, void*);
 void BSPSysScaleModifier_LoadBinary(BSPSysScaleModifier* apArg1, void* kStream)
 {
     NiPSysModifier_LoadBinary(apArg1, kStream);
-    if (MemoryManager_Instance_uiinitFence != 2)
+    void* memory = operator new(0 + 0x20);
+    Object2* value5 = (Object2*)memory;
+    if (memory != 0)
     {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
-    Object2* value5 = (Object2*)result3;
-    if (result3 != 0)
-    {
-        Object2* result4 = BSTableCurve_ctor(result3);
-        value5 = result4;
+        value5 = BSTableCurve_ctor(memory);
     }
     if (apArg1->spTableCurve != (void*)value5)
     {
         BSTableCurve* value7 = apArg1->spTableCurve;
         if (value5 != 0)
         {
-            void* value6 = apArg1->spTableCurve;
+            void* tableCurve = apArg1->spTableCurve;
             _InterlockedIncrement((long*)&value5->m8);
-            value7 = (BSTableCurve*)value6;
+            value7 = (BSTableCurve*)tableCurve;
         }
         apArg1->spTableCurve = (BSTableCurve*)value5;
         if (value7 != 0)
@@ -179,11 +171,7 @@ extern unsigned tls_index;                  // _tls_index  // src: PDB 1.10.155
 extern __declspec(thread) int etMemContextS;    // thread-local memory-manager marker  // src: PDB 1.10.155
 
 extern const unsigned char BSPSysScaleModifier_vftable[];     // BSPSysScaleModifier vftable  // src: PDB 1.10.155
-extern unsigned char MemoryManager_Instance_cbuffer[];           // MemoryManager instance buffer  // src: PDB 1.10.155
-extern unsigned MemoryManager_Instance_uiinitFence;                  // MemoryManager init fence  // src: PDB 1.10.155
 
-void MemoryManager_UpdateInitState(unsigned char* buffer, unsigned* fence);              // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-void* MemoryManager_Allocate(unsigned char* buffer, unsigned size, unsigned alignment, bool clear);  // MemoryManager::Allocate  // src: PDB 1.10.155
 void NiPSysModifier_ctor(void* object);                                        // NiPSysModifier::NiPSysModifier  // src: PDB 1.10.155
 
 struct BSPSysScaleModifier
@@ -204,10 +192,7 @@ void* BSPSysScaleModifier_CreateObject()
 {
     Marker marker;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    BSPSysScaleModifier* pkObject = (BSPSysScaleModifier*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, false);
+    BSPSysScaleModifier* pkObject = (BSPSysScaleModifier*)operator new(0x38);
     if (pkObject != nullptr)
     {
         NiPSysModifier_ctor(pkObject);
@@ -384,62 +369,16 @@ void CreateNS_BSPSysScaleModifier_Create(void)
 }
 
 // @f4 0x141cfe6d0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<BSTableCurve>& NiPointer<BSTableCurve>::operator=(const NiPointer<BSTableCurve>&);
+
 
 // @f4 0x141cfe710  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSTableCurve>& NiPointer<BSTableCurve>::operator=(BSTableCurve*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSTableCurve_operator_assign_BSPSysScaleModifier_2(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141cfe770
 namespace ns_BSPSysScaleModifier_scalar_deleting_dtor {
 extern "C" const void* const BSPSysScaleModifier_vftable[];
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 struct BSTableCurve
 {
@@ -461,8 +400,6 @@ struct BSPSysScaleModifier
 };
 
 extern "C" void NiPSysModifier_dtor(BSPSysScaleModifier* object);
-void MemoryManager_UpdateInitState(void*, int*);
-extern "C" void MemoryManager_Deallocate(uint64_t* heap, BSPSysScaleModifier* object, int mode);
 
 void* BSPSysScaleModifier_scalar_deleting_dtor(BSPSysScaleModifier* object, uint32_t flags)
 {
@@ -488,9 +425,7 @@ void* BSPSysScaleModifier_scalar_deleting_dtor(BSPSysScaleModifier* object, uint
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(reinterpret_cast<uint64_t*>(&MemoryManager_Instance_cbuffer), object, 0);
+        operator delete(object);
     }
 
     return object;

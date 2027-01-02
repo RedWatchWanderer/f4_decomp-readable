@@ -12,6 +12,7 @@
 #include "types/ActorPackageData.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "NewOverloads.h"
 
 // @f4 0x140e228d0  game/ai/ActorPackageData.cpp:29
 // The destructor of ActorPackageData: an empty body, so it only sets the class's own vtable.  src: RTTI (the vtable it stores)
@@ -22,13 +23,8 @@ ActorPackageData::~ActorPackageData()
 }
 
 // @f4 0x140e229c0  game/ai/ActorPackageData.cpp:57
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
 
 struct Object;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);
 
 Object* CustomActorPackageData_ctor(void* memory, void* package);
 Object* UseWeaponActorPackageData_ctor(void* memory);
@@ -43,37 +39,27 @@ Object* ActorPackageData_CreateActorPackageDataFromType(int type)
     switch (type)
     {
     case 2:
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        if (void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false))
+        if (void* memory = operator new(0x30))
             result = EscortActorPackageData_ctor(memory);
         break;
 
     case 13:
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        if (void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, false))
+        if (void* memory = operator new(0x40))
             result = PatrolActorPackageData_ctor(memory);
         break;
 
     case 14:
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        if (void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x48, 0, false))
+        if (void* memory = operator new(0x48))
             result = GuardActorPackageData_ctor(memory);
         break;
 
     case 16:
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        if (void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false))
+        if (void* memory = operator new(0x10))
             result = UseWeaponActorPackageData_ctor(memory);
         break;
 
     case 18:
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        if (void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, false))
+        if (void* memory = operator new(0x28))
             result = CustomActorPackageData_ctor(memory, 0);
         break;
     }

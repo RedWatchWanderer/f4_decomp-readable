@@ -236,23 +236,6 @@ public:
 };
 
 
-class hkbLuaBase {
-public:
-    class LuaOptions {
-    public:
-        const char *m_script, *m_rootPath;
-        const hkbContext *m_context;
-        hkbGeneratorOutput *m_output;
-        const hkbEvent *m_event;
-        void *m_queryInterface;
-        float m_timestep;
-        int m_refId;
-        unsigned m_internalData;
-        const char *m_callerName;
-        LuaOptions(const hkbContext *);
-    };
-    static int unloadScript(const LuaOptions *);
-};
 int callLua(const char *, const hkStringPtr &, int, const hkbContext &, hkbGeneratorOutput *, const hkbEvent *, float);
 class hkbGenerator;
 class hkbScriptGenerator {
@@ -461,23 +444,6 @@ public:
 };
 
 
-class hkbLuaBase {
-public:
-    class LuaOptions {
-    public:
-        const char *m_script, *m_rootPath;
-        const hkbContext *m_context;
-        hkbGeneratorOutput *m_output;
-        const hkbEvent *m_event;
-        void *m_queryInterface;
-        float m_timestep;
-        int m_refId;
-        unsigned m_internalData;
-        const char *m_callerName;
-        LuaOptions(const hkbContext *);
-    };
-    static int unloadScript(const LuaOptions *);
-};
 int callLua(const char *, const hkStringPtr &, int, const hkbContext &, hkbGeneratorOutput *, const hkbEvent *, float);
 class hkbGenerator;
 class hkbScriptGenerator {

@@ -120,10 +120,6 @@ public:
 class TESFile;
 
 // src: PC_PDB_2019 0x1406a21a0
-struct TESFileContainer
-{
-    BSTArray<TESFile*>* array; // src: reasoned name for the source file array
-};
 
 
 // src: modding community (record type IDs)
@@ -187,12 +183,6 @@ namespace BGSInventoryListEvent
 {
     struct Event;
 }
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
 
 class IKeywordFormBase
 {
@@ -517,7 +507,7 @@ extern "C" void* PackageTarget_GetTargKeyword(PackageTarget*) throw();
 
 bool GuardUtils::FindActorToWarn::CheckSuspicions(Actor* apSuspect)
 {
-    bool bResult = true;
+    bool bsuspicious = true;
     Actor* pActorLocal = rActor;
     TESQuest* pQuestLocal = pQuest;
     PackageTarget* apSuspiciousOf = pSuspiciousOf;
@@ -536,31 +526,31 @@ bool GuardUtils::FindActorToWarn::CheckSuspicions(Actor* apSuspect)
                 BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
                     apSuspiciousOf->GetRef(targContext), sprefSuspicious);
                 TESObjectREFR* pSuspicious = sprefSuspicious;
-                bResult = (apSuspect == pSuspicious) || (pSuspicious == 0);
+                bsuspicious = (apSuspect == pSuspicious) || (pSuspicious == 0);
             }
             break;
 
         case PACK_TARG_TYPE_OBJECT:
-            bResult = CheckSuspicionsVsForm((TESForm*)PackageTarget_GetTargObject(apSuspiciousOf), *apSuspect);
+            bsuspicious = CheckSuspicionsVsForm((TESForm*)PackageTarget_GetTargObject(apSuspiciousOf), *apSuspect);
             break;
 
         case PTT_TYPE:
             break;
 
         case PTT_INTERRUPT_DATA:
-            bResult = false;
+            bsuspicious = false;
             break;
 
         case PTT_KEYWORD:
-            bResult = CheckSuspicionsVsForm((TESForm*)PackageTarget_GetTargKeyword(apSuspiciousOf), *apSuspect);
+            bsuspicious = CheckSuspicionsVsForm((TESForm*)PackageTarget_GetTargKeyword(apSuspiciousOf), *apSuspect);
             break;
 
         default:
-            bResult = false;
+            bsuspicious = false;
             break;
         }
     }
-    return bResult;
+    return bsuspicious;
 }
 }   // namespace ns_GuardUtils_FindActorToWarn_CheckSuspicions
 

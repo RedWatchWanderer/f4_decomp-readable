@@ -1,12 +1,8 @@
 #include <memory>
 #include <intrin.h>
-#include "types/MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/NiNode.h"
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool);
 extern void BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor(void*);
 
 
@@ -23,12 +19,6 @@ public:
         BSTObjectArena_QueuedAttachData_BSTObjectArenaHeapAlloc_128_dtor(&attaches);
         if (node)
             node->DecRefCount();
-    }
-    void operator delete(void* storage)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, storage, false);
     }
 };
 }

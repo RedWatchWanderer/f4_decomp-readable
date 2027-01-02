@@ -15,6 +15,8 @@
 #include "enums/BSGraphics.h"
 #include "layout/BSGraphics_ShaderMacro.h"
 #include "layout/BSTArray_char.h"
+#include "NewOverloads.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1428c8290  bsshader/shaders/BSImagespaceShader.cpp:83
 namespace ns_BSImagespaceShader_dtor {
@@ -383,12 +385,10 @@ void BSImagespaceShader::SetupGeometry(uint32_t)
     RenderTargetManager* renderer = &BSGraphics_gRenderTargetManager;
     int32_t uidestTarget = ImageSpaceTexture_GetRenderTarget(images[0]);
     float width = static_cast<float>(static_cast<uint32_t>(static_cast<float>(renderer->targets[uidestTarget].uiWidth) * BSGraphics_gRenderTargetManager_fDynamicWidthRatio));
-    if (!(width > 1.0f))
-        width = 1.0f;
+    width = BSMAX(width, 1.0f);
     float halfTexelX = 0.5f / width;
     float height = static_cast<float>(static_cast<uint32_t>(static_cast<float>(renderer->targets[uidestTarget].uiHeight) * BSGraphics_gRenderTargetManager_fDynamicHeightRatio));
-    if (!(height > 1.0f))
-        height = 1.0f;
+    height = BSMAX(height, 1.0f);
     float halfTexelY = 0.5f / height;
 
     ShaderBufferLayout* vertexLayout = BSShader_pCurrentVertexShader;
@@ -832,10 +832,6 @@ BSImagespaceShader::~BSImagespaceShader()
 
 // @f4 0x1428c9020
 namespace ns_BSImagespaceShader_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSImagespaceShader_dtor(void*, int);
 
 void* BSImagespaceShader_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -843,11 +839,7 @@ void* BSImagespaceShader_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSImagespaceShader_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -989,10 +981,9 @@ ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_ComputeShader(void*, u
 	Localm18 mappedData;
 	BSGraphics_CheckCurrentThread();
 	ConstantGroup* pgroup = BSGraphics_Context_GetConstantBuffer_ComputeShader(BSGraphics_pCurContext, apShader, aeLevel);
-	unsigned __int64 v0 = pgroup->pBuffer;
-	if (v0)
+	if (pgroup->pBuffer)
 	{
-	BSGraphics_pContext->Map(v0, 0, 4, 0, &mappedData);
+	BSGraphics_pContext->Map(pgroup->pBuffer, 0, 4, 0, &mappedData);
 	pgroup->pData = mappedData.u0;
 	}
 	return pgroup;

@@ -5,7 +5,7 @@
 #include "Setting.h"
 #include <new>
 #include "shared/ImageSpaceEffectParam.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/ImageSpaceTexture.h"
 #include "enums/BSGraphics.h"
 
@@ -117,19 +117,10 @@ ImageSpaceEffectDepthOfField::ImageSpaceEffectDepthOfField() : UseFog(false)
 
 // @f4 0x1428d0a40  bsshader/ImageSpaceEffectDepthOfField.cpp:88
 namespace ns_ImageSpaceEffectDepthOfField_Setup {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
-
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
   char constantGroupState[0x90];
   ImageSpaceShaderParam();
-  static void *operator new(size_t n) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(n, 0, false);
-  }
 };
 void ImageSpaceShaderParam_ResizeConstantGroup(ImageSpaceShaderParam *, int, int);
 template <class T> struct EffectArray {

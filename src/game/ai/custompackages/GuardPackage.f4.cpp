@@ -9,14 +9,16 @@
 #include "types/ActorPackageData.h"
 #include "types/PackageTarget.h"
 #include "BSHandleRefObject.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140f56bc0  game/ai/custompackages/GuardPackage.cpp:128
 namespace ns_GuardActorPackageData_LoadGame {
 // src: FO3 procedure buffer-reader reference; FO4 input wrapper, helper addresses, field widths and optional24-byte object's construction recovered from target.
-struct Handle{unsigned iBits;};struct Value{void* value;};struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(Handle*);void IAIWorldLocationSaveLoadUtils_LoadGame(Value*);};struct ActorPackageLoadFormBuffer{BGSLoadFormBuffer* pBuffer;};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+struct Handle{unsigned iBits;};struct Value{void* value;};struct BGSLoadFormBuffer{void BGSLoadGameBuffer_LoadDataEndian(void*,unsigned,unsigned);void BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(Handle*);void IAIWorldLocationSaveLoadUtils_LoadGame(Value*);};struct ActorPackageLoadFormBuffer{BGSLoadFormBuffer* pBuffer;};struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 struct Ctor_PackageTarget_ctor{void* field0;void* field8;void* field10;Ctor_PackageTarget_ctor();void PackageTarget_LoadGame(BGSLoadFormBuffer*);};
 struct GuardActorPackageData{void* field0;unsigned eState;Handle fieldc;unsigned iWarningCount,fGuardTimer;Value pWarnOnlyArea,pWarnAndAttackArea,pAttackImmediatelyArea;Ctor_PackageTarget_ctor* pSuspiciousOf;Value pWarnFromLoc;unsigned char bInterruptMode,bWaitingForWarnAnimToFinish;void GuardActorPackageData_LoadGame(ActorPackageLoadFormBuffer*);};
-void GuardActorPackageData::GuardActorPackageData_LoadGame(ActorPackageLoadFormBuffer* apCustomLoadGameBuffer){BGSLoadFormBuffer* apLoadGameBuffer=apCustomLoadGameBuffer->pBuffer;bool bspecificSuspicions=false;apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&eState,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fGuardTimer,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&iWarningCount,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(&fieldc);apLoadGameBuffer->IAIWorldLocationSaveLoadUtils_LoadGame(&pWarnAndAttackArea);apLoadGameBuffer->IAIWorldLocationSaveLoadUtils_LoadGame(&pWarnOnlyArea);apLoadGameBuffer->IAIWorldLocationSaveLoadUtils_LoadGame(&pAttackImmediatelyArea);apLoadGameBuffer->IAIWorldLocationSaveLoadUtils_LoadGame(&pWarnFromLoc);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&bInterruptMode,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&bWaitingForWarnAnimToFinish,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&bspecificSuspicions,1,1);if(bspecificSuspicions){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(Ctor_PackageTarget_ctor),0,false);pSuspiciousOf=memory?new(memory)Ctor_PackageTarget_ctor:0;pSuspiciousOf->PackageTarget_LoadGame(apLoadGameBuffer);}}
+void GuardActorPackageData::GuardActorPackageData_LoadGame(ActorPackageLoadFormBuffer* apCustomLoadGameBuffer){BGSLoadFormBuffer* apLoadGameBuffer=apCustomLoadGameBuffer->pBuffer;bool bspecificSuspicions=false;apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&eState,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&fGuardTimer,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&iWarningCount,4,4);apLoadGameBuffer->BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(&fieldc);apLoadGameBuffer->IAIWorldLocationSaveLoadUtils_LoadGame(&pWarnAndAttackArea);apLoadGameBuffer->IAIWorldLocationSaveLoadUtils_LoadGame(&pWarnOnlyArea);apLoadGameBuffer->IAIWorldLocationSaveLoadUtils_LoadGame(&pAttackImmediatelyArea);apLoadGameBuffer->IAIWorldLocationSaveLoadUtils_LoadGame(&pWarnFromLoc);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&bInterruptMode,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&bWaitingForWarnAnimToFinish,1,1);apLoadGameBuffer->BGSLoadGameBuffer_LoadDataEndian(&bspecificSuspicions,1,1);if(bspecificSuspicions){void* memory=operator new(sizeof(Ctor_PackageTarget_ctor));pSuspiciousOf=memory?new(memory)Ctor_PackageTarget_ctor:0;pSuspiciousOf->PackageTarget_LoadGame(apLoadGameBuffer);}}
 }   // namespace ns_GuardActorPackageData_LoadGame
 
 // @f4 0x140f56d80  game/ai/custompackages/GuardPackage.cpp:169
@@ -47,15 +49,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }

@@ -15,7 +15,7 @@
 #include "BSTArray.h"
 #include "NiPoint3.h"
 #include <float.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "BSPointerHandle.h"
 #include "BSUntypedPointerHandle_21_5.h"
@@ -561,18 +561,6 @@ namespace ns_AIProcess_ProcessDialogueActivate_High {
 #define BSTARRAY_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140e5a200 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names, bases, layouts, virtual slots
@@ -1640,7 +1628,7 @@ class TESObjectREFR;
 class Actor;
 namespace RE {
 __forceinline void free(void *memory) {
-  MemoryManager::Instance().Deallocate(memory, false);
+  operator delete(memory);
 }
 } // namespace RE
 class Crime;
@@ -1671,9 +1659,7 @@ typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5>>
 class BSHandleRefObject : public NiRefObject {
 public:
   void ReleaseHandleRef() {
-    unsigned count =
-        _InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount));
-    if (!(count & 0x3ff))
+    if ((_InterlockedDecrement(reinterpret_cast<long *>(&m_uiRefCount)) & 0x3ff) == 0)
       DeleteThis();
   }
 };
@@ -1755,14 +1741,14 @@ template <class T> class NiPointer {
 public:
   T *m_pObject;
   void Set(T *value) {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      m_pObject = value;
-      if (old)
-        old->ReleaseHandleRef();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              value->IncRefCount();
+          m_pObject = value;
+          if (old)
+              old->ReleaseHandleRef();
+      }
   }
   NiPointer() : m_pObject(0) {}
   ~NiPointer() {
@@ -1796,23 +1782,26 @@ public:
   static BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> CreateHandle(T *);
   static bool
   GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
-                  NiPointer<T> &spSmartPointerOut) {
-    unsigned value = aHandle.value;
-    if (!value) {
-      spSmartPointerOut.Set(0);
-    } else {
-      unsigned index = value & 0x1fffff;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      spSmartPointerOut.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) ||
-          ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (spSmartPointerOut.m_pObject->m_uiRefCount >> 11) !=
-              index) {
-        aHandle.value = 0;
-        spSmartPointerOut.Set(0);
+                    NiPointer<T> &spSmartPointerOut)
+  {
+      const unsigned int bits = aHandle.value;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          spSmartPointerOut.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->m_uiRefCount) >> 11) != index)
+          {
+              aHandle.value = 0;
+              spSmartPointerOut.Set(0);
+          }
       }
-    }
-    return spSmartPointerOut.m_pObject != 0;
+      else
+      {
+          spSmartPointerOut.Set(0);
+      }
+      return spSmartPointerOut.m_pObject != 0;
   }
 };
 extern bool AIProcess_StopCurrentIdle(AIProcess *, Actor &, bool, bool);

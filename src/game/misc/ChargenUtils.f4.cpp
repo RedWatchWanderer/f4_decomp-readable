@@ -6,6 +6,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include <stdlib.h>
@@ -110,8 +111,6 @@ public:
             if (aFunction(*it) != BSContainer::kContinue)
                 break;
     }
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 template <class T> inline void SwapItems(T& aLeft, T& aRight)
 {
@@ -183,42 +182,68 @@ public:
     // Adds or replaces the value of a key; false when the table has no free entry.
     template <class F> bool SetAt(Entry* apEntries, uint32_t auiHash, const Key& arKey, const Value& arValue, F& arFunctor)
     {
-        if (!apEntries)
-            return false;
-        Entry* const pentry = &apEntries[auiHash & (uiSize - 1)];
-        if (!pentry->pNext) {
-            pentry->key = arKey;
-            pentry->value = arValue;
-            pentry->pNext = static_cast<Entry*>(pSentinel);
-            --uiFree;
-            return true;
-        }
-        for (Entry* psame = pentry; psame != pSentinel; psame = psame->pNext) {
-            if (psame->key == arKey) {
-                arFunctor(psame->value);
-                psame->value = arValue;
-                return true;
+        bool result = false;
+        if (apEntries)
+        {
+            Entry* head = &apEntries[auiHash & (uiSize - 1)];
+            if (!head->pNext)
+            {
+                Entry* const next = static_cast<Entry*>(pSentinel);
+                head->key = arKey;
+                head->value = arValue;
+                head->pNext = next;
+                --uiFree;
+                result = true;
+            }
+            else
+            {
+                Entry* entry = head;
+                do
+                {
+                    if (entry->key == arKey)
+                    {
+                        arFunctor(entry->value);
+                        entry->value = arValue;
+                        result = true;
+                    }
+                    else
+                    {
+                        entry = entry->pNext;
+                    }
+                } while (!result && entry != pSentinel);
+                if (!result)
+                {
+                    entry = GetFreeEntry(apEntries);
+                    if (entry)
+                    {
+                        Entry* home = &apEntries[Traits::HashPolicy::Hash(head->key) & (uiSize - 1)];
+                        if (head == home)
+                        {
+                            // the slot holds the head of this key's own chain: the new entry becomes its second
+                            Entry* const next = head->pNext;
+                            entry->key = arKey;
+                            entry->value = arValue;
+                            entry->pNext = next;
+                            head->pNext = entry;
+                        }
+                        else
+                        {
+                            // the slot holds an entry of another chain: that one moves to the free slot
+                            while (home->pNext != head)
+                                home = home->pNext;
+                            memcpy_s(entry, sizeof(Entry), head, sizeof(Entry));
+                            home->pNext = entry;
+                            Entry* const next = static_cast<Entry*>(pSentinel);
+                            head->key = arKey;
+                            head->value = arValue;
+                            head->pNext = next;
+                        }
+                        result = true;
+                    }
+                }
             }
         }
-        Entry* const pfree = GetFreeEntry(apEntries);
-        if (!pfree)
-            return false;
-        Entry* pprevious = &apEntries[Traits::HashPolicy::Hash(pentry->key) & (uiSize - 1)];
-        if (pprevious == pentry) {
-            pfree->key = arKey;
-            pfree->value = arValue;
-            pfree->pNext = pentry->pNext;
-            pentry->pNext = pfree;
-        } else {
-            while (pprevious->pNext != pentry)
-                pprevious = pprevious->pNext;
-            memcpy_s(pfree, sizeof(Entry), pentry, sizeof(Entry));
-            pprevious->pNext = pfree;
-            pentry->key = arKey;
-            pentry->value = arValue;
-            pentry->pNext = static_cast<Entry*>(pSentinel);
-        }
-        return true;
+        return result;
     }
     Entry* GetFreeEntry(Entry* apEntries);
     BSTScatterTableKernel() : uiSize(0), uiFree(0), uiHint(0), pSentinel(Traits::Sentinel()) {}
@@ -614,7 +639,6 @@ class FaceGenData
 public:
     FaceGenData();
     ~FaceGenData() {}
-    static void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     void IncRef() { _InterlockedIncrement(&iRefCount); }
     void DecRef()
@@ -995,9 +1019,6 @@ struct Group {
 typedef BGSCharacterMorph::Group Group;
 typedef BGSCharacterMorph::Preset Preset;
 struct PresetArray : MorphArray<Preset> {
-  void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
   __forceinline explicit PresetArray(unsigned count) {
     BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> allocator(this);
     InitialReserve(allocator, count, sizeof(Preset));

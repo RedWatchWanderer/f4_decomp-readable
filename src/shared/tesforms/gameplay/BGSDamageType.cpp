@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include "BSSpinLock.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/IFormFactory.h"
 #include "shared/ManagedObject.h"
@@ -576,10 +576,6 @@ MagicItem* TESForm_DefaultFormIDResolver_MagicItem_operator_call(Context* contex
 // @f4 0x1402d18d0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSDamageType_12_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -601,10 +597,7 @@ ConcreteFormFactory<BGSDamageType, 12>* ConcreteFormFactory_BGSDamageType_12_sca
 {
     object->ConcreteFormFactory<BGSDamageType, 12>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -614,10 +607,6 @@ ConcreteFormFactory<BGSDamageType, 12>* ConcreteFormFactory_BGSDamageType_12_sca
 // @f4 0x1402d1940
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSDamageType_12_118_4_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -639,10 +628,7 @@ ConcreteFormFactory<BGSDamageType, 12>* ConcreteObjectFormFactory_BGSDamageType_
 {
     object->ConcreteFormFactory<BGSDamageType, 12>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -651,13 +637,6 @@ ConcreteFormFactory<BGSDamageType, 12>* ConcreteObjectFormFactory_BGSDamageType_
 
 // @f4 0x1402d19b0
 namespace ns_BGSDamageType_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void TESForm_dtor(void* object);
 
@@ -674,9 +653,7 @@ void* BGSDamageType::BGSDamageType_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BGSDamageType::~BGSDamageType();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -696,19 +673,12 @@ struct Result1
 	unsigned __int64 u28;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BGSDamageType_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void TESForm_ctor(Result1*);
 
 Result1* ConcreteFormFactory_BGSDamageType_12_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x30));
 	if (r1)
 	{
 	TESForm_ctor(r1);

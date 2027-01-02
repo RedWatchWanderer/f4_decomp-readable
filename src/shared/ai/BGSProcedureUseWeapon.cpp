@@ -33,6 +33,7 @@
 #include "shared/PolymorphicObject.h"
 #include "NiPointer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BGSProcedureParamInfo.h"
 #include "shared/BGSPackageDataList.h"
 #include "BSTArray_inst.h"
@@ -295,12 +296,20 @@ extern "C" uint64_t      autoRegBGSProcedureUseWeapon;
 extern "C" uint32_t      S14_BGSProcedureUseWeapon;
 extern "C" void          atexit_BGSProcedureUseWeapon_InitSDM_autoRegBGSProcedureUseWeapon();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -1300,14 +1309,7 @@ public:
 
 
 
-// src: PC_PDB_2019 (CustomActorPackageData)
-class CustomActorPackageData
-{
-public:
-    void* m_vtable;                     // 00 (ActorPackageData)
-    BGSPackageDataList PackageData;     // 08
-    IProcedureTreeExecState* pProcedureExecState;          // 20
-};
+class CustomActorPackageData;
 
 // src: RTTI (IAIWorldLocation)
 class IAIWorldLocation
@@ -1424,19 +1426,6 @@ struct BSTSmartPointer
     }
 
     T* m_pointer;
-};
-
-
-// src: symbol map (PathingStreamLoadGame); constructor and destructor are out of line
-struct PathingStreamLoadGame
-{
-    void PathingStreamLoadGame_ctor(BGSLoadGameBuffer* buffer);                // constructor
-    void PathingStreamLoadGame_dtor();                                         // destructor
-
-    BSPathingStreamRead& Stream() { return *reinterpret_cast<BSPathingStreamRead*>(this); }
-
-    void* m_vtable;                 // 00
-    BGSLoadGameBuffer* m_buffer;    // 08
 };
 
 
@@ -2701,13 +2690,6 @@ ScrapArray::ScrapArray(uint32_t aiReserveSize)
 namespace ns_BGSProcedureUseWeapon_ctor {
 // src: RTTI (vtable names BGSProcedureBase and BGSProcedureUseWeapon)
 
-struct BGSProcedureParamInfo
-{
-    const char* name;
-    uint32_t type;
-};
-
-
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 void BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -2885,36 +2867,21 @@ void EquippedWeapon_dtor(layout::EquippedWeapon* self)
     if (value131 != 0) {
         const uint32_t atomicValue221 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value131)->value));
         if (atomicValue221 == 0) {
-            const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value131);
             reinterpret_cast<DispatchInterface_1f*>(value131)->DeleteThis();
         }
     }
-    TBO_InstanceData* value341 = self->Item.spInstanceData.pPtr;
-    if (value341 != 0) {
-        const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value));
+    TBO_InstanceData* oldInstanceData = self->Item.spInstanceData.pPtr;
+    if (oldInstanceData != 0) {
+        const uint32_t atomicValue431 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldInstanceData)->value));
         if (atomicValue431 == 0) {
-            const uint64_t value491 = *reinterpret_cast<const uint64_t*>(value341);
-            delete reinterpret_cast<DispatchInterface_39*>(value341);
+            delete reinterpret_cast<DispatchInterface_39*>(oldInstanceData);
         }
     }
 }
 
 // @f4 0x140713580  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_EquippedItemData_operator_assign_BGSProcedureUseWeapon(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<EquippedItemData>& NiPointer<EquippedItemData>::operator=(const NiPointer<EquippedItemData>&);
+
 
 // @f4 0x1407135c0
 namespace ns_EquippedItem_operator_assign {
@@ -2998,13 +2965,7 @@ EquippedWeapon& EquippedWeapon::operator=(const EquippedWeapon& rhs)
 
 // @f4 0x1407136c0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseWeapon {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_IProcedure_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseWeapon(PolymorphicObject* object, uint32_t flags)
@@ -3013,12 +2974,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseWeapon(Polymorphic
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -3027,13 +2983,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureUseWeapon(Polymorphic
 
 // @f4 0x140713710
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseWeapon {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_IProcedure_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseWeapon(PolymorphicObject* object, uint32_t flags)
@@ -3042,12 +2992,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseWeapon(Polymorphic
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -3056,22 +3001,14 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureUseWeapon(Polymorphic
 
 // @f4 0x140713760
 namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureUseWeaponParamTypes {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSProcedureBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureUseWeaponParamTypes(void* apArg1, int apArg2)
 {
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3079,13 +3016,7 @@ void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureUseWeaponParamTypes(void*
 
 // @f4 0x1407137c0
 namespace ns_BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseWeaponExecState {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IProcedureTreeExecState_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseWeaponExecState(PolymorphicObject* object, uint32_t flags)
@@ -3094,12 +3025,7 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseWeaponExecState(Polymorph
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -3109,19 +3035,9 @@ void* BGSTypedItem_scalar_deleting_dtor_BGSProcedureUseWeaponExecState(Polymorph
 // @f4 0x140713810
 namespace ns_BSTDerivedCreator_BGSProcedureUseWeapon_IProcedure_scalar_deleting_dtor {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
-
 inline void ReleaseMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    operator delete(memory);
 }
 
 // Creator base for procedure factories.
@@ -3147,13 +3063,7 @@ template class IBSTCreator<IProcedure>;
 
 // @f4 0x140713860
 namespace ns_BSTEventSink_WeaponFiredEvent_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTEventSink_WeaponFiredEvent_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_WeaponFiredEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -3162,12 +3072,7 @@ void* BSTEventSink_WeaponFiredEvent_scalar_deleting_dtor(PolymorphicObject* obje
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -3176,13 +3081,6 @@ void* BSTEventSink_WeaponFiredEvent_scalar_deleting_dtor(PolymorphicObject* obje
 
 // @f4 0x1407138b0
 namespace ns_BSTTuple_NiPointer_BGSAttackData_float_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
 struct BGSAttackData {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -3203,9 +3101,7 @@ BSTTuple_NiPointer_BGSAttackData_float* BSTTuple_NiPointer_BGSAttackData_float_s
     }
 
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+        operator delete(holder);
     }
 
     return holder;
@@ -3214,13 +3110,6 @@ BSTTuple_NiPointer_BGSAttackData_float* BSTTuple_NiPointer_BGSAttackData_float_s
 
 // @f4 0x140713920
 namespace ns_BGSProcedureUseWeapon_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void BGSProcedureBase_dtor(void* object);
 
@@ -3237,9 +3126,7 @@ void* BGSProcedureUseWeapon::BGSProcedureUseWeapon_scalar_deleting_dtor(unsigned
 {
 	this->BGSProcedureUseWeapon::~BGSProcedureUseWeapon();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -3255,16 +3142,12 @@ struct BGSProcedureUseWeaponExecState
     void* m8; // +0x8
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char IProcedureTreeExecState_vftable[];
 extern unsigned char BSTEventSink_WeaponFiredEvent_vftable[];
 extern unsigned char BGSProcedureUseWeaponExecState_vftable_BGSTypedItem[];
 extern unsigned char BGSProcedureUseWeaponExecState_vftable_BSTEventSink[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* TESObjectWEAP_UnregisterWeaponFiredEvent(void*);
 void* BGSProcedureUseWeaponExecState_RecycleChildren(BGSProcedureUseWeaponExecState*, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSProcedureUseWeaponExecState_scalar_deleting_dtor(BGSProcedureUseWeaponExecState* apArg1, int apArg2)
 {
@@ -3276,11 +3159,7 @@ void* BGSProcedureUseWeaponExecState_scalar_deleting_dtor(BGSProcedureUseWeaponE
     apArg1->m0 = IProcedureTreeExecState_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

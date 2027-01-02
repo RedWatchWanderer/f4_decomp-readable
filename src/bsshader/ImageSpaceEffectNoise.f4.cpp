@@ -2,27 +2,9 @@
 #include "f4_common.h"
 #include "shared/NiTPrimitiveArray.h"
 #include "shared/ImageSpaceEffectParam.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428d5360  bsshader/ImageSpaceEffectNoise.cpp:108
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
 
 namespace BSGraphics {
     enum TextureFilterMode {
@@ -33,7 +15,6 @@ namespace BSGraphics {
 class ImageSpaceShaderParam {
 public:
     ImageSpaceShaderParam();
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
 
     void ResizeConstantGroup(int aiGroup, int aiCount);
 

@@ -2865,28 +2865,6 @@ enum MEM_CONTEXT
     MC_VM_TYPES = 0x15
 };
 
-// src: PDB 1.10.155 (class AutoMemContext: its member and its guard operations)
-class AutoMemContext
-{
-public:
-    AutoMemContext(MEM_CONTEXT memContext, bool overridable, const char* apFile, int aiLine)
-    {
-        Enter(memContext, overridable, apFile, aiLine);
-    }
-
-    void Enter(MEM_CONTEXT memContext, bool, const char*, int)
-    {
-        iOldMemContext = (MEM_CONTEXT)etMemContextS;
-        etMemContextS = (unsigned int)memContext;
-    }
-
-    void Leave() { etMemContextS = (unsigned int)iOldMemContext; }
-
-    ~AutoMemContext() { Leave(); }
-
-    MEM_CONTEXT iOldMemContext;
-};
-
 namespace BSStringPool
 {
     class Entry;
@@ -3085,23 +3063,6 @@ namespace BSScript
         unsigned int uiRefCountAndHandleLock;
     };
 
-    // src: PDB 1.10.155 (member, the size, 0x8)
-    class AutoMultiDispatchCallback
-    {
-    public:
-        AutoMultiDispatchCallback(const BSTSmartPointer<IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount>& aspCallback) : spCallback(aspCallback)
-        {
-            if (spCallback) spCallback->StartMultiDispatch();
-        }
-
-        ~AutoMultiDispatchCallback()
-        {
-            if (spCallback) spCallback->EndMultiDispatch();
-        }
-
-        BSTSmartPointer<IStackCallbackFunctor, BSTSmartPointerIntrusiveRefCount> spCallback;
-    };
-
     // src: PDB 1.10.155 (base BSIntrusiveRefCounted, the destructor, virtual slots 0 to 61)
 class IVirtualMachine : public BSIntrusiveRefCounted
     {
@@ -3285,7 +3246,6 @@ class BSTHashMap : public BSTHashMapBase<BSTHashMapTraits<TLookup, TStored, TTab
 };
 
 // src: PDB 1.10.155 (struct BSTObjectArenaScrapAllocBase: the member)
-class ScrapHeap;
 
 
 // src: PDB 1.10.155 (class template BSTObjectArena: the base, the nested Page with its members, Clear with its parameter, QSize)
@@ -5301,10 +5261,6 @@ public:
 };
 template <class T> class BSTThreadScrapFunction;
 template <class T> class BSScrapArray;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *),
-    MemoryManager_Deallocate(void *, void *, bool);
 extern __declspec(thread) unsigned etMemContextS;
 namespace BSScript {
 class Variable;
@@ -5338,9 +5294,7 @@ public:
   Handle GetHandle() const;
   ~Object();
   static void operator delete(void *p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, false);
+    MemoryManager::Instance().Deallocate(p, false);
   }
 };
 class BoundScript {
@@ -8061,19 +8015,6 @@ void BSScript::Internal::VirtualMachine::CleanupLoad()
 namespace ns_BSScript_Internal_VirtualMachine_GetObjectBySaveHandle_BSScriptInternalVirtualMachine {
 namespace BSScript { class Object; namespace Internal { class VirtualMachine; } }
 
-class MemoryManager {
-    friend class BSScript::Object;
-
-protected:
-    static void UpdateInitState(char* a_manager, uint32_t* a_state);
-
-public:
-    void Deallocate(void* a_memory, bool a_aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 namespace BSScript {
 class Object {
 public:
@@ -8081,10 +8022,7 @@ public:
     uint32_t DecRef();
     void operator delete(void* a_memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(a_memory, false);
+        MemoryManager::Instance().Deallocate(a_memory, false);
     }
 
 };
@@ -8402,29 +8340,13 @@ bool VirtualMachine::GetObjectBySaveHandle(uint64_t aHandle,
 namespace ns_BSScript_Internal_VirtualMachine_GetStructBySaveHandle {
 namespace BSScript { class Struct; namespace Internal { class VirtualMachine; } }
 
-class MemoryManager {
-    friend class BSScript::Struct;
-
-protected:
-    static void UpdateInitState(char* a_manager, uint32_t* a_state);
-
-public:
-    void Deallocate(void* a_memory, bool a_aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 namespace BSScript {
 class Struct {
 public:
     ~Struct();
     void operator delete(void* a_memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(a_memory, false);
+        MemoryManager::Instance().Deallocate(a_memory, false);
     }
 
     volatile long refCount;
@@ -8981,29 +8903,13 @@ bool BSScript::Internal::VirtualMachine::GetArrayBySaveHandle(unsigned __int64 a
 namespace ns_BSScript_Internal_VirtualMachine_GetStackByID {
 namespace BSScript { class Stack; namespace Internal { class VirtualMachine; } }
 
-class MemoryManager {
-    friend class BSScript::Stack;
-
-protected:
-    static void UpdateInitState(char* a_manager, uint32_t* a_state);
-
-public:
-    void Deallocate(void* a_memory, bool a_aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 namespace BSScript {
 class Stack {
 public:
     ~Stack();
     void operator delete(void* a_memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(a_memory, false);
+        MemoryManager::Instance().Deallocate(a_memory, false);
     }
 
     volatile long refCount;
@@ -9075,9 +8981,9 @@ namespace ns_BSScript_Internal_VirtualMachine_CreateEmptyTasklet {
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
-extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 
-struct CodeTasklet {virtual ~CodeTasklet();long uiRefCount;char rest[0x44];CodeTasklet(void*,void*,void*);static void* operator new(size_t size){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(size,0,false);}};
+struct CodeTasklet {virtual ~CodeTasklet();long uiRefCount;char rest[0x44];CodeTasklet(void*,void*,void*);static void* operator new(size_t size){return MemoryManager::Instance().Allocate(size,0,false);}};
 struct VirtualMachine {char first[0x68];void* context;bool BSScript_Internal_VirtualMachine_CreateEmptyTasklet(void*,CodeTasklet**);};
 bool VirtualMachine::BSScript_Internal_VirtualMachine_CreateEmptyTasklet(void* apStack,CodeTasklet** arpNewTasklet){Context scope(0x13);CodeTasklet* result=new CodeTasklet(apStack,reinterpret_cast<char*>(this)-0x18,context);CodeTasklet* old=*arpNewTasklet;if(result!=old){if(result)_InterlockedIncrement(&result->uiRefCount);*arpNewTasklet=result;if(old && !_InterlockedDecrement(&old->uiRefCount))delete old;}return true;}
 }   // namespace ns_BSScript_Internal_VirtualMachine_CreateEmptyTasklet
@@ -9181,11 +9087,6 @@ bool BSScript::Internal::VirtualMachine::GetStaticFunction(const char* asObjectN
 
 // @f4 0x14273db60  bsscript/BSScriptInternalVirtualMachine.cpp:4515
 namespace ns_BSScript_Internal_VirtualMachine_QueueFunctionCall {
-class MemoryManager;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned saved;
@@ -9225,9 +9126,7 @@ public:
   long DecRef() { return _InterlockedDecrement(&uiRefCount); }
   ~Stack();
   static void operator delete(void *p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), p, false);
+    MemoryManager::Instance().Deallocate(p, false);
   }
 };
 namespace Internal {
@@ -9307,11 +9206,6 @@ bool VirtualMachine::QueueFunctionCall(
 
 // @f4 0x14273dde0  bsscript/BSScriptInternalVirtualMachine.cpp:4542
 namespace ns_BSScript_Internal_VirtualMachine_QueueReturn {
-class MemoryManager;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 extern __declspec(thread) unsigned etMemContextS;
 struct MemoryContext {
   unsigned saved;
@@ -9368,9 +9262,7 @@ public:
   long DecRef() { return _InterlockedDecrement(&uiRefCount); }
   ~Stack();
   static void operator delete(void *p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), p, false);
+    MemoryManager::Instance().Deallocate(p, false);
   }
 };
 namespace Internal {
@@ -9540,13 +9432,6 @@ public:
     static __int64 GetTimer();
 };
 
-class MemoryManager {
-public:
-    void UpdateInitState(unsigned*);
-    void Deallocate(void*, bool);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern float BSPrecisionTimer_fFrequencyMS;
 extern __declspec(thread) unsigned etMemContextS;
 
@@ -9560,9 +9445,7 @@ public:
     ~Object() { BSScript_Object_dtor(); }
     static void operator delete(void* object)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 };
 }
@@ -10032,25 +9915,6 @@ bool BSScript::Internal::VirtualMachine::AttemptObjectReset(
 
 // @f4 0x142741d00  bsscript/BSScriptInternalVirtualMachine.cpp:5919
 namespace ns_BSScript_Internal_VirtualMachine_SuspendStack {
-class MemoryManager {
-public:
-    void Deallocate(void* apMemory, bool abAligned);
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-public:
-    static MemoryManager& GetSingleton();
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope {
@@ -10118,7 +9982,7 @@ class Stack : public BSIntrusiveRefCounted {
 public:
     ~Stack();
 
-    void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 namespace Internal {
@@ -10300,22 +10164,6 @@ class BSScrapArray : public BSTArray<T, BSScrapArrayAllocator> {
 
 int FormatTextBuffer(char* apBuffer, size_t aiBufferSize, const char* apFormat, ...);
 
-class MemoryManager {
-public:
-    void* Allocate(size_t aSize, uint32_t aAlignment, bool abAligned);
-    void Deallocate(void* apMemory, bool abAligned);
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-    static char MemoryManager_Instance_cbuffer[];
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 extern __declspec(thread) uint32_t etMemContextS;
 
 struct BSTSmartPointerIntrusiveRefCount {
@@ -10375,44 +10223,15 @@ public:
     long uiRefCount;
 };
 
-class IFunction {
-public:
-    virtual ~IFunction();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual void Unk06();
-    virtual void Unk07();
-    virtual void Unk08();
-    virtual void Unk09();
-    virtual bool GetIsNative() const;
-    void IncRef() { _InterlockedIncrement(&uiRefCount); }
-    uint32_t DecRef() { return _InterlockedDecrement(&uiRefCount); }
-    void ReleaseRef() { if (DecRef() == 0) delete this; }
-    long uiRefCount;
-};
-
-class ObjectTypeInfo {
-public:
-    virtual ~ObjectTypeInfo();
-    bool GetStateFunction(const BSFixedString& arState, const BSFixedString& arName, BSTSmartPointer<IFunction, BSTSmartPointerIntrusiveRefCount>& arspFunction, bool abSearchParents) const;
-    void IncRef() { _InterlockedIncrement(&uiRefCount); }
-    uint32_t DecRef() { return _InterlockedDecrement(&uiRefCount); }
-    void ReleaseRef() { if (DecRef() == 0) delete this; }
-    long uiRefCount;
-    BSFixedString sName;
-    BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pParentTypeInfo;
-};
+class ObjectTypeInfo;
 
 class Object {
 public:
     ~Object();
     uint32_t DecRef();
     void IncRef();
-    void ReleaseRef() { if (DecRef() == 0) { this->~Object(); MemoryManager::GetSingleton().Deallocate(this, false); } }
-    static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
+    void ReleaseRef() { if (DecRef() == 0) { this->~Object(); MemoryManager::Instance().Deallocate(this, false); } }
+    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     uint32_t uiFlags;
     uint32_t unk04;
     ObjectTypeInfo* pType;
@@ -10428,8 +10247,8 @@ public:
     ~Stack();
     void IncRef() { _InterlockedIncrement(&uiRefCount); }
     uint32_t DecRef() { return _InterlockedDecrement(&uiRefCount); }
-    void ReleaseRef() { if (DecRef() == 0) { this->~Stack(); MemoryManager::GetSingleton().Deallocate(this, false); } }
-    static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
+    void ReleaseRef() { if (DecRef() == 0) { this->~Stack(); MemoryManager::Instance().Deallocate(this, false); } }
+    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
     long uiRefCount;
 };
 
@@ -10500,19 +10319,6 @@ public:
     void ReleaseRef() { if (DecRef() == 0) delete this; }
     uint32_t uiPad0C;
     uint32_t eCallType;
-};
-
-class RawFuncCallQuery : public IFuncCallQuery {
-public:
-    RawFuncCallQuery(const BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount>& arspObjType, const BSFixedString& arFunction, const Variable& arSelf, const BSScrapArray<Variable>& arArgs)
-        : pObjType(arspObjType), sName(arFunction), kSelf(arSelf), kArgs(arArgs) {}
-    virtual ~RawFuncCallQuery();
-    static void* operator new(size_t aSize) { return MemoryManager::GetSingleton().Allocate(aSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
-    BSTSmartPointer<ObjectTypeInfo, BSTSmartPointerIntrusiveRefCount> pObjType;
-    BSFixedString sName;
-    Variable kSelf;
-    BSTArray<Variable, BSTArrayHeapAllocator> kArgs;
 };
 
 }
@@ -14601,10 +14407,6 @@ public:
 };
 typedef unsigned __int64 ObjectHandle;
 extern __declspec(thread) unsigned etMemContextS;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 extern void BSCRC32_GenerateCRC_uint64(unsigned &, ObjectHandle, unsigned);
 extern int BSsprintf_char_uint64(char *, size_t, const char *, ...);
 template <class T> class BSTScrapSet;
@@ -14627,9 +14429,7 @@ public:
   unsigned DecRef();
   ~Object();
   static void operator delete(void *memory) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
   }
 };
 struct IVMSaveLoadInterface {
@@ -14984,10 +14784,6 @@ public:
 };
 typedef unsigned __int64 ObjectHandle;
 extern __declspec(thread) unsigned etMemContextS;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 extern void BSCRC32_GenerateCRC_uint64(unsigned &, ObjectHandle, unsigned);
 namespace BSScript {
 class Struct {
@@ -14997,9 +14793,7 @@ public:
   unsigned DecRef() { return _InterlockedDecrement(&uiRefCount); }
   ~Struct();
   static void operator delete(void *memory) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
   }
 };
 struct IVMSaveLoadInterface {
@@ -15221,10 +15015,6 @@ struct BSScript_Internal_VirtualMachine_LoadedArrayEntry {
 };
 void BSScript_Array_dtor(BSScript_Array *);
 struct Heap;
-extern Heap MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(Heap *, int *);
-void MemoryManager_Deallocate(Heap *, BSScript_Array *, unsigned);
 void BSCRC32_GenerateCRC_uint64(unsigned *, ArrayHandle, unsigned);
 struct ArrayBucket {
   ArrayHandle handle;
@@ -15332,9 +15122,7 @@ bool VirtualMachine::LoadArrays(IStore *akStorage, unsigned auiArrayCount, bool 
           if (!(_InterlockedExchangeAdd(&selected->uiRefCount, -1) - 1)) {
             BSScript_Array *data = arrayEntry.pArray.pPtr;
             BSScript_Array_dtor(data);
-            if (MemoryManager_Instance_uiinitFence != 2)
-              MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, data, 0);
+            MemoryManager::Instance().Deallocate(data, false);
           }
         } else {
           char serrorText[1024];
@@ -15867,25 +15655,6 @@ bool BSScript::Internal::VirtualMachine::LoadFuncMsgQueue(const BSStorage& akSto
 
 // @f4 0x142749cb0  bsscript/BSScriptInternalVirtualMachine.cpp:7715
 namespace ns_BSScript_Internal_VirtualMachine_LoadQueuedUnbindArray {
-// The engine's main heap.
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
-
 // The thread's current memory context.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -15942,7 +15711,7 @@ public:
     void IncRef();
     uint32_t DecRef();
 
-    static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
+    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
 
 template <class T>
@@ -16201,9 +15970,7 @@ protected:
 
 namespace BSScript {
 
-struct IHandleReaderWriter {
-    virtual ~IHandleReaderWriter();
-};
+struct IHandleReaderWriter;
 
 class IVirtualMachine {
 public:
@@ -16309,7 +16076,7 @@ template <class T>
 class CachedErrorMessageImpl : public ICachedErrorMessage {
 public:
     CachedErrorMessageImpl(T const& aFunctor) throw() : m_functor(aFunctor), m_msg() {}
-    virtual void GetErrorMsg(BSFixedString& arMsg) const {}
+    virtual void GetErrorMsg(BSFixedString& arMsg) const;
 
     T m_functor;
     BSFixedString m_msg;
@@ -16680,7 +16447,7 @@ template <class T>
 class CachedErrorMessageImpl : public ICachedErrorMessage {
 public:
     CachedErrorMessageImpl(T aData) : kData(aData), kCachedMsg() {}
-    virtual void GetErrorMsg(BSFixedString& arMessage) const {}
+    virtual void GetErrorMsg(BSFixedString& arMessage) const;
 
     T kData;
     BSFixedString kCachedMsg;
@@ -17263,10 +17030,6 @@ namespace ns_BSScriptInternalVirtualMachine_lambda_82258dc9_operator_call {
 void BSCRC32_GenerateCRC_2(uint32_t* crcOut, uint32_t value, uint32_t seed);        // BSCRC32::GenerateCRC  src: PDB 1.10.155
 void BSScript_Stack_dtor(void* stack);                                            // BSScript::Stack::~Stack  src: PDB 1.10.155
 void BSScript_FormatError_Stack(void* stack, const char* message, int severity, char* buffer, uint32_t bufferSize);  // BSScript::FormatError  src: PDB 1.10.155
-void MemoryManager_UpdateInitState(void* heap, void* initState);                            // MemoryManager init  src: PDB 1.10.155
-
-extern char MemoryManager_Instance_cbuffer;      // the MemoryManager singleton
-extern int MemoryManager_Instance_uiinitFence;       // its init state (2 = ready)
 
 // Reference counted script string handle.  src: PDB 1.10.155
 class BSFixedString
@@ -17364,9 +17127,7 @@ public:
         if (p && _InterlockedDecrement(&p->uiRefCount) == 0)
         {
             BSScript_Stack_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
     BSScript_Stack* pObject;
@@ -18808,12 +18569,6 @@ bool ObjectScrapTree::InsertEntry(Node *apNode, unsigned &aruiHeightModified, En
 
 // @f4 0x142752d10  bscore/bstbtree.h:461
 namespace ns_BSTBTreePolicy_InsertEntry_BSTSmartPointer_BSScript_Object_BSScriptInternalVirtualMachine_2 {
-extern char MemoryManager_Instance_cbuffer;   // the global MemoryManager
-extern int MemoryManager_Instance_uiinitFence;    // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
-
 void BSScript_Object_IncRef(Shared* object);           // IncRef
 int BSScript_Object_DecRef(Shared* object);            // DecRef, returns the new count
 void BSScript_Object_dtor(Shared* object);           // destructor
@@ -18831,9 +18586,7 @@ struct BSTBTreePolicy_EntryAccum
         if (p && BSScript_Object_DecRef(p) == 0)
         {
             BSScript_Object_dtor(p);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+            MemoryManager::Instance().Deallocate(p, false);
         }
     }
 };
@@ -18906,26 +18659,6 @@ bool BSTBTreePolicy::BSTBTreePolicy_InsertEntry_BSTSmartPointer_BSScript_Object_
 
 // @f4 0x14275aef0  bssystem/BSTMessageQueue.h:456
 namespace ns_BSTCommonLLMessageQueue_BSScript_Internal_FunctionMessage_dtor {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* memory, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 struct BSTSmartPointerIntrusiveRefCount;
 
 namespace BSScript {
@@ -18933,7 +18666,7 @@ namespace BSScript {
     class Stack {
     public:
         ~Stack();
-        static void operator delete(void* memory) { MemoryManager::GetSingleton().Deallocate(memory, false); }
+        static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
         long uiRefCount;
     };
@@ -19121,12 +18854,6 @@ ScriptNode::~ScriptNode() {}
 
 // @f4 0x14275cef0  bscore/bstsmallsharedarray.h:126
 namespace ns_BSTSmallSharedArray_BSScript_Internal_AttachedScript_operator_assign {
-// MemoryManager::UpdateInitState (protected static).
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 namespace BSScript {
 
 class Object {
@@ -19137,10 +18864,7 @@ public:
 
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 };
 
@@ -19198,10 +18922,7 @@ public:
 
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     Object* GetScript() const { return StripFlag(pObject); }
@@ -20776,11 +20497,6 @@ void BuildReloadListFunctor::BSScript_Internal_BuildReloadListFunctor_BuildChild
 
 // @f4 0x142763ea0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_FunctionMessage {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
-extern void MemoryManager_Deallocate(MemoryManager*, void*, bool) throw();
-
 namespace BSScript { class Stack; }
 extern void BSScript_Stack_dtor(BSScript::Stack*) throw();
 
@@ -20793,9 +20509,7 @@ public:
     }
     ~Stack() { BSScript_Stack_dtor(this); }
     static void operator delete(void* object) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 };
 

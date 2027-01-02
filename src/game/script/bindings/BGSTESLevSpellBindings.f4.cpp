@@ -19,14 +19,11 @@
 #include "types/BGSInstanceNamingRules.h"
 #include "types/BGSBaseAlias.h"
 #include "types/BGSSoundDescriptorForm.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413f3780  game/script/bindings/BGSTESLevSpellBindings.cpp:51
 extern "C" {
 extern __declspec(thread) uint32_t etMemContextS;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void* __fastcall MemoryManager_Allocate(void* mgr, uint64_t size, uint32_t align, bool aligned);
 void GameScript_mem_LeveledSpell_AddForm();
 void* __fastcall BSScript_NativeFunction2_TESLevSpell_void_TESForm_unsigned_int_ctor(void* obj, const char* fnName, const char* clsName, void (*cb)(), void* vmHolder);
 extern void* BSScript_NativeFunction0_TESLevSpell_void_vftable[];
@@ -77,20 +74,14 @@ struct VMHolder {
 // src: PC_PDB_2019 0x1413f3780
 void BindTESLevSpellToScript(VMHolder* holder) {
     AutoTag guard(0x17);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    NativeFn* obj0 = reinterpret_cast<NativeFn*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    NativeFn* obj0 = reinterpret_cast<NativeFn*>(operator new(0x58));
     if (obj0) {
         obj0 = reinterpret_cast<NativeFn*>(BSScript_NativeFunction2_TESLevSpell_void_TESForm_unsigned_int_ctor(obj0, "AddForm", "LeveledSpell", &GameScript_mem_LeveledSpell_AddForm, holder));
     } else {
         obj0 = 0;
     }
     holder->pPtr->BindNativeMethod(obj0);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    NativeFn* obj1 = reinterpret_cast<NativeFn*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x58, 0, false));
+    NativeFn* obj1 = reinterpret_cast<NativeFn*>(operator new(0x58));
     if (obj1) {
         BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(obj1, "Revert", "LeveledSpell", false, 0);
         obj1->vtbl = BSScript_NativeFunction0_TESLevSpell_void_vftable;
@@ -162,30 +153,9 @@ struct BSAutoMemContext {
 };
 
 class TESForm { public: enum { kTypeID = 0x00 }; };
-class BGSComponent { public: enum { kTypeID = 0x08 }; };
-class TESFaction { public: enum { kTypeID = 0x0E }; };
-class SpellItem { public: enum { kTypeID = 0x19 }; };
-class TESAmmo { public: enum { kTypeID = 0x2C }; };
-class TESNPC { public: enum { kTypeID = 0x2D }; };
-class TESLevCharacter { public: enum { kTypeID = 0x2E }; };
-class TESFurniture { public: enum { kTypeID = 0x2A }; };
-class TESLevItem { public: enum { kTypeID = 0x38 }; };
-class TESWeather { public: enum { kTypeID = 0x39 }; };
-class TESObjectCELL { public: enum { kTypeID = 0x3F }; };
-class TESQuest { public: enum { kTypeID = 0x4D }; };
-class TESTopic { public: enum { kTypeID = 0x4E }; };
-class TESEffectShader { public: enum { kTypeID = 0x57 }; };
 class TESLevSpell { public: enum { kTypeID = 0x55 }; };
-class ActorValueInfo { public: enum { kTypeID = 0x62 }; };
-
-namespace BGSMod {
-namespace Attachment {
-class Mod { public: enum { kTypeID = 0x90 }; };
-}
-}
 
 namespace GameScript {
-class RefrOrInventoryObj {};
 class FormOrInventoryObj {
 public:
     const TESForm* form;

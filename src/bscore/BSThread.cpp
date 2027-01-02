@@ -12,13 +12,14 @@
 #include "BSSpinLock.h"
 #include <Windows.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include <intrin.h>
 #include "shared/BSTArrayIterator.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class T0> class BSTEventSink;
@@ -154,16 +155,12 @@ void BSThreadEvent_UnregisterSink(void* apSink)
 namespace ns_BSThreadEvent_KillSDM {
 class Source {
 public:
-    virtual void Destroy(bool releaseStorage);
+    virtual ~Source();
 };
-extern Source* BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void BSThreadEvent_KillSDM() {
-    if (BSTSingletonSDMBase_pinstanceS_BSThreadEvent) {
-        BSTSingletonSDMBase_pinstanceS_BSThreadEvent->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_BSThreadEvent = nullptr;
-    }
+    BSTSingletonSDM<Source, BSTSingletonSDMOpStaticBuffer>::KillSDM();   // BSThreadEvent::Source
 }
 }   // namespace ns_BSThreadEvent_KillSDM
 
@@ -329,12 +326,8 @@ struct Source
     unsigned char m8; // +0x8
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSThreadEvent_Source_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSThreadEvent;
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTEventSource_BSThreadEvent_ThreadEvent_dtor(void*, int);
 
 void* BSThreadEvent_Source_scalar_deleting_dtor(Source* apArg1, int apArg2)
@@ -344,11 +337,7 @@ void* BSThreadEvent_Source_scalar_deleting_dtor(Source* apArg1, int apArg2)
     BSTEventSource_BSThreadEvent_ThreadEvent_dtor(&apArg1->m8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -18,6 +18,7 @@
 #include "Setting.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3A.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
@@ -53,6 +54,7 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "enums/COMBAT_STANCE.h"
 #include "types/CombatPath.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14118b300  game/ai/combat/CombatBehaviorRangedMovement.cpp:185
 #pragma push_macro("NIPOINT3COPY_SPECIAL_MEMBERS")
@@ -570,12 +572,6 @@ public:
 };
 
 class TESBoundObject;
-struct OBJ_REFR
-{
-    NiPoint3A Angle;
-    NiPoint3A Location;
-    TESBoundObject* pObjectReference;
-};
 
 
 class CombatState
@@ -860,9 +856,6 @@ public:
 
     NiPointer<CombatPath> pPath;
 
-    // Q14: the engine's heap operators for its path controllers (allocation through the memory manager)
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-    static void operator delete(void* pvMemory) { MemoryManager::Instance().Deallocate(pvMemory, false); }
 };
 
 class CombatApproachTargetPathController : public CombatPathController
@@ -1128,12 +1121,12 @@ bool CombatBehaviorMaintainOptimalRange::CreatePath()
         float fDistanceToTarget = targetVec.UnitizeGetLength();
         CombatRange optimalRange;
         CombatAIFormulas::CalcOptimalRanges(spattacker, TargetLocation, optimalRange);
-        bool bBeyondMax = fDistanceToTarget > optimalRange.fMaxRange;
+        bool bforward = fDistanceToTarget > optimalRange.fMaxRange;
         float fRange = optimalRange.fMaxRange;
-        if (!bBeyondMax)
+        if (!bforward)
             fRange = optimalRange.fMinRange;
         const float fForward = fCombatMaintainOptimalRangeMinForwardDistance.uValue.f;
-        if (bBeyondMax)
+        if (bforward)
             fDistanceToTarget = NI_MIN(fRange, fDistanceToTarget - fForward);
         else
             fDistanceToTarget = NI_MAX(fRange, fCombatMaintainOptimalRangeMinBackwardDistance.uValue.f + fDistanceToTarget);
@@ -1174,53 +1167,46 @@ bool CombatBehaviorMaintainOptimalRange::CreatePath()
                     baimDirectionRight = !baimDirectionRight;
                 }
             }
-            float fArcLimit = fCombatMaintainOptimalRangeOffsetAngle.uValue.f * DEG_1_CombatBehaviorRangedMovement;
-            float fOffsetLimit = fCombatMaintainOptimalRangeOffsetMaxRotateMult.uValue.f * fArcLimit;
+            float foffsetAngle = fCombatMaintainOptimalRangeOffsetAngle.uValue.f * DEG_1_CombatBehaviorRangedMovement;
+            float fOffsetLimit = fCombatMaintainOptimalRangeOffsetMaxRotateMult.uValue.f * foffsetAngle;
             float fAngleOffset = 0.0f;
-            if (bBeyondMax && fAngleDiff < fCombatMaintainOptimalRangeLateralAimAngleMin.uValue.f * DEG_1_CombatBehaviorRangedMovement)
+            if (bforward && fAngleDiff < fCombatMaintainOptimalRangeLateralAimAngleMin.uValue.f * DEG_1_CombatBehaviorRangedMovement)
             {
                 float fOffsetAngle = fCombatMaintainOptimalRangeLateralRotateMult.uValue.f * fWidthRatio;
                 float fRemainingAngle = fCombatMaintainOptimalRangeLateralAimAngleMin.uValue.f * DEG_1_CombatBehaviorRangedMovement - fAngleDiff;
-                if (fOffsetAngle >= fRemainingAngle)
-                    fOffsetAngle = fRemainingAngle;
+                fOffsetAngle = BSMIN(fOffsetAngle, fRemainingAngle);
                 float fSideAngle = baimDirectionRight ? funreservedRightAngle : funreservedLeftAngle;
-                if (fOffsetAngle >= fSideAngle)
-                    fOffsetAngle = fSideAngle;
+                fOffsetAngle = BSMIN(fOffsetAngle, fSideAngle);
                 fAngleOffset = fOffsetAngle;
                 bool brotateRight = funreservedRightAngle > funreservedLeftAngle;
                 if (brotateRight == baimDirectionRight)
                 {
                     if (!brotateRight)
                     {
-                        if (funreservedRightAngle < fArcLimit)
+                        if (funreservedRightAngle < foffsetAngle)
                         {
                             float fTestAngle = fAngleOffset * 2.0f + funreservedRightAngle;
                             if (funreservedLeftAngle > fTestAngle)
                             {
-                                float fValue = fArcLimit - funreservedRightAngle;
-                                if (fValue >= fOffsetLimit)
-                                    fValue = fOffsetLimit;
+                                float fValue = foffsetAngle - funreservedRightAngle;
+                                fValue = BSMIN(fValue, fOffsetLimit);
                                 float fHalfDifference = (funreservedLeftAngle - funreservedRightAngle) * 0.5f;
-                                if (fValue >= fHalfDifference)
-                                    fValue = fHalfDifference;
+                                fValue = BSMIN(fValue, fHalfDifference);
                                 if (fAngleOffset <= fValue)
                                     fAngleOffset = fValue;
                             }
                         }
                     }
-                    else if (funreservedLeftAngle < fArcLimit)
+                    else if (funreservedLeftAngle < foffsetAngle)
                     {
                         float fTestAngle = fAngleOffset * 2.0f + funreservedLeftAngle;
                         if (funreservedRightAngle > fTestAngle)
                         {
-                            float fValue = fArcLimit - funreservedLeftAngle;
-                            if (fValue >= fOffsetLimit)
-                                fValue = fOffsetLimit;
+                            float fValue = foffsetAngle - funreservedLeftAngle;
+                            fValue = BSMIN(fValue, fOffsetLimit);
                             float fHalfDifference = (funreservedRightAngle - funreservedLeftAngle) * 0.5f;
-                            if (fValue >= fHalfDifference)
-                                fValue = fHalfDifference;
-                            if (fAngleOffset <= fValue)
-                                fAngleOffset = fValue;
+                            fValue = BSMIN(fValue, fHalfDifference);
+                            fAngleOffset = BSMAX(fAngleOffset, fValue);
                         }
                     }
                 }
@@ -1228,12 +1214,12 @@ bool CombatBehaviorMaintainOptimalRange::CreatePath()
             }
             else
             {
-                if (funreservedRightAngle + funreservedLeftAngle < fArcLimit * 2.0f)
+                if (funreservedRightAngle + funreservedLeftAngle < foffsetAngle * 2.0f)
                 {
                     bool brotateRight = funreservedRightAngle > funreservedLeftAngle;
                     const float fSpread = fabsf(funreservedRightAngle - funreservedLeftAngle);
                     fAngleOffset = NI_MIN(fSpread * 0.5f, fOffsetLimit);
-                    if (bBeyondMax && fAngleDiff < fCombatMaintainOptimalRangeLateralAimAngleMax.uValue.f * DEG_1_CombatBehaviorRangedMovement)
+                    if (bforward && fAngleDiff < fCombatMaintainOptimalRangeLateralAimAngleMax.uValue.f * DEG_1_CombatBehaviorRangedMovement)
                     {
                         float fSideAngle = baimDirectionRight ? funreservedRightAngle : funreservedLeftAngle;
                         float fRemainingAngle = fCombatMaintainOptimalRangeLateralAimAngleMax.uValue.f * DEG_1_CombatBehaviorRangedMovement - fAngleDiff;
@@ -1255,18 +1241,16 @@ bool CombatBehaviorMaintainOptimalRange::CreatePath()
                 }
                 else
                 {
-                    if (funreservedLeftAngle < fArcLimit)
+                    if (funreservedLeftAngle < foffsetAngle)
                     {
-                        fAngleOffset = fArcLimit - funreservedLeftAngle;
-                        if (fAngleOffset >= fOffsetLimit)
-                            fAngleOffset = fOffsetLimit;
+                        fAngleOffset = foffsetAngle - funreservedLeftAngle;
+                        fAngleOffset = BSMIN(fAngleOffset, fOffsetLimit);
                         fAngleOffset = -fAngleOffset;
                     }
-                    else if (funreservedRightAngle < fArcLimit)
+                    else if (funreservedRightAngle < foffsetAngle)
                     {
-                        fAngleOffset = fArcLimit - funreservedRightAngle;
-                        if (fAngleOffset >= fOffsetLimit)
-                            fAngleOffset = fOffsetLimit;
+                        fAngleOffset = foffsetAngle - funreservedRightAngle;
+                        fAngleOffset = BSMIN(fAngleOffset, fOffsetLimit);
                     }
                 }
                 if (baimDirectionRight)
@@ -1295,7 +1279,7 @@ bool CombatBehaviorMaintainOptimalRange::CreatePath()
             float fMinRadius = fCombatMaintainOptimalRangeDistanceMin.uValue.f;
             float fRadius = spattacker->GetRadius() * 2.0f;
             fRadius = NI_MAX(fRadius, fMinRadius);
-            float fspeed = CombatPath::CalculateSpeed(spattacker, (CombatPath::SPEED)::CombatPath::SPEED_FAST_WALK, (CombatPath::DIRECTION)(bBeyondMax ? 0 : 1));
+            float fspeed = CombatPath::CalculateSpeed(spattacker, (CombatPath::SPEED)::CombatPath::SPEED_FAST_WALK, (CombatPath::DIRECTION)(bforward ? 0 : 1));
             ActorStance stance;
             BSTSmallArray<BSTTuple<NiPoint3, float>, 5> secondaryLocationArray;
             NiPoint3 chosenLocation(NiPoint3_ZERO);
@@ -1348,7 +1332,7 @@ bool CombatBehaviorMaintainOptimalRange::CreatePath()
             if (bresult)
             {
                 spPath = CombatPathUtilities::CreateStraightPath(spattacker, chosenLocation, CombatPath_DEFAULT_RADIUS, 2);
-                spPath->AddPathController(bBeyondMax ? new CombatApproachTargetPathController(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetTargetHandle(), fRange, fCombatMaintainOptimalRangeFullSpeedRadius.uValue.f) : nullptr);
+                spPath->AddPathController(bforward ? new CombatApproachTargetPathController(CombatBehaviorController_pCurrentThread->pController->pCombatController->GetTargetHandle(), fRange, fCombatMaintainOptimalRangeFullSpeedRadius.uValue.f) : nullptr);
                 spPath->Start();
                 float fCheckPathInterval = fCombatMaintainOptimalRangeCheckPathTime.uValue.f;
                 CheckPathTimer.fStartTime = AITimer_fTimer;
@@ -1921,33 +1905,56 @@ public:
     CombatFlagsT<int> Flags;
 };
 
+class BSPathingLocation;
+class BGSSaveGameBuffer;
+class BGSLoadGameBuffer;
+
 class CombatPath : public CombatObject
 {
 public:
-    virtual void p010();
-    virtual void p018();
-    virtual void p020();
-    virtual void p028();
-    virtual void p030();
+    enum SPEED {};
+
+    virtual unsigned int GetObjectType() const = 0;
+    virtual void SaveGame(BGSSaveGameBuffer* apBuffer) const;
+    virtual void LoadGame(BGSLoadGameBuffer* apBuffer);
+    virtual void Update();
+    virtual void Queue();
     virtual void Start();
-    virtual void p040();
-    virtual void p048();
-    virtual void p050();
-    virtual void p058();
-    virtual void p060();
-    virtual void p068();
-    virtual void p070();
-    virtual void p078();
-    virtual void p080();
-    virtual CombatPathingRequest* GetPathingRequest() const;
-    virtual void p090();
-    virtual void p098();
-    virtual void p0a0();
-    virtual void SetFlags(CombatFlagsT<__int64> aFlags);
+    virtual void* GetPathDestination(unsigned int auiType) = 0;
+    virtual bool GetPathDestination(BSPathingLocation& arLocation) const;
+    virtual bool GetPathDistance(float& arDistance) const;
+    virtual bool CheckFinalPathSegment() const;
+    virtual bool CalculatePathLocation(float afDistance, NiPoint3& arLocation) const;
+    virtual void SetSpeed(float afSpeed);
+    virtual void SetSpeed(SPEED aeSpeed);
+    virtual void SetAccelerationDecelerationMult(float afAcceleration, float afDeceleration);
+    virtual void* GetPathRequest(unsigned int auiType) = 0;
+    virtual CombatPathingRequest* GetRequest() const = 0;
+    virtual BSPathingRequest* GetPathingRequest() const = 0;
+    virtual unsigned int GetPathType() const = 0;
+    virtual unsigned int GetRequestType() const = 0;
+    virtual void BuildRequest(CombatFlagsT<__int64> aFlags);
+    virtual void UpdateDestination() = 0;
+    virtual void SetupDestination() = 0;
+    virtual void SetupRequest() = 0;
+    virtual bool StartRequest() = 0;
+    virtual bool QueueRequest() = 0;
+    virtual bool BuildPath() = 0;
+    virtual CombatPathingRequest* CreateRequest() = 0;
+    virtual CombatPathingRequest* CloneRequest() = 0;
 
     CombatPath(Actor* apActor, CombatFlagsT<__int64> aFlags);
     void AddAvoidNode(const BSPathingAvoidNode& arNode);
     void AddPathController(CombatPathController* apController);
+
+    ActorHandle hActor;                     // 0x10
+    int eState;                             // 0x14, STATE
+    int eLastState;                         // 0x18, STATE
+    SPEED eSpeed;                           // 0x1c
+    AITimer RetryTimer;                     // 0x20
+    AITimer WaitTimer;                      // 0x28
+    NiPointer<CombatPathController> spPathController;   // 0x30
+    CombatFlagsT<int> Flags;                // 0x38
 };
 
 NiPointer<CombatPath>& NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(NiPointer<CombatPath>* apThis, CombatPath* apPath);
@@ -2035,8 +2042,8 @@ public:
     BSTSmartPointer() : pPtr(0) {}
     BSTSmartPointer(const BSTSmartPointer& arOther) : pPtr(arOther.pPtr)
     {
-        if (pPtr)
-            _InterlockedIncrement(&pPtr->uiRefCount);
+        if (arOther.pPtr)
+            _InterlockedIncrement(&arOther.pPtr->uiRefCount);
     }
     ~BSTSmartPointer()
     {
@@ -2074,6 +2081,25 @@ class CombatCoveredPath : public CombatPath
 {
 public:
     CombatCoveredPath(Actor* apActor, CombatFlagsT<__int64> aFlags);
+
+    virtual void Update();
+    virtual void Queue();
+    virtual void Start();
+    virtual bool GetPathDestination(BSPathingLocation& arLocation) const;
+    virtual bool GetPathDistance(float& arDistance) const;
+    virtual bool CheckFinalPathSegment() const;
+    virtual void SetSpeed(float afSpeed);
+    virtual void SetSpeed(SPEED aeSpeed);
+    virtual void SetAccelerationDecelerationMult(float afAcceleration, float afDeceleration);
+
+    // the smart pointers are written as plain pointers here
+    unsigned int eInternalState;            // 0x40, CombatPath::STATE
+    CombatPath* spCoveredPath;              // 0x48
+    void* spCoverLocation;                  // 0x50, CombatCoverLocation
+    void* spCoverSearchResult;              // 0x58, CombatCoverSearchResult
+    void* spAimController;                  // 0x60, CombatAimController
+    void* spSuppressiveFireBehavior;        // 0x68, CombatSuppressiveFireBehavior
+    float CoverTimer[2];                    // 0x70, AITimer
 };
 
 template <class TBase>
@@ -2081,19 +2107,55 @@ class CombatSharedPathT : public TBase
 {
 public:
     CombatSharedPathT(Actor* apActor, CombatFlagsT<__int64> aFlags);
+
+    virtual void Update();
+    virtual void Queue();
+    virtual void Start();
+    virtual bool GetPathDestination(BSPathingLocation& arLocation) const;
+    virtual bool GetPathDistance(float& arDistance) const;
+    virtual void BuildRequest(CombatFlagsT<__int64> aFlags);
+
+    // the offsets are those of CombatSharedPathT<CombatPath>; the smart pointers are written as plain pointers here
+    void* spPath;                           // 0x40, BSPathingSolution
+    CombatPath* spMeetPartnerPath;          // 0x48
+    CombatPath* spPartnerPath;              // 0x50
+    CombatPath* spPartnerFollowPath;        // 0x58
+    void* spMovementRequest;                // 0x60, CombatMovementRequest
+    unsigned __int64 PartnerArray[3];       // 0x68, BSTArray of actor handles
+    unsigned int eInternalState;            // 0x80, CombatPath::STATE
+    unsigned int InternalFlags;             // 0x84, CombatFlagsT<int>
+    float UpdateTimer[2];                   // 0x88, AITimer
+    float fPathLength;                      // 0x90
+    float fFollowPathLength;                // 0x94
 };
 
 template <class TBase, class TRequest, class TDestination>
-class CombatPathT : public TBase
+class CombatPathT : public TBase, private TRequest, private TDestination
 {
 public:
     // @f4-second-body 0x14110d990
     CombatPathT(Actor* apActor, const TRequest& arRequest, const TDestination& arDestination, CombatFlagsT<__int64> aFlags)
-        : TBase(apActor, aFlags), Request(arRequest), Destination(arDestination)
+        : TBase(apActor, aFlags), TRequest(arRequest), TDestination(arDestination)
     {
     }
-    TRequest Request;
-    TDestination Destination;
+
+    virtual unsigned int GetObjectType() const;
+    virtual void SaveGame(BGSSaveGameBuffer* apBuffer) const;
+    virtual void LoadGame(BGSLoadGameBuffer* apBuffer);
+    virtual void* GetPathDestination(unsigned int auiType);
+    virtual void* GetPathRequest(unsigned int auiType);
+    virtual CombatPathingRequest* GetRequest() const;
+    virtual BSPathingRequest* GetPathingRequest() const;
+    virtual unsigned int GetPathType() const;
+    virtual unsigned int GetRequestType() const;
+    virtual void UpdateDestination();
+    virtual void SetupDestination();
+    virtual void SetupRequest();
+    virtual bool StartRequest();
+    virtual bool QueueRequest();
+    virtual bool BuildPath();
+    virtual CombatPathingRequest* CreateRequest();
+    virtual CombatPathingRequest* CloneRequest();
     static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 };
@@ -2132,7 +2194,7 @@ protected:
             else
                 pPath = new CombatPathT<CombatPath, TRequest, TDestination>(apActor, arRequest, arDestination, aFlags);
         }
-        pPath->SetFlags(aFlags);
+        pPath->BuildRequest(aFlags);
         return pPath;
     }
 };
@@ -2227,7 +2289,7 @@ void CombatBehaviorAcquireOptimalRange::Enter()
                 fAvoidRadius = fTargetRadius;
             spPath->AddAvoidNode(BSPathingAvoidNode(targetLocation, fAvoidRadius, 3.402823466e+38f, BSPathingAvoidNode::kDefault));
             spPath->AddPathController(ftargetDistance > optimalRange.fMinRange ? new CombatApproachTargetPathController(GetCombatController()->hTarget, optimalRange.QMaxRange(), fCombatMaintainOptimalRangeFullSpeedRadius_uValue_str) : 0);
-            spPath->GetPathingRequest()->usFlags |= 0x10;
+            spPath->GetRequest()->usFlags |= 0x10;
             spPath->Start();
             StartTimer(CheckPathTimer, fCombatAcquireOptimalRangeInitialUpdateTime_uValue_str);
         }
@@ -2820,8 +2882,7 @@ void CombatBehaviorAdjustRange::Enter()
                 if (frangeDelta > fminMove * factorRadius)
                 {
                     float fmove = BSRandom::Float(fminMove, fCombatAdjustRangeDistanceMultMax.Float()) * factorRadius;
-                    if (fmove >= frangeDelta)
-                        fmove = frangeDelta;
+                    fmove = BSMIN(fmove, frangeDelta);
 
                     NiPoint3 newLocation = bforward ? rattackerLocation - targetVec * fmove
                                                     : targetVec * fmove + rattackerLocation;
@@ -2855,10 +2916,8 @@ void CombatBehaviorAdjustRange::Enter()
                             const float fanimDistance = shuffleAnim.fMovementDistance;
                             float fminDistance = fanimDistance * fCombatAdjustRangeShuffleDistanceMult.Float();
                             const float fmaxShort = fanimDistance - fCombatAdjustRangeShuffleDistanceOffset.Float();
-                            if (fminDistance >= fmaxShort)
-                                fminDistance = fmaxShort;
-                            if (!(fminDistance > 0.0f))
-                                fminDistance = 0.0f;
+                            fminDistance = BSMIN(fminDistance, fmaxShort);
+                            fminDistance = BSMAX(fminDistance, 0.0f);
 
                             if (shuffleAnim.FindAnimation(fminDistance, fanimDistance, 0.0f, DEG_180_CombatBehaviorRangedMovement) &&
                                 pcombatController->CheckLocation(shuffleAnim.EndLocation, shuffleAnim.GetLength(), iflags))

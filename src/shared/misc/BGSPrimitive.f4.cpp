@@ -6,6 +6,7 @@
 #include "Setting.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
@@ -21,14 +22,6 @@
 
 // @f4 0x1401bbe40  shared/misc/BGSPrimitive.cpp:165
 namespace ns_BGSPrimitive_CreateBox {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-protected:static void UpdateInitState(char*,unsigned int*);
-public:static MemoryManager& GetSingleton(){if(MemoryManager_Instance_uiinitFence!=2)UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer;}
- void* Allocate(size_t,unsigned int,bool);
-};
 class ScopedMemoryContext {unsigned int previous;public:explicit ScopedMemoryContext(unsigned int value):previous(etMemContextS){etMemContextS=value;}~ScopedMemoryContext(){etMemContextS=previous;}};
 class BGSPrimitiveBox;
 class BGSPrimitive {
@@ -37,7 +30,6 @@ public:
  enum PRIMITIVE_TYPE { NONE=0,BOX=1 };
  PRIMITIVE_TYPE eType;NiPoint3 Radii;NiPointer<BSFadeNode> spNode;
  BGSPrimitive():eType(NONE){}
- static void* operator new(size_t bytes)throw(){return MemoryManager::GetSingleton().Allocate(bytes,0,false);}
  static BGSPrimitiveBox* CreateBox(const NiPoint3& aSize,const NiColorA& aColor);
 };
 class BGSPrimitiveBox:public BGSPrimitive {public:BGSPrimitiveBox(){eType=BOX;}};
@@ -154,8 +146,7 @@ struct BGSPrimitiveEllipsoid : public BGSPrimitive {
 BGSPrimitiveEllipsoid* BGSPrimitive_CreateEllipsoid(NiPoint3 const& aSize, NiColorA const& aColor)
 {
     ContextGuard guard(0x1d);
-    void* mem = MemoryManager::Instance().Allocate(0x20, 0, false);
-    BGSPrimitiveEllipsoid* result = mem ? new (mem) BGSPrimitiveEllipsoid() : 0;
+    BGSPrimitiveEllipsoid* result = new BGSPrimitiveEllipsoid();
 
     NiPoint3 size;
     float scale = 0.5f;
@@ -177,23 +168,6 @@ BGSPrimitiveEllipsoid* BGSPrimitive_CreateEllipsoid(NiPoint3 const& aSize, NiCol
 
 // @f4 0x1401bc4f0  shared/misc/BGSPrimitive.cpp:321
 namespace ns_BGSPrimitivePlane_MakePortal {
-extern char MemoryManager_Instance_cbuffer[];       // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence; // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t uiSize, unsigned int uiAlignment, bool bAligned);
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
-
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
 {
@@ -268,7 +242,7 @@ public:
 
     static void* operator new(size_t uiSize)
     {
-        return MemoryManager::GetSingleton().Allocate(uiSize, 16, true);
+        return MemoryManager::Instance().Allocate(uiSize, 16, true);
     }
 
     BSMultiBoundRoom* pMultiBoundRoom[2];

@@ -136,50 +136,11 @@ namespace hkBlockStreamBase {
         hkInplaceArrayAligned16<hkBlockStreamBase::Block *,24,hkContainerHeapAllocator> m_blocks;   // 0x20
     };
 }
-namespace hkBlockStreamBase {
-    // havok/source/common/base/container/blockstream/hkblockstreambaseiterators.h:128  (size 0x28)
-    class Writer
-    {
-    public:
-        hkBlockStreamBase::Stream* m_blockStream;   // 0x0
-        hkBlockStreamBase::Block* m_currentBlock;   // 0x8
-        int m_currentByteLocation;   // 0x10
-        int m_currentBlockNumElems;   // 0x14
-        hkThreadLocalBlockStreamAllocator* m_tlAllocator;   // 0x18
-        hkBool m_finalized;   // 0x20
-        int m_accessSize;   // 0x24
-    };
-}
 template<> class hkBlockStream<hkCommand> : public hkBlockStreamBase::Stream
 {
 public:
     class Writer;
-    // havok/source/common/base/container/blockstream/hkblockstream.h:52  (size 0x28)
-    class Writer : public hkBlockStreamBase::Writer
-    {
-    public:
-    };
 };
-namespace hkBlockStreamBase {
-    // havok/source/common/base/container/blockstream/hkblockstreambaserange.h:23  (size 0x10)
-    class Range
-    {
-    public:
-        hkBlockStreamBase::Block* m_startBlock;   // 0x0
-        unsigned short m_startByteLocation;   // 0x8
-        unsigned short m_startBlockNumElements;   // 0xa
-        int m_numElements;   // 0xc
-    };
-}
-namespace hkBlockStreamBase {
-    // havok/source/common/base/container/blockstream/hkblockstreambaserange.h:80  (size 0x20)
-    class LinkedRange : public hkBlockStreamBase::Range
-    {
-    public:
-        hkBlockStreamBase::LinkedRange* m_next;   // 0x10
-        unsigned char pad_0018[0x8];
-    };
-}
 class hkBitField : public hkBitFieldBase<hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> > >
 {
 public:
@@ -255,11 +216,6 @@ public:
     hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_mutableShapeInfos;   // 0x0
     hkArray<hknpShapeManager::MutableShapeInfo *,hkContainerHeapAllocator> m_freeMutableShapeInfos;   // 0x10
     hkBool m_isAnyShapeMutated;   // 0x20
-};
-class hkCriticalSection
-{
-public:
-    _RTL_CRITICAL_SECTION m_section;   // 0x0
 };
 struct hknpWorldCinfo
 {
@@ -549,84 +505,8 @@ public:
     enum Type {};   // enumerators are not in the PDB facts
     hkEnum<hknpShapeTagCodec::Type,unsigned char> m_type;   // 0x10
 };
-struct hknpDeactivationThreadData
-{
-    hkBitField m_solverVelOkToDeactivate;   // 0x0
-    unsigned char pad_0018[0x8];
-};
-class hknpSolverStepInfo
-{
-public:
-    hkPadSpu<hkBlockStreamAllocator *> m_tempAllocator;   // 0x0
-    hkPadSpu<hkBlockStreamAllocator *> m_heapAllocator;   // 0x8
-    hknpSimulationContext* m_simulationContext;   // 0x10
-    hknpSolverData* m_solverData;   // 0x18
-    hkPadSpu<hkBool> m_updateBodiesOnLastSubIntegrationStep;   // 0x20
-    hkPadSpu<hknpSolverInfo const *> m_solverInfo;   // 0x28
-    hkPadSpu<hknpSpaceSplitter const *> m_spaceSplitter;   // 0x30
-    hkPadSpu<hkIntSpaceUtil const *> m_intSpaceUtil;   // 0x38
-    hkPadSpu<hknpIdxRange *> m_motionGridEntriesStart;   // 0x40
-    hkPadSpu<hknpBody *> m_bodies;   // 0x48
-    hkPadSpu<hknpMotion *> m_motions;   // 0x50
-    hkPadSpu<hknpBodyQuality const *> m_qualities;   // 0x58
-    hkPadSpu<hknpSolverVelocity *> m_solverVelocities;   // 0x60
-    hkPadSpu<hknpConstraint const *> m_constraints;   // 0x68
-    hkPadSpu<hknpCsAbstractJacGrid *> m_jacGrids[3];   // 0x70
-    hkPadSpu<hknpSolverSumVelocity *> m_solverSumVelocities;   // 0x88
-    hkPadSpu<hknpDeactivationState *> m_deactivationStates;   // 0x90
-    hkPadSpu<hknpMotionProperties const *> m_motionProperties;   // 0x98
-    hkPadSpu<unsigned int> m_numMotionProperties;   // 0xa0
-    hkPadSpu<hknpBodyId const *> m_dynamicBodyIds;   // 0xa8
-    hkPadSpu<unsigned int> m_numDynamicBodyIds;   // 0xb0
-    hkPadSpu<unsigned int *> m_numBodyChunksUpdated;   // 0xb8
-    unsigned int m_numBodyChunksUpdatedVar;   // 0xc0
-    unsigned char pad_00c4[0xc];
-};
-class hknpDeactivationStepInfo
-{
-public:
-    hkUnionFind* m_unionFind;   // 0x0
-    hkFixedArray<int>* m_buffer;   // 0x8
-    hknpDeactivationThreadData m_data[12];   // 0x10
-    int m_numBodies;   // 0x190
-    int m_numThreads;   // 0x194
-    bool m_canAddEdges;   // 0x198
-};
-struct hknpIdxRange
-{
-    int m_start;   // 0x0
-    int m_numElements;   // 0x4
-};
-struct hknpSpaceSplitterData
-{
-    class Int64Vector4;
-    // Havok/physics/physics/dynamics/simulation/spacesplitter/hknpspacesplitter.h:139  (size 0x20)
-    class Int64Vector4
-    {
-    public:
-        __int64 m_values[4];   // 0x0
-    };
-    hknpSpaceSplitterData::Int64Vector4 m_cellCenter[16];   // 0x0
-};
-class hkThreadLocalBlockStreamAllocator
-{
-public:
-    int m_threadId;   // 0x0
-    hkPadSpu<hkBlockStreamAllocator *> m_blockStreamAllocator;   // 0x8
-    hkPadSpu<int> m_numFreeBlocks;   // 0x10
-    hkBlockStreamBase::Block* m_freeBlocks[8];   // 0x18
-};
 namespace hkBlockStreamBase {
-    // havok/source/common/base/container/blockstream/hkblockstreambaseblock.h:21  (size 0x1000)
-    struct Block
-    {
-        unsigned int m_numElementsAndBytesUsed;   // 0x0
-        int m_blockIndexInStream;   // 0x4
-        hkBlockStreamBase::Block* m_next;   // 0x8
-        hkBlockStreamAllocator* m_allocator;   // 0x10
-        hkBlockStreamBase::Stream* m_blockStream;   // 0x18
-        unsigned char m_data[4064];   // 0x20
-    };
+    struct Block;
 }
 class hkSecondaryCommandDispatcher : public hkReferencedObject
 {
@@ -637,27 +517,7 @@ template<class T0> class hknpGrid
 public:
     hkArray<T0,hkContainerHeapAllocator> m_entries;   // 0x0
 };
-class hknpCommandGrid : public hknpGrid<hkBlockStreamBase::LinkedRange>
-{
-public:
-};
-class hknpSpaceSplitter : public hkBaseObject
-{
-public:
-    struct Link;
-    hkArray<hknpSpaceSplitter::Link,hkContainerHeapAllocator> m_linksSortedForMultithreadedSolving;   // 0x8
-    hkPadSpu<unsigned int> m_type;   // 0x18
-    hkPadSpu<int> m_numGridCells;   // 0x1c
-    hkPadSpu<int> m_numLinks;   // 0x20
-};
-namespace hkcdGsk {
-    // havok/source/geometry/internal/algorithms/gsk/hkcdgskdata.h:21  (size 0x5)
-    struct Cache
-    {
-        unsigned char m_vertexIds[4];   // 0x0
-        unsigned char m_dimAb;   // 0x4
-    };
-}
+class hknpSpaceSplitter;
 
 // src: reconstructed from the PDB line map of hknpSoftContactModifier.cpp (no SDK body for hknp in the 2014 tree)
 void hknpSoftContactModifier::manifoldProcessCallback(const hknpSimulationThreadContext& tl, const hknpModifierSharedData& sharedData, const hknpCdBody& cdBodyA, const hknpCdBody& cdBodyB, hknpManifold* __restrict manifold)
@@ -828,7 +688,7 @@ struct hknpSimulationThreadContext
 struct hknpManifoldCollisionCache
 {
     char pad0[11];
-    unsigned char m_numContactPoints;
+    unsigned char m_propertiesStartOffset;
     char pad1[12];
     unsigned int m_propertyOffsets;
     char padRest[80 - 36];
@@ -862,7 +722,7 @@ void hknpSoftContactModifier::postContactJacobianSetup(
     if (*(unsigned char const*)((char const*)cache + 0x15) & 4)
     {
         int idx = ((cache->m_propertyOffsets >> 8) & 0xf)
-                + cache->m_numContactPoints * 4;
+                + cache->m_propertiesStartOffset * 4;
         factors = (float const*)((char const*)cache + (idx << 2));
     }
     hknpContactJacobianUtil::scaleEffectiveMass(tl.m_contactSolverType, jac, factors[2]);

@@ -9,6 +9,7 @@
 #include "Actor.h"
 #include "enums/BSContainer.h"
 #include "types/BGSEntryPoint.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14065c080  shared/formulas/AiFormulas.cpp:806
 extern "C" float BSRandom_Float(float, float);
@@ -74,14 +75,14 @@ void AiFormulas::CalculateDetectionEventFormula(DetectionFormulaData &arDetectio
   float fmodPerception = (1.0f + alert + sleep + combat) * detection.fBasePerception;
   float exterior = detection.bExterior ? fSneakExteriorDistanceMult.uValue.f : 1.0f;
   float range = detection.fSoundDetectionDistance * fDetectEventMaxDistanceMult.uValue.f;
-  range = range < fSneakMaxDistance.uValue.f ? range : fSneakMaxDistance.uValue.f;
+  range = BSMIN(range, fSneakMaxDistance.uValue.f);
   float distance = attenuation(range * exterior, detection.fTargetDistance);
   float ftargetActionValue = detection.iTargetActionSound * fSneakActionMult.uValue.f;
   detection.fSoundDetectionLevel = fSneakSoundBaseValue.uValue.f;
   if (detection.fDeafness < 100.0f) {
-    float hearing = (100.0f - detection.fDeafness) / 100.0f;
+    float fdeaf = (100.0f - detection.fDeafness) / 100.0f;
     float los = detection.b360LOS ? 1.0f : fSneakSoundLosMult.uValue.f;
-    float sound = los * distance * fSneakSoundsMult.uValue.f * ftargetActionValue * hearing;
+    float sound = los * distance * fSneakSoundsMult.uValue.f * ftargetActionValue * fdeaf;
     detection.fSoundDetectionLevel += sound > 0 ? sound : 0;
   }
   detection.fVisualDetectionLevel = fSneakVisualBaseValue.uValue.f;
@@ -89,10 +90,10 @@ void AiFormulas::CalculateDetectionEventFormula(DetectionFormulaData &arDetectio
     float flightMult = detection.bExterior ? fSneakLightExteriorMult.uValue.f
                                           : fSneakLightMult.uValue.f;
     float flight = detection.fModifiedLightLevel * flightMult + fDetectionSneakLightMod.uValue.f;
-    float vision = (100.0f - detection.fBlindness) / 100.0f;
+    float fblind = (100.0f - detection.fBlindness) / 100.0f;
     detection.fVisualDetectionLevel +=
         distance * fmodPerception * fSneakSkillMult.uValue.f +
-        distance * flight * vision;
+        distance * flight * fblind;
   }
 }
 }   // namespace ns_AiFormulas_CalculateDetectionEventFormula
@@ -360,9 +361,9 @@ struct DetectionFormulaData {
     uint8_t unk00[0x20];
     float fSoundDetectionDistance;
     uint8_t unk24[0x10];
-    float fSoundDetectionLevel;
+    float fTargetDistance;
     uint8_t unk38[0x28];
-    float fDeafness;
+    float fSoundDetectionLevel;
 };
 
 class AiFormulas {
@@ -373,7 +374,7 @@ public:
 // src: PC_PDB_2019 0x14065cac0
 float AiFormulas::CalculateSoundDetectionRange(DetectionFormulaData const& arDetectionData, float afDesiredDetectionLevel)
 {
-    float soundLevel = arDetectionData.fDeafness;
+    float soundLevel = arDetectionData.fSoundDetectionLevel;
     float threshold = fSneakSoundBaseValue_uValue_str;
 
     if (soundLevel > threshold)
@@ -387,7 +388,7 @@ float AiFormulas::CalculateSoundDetectionRange(DetectionFormulaData const& arDet
             float base = arDetectionData.fSoundDetectionDistance;
             float ratio = fdesiredOffset / fbaseOffset;
             float factor = powf(ratio, exponent);
-            float difference = base - arDetectionData.fSoundDetectionLevel;
+            float difference = base - arDetectionData.fTargetDistance;
             float fresult = base - factor * difference;
 
             if (fresult < base)

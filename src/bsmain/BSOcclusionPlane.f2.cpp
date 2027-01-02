@@ -204,14 +204,14 @@ bool BSOcclusionPlane::TestIntersection(const NiBound &aBound) {
   kLocal.x = kRotation.m_pEntry[0][0] * kDiff.x + kRotation.m_pEntry[0][1] * kDiff.y + kRotation.m_pEntry[0][2] * kDiff.z;
   kLocal.y = kRotation.m_pEntry[1][0] * kDiff.x + kRotation.m_pEntry[1][1] * kDiff.y + kRotation.m_pEntry[1][2] * kDiff.z;
   kLocal.z = kRotation.m_pEntry[2][0] * kDiff.x + kRotation.m_pEntry[2][1] * kDiff.y + kRotation.m_pEntry[2][2] * kDiff.z;
-  float r = aBound.m_fRadius;
+  float fradius = aBound.m_fRadius;
   NiPoint3 kvect;
-  kvect.x = fabsf(kLocal.x) - r;
-  kvect.z = fabsf(kLocal.z) - r;
-  kvect.y = fabsf(kLocal.y) - r;
+  kvect.x = fabsf(kLocal.x) - fradius;
+  kvect.z = fabsf(kLocal.z) - fradius;
+  kvect.y = fabsf(kLocal.y) - fradius;
   if (kvect.x > kHalfExtents[0] || kvect.z > kHalfExtents[1] || kvect.y > 0.0f)
     return false;
-  float frad = cosf(fabsf(kvect.y) / r) * r;
+  float frad = cosf(fabsf(kvect.y) / fradius) * fradius;
   return fabsf(kLocal.x) - frad <= kHalfExtents[0] && fabsf(kLocal.y) - frad <= kHalfExtents[1];
 }
 }   // namespace ns_BSOcclusionPlane_TestIntersection

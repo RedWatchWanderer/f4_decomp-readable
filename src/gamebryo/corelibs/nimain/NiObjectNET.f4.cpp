@@ -30,11 +30,7 @@ namespace BSCRC32 {
 template <class K, class V>
 class BSTHashMap {
 public:
-    struct Entry {
-        K key;
-        V value;
-        Entry* pNext;
-    };
+    struct Entry;
 
     bool GetAt(K akKey, V& arValue) const
     {
@@ -334,7 +330,7 @@ protected:
 // src: PC_PDB_2019 0x141b982b0
 NiExtraData* NiExtraDataContainer::FindExtra(const BSFixedString& arKey) const
 {
-    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> kLock(Lock);
+    BSAutoLock<BSReadWriteLock, BSAutoLockReadLockPolicy> lock(Lock);
     int iIndex = FindIndex(arKey);
     return iIndex >= 0 ? ExtraA[iIndex] : NiPointer<NiExtraData>();
 }

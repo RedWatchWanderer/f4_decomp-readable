@@ -11,6 +11,7 @@
 #include "NiAVObject.h"
 #include "NiRefObject.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
 
 // @f4 0x141c75330  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.cpp:242
 namespace ns_NiPSysPlanarCollider_CopyMembers {
@@ -197,35 +198,35 @@ struct NiPSysPlanarCollider
     int m_kYAxis_z; // +0x64
     int m_fHalfSqScaledWidth; // +0x68
     int m_fHalfSqScaledHeight; // +0x6c
-    unsigned char m70; // +0x70
+    unsigned char m_kPlane; // +0x70
     uint8_t pad71[0xf];
     float m_kPosition_x; // +0x80
     float m_kPosition_y; // +0x84
     float m_kPosition_z; // +0x88
     uint8_t pad8c[0x4];
-    __m128 m90; // +0x90
-    __m128 ma0; // +0xa0
-    __m128 mb0; // +0xb0
-    unsigned char mc0; // +0xc0
+    __m128 m_kRotation_m_pEntry_0; // +0x90
+    __m128 m_kRotation_m_pEntry_1; // +0xa0
+    __m128 m_kRotation_m_pEntry_2; // +0xb0
+    unsigned char m_kLastColliderTransform; // +0xc0
     uint8_t padc1[0x3b];
     int m_kLastColliderTransform_m_fScale; // +0xfc
-    unsigned char m100; // +0x100
+    unsigned char m_kLastPSysTransform; // +0x100
     uint8_t pad101[0x3b];
     int m_kLastPSysTransform_m_fScale; // +0x13c
 };
 
 struct Object2
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
+    int x; // +0x0
+    int y; // +0x4
+    int z; // +0x8
 };
 
 struct Object3
 {
-    int m0; // +0x0
-    int m4; // +0x4
-    int m8; // +0x8
+    int x; // +0x0
+    int y; // +0x4
+    int z; // +0x8
 };
 
 
@@ -247,25 +248,25 @@ void* NiPSysPlanarCollider_ctor(NiPSysPlanarCollider* apArg1, void* fBounce, voi
     apArg1->m_fHeight = fHeight;
     apArg1->m0 = NiPSysPlanarCollider_vftable;
     apArg1->m_pkColliderObj = pkColliderObj;
-    apArg1->m_kXAxis_x = kXAxis->m0;
-    apArg1->m_kXAxis_y = kXAxis->m4;
-    apArg1->m_kXAxis_z = kXAxis->m8;
-    apArg1->m_kYAxis_x = kYAxis->m0;
-    apArg1->m_kYAxis_y = kYAxis->m4;
-    (&apArg1->m_kYAxis_z)[0] = kYAxis->m8;
+    apArg1->m_kXAxis_x = kXAxis->x;
+    apArg1->m_kXAxis_y = kXAxis->y;
+    apArg1->m_kXAxis_z = kXAxis->z;
+    apArg1->m_kYAxis_x = kYAxis->x;
+    apArg1->m_kYAxis_y = kYAxis->y;
+    (&apArg1->m_kYAxis_z)[0] = kYAxis->z;
     apArg1->m_fHalfSqScaledWidth = 0x3f000000;
     apArg1->m_fHalfSqScaledHeight = 0x3f000000;
-    NiPlane_ctor_float(&apArg1->m70, &NiPoint3_ZERO, 0.0f);
+    NiPlane_ctor_float(&apArg1->m_kPlane, &NiPoint3_ZERO, 0.0f);
     apArg1->m_kPosition_x = NiPoint3_ZERO;
     apArg1->m_kPosition_y = NiPoint3_ZERO_y;
     apArg1->m_kPosition_z = NiPoint3_ZERO_z;
-    apArg1->m90 = NiMatrix3_IDENTITY;
-    apArg1->ma0 = NiMatrix3_IDENTITY_m_pEntry_1_v_x;
-    (&apArg1->mb0)[0] = NiMatrix3_IDENTITY_m_pEntry_2_v_x;
+    apArg1->m_kRotation_m_pEntry_0 = NiMatrix3_IDENTITY;
+    apArg1->m_kRotation_m_pEntry_1 = NiMatrix3_IDENTITY_m_pEntry_1_v_x;
+    (&apArg1->m_kRotation_m_pEntry_2)[0] = NiMatrix3_IDENTITY_m_pEntry_2_v_x;
     apArg1->m_kLastColliderTransform_m_fScale = 0x3f800000;
     apArg1->m_kLastPSysTransform_m_fScale = 0x3f800000;
-    NiTransform_MakeIdentity(&apArg1->mc0);
-    NiTransform_MakeIdentity(&apArg1->m100);
+    NiTransform_MakeIdentity(&apArg1->m_kLastColliderTransform);
+    NiTransform_MakeIdentity(&apArg1->m_kLastPSysTransform);
     return apArg1;
 }
 }   // namespace ns_NiPSysPlanarCollider_ctor
@@ -409,37 +410,17 @@ extern "C" void NiPSysPlanarCollider_dtor(NiRefObject* self)
 }   // namespace ns_NiPSysPlanarCollider_dtor
 
 // @f4 0x141c76bd0  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.h:35
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* NiPSysPlanarCollider_operator_new(size_t blocksize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, blocksize, 16, true);
+    return MemoryManager::Instance().Allocate(blocksize, 16, true);
 }
 
 // @f4 0x141c76c20  gamebryo/corelibs/niparticle/NiPSysPlanarCollider.h:35
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void NiPSysPlanarCollider_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 
 // @f4 0x141c76c60
@@ -462,12 +443,8 @@ struct NiPSysCollider
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* NiPSysPlanarCollider_scalar_deleting_dtor(NiPSysPlanarCollider* apArg1, int apArg2)
 {
@@ -483,11 +460,7 @@ void* NiPSysPlanarCollider_scalar_deleting_dtor(NiPSysPlanarCollider* apArg1, in
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

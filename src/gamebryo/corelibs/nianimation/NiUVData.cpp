@@ -12,6 +12,7 @@
 #include "types/NiFloatKey.h"
 #include "types/NiUVData.h"
 #include "types/NiRTTI.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c47000  gamebryo/corelibs/nianimation/NiUVData.cpp:263
 namespace ns_NiUVData_LoadBinary {
@@ -458,10 +459,7 @@ public:
     unsigned char pad00[4];
 };
 
-class NiFloatKey : public NiAnimationKey {
-public:
-    float m_fValue;
-};
+class NiFloatKey;
 
 class NiObject {
 public:
@@ -712,41 +710,29 @@ struct ObservedLayout1 {
 void NiUVData_GuaranteeKeysAtStartAndEnd(ObservedLayout1* typed1, float fStartTime, float fEndTime)
 {
     uint64_t pkKeys;
-    const uint32_t value61 = typed1->m_uiNumUOffsetKeys;
-    if (value61 != 0) {
-        const uint64_t value351 = typed1->m_pkUOffsetKeys;
-        const uint32_t value391 = typed1->m_eUOffsetType;
-        pkKeys = value351;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, value391, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x10, fStartTime, fEndTime);
-        const uint64_t value711 = pkKeys;
-        typed1->m_pkUOffsetKeys = value711;
+    if (typed1->m_uiNumUOffsetKeys != 0) {
+        const uint32_t uOffsetType = typed1->m_eUOffsetType;
+        pkKeys = typed1->m_pkUOffsetKeys;
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, uOffsetType, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x10, fStartTime, fEndTime);
+        typed1->m_pkUOffsetKeys = pkKeys;
     }
-    const uint32_t value801 = typed1->m_uiNumVOffsetKeys;
-    if (value801 != 0) {
-        const uint64_t value901 = typed1->m_pkVOffsetKeys;
-        const uint32_t value941 = typed1->m_eVOffsetType;
-        pkKeys = value901;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, value941, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x24, fStartTime, fEndTime);
-        const uint64_t value1261 = pkKeys;
-        typed1->m_pkVOffsetKeys = value1261;
+    if (typed1->m_uiNumVOffsetKeys != 0) {
+        const uint32_t vOffsetType = typed1->m_eVOffsetType;
+        pkKeys = typed1->m_pkVOffsetKeys;
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, vOffsetType, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x24, fStartTime, fEndTime);
+        typed1->m_pkVOffsetKeys = pkKeys;
     }
-    const uint32_t value1351 = typed1->m_uiNumUTilingKeys;
-    if (value1351 != 0) {
-        const uint64_t value1451 = typed1->m_pkUTilingKeys;
-        const uint32_t value1491 = typed1->m_eUTilingType;
-        pkKeys = value1451;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, value1491, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x34, fStartTime, fEndTime);
-        const uint64_t value1811 = pkKeys;
-        typed1->m_pkUTilingKeys = value1811;
+    if (typed1->m_uiNumUTilingKeys != 0) {
+        const uint32_t uTilingType = typed1->m_eUTilingType;
+        pkKeys = typed1->m_pkUTilingKeys;
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, uTilingType, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x34, fStartTime, fEndTime);
+        typed1->m_pkUTilingKeys = pkKeys;
     }
-    const uint32_t value1901 = typed1->m_uiNumVTilingKeys;
-    if (value1901 != 0) {
-        const uint64_t value2001 = typed1->m_pkVTilingKeys;
-        const uint32_t value2041 = typed1->m_eVTilingType;
-        pkKeys = value2001;
-        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, value2041, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x44, fStartTime, fEndTime);
-        const uint64_t value2361 = pkKeys;
-        typed1->m_pkVTilingKeys = value2361;
+    if (typed1->m_uiNumVTilingKeys != 0) {
+        const uint32_t vTilingType = typed1->m_eVTilingType;
+        pkKeys = typed1->m_pkVTilingKeys;
+        NiAnimationKey_GuaranteeKeyAtStartAndEnd(NiAnimationKey::FLOATKEY, vTilingType, reinterpret_cast<uintptr_t>(&pkKeys), reinterpret_cast<uintptr_t>(typed1) + 0x44, fStartTime, fEndTime);
+        typed1->m_pkVTilingKeys = pkKeys;
     }
 }
 
@@ -760,10 +746,6 @@ void CreateNS_NiUVData_Create(void)
 }
 
 // @f4 0x141c47c10
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiUVData_dtor(void*, int);
 
 void* NiUVData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -771,11 +753,7 @@ void* NiUVData_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiUVData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

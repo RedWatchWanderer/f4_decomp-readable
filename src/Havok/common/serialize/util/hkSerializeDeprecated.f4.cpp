@@ -92,14 +92,7 @@ inline hkXmlParser::StartElement* hkXmlParser::Node::asStart()
 class hkSerializeDeprecated : public hkReferencedObject, public hkSingleton<hkSerializeDeprecated>
 {
 	public:
-		struct XmlPackfileHeader
-		{
-			int m_classVersion;
-			hkStringPtr m_contentsVersion;
-			hkStringPtr m_topLevelObject;
-			hkUint16 m_maxpredicate;
-			hkArray<hkUint16> m_truePredicates;
-		};
+		struct XmlPackfileHeader;
 
 		virtual hkResult readXmlPackfileHeader(hkStreamReader* stream, XmlPackfileHeader& out, hkSerializeUtil::ErrorDetails* errorOut);
 };

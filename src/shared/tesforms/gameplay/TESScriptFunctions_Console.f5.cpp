@@ -19,6 +19,8 @@
 #include "types/BGSImpactDataSet.h"
 #include "types/BGSMaterialType.h"
 #include "types/NiNode.h"
+#include "types/TES.h"
+#include "types/BGSImpactData.h"
 
 // @f4 0x14051d500  shared/tesforms/gameplay/TESScriptFunctions_Console.cpp:8181
 #pragma push_macro("BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS")
@@ -116,14 +118,6 @@ extern Handle &TESObjectREFR_GetHandle(TESObjectREFR *, Handle &);
 inline Actor *AsActor(TESObjectREFR *ref) {
   return ref->cFormType == ACHR_ID ? static_cast<Actor *>(ref) : 0;
 }
-class BGSTextureSet;
-class BGSImpactData {
-public:
-  char form[0x68];
-  BGSTextureSet *pDecalTextureSet;
-  char impact[0x28];
-  float DData_Data_fDecalMinWidth, DData_Data_fDecalMaxWidth;
-};
 class TESObjectWEAP {
 public:
   struct InstanceData : BSIntrusiveRefCounted {
@@ -163,12 +157,6 @@ public:
   NiCamera *camera;
 };
 extern SceneGraph *Main_spWorldRoot;
-class TES {
-public:
-  char state[0x58];
-  TESObjectCELL *pInteriorCell;
-  TESObjectCELL *GetCurrentCell();
-};
 extern TES *tes;
 class DECAL_CREATION_DATA {
 public:
@@ -273,7 +261,7 @@ bool Script::AddDecal(const SCRIPT_PARAMETER *apParameters, const char *apCompil
       data.kProjection = multiply(rot, kzrot);
       data.cSubTex = static_cast<unsigned char>(floorf(BSRandom_Float(0, 4)));
       data.fDecalWidth = data.fDecalHeight =
-          BSRandom_Float(impact ? impact->DData_Data_fDecalMinWidth : 1.0f, impact ? impact->DData_Data_fDecalMaxWidth : 1.0f);
+          BSRandom_Float(impact ? impact->DData.Data.fDecalMinWidth : 1.0f, impact ? impact->DData.Data.fDecalMaxWidth : 1.0f);
       data.pDirection = direction;
       data.fDecalDepth = 1000.0f;
       data.fDecalEpsilon = 90.0f;

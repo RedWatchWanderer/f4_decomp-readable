@@ -29,6 +29,7 @@
 #include "havok_base.h"
 #include "shared/HashTable.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiTMapItem.h"
 #include "fields/TESObjectCELL.h"
 #include "types/TESFaction.h"
@@ -300,20 +301,9 @@ template BSTScatterTableEntry<BSPointerHandle<TESObjectREFR, BSUntypedPointerHan
 
 // @f4 0x140ee0eb0  gamebryo/corelibs/nimain/nitdefaultallocator.h:30
 namespace ns_DFALL_NiTMapItem_unsigned_int_unsigned_char_Allocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* DFALL_NiTMapItem_unsigned_int_unsigned_char_Allocate()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 16, 0, false);
+    return operator new(16);
 }
 }   // namespace ns_DFALL_NiTMapItem_unsigned_int_unsigned_char_Allocate
 
@@ -836,12 +826,13 @@ template void BSTDefaultScatterTable<TESQuest*, QuestTargetArray*>::TableKernel:
 // @f4 0x140ee2070  bscore/BSTScatterTable.h:209
 void BSTScatterTableKernel_ConstructEntry_CrimeGoldStruct(uint64_t *apEntry,uint64_t apNext,uint64_t *aKey,uint32_t *aValue)
 {
+  CrimeGoldStruct* pCrimeGoldStruct = reinterpret_cast<CrimeGoldStruct*>(aValue);
   if (apEntry != nullptr) {
     *apEntry = *aKey;
     *(uint32_t *)(apEntry + 1) = *aValue;
-    *(uint32_t *)((int64_t)apEntry + 0xc) = aValue[1];
-    *(uint32_t *)(apEntry + 2) = aValue[2];
-    *(uint32_t *)((int64_t)apEntry + 0x14) = aValue[3];
+    *(uint32_t *)((int64_t)apEntry + 0xc) = pCrimeGoldStruct->iNonViolent;
+    *(uint32_t *)(apEntry + 2) = pCrimeGoldStruct->iTotalNonViolentAccumulated;
+    *(uint32_t *)((int64_t)apEntry + 0x14) = pCrimeGoldStruct->iTotalViolentAccumulated;
     apEntry[3] = apNext;
   }
 }
@@ -990,30 +981,14 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<BSPointerHandle<
 
 // @f4 0x140ee2310  gamebryo/corelibs/nimain/nitdefaultallocator.h:34
 namespace ns_DFALL_NiTMapItem_unsigned_int_unsigned_char_Deallocate {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void DFALL_NiTMapItem_unsigned_int_unsigned_char_Deallocate(void*, void* p)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    operator delete(p);
 }
 }   // namespace ns_DFALL_NiTMapItem_unsigned_int_unsigned_char_Deallocate
 
 // @f4 0x140ee2350  gamebryo/corelibs/nimain/nitmap.inl:33
 namespace ns_NiTMap_unsigned_int_unsigned_char_DeleteItem {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct NiTMapItem_unsigned_int_unsigned_char {
     uint64_t m_pkNext;
     uint8_t unk08;
@@ -1026,10 +1001,7 @@ struct NiTMapItem_unsigned_int_unsigned_char {
 extern "C" void NiTMap_unsigned_int_unsigned_char_DeleteItem(void* self, NiTMapItem_unsigned_int_unsigned_char* pkItem)
 {
     pkItem->m_val = 0;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkItem, false);
+    operator delete(pkItem);
 }
 }   // namespace ns_NiTMap_unsigned_int_unsigned_char_DeleteItem
 
@@ -2181,13 +2153,6 @@ void BSTArray_BGSBehaviorRootData_BSScrapArrayAllocator_MoveItems(BSTArrayBase* 
 // @f4 0x140ee4640  gamebryo/corelibs/nimain/nitmap.inl:26
 namespace ns_NiTMap_unsigned_int_unsigned_char_NewItem {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
-
 template <class Key, class Value>
 class NiTMap;
 
@@ -2195,10 +2160,7 @@ class NiTMap;
 // src: RTTI and modding community, map item allocation.
 NiTMapItem<uint32_t, uint8_t>* NiTMap_unsigned_int_unsigned_char_NewItem(NiTMap<uint32_t, uint8_t>*)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return static_cast<NiTMapItem<uint32_t, uint8_t>*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiTMapItem<uint32_t, uint8_t>), 0, false));
+    return static_cast<NiTMapItem<uint32_t, uint8_t>*>(operator new(sizeof(NiTMapItem<uint32_t, uint8_t>)));
 }
 }   // namespace ns_NiTMap_unsigned_int_unsigned_char_NewItem
 

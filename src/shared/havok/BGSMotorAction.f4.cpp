@@ -18,6 +18,7 @@
 #include "types/bhkNPCollisionObject.h"
 #include "types/InitActionI.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "NewOverloads.h"
 
 // @f4 0x140059c20  shared/havok/BGSMotorAction.cpp:495
 namespace ns_BGSMotorAction_GetVelForce {
@@ -194,27 +195,7 @@ BGSMotorAction::FanMotor::FanMotor(BSFixedString const& arTarget, hkVector4f con
 
 // @f4 0x14005aaa0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSMotorAction_FanMotor_InitActionI_Create {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -264,8 +245,7 @@ public:
 template <>
 InitActionI* BSTDerivedCreator<BGSMotorAction::FanMotor, InitActionI>::Create()
 {
-    void* memory = GetMemoryManager().Allocate(0x40, 0, false);  // sizeof(BGSMotorAction::FanMotor)
-    return memory ? new (memory) BGSMotorAction::FanMotor : 0;
+    return new BGSMotorAction::FanMotor;
 }
 }   // namespace ns_BSTDerivedCreator_BGSMotorAction_FanMotor_InitActionI_Create
 

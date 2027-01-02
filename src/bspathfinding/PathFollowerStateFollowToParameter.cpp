@@ -15,6 +15,9 @@
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "fields/PathFollowerStateFollowPathToParameter.h"
 #include "types/ICheckEndReachedFunctor.h"
+#include "MemoryManager.h"
+#include "shared/bscoremath.h"
+#include "NewOverloads.h"
 
 // @f4 0x1425680a0  bspathfinding/PathFollowerStateFollowToParameter.cpp:56
 namespace ns_PathFollowerStateFollowPathToParameter_ctor {
@@ -44,12 +47,8 @@ uint64_t * PathFollowerStateFollowPathToParameter_ctor(uint64_t *self)
 namespace ns_PathFollowerStateFollowPathToParameter_dtor {
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void MovementCorrection_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void IPathFollowerState_dtor(void* self);
 extern "C" void* PathFollowerStateFollowPathToParameter_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct PathIdleData {
     volatile long uiRefCount;
@@ -69,10 +68,7 @@ extern "C" void PathFollowerStateFollowPathToParameter_dtor(PathFollowerStateFol
         if (_InterlockedDecrement(&rbx->uiRefCount) == 0) {
             BSFixedString_dtor(reinterpret_cast<uint8_t*>(rbx) + 0x170);
             MovementCorrection_dtor(reinterpret_cast<uint8_t*>(rbx) + 4);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+            MemoryManager::Instance().Deallocate(rbx, false);
         }
     }
     IPathFollowerState_dtor(self);
@@ -86,7 +82,7 @@ struct TargetData;
 class PathIdleData;
 struct PathFollowerStateFollowPathToParameter {
     uint8_t unk00[0x10];
-    uint8_t unk10[0x10];
+    uint8_t GoalPosition[0x10];
     uint64_t pEndReachedFunctor;
     PathIdleData* spAnimationAtEndParameter;
     float fNextNodeSpeed;
@@ -117,7 +113,7 @@ void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateUpdateData_flo
     obj->fNextNodeSpeed = afNextNodeSpeed;
     obj->pEndReachedFunctor = arCheckEndReachedFunctorC;
     obj->fNextNodeParameter = afNextNodeParameter;
-    found = abPassedParameterIsGoalC && BSPathingSolution_ComputeLocationFromParameter(arDataC.spPath, afNextNodeParameter, obj->unk10);
+    found = abPassedParameterIsGoalC && BSPathingSolution_ComputeLocationFromParameter(arDataC.spPath, afNextNodeParameter, obj->GoalPosition);
     obj->bNextNodeSpeedNormalized = flags;
     obj->bPassedParameterIsGoal = found;
     obj->bActorVectorToPathContributing = 0;
@@ -197,7 +193,7 @@ void PathFollowerStateFollowPathToParameter_Init_PathFollowerStateFollowToParame
 class Writer {
 public:
     virtual void unk00();
-    virtual void unk08(float value);
+    virtual void DoWrite(float value);
     virtual void unk10();
     virtual void unk18();
     virtual void unk20(int value);
@@ -232,16 +228,16 @@ struct PathFollowerStateFollowPathToParameter {
 
 void PathFollowerStateFollowPathToParameter_SaveGame(PathFollowerStateFollowPathToParameter* self, Writer* arStream, Reader* arFunctorMapper)
 {
-    arStream->unk08(self->fNextNodeSpeed);
+    arStream->DoWrite(self->fNextNodeSpeed);
     arStream->unk50(self->bNextNodeSpeedNormalized);
-    arStream->unk08(self->fNextNodeParameter);
+    arStream->DoWrite(self->fNextNodeParameter);
     unsigned int uifunctorIndex = arFunctorMapper->GetCheckEndReachedFunctorIndex(self->pEndReachedFunctor);
     arStream->unk20(uifunctorIndex);
     arStream->unk50(self->bActorVectorToPathContributing);
     arStream->unk50(self->bPassedParameterIsGoal);
-    arStream->unk08(self->GoalPosition_x);
-    arStream->unk08(self->GoalPosition_y);
-    arStream->unk08(self->GoalPosition_z);
+    arStream->DoWrite(self->GoalPosition_x);
+    arStream->DoWrite(self->GoalPosition_y);
+    arStream->DoWrite(self->GoalPosition_z);
 }
 
 // @f4 0x142568910  bspathfinding/PathFollowerStateFollowToParameter.cpp:419
@@ -544,8 +540,8 @@ void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool
 // Calls PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool with a result flag that starts false; the flag is not used afterwards.
 void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_PathFollowerStateFollowToParameter(void* arData, void* arRetDirection)
 {
-    bool result = false;
-    PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(arData, &result, arRetDirection);
+    bool bunused = false;
+    PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(arData, &bunused, arRetDirection);
 }
 
 // @f4 0x142568d00  bspathfinding/PathFollowerStateFollowToParameter.cpp:219
@@ -555,8 +551,8 @@ void PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool
 // Calls PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool on the target with a copy of the object's flag at +0x38.
 void PathFollowerStateFollowPathToParameter_ComputePotentialMovementDirection(const char* object, void* arData, void* arRetDirection)
 {
-    bool flag = *reinterpret_cast<const bool*>(object + 0x38);
-    PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(arData, &flag, arRetDirection);
+    bool btemp = *reinterpret_cast<const bool*>(object + 0x38);
+    PathFollowerStateFollowPathToParameter_ComputeCurrentMovementDirection_bool(arData, &btemp, arRetDirection);
 }
 }   // namespace ns_PathFollowerStateFollowPathToParameter_ComputePotentialMovementDirection
 
@@ -665,10 +661,7 @@ contributing:
             float fdistFromPathForFollowingRadiusMult = fDistFromPathForFollowingRadiusMultSC_uValue_str;
             XMVECTOR vDirection = XMVectorMultiply(XMVectorReciprocal(XMVectorReplicate(fDistanceToPath)), actorToPathVector);
             float fRatio = fDistanceToPath / (reinterpret_cast<const IMovementState&>(arData.rMovementState).DoGetPathingRadius() * fdistFromPathForFollowingRadiusMult);
-            if (fRatio > 1.0f)
-                fRatio = 1.0f;
-            else if (!(fRatio >= 0.0f))
-                fRatio = 0.0f;
+            BSClamp(fRatio, 0.0f, 1.0f);
             XMVECTOR vPathTerm = XMVectorMultiply(XMVectorReplicate(1.0f - fRatio), pathDirection);
             vDirection = XMVectorMultiply(vDirection, XMVectorReplicate(fRatio));
             if (bret)
@@ -695,13 +688,6 @@ contributing:
 
 // @f4 0x142568f80
 namespace ns_PathFollowerStateFollowPathToParameter_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct PathFollowerStateFollowPathToParameter
 {
     void PathFollowerStateFollowPathToParameter_dtor();
@@ -714,9 +700,7 @@ PathFollowerStateFollowPathToParameter::PathFollowerStateFollowPathToParameter_s
     PathFollowerStateFollowPathToParameter_dtor();
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }

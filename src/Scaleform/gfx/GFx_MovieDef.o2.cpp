@@ -272,7 +272,7 @@ struct LoadTaskData
 struct LoadUpdateSync
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char mMutex; // +0x10
     uint8_t pad11[0x27];
     void* WC; // +0x38
 };
@@ -287,9 +287,9 @@ void LoadTaskData::NotifyFrameUpdated()
     if (pFrameUpdate != 0)
     {
         LoadUpdateSync* value = pFrameUpdate;
-        Scaleform_Mutex_DoLock(&pFrameUpdate->m10);
+        Scaleform_Mutex_DoLock(&pFrameUpdate->mMutex);
         Scaleform_WaitCondition_NotifyAll(&pFrameUpdate->WC);
-        Scaleform_Mutex_Unlock(&value->m10);
+        Scaleform_Mutex_Unlock(&value->mMutex);
         value2 = value;
     }
 }
@@ -2840,10 +2840,6 @@ public:
         char               Data[1];
     };
 
-    struct NoCaseHashFunctor
-    {
-    };
-
     DataDesc* pData;
 
     static unsigned __int64 BernsteinHashFunctionCIS(const void* text, unsigned __int64 length, unsigned __int64 seed);
@@ -2955,11 +2951,11 @@ void Scaleform_StringHashLH_SetCaseInsensitive_GFx(Scaleform_StringHashLH* hashS
 namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_SetMetadata {
 void Scaleform_GFx_MovieDataDef_LoadTaskData_SetMetadata(int64_t self,uint64_t pdata,uint32_t size)
 {
-  int64_t value1 = (uint64_t)(*(Scaleform::MemoryHeap **)(self + 0x38))->Alloc((uint64_t)(size), nullptr);
-  *(int64_t *)(self + 0xd8) = value1;
-  if (value1 != 0) {
+  int64_t memory = (uint64_t)(*(Scaleform::MemoryHeap **)(self + 0x38))->Alloc((uint64_t)(size), nullptr);
+  *(int64_t *)(self + 0xd8) = memory;
+  if (memory != 0) {
     *(uint32_t *)(self + 0xe0) = size;
-    memcpy((void *)(value1), (const void *)(pdata), (size_t)(size));
+    memcpy((void *)(memory), (const void *)(pdata), (size_t)(size));
   }
 }
 }   // namespace ns_Scaleform_GFx_MovieDataDef_LoadTaskData_SetMetadata
@@ -3061,9 +3057,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -3072,9 +3065,6 @@ template<int size>
 struct AtomicOpsRaw : public AtomicOpsRawBase { };
 template<class T>
 class AtomicValueBase
-{
-};
-class Lock
 {
 };
 }
@@ -3116,12 +3106,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -3167,13 +3152,7 @@ class RefCountNTSImplCore
 class RefCountImpl : public RefCountImplCore
 {
 };
-class RefCountVImpl : public RefCountImplCore
-{
-};
 class RefCountNTSImpl : public RefCountNTSImplCore
-{
-};
-class RefCountWeakSupportImpl : public RefCountNTSImpl
 {
 };
 template<class Base, int StatType>
@@ -3220,9 +3199,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;
@@ -3379,9 +3356,6 @@ enum GStatRenderer
 };
 }
 namespace Scaleform { namespace GFx {
-class FileTypeConstants
-{
-};
 class Resource : public NewOverrideBase<Stat_Default_Mem>
 {
 };
@@ -3430,12 +3404,6 @@ public:
     inline ConstIterator   End() const          { return mHash.End();   }
 };
 }
-namespace Scaleform {
-namespace GFx {
-class State :  public RefCountBase<State, Stat_Default_Mem>
-{
-};
-}}
 namespace Scaleform { namespace GFx {
 template<class Derived>
 class LogBase
@@ -3876,12 +3844,6 @@ public:
     static uint64_t __cdecl BernsteinHashFunction(const void* pdataIn, uint64_t size, uint64_t seed);
     static uint64_t __cdecl BernsteinHashFunctionCIS(const void* pdataIn, uint64_t size, uint64_t seed);
 
-    struct NoCaseHashFunctor {
-        __forceinline uint64_t operator()(const String& s) const {
-            StringDataDesc* d = s.GetData();
-            return String::BernsteinHashFunctionCIS(d->Data, d->Size & 0x7fffffffffffffffULL, 5381);
-        }
-    };
 };
 
 class StringLH : public String {};
@@ -4013,11 +3975,6 @@ public:
             pObject->Release();
         }
     }
-};
-
-class RefCountNTSImpl {
-public:
-    void Release() const;
 };
 
 namespace GFx {

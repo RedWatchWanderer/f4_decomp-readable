@@ -6,6 +6,7 @@
 #include "BaseFormComponent.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -94,6 +95,7 @@
 #include "BSTArray.inl"
 #include "shared/BSTTuple.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -229,8 +231,7 @@ uint32_t ActorRelativeToPlayer_GetNActors(uint32_t* apDest, uint32_t auiCount, f
     Entry* psrc = ActorRelativeToPlayer_ActorsA[buffer].entries;
     uint32_t uicount = auiCount;
     uint32_t count = ActorRelativeToPlayer_uiCount[buffer];
-    if (count < uicount)
-        uicount = count;
+    uicount = BSMIN(count, uicount);
     uint32_t uifound = 0;
     while (uicount != 0)
     {
@@ -491,9 +492,7 @@ struct DetectionArray_BSTArray_DestructItems_PackageLocationsAwaitingPaths : BST
 
 void BSTArray_DestructItems_PackageLocationsAwaitingPaths(DetectionArray_BSTArray_DestructItems_PackageLocationsAwaitingPaths* array, uint32_t first, uint32_t count) throw();
 
-struct Crime {
-    uint64_t unk00;
-};
+class Crime;
 
 void Crime_dtor(Crime* item) throw();
 
@@ -1018,8 +1017,7 @@ void ProcessLists_UpdateLowList(uint64_t self, uint64_t arg2)
     ProcessLists_UpdateMiddleLowList(self, 0);
     ProcessLists_DoUpdateLowList(self, 0);
     _InterlockedDecrement(&LowListIndex_Active);
-    const uint64_t value8 = LowListIndex_EndEvent;
-    static_cast<uint32_t>(SetEvent(reinterpret_cast<void*>(value8)));
+    static_cast<uint32_t>(SetEvent(reinterpret_cast<void*>(LowListIndex_EndEvent)));
 }
 }   // namespace ns_ProcessLists_UpdateLowList
 
@@ -1215,7 +1213,7 @@ public:
     char pad00[0x40];
     BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5 HighActorHandleArray;     // 0x40
     char pad58[0x215 - 0x58];
-    bool bUpdateActorsInPlayerCell;                 // 0x215
+    bool bRunMovement;                 // 0x215
 
     void UpdateActorsMovementPlayerSleepWait(float afDelta) const;
 };
@@ -1223,7 +1221,7 @@ public:
 // src: PC_PDB_2019 0x140f05150
 void ProcessLists::UpdateActorsMovementPlayerSleepWait(float afDelta) const
 {
-    if (bUpdateActorsInPlayerCell)
+    if (bRunMovement)
     {
         BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5& arr = const_cast<BSTArray_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5&>(HighActorHandleArray);
         uint32_t* it = arr.begin();
@@ -2083,7 +2081,7 @@ void ProcessLists::PopIdleChatterActorList()
             pIdleChatterActorList.m_item.iBits = pNode->m_item.iBits;
             pNode->m_pkNext = nullptr;
             BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(pNode, nullptr, nullptr);
-            MemoryManager::Instance().Deallocate(pNode, false);
+            operator delete(pNode);
         }
         else
         {
@@ -2270,17 +2268,6 @@ public:
 };
 
 
-class MemoryManager {
-public:
-    void* Allocate(size_t size, unsigned int alignment, bool zeroMemory);
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* fence);
-    friend class ProcessLists;
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 typedef BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > ActorHandle;
 typedef BSSimpleList<ActorHandle> DialogueList;
 
@@ -2302,9 +2289,7 @@ void ProcessLists::InsertRandomDialogueActorList(ActorHandle ahActor)
 {
     if (ahActor.IsValid() && ahActor.m_handle != 0) {
         if (RandomDialogueActorList.m_item.m_handle != 0) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* mem = reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(0x10, 0, false);
+            void* mem = operator new(0x10);
             DialogueList* node = reinterpret_cast<DialogueList*>(mem ? new (mem) ListNode(RandomDialogueActorList.m_item) : 0);
             node->m_pkNext = RandomDialogueActorList.m_pkNext;
             RandomDialogueActorList.m_pkNext = node;
@@ -2565,28 +2550,22 @@ extern uint64_t pPlayer;
 void ProcessLists_StopCombatandAlarmonActor(uint64_t self, Actor* apActor, bool bNotAlarm)
 {
     if (apActor != 0) {
-        const uint64_t value271 = BSTSingletonSDMBase_pinstanceS_CombatManager;
-        CombatManager_StopCombatWithActor(value271);
-        const uint64_t value461 = TESObjectREFR_pPlayerRefr;
-        if (reinterpret_cast<uint64_t>(apActor) == value461) {
+        CombatManager_StopCombatWithActor(BSTSingletonSDMBase_pinstanceS_CombatManager);
+        if (reinterpret_cast<uint64_t>(apActor) == TESObjectREFR_pPlayerRefr) {
             ProcessLists_StopCombatandAlarmonPlayerTeammates(self);
         }
         AIProcess* pprocess = apActor->pCurrentProcess;
         if (pprocess != 0) {
             AIProcess_SetNumberGuardsArresting(pprocess, 0);
         }
-        const uint64_t value821 = pPlayer;
-        if (reinterpret_cast<uint64_t>(apActor) == value821) {
-            *reinterpret_cast<uint64_t*>(value821 + 0xcf8) = 0;
-            const uint64_t value1051 = pPlayer;
-            *reinterpret_cast<uint8_t*>(value1051 + 0xdff) = (*reinterpret_cast<const uint8_t*>(value1051 + 0xdff) & 0xfb);
-            const uint64_t value1221 = pPlayer;
-            PlayerCharacter_SetEscaping(value1221, 0, 0);
+        if (reinterpret_cast<uint64_t>(apActor) == pPlayer) {
+            *reinterpret_cast<uint64_t*>(pPlayer + 0xcf8) = 0;
+            *reinterpret_cast<uint8_t*>(pPlayer + 0xdff) = (*reinterpret_cast<const uint8_t*>(pPlayer + 0xdff) & 0xfb);
+            PlayerCharacter_SetEscaping(pPlayer, 0, 0);
         }
         if (static_cast<uint8_t>(static_cast<uint32_t>(bNotAlarm)) == 0) {
-            AIProcess* value1411 = apActor->pCurrentProcess;
-            if (value1411 != 0) {
-                AIProcess_SetEndAlarm(value1411, 1);
+            if (apActor->pCurrentProcess != 0) {
+                AIProcess_SetEndAlarm(apActor->pCurrentProcess, 1);
             }
         }
     }
@@ -2880,11 +2859,7 @@ void RefSlot_Clear(void* unused, LockedRef** arLock)
 
 // @f4 0x140f0a2d0  game/ai/ProcessLists.cpp:3759
 namespace ns_ProcessLists_AddtoGlobalCrimeList {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern uint32_t hPlayer;
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 
 void* AllocateDefaultAlignedBytes(uint64_t size) throw();
 
@@ -2940,9 +2915,7 @@ void ProcessLists::ProcessLists_AddtoGlobalCrimeList(Crime* apCrime)
     }
     if (head->m_item)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(sizeof(BSSimpleList_Crime_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_Crime_ptr));
         BSSimpleList_Crime_ptr* node = memory ? new (memory) BSSimpleList_Crime_ptr(head->m_item) : 0;
         node->m_pkNext = head->m_pkNext;
         head->m_pkNext = node;
@@ -2975,14 +2948,14 @@ public:
       ptr->Release();
   }
   void Set(T *value) throw() {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      ptr = value;
-      if (old)
-        old->Release();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          ptr = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 struct HandleEntry {
@@ -3228,15 +3201,15 @@ Crime* ProcessLists::ProcessLists_GetCrimeinGlobalCrimeList(int32_t aeType, unsi
     if ((uint32_t)aeType <= PackageNS::CRIME_TYPE_COUNT)
     {
         Node* node = lists[aeType];
-        Crime* result = 0;
-        while (node && node->item && !result)
+        Crime* preturncrime = 0;
+        while (node && node->item && !preturncrime)
         {
             Crime* pcrime = node->item;
             node = node->next;
             if (pcrime && pcrime->iCrimeNumber == aiCrime)
-                result = pcrime;
+                preturncrime = pcrime;
         }
-        return result;
+        return preturncrime;
     }
     return 0;
 }
@@ -3315,8 +3288,8 @@ void* ProcessLists::ProcessLists_GetCrimeByIndex(int32_t aeType, uint16_t aiCrim
 // @f4 0x140f0b670  game/ai/ProcessLists.cpp:3814
 namespace ns_ProcessLists_RemoveCrimeFactionCrime {
 class TESFaction;struct Crime{unsigned char unknown00[0x60];TESFaction*pCrimeFaction;void Crime_dtor();};typedef BSSimpleList<Crime*>List;void BSSimpleList_Crime_dtor(List*);
-extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Heap MemoryManager_Instance_cbuffer;
-inline void Free(void*p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}
+struct Heap{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};
+inline void Free(void*p){operator delete(p);}
 class ProcessLists{public:unsigned char unknown00[0xc0];List*GlobalCrimeListArray[7];void RemoveCrimeFactionCrime(TESFaction*);};
 // src: PC_PDB_2019 0x140f0b670
 void ProcessLists::RemoveCrimeFactionCrime(TESFaction*apFaction){List**begin=GlobalCrimeListArray;List**end=begin+7;for(List**entry=begin;entry!=end;++entry){List*pGlobalCrimeList=*entry;List*pitem=pGlobalCrimeList;while(pitem){List*next=pitem->m_pkNext;if(!next&&!pitem->m_item)break;Crime*pcrime=pitem->m_item;if(pcrime&&pcrime->pCrimeFaction==apFaction){
@@ -3325,6 +3298,14 @@ void ProcessLists::RemoveCrimeFactionCrime(TESFaction*apFaction){List**begin=Glo
 
 // @f4 0x140f0c4b0  game/ai/ProcessLists.cpp:1577
 namespace ns_ProcessLists_ResetJobs {
+namespace ProcessListJobs
+{
+struct ActorProcessData
+{
+    __int64 spActor; // +0x0
+};
+}
+
 struct NiRefObject {
     virtual void Unk_00();
     virtual int DeleteThis();
@@ -3358,7 +3339,7 @@ void ProcessLists_ResetJobs(void)
         if (value != 0) {
             count = value;
             do {
-                ptr = *(__int64*)cursor;
+                ptr = reinterpret_cast<ProcessListJobs::ActorProcessData*>(cursor)->spActor;
                 if (ptr != 0) {
                     ptr2 = ptr + 32;
                     value = (unsigned int)(int)_InterlockedExchangeAdd((long*)((char*)ptr2 + 8), (long)(int)(value | -1)) - 1;
@@ -3600,15 +3581,9 @@ void ProcessLists::UpdateClothLOD(Actor &arActor, float aActorDistSqrFromPlayer,
 
 // @f4 0x140f0d420  game/ai/ProcessLists.cpp:6003
 namespace ns_ProcessLists_SpawnReferenceMuzzleFlash {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();  // MemoryManager::UpdateInitState
-
 static __forceinline void* MemoryManagerAllocate(size_t aSize) throw()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(aSize, 0, false);
+    return operator new(aSize);
 }
 
 template <int A, int B> class BSUntypedPointerHandle {
@@ -3728,17 +3703,12 @@ public:
 namespace ProcessListJobs {
 void AddMuzzleFlashJob(BSJobs::JobList &arJobList, MuzzleFlash *apFlash, float afDeltaTime, bool abRemoved) throw();
 }
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence) throw();
 
 typedef BSSimpleList<MuzzleFlash *> FlashList;
 static __forceinline void FreeNode(FlashList *node) {
   node->m_pkNext = 0;
   node->RemoveAll(0, 0);
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer)->Deallocate(node, false);
+  operator delete(node);
 }
 static __forceinline void RemoveFlash(FlashList *head, MuzzleFlash *ref) {
   if (!head->IsEmpty()) {
@@ -3833,17 +3803,12 @@ public:
 namespace DeferredDeleter {
 void Add(const MuzzleFlash *apFlash) throw();
 }
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence) throw();
 
 typedef BSSimpleList<MuzzleFlash *> FlashList;
 static __forceinline void FreeNode(FlashList *node) {
   node->m_pkNext = 0;
   node->RemoveAll(0, 0);
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer)->Deallocate(node, false);
+  operator delete(node);
 }
 static __forceinline void RemoveFlash(FlashList *head, MuzzleFlash *ref) {
   if (!head->IsEmpty()) {
@@ -4946,12 +4911,12 @@ void ProcessLists::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
     BSSimpleList<Crime*>** ppList = GlobalCrimeListArray;
     BSSimpleList<Crime*>** const ppEnd = ppList + 7;
     for (; ppList != ppEnd; ++ppList) {
-        const BSSimpleList<Crime*>* pList = *ppList;
+        const BSSimpleList<Crime*>* pglobalList = *ppList;
         uint32_t isaveGameCount = 0;
         const uint32_t isaveGameBufferPos = apSaveGameBuffer->StartVariableSizedValue();
-        for (const BSSimpleList<Crime*>* pNode = pList; pNode; pNode = pNode->m_pkNext) {
-            if (pNode->m_item) {
-                pNode->m_item->SaveGame(apSaveGameBuffer);
+        for (const BSSimpleList<Crime*>* plist = pglobalList; plist; plist = plist->m_pkNext) {
+            if (plist->m_item) {
+                plist->m_item->SaveGame(apSaveGameBuffer);
                 ++isaveGameCount;
             }
         }
@@ -4963,18 +4928,9 @@ void ProcessLists::SaveGame(BGSSaveGameBuffer* apSaveGameBuffer)
 // @f4 0x140f0f8a0  game/ai/ProcessLists.cpp:4955
 namespace ns_ProcessLists_LoadGame {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;     // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;          // its initialization fence (2 = ready)
-
 // src: reasoned name (the singleton accessor, inlined)
 struct MemoryManagerAccess : MemoryManager
 {
-    static __forceinline MemoryManager& Get()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer;
-    }
 };
 
 
@@ -5004,7 +4960,7 @@ __forceinline void PushFront(BSSimpleList<T>& arList, T aItem)
 {
     if (aItem) {
         if (arList.m_item) {
-            void* pMemory = MemoryManagerAccess::Get().Allocate(sizeof(BSSimpleList<T>), 0, false);
+            void* pMemory = operator new(sizeof(BSSimpleList<T>));
             BSSimpleList<T>* pNode = pMemory ? InitNode(pMemory, arList.m_item) : 0;
             pNode->m_pkNext = arList.m_pkNext;
             arList.m_pkNext = pNode;
@@ -5046,10 +5002,10 @@ void ProcessLists::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
     for (; ppList != ppEnd; ++ppList) {
         const uint32_t isaveGameCount = apLoadGameBuffer->LoadVariableSizedValue();
         if (isaveGameCount) {
-            void* pMemory = MemoryManagerAccess::Get().Allocate(sizeof(BSSimpleList<Crime*>), 0, false);
+            void* pMemory = operator new(sizeof(BSSimpleList<Crime*>));
             *ppList = pMemory ? InitNode<Crime*>(pMemory, 0) : 0;
             for (uint32_t i = 0; i < isaveGameCount; ++i) {
-                void* pCrimeMemory = MemoryManagerAccess::Get().Allocate(sizeof(Crime), 0, false);
+                void* pCrimeMemory = operator new(sizeof(Crime));
                 Crime* pcrime = pCrimeMemory ? static_cast<Crime*>(pCrimeMemory)->Crime_ctor_AlarmPackage() : 0;
                 pcrime->LoadGame(apLoadGameBuffer);
                 PushFront(**ppList, pcrime);
@@ -5070,15 +5026,10 @@ void ProcessLists_InitLoadGame(void)
 // @f4 0x140f0faa0  game/ai/ProcessLists.cpp:4981
 namespace ns_ProcessLists_Revert {
 class MemoryManager;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char * apInstanceBuffer, unsigned int * apuiInitFence);
-extern void MemoryManager_Deallocate(MemoryManager *self, void * apMem, bool abAlignmentRequired);
 class MemoryManager {
 public:
     static void Free(void* mem) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), mem, false);
+        operator delete(mem);
     }
 };
 class Crime {
@@ -5622,8 +5573,8 @@ void ProcessLists_ForOneMovementController(const ProcessLists* apArg1, unsigned 
             }
         }
         NiRefObject* sub = (NiRefObject*)&result->m20;
-        long result5 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
-        if (((result5) & 0x3ff) == 0)
+        long refCount = _InterlockedDecrement((long*)&sub->m_uiRefCount);
+        if (((refCount) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -6013,10 +5964,10 @@ public:
     EffectArray InterfaceEffectA;
     BSSpinLock InterfaceEffectsLock;
 
-    void RemoveTempEffect(BSTempEffect* apEffect);
+    void RemoveTempEffectNow(BSTempEffect* apEffect);
 };
 
-void ProcessLists::RemoveTempEffect(BSTempEffect* apEffect) {
+void ProcessLists::RemoveTempEffectNow(BSTempEffect* apEffect) {
     if (!apEffect) {
         return;
     }
@@ -6415,7 +6366,6 @@ inline uint32_t decref_38(int64_t * v2, int64_t * v5)
 // src: PC_PDB_2019 0x140f12420
 void ProcessListJobs::Clear(bool abTF)
 {
-    int64_t *v2;
     int64_t v4;
     int64_t *v5;
     int64_t *v6;
@@ -6452,8 +6402,7 @@ void ProcessListJobs::Clear(bool abTF)
             do {
                 v5 = (int64_t *)*v6;
                 if (v5 != nullptr) {
-                    v2 = v5 + 1;
-                    decref_38(v2, v5);
+                    decref_38(v5 + 1, v5);
                 }
                 ++v6;
                 --v7;
@@ -6980,12 +6929,10 @@ bool ProcessLists_lambda_6a25d20a_operator_call(lambda_6a25d20a* self, uint64_t 
     if (apClothExtra != 0) {
         const uint64_t callResult171 = BSClothExtraData_HasWorld(apClothExtra);
         if (static_cast<uint8_t>(callResult171) != 0) {
-            const uint64_t value261 = reinterpret_cast<uint64_t>(self->addUpdateJob);
-            *reinterpret_cast<uint8_t*>(value261) = 1;
+            *reinterpret_cast<uint8_t*>(self->addUpdateJob) = 1;
         }
     }
-    const uint64_t value321 = reinterpret_cast<uint64_t>(self->addUpdateJob);
-    const uint8_t value371 = *reinterpret_cast<const uint8_t*>(value321);
+    const uint8_t value371 = *reinterpret_cast<const uint8_t*>(self->addUpdateJob);
     return value371 == static_cast<uint8_t>(0);
 }
 }   // namespace ns_ProcessLists_lambda_6a25d20a_operator_call
@@ -7140,16 +7087,9 @@ public:
 	AIProcess* pCurrentProcess;
 };
 
-class BSClothExtraData
-{
-};
+class BSClothExtraData;
 
-class AIProcess
-{
-public:
-	const BSTArray<BSClothExtraData*, BSTArrayHeapAllocator>*
-		GetClothExtraDataCache(const Actor& arActor) const;  // src: PDB 1.10.155
-};
+class AIProcess;
 
 struct ActorDistance
 {
@@ -7366,16 +7306,14 @@ uint64_t BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject(BSTA
 
 uint32_t ProcessLists_lambda_3d53259c_operator_call(lambda_3d53259c* self, layout::NiPointer_BSTempEffect* aspTempEffect)
 {
-    BSTempEffect* value131 = aspTempEffect->m_pObject;
-    const uint64_t callResult221 = value131->GetType();
+    const uint64_t callResult221 = aspTempEffect->m_pObject->GetType();
     if (static_cast<uint32_t>(callResult221) == 5) {
-        BSTempEffect* value331 = aspTempEffect->m_pObject;
-        const uint8_t value361 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(value331) + 0x42);
+        BSTempEffect* tempEffect = aspTempEffect->m_pObject;
+        const uint8_t value361 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(tempEffect) + 0x42);
         if (value361 != 0) {
-            const uint64_t callResult451 = reinterpret_cast<uint64_t>(value331->Get3D());
+            const uint64_t callResult451 = reinterpret_cast<uint64_t>(tempEffect->Get3D());
             if (callResult451 != 0) {
-                BSTArray* value561 = self->ar1stPersonObjects;
-                BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject(value561, callResult451);
+                BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_Add_NiAVObject(self->ar1stPersonObjects, callResult451);
             }
         }
     }
@@ -8121,15 +8059,12 @@ uint64_t DeferredDeleter_Add_BSTempEffect(layout::NiPointer_BSTempEffect*);
 
 uint32_t ProcessLists_lambda_c12dc436_operator_call(lambda_c12dc436* self, layout::NiPointer_BSTempEffect* peffect, uint64_t abRemove)
 {
-    UpdateAndRemoveFunctor* value1 = self->functor;
-    BSTempEffect* value2 = peffect->m_pObject;
-    const uint64_t callResult1 = UpdateAndRemoveFunctor_operator_call(value1, value2);
+    const uint64_t callResult1 = UpdateAndRemoveFunctor_operator_call(self->functor, peffect->m_pObject);
     *reinterpret_cast<uint8_t*>(abRemove) = static_cast<uint8_t>(callResult1);
     if (static_cast<uint8_t>(callResult1) == 0) {
         return BSContainer::Continue;
     }
-    BSTempEffect* value5 = peffect->m_pObject;
-    if (value5 == 0) {
+    if (peffect->m_pObject == 0) {
         return BSContainer::Continue;
     }
     DeferredDeleter_Add_BSTempEffect(peffect);
@@ -11598,11 +11533,6 @@ void BSScrapArray_BSTTuple_Actor_bhkNPCollisionObject::BSScrapArray_BSTTuple_Act
 
 // @f4 0x140f186a0  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_Actor_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_Actor_dtor(ListNode* list)
 {
@@ -11612,9 +11542,7 @@ void BSSimpleList_Actor_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_Actor_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -11624,11 +11552,6 @@ void BSSimpleList_Actor_dtor(ListNode* list)
 
 // @f4 0x140f18740  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_MuzzleFlash_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_MuzzleFlash_dtor(ListNode* list)
 {
@@ -11638,9 +11561,7 @@ void BSSimpleList_MuzzleFlash_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_MuzzleFlash_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -11650,13 +11571,6 @@ void BSSimpleList_MuzzleFlash_dtor(ListNode* list)
 
 // @f4 0x140f187e0  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_dtor {
-// Memory manager state used by the block deallocator.
-extern unsigned char MemoryManager_Instance_cbuffer[];  // MemoryManager singleton storage
-extern unsigned int MemoryManager_Instance_uiinitFence;     // allocator initialization fence
-
-void MemoryManager_UpdateInitState(void* apManager, unsigned int* apInitFence);
-void MemoryManager_Deallocate(void* apManager, void* apBlock, bool abFree);
-
 // BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5>> stored in each node.  // src: PDB 1.10.155
 struct BSPointerHandle_Actor  // src: PDB 1.10.155
 {
@@ -11682,9 +11596,7 @@ void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_dtor(BSSimpl
         if (pNode)
         {
             BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_dtor(pNode);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pNode, false);
+            operator delete(pNode);
         }
 
         apList->m_pkNext = pNext;
@@ -12002,18 +11914,18 @@ struct InterlockedWord4At28 {
 uint64_t GetActorsAsREFRsbyPtrFunctorFilter_BSScrapArrayAllocator_operator_call(uint64_t self, uint64_t aspActor)
 {
     uint64_t outputValue1;
-    const uint64_t value131 = *reinterpret_cast<const uint64_t*>(self + 0x8);
+    const uint64_t filter = *reinterpret_cast<const uint64_t*>(self + 0x8);
     const uint64_t value231 = *reinterpret_cast<const uint64_t*>(aspActor);
-    const uint64_t callResult261 = reinterpret_cast<GetActorsFilter*>(value131)->IsValid(value231);
+    const uint64_t callResult261 = reinterpret_cast<GetActorsFilter*>(filter)->IsValid(value231);
     if (static_cast<uint8_t>(callResult261) == 0) {
         return callResult261;
     } else {
-        const uint64_t value331 = *reinterpret_cast<const uint64_t*>(aspActor);
-        if (value331 != 0) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(value331)->value);
+        const uint64_t actor = *reinterpret_cast<const uint64_t*>(aspActor);
+        if (actor != 0) {
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At28*>(actor)->value);
         }
         const uint64_t value451 = *reinterpret_cast<const uint64_t*>(self);
-        outputValue1 = value331;
+        outputValue1 = actor;
         const uint64_t callResult581 = BSTArray_Add_NiPointer_TESObjectREFR(value451, reinterpret_cast<uintptr_t>(&outputValue1));
         return callResult581;
     }
@@ -12388,19 +12300,17 @@ typedef uint64_t (*MemberCallback_57)(uint64_t, uint64_t);
 uint32_t SaveTempEffectVisitor_operator_call(SaveTempEffectVisitor* arg1, layout::NiPointer_BSTempEffect* arg2)
 {
     uint32_t outputValue1;
-    BSTempEffect* value131 = arg2->m_pObject;
-    const uint64_t callResult221 = value131->GetManagerHandlesSaveLoad();
+    const uint64_t callResult221 = arg2->m_pObject->GetManagerHandlesSaveLoad();
     if (static_cast<uint8_t>(callResult221) != 0) {
         BSTempEffect* value321 = arg2->m_pObject;
         const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value321);
         const uint64_t callResult381 = (*reinterpret_cast<const MemberCallback_26*>(value351 + 0x178))(reinterpret_cast<uint64_t>(value321));
-        BGSSaveGameBuffer* value441 = arg1->pSaveGameBuffer;
         outputValue1 = static_cast<uint32_t>(callResult381);
-        BGSSaveGameBuffer_SaveDataEndian(value441, reinterpret_cast<uintptr_t>(&outputValue1), 4, 4, 0);
+        BGSSaveGameBuffer_SaveDataEndian(arg1->pSaveGameBuffer, reinterpret_cast<uintptr_t>(&outputValue1), 4, 4, 0);
         BSTempEffect* value781 = arg2->m_pObject;
         const uint64_t value811 = *reinterpret_cast<const uint64_t*>(value781);
-        BGSSaveGameBuffer* value841 = arg1->pSaveGameBuffer;
-        (*reinterpret_cast<const MemberCallback_57*>(value811 + 0x180))(reinterpret_cast<uint64_t>(value781), reinterpret_cast<uint64_t>(value841));
+        BGSSaveGameBuffer* saveGameBuffer = arg1->pSaveGameBuffer;
+        (*reinterpret_cast<const MemberCallback_57*>(value811 + 0x180))(reinterpret_cast<uint64_t>(value781), reinterpret_cast<uint64_t>(saveGameBuffer));
     }
     return BSContainer::Continue;
 }
@@ -12446,22 +12356,14 @@ int SuspendReferenceTempEffectFunctor_operator_call(Closure* c, ReferenceEffect*
 
 // @f4 0x140f197e0
 namespace ns_BSSimpleList_Actor_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSSimpleList_Actor_RemoveAll(void*, int, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSSimpleList_Actor_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSSimpleList_Actor_RemoveAll(apArg1, 0, 0);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -12469,22 +12371,14 @@ void* BSSimpleList_Actor_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140f19840
 namespace ns_BSSimpleList_MuzzleFlash_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSSimpleList_MuzzleFlash_RemoveAll(void*, int, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSSimpleList_MuzzleFlash_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSSimpleList_MuzzleFlash_RemoveAll(apArg1, 0, 0);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -12492,22 +12386,14 @@ void* BSSimpleList_MuzzleFlash_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140f198a0
 namespace ns_BSSimpleList_scalar_deleting_dtor_Actor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(void*, int, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSSimpleList_scalar_deleting_dtor_Actor(void* apArg1, int apArg2)
 {
     BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(apArg1, 0, 0);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -12515,18 +12401,8 @@ void* BSSimpleList_scalar_deleting_dtor_Actor(void* apArg1, int apArg2)
 
 // @f4 0x140f19900
 namespace ns_BSTSmartPointer_scalar_deleting_dtor_SyncQueueObj {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_SyncQueueObj(void** self, uint32_t flags) {
@@ -12543,11 +12419,6 @@ void* BSTSmartPointer_scalar_deleting_dtor_SyncQueueObj(void** self, uint32_t fl
 
 // @f4 0x140f19970
 namespace ns_ProcessListJobs_ActorProcessData_scalar_deleting_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
-
 typedef void (*FUN_VTABLE_DTOR)(void*);
 
 struct Actor {
@@ -12573,10 +12444,7 @@ extern "C" ActorProcessData* ProcessListJobs_ActorProcessData_scalar_deleting_dt
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -12598,8 +12466,7 @@ char* IMovementFormIDManager_scalar_deleting_dtor(char* arg0, uint8_t arg1)
     *reinterpret_cast<char**>(arg0) = IMovementFormIDManager_vftable;
     BSTSingletonExplicit_IMovementFormIDManager_QinstancePtr_pInstanceS = 0;
     if ((arg1 & 1) != 0) {
-        int value1 = MemoryManager_Instance_uiinitFence;
-        if (value1 != 2) {
+        if (MemoryManager_Instance_uiinitFence != 2) {
             MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
         }
         MemoryManager_Instance_cbuffer.Deallocate(arg0, false);
@@ -12610,13 +12477,6 @@ char* IMovementFormIDManager_scalar_deleting_dtor(char* arg0, uint8_t arg1)
 
 // @f4 0x140f19a50
 namespace ns_MovementControllerAIAdapter_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* object, bool aligned);
-
 class IMovementControllerNPCFunctor
 {
 public:
@@ -12636,9 +12496,7 @@ MovementControllerAIAdapter* MovementControllerAIAdapter_scalar_deleting_dtor(Mo
     adapter->IMovementControllerNPCFunctor::~IMovementControllerNPCFunctor();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, adapter, false);
+        operator delete(adapter);
     }
     return adapter;
 }
@@ -12669,11 +12527,7 @@ struct PathingRequestClosePoint
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSActorPathingMessageQueue_scalar_deleting_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* PackageLocationsAwaitingPaths_scalar_deleting_dtor(PackageLocationsAwaitingPaths* apArg1, int apArg2)
 {
@@ -12687,19 +12541,15 @@ void* PackageLocationsAwaitingPaths_scalar_deleting_dtor(PackageLocationsAwaitin
     }
     if (apArg1->spRequest_pPtr != 0)
     {
-        PathingRequestClosePoint* value2 = apArg1->spRequest_pPtr;
+        PathingRequestClosePoint* request = apArg1->spRequest_pPtr;
         if (_InterlockedDecrement((long*)&apArg1->spRequest_pPtr->uiRefCount) == 0)
         {
-            value2->vf0(1);
+            request->vf0(1);
         }
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -12707,12 +12557,6 @@ void* PackageLocationsAwaitingPaths_scalar_deleting_dtor(PackageLocationsAwaitin
 
 // @f4 0x140f19b30
 namespace ns_ProcessListMovementInterface_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 class IMovementFormIDManager;
 extern IMovementFormIDManager* BSTSingletonExplicit_IMovementFormIDManager_QinstancePtr_pInstanceS;
 
@@ -12732,9 +12576,7 @@ IMovementFormIDManager* IMovementFormIDManager::ProcessListMovementInterface_sca
     this->IMovementFormIDManager::~IMovementFormIDManager();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -12742,11 +12584,6 @@ IMovementFormIDManager* IMovementFormIDManager::ProcessListMovementInterface_sca
 
 // @f4 0x140f19b90
 namespace ns_ProcessLists_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ProcessLists;
 
 void ProcessLists_dtor(ProcessLists* object);  // ProcessLists's destructor
@@ -12757,10 +12594,7 @@ void* ScalarDeletingDestructor(ProcessLists* object, unsigned int flags)
 {
     ProcessLists_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -12999,12 +12833,6 @@ void BSTLocklessQueue_PtrMultiProdCons::BSTLocklessQueue_PtrMultiProdCons_Add_Ac
 
 // @f4 0x140f19f90  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_MuzzleFlash_AddHead {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void* heap, size_t size, int alignment, bool zeroed);
-void MemoryManager_UpdateInitState(void* heap, int* guard);
-
 // Pushes the current value of the head onto the chain when the head holds one, then stores the new value.
 void BSSimpleList_MuzzleFlash_AddHead(ValueChainNode* head, void** item, ValueChainNode* (*apAllocateFn)(void* value, void* apArg),
                    void* apArg)
@@ -13021,10 +12849,7 @@ void BSSimpleList_MuzzleFlash_AddHead(ValueChainNode* head, void** item, ValueCh
     if (apAllocateFn != 0) {
         node = apAllocateFn(head->value, apArg);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ValueChainNode), 0, false);
+        void* memory = operator new(sizeof(ValueChainNode));
         node = memory ? new (memory) ValueChainNode(head->value) : 0;
     }
     node->next = head->next;
@@ -13035,12 +12860,6 @@ void BSSimpleList_MuzzleFlash_AddHead(ValueChainNode* head, void** item, ValueCh
 
 // @f4 0x140f1a030  bscore/BSSimpleList.inl:93
 namespace ns_BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_AddHead {
-extern "C" uint64_t MemoryManager_Instance_cbuffer;
-extern "C" int MemoryManager_Instance_uiinitFence;
-
-extern "C" void* MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, int alignment, int flags);
-
 struct BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5
 {
     uint32_t m_item;
@@ -13077,10 +12896,7 @@ void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_AddHead(BSSi
     }
     else
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        pkTmp = (BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+        pkTmp = (BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5*)operator new(0x10);
         if (pkTmp != 0)
         {
             pkTmp->m_item = object->m_item;
@@ -13098,12 +12914,6 @@ void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_AddHead(BSSi
 
 // @f4 0x140f1a0d0  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_Actor_AddTail {
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
 // BSSimpleList<T*> node: the item and the next node.
 struct BSSimpleList_Actor_ptr {
     explicit BSSimpleList_Actor_ptr(void* const& value)
@@ -13138,11 +12948,7 @@ void BSSimpleList_Actor_ptr::BSSimpleList_Actor_AddTail(void* const& item, BSSim
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_Actor_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_Actor_ptr));
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_Actor_ptr(item) : NULL;
         return;
     }
@@ -13152,26 +12958,6 @@ void BSSimpleList_Actor_ptr::BSSimpleList_Actor_AddTail(void* const& item, BSSim
 
 // @f4 0x140f1a1a0  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_AddTail {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // A handle to an actor (BSPointerHandle<Actor>).  src: PC_PDB_2019 (class name)
 class BSPointerHandle_Actor {
 public:
@@ -13190,7 +12976,6 @@ typedef ActorHandleList* (*ActorHandleListCreateFunc)(BSPointerHandle_Actor aIte
 struct ActorHandleNode {
     explicit ActorHandleNode(const BSPointerHandle_Actor& arItem) : m_item(arItem), m_pkNext(nullptr) {}
 
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSPointerHandle_Actor m_item;
@@ -13809,11 +13594,11 @@ template bool BSTArray<ns_BSTArray_ProcessListJobs_MFJobData_BSTArrayHeapAllocat
 namespace ns_ProcessListMovementInterface_IsPlayerWaiting {
 class PlayerCharacter;
 extern PlayerCharacter* pPlayer;
-void PlayerCharacter_IsSleepingorResting(void*);
+bool PlayerCharacter_IsSleepingorResting(void*);
 
-void ProcessListMovementInterface_IsPlayerWaiting()
+bool ProcessListMovementInterface_IsPlayerWaiting()
 {
-    PlayerCharacter_IsSleepingorResting(pPlayer);
+    return PlayerCharacter_IsSleepingorResting(pPlayer);
 }
 }   // namespace ns_ProcessListMovementInterface_IsPlayerWaiting
 
@@ -14176,57 +13961,43 @@ static __forceinline void Help_1(unsigned int& v1052, __int64& t9, __int64& v105
 
 __int64 ProcessListJobs_MFJobData_Process(MFJobData* self)
 {
-    MuzzleFlash* v1003;
 
     __int64 v1005;
-    unsigned int v1006;
+    unsigned int parentReferenceHandleBits;
 
     int v_lh0;
-    __int64 v1007;
     __int64 v1021;
-    MuzzleFlash* v1022;
 
-    __int64 v1024;
-    __int64 v1029;
-    MuzzleFlash* v1038;
+    __int64 result;
     __int64 v1051;
     unsigned int v1052;
-    __int64 v1054;
 
     unsigned int t11;
-    v1003 = self->pFlash;
-    MFJobData* v1004;
-    v1004 = self;
     v1005 = (__int64)&v_lh0;
-    v1006 = (unsigned int)(static_cast<int>(v1003->hParentReference.iBits));
+    parentReferenceHandleBits = (unsigned int)(static_cast<int>(self->pFlash->hParentReference.iBits));
     {
       __int64 pparentref;
     pparentref = (__int64)0;
-    v_lh0 = (int)(v1006);
-    v1007 = (__int64)&pparentref;
-    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(v1005, v1007);
+    v_lh0 = (int)(parentReferenceHandleBits);
+    BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(v1005, (__int64)&pparentref);
     v1021 = pparentref;
     }
-    v1022 = v1004->pFlash;
-    float v1023;
-    v1023 = v1004->fDeltaTime;
-    v1024 = v1021;
-    v1029 = MuzzleFlash_Update((__int64)(v1022), v1023, v1024);
-    if ((unsigned char)v1004->bRemoved != (unsigned char)0) {
-        v1038 = v1004->pFlash;
-        v1029 = DeferredDeleter_Add_MuzzleFlash((__int64)(v1038));
+    float deltaTime;
+    deltaTime = self->fDeltaTime;
+    result = MuzzleFlash_Update((__int64)(self->pFlash), deltaTime, v1021);
+    if ((unsigned char)self->bRemoved != (unsigned char)0) {
+        result = DeferredDeleter_Add_MuzzleFlash((__int64)(self->pFlash));
     }
     if (v1021 != (__int64)0) {
         __int64 t9;
         v1051 = v1021 + (__int64)32;
-        Help_1(v1052, t9, v1051, v1029);
-        t11 = (int)(v1029) & (unsigned int)1023;
+        Help_1(v1052, t9, v1051, result);
+        t11 = (int)(result) & (unsigned int)1023;
         if (t11 == (unsigned int)0) {
-            v1054 = *(__int64*)((char*)(v1051));
-            v1029 = ((NiRefObject*)(v1051))->DeleteThis();
+            result = ((NiRefObject*)(v1051))->DeleteThis();
         }
     }
-    return v1029;
+    return result;
 }
 }   // namespace ns_ProcessListJobs_MFJobData_Process
 
@@ -14303,26 +14074,6 @@ void BSSimpleList_MuzzleFlash_Remove(BSSimpleList_MuzzleFlash_ptr* list, void* c
 
 // @f4 0x140f1b4c0  bscore/BSSimpleList.inl:125
 namespace ns_BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_Remove {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // A handle to an actor (BSPointerHandle<Actor>).  src: PC_PDB_2019 (class name)
 class BSPointerHandle_Actor {
 public:
@@ -14351,7 +14102,7 @@ static inline void FreeNode(ActorHandleList* apNode, ActorHandleListFunc apFunc,
         apFunc(apNode, apArg);
     } else {
         BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(apNode, nullptr, nullptr);
-        MemoryManager::GetSingleton().Deallocate(apNode, false);
+        MemoryManager::Instance().Deallocate(apNode, false);
     }
 }
 
@@ -14387,7 +14138,7 @@ void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_Remove(Actor
                 apDeallocateFn(pNext, apArg);
             } else {
                 BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(pNext, nullptr, nullptr);
-                MemoryManager::GetSingleton().Deallocate(pNext, false);
+                MemoryManager::Instance().Deallocate(pNext, false);
             }
         } else {
             apList->m_item = BSPointerHandle_Actor();
@@ -14399,7 +14150,7 @@ void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_Remove(Actor
             apDeallocateFn(pNode, apArg);
         } else {
             BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(pNode, nullptr, nullptr);
-            MemoryManager::GetSingleton().Deallocate(pNode, false);
+            operator delete(pNode);
         }
     }
 }
@@ -14474,10 +14225,6 @@ void BSTArray_Remove_SyncQueueObj(BSTArray* array, uint32_t aiIndex, uint32_t ai
 // @f4 0x140f1b770  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_Actor_RemoveAll {
 struct HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
-void MemoryManager_Deallocate(HeapManager* heap, void* block, bool aligned);
 
 // Singly linked list node: the head node is embedded, the rest are heap nodes.
 struct BSSimpleList_Actor_ptr
@@ -14507,9 +14254,7 @@ void BSSimpleList_Actor_ptr::BSSimpleList_Actor_RemoveAll(DisposeFunc apDealloca
             if (node)
             {
                 node->BSSimpleList_Actor_RemoveAll(0, 0);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+                operator delete(node);
             }
         }
         m_pkNext = pkSave;
@@ -14522,18 +14267,8 @@ void BSSimpleList_Actor_ptr::BSSimpleList_Actor_RemoveAll(DisposeFunc apDealloca
 namespace ns_BSSimpleList_MuzzleFlash_RemoveAll {
 struct BSSimpleList_MuzzleFlash_ptr { MuzzleFlash* m_item; BSSimpleList_MuzzleFlash_ptr* m_pkNext; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void BSSimpleList_MuzzleFlash_RemoveAll(BSSimpleList_MuzzleFlash_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
@@ -14561,17 +14296,6 @@ void BSSimpleList_MuzzleFlash_RemoveAll(BSSimpleList_MuzzleFlash_ptr* self, void
 
 // @f4 0x140f1b910  bscore/BSSimpleList.inl:19
 namespace ns_BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-inline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5;
 typedef void (*NodeCallback)(BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5* node, void* context);
 
@@ -14593,7 +14317,7 @@ void BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5::BSSimpleLis
             BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5* node = m_pkNext;
             if (node) {
                 node->BSSimpleList_BSPointerHandle_Actor_BSUntypedPointerHandle_21_5_RemoveAll(0, 0);
-                GetMemoryManager().Deallocate(node, false);
+                operator delete(node);
             }
         }
         m_pkNext = pkSave;
@@ -14860,18 +14584,6 @@ namespace ns_BSSimpleList_RemoveHead_Actor {
 // MemoryManager::Deallocate is bound by name from the shared symbol map. The list and handle are private stand-ins
 // until include/ has them.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;   // the main heap
-extern int32_t MemoryManager_Instance_uiinitFence;         // its initialization state
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);   // MemoryManager::UpdateInitState (src: PDB 1.10.155)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
-
 // src: PDB 1.10.155 (member and special members)
 class BSUntypedPointerHandle
 {
@@ -14925,7 +14637,7 @@ void BSSimpleList<BSPointerHandle<Actor> >::RemoveHead(DeallocateFunction apDeal
         else
         {
             pkNext->~BSSimpleList();
-            GetMemoryManager().Deallocate(pkNext, false);
+            operator delete(pkNext);
         }
     }
     else
@@ -15613,7 +15325,7 @@ struct NiRefObject;
 
 struct Object
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* m_pObject; // +0x0
 };
 
 struct NiRefObject
@@ -15639,15 +15351,14 @@ void atexit_ProcessListJobs_RagdollVelUpdateDataA()
         if (ProcessListJobs_RagdollVelUpdateDataA_iSize != 0)
         {
             void* value = ProcessListJobs_RagdollVelUpdateDataA;
-            int value2 = ProcessListJobs_RagdollVelUpdateDataA_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)ProcessListJobs_RagdollVelUpdateDataA_iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value5 = cur->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->DeleteThis();

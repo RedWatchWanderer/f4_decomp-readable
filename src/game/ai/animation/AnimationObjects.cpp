@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <emmintrin.h>
 #include "BSFixedString.h"
 #include <new>
@@ -267,9 +268,9 @@ void* AnimationObject_ctor_BSPointerHandle(AnimationObject* apArg1, BSPointerHan
     void* value3 = arspQueued->m_pObject;
     if (arspQueued->m_pObject != 0)
     {
-        void* value2 = arspQueued->m_pObject;
+        void* queued = arspQueued->m_pObject;
         _InterlockedIncrement((long*)&arspQueued->m_pObject->iRefCount);
-        value3 = value2;
+        value3 = queued;
     }
     apArg1->spQueuedAnimObj = value3;
     apArg1->m40 = 0;
@@ -383,11 +384,8 @@ struct AnimationObjects
 	unsigned __int64 pInputEnableLayer;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_AnimationObjects;
 unsigned int BSInputEnableLayer_DecRef(unsigned __int64);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTArray_dtor_AnimationObject(void*);
 
 void AnimationObjects_dtor(AnimationObjects* apThis)
@@ -398,11 +396,7 @@ void AnimationObjects_dtor(AnimationObjects* apThis)
 	unsigned int decRef = BSInputEnableLayer_DecRef(u202);
 	if (!decRef)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u202, false);
+	operator delete((void*)u202);
 	}
 	}
 	BSTArray_dtor_AnimationObject(&apThis->AnimObject);
@@ -661,15 +655,9 @@ namespace ns_AnimationObjects_LoadGame {
 // Loads a list of (reference, animated object, flag) records from a save stream into the owner;
 // the old list block is released first, and the version decides if a leading value is read.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-
 static inline void FreeHeap(void* p)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(p, false);
+    operator delete(p);
 }
 
 class TESForm {
@@ -934,9 +922,9 @@ extern "C" void* AnimationObjects_lambda_1c70347b_operator_call(Cls* self, Cls_a
     Cls_arg* rcx = apObj;
     void* result = reinterpret_cast<NiAVObject*>(rcx)->IsLight();
     if (result != nullptr) {
-        void* result2 = reinterpret_cast<NiAVObject*>(rbx)->IsLight();
+        void* light = reinterpret_cast<NiAVObject*>(rbx)->IsLight();
         void* p = *reinterpret_cast<void**>(self->pssn);
-        ShadowSceneNode_RemoveLight_NiLight(p, result2);
+        ShadowSceneNode_RemoveLight_NiLight(p, light);
     }
     return nullptr;
 }
@@ -1595,23 +1583,23 @@ int AnimationObjects_lambda_29f7c148_operator_call(TraversalVisitor* visitor, Tr
 int BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148(TraversalNode* node, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (node) {
-        result = AnimationObjects_lambda_29f7c148_operator_call(visitor, node);
-        if (result == 2) {
-            result = 0;
+        econtrol = AnimationObjects_lambda_29f7c148_operator_call(visitor, node);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            TraversalChildren* pnode = node->GetChildren();
+            TraversalChildren* pnode = node->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_29f7c148(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x140f8f190  bsmain/bsnodevisitation.h:431
@@ -1853,10 +1841,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTSmartPointer_scalar_deleting_dtor_AnimationObject(void** self, uint32_t flags) {
@@ -1872,11 +1857,6 @@ void* BSTSmartPointer_scalar_deleting_dtor_AnimationObject(void** self, uint32_t
 
 // @f4 0x140f8f5e0
 namespace ns_AnimationObject_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class AnimationObject;
 
 void AnimationObject_dtor(AnimationObject* object);  // AnimationObject's destructor
@@ -1887,10 +1867,7 @@ void* ScalarDeletingDestructor(AnimationObject* object, unsigned int flags)
 {
     AnimationObject_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

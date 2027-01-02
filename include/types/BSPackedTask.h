@@ -1,10 +1,25 @@
-// BSPackedTask: struct
-// src: PC_PDB_2019 (bases, members, virtual functions; of the methods, those that the source calls)
+// BSPackedTask: struct, one queued task: sixteen values of eight bytes, the first is the task's type
+// src: PDB 1.10.155 type record; the inline bodies compile to the game's kept copies, whose addresses stand beside them
 #pragma once
 #include "f4_common.h"
+#include <string.h>
 
 struct BSPackedTask
 {
 public:
-    __declspec(align(8)) uint8_t pTaskDataA[0x80];   // BSPackedTask::PackedTaskVariantData[128], 0x0
+    union PackedTaskVariantData
+    {
+        bool bData;
+        char pcDataA[4];
+        short psDataA[2];
+        int iData;
+        float fData;
+        void *pData;
+        unsigned int uiData;
+    };   // 0x8
+
+    BSPackedTask() { NullDataArray(); }
+    void NullDataArray() { memset(pTaskDataA, 0, sizeof(pTaskDataA)); }
+
+    PackedTaskVariantData pTaskDataA[16];   // 0x0
 };   // 0x80

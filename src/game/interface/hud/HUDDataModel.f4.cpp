@@ -23,6 +23,7 @@
 #include "types/TeleportPath.h"
 #include "types/BSFixedStringCS.h"
 #include "types/HUDEnemyHealthDisplayEvent.h"
+#include "NewOverloads.h"
 
 // @f4 0x140a50d30  game/interface/hud/HUDDataModel.cpp:49
 namespace ns_GameUIModel_ctor {
@@ -2158,7 +2159,7 @@ template <class T>
 struct BSTEventSink
 {
     virtual ~BSTEventSink() {}
-    virtual void ProcessEvent(const T& a_event) {}
+    virtual void ProcessEvent(const T& a_event);
 };
 
 typedef BSTOptional<unsigned int> BSTOptionalHandle;
@@ -2238,26 +2239,6 @@ HUDTargetHealthModel::~HUDTargetHealthModel()
 namespace ns_BSTValueEventSource_HUDEnemyHealthDisplayEvent_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x140a5aab0
 // Game/Interface/HUD/HUDDataModel.cpp
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 template <class Event>
 class BSTEventSink
@@ -2375,7 +2356,7 @@ void* BSTValueEventSource_HUDEnemyHealthDisplayEvent_scalar_deleting_dtor(BSTVal
 {
     p->BSTValueEventSource<HUDEnemyHealthDisplayEvent>::~BSTValueEventSource();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_BSTValueEventSource_HUDEnemyHealthDisplayEvent_scalar_deleting_dtor

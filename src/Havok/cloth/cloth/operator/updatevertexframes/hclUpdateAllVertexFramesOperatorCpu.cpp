@@ -14,7 +14,7 @@ struct Object
     void* m0; // +0x0
     unsigned int m_memSizeAndRefCount; // +0x8
     uint8_t padc[0x4];
-    unsigned char m10; // +0x10
+    unsigned char m_name; // +0x10
     uint8_t pad11[0x7];
     int m_type; // +0x18
     uint8_t pad1c[0x4];
@@ -52,7 +52,7 @@ void* hclUpdateAllVertexFramesOperator_ctor(Object* apArg1)
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     apArg1->m0 = hclOperator_vftable;
-    hkStringPtr_ctor_char(&apArg1->m10, 0);
+    hkStringPtr_ctor_char(&apArg1->m_name, 0);
     apArg1->m_type = 0xc;
     apArg1->m0 = hclUpdateAllVertexFramesOperator_vftable;
     (&apArg1->m_vertToNormalID_m_capacityAndFlags)[0] = 0x80000000;
@@ -76,7 +76,7 @@ void* hclUpdateAllVertexFramesOperator_ctor(Object* apArg1)
     (&apArg1->m_bufferIdx)[0] = 0;
     (&apArg1->m_updateNormals)[0] = 0x1; apArg1->m_updateTangents = 0x1;
     apArg1->m_updateBiTangents = 1;
-    hkStringPtr_operator_assign_char(&apArg1->m10, "Update All Vertex Frames");
+    hkStringPtr_operator_assign_char(&apArg1->m_name, "Update All Vertex Frames");
     return apArg1;
 }
 
@@ -105,9 +105,9 @@ struct Cls {
     int32_t unk78;
     uint8_t unk7c[8];
     int32_t unk84;
-    uint8_t unk88;
-    uint8_t unk89;
-    uint8_t unk8a;
+    uint8_t m_updateNormals;
+    uint8_t m_updateTangents;
+    uint8_t m_updateBiTangents;
 };
 
 extern "C" uint8_t* hclUpdateAllVertexFramesOperator_spuSupported(Cls* self, uint8_t* out)
@@ -115,7 +115,7 @@ extern "C" uint8_t* hclUpdateAllVertexFramesOperator_spuSupported(Cls* self, uin
     float scale = 1.1f;
     uint32_t r8d = 0;
     uint32_t r10d = 0;
-    if (self->unk88 != 0) {
+    if (self->m_updateNormals != 0) {
         int32_t eax = self->unk28;
         int32_t r8v = self->unk84 + 0x500;
         int32_t r9d = eax + r8v * 8;
@@ -123,10 +123,10 @@ extern "C" uint8_t* hclUpdateAllVertexFramesOperator_spuSupported(Cls* self, uin
         int32_t r8w = eax2 + r9d * 2;
         r8d = static_cast<uint32_t>(static_cast<int32_t>(static_cast<float>(r8w) * scale));
     }
-    if (self->unk89 != 0) {
+    if (self->m_updateTangents != 0) {
         int32_t eax = self->unk68 + self->unk58 + self->unk48;
         int32_t edx = eax * 4 + 0x7400;
-        if (self->unk8a != 0) {
+        if (self->m_updateBiTangents != 0) {
             int32_t eax2 = self->unk78;
             edx += eax2 * 4;
             edx += 0x2800;
@@ -142,16 +142,16 @@ extern "C" uint8_t* hclUpdateAllVertexFramesOperator_spuSupported(Cls* self, uin
 
 // @f4 0x141e27f70  Havok/cloth/cloth/operator/updatevertexframes/hclUpdateAllVertexFramesOperatorCpu.cpp:40
 namespace ns_hclUpdateAllVertexFramesOperator_getBufferUsage {
-struct hclBufferUsage;
+struct hclBufferUsageTracker;
 
-void hclBufferUsageTracker_flagTrianglesRead(hclBufferUsage* usage, uint32_t bufferIndex);
-void hclBufferUsageTracker_flagAllVerticesRead(hclBufferUsage* usage, uint32_t bufferIndex, uint32_t component);
-void hclBufferUsageTracker_flagAllVerticesWritten(hclBufferUsage* usage, uint32_t bufferIndex, uint32_t component);
+void hclBufferUsageTracker_flagTrianglesRead(hclBufferUsageTracker* usage, uint32_t bufferIndex);
+void hclBufferUsageTracker_flagAllVerticesRead(hclBufferUsageTracker* usage, uint32_t bufferIndex, uint32_t component);
+void hclBufferUsageTracker_flagAllVerticesWritten(hclBufferUsageTracker* usage, uint32_t bufferIndex, uint32_t component);
 
 // src: RTTI (class name)
 class hclUpdateAllVertexFramesOperator {
 public:
-    void registerBufferUsage(hclBufferUsage* usage) const;
+    void registerBufferUsage(hclBufferUsageTracker* usage) const;
 
     char base[0x80];
     uint32_t m_bufferIdx;
@@ -162,7 +162,7 @@ public:
 };
 
 // src: reasoned name (virtual slot 7: declares which buffer components the operator reads and writes)
-void hclUpdateAllVertexFramesOperator::registerBufferUsage(hclBufferUsage* tracker) const
+void hclUpdateAllVertexFramesOperator::registerBufferUsage(hclBufferUsageTracker* tracker) const
 {
     if (m_updateNormals) {
         hclBufferUsageTracker_flagTrianglesRead(tracker, m_bufferIdx);
@@ -432,23 +432,6 @@ public:
 };
 
 
-class SimdVertexFrameUpdateInput
-{
-public:
-	__forceinline SimdVertexFrameUpdateInput(const hclVectorBuffer& buffer)
-		: m_buffer(buffer)
-	{
-	}
-
-	__forceinline const hkVector4& getVertex(int index) const
-	{
-		const hkVector4* vertices = static_cast<const hkVector4*>(m_buffer.m_bufferStart);
-		return *hkAddByteOffsetConst(vertices, index * m_buffer.m_stride);
-	}
-
-	hclVectorBuffer m_buffer;
-};
-
 class FloatVertexFrameUpdateInput
 {
 public:
@@ -478,39 +461,6 @@ public:
 	static __forceinline void store(hkUint8* p, const hkVector4& v)
 	{
 		v.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkReal*>(p));
-	}
-
-	static __forceinline void store1(hkUint8*& data, hkUint32 stride, const hkVector4& v)
-	{
-		store(data, v);
-		data += stride;
-	}
-
-	static __forceinline void store4(hkUint8*& data, hkUint32 stride, hkUint32 stride2, hkUint32 stride3, hkUint32 stride4, const hkVector4& v0, const hkVector4& v1, const hkVector4& v2, const hkVector4& v3)
-	{
-		hkUint8* next = data + stride4;
-		hkMath::prefetch128(next + stride4);
-		store(data, v0);
-		store(data + stride, v1);
-		store(data + stride2, v2);
-		store(data + stride3, v3);
-		data = next;
-	}
-
-	hclVectorBuffer m_buffer;
-};
-
-class SimdVertexFrameUpdateOutput
-{
-public:
-	__forceinline SimdVertexFrameUpdateOutput(const hclVectorBuffer& buffer)
-		: m_buffer(buffer)
-	{
-	}
-
-	static __forceinline void store(hkUint8* p, const hkVector4& v)
-	{
-		*reinterpret_cast<hkVector4*>(p) = v;
 	}
 
 	static __forceinline void store1(hkUint8*& data, hkUint32 stride, const hkVector4& v)
@@ -795,24 +745,6 @@ public:
 	hclVectorBuffer m_buffer;
 };
 
-class FloatVertexFrameUpdateInput
-{
-public:
-	__forceinline FloatVertexFrameUpdateInput(const hclVectorBuffer& buffer)
-		: m_buffer(buffer)
-	{
-	}
-
-	__forceinline const hkVector4 getVertex(int index) const
-	{
-		hkVector4 v;
-		v.load<4, HK_IO_NATIVE_ALIGNED>(hkAddByteOffsetConst(static_cast<const hkReal*>(m_buffer.m_bufferStart), index * m_buffer.m_stride));
-		return v;
-	}
-
-	hclVectorBuffer m_buffer;
-};
-
 class FloatVertexFrameUpdateOutput
 {
 public:
@@ -825,39 +757,6 @@ public:
 	{
 		hkReal* ptr = reinterpret_cast<hkReal*>(p);
 		v.store<3, HK_IO_NATIVE_ALIGNED>(ptr);
-	}
-
-	static __forceinline void store1(hkUint8*& data, hkUint32 stride, const hkVector4& v)
-	{
-		store(data, v);
-		data += stride;
-	}
-
-	static __forceinline void store4(hkUint8*& data, hkUint32 stride, hkUint32 stride2, hkUint32 stride3, hkUint32 stride4, const hkVector4& v0, const hkVector4& v1, const hkVector4& v2, const hkVector4& v3)
-	{
-		hkUint8* next = data + stride4;
-		hkMath::prefetch128(next + stride4);
-		store(data, v0);
-		store(data + stride, v1);
-		store(data + stride2, v2);
-		store(data + stride3, v3);
-		data = next;
-	}
-
-	hclVectorBuffer m_buffer;
-};
-
-class SimdVertexFrameUpdateOutput
-{
-public:
-	__forceinline SimdVertexFrameUpdateOutput(const hclVectorBuffer& buffer)
-		: m_buffer(buffer)
-	{
-	}
-
-	static __forceinline void store(hkUint8* p, const hkVector4& v)
-	{
-		*reinterpret_cast<hkVector4*>(p) = v;
 	}
 
 	static __forceinline void store1(hkUint8*& data, hkUint32 stride, const hkVector4& v)
@@ -1137,57 +1036,6 @@ public:
 	{
 		const hkVector4* vertices = static_cast<const hkVector4*>(m_buffer.m_bufferStart);
 		return *hkAddByteOffsetConst(vertices, index * m_buffer.m_stride);
-	}
-
-	hclVectorBuffer m_buffer;
-};
-
-class FloatVertexFrameUpdateInput
-{
-public:
-	__forceinline FloatVertexFrameUpdateInput(const hclVectorBuffer& buffer)
-		: m_buffer(buffer)
-	{
-	}
-
-	__forceinline const hkVector4 getVertex(int index) const
-	{
-		hkVector4 v;
-		v.load<4, HK_IO_NATIVE_ALIGNED>(hkAddByteOffsetConst(static_cast<const hkReal*>(m_buffer.m_bufferStart), index * m_buffer.m_stride));
-		return v;
-	}
-
-	hclVectorBuffer m_buffer;
-};
-
-class FloatVertexFrameUpdateOutput
-{
-public:
-	__forceinline FloatVertexFrameUpdateOutput(const hclVectorBuffer& buffer)
-		: m_buffer(buffer)
-	{
-	}
-
-	static __forceinline void store(hkUint8* p, const hkVector4& v)
-	{
-		v.store<3, HK_IO_NATIVE_ALIGNED>(reinterpret_cast<hkReal*>(p));
-	}
-
-	static __forceinline void store1(hkUint8*& data, hkUint32 stride, const hkVector4& v)
-	{
-		store(data, v);
-		data += stride;
-	}
-
-	static __forceinline void store4(hkUint8*& data, hkUint32 stride, hkUint32 stride2, hkUint32 stride3, hkUint32 stride4, const hkVector4& v0, const hkVector4& v1, const hkVector4& v2, const hkVector4& v3)
-	{
-		hkUint8* next = data + stride4;
-		hkMath::prefetch128(next + stride4);
-		store(data, v0);
-		store(data + stride, v1);
-		store(data + stride2, v2);
-		store(data + stride3, v3);
-		data = next;
 	}
 
 	hclVectorBuffer m_buffer;
@@ -1540,39 +1388,6 @@ public:
 	hclVectorBuffer m_buffer;
 };
 
-class SimdVertexFrameUpdateOutput
-{
-public:
-	__forceinline SimdVertexFrameUpdateOutput(const hclVectorBuffer& buffer)
-		: m_buffer(buffer)
-	{
-	}
-
-	static __forceinline void store(hkUint8* p, const hkVector4& v)
-	{
-		*reinterpret_cast<hkVector4*>(p) = v;
-	}
-
-	static __forceinline void store1(hkUint8*& data, hkUint32 stride, const hkVector4& v)
-	{
-		store(data, v);
-		data += stride;
-	}
-
-	static __forceinline void store4(hkUint8*& data, hkUint32 stride, hkUint32 stride2, hkUint32 stride3, hkUint32 stride4, const hkVector4& v0, const hkVector4& v1, const hkVector4& v2, const hkVector4& v3)
-	{
-		hkUint8* next = data + stride4;
-		hkMath::prefetch128(next + stride4);
-		store(data, v0);
-		store(data + stride, v1);
-		store(data + stride2, v2);
-		store(data + stride3, v3);
-		data = next;
-	}
-
-	hclVectorBuffer m_buffer;
-};
-
 class hclUpdateAllVertexFramesOperator : public hclOperator
 {
 public:
@@ -1818,23 +1633,6 @@ public:
 };
 
 
-class SimdVertexFrameUpdateInput
-{
-public:
-	__forceinline SimdVertexFrameUpdateInput(const hclVectorBuffer& buffer)
-		: m_buffer(buffer)
-	{
-	}
-
-	__forceinline const hkVector4& getVertex(int index) const
-	{
-		const hkVector4* vertices = static_cast<const hkVector4*>(m_buffer.m_bufferStart);
-		return *hkAddByteOffsetConst(vertices, index * m_buffer.m_stride);
-	}
-
-	hclVectorBuffer m_buffer;
-};
-
 class FloatVertexFrameUpdateInput
 {
 public:
@@ -1864,22 +1662,6 @@ public:
 	static __forceinline void store(hkUint8* p, const hkVector4& v)
 	{
 		v.store<3>(reinterpret_cast<hkReal*>(p));
-	}
-
-	hclVectorBuffer m_buffer;
-};
-
-class SimdVertexFrameUpdateOutput
-{
-public:
-	__forceinline SimdVertexFrameUpdateOutput(const hclVectorBuffer& buffer)
-		: m_buffer(buffer)
-	{
-	}
-
-	static __forceinline void store(hkUint8* p, const hkVector4& v)
-	{
-		*reinterpret_cast<hkVector4*>(p) = v;
 	}
 
 	hclVectorBuffer m_buffer;
@@ -2183,24 +1965,6 @@ public:
 	hclVectorBuffer m_buffer;
 };
 
-class FloatVertexFrameUpdateInput
-{
-public:
-	__forceinline FloatVertexFrameUpdateInput(const hclVectorBuffer& buffer)
-		: m_buffer(buffer)
-	{
-	}
-
-	__forceinline const hkVector4 getVertex(int index) const
-	{
-		hkVector4 v;
-		v.load<4, HK_IO_NATIVE_ALIGNED>(hkAddByteOffsetConst(static_cast<const hkReal*>(m_buffer.m_bufferStart), index * m_buffer.m_stride));
-		return v;
-	}
-
-	hclVectorBuffer m_buffer;
-};
-
 class FloatVertexFrameUpdateOutput
 {
 public:
@@ -2212,22 +1976,6 @@ public:
 	static __forceinline void store(hkUint8* p, const hkVector4& v)
 	{
 		v.store<3>(reinterpret_cast<hkReal*>(p));
-	}
-
-	hclVectorBuffer m_buffer;
-};
-
-class SimdVertexFrameUpdateOutput
-{
-public:
-	__forceinline SimdVertexFrameUpdateOutput(const hclVectorBuffer& buffer)
-		: m_buffer(buffer)
-	{
-	}
-
-	static __forceinline void store(hkUint8* p, const hkVector4& v)
-	{
-		*reinterpret_cast<hkVector4*>(p) = v;
 	}
 
 	hclVectorBuffer m_buffer;
@@ -2531,40 +2279,6 @@ public:
 	{
 		const hkVector4* vertices = static_cast<const hkVector4*>(m_buffer.m_bufferStart);
 		return *hkAddByteOffsetConst(vertices, index * m_buffer.m_stride);
-	}
-
-	hclVectorBuffer m_buffer;
-};
-
-class FloatVertexFrameUpdateInput
-{
-public:
-	__forceinline FloatVertexFrameUpdateInput(const hclVectorBuffer& buffer)
-		: m_buffer(buffer)
-	{
-	}
-
-	__forceinline const hkVector4 getVertex(int index) const
-	{
-		hkVector4 v;
-		v.load<4, HK_IO_NATIVE_ALIGNED>(hkAddByteOffsetConst(static_cast<const hkReal*>(m_buffer.m_bufferStart), index * m_buffer.m_stride));
-		return v;
-	}
-
-	hclVectorBuffer m_buffer;
-};
-
-class FloatVertexFrameUpdateOutput
-{
-public:
-	__forceinline FloatVertexFrameUpdateOutput(const hclVectorBuffer& buffer)
-		: m_buffer(buffer)
-	{
-	}
-
-	static __forceinline void store(hkUint8* p, const hkVector4& v)
-	{
-		v.store<3>(reinterpret_cast<hkReal*>(p));
 	}
 
 	hclVectorBuffer m_buffer;
@@ -2922,22 +2636,6 @@ public:
 	hclVectorBuffer m_buffer;
 };
 
-class SimdVertexFrameUpdateOutput
-{
-public:
-	__forceinline SimdVertexFrameUpdateOutput(const hclVectorBuffer& buffer)
-		: m_buffer(buffer)
-	{
-	}
-
-	static __forceinline void store(hkUint8* p, const hkVector4& v)
-	{
-		*reinterpret_cast<hkVector4*>(p) = v;
-	}
-
-	hclVectorBuffer m_buffer;
-};
-
 class hclUpdateAllVertexFramesOperator : public hclOperator
 {
 public:
@@ -3254,22 +2952,6 @@ public:
 		hkVector4 v;
 		v.load<4, HK_IO_NATIVE_ALIGNED>(hkAddByteOffsetConst(static_cast<const hkReal*>(m_buffer.m_bufferStart), index * m_buffer.m_stride));
 		return v;
-	}
-
-	hclVectorBuffer m_buffer;
-};
-
-class FloatVertexFrameUpdateOutput
-{
-public:
-	__forceinline FloatVertexFrameUpdateOutput(const hclVectorBuffer& buffer)
-		: m_buffer(buffer)
-	{
-	}
-
-	static __forceinline void store(hkUint8* p, const hkVector4& v)
-	{
-		v.store<3>(reinterpret_cast<hkReal*>(p));
 	}
 
 	hclVectorBuffer m_buffer;

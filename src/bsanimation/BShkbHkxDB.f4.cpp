@@ -238,7 +238,7 @@ class BSAnimationDBData {
 public:
     virtual void reserved0() = 0;
     virtual void GetDBDataTypeImpl() = 0;
-    virtual bool Load(char const* apAssetName,
+    virtual bool LoadImpl(char const* apAssetName,
                       BSTSmartPointer<BSResource::Stream, BSTSmartPointerIntrusiveRefCount>& arpStream) = 0;
 };
 
@@ -290,7 +290,7 @@ void BShkbHkxDB::DBTraits::Create(
     if (pCreator) {
         BSAnimationDBData* pData = pCreator->Create();
         if (pData) {
-            if (pData->Load(apAssetName, arpStream)) {
+            if (pData->LoadImpl(apAssetName, arpStream)) {
                 arpResult = pData;
                 aruiFlags = 0;
             } else {
@@ -587,10 +587,7 @@ struct EntryDBBase {
 namespace BShkbHkxDB {
 
 struct DBTraits {
-    class ArgsType {
-    public:
-        uint64_t uiData[2];
-    };
+    class ArgsType;
 };
 
 typedef BSResource::EntryDBTraits<DBTraits, BSResource::EntryDB<DBTraits> > Traits;
@@ -664,13 +661,7 @@ namespace BShkbHkxDB
 {
     struct DBTraits
     {
-        // src: PC_PDB_2019 (BShkbHkxDB::DBTraits::ArgsType, 16 bytes)
-        class ArgsType
-        {
-        public:
-            bool* pLoadedToken;
-            BSFixedString DBDataType;
-        };
+        class ArgsType;
     };
 }
 
@@ -1848,10 +1839,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -2047,10 +2035,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;

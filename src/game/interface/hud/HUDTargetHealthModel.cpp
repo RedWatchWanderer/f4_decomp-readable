@@ -31,6 +31,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "MemoryManager.h"
 
 // @f4 0x140ad99d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_HUDTargetHealthModel_lambda_3917b636_operator_call {
@@ -196,6 +197,15 @@ uint8_t HUDTargetHealthModel_lambda_07c84d5f_operator_call(lambda_07c84d5f* self
 }   // namespace ns_HUDTargetHealthModel_lambda_07c84d5f_operator_call
 
 // @f4 0x140ada740  game/interface/hud/HUDTargetHealthModel.cpp:103
+struct HUDTargetHealthModel
+{
+    char pad0[0x28];
+    uint32_t PlayerAutoAimActor_EventDataStruct_OptionalValue_AlignedBuffer; // +0x28
+    char PlayerAutoAimActor_EventDataStruct_OptionalValue_hasValue; // +0x2C
+    char pad2D[0x3];
+    uint8_t PlayerAutoAimActor_EventDataStruct_EventReceived; // +0x30
+};
+
 struct SpinLockGuard {
     explicit SpinLockGuard(BSSpinLock* spinLock) : target(spinLock) { target->Lock(); }
     ~SpinLockGuard() { if (target) target->Unlock(); }
@@ -218,15 +228,15 @@ uint32_t * HUDTargetHealthModel_lambda_b43d9181_operator_call(int64_t *argument1
   OutputData *out = (OutputData *)argument2;
 
   int64_t value2 = *argument1;
-  uint32_t *value1 = (uint32_t *)(value2 + 0x34);
-  SpinLockGuard guard((BSSpinLock *)(value1));
+  HUDTargetHealthModel* pHUDTargetHealthModel = reinterpret_cast<HUDTargetHealthModel*>(value2);
+  SpinLockGuard guard((BSSpinLock *)(value2 + 0x34));
   out->valid = 0;
-  if (*(char *)(value2 + 0x2c) != '\0') {
-    out->value = *(uint32_t *)(value2 + 0x28);
+  if (pHUDTargetHealthModel->PlayerAutoAimActor_EventDataStruct_OptionalValue_hasValue != '\0') {
+    out->value = pHUDTargetHealthModel->PlayerAutoAimActor_EventDataStruct_OptionalValue_AlignedBuffer;
     out->valid = 1;
   }
-  *(uint8_t *)(argument2 + 2) = *(uint8_t *)(value2 + 0x30);
-  *(uint8_t *)(value2 + 0x30) = 0;
+  *(uint8_t *)(argument2 + 2) = pHUDTargetHealthModel->PlayerAutoAimActor_EventDataStruct_EventReceived;
+  pHUDTargetHealthModel->PlayerAutoAimActor_EventDataStruct_EventReceived = 0;
 
   return argument2;
 }
@@ -334,7 +344,6 @@ bool HUDTargetHealthModel_lambda_e1ca7b0c_operator_call(Object* apArg1)
     Object3* value4;
     Object3* value;
     BSTValueEventSink_PlayerAutoAimActorEvent_BSTEventValueData* result;
-    int value3;
     void* value11;
     Object5* value10;
     Object5* value5;
@@ -350,7 +359,6 @@ bool HUDTargetHealthModel_lambda_e1ca7b0c_operator_call(Object* apArg1)
             value->AlignedBuffer = result->EventReceived;
             if (value->hasValue == 0)
             {
-                value3 = result->EventReceived;
                 value->hasValue = 1;
             }
             value4 = value;
@@ -2347,7 +2355,7 @@ extern "C" void Actor_IsActorValueDamaged(void* a, void* b);
 
 struct Cls {
     void* unk00;
-    uint8_t unk08;
+    uint8_t hasValue;
 };
 
 extern "C" void HUDTargetHealthModel_lambda_fccb8c66_operator_call(Cls* self)
@@ -2355,12 +2363,12 @@ extern "C" void HUDTargetHealthModel_lambda_fccb8c66_operator_call(Cls* self)
     void* r = BSTSingletonImplicit_ActorValue_QInstance(self);
     Cls* p = static_cast<Cls*>(self->unk00);
     void* rdi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(r) + 0xd8);
-    if (p->unk08 == 0) {
+    if (p->hasValue == 0) {
         void* q = BSTCachedCalculation_lambda_bf069a7c_operator_call(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(p) + 0x10));
         void* v = GetAsActor_TESForm(*reinterpret_cast<void**>(q));
         p->unk00 = v;
-        if (p->unk08 == 0) {
-            p->unk08 = 1;
+        if (p->hasValue == 0) {
+            p->hasValue = 1;
         }
     }
     Actor_IsActorValueDamaged(p->unk00, rdi);
@@ -2508,7 +2516,7 @@ struct CachedId {
 // The object compared against the cached id.  src: reasoned name
 struct ComparedObject {
     unsigned char unknown00[0x98];  // 0x00
-    uint32_t field98;               // 0x98
+    uint32_t hCurrentHealthTarget_AlignedBuffer;               // 0x98
 };
 
 // The owning object.  src: reasoned name
@@ -2521,7 +2529,7 @@ struct OwnerObject {
 // The singleton the id comes from.  src: reasoned name
 struct IdSource {
     unsigned char unknown00[0x14];  // 0x00
-    uint32_t field14;               // 0x14
+    uint32_t hSpeaker;               // 0x14
 };
 
 
@@ -2536,10 +2544,10 @@ bool CheckCachedNode(OwnerObject* self)
     ComparedObject* compared = self->__this;
     CachedId* cached = self->currentSpeaker;
     if (!cached->hasValue) {
-        self->currentSpeaker->AlignedBuffer = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->field14;
+        self->currentSpeaker->AlignedBuffer = BSTSingletonSDMBase_pinstanceS_MenuTopicManager->hSpeaker;
         cached->hasValue = 1;
     }
-    if (cached->AlignedBuffer != compared->field98)
+    if (cached->AlignedBuffer != compared->hCurrentHealthTarget_AlignedBuffer)
         return false;
     if (*BSTCachedCalculation_lambda_711500ec_operator_call(self->currentScene) == 0)
         goto fail;
@@ -3186,7 +3194,7 @@ struct Object4
 
 struct Object5
 {
-    void* m0;
+    void* m_pObject;
     unsigned char hasValue;
     uint8_t pad9[0x7];
     void* Functor;
@@ -3207,7 +3215,7 @@ struct Object7
 
 struct Object8
 {
-    void* m0;
+    void* m_pObject;
     unsigned char hasValue;
     uint8_t pad9[0x7];
     void* Functor;
@@ -3252,8 +3260,7 @@ unsigned char HUDTargetHealthModel_lambda_592c41d3_operator_call(Object* apArg1)
             Object5* value5 = apArg1->isHostileToPlayer->Functor;
             void* value6 = pPlayer;
             Object6* result = BSTCachedCalculation_lambda_bf069a7c_operator_call(apArg1->isHostileToPlayer->Functor->Functor, value3);
-            void* result2 = GetAsActor_TESForm(result->m0);
-            (&value5->m0)[0] = result2;
+            (&value5->m_pObject)[0] = GetAsActor_TESForm(result->m0);
             if (value5->hasValue == 0)
             {
                 value5->hasValue = 1;
@@ -3262,7 +3269,7 @@ unsigned char HUDTargetHealthModel_lambda_592c41d3_operator_call(Object* apArg1)
             value10 = value5;
             value11 = value6;
         }
-        (&value9->AlignedBuffer)[0] = Actor_GetHostileToActor(value10->m0, value11);
+        (&value9->AlignedBuffer)[0] = Actor_GetHostileToActor(value10->m_pObject, value11);
         value23 = (Object9*)value9;
     }
     else
@@ -3280,8 +3287,7 @@ unsigned char HUDTargetHealthModel_lambda_592c41d3_operator_call(Object* apArg1)
             Object8* value14 = apArg1->inCombat->Functor;
             void* value15 = pPlayer;
             Object6* result4 = BSTCachedCalculation_lambda_bf069a7c_operator_call(apArg1->inCombat->Functor->Functor, value3);
-            void* result5 = GetAsActor_TESForm(result4->m0);
-            (&value14->m0)[0] = result5;
+            (&value14->m_pObject)[0] = GetAsActor_TESForm(result4->m0);
             if (value14->hasValue == 0)
             {
                 value14->hasValue = 1;
@@ -3290,7 +3296,7 @@ unsigned char HUDTargetHealthModel_lambda_592c41d3_operator_call(Object* apArg1)
             value19 = value14;
             value20 = value15;
         }
-        (&value18->AlignedBuffer)[0] = Actor_IsInCombatWithActor(value19->m0, value20);
+        (&value18->AlignedBuffer)[0] = Actor_IsInCombatWithActor(value19->m_pObject, value20);
         value23 = (Object9*)value18;
     }
     if (value23->hasValue == 0)
@@ -3596,7 +3602,7 @@ bool HUDTargetHealthModel_lambda_ff05af96_operator_call(Object* apArg1)
 namespace ns_HUDTargetHealthModel_lambda_d21961f4_operator_call {
 struct Value
 {
-    volatile float m0; // +0x0
+    volatile float OptionalValue_AlignedBuffer; // +0x0
     volatile unsigned char m4; // +0x4
 };
 
@@ -3627,20 +3633,20 @@ float HUDTargetHealthModel_lambda_d21961f4_operator_call(uint64_t *self)
   }
   if (*pc1 != '\0') {
     pf4 = (Value *)self[1];
-    if (((Flags *)pf4)->m4 != '\0') return pf4->m0;
+    if (((Flags *)pf4)->m4 != '\0') return pf4->OptionalValue_AlignedBuffer;
     pf2 = (Value *)BSTCachedCalculation_lambda_d2ce6ae4_operator_call((uint32_t *)(*(uint64_t *)((char *)pf4 + 8)));
-    f5 = pf2->m0;
+    f5 = pf2->OptionalValue_AlignedBuffer;
   } else {
     pf4 = (Value *)self[2];
-    if (((Flags *)pf4)->m4 != '\0') return pf4->m0;
+    if (((Flags *)pf4)->m4 != '\0') return pf4->OptionalValue_AlignedBuffer;
     f5 = HUDTargetHealthModel_lambda_41816e3c_operator_call((uint64_t *)((char *)pf4 + 8));
   }
-  (&pf4->m0)[0] = f5;
+  (&pf4->OptionalValue_AlignedBuffer)[0] = f5;
   std::atomic_signal_fence(std::memory_order_seq_cst);
   if (((Flags *)pf4)->m4 == '\0') {
     pf4->m4 = 1;
   }
-  return pf4->m0;
+  return pf4->OptionalValue_AlignedBuffer;
 }
 }   // namespace ns_HUDTargetHealthModel_lambda_d21961f4_operator_call
 
@@ -3676,8 +3682,8 @@ struct Member8_Type2_8
 
 struct Type2_8
 {
-	float f0;
-	unsigned char u4;
+	float AlignedBuffer;
+	unsigned char hasValue;
 	char pad05[0x3];
 	Member8_Type2_8 k8;
 };
@@ -3687,29 +3693,29 @@ float HUDTargetHealthModel_lambda_41816e3c_operator_call(void*);
 
 float HUDTargetHealthModel_lambda_3d413924_operator_call(Object* apThis)
 {
-	Type1_0* v0 = apThis->useForcedHealth;
-	if (!v0->hasValue)
+	Type1_0* useForcedHealth2 = apThis->useForcedHealth;
+	if (!useForcedHealth2->hasValue)
 	{
-	unsigned char r0 = HUDTargetHealthModel_lambda_ff05af96_operator_call(&v0->k8);
-	v0->AlignedBuffer = r0;
-	if (!v0->hasValue)
+	unsigned char r0 = HUDTargetHealthModel_lambda_ff05af96_operator_call(&useForcedHealth2->k8);
+	useForcedHealth2->AlignedBuffer = r0;
+	if (!useForcedHealth2->hasValue)
 	{
-	v0->hasValue = 1;
+	useForcedHealth2->hasValue = 1;
 	}
 	}
-	if (v0->AlignedBuffer)
+	if (useForcedHealth2->AlignedBuffer)
 	{
-	Type2_8* v1 = apThis->calculatedEnemyHealth;
-	if (!v1->u4)
+	Type2_8* calculatedEnemyHealth2 = apThis->calculatedEnemyHealth;
+	if (!calculatedEnemyHealth2->hasValue)
 	{
-	float r1 = HUDTargetHealthModel_lambda_41816e3c_operator_call(&v1->k8);
-	v1->f0 = r1;
-	if (!v1->u4)
+	float r1 = HUDTargetHealthModel_lambda_41816e3c_operator_call(&calculatedEnemyHealth2->k8);
+	calculatedEnemyHealth2->AlignedBuffer = r1;
+	if (!calculatedEnemyHealth2->hasValue)
 	{
-	v1->u4 = 1;
+	calculatedEnemyHealth2->hasValue = 1;
 	}
 	}
-	return v1->f0;
+	return calculatedEnemyHealth2->AlignedBuffer;
 	}
 	return 0.0f;
 }
@@ -4329,18 +4335,18 @@ void BSTCachedCalculation_lambda_bf069a7c_dtor(OptionalHandleRef* optional)
 
 // @f4 0x140adda60
 namespace ns_BSTCachedCalculation_lambda_db3130bb_dtor {
-class NiAVObject {
+class BSTCachedCalculation {
 public:
     uint8_t pad0[0x8];
     uint8_t unk08;
 };
 
-void BSFixedString_dtor(NiAVObject* object);
+void BSFixedString_dtor(BSFixedString* self);
 
-void BSTCachedCalculation_lambda_db3130bb_dtor(NiAVObject* apArg1)
+void BSTCachedCalculation_lambda_db3130bb_dtor(BSTCachedCalculation* apArg1)
 {
     if (apArg1->unk08 != 0) {
-        BSFixedString_dtor(apArg1);
+        BSFixedString_dtor(reinterpret_cast<BSFixedString*>(apArg1));
         apArg1->unk08 = 0;
     }
 }
@@ -5557,21 +5563,20 @@ uint64_t BSTCachedCalculation_lambda_711500ec_operator_call(uint64_t self)
 {
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x8);
     if (value61 == 0) {
-        const uint64_t value201 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        const uint8_t value241 = *reinterpret_cast<const uint8_t*>(value201 + 0x8);
+        const uint64_t functor = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        const uint8_t value241 = *reinterpret_cast<const uint8_t*>(functor + 0x8);
         if (value241 == 0) {
-            const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value201 + 0x10);
+            const uint64_t value301 = *reinterpret_cast<const uint64_t*>(functor + 0x10);
             const uint64_t callResult341 = BSTCachedCalculation_lambda_bf069a7c_operator_call(value301);
-            const uint64_t value391 = *reinterpret_cast<const uint64_t*>(callResult341);
-            const uint64_t callResult421 = GetAsActor_TESForm(value391);
-            const uint8_t value471 = *reinterpret_cast<const uint8_t*>(value201 + 0x8);
-            *reinterpret_cast<uint64_t*>(value201) = callResult421;
+            const uint64_t callResult421 = GetAsActor_TESForm(*reinterpret_cast<const uint64_t*>(callResult341));
+            const uint8_t value471 = *reinterpret_cast<const uint8_t*>(functor + 0x8);
+            *reinterpret_cast<uint64_t*>(functor) = callResult421;
             if (value471 == 0) {
-                *reinterpret_cast<uint8_t*>(value201 + 0x8) = 1;
+                *reinterpret_cast<uint8_t*>(functor + 0x8) = 1;
             }
         }
-        const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value201);
-        const uint64_t callResult661 = reinterpret_cast<uint64_t>(reinterpret_cast<Actor*>(value601)->GetCurrentScene());
+        const uint64_t alignedBuffer = *reinterpret_cast<const uint64_t*>(functor);
+        const uint64_t callResult661 = reinterpret_cast<uint64_t>(reinterpret_cast<Actor*>(alignedBuffer)->GetCurrentScene());
         const uint8_t value721 = *reinterpret_cast<const uint8_t*>(self + 0x8);
         *reinterpret_cast<uint64_t*>(self) = callResult661;
         if (value721 == 0) {
@@ -5594,10 +5599,10 @@ struct Object7;
 
 struct Object
 {
-    Object5* m0;
-    unsigned char m8;
+    Object5* AlignedBuffer;
+    unsigned char hasValue;
     uint8_t pad9[0x7];
-    Object2* m10;
+    Object2* Functor;
 };
 
 struct Object2
@@ -5651,23 +5656,20 @@ Object* BSTCachedCalculation_lambda_773cb59d_operator_call(Object* apArg1)
     Object2* value4;
     Object2* value;
     Object3* result;
-    void* result2;
     Object5* value8;
     void* value7;
     NiRefObject* sub;
     long result3;
-    void* result4;
     int value15;
     Object7* sub2;
     long result5;
-    void* result6;
-    if (apArg1->m8 == 0)
+    if (apArg1->hasValue == 0)
     {
-        value4 = apArg1->m10;
-        if (apArg1->m10->m4 == 0)
+        value4 = apArg1->Functor;
+        if (apArg1->Functor->m4 == 0)
         {
-            value = apArg1->m10;
-            result = BSTCachedCalculation_lambda_b43d9181_operator_call(apArg1->m10->m8);
+            value = apArg1->Functor;
+            result = BSTCachedCalculation_lambda_b43d9181_operator_call(apArg1->Functor->m8);
             if (value->m4 != 0)
             {
                 value->m0 = result->OptionalValue_AlignedBuffer;
@@ -5681,39 +5683,39 @@ Object* BSTCachedCalculation_lambda_773cb59d_operator_call(Object* apArg1)
         }
         tmp2 = value4->m0;
         tmp = 0;
-        result2 = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &tmp);
-        if (apArg1->m8 != 0)
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &tmp);
+        if (apArg1->hasValue != 0)
         {
-            if (apArg1->m0 != (void*)tmp)
+            if (apArg1->AlignedBuffer != (void*)tmp)
             {
-                value8 = apArg1->m0;
+                value8 = apArg1->AlignedBuffer;
                 if (tmp != 0)
                 {
-                    value7 = apArg1->m0;
+                    value7 = apArg1->AlignedBuffer;
                     _InterlockedIncrement((long*)&tmp->m28);
                     value8 = (Object5*)value7;
                 }
-                apArg1->m0 = (Object5*)tmp;
+                apArg1->AlignedBuffer = (Object5*)tmp;
                 if (value8 != 0)
                 {
                     sub = (NiRefObject*)&value8->m20;
                     result3 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
                     if (((result3) & 0x3ff) == 0)
                     {
-                        result4 = sub->DeleteThis();
+                        sub->DeleteThis();
                     }
                 }
             }
         }
         else
         {
-            apArg1->m0 = (Object5*)tmp;
+            apArg1->AlignedBuffer = (Object5*)tmp;
             if (tmp != 0)
             {
                 _InterlockedIncrement((long*)&tmp->m28);
             }
-            apArg1->m0 = (Object5*)tmp;
-            apArg1->m8 = 1;
+            apArg1->AlignedBuffer = (Object5*)tmp;
+            apArg1->hasValue = 1;
         }
         value15 = -1;
         if (tmp != 0)
@@ -5722,7 +5724,7 @@ Object* BSTCachedCalculation_lambda_773cb59d_operator_call(Object* apArg1)
             result5 = _InterlockedDecrement((long*)&sub2->m_uiRefCount);
             if (((result5) & 0x3ff) == 0)
             {
-                result6 = sub2->DeleteThis();
+                sub2->DeleteThis();
             }
             value15 = result5;
         }
@@ -5935,10 +5937,10 @@ struct Object7;
 
 struct Object
 {
-    Object5* m0;
-    unsigned char m8;
+    Object5* AlignedBuffer;
+    unsigned char hasValue;
     uint8_t pad9[0x7];
-    Object2* m10;
+    Object2* Functor;
 };
 
 struct Object2
@@ -5991,23 +5993,20 @@ Object* BSTCachedCalculation_lambda_b6076428_operator_call(Object* apArg1)
     void* value4;
     Object2* value;
     Object3* result;
-    void* result2;
     Object5* value7;
     void* value6;
     NiRefObject* sub;
     long result3;
-    void* result4;
     int value14;
     Object7* sub2;
     long result5;
-    void* result6;
-    if (apArg1->m8 == 0)
+    if (apArg1->hasValue == 0)
     {
-        value4 = apArg1->m10;
-        if (apArg1->m10->m4 == 0)
+        value4 = apArg1->Functor;
+        if (apArg1->Functor->m4 == 0)
         {
-            value = apArg1->m10;
-            result = BSTCachedCalculation_lambda_ab606b13_operator_call(apArg1->m10->m8);
+            value = apArg1->Functor;
+            result = BSTCachedCalculation_lambda_ab606b13_operator_call(apArg1->Functor->m8);
             if (value->m4 != 0)
             {
                 value->m0 = result->OptionalValue_AlignedBuffer;
@@ -6020,39 +6019,39 @@ Object* BSTCachedCalculation_lambda_b6076428_operator_call(Object* apArg1)
             value4 = value;
         }
         tmp = 0;
-        result2 = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(value4, &tmp);
-        if (apArg1->m8 != 0)
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(value4, &tmp);
+        if (apArg1->hasValue != 0)
         {
-            if (apArg1->m0 != (void*)tmp)
+            if (apArg1->AlignedBuffer != (void*)tmp)
             {
-                value7 = apArg1->m0;
+                value7 = apArg1->AlignedBuffer;
                 if (tmp != 0)
                 {
-                    value6 = apArg1->m0;
+                    value6 = apArg1->AlignedBuffer;
                     _InterlockedIncrement((long*)&tmp->m28);
                     value7 = (Object5*)value6;
                 }
-                apArg1->m0 = (Object5*)tmp;
+                apArg1->AlignedBuffer = (Object5*)tmp;
                 if (value7 != 0)
                 {
                     sub = (NiRefObject*)&value7->m20;
                     result3 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
                     if (((result3) & 0x3ff) == 0)
                     {
-                        result4 = sub->DeleteThis();
+                        sub->DeleteThis();
                     }
                 }
             }
         }
         else
         {
-            apArg1->m0 = (Object5*)tmp;
+            apArg1->AlignedBuffer = (Object5*)tmp;
             if (tmp != 0)
             {
                 _InterlockedIncrement((long*)&tmp->m28);
             }
-            apArg1->m0 = (Object5*)tmp;
-            apArg1->m8 = 1;
+            apArg1->AlignedBuffer = (Object5*)tmp;
+            apArg1->hasValue = 1;
         }
         value14 = -1;
         if (tmp != 0)
@@ -6061,7 +6060,7 @@ Object* BSTCachedCalculation_lambda_b6076428_operator_call(Object* apArg1)
             result5 = _InterlockedDecrement((long*)&sub2->m_uiRefCount);
             if (((result5) & 0x3ff) == 0)
             {
-                result6 = sub2->DeleteThis();
+                sub2->DeleteThis();
             }
             value14 = result5;
         }
@@ -6118,10 +6117,10 @@ struct Object7;
 
 struct Object
 {
-    Object5* m0;
-    unsigned char m8;
+    Object5* AlignedBuffer;
+    unsigned char hasValue;
     uint8_t pad9[0x7];
-    Object2* m10;
+    Object2* Functor;
 };
 
 struct Object2
@@ -6174,23 +6173,20 @@ Object* BSTCachedCalculation_lambda_ba986178_operator_call(Object* apArg1)
     void* value4;
     Object2* value;
     Object3* result;
-    void* result2;
     Object5* value7;
     void* value6;
     NiRefObject* sub;
     long result3;
-    void* result4;
     int value14;
     Object7* sub2;
     long result5;
-    void* result6;
-    if (apArg1->m8 == 0)
+    if (apArg1->hasValue == 0)
     {
-        value4 = apArg1->m10;
-        if (apArg1->m10->m4 == 0)
+        value4 = apArg1->Functor;
+        if (apArg1->Functor->m4 == 0)
         {
-            value = apArg1->m10;
-            result = BSTCachedCalculation_lambda_c5b5acc7_operator_call(apArg1->m10->m8);
+            value = apArg1->Functor;
+            result = BSTCachedCalculation_lambda_c5b5acc7_operator_call(apArg1->Functor->m8);
             if (value->m4 != 0)
             {
                 value->m0 = result->OptionalValue_AlignedBuffer;
@@ -6203,39 +6199,39 @@ Object* BSTCachedCalculation_lambda_ba986178_operator_call(Object* apArg1)
             value4 = value;
         }
         tmp = 0;
-        result2 = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(value4, &tmp);
-        if (apArg1->m8 != 0)
+        BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(value4, &tmp);
+        if (apArg1->hasValue != 0)
         {
-            if (apArg1->m0 != (void*)tmp)
+            if (apArg1->AlignedBuffer != (void*)tmp)
             {
-                value7 = apArg1->m0;
+                value7 = apArg1->AlignedBuffer;
                 if (tmp != 0)
                 {
-                    value6 = apArg1->m0;
+                    value6 = apArg1->AlignedBuffer;
                     _InterlockedIncrement((long*)&tmp->m28);
                     value7 = (Object5*)value6;
                 }
-                apArg1->m0 = (Object5*)tmp;
+                apArg1->AlignedBuffer = (Object5*)tmp;
                 if (value7 != 0)
                 {
                     sub = (NiRefObject*)&value7->m20;
                     result3 = _InterlockedDecrement((long*)&sub->m_uiRefCount);
                     if (((result3) & 0x3ff) == 0)
                     {
-                        result4 = sub->DeleteThis();
+                        sub->DeleteThis();
                     }
                 }
             }
         }
         else
         {
-            apArg1->m0 = (Object5*)tmp;
+            apArg1->AlignedBuffer = (Object5*)tmp;
             if (tmp != 0)
             {
                 _InterlockedIncrement((long*)&tmp->m28);
             }
-            apArg1->m0 = (Object5*)tmp;
-            apArg1->m8 = 1;
+            apArg1->AlignedBuffer = (Object5*)tmp;
+            apArg1->hasValue = 1;
         }
         value14 = -1;
         if (tmp != 0)
@@ -6244,7 +6240,7 @@ Object* BSTCachedCalculation_lambda_ba986178_operator_call(Object* apArg1)
             result5 = _InterlockedDecrement((long*)&sub2->m_uiRefCount);
             if (((result5) & 0x3ff) == 0)
             {
-                result6 = sub2->DeleteThis();
+                sub2->DeleteThis();
             }
             value14 = result5;
         }
@@ -6310,10 +6306,10 @@ struct Object6;
 
 struct Object
 {
-    Object4* m0;
-    unsigned char m8;
+    Object4* AlignedBuffer;
+    unsigned char hasValue;
     uint8_t pad9[0x7];
-    Object2* m10;
+    Object2* Functor;
 };
 
 struct Object2
@@ -6360,54 +6356,52 @@ Object* BSTCachedCalculation_lambda_bf069a7c_operator_call(Object* apArg1)
     Object4* value4;
     void* value3;
     NiRefObject* sub;
-    long result2;
-    void* result3;
+    long oldRefCount;
     Object6* sub2;
-    void* result5;
-    if (apArg1->m8 == 0)
+    if (apArg1->hasValue == 0)
     {
-        value = &apArg1->m10->m98;
+        value = &apArg1->Functor->m98;
         tmp = 0;
         result = BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(value, &tmp);
-        if (apArg1->m8 != 0)
+        if (apArg1->hasValue != 0)
         {
-            if (apArg1->m0 != (void*)tmp)
+            if (apArg1->AlignedBuffer != (void*)tmp)
             {
-                value4 = apArg1->m0;
+                value4 = apArg1->AlignedBuffer;
                 if (tmp != 0)
                 {
-                    value3 = apArg1->m0;
+                    value3 = apArg1->AlignedBuffer;
                     _InterlockedIncrement((long*)&tmp->m28);
                     value4 = (Object4*)value3;
                 }
-                apArg1->m0 = (Object4*)tmp;
+                apArg1->AlignedBuffer = (Object4*)tmp;
                 if (value4 != 0)
                 {
                     sub = (NiRefObject*)&value4->m20;
-                    result2 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-                    if (((result2 - 1) & 0x3ff) == 0)
+                    oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+                    if (((oldRefCount - 1) & 0x3ff) == 0)
                     {
-                        result3 = sub->DeleteThis();
+                        sub->DeleteThis();
                     }
                 }
             }
         }
         else
         {
-            apArg1->m0 = (Object4*)tmp;
+            apArg1->AlignedBuffer = (Object4*)tmp;
             if (tmp != 0)
             {
                 _InterlockedIncrement((long*)&tmp->m28);
             }
-            apArg1->m0 = (Object4*)tmp;
-            apArg1->m8 = 1;
+            apArg1->AlignedBuffer = (Object4*)tmp;
+            apArg1->hasValue = 1;
         }
         if (tmp != 0)
         {
             sub2 = (Object6*)&tmp->m20;
             if (((_InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1) - 1) & 0x3ff) == 0)
             {
-                result5 = sub2->DeleteThis();
+                sub2->DeleteThis();
             }
         }
     }
@@ -6536,22 +6530,20 @@ uint64_t BSTCachedCalculation_lambda_dbafc51c_operator_call(uint64_t self)
 {
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x1);
     if (value61 == 0) {
-        const uint64_t value201 = pPlayer;
-        const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint8_t value361 = *reinterpret_cast<const uint8_t*>(value321 + 0x8);
+        const uint64_t player = pPlayer;
+        const uint64_t functor = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint8_t value361 = *reinterpret_cast<const uint8_t*>(functor + 0x8);
         if (value361 == 0) {
-            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value321 + 0x10);
+            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(functor + 0x10);
             const uint64_t callResult461 = BSTCachedCalculation_lambda_bf069a7c_operator_call(value421);
-            const uint64_t value511 = *reinterpret_cast<const uint64_t*>(callResult461);
-            const uint64_t callResult541 = GetAsActor_TESForm(value511);
-            const uint8_t value591 = *reinterpret_cast<const uint8_t*>(value321 + 0x8);
-            *reinterpret_cast<uint64_t*>(value321) = callResult541;
+            const uint64_t callResult541 = GetAsActor_TESForm(*reinterpret_cast<const uint64_t*>(callResult461));
+            const uint8_t value591 = *reinterpret_cast<const uint8_t*>(functor + 0x8);
+            *reinterpret_cast<uint64_t*>(functor) = callResult541;
             if (value591 == 0) {
-                *reinterpret_cast<uint8_t*>(value321 + 0x8) = 1;
+                *reinterpret_cast<uint8_t*>(functor + 0x8) = 1;
             }
         }
-        const uint64_t value721 = *reinterpret_cast<const uint64_t*>(value321);
-        const uint64_t callResult781 = Actor_IsInCombatWithActor(value721, value201);
+        const uint64_t callResult781 = Actor_IsInCombatWithActor(*reinterpret_cast<const uint64_t*>(functor), player);
         const uint8_t value831 = *reinterpret_cast<const uint8_t*>(self + 0x1);
         *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(callResult781);
         if (value831 == 0) {
@@ -6574,22 +6566,20 @@ uint64_t BSTCachedCalculation_lambda_dd470f01_operator_call(uint64_t self)
 {
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x1);
     if (value61 == 0) {
-        const uint64_t value201 = pPlayer;
-        const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint8_t value361 = *reinterpret_cast<const uint8_t*>(value321 + 0x8);
+        const uint64_t player = pPlayer;
+        const uint64_t functor = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint8_t value361 = *reinterpret_cast<const uint8_t*>(functor + 0x8);
         if (value361 == 0) {
-            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value321 + 0x10);
+            const uint64_t value421 = *reinterpret_cast<const uint64_t*>(functor + 0x10);
             const uint64_t callResult461 = BSTCachedCalculation_lambda_bf069a7c_operator_call(value421);
-            const uint64_t value511 = *reinterpret_cast<const uint64_t*>(callResult461);
-            const uint64_t callResult541 = GetAsActor_TESForm(value511);
-            const uint8_t value591 = *reinterpret_cast<const uint8_t*>(value321 + 0x8);
-            *reinterpret_cast<uint64_t*>(value321) = callResult541;
+            const uint64_t callResult541 = GetAsActor_TESForm(*reinterpret_cast<const uint64_t*>(callResult461));
+            const uint8_t value591 = *reinterpret_cast<const uint8_t*>(functor + 0x8);
+            *reinterpret_cast<uint64_t*>(functor) = callResult541;
             if (value591 == 0) {
-                *reinterpret_cast<uint8_t*>(value321 + 0x8) = 1;
+                *reinterpret_cast<uint8_t*>(functor + 0x8) = 1;
             }
         }
-        const uint64_t value721 = *reinterpret_cast<const uint64_t*>(value321);
-        const uint64_t callResult781 = Actor_GetHostileToActor(value721, value201);
+        const uint64_t callResult781 = Actor_GetHostileToActor(*reinterpret_cast<const uint64_t*>(functor), player);
         const uint8_t value831 = *reinterpret_cast<const uint8_t*>(self + 0x1);
         *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(callResult781);
         if (value831 == 0) {
@@ -6697,20 +6687,20 @@ uint64_t BSTCachedCalculation_lambda_ebed50ea_operator_call(uint64_t self)
 {
     const uint8_t value61 = *reinterpret_cast<const uint8_t*>(self + 0x1);
     if (value61 == 0) {
-        const uint64_t value201 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        const uint8_t value241 = *reinterpret_cast<const uint8_t*>(value201 + 0x4);
+        const uint64_t nextPossibleType = *reinterpret_cast<const uint64_t*>(self + 0x8);
+        const uint8_t value241 = *reinterpret_cast<const uint8_t*>(nextPossibleType + 0x4);
         if (value241 == 0) {
-            const uint64_t value301 = *reinterpret_cast<const uint64_t*>(value201 + 0x8);
+            const uint64_t value301 = *reinterpret_cast<const uint64_t*>(nextPossibleType + 0x8);
             const uint64_t callResult341 = HUDTargetHealthModel_lambda_80ecd673_operator_call(value301);
-            const uint8_t value391 = *reinterpret_cast<const uint8_t*>(value201 + 0x4);
-            *reinterpret_cast<uint32_t*>(value201) = static_cast<uint32_t>(callResult341);
+            const uint8_t value391 = *reinterpret_cast<const uint8_t*>(nextPossibleType + 0x4);
+            *reinterpret_cast<uint32_t*>(nextPossibleType) = static_cast<uint32_t>(callResult341);
             if (value391 == 0) {
-                *reinterpret_cast<uint8_t*>(value201 + 0x4) = 1;
+                *reinterpret_cast<uint8_t*>(nextPossibleType + 0x4) = 1;
             }
         }
         const uint64_t value511 = *reinterpret_cast<const uint64_t*>(self + 0x10);
         const uint32_t value551 = *reinterpret_cast<const uint32_t*>(value511 + 0xa0);
-        const uint32_t value611 = *reinterpret_cast<const uint32_t*>(value201);
+        const uint32_t value611 = *reinterpret_cast<const uint32_t*>(nextPossibleType);
         const uint8_t value711 = *reinterpret_cast<const uint8_t*>(self + 0x1);
         *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(static_cast<int32_t>(value611) <= static_cast<int32_t>(value551));
         if (value711 == 0) {
@@ -6847,13 +6837,6 @@ CachedByte* CachedByte::BSTCachedCalculation_lambda_ff05af96_operator_call()
 
 // @f4 0x140adf380
 namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerActivatePickRefEvent {
-extern "C" {
-void MemoryManager_UpdateInitState(void* a, uint32_t* b);
-void MemoryManager_Deallocate(void* a, void* sink, uint32_t c);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-}
-
 struct BSTValueEventSink_PlayerActivatePickRefEvent_BSTEventValueData {
     uint32_t pad;
     uint8_t OptionalValue_hasValue;
@@ -6864,9 +6847,7 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerActivatePic
 {
     if (self->OptionalValue_hasValue) self->OptionalValue_hasValue = 0;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -6874,13 +6855,6 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerActivatePic
 
 // @f4 0x140adf3d0
 namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerAutoAimActorEvent {
-extern "C" {
-void MemoryManager_UpdateInitState(void* a, uint32_t* b);
-void MemoryManager_Deallocate(void* a, void* sink, uint32_t c);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-}
-
 struct BSTValueEventSink_PlayerAutoAimActorEvent_BSTEventValueData {
     uint32_t pad;
     uint8_t OptionalValue_hasValue;
@@ -6891,9 +6865,7 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerAutoAimActo
 {
     if (self->OptionalValue_hasValue) self->OptionalValue_hasValue = 0;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -6901,13 +6873,6 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_PlayerAutoAimActo
 
 // @f4 0x140adf420
 namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_VATSCommandTargetEvent {
-extern "C" {
-void MemoryManager_UpdateInitState(void* a, uint32_t* b);
-void MemoryManager_Deallocate(void* a, void* sink, uint32_t c);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-}
-
 struct BSTValueEventSink_VATSCommandTargetEvent_BSTEventValueData {
     uint32_t pad;
     uint8_t OptionalValue_hasValue;
@@ -6918,9 +6883,7 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_VATSCommandTarget
 {
     if (self->OptionalValue_hasValue) self->OptionalValue_hasValue = 0;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -6928,13 +6891,6 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_VATSCommandTarget
 
 // @f4 0x140adf470
 namespace ns_BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_VATSForcedEnemyHealthPercentEvent {
-extern "C" {
-void MemoryManager_UpdateInitState(void* a, uint32_t* b);
-void MemoryManager_Deallocate(void* a, void* sink, uint32_t c);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-}
-
 struct BSTValueEventSink_BSTEventValueData {
     uint32_t pad;
     uint8_t OptionalValue_hasValue;
@@ -6945,9 +6901,7 @@ void* BSTValueEventSink_BSTEventValueData_scalar_deleting_dtor_VATSForcedEnemyHe
 {
     if (self->OptionalValue_hasValue) self->OptionalValue_hasValue = 0;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }

@@ -46,7 +46,7 @@ struct Vec4 {
 
 struct Src {
     Vec4 m_translation;
-    uint64_t unk10;
+    uint64_t m_rotation;
     uint64_t unk18;
     uint64_t unk20;
     uint64_t unk28;
@@ -66,7 +66,7 @@ void hkRotationf_set(Dst* dst, uint64_t* src);
 
 void hkQsTransformf_copyToTransformNoScale(Src* src, Dst* dst)
 {
-    hkRotationf_set(dst, &src->unk10);
+    hkRotationf_set(dst, &src->m_rotation);
     __m128 v = *(__m128*)&src->m_translation;
     *(__m128*)&dst->m_translation = v;
 }
@@ -86,10 +86,11 @@ extern const __m128 g_vectorfConstants_3_m128_f32_0;
 void hkQsTransformf_setFromTransform_hkQTransformf(void* dst, const float* src) {
     __m128 first = _mm_load_ps(src);
     __m128* pDst = (__m128*)dst;
-    pDst[1] = first;
+    hkQsTransformf* pHkQsTransformf = reinterpret_cast<hkQsTransformf*>(pDst);
+    reinterpret_cast<__m128&>(pHkQsTransformf->m_rotation) = first;
     __m128 second = _mm_load_ps(src + 4);
-    pDst[0] = second;
-    pDst[2] = g_vectorfConstants_3_m128_f32_0;
+    reinterpret_cast<__m128&>(pHkQsTransformf->m_translation) = second;
+    reinterpret_cast<__m128&>(pHkQsTransformf->m_scale) = g_vectorfConstants_3_m128_f32_0;
 }
 
 // @f4 0x141871260  Havok/common/base/math/qstransform/hkQsTransformf.cpp:140

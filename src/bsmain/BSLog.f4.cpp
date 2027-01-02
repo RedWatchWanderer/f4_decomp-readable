@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <time.h>
 #include <windows.h>
 #include "BSTArray.h"
@@ -24,18 +25,6 @@ struct InitializedSpinLock : BSSpinLock
         lockCount = 0;
     }
 };
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState (protected static in the game)
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 // a list entry (named as in the shared symbol map)
 class Entry
@@ -91,7 +80,7 @@ BSLog::BSLog(const char* asLogName, const char* asLogSubdir, bool abAddTimestamp
 {
     if (auiBufferSize)
     {
-        pBuffer = static_cast<char*>(GetMemoryManager().Allocate(auiBufferSize, 0, false));
+        pBuffer = static_cast<char*>(operator new[](auiBufferSize));
         pWritePos = pBuffer;
     }
     MakeLogPath(asLogSubdir, sLogPath);
@@ -189,21 +178,10 @@ void BSLog::CycleLog() {
 }   // namespace ns_BSLog_CycleLog
 
 // @f4 0x141cf3d20  bsmain/BSLog.cpp:407
-class MemoryManager;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
-extern ScrapHeap *MemoryManager_GetThreadScrapHeap(MemoryManager *self);
 extern void *ScrapHeap_Allocate(ScrapHeap *self, size_t aSize, size_t aAlignment);
 extern int BSsprintf_char_uint64(char *apDest, size_t auiSize, const char *apFormat, ...);
 extern bool BSLog_WriteData(BSLog *self, char *apBuffer, unsigned auiBytes, bool abFlush);
 extern void ScrapHeap_Deallocate(ScrapHeap *self, void *apMem);
-
-static inline ScrapHeap *GetThreadScrapHeap() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_GetThreadScrapHeap(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer));
-}
 
 class BSLogLock {
     BSSpinLock *lock;
@@ -229,15 +207,15 @@ bool BSLog::WriteEntry(const char *asEntry, bool abFlush) {
             strftime(stimestamp, sizeof(stimestamp), "[%m/%d/%Y - %I:%M:%S%p]", &local);
             uioutputSize += static_cast<unsigned>(strlen(stimestamp)) + 1;
             unsigned uibufferSize = uioutputSize + 1;
-            soutput = static_cast<char *>(ScrapHeap_Allocate(GetThreadScrapHeap(), uibufferSize, 8));
+            soutput = static_cast<char *>(ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), uibufferSize, 8));
             BSsprintf_char_uint64(soutput, uibufferSize, "%s %s%s", stimestamp, asEntry, addNewline ? "\n" : "");
         } else {
             unsigned uibufferSize = uioutputSize + 1;
-            soutput = static_cast<char *>(ScrapHeap_Allocate(GetThreadScrapHeap(), uibufferSize, 8));
+            soutput = static_cast<char *>(ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), uibufferSize, 8));
             BSsprintf_char_uint64(soutput, uibufferSize, "%s%s", asEntry, addNewline ? "\n" : "");
         }
         BSLog_WriteData(this, soutput, uioutputSize, abFlush);
-        ScrapHeap_Deallocate(GetThreadScrapHeap(), soutput);
+        ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), soutput);
     }
     return false;
 }

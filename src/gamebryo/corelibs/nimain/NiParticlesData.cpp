@@ -4,6 +4,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "BSTArray.h"
@@ -157,12 +158,7 @@ bool NiParticlesData_IsEqual(const NiParticlesData*)
 // @f4 0x141bd2eb0  gamebryo/corelibs/nimain/NiParticlesData.cpp:235
 namespace ns_NiParticlesData_CreateObject {
 struct HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int etMemContextS;
-
-void MemoryManager_UpdateInitState(HeapManager* manager, int* state);
-void* MemoryManager_Allocate(HeapManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 // The thread's memory context, saved for restoring.
 struct SavedContext {
@@ -180,9 +176,7 @@ NiParticlesData* NiParticlesData_CreateObject()
 {
     SavedContext saved = {etMemContextS};
     etMemContextS = 0x3b;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x90, 0, false);
+    void* memory = operator new(0x90);
     if (memory) {
         NiParticlesData* object = static_cast<NiParticlesData*>(memory)->NiParticlesData_ctor();
         etMemContextS = saved.context;
@@ -347,12 +341,8 @@ NiParticlesData* NiParticlesData_ctor(NiParticlesData* self)
 // @f4 0x141bd30b0  gamebryo/corelibs/nimain/NiParticlesData.cpp:91
 namespace ns_NiParticlesData_dtor {
 extern "C" void NiFree_NiMemoryDefines(void* ptr);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
 extern "C" void* NiParticlesData_vftable;
 extern "C" void* NiRefObject_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
 class NiQuaternion;
@@ -382,16 +372,10 @@ extern "C" void NiParticlesData_dtor(NiParticlesData* self)
     NiFree_NiMemoryDefines(self->m_pfRotationAngles);
 
     void* p30 = self->m_pkRotations;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p30, false);
+    operator delete[](p30);
 
     void* p60 = self->m_pkRotationAxes;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p60, false);
+    operator delete[](p60);
 
     if (self->m_pucTextureIndices != nullptr) {
         NiFree_NiMemoryDefines(self->m_pucTextureIndices);
@@ -416,8 +400,8 @@ struct SortData {
     uint32_t SortDir_y;
     uint32_t SortDir_z;
     uint8_t unk0c[4];
-    uint8_t unk10[0x20];
-    uint8_t unk30[0x20];
+    uint8_t usRenderOrderA[0x20];
+    uint8_t fDepthA[0x20];
 };
 
 struct FunctorHolder {
@@ -431,7 +415,7 @@ extern "C" SortData* NiParticlesData_SortData_ctor(SortData* self, uint32_t auiV
     self->SortDir_y = arDir[1];
     self->SortDir_z = arDir[2];
 
-    uint8_t* a = self->unk10;
+    uint8_t* a = self->usRenderOrderA;
     *reinterpret_cast<void**>(a) = nullptr;
     *reinterpret_cast<void**>(a + 8) = nullptr;
     *reinterpret_cast<uint32_t*>(a + 0x10) = 0;
@@ -443,7 +427,7 @@ extern "C" SortData* NiParticlesData_SortData_ctor(SortData* self, uint32_t auiV
     f1.allocator = a;
     BSTArrayBase_InitialReserve(a + 0x18, &f1, auiVerts, 2);
 
-    uint8_t* b = self->unk30;
+    uint8_t* b = self->fDepthA;
     *reinterpret_cast<void**>(b) = nullptr;
     *reinterpret_cast<void**>(b + 8) = nullptr;
     *reinterpret_cast<uint32_t*>(b + 0x10) = 0;
@@ -550,11 +534,6 @@ void NiParticlesData::ReplaceSizes(void* pfSizes)
 
 // @f4 0x141bd35e0  gamebryo/corelibs/nimain/NiParticlesData.cpp:146
 namespace ns_NiParticlesData_ReplaceRotations {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 class NiQuaternion;
 struct NiParticlesData {
     uint8_t unk00[0x30];
@@ -564,10 +543,7 @@ struct NiParticlesData {
 extern "C" void NiParticlesData_ReplaceRotations(NiParticlesData* self, NiQuaternion* pkRotations)
 {
     void* old = self->m_pkRotations;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, old, false);
+    operator delete[](old);
     self->m_pkRotations = pkRotations;
 }
 }   // namespace ns_NiParticlesData_ReplaceRotations
@@ -601,18 +577,10 @@ struct NiParticlesData
     void ReplaceRotationAxes(unsigned __int64 auiArg1);
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-
 void NiParticlesData::ReplaceRotationAxes(unsigned __int64 pkRotationAxes)
 {
 	unsigned __int64 u602 = m_pkRotationAxes;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u602, false);
+	operator delete[]((void*)u602);
 	m_pkRotationAxes = pkRotationAxes;
 }
 }   // namespace ns_NiParticlesData_ReplaceRotationAxes
@@ -787,10 +755,7 @@ void* ScalarDeletingDestructor(NiParticlesData* object, unsigned int flags)
 {
     NiParticlesData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

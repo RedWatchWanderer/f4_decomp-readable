@@ -1,11 +1,8 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
-
-// The engine's global operator new goes through its memory manager.
-inline void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
 
 extern __declspec(thread) uint32_t etMemContextS;   // the thread's memory context
 

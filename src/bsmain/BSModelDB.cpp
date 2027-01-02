@@ -8,7 +8,7 @@
 #include "NiRefObject.h"
 #include <type_traits>
 #include <atomic>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <new>
 #include <stdlib.h>
@@ -358,17 +358,7 @@ namespace BSModelDB
     // src: PC_PDB_2019
     struct DBTraits
     {
-        struct ArgsType
-        {
-            ENUM_LOD_MULT eLODFadeMult;
-            unsigned int uiLoadLevel;
-            bool bPrepareAfterLoad : 1;
-            bool bFaceGenModel : 1;
-            bool bUseErrorMarker : 1;
-            bool bPerformProcess : 1;
-            bool bCreateFadeNode : 1;
-            bool bLoadTextures : 1;
-        };
+        struct ArgsType;
     };
 }
 
@@ -523,17 +513,7 @@ namespace BSModelDB
 {
     struct DBTraits
     {
-        struct ArgsType
-        {
-            unsigned int eLODFadeMult;
-            unsigned int uiLoadLevel;
-            bool bPrepareAfterLoad : 1;
-            bool bFaceGenModel : 1;
-            bool bUseErrorMarker : 1;
-            bool bPerformProcess : 1;
-            bool bCreateFadeNode : 1;
-            bool bLoadTextures : 1;
-        };
+        struct ArgsType;
     };
 }
 
@@ -1263,9 +1243,6 @@ void BSModelDB_lambda_bfaa8ed0_operator_call(void** apThis, void* apA, void* apB
 // @f4 0x141c8efd0  bsresource/bsresourceentrycache.h:415
 namespace ns_BSResource_REntryCache_Acquire_lambda_5a6cca69 {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
@@ -1313,11 +1290,6 @@ public:
   unsigned UserFlags;
   Entry(const ID &arID) throw()
       : EntryBase(arID), pNext(0), Data(), UserFlags(0) {}
-  static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
-  }
 };
 struct DAP {};
 template <class S, class A, class Policy, unsigned Count>
@@ -2063,18 +2035,18 @@ void BSResource_EntryBase_ctor_uint(void*, const BSResource::ID&, unsigned int);
 struct Object
 {
     uint8_t pad0[0x18];
-    void* field1;
-    void* field2;
-    int32_t field3;
+    void* pNext;
+    void* Data;
+    int32_t UserFlags;
 };
 
 void* BSResource_Entry_ctor_NiNode_BSModelDB_uint(void* apArg1, const BSResource::ID& arNameID, unsigned int aInitialCtrl)
 {
     BSResource_EntryBase_ctor_uint(apArg1, arNameID, aInitialCtrl);
     Object* obj = static_cast<Object*>(apArg1);
-    obj->field1 = nullptr;
-    obj->field2 = nullptr;
-    obj->field3 = 0;
+    obj->pNext = nullptr;
+    obj->Data = nullptr;
+    obj->UserFlags = 0;
     return apArg1;
 }
 }   // namespace ns_BSResource_Entry_ctor_NiNode_BSModelDB_uint
@@ -2569,20 +2541,13 @@ int Reporter::BSModelDB_OutputModelInfoFunctor_operator_call(void* unused, Owner
 namespace ns_BSResource_EntryDB_BSModelDB_DBTraits_scalar_deleting_dtor {
 // Scalar deleting destructor: run the destructor, then free through the game heap.
 void BSResource_EntryDB_BSModelDB_DBTraits_dtor(void* object);
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void MemoryManager_Deallocate(void* heap, void* block, int aligned);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 void* BSResource_EntryDB_BSModelDB_DBTraits_scalar_deleting_dtor(void* object, unsigned int flags)
 {
 	BSResource_EntryDB_BSModelDB_DBTraits_dtor(object);
 	if (flags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+		operator delete(object);
 	}
 	return object;
 }
@@ -3070,18 +3035,11 @@ struct Result1
 	unsigned int u28;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
 void BSResource_EntryBase_ctor_uint(Result1*, unsigned __int64, unsigned int);
 
 Result1* BSResource_REntryCache_Create_NiNode_BSModelDB_uint(void*, unsigned __int64 arID, unsigned int aInitialCtrl)
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x30));
 	if (r1)
 	{
 	BSResource_EntryBase_ctor_uint(r1, arID, aInitialCtrl);
@@ -3278,7 +3236,7 @@ struct Object2
 
 struct Object3
 {
-    Object4* m0; // +0x0
+    Object4* m_pObject; // +0x0
 };
 
 struct Object4
@@ -3303,15 +3261,15 @@ int BSResource_EntryDBBase_RegisterAt_BSModelDB(Object* arNameID, void* arData, 
 {
     Object2* pentry = BSResource_REntryCache_AcquireFresh_NiNode(&arNameID->m80, arData, arResult, apArg1);
     BSResource_RHandleType_operator_assign_NiPointer_NiNode_BSModelDB_BGSGrassManager_2(apArg1, pentry);
-    if (pentry->Data != (void*)arResult->m0)
+    if (pentry->Data != (void*)arResult->m_pObject)
     {
-        void* value5 = arResult->m0;
+        void* value5 = arResult->m_pObject;
         Object5* value6 = pentry->Data;
-        if (arResult->m0 != 0)
+        if (arResult->m_pObject != 0)
         {
             void* value3 = pentry->Data;
-            void* value4 = arResult->m0;
-            _InterlockedIncrement((long*)&arResult->m0->m8);
+            void* value4 = arResult->m_pObject;
+            _InterlockedIncrement((long*)&arResult->m_pObject->m8);
             value5 = value4;
             value6 = (Object5*)value3;
         }
@@ -3363,18 +3321,18 @@ struct EntryTexture
 // src: PC_PDB_2019 0x141c913f0
 EntryTexture* EntryTexture::BSResource_Entry_ReplicateIfAvailable_NiNode()
 {
-    EntryTexture* pResult = 0;
+    EntryTexture* presult = 0;
     unsigned int oldCtrl = uiCtrl.value;
     unsigned int state = oldCtrl & STATE_MASK;
-    while (!pResult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
+    while (!presult && !((state + 0xD0000000u) & 0xEFFFFFFFu))
     {
         unsigned int uiPrev = uiCtrl.CompareExchange(oldCtrl, oldCtrl + 1);
         if (uiPrev == oldCtrl)
-            pResult = this;
+            presult = this;
         oldCtrl = uiPrev;
         state = oldCtrl & STATE_MASK;
     }
-    return pResult;
+    return presult;
 }
 }   // namespace ns_BSResource_Entry_ReplicateIfAvailable_NiNode
 

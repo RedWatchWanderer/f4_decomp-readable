@@ -12,6 +12,9 @@
 #include "enums/UI_MESSAGE_RESULTS.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "types/CreditsMenu.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14126a380  game/interface/menus/CreditsMenu.cpp:62
 namespace ns_CreditsMenu_dtor {
@@ -34,23 +37,22 @@ extern unsigned char CreditsMenu_vftable_BSInputEventUser[];
 
 uint64_t CreditsMenu_dtor(uint64_t self)
 {
+    CreditsMenu* pThis = reinterpret_cast<CreditsMenu*>(self);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CreditsMenu_vftable_SWFToCodeFunctionHandler);
     *reinterpret_cast<uint64_t*>(self + 0x10) = reinterpret_cast<uintptr_t>(CreditsMenu_vftable_BSInputEventUser);
     const uint64_t callResult1 = InterfaceStrings_QMainMenu();
     BSUIMessageData_SendUIBoolMessage(callResult1, UIMT_UPDATE, 1);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0xe8);
+    const uint64_t value5 = reinterpret_cast<const uint64_t&>(pThis->pBackground);
     if (value5 == 0) {
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
+        const uint64_t value6 = reinterpret_cast<const uint64_t&>(pThis->pCreditsContainer);
         if (value6 == 0) {
             return GameMenuBase_dtor(self);
         }
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6);
         const uint64_t callResult3 = reinterpret_cast<DispatchInterface_5a*>(value6)->Invoke(1);
         return GameMenuBase_dtor(self);
     }
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
     const uint64_t callResult3 = reinterpret_cast<BSGFxShaderFXTarget*>(value5)->Invoke(1);
-    const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self + 0xe0);
+    const uint64_t value8 = reinterpret_cast<const uint64_t&>(pThis->pCreditsContainer);
     if (value8 == 0) {
         return GameMenuBase_dtor(self);
     }
@@ -399,17 +401,11 @@ struct Object {
 };
 
 Object* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
-void* MemoryManager_Allocate(void* heap, unsigned __int64 size, unsigned int alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 // Constructs a new object from a source and stores it in a smart-pointer slot, releasing the old one.
 void BSGFxObject_make_unique_ptr_char_17(Object** slot, char* source, void* argument)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = operator new(0xb0);
     Object* created;
     if (memory) {
         if (source)

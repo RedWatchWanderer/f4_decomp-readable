@@ -8,6 +8,7 @@
 #include "IPostAnimationChannelUpdateFunctor.h"
 #include "types/bhkIWorldStepListener.h"
 #include "types/BShkbAnimationGraphSwapData.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141620ec0  bsanimation/BShkbAnimationGraph.cpp:969
 class NiPoint3 {
@@ -178,8 +179,7 @@ void BShkbAnimationGraph::UpdateImpl(const BSAnimationUpdateData &arUpdateData) 
             }
         }
         if (!interpolate) {
-            if (-fInterpolationTimeOffsetA[usolderInterpPose] < dt)
-                dt = -fInterpolationTimeOffsetA[usolderInterpPose];
+            dt = BSMIN(-fInterpolationTimeOffsetA[usolderInterpPose], dt);
             if (dt < 0) {
                 dt = 0;
             } else {
@@ -201,7 +201,7 @@ void BShkbAnimationGraph::UpdateImpl(const BSAnimationUpdateData &arUpdateData) 
         if (arUpdateData.bForceUpdate) {
             int bones = CharacterInstance.m_setup->m_animationSkeleton->m_bones_m_size;
             int mappings = static_cast<int>(BoneMappingA.size);
-            numBones = static_cast<unsigned short>(mappings < bones ? mappings : bones);
+            numBones = static_cast<unsigned short>(BSMIN(mappings, bones));
         } else {
             numBones = GetBoneLOD(arUpdateData.pOptionalEyePosition, arUpdateData.bVisible, blodBasedFootIKEnable, arUpdateData.usMinUpdateBones);
         }
@@ -223,8 +223,8 @@ extern "C" void BShkbAnimationGraph_QueryAnimationsImpl(void* self, float afDelt
 {
     float hi = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x354);
     float lo = *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(self) + 0x350);
-    float maxv = (lo > hi) ? lo : hi;
-    float clamped = (maxv < 0.0f) ? 0.0f : maxv;
+    float maxv = BSMAX(lo, hi);
+    float clamped = BSMAX(0.0f, maxv);
     float result = afDeltaTime - clamped;
     BShkbUtils_GetActiveClips(reinterpret_cast<uint8_t*>(self) + 0x1C8, result);
 }

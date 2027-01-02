@@ -19,6 +19,7 @@
 #include "types/bhkNPCollisionObjectUnlinked.h"
 #include "BSTSet.h"
 #include "BSTScatterTable.h"
+#include "MemoryManager.h"
 
 class bhkNPCollisionObjectUnlinked;
 
@@ -502,9 +503,6 @@ bool IdEntryOwner_HasFreeEntry(bhkNPCollisionObject* owner)
 
 // @f4 0x141d809c0  bshavok/bhkNPCollisionObject.cpp:1146
 namespace ns_bhkNPCollisionObject_IsBodyConstrained {
-struct Item {
-    void** obj;
-};
 
 uint32_t bhkPhysicsSystem_GetNumConstraintCinfo(void* a);
 uint8_t* bhkPhysicsSystem_GetConstraintCinfo(void* a, uint32_t i);
@@ -593,11 +591,6 @@ bool HasWantedEntry(bhkNPCollisionObject* self)
 // @f4 0x141d80ae0  bshavok/bhkNPCollisionObject.cpp:901
 namespace ns_bhkNPCollisionObject_IsCompoundBody {
 class hknpBSWorld;
-
-struct hknpBodyId
-{
-    int m_value;
-};
 
 class hknpBody
 {
@@ -777,13 +770,6 @@ struct hknpBodyId
 {
     hknpBodyId() : m_value(0x7fffffff) {}
     int m_value;
-};
-
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
 };
 
 struct hknpBody
@@ -991,13 +977,6 @@ struct hknpBodyId
 {
     hknpBodyId() : m_value(0x7fffffff) {}
     int m_value;
-};
-
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
 };
 
 struct hknpBody
@@ -1208,14 +1187,6 @@ struct hknpBodyId
     int m_value;
 };
 
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
-
-
 class hknpWorld
 {
 public:
@@ -1324,13 +1295,6 @@ struct hknpBodyId
 {
     hknpBodyId() : m_value(0x7fffffff) {}
     int m_value;
-};
-
-class hknpThreadSafetyCheck
-{
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
 };
 
 struct hknpBody
@@ -1501,13 +1465,13 @@ namespace ns_bhkNPCollisionObjectUnlinked_GetRTTI {
 class NiRTTI;
 extern char bhkNPCollisionObjectUnlinked_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class bhkNPCollisionObjectUnlinked
 {
 public:
     const void* bhkNPCollisionObjectUnlinked_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::bhkNPCollisionObjectUnlinked_GetRTTI() const
+const void* bhkNPCollisionObjectUnlinked::bhkNPCollisionObjectUnlinked_GetRTTI() const
 {
     return &bhkNPCollisionObjectUnlinked_ms_RTTI;
 }

@@ -9,6 +9,7 @@
 #include <emmintrin.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <new>
 #include <cstdint>
@@ -739,20 +740,12 @@ void BSTScatterTableBase_Rehash_NiAVObject_BSTSetKeyValuePolicy(__int64);
 void BSPreCulledObjects_TrackVisibility_NiAVObject(__int64 apObj)
 {
     __int64 v1002;
-    __int64 v1003;
-    unsigned int v1004;
-    __int64 v1018;
-    unsigned int v1019;
-    __int64 v1020;
     __int64 v1034;
     unsigned int v1035;
     __int64 v1036;
     int v_lh2;
     __int64 v1037;
-    __int64 v1038;
-    __int64 v1039;
     __int64 v1040;
-    __int64 v1041;
     __int64 v1042;
     unsigned int v1043;
     __int64 v1044;
@@ -764,7 +757,7 @@ void BSPreCulledObjects_TrackVisibility_NiAVObject(__int64 apObj)
     __int64 v1062;
     __int64 v1063;
     unsigned int v1064;
-    unsigned char noOpPreviousValueFunctor;
+    unsigned char inserted;
     __int64 v1078;
     __int64 v1092;
     __int64 v1093;
@@ -772,7 +765,7 @@ void BSPreCulledObjects_TrackVisibility_NiAVObject(__int64 apObj)
     __int64 v1095;
     __int64 v1096;
     unsigned int v1097;
-    unsigned char noOpPreviousValueFunctor2;
+    unsigned char inserted2;
     unsigned int v1111;
     unsigned int v1112;
     char v_lh1;
@@ -781,27 +774,19 @@ void BSPreCulledObjects_TrackVisibility_NiAVObject(__int64 apObj)
     __int64 t35;
     int t37;
     v1002 = apObj;
-    v1003 = (__int64)BSPreCulledObjects_CallbackMapsLock;
-    v1004 = (unsigned int)0;
-    BSSpinLock_Lock(v1003, (int)(v1004));
-    v1018 = (__int64)&v_lh2;
-    v1019 = (unsigned int)0;
-    v1020 = v1002;
-    BSCRC32_GenerateCRC_uint64(v1018, v1020, (int)(v1019));
+    BSSpinLock_Lock((__int64)BSPreCulledObjects_CallbackMapsLock, (int)(0));
+    BSCRC32_GenerateCRC_uint64((__int64)&v_lh2, v1002, (int)(0));
     v1034 = *(__int64*)BSPreCulledObjects_ObjToCallbackMap_pTable;
     if (v1034 != (__int64)0) {
         v1035 = (unsigned int)(*(int*)BSPreCulledObjects_ObjToCallbackMap_uiSize);
         v1036 = (unsigned int)(v_lh2);
         v1037 = v1035 - (unsigned int)1;
-        v1038 = v1037 & v1036;
-        v1039 = v1038 << (unsigned char)5;
-        v1040 = v1039 + v1034;
+        v1040 = ((v1037 & v1036) << (unsigned char)5) + v1034;
         if (v1040 != (__int64)0 && *(__int64*)((char*)(v1040) + 24) != (__int64)0) {
-            v1041 = *(__int64*)BSPreCulledObjects_ObjToCallbackMap_pTerminator;
             for (;;) {
                 if (*(__int64*)((char*)(v1040)) != v1002) {
                     v1040 = *(__int64*)((char*)(v1040) + 24);
-                    if (v1040 != (__int64)0 && v1040 != v1041) continue;
+                    if (v1040 != (__int64)0 && v1040 != *(__int64*)BSPreCulledObjects_ObjToCallbackMap_pTerminator) continue;
                 } else {
                     v1042 = (__int64)&v_lh3;
                     v1043 = (unsigned int)0;
@@ -814,8 +799,8 @@ void BSPreCulledObjects_TrackVisibility_NiAVObject(__int64 apObj)
                     v1062 = (__int64)BSPreCulledObjects_VisibleTrackedObjSet_at_8;
                     v1063 = (__int64)&apObj;
                     v1064 = v1058;
-                    noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(v1062, v1059, (int)(v1064), v1061, v1063, v1060);
-                    if (noOpPreviousValueFunctor == (unsigned char)0) {
+                    inserted = BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(v1062, v1059, (int)(v1064), v1061, v1063, v1060);
+                    if (inserted == (unsigned char)0) {
                         do {
                             v1078 = (__int64)BSPreCulledObjects_VisibleTrackedObjSet_at_8;
                             BSTScatterTableBase_Rehash_NiAVObject_BSTSetKeyValuePolicy(v1078);
@@ -825,8 +810,8 @@ void BSPreCulledObjects_TrackVisibility_NiAVObject(__int64 apObj)
                             v1095 = (__int64)&apObj;
                             v1096 = (__int64)BSPreCulledObjects_VisibleTrackedObjSet_at_8;
                             v1097 = v1058;
-                            noOpPreviousValueFunctor2 = BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(v1096, v1092, (int)(v1097), v1095, v1094, v1093);
-                        } while (noOpPreviousValueFunctor2 == (unsigned char)0);
+                            inserted2 = BSTScatterTableKernel_SetAt_NiAVObject_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(v1096, v1092, (int)(v1097), v1095, v1094, v1093);
+                        } while (inserted2 == (unsigned char)0);
                     }
                 }
                 break;
@@ -1342,20 +1327,12 @@ void BSCRC32_GenerateCRC_2(__int64, int, int);
 void BSPreCulledObjects_TrackVisibility_uint(unsigned int auiID)
 {
     unsigned int v1002;
-    __int64 v1003;
-    unsigned int v1004;
-    __int64 v1018;
-    unsigned int v1019;
-    unsigned int v1020;
     __int64 v1034;
     unsigned int v1035;
     __int64 v1036;
     int v_lh2;
     __int64 v1037;
-    __int64 v1038;
-    __int64 v1039;
     __int64 v1040;
-    __int64 v1041;
     __int64 v1042;
     unsigned int v1043;
     unsigned int v1044;
@@ -1367,7 +1344,7 @@ void BSPreCulledObjects_TrackVisibility_uint(unsigned int auiID)
     __int64 v1062;
     __int64 v1063;
     unsigned int v1064;
-    __int64 noOpPreviousValueFunctor;
+    __int64 inserted;
     __int64 v1078;
     __int64 v1092;
     __int64 v1093;
@@ -1375,7 +1352,7 @@ void BSPreCulledObjects_TrackVisibility_uint(unsigned int auiID)
     __int64 v1095;
     __int64 v1096;
     unsigned int v1097;
-    unsigned char noOpPreviousValueFunctor2;
+    unsigned char inserted2;
     unsigned int v1111;
     unsigned int v1112;
     char v_lh1;
@@ -1384,27 +1361,19 @@ void BSPreCulledObjects_TrackVisibility_uint(unsigned int auiID)
     __int64 t35;
     int t37;
     v1002 = auiID;
-    v1003 = (__int64)BSPreCulledObjects_CallbackMapsLock;
-    v1004 = (unsigned int)0;
-    BSSpinLock_Lock(v1003, (int)(v1004));
-    v1018 = (__int64)&v_lh2;
-    v1019 = (unsigned int)0;
-    v1020 = v1002;
-    BSCRC32_GenerateCRC_2(v1018, (int)(v1020), (int)(v1019));
+    BSSpinLock_Lock((__int64)BSPreCulledObjects_CallbackMapsLock, (int)(0));
+    BSCRC32_GenerateCRC_2((__int64)&v_lh2, (int)(v1002), (int)(0));
     v1034 = *(__int64*)BSPreCulledObjects_IDtoCallbackMap_pTable;
     if (v1034 != (__int64)0) {
         v1035 = (unsigned int)(*(int*)BSPreCulledObjects_IDtoCallbackMap_uiSize);
         v1036 = (unsigned int)(v_lh2);
         v1037 = v1035 - (unsigned int)1;
-        v1038 = v1037 & v1036;
-        v1039 = v1038 << (unsigned char)5;
-        v1040 = v1039 + v1034;
+        v1040 = ((v1037 & v1036) << (unsigned char)5) + v1034;
         if (v1040 != (__int64)0 && *(__int64*)((char*)(v1040) + 24) != (__int64)0) {
-            v1041 = *(__int64*)BSPreCulledObjects_IDtoCallbackMap_pTerminator;
             for (;;) {
                 if (*(int*)((char*)(v1040)) != (int)(v1002)) {
                     v1040 = *(__int64*)((char*)(v1040) + 24);
-                    if (v1040 != (__int64)0 && v1040 != v1041) continue;
+                    if (v1040 != (__int64)0 && v1040 != *(__int64*)BSPreCulledObjects_IDtoCallbackMap_pTerminator) continue;
                 } else {
                     v1042 = (__int64)&v_lh3;
                     v1043 = (unsigned int)0;
@@ -1417,8 +1386,8 @@ void BSPreCulledObjects_TrackVisibility_uint(unsigned int auiID)
                     v1062 = (__int64)BSPreCulledObjects_VisibleTrackedIDSet_at_8;
                     v1063 = (__int64)&auiID;
                     v1064 = v1058;
-                    noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(v1062, v1059, (int)(v1064), v1061, v1063, v1060);
-                    if ((unsigned char)(noOpPreviousValueFunctor) == (unsigned char)0) {
+                    inserted = BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(v1062, v1059, (int)(v1064), v1061, v1063, v1060);
+                    if ((unsigned char)(inserted) == (unsigned char)0) {
                         do {
                             v1078 = (__int64)BSPreCulledObjects_VisibleTrackedIDSet_at_8;
                             BSTScatterTableBase_Rehash_uint_BSTSetKeyValuePolicy(v1078);
@@ -1428,8 +1397,8 @@ void BSPreCulledObjects_TrackVisibility_uint(unsigned int auiID)
                             v1095 = (__int64)&auiID;
                             v1096 = (__int64)BSPreCulledObjects_VisibleTrackedIDSet_at_8;
                             v1097 = v1058;
-                            noOpPreviousValueFunctor2 = (unsigned char)BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(v1096, v1092, (int)(v1097), v1095, v1094, v1093);
-                        } while (noOpPreviousValueFunctor2 == (unsigned char)0);
+                            inserted2 = (unsigned char)BSTScatterTableKernel_SetAt_BSTSetKeyValuePolicy_NoOpPreviousValueFunctor(v1096, v1092, (int)(v1097), v1095, v1094, v1093);
+                        } while (inserted2 == (unsigned char)0);
                     }
                 }
                 break;
@@ -1738,7 +1707,8 @@ struct NiBound
     uint32_t data; // +0x0
 };
 
-struct NiObject
+// The original class is not known: the object is bigger than a NiObject (0x10 bytes).
+struct UnknownObject_0x110
 {
     uint8_t pad0[0xb0]; // +0x0
     NiBound bound; // +0xb0
@@ -1758,7 +1728,7 @@ void BSPreCulledObjects_TrackVisibility_uint(uint32_t id);
 
 void BSPreCulledObjects_lambda_2ba89ec2_operator_call(Capture* capture, uint32_t auiID)
 {
-    NiObject* p3D = (NiObject*)BSPreCulledObjects_Get3DForID(auiID);
+    UnknownObject_0x110* p3D = (UnknownObject_0x110*)BSPreCulledObjects_Get3DForID(auiID);
     if (p3D != 0 && (*((uint8_t*)p3D + 0x108) & 1) == 0)
     {
         uint64_t state = p3D->m_uFlags;
@@ -2308,11 +2278,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -2323,9 +2293,9 @@ void* BSTObjectArena_ctor_BSPreCulledObjects(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -2422,10 +2392,6 @@ template BSTDefaultScatterTable<NiAVObject*, BSTTuple<void (__cdecl*)(void*, boo
 
 // @f4 0x14280c710
 namespace ns_BSTObjectArena_scalar_deleting_dtor_BSPreCulledObjects {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTObjectArena_dtor_BSPreCulledObjects(void*, int);
 
 void* BSTObjectArena_scalar_deleting_dtor_BSPreCulledObjects(void* apArg1, int apArg2)
@@ -2433,11 +2399,7 @@ void* BSTObjectArena_scalar_deleting_dtor_BSPreCulledObjects(void* apArg1, int a
     BSTObjectArena_dtor_BSPreCulledObjects(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2445,12 +2407,6 @@ void* BSTObjectArena_scalar_deleting_dtor_BSPreCulledObjects(void* apArg1, int a
 
 // @f4 0x14280c770
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSTTuple_bool {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 struct BSTScatterTableEntry_unsigned_int_BSTTuple_void_void_bool_void
 {
     uint8_t pad0[0x18];
@@ -2462,11 +2418,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSTTuple_bool(BSTScatterTableEnt
     apObject->pNext = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apObject, 0);
+        operator delete(apObject);
     }
     return apObject;
 }
@@ -2474,12 +2426,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSTTuple_bool(BSTScatterTableEnt
 
 // @f4 0x14280c7c0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_BSTTuple {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 struct BSTScatterTableEntry_NiAVObject_ptr_BSTTuple_void_void_bool_void
 {
     uint8_t pad0[0x18];
@@ -2491,11 +2437,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_NiAVObject_BSTTuple(BSTScatterTa
     apObject->pNext = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apObject, 0);
+        operator delete(apObject);
     }
     return apObject;
 }
@@ -2703,7 +2645,6 @@ void BSTObjectArena<BSPreCulledObjects_ObjectRecordItem, BSTObjectArenaScrapAllo
 }   // namespace ns_BSTObjectArena_ClearFront_BSPreCulledObjects
 
 // @f4 0x14280cbd0  bscore/BSTScatterTable.h:1666
-class MemoryManager;
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
@@ -3106,12 +3047,6 @@ void init_BSPreCulledObjects_IDMapLock()
 
 // @f4 0x142b4b2e0  bsshader/BSPreCulledObjects.cpp:31
 namespace ns_init_BSPreCulledObjects_IDto3Dmap {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 extern uint32_t BSPreCulledObjects_IDto3Dmap_uiSize;
 extern uint32_t BSPreCulledObjects_IDto3Dmap_uiFree;
 extern uint32_t BSPreCulledObjects_IDto3Dmap_uiLastFree;
@@ -3141,10 +3076,8 @@ void init_BSPreCulledObjects_IDto3Dmap()
     BSPreCulledObjects_IDto3Dmap_uiSize = size;
     BSPreCulledObjects_IDto3Dmap_uiFree = size;
     BSPreCulledObjects_IDto3Dmap_uiLastFree = size;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    void* buffer = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, (uint64_t)size * sizeof(Object), 0, false);
+    void* buffer = ourMalloc((uint64_t)size * sizeof(Object));
     BSPreCulledObjects_IDto3Dmap_pTable = buffer;
     if (buffer != 0) {
         uint32_t remaining = BSPreCulledObjects_IDto3Dmap_uiSize;

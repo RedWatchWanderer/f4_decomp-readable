@@ -8,6 +8,7 @@
 #include <string.h>
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint2.h"
 #include "BSTSingletonSDM.h"
 #include "BSIntrusiveRefCounted.h"
@@ -24,15 +25,6 @@ extern bool bActive;
 template<class T,class Op> struct BSTSDMTraits {typedef T Singleton;typedef Op Operations;static void Register(T* value){BSTSingletonSDMBase_pinstanceS_BSMaterialManager=value;}};
 template<class Traits> struct BSTSingletonSDMBase:public Traits,public Traits::Operations {BSTSingletonSDMBase(){Traits::Register(static_cast<typename Traits::Singleton*>(this));}};
 template<class T,template<class>class Op> class BSTSingletonSDM:public BSTSingletonSDMBase<BSTSDMTraits<T,Op<T> > > {};
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    void* Allocate(size_t,unsigned int,bool);
-    static MemoryManager& GetInstance(){if(MemoryManager_Instance_uiinitFence!=2)UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer;}
-protected:static void UpdateInitState(char*,unsigned int*);
-};
 template<class T> class BSTAtomicValue {
 public:
     T Value;
@@ -49,7 +41,7 @@ public:
 };
 // src: PC_PDB_2019 0x14285fa50
 BSMaterialManager::BSMaterialManager()
-    :ppTable(static_cast<BSShaderMaterial**>(MemoryManager::GetInstance().Allocate(8192*sizeof(BSShaderMaterial*),0,false))),TableSize(8192),Active(0),MaxActive(5461),UniqueCounter(0),Ctrl(0) {
+    :ppTable(static_cast<BSShaderMaterial**>(ourMalloc(8192*sizeof(BSShaderMaterial*)))),TableSize(8192),Active(0),MaxActive(5461),UniqueCounter(0),Ctrl(0) {
     memset(ppTable,0,TableSize*sizeof(*ppTable));
     bActive=true;
 }
@@ -238,7 +230,7 @@ class BSMaterialManager : public BSTSingletonSDM<BSMaterialManager, BSTSingleton
                 TableSize = count;
                 MaxActive = count * 2 / 3;
                 BSShaderMaterial **old = ppTable;
-                MemoryManager::Instance().Deallocate(old, false);
+                ourFree(old);
                 ppTable = table;
               }
             } else {

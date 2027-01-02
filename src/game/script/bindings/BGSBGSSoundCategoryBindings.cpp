@@ -12,6 +12,7 @@
 #include "types/BSSoundCategoryHandle.h"
 #include "BSScript_IVirtualMachine.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413b78d0  game/script/bindings/BGSBGSSoundCategoryBindings.cpp:27
 namespace ns_GameScript_mem_SoundCategory_Pause {
@@ -292,10 +293,6 @@ NativeFunction* BSScript_NativeFunction1_BGSSoundCategory_void_float_ctor(Native
 
 // @f4 0x1413b7fb0
 namespace ns_BSScript_NativeFunction0_BGSSoundCategory_void_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_BGSSoundCategory_void_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -303,11 +300,7 @@ void* BSScript_NativeFunction0_BGSSoundCategory_void_scalar_deleting_dtor(void* 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -315,10 +308,6 @@ void* BSScript_NativeFunction0_BGSSoundCategory_void_scalar_deleting_dtor(void* 
 
 // @f4 0x1413b8010
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundCategory {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundCategory(void* apArg1, int apArg2)
@@ -326,11 +315,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSSoundCategory(void* apArg
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

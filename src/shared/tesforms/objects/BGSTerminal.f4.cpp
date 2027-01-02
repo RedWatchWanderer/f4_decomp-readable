@@ -5,6 +5,7 @@
 #include "BaseFormComponent.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "BSTArray.h"
@@ -34,31 +35,11 @@
 
 // @f4 0x140306f60  shared/tesforms/objects/BGSTerminal.cpp:641
 namespace ns_BGSTerminal_MenuItem_ctor_2 {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(unsigned __int64 stSize, unsigned int uiAlignment, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 class BSFixedStringCS
 {
 public:
     BSFixedStringCS(const BSFixedStringCS& arString);
 
-    void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     void operator delete(void* pMemory);
 
     const char* pString;
@@ -168,10 +149,7 @@ BGSTerminal::MenuItem::MenuItem(const MenuItem& arSourceItem) :
 // @f4 0x1403071f0  shared/tesforms/objects/BGSTerminal.cpp:743
 namespace ns_BGSTerminal_MenuItem_SetDisplayResult_TESTexture {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
 
 struct ScopedMemoryContext_1403071f0
 {
@@ -211,10 +189,7 @@ public:
 void BGSTerminal::MenuItem::SetDisplayResult(const TESTexture* apTexture)
 {
     ClearExistingResult();
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
-    unSelectionResult = memory ? new (memory) TESTexture : 0;
+    unSelectionResult = new TESTexture;
     if (apTexture)
     {
         const char* text = apTexture->TextureName.QString();
@@ -243,15 +218,6 @@ unsigned __int64 field50;
 unsigned __int64 PreviewTransform_pTransform;
 unsigned __int64 SoundTagComponent;
 };
-struct __declspec(novtable) TESIcon:BaseFormComponent {virtual ~TESIcon();
-unsigned __int64 TextureName_pData;
-void TESIcon_ctor();TESIcon(){TESIcon_ctor();}};
-struct __declspec(novtable) TESWeightForm:BaseFormComponent {virtual ~TESWeightForm();
-unsigned __int64 field8;
-void TESWeightForm_ctor();TESWeightForm(){TESWeightForm_ctor();}};
-struct __declspec(novtable) TESValueForm:BaseFormComponent {virtual ~TESValueForm();
-unsigned __int64 field8;
-void TESValueForm_ctor();TESValueForm(){TESValueForm_ctor();}};
 struct BGSPropertySheet:BaseFormComponent {virtual ~BGSPropertySheet();void* field8;BGSPropertySheet():field8(0){}};
 // BGSKeywordForm is a vptr-prefix view, not a complete class-size declaration.
 // KeywordComponent holds the complete verified 0x20-byte layout and invokes its original constructor.
@@ -259,33 +225,6 @@ struct __declspec(novtable) BGSKeywordForm {virtual ~BGSKeywordForm();};
 struct __declspec(novtable) KeywordComponent:BGSKeywordForm,IKeywordFormBase {void* keywords;unsigned int numKeywords,field1c;void BGSKeywordForm_ctor();KeywordComponent(){BGSKeywordForm_ctor();}};
 struct LocalizedString {void* value;void BGSLocalizedString_ctor();void BGSLocalizedString_SetString(unsigned int);LocalizedString(){BGSLocalizedString_ctor();}};
 struct TESFullName:BaseFormComponent {virtual ~TESFullName();LocalizedString name;TESFullName(){}};
-struct __declspec(novtable) TESActorBaseData:BaseFormComponent {virtual ~TESActorBaseData();
-unsigned __int64 field8;
-unsigned __int64 field10;
-unsigned __int64 field18;
-unsigned __int64 pDeathItem;
-unsigned __int64 pVoiceType;
-unsigned __int64 pBaseTemplateForm;
-unsigned __int64 ppTemplateFormA;
-unsigned __int64 pLegendChance;
-unsigned __int64 pLegendTemplate;
-unsigned __int64 FactionsA_pBuffer;
-unsigned __int64 field58;
-unsigned __int64 field60;
-void TESActorBaseData_ctor();TESActorBaseData(){TESActorBaseData_ctor();}};
-struct __declspec(novtable) TESContainer:BaseFormComponent {virtual ~TESContainer();
-unsigned __int64 pContainerObjectsA;
-unsigned __int64 field10;
-void TESContainer_ctor();TESContainer(){TESContainer_ctor();}};
-struct __declspec(novtable) TESSpellList:BaseFormComponent {virtual ~TESSpellList();
-unsigned __int64 pSpellData;
-void TESSpellList_ctor();TESSpellList(){TESSpellList_ctor();}};
-struct __declspec(novtable) TESAIForm:BaseFormComponent {virtual ~TESAIForm();
-unsigned __int64 field8;
-unsigned __int64 field10;
-unsigned __int64 AIPackList_listPackages_m_item;
-unsigned __int64 AIPackList_listPackages_m_pkNext;
-void TESAIForm_ctor();TESAIForm(){TESAIForm_ctor();}};
 // TESFurniture above is a primary-prefix view; this adapter stores the complete 0x1a0-byte layout.
 // Own target RTTI confirms TESFurniture as direct base. Address suffix binds its verified external destructor.
 struct TESFurniture_dtor_:TESFurniture,TESFullName,BGSModelMaterialSwap,BGSDestructibleObjectForm,BGSOpenCloseForm,KeywordComponent,BGSPropertySheet,BGSForcedLocRefType,BGSNativeTerminalForm {

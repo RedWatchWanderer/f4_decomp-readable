@@ -1,4 +1,6 @@
 // Functions of bspathfinding/BSDynamicNavmesh in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSScrapArray.h"
 #include "BSTArray.h"
@@ -20,13 +22,14 @@
 #include "types/TESObjectCELL.h"
 #include "shared/Visitor.h"
 #include "BSTScrapHashMap.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class NavMesh;
 
 // @f4 0x1424e21b0  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_ConnectExternalPortals {
-class ScrapHeap;
 namespace DynamicNavmesh {
 class BuildThread {
 public:
@@ -416,7 +419,7 @@ struct BSTSmartPointer_NavMesh {
 int Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAllocator(const BSTArray_NavMesh_BSScrapArrayAllocator* arArray, const BSTSmartPointer_NavMesh* arValue) {
     uint32_t iSize = arArray->base.size;
     int result = -1;
-    uint32_t v4 = 0;
+    uint32_t i = 0;
     __int64 index = 0;
 
     if (iSize != 0) {
@@ -425,10 +428,10 @@ int Find_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCount_BSScrapArrayAl
             if (result != -1)
                 break;
             if (*(void**)((char*)arArray->allocator.data + index) == arValue->pPtr)
-                result = v4;
-            ++v4;
+                result = i;
+            ++i;
             index += 8;
-        } while (v4 < iSize);
+        } while (i < iSize);
     }
     return result;
 }
@@ -932,11 +935,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -947,9 +950,9 @@ void* BSTObjectArena_ctor_NavMesh(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -1325,11 +1328,7 @@ struct RefB {
     volatile long refCount;
 };
 
-struct Entry {
-    RefA* first;
-    RefB* second;
-    uint8_t tail[0x10];
-};
+struct Entry;
 
 class EntryArray : public BSTArrayHeapAllocator, public BSTArrayBase {
 };
@@ -1577,18 +1576,12 @@ template BSTDefaultScrapScatterTable<unsigned short, unsigned short>::TableBase:
 
 // @f4 0x1424e3c50  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_DynamicNavmesh {
-struct MemoryManager;
 struct BuildTask
 {
     long uiRefCount;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void DynamicNavmesh_BuildTask_dtor(BuildTask* data);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* buffer, bool aligned);
 
 struct BSTSmartPointer_DynamicNavmesh_BuildTask
 {
@@ -1603,9 +1596,7 @@ void BSTSmartPointer_DynamicNavmesh_BuildTask::BSTSmartPointer_dtor_DynamicNavme
     if (held && !_InterlockedDecrement(&held->uiRefCount))
     {
         DynamicNavmesh_BuildTask_dtor(held);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, held, false);
+        MemoryManager::Instance().Deallocate(held, false);
     }
 }
 }   // namespace ns_BSTSmartPointer_dtor_DynamicNavmesh
@@ -1703,10 +1694,7 @@ struct BuildTask
 	volatile long uiRefCount;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 void DynamicNavmesh_BuildTask_dtor(BuildTask*);
-void MemoryManager_UpdateInitState(void*, void*);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void*);
 void BSTArrayBase_dtor(void*);
 void BSTArrayHeapAllocator_dtor(void*);
@@ -1722,11 +1710,7 @@ void DynamicNavmesh_BuildThread_dtor(BuildThread* apThis)
 	if (!_InterlockedDecrement(&pa82->uiRefCount))
 	{
 	DynamicNavmesh_BuildTask_dtor(pa82);
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate(pa82, false);
+	MemoryManager::Instance().Deallocate(pa82, false);
 	}
 	}
 	CloseHandle((void*)apThis->WorkComplete);
@@ -1858,19 +1842,13 @@ extern "C" void DynamicNavmesh_OperationRecord_dtor(OperationRecord* self)
 
 // @f4 0x1424e3f80  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSDynamicNavmesh {
-struct DynamicNavmesh_BuildTask {
-    uint32_t uiRefCount;
-};
+struct DynamicNavmesh_BuildTask : public BSIntrusiveRefCounted {};
 
 struct BSTSmartPointer_DynamicNavmesh_BuildTask {
     DynamicNavmesh_BuildTask* pPtr;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
 void DynamicNavmesh_BuildTask_dtor(DynamicNavmesh_BuildTask* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
 BSTSmartPointer_DynamicNavmesh_BuildTask* BSTSmartPointer_operator_assign_DynamicNavmesh(BSTSmartPointer_DynamicNavmesh_BuildTask* handle, BSTSmartPointer_DynamicNavmesh_BuildTask* aRhs)
@@ -1878,14 +1856,10 @@ BSTSmartPointer_DynamicNavmesh_BuildTask* BSTSmartPointer_operator_assign_Dynami
     DynamicNavmesh_BuildTask* incoming = aRhs->pPtr;
     DynamicNavmesh_BuildTask* ptmp = handle->pPtr;
     if (incoming != ptmp) {
-        if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
-        handle->pPtr = incoming;
+        handle->pPtr = BSTSmartPointerIntrusiveRefCount<DynamicNavmesh_BuildTask>::Acquire(incoming);
         if (ptmp && _InterlockedDecrement(reinterpret_cast<long*>(&ptmp->uiRefCount)) == 0) {
             DynamicNavmesh_BuildTask_dtor(ptmp);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(ptmp, false);
+            MemoryManager::Instance().Deallocate(ptmp, false);
         }
     }
     return handle;

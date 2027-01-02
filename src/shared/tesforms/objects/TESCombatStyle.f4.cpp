@@ -20,6 +20,8 @@
 #include "types/TESFullName.h"
 
 // @f4 0x14030edc0  shared/tesforms/objects/TESCombatStyle.cpp:169
+class BaseFormComponent;
+class TESForm;
 namespace ns_TESCombatStyle_ctor {
 // A game object loaded from the data files.  src: PC_PDB_2019 (class name); layout src: modding community
 // (CommonLibF4: the form type at +1A)
@@ -28,26 +30,18 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESForm();
     virtual ~TESForm();
+    virtual unsigned int GetFormComponentType() const;
+    virtual void InitializeDataComponent();
+    virtual void ClearDataComponent();
+    virtual void InitComponent(TESForm*);
+    virtual void CopyComponent(BaseFormComponent*, TESForm*);
+    virtual void CopyComponent(BaseFormComponent*);
+    virtual void InitializeData();
     // src: PC_PDB_2019 (bound name)
     void SetInitialized(bool initialized);
     uint8_t pad08[0x12];
     uint8_t formType;   // +1A
     uint8_t pad1B[5];
-};
-// A form with bounds.  src: PC_PDB_2019 (class name)
-class TESBoundObject : public TESForm {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundObject();
-    virtual ~TESBoundObject();
-    uint8_t pad20[0x48];
-};
-// A form with bounds and animations.  src: PC_PDB_2019 (class name)
-class TESBoundAnimObject : public TESBoundObject {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundAnimObject();
-    virtual ~TESBoundAnimObject();
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)

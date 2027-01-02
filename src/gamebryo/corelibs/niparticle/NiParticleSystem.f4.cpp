@@ -26,6 +26,8 @@
 #include "types/BSGeometry.h"
 #include "types/NiSwitchNode.h"
 #include "types/BSFadeNode.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c56f90  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:406
 namespace ns_NiParticleSystem_CopyMembers {
@@ -283,27 +285,7 @@ void NiParticleSystem::LinkObject(NiStream &kStream)
 
 // @f4 0x141c57610  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:469
 namespace ns_NiParticleSystem_CreateObject {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -329,7 +311,7 @@ public:
 NiObject* NiParticleSystem::CreateObject()
 {
     MemoryContextScope context(62);
-    void* memory = GetMemoryManager().Allocate(0x1A0, 0x10, true);  // sizeof(NiParticleSystem)
+    void* memory = MemoryManager::Instance().Allocate(0x1A0, 0x10, true);  // sizeof(NiParticleSystem)
     if (memory) {
         return static_cast<NiParticleSystem*>(memory)->NiParticleSystem_ctor();
     }
@@ -339,24 +321,6 @@ NiObject* NiParticleSystem::CreateObject()
 
 // @f4 0x141c576a0  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:69
 namespace ns_NiParticleSystem_ctor_ushort {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* buffer, unsigned* fence);
-
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned alignment, bool aligned);
-};
-
 class NiParticlesData;
 
 class NiPSysData {
@@ -365,10 +329,6 @@ class NiPSysData {
 public:
     NiPSysData(unsigned short maxParticles, bool hasColors, bool hasRotations);
 
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
-    }
     static void operator delete(void* storage);
 };
 

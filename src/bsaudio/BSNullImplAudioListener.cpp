@@ -1,7 +1,7 @@
 // Functions of bsaudio/BSNullImplAudioListener in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include <intrin.h>
 #include <emmintrin.h>
@@ -23,10 +23,19 @@ ConstructedObject* BSNullImplAudioListener_ctor(ConstructedObject* object)
 
 // @f4 0x141af5040  bsaudio/BSNullImplAudioListener.cpp:21
 // src: PDB 1.10.155 name BSNullImplAudioListener::SetPosition; description (ours): copies the observed fields in order.
+struct BSNullImplAudioListener
+{
+    char pad0[0x8];
+    uint32_t ListenerPosition_x; // +0x8
+    uint32_t ListenerPosition_y; // +0xC
+    uint32_t ListenerPosition_z; // +0x10
+};
+
 void BSNullImplAudioListener_SetPosition(uint32_t* dest, const uint32_t* arNewPosition) {
-    dest[2] = arNewPosition[0];
-    dest[3] = arNewPosition[1];
-    dest[4] = arNewPosition[2];
+    BSNullImplAudioListener* pThis = reinterpret_cast<BSNullImplAudioListener*>(dest);
+    pThis->ListenerPosition_x = arNewPosition[0];
+    pThis->ListenerPosition_y = arNewPosition[1];
+    pThis->ListenerPosition_z = arNewPosition[2];
 }
 
 // @f4 0x141af5060  bsaudio/BSNullImplAudioListener.cpp:27
@@ -147,11 +156,6 @@ void BSAudioListener::BSNullImplAudioListener_dtor()
 
 // @f4 0x141af5170
 namespace ns_BSAudioListener_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSAudioListener@@)
 class BSAudioListener {
 public:
@@ -164,10 +168,7 @@ void* ScalarDeletingDestructor(BSAudioListener* object, unsigned int flags)
 {
     object->BSAudioListener::~BSAudioListener();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -175,11 +176,6 @@ void* ScalarDeletingDestructor(BSAudioListener* object, unsigned int flags)
 
 // @f4 0x141af51c0
 namespace ns_BSNullImplAudioListener_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSAudioListener@@)
 class BSAudioListener {
 public:
@@ -198,10 +194,7 @@ void* ScalarDeletingDestructor(BSNullImplAudioListener* object, unsigned int fla
 {
     object->BSNullImplAudioListener::~BSNullImplAudioListener();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

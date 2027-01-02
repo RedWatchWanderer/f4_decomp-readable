@@ -625,7 +625,6 @@ public:
     volatile long uiRefCount;
 };
 
-class CombatObject : public NiRefObject {};
 class CombatSharedObject : public NiRefObject {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>

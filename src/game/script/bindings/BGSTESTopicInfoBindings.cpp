@@ -10,6 +10,7 @@
 #include "shared/HandlePolicy.h"
 #include "shared/ScriptObjectRef.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
+#include "NewOverloads.h"
 
 // @f4 0x14144ed40  shared/tesforms/character/BGSBaseAlias.h:166
 // Private stand-in (Q5 debt): object closed through vft slot 6 (0x30).
@@ -346,10 +347,6 @@ NativeTopicPredicate* NativeTopicPredicate::BSScript_NativeFunction0_TESTopicInf
 
 // @f4 0x14144f490
 namespace ns_BSScript_NativeFunction0_TESTopicInfo_TESQuest_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_TESTopicInfo_TESQuest_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -357,11 +354,7 @@ void* BSScript_NativeFunction0_TESTopicInfo_TESQuest_scalar_deleting_dtor(void* 
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -369,10 +362,6 @@ void* BSScript_NativeFunction0_TESTopicInfo_TESQuest_scalar_deleting_dtor(void* 
 
 // @f4 0x14144f4f0
 namespace ns_BSScript_NativeFunction0_TESTopicInfo_bool_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_TESTopicInfo_bool_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -380,11 +369,7 @@ void* BSScript_NativeFunction0_TESTopicInfo_bool_scalar_deleting_dtor(void* apAr
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -15,7 +15,7 @@
 #include "shared/NiRefObj.h"
 #include "shared/PapyrusVariable.h"
 #include "shared/ScriptObjectRef.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/UserEvents.h"
 #include "BSScript_IVirtualMachine.h"
 #include "enums/BSScript_TypeInfo_RawType.h"
@@ -319,8 +319,8 @@ void Actor_ForceUpdateCachedMovementType(unsigned __int64);
 
 void GameScript_mem_InputEnableLayer_EnableRunning(void*, void*, BSInputEnableLayer* apSelf, unsigned __int64 arg1)
 {
-	unsigned int v0 = apSelf->uiLayerID;
-	BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, v0, 0x100, arg1, UserEvents::SENDER_SCRIPT);
+	unsigned int layerID = apSelf->uiLayerID;
+	BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, layerID, 0x100, arg1, UserEvents::SENDER_SCRIPT);
 	Actor_ForceUpdateCachedMovementType(pPlayer);
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableRunning
@@ -341,8 +341,8 @@ void Actor_ForceUpdateCachedMovementType(unsigned __int64);
 
 void GameScript_mem_InputEnableLayer_EnableSprinting(void*, void*, BSInputEnableLayer* apSelf, unsigned __int64 arg1)
 {
-	unsigned int v0 = apSelf->uiLayerID;
-	BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, v0, 0x400, arg1, UserEvents::SENDER_SCRIPT);
+	unsigned int layerID = apSelf->uiLayerID;
+	BSInputEnableManager_EnableOtherEvent(BSTSingletonSDMBase_pinstanceS_BSInputEnableManager, layerID, 0x400, arg1, UserEvents::SENDER_SCRIPT);
 	Actor_ForceUpdateCachedMovementType(pPlayer);
 }
 }   // namespace ns_GameScript_mem_InputEnableLayer_EnableSprinting
@@ -603,18 +603,11 @@ void GameScript_BindBSInputEnableLayerTypeToScript(void** owner)
 // @f4 0x1413d06a0  game/script/bindings/BGSInputEnableLayerBindings.cpp:467
 namespace ns_GameScript_BindBSInputEnableLayerToScript {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 extern __declspec(thread) int32_t etMemContextS; // allocation context of the current thread
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 inline void* AllocateScriptMemory(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return operator new(size);
 }
 
 // Saves the thread's allocation context on entry and puts it back on exit.
@@ -731,8 +724,6 @@ extern const void* const BSScript_NativeFunction0_BSInputEnableLayer_void_vftabl
 extern const void* const BSScript_NativeFunction1_BSInputEnableLayer_void_bool_vftable[];
 extern const void* const BSScript_NativeFunction0_BSInputEnableLayer_bool_vftable[];
 
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-void* MemoryManager_Allocate(MemoryManager*, size_t, uint32_t, bool);
 void BSScript_NF_util_NativeFunctionBase_ctor_BSScriptNativeFunction_2(NativeFunction*, const char*, const char*, bool isStatic, uint32_t parameterCount);
 NativeFunction* BSScript_NativeFunction0_ctor_StaticFunctionTag(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
 NativeFunction* BSScript_NativeFunction11_ctor_BSInputEnableLayer(NativeFunction*, const char*, const char*, NativeCallback, IVirtualMachine*&);
@@ -946,10 +937,6 @@ void BSScript_Object_dtor(Object* object);
 
 // The pool script objects live in.
 struct ObjectPool;
-extern ObjectPool MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(ObjectPool* pool, int32_t* initState);
-void MemoryManager_Deallocate(ObjectPool* pool, void* block, uint32_t flags);
 
 // Holds a reference to a bound script object.
 struct BSTSmartPointer_BSScript_Object
@@ -960,9 +947,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+            ourFree(object);
         }
     }
 
@@ -1704,14 +1689,6 @@ namespace ns_BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor_lambda_3
 // vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
 extern const void* const BSInputEnableManager_DebugNameFunctor_lambda_3f645720_vftable[];
 
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-// Initialise the heap singleton.
-void MemoryManager_UpdateInitState(void* heap, int* state);
-// Free a block: heap, block, aligned.
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
 struct EventSink {
     const void* const* vftable;
@@ -1725,11 +1702,7 @@ EventSink* EventSink::BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor
     vftable = BSInputEnableManager_DebugNameFunctor_lambda_3f645720_vftable;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1737,10 +1710,6 @@ EventSink* EventSink::BSInputEnableManager_DebugNameFunctor_scalar_deleting_dtor
 
 // @f4 0x1413d26d0
 namespace ns_BSScript_NativeFunction0_scalar_deleting_dtor_BSInputEnableLayer {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_scalar_deleting_dtor_BSInputEnableLayer(void* apArg1, int apArg2)
@@ -1748,11 +1717,7 @@ void* BSScript_NativeFunction0_scalar_deleting_dtor_BSInputEnableLayer(void* apA
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1760,10 +1725,6 @@ void* BSScript_NativeFunction0_scalar_deleting_dtor_BSInputEnableLayer(void* apA
 
 // @f4 0x1413d2730
 namespace ns_BSScript_NativeFunction0_BSInputEnableLayer_void_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_BSInputEnableLayer_void_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1771,11 +1732,7 @@ void* BSScript_NativeFunction0_BSInputEnableLayer_void_scalar_deleting_dtor(void
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1783,10 +1740,6 @@ void* BSScript_NativeFunction0_BSInputEnableLayer_void_scalar_deleting_dtor(void
 
 // @f4 0x1413d2790
 namespace ns_BSScript_NativeFunction0_BSInputEnableLayer_bool_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_BSInputEnableLayer_bool_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1794,11 +1747,7 @@ void* BSScript_NativeFunction0_BSInputEnableLayer_bool_scalar_deleting_dtor(void
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1806,10 +1755,6 @@ void* BSScript_NativeFunction0_BSInputEnableLayer_bool_scalar_deleting_dtor(void
 
 // @f4 0x1413d27f0
 namespace ns_BSScript_NativeFunction11_scalar_deleting_dtor_BSInputEnableLayer {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction11_scalar_deleting_dtor_BSInputEnableLayer(void* apArg1, int apArg2)
@@ -1817,11 +1762,7 @@ void* BSScript_NativeFunction11_scalar_deleting_dtor_BSInputEnableLayer(void* ap
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1829,10 +1770,6 @@ void* BSScript_NativeFunction11_scalar_deleting_dtor_BSInputEnableLayer(void* ap
 
 // @f4 0x1413d2850
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BSInputEnableLayer {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_scalar_deleting_dtor_BSInputEnableLayer(void* apArg1, int apArg2)
@@ -1840,11 +1777,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BSInputEnableLayer(void* apA
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1852,6 +1785,14 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BSInputEnableLayer(void* apA
 
 // @f4 0x1413d28b0  bsscript/bsscriptnativefunctionimpl.inl:100
 namespace ns_BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_BSInputEnableLayer {
+namespace BSScript
+{
+struct Variable
+{
+    uint64_t VarType; // +0x0
+};
+}
+
 typedef uint64_t (*HelperCallback_15)(uint64_t, uint32_t, uint32_t);
 uint64_t BSScript_Internal_CreateVarFromValue(uint64_t, uint64_t, uint64_t);
 uint64_t BSScript_Variable_Cleanup(uint64_t, uint64_t);
@@ -1866,8 +1807,8 @@ uint8_t BSScript_NativeFunction0_StubHandler_CallStub_StaticFunctionTag_BSInputE
     const uint64_t callResult1 = reinterpret_cast<HelperCallback_15>(apStub)(apVM, static_cast<uint32_t>(auiStackID), 0);
     BSScript_Internal_CreateVarFromValue(reinterpret_cast<uintptr_t>(&localState1), callResult1, apVM);
     const uint64_t value12 = localState1.value1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(arRetValue);
-    *reinterpret_cast<uint64_t*>(arRetValue) = value12;
+    const uint64_t value4 = reinterpret_cast<BSScript::Variable*>(arRetValue)->VarType;
+    reinterpret_cast<BSScript::Variable*>(arRetValue)->VarType = value12;
     const uint64_t value6 = arRetValue->uiValue;
     localState1.value1 = value4;
     const uint64_t value22 = localState1.value2;

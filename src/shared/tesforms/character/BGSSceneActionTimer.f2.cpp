@@ -1,21 +1,23 @@
 // Functions of shared/tesforms/character/BGSSceneActionTimer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
+#include "types/BGSSceneActionTimer.h"
 
 // @f4 0x14059d200  shared/tesforms/character/BGSSceneActionTimer.cpp:201
 float CombatFormulas_GetRandomBetween(float, float);
 
 void BGSSceneActionTimer_StartAction(uint64_t self)
 {
-    const float value61 = *reinterpret_cast<const float*>(self + 0x20);
-    const float value111 = *reinterpret_cast<const float*>(self + 0x24);
+    BGSSceneActionTimer* pBGSSceneActionTimer = reinterpret_cast<BGSSceneActionTimer*>(self);
+    const float seconds = pBGSSceneActionTimer->fSeconds;
+    const float minSeconds = pBGSSceneActionTimer->fMinSeconds;
     *reinterpret_cast<uint8_t*>(self + 0x14) = (*reinterpret_cast<const uint8_t*>(self + 0x14) | 1);
-    *reinterpret_cast<float*>(self + 0x30) = value61;
-    if (value61 == value111) {
+    reinterpret_cast<BGSSceneActionTimer*>(self)->fCurrentSeconds = seconds;
+    if (seconds == minSeconds) {
         return;
     } else {
-        const float callResult331 = CombatFormulas_GetRandomBetween(value111, value61);
-        *reinterpret_cast<float*>(self + 0x30) = callResult331;
+        const float callResult331 = CombatFormulas_GetRandomBetween(minSeconds, seconds);
+        pBGSSceneActionTimer->fCurrentSeconds = callResult331;
         return;
     }
 }
@@ -27,22 +29,22 @@ struct BGSSceneActionTimer_UpdateAction_Object
 {
     void* vtable;
     uint8_t unk08[0x20];
-    float unk28;
+    float fTimer;
     uint8_t unk2c[0x4];
-    float unk30;
+    float fCurrentSeconds;
 };
 
 typedef void (*VFn_98)(void* self);
 
 extern "C" void BGSSceneActionTimer_UpdateAction(BGSSceneActionTimer_UpdateAction_Object* self)
 {
-    float val = appTimer_fDelta + self->unk28;
-    if (val < self->unk30)
+    float val = appTimer_fDelta + self->fTimer;
+    if (val < self->fCurrentSeconds)
     {
-        self->unk28 = val;
+        self->fTimer = val;
         return;
     }
-    self->unk28 = val;
+    self->fTimer = val;
     VFn_98* vtable = *(VFn_98**)self;
     vtable[0x98 / 8](self);
 }

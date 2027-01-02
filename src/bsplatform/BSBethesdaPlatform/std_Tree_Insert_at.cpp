@@ -1,11 +1,6 @@
 #include <map>
-
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
-void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
-void MemoryManager_Deallocate(MemoryManager *, void *, bool);
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class T> class RequestAllocator : public std::allocator<T> {
 public:
@@ -14,17 +9,13 @@ public:
     template <class U> RequestAllocator(const RequestAllocator<U> &) {}
 
     T *allocate(size_t count) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        T *block = (MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, count * sizeof(T), 0, false));
+        T *block = (MemoryManager::Instance().Allocate(count * sizeof(T), 0, false));
         if (!block)
             std::_Xbad_alloc();
         return block;
     }
     void deallocate(T *block, size_t) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        operator delete(block);
     }
 };
 

@@ -2,7 +2,7 @@
 #define BSFIXEDSTRING_COMPARE_SPECIAL_MEMBERS
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include <intrin.h>
@@ -121,26 +121,18 @@ struct Object2
 };
 
 extern Object2* BSTSingletonSDMBase_pinstanceS_PipboyDataManager;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* PipboyCommandResult_ctor(void*, int, bool, int);
 void* PipboyRadioData_GetRadioStation(void*, int);
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* ToggleRadioStationCommand_DoValidate(const ToggleRadioStationCommand* apArg1)
 {
     void* result = PipboyRadioData_GetRadioStation(&BSTSingletonSDMBase_pinstanceS_PipboyDataManager->ma28, apArg1->uiRadioStationId);
-    if (MemoryManager_Instance_uiinitFence != 2)
+    void* memory = operator new(0 + 0x10);
+    if (memory != 0)
     {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
+        return PipboyCommandResult_ctor(memory, apArg1->uiId, (result != 0), 0);
     }
-    void* result3 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x10, 0, 0);
-    if (result3 != 0)
-    {
-        return PipboyCommandResult_ctor(result3, apArg1->uiId, (result != 0), 0);
-    }
-    return result3;
+    return memory;
 }
 }   // namespace ns_ToggleRadioStationCommand_DoValidate
 
@@ -501,22 +493,14 @@ void* ScatterTableFindValue(Owner* self, const uint64_t& arName)
 
 // @f4 0x1409fc3d0
 namespace ns_ToggleRadioStationCommand_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PipboyCommand_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* ToggleRadioStationCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     PipboyCommand_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

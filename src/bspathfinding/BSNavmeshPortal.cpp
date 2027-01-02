@@ -101,7 +101,6 @@ void BSNavmeshTriangleEdgePortal_Read(uint64_t self, uint64_t arStream)
     reinterpret_cast<DispatchInterface_26*>(arStream)->DoRead(self + 0x4);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_2f*>(arStream)->GetStaticDataVersionNumber();
     if (!(static_cast<uint32_t>(callResult3) < 0x80)) {
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arStream);
         reinterpret_cast<DispatchInterface_50*>(arStream)->DoRead(self + 0x6);
         return;
     }
@@ -166,14 +165,12 @@ extern "C" void BSNavmeshTriangleDoorPortal_Write(Cls* self, Vtbl** obj)
     void* p = self->spDoor;
     if (p != nullptr) {
         int r = reinterpret_cast<BSPathingDoor*>(p)->GetType();
-        Vtbl* v2 = *obj;
-        reinterpret_cast<void(*)(void*, int)>(v2->unk20)(obj, r);
+        reinterpret_cast<void(*)(void*, int)>((*obj)->unk20)(obj, r);
         void* p2 = self->spDoor;
         reinterpret_cast<BSPathingDoor*>(p2)->Write(*reinterpret_cast<BSPathingStreamWrite*>(obj));
         return;
     }
-    Vtbl* v3 = *obj;
-    reinterpret_cast<void(*)(void*, int)>(v3->unk20)(obj, 0);
+    reinterpret_cast<void(*)(void*, int)>((*obj)->unk20)(obj, 0);
 }
 
 // @f4 0x1425100e0  bspathfinding/BSNavmeshPortal.cpp:115

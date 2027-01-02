@@ -4,6 +4,7 @@
 #include <new>
 #include <stdlib.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <string.h>
 #include <intrin.h>
@@ -15,19 +16,13 @@ namespace ns_TESNPC_ClearData {
 // TESNPC_ClearData: TESNPC, virtual function slot 8 (src: pack). Frees the NPC's owned arrays and blocks and
 // removes its entries from two global hash tables (one keyed by form ID, one keyed by the form pointer).
 
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 extern void BSTArrayBase_dtor(BSTArrayBase* base);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* alloc);
 
 struct HeapObject {
     static void operator delete(void* p)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 
@@ -221,34 +216,12 @@ namespace ns_TESNPC_CopyHeadData {
 // TESNPC::CopyHeadData: TESNPC copy of another NPC's owned data (src: pack; sits next to TESNPC virtual slot 8).
 // Copies or frees each owned block to follow the source NPC, then optionally records the source.
 
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* alloc);
 extern void BSTArrayBase_ctor(BSTArrayBase* base);
 extern void BSTArrayBase_dtor(BSTArrayBase* base);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* alloc);
 
 struct HeapObject {
-    static void* operator new(size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
-    }
-    static void* operator new[](size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
-    }
-    static void operator delete(void* p)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(p, false);
-    }
 };
 
 struct BGSCharacterTint {
@@ -1034,16 +1007,9 @@ public:
     static void GlobalFree(void* apMemory);
 };
 
-// The memory manager and its init state.  src: f4decomp_symbols.json
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 inline void MemoryManager::GlobalFree(void* apMemory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(apMemory, false);
+    operator delete[](apMemory);
 }
 
 class BGSHeadPart;
@@ -1357,18 +1323,8 @@ struct Allocation : BSTArrayHeapAllocator {
 struct Count : BSTArrayBase {
   Count() { BSTArrayBase_ctor(this); }
 };
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 
 struct HeadParts : Allocation, Count {
-  static void *operator new(size_t n) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, n, 0, false);
-  }
 };
 struct BSTScatterTableEntry {
   const TESNPC *Key;
@@ -1496,32 +1452,12 @@ namespace ns_TESNPC_GetOrCreateCreatureSounds {
 // src: PC_PDB_2019 0x1405c0fc0
 // Returns the NPC's creature sounds, creating an empty set (and marking the NPC as having its own) when needed.
 
-class MemoryManager
-{
-public:
-    void* Allocate(size_t aSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apState);
-
-    friend class CreatureSounds;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;   // the engine memory manager
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation state
-
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* apAllocator);   // BSTArrayHeapAllocator's constructor
 void BSTArrayBase_ctor(BSTArrayBase* apBase);                 // BSTArrayBase's constructor
 
 class CreatureSounds
 {
 public:
-    static void* operator new(size_t aSize)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(aSize, 0, false);
-    }
 
     CreatureSounds()
     {

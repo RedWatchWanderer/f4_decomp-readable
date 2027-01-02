@@ -23,9 +23,7 @@ namespace Scaleform
             ZLibFile(Scaleform::File* file);
         };
 
-        class ZlibSupport
-        {
-        };
+        class ZlibSupport;
     }
 }
 

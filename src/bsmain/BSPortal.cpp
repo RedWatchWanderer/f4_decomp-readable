@@ -13,10 +13,6 @@
 
 // @f4 0x141ccb040  bsmain/BSPortal.cpp:81
 namespace ns_BSPortalSharedNode_CreateClone {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-
 class NiObject : public NiRefObject
 {
 public:
@@ -287,15 +283,9 @@ inline long AtomicDecrement(volatile long* value)
     return count;
 }
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 inline void* allocate(size_t size, unsigned alignment = 0)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, alignment, alignment != 0);
+    return MemoryManager::Instance().Allocate(size, alignment, alignment != 0);
 }
 
 class NiRefObject
@@ -334,31 +324,31 @@ class BSPortal : public Base_BSOcclusionPlane_ctor
 {
 public:
     BSPortal() throw() { shared.object = 0; second = 0; first = 0; shared.reset(); }
-    virtual void GetRTTI() {}
-    virtual void v2() {}
-    virtual void v3() {}
-    virtual void IsSwitchNode() {}
-    virtual void IsFadeNode() {}
-    virtual void IsMultiBoundNode() {}
-    virtual void IsGeometry() {}
-    virtual void IsTriStrips() {}
-    virtual void IsTriShape() {}
-    virtual void IsDynamicTriShape() {}
-    virtual void IsSegmentedTriShape() {}
-    virtual void IsSubIndexTriShape() {}
-    virtual void IsNiGeometry() {}
-    virtual void IsNiTriBasedGeom() {}
-    virtual void IsNiTriShape() {}
-    virtual void IsParticlesGeom() {}
-    virtual void IsParticleSystem() {}
-    virtual void IsLinesGeom() {}
-    virtual void IsLight() {}
-    virtual void IsBhkNiCollisionObject() {}
-    virtual void IsBhkBlendCollisionObject() {}
-    virtual void IsBhkRigidBody() {}
-    virtual void IsBhkLimitedHingeConstraint() {}
-    virtual void IsbhkNPCollisionObject() {}
-    virtual void CreateClone() {}
+    virtual void GetRTTI();
+    virtual const class NiNode* IsNode() const { return 0; }
+    virtual class NiNode* IsNode() { return 0; }
+    virtual class NiSwitchNode* IsSwitchNode() { return 0; }
+    virtual class BSFadeNode* IsFadeNode() { return 0; }
+    virtual class BSMultiBoundNode* IsMultiBoundNode() { return 0; }
+    virtual class BSGeometry* IsGeometry() { return 0; }
+    virtual class NiTriStrips* IsTriStrips() { return 0; }
+    virtual class BSTriShape* IsTriShape() { return 0; }
+    virtual class BSDynamicTriShape* IsDynamicTriShape() { return 0; }
+    virtual class BSSegmentedTriShape* IsSegmentedTriShape() { return 0; }
+    virtual class BSSubIndexTriShape* IsSubIndexTriShape() { return 0; }
+    virtual class NiGeometry* IsNiGeometry() { return 0; }
+    virtual class NiTriBasedGeom* IsNiTriBasedGeom() { return 0; }
+    virtual class NiTriShape* IsNiTriShape() { return 0; }
+    virtual class NiParticles* IsParticlesGeom() { return 0; }
+    virtual class NiParticleSystem* IsParticleSystem() { return 0; }
+    virtual class BSLines* IsLinesGeom() { return 0; }
+    virtual class NiLight* IsLight() { return 0; }
+    virtual class bhkNiCollisionObject* IsBhkNiCollisionObject() { return 0; }
+    virtual class bhkBlendCollisionObject* IsBhkBlendCollisionObject() { return 0; }
+    virtual class bhkRigidBody* IsBhkRigidBody() const { return 0; }
+    virtual class bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint() { return 0; }
+    virtual class bhkNPCollisionObject* IsbhkNPCollisionObject() { return 0; }
+    virtual void CreateClone();
     virtual BSPortal* Clone();
 
     void* first;
@@ -451,10 +441,6 @@ Portal* Portal::BSPortal_ctor()
 }
 
 // @f4 0x141ccb4b0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPortalSharedNode_dtor(void*, int);
 
 void* BSPortalSharedNode_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -462,11 +448,7 @@ void* BSPortalSharedNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPortalSharedNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

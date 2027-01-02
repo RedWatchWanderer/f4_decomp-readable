@@ -40,6 +40,8 @@
 #include "layout/BSTArray_UnreachableLocation.h"
 #include "layout/CombatState.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -139,7 +141,6 @@ void CombatUnreachableTarget_LoadGame(uint64_t self, uint64_t apLoadGameBuffer)
     const uint64_t callResult2 = reinterpret_cast<BGSLoadFormBuffer*>(apLoadGameBuffer)->GetVersion();
     if (static_cast<uint8_t>(callResult2) < 8) {
         const uint64_t callResult3 = BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, self + 0x20, 4, 4);
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(apLoadGameBuffer);
         const uint64_t callResult4 = reinterpret_cast<DispatchInterface_4f*>(apLoadGameBuffer)->GetVersion();
         if (static_cast<uint8_t>(callResult4) < 8) {
             return;
@@ -514,12 +515,6 @@ public:
     bool IsFleeing() const throw();     // IsFleeing
     char pad[0x58];
     CombatBlackboard* pCombatBlackboard;      // 0x58
-};
-
-struct TESForm
-{
-    char pad00[0x1a];
-    uint8_t cFormType;                   // 0x1a
 };
 
 class TESBoundObject;
@@ -1348,11 +1343,10 @@ float TESAIForm_GetConfidenceLevel_uchar(uint8_t);
 
 uint8_t CombatState_BoostConfidence(layout::CombatState* self)
 {
-    const uint8_t value91 = self->cCurrentConfidence;
-    if (!(static_cast<uint8_t>(static_cast<uint32_t>(value91)) >= 4)) {
-        const float callResult181 = TESAIForm_GetConfidenceLevel_uchar(static_cast<uint8_t>(static_cast<uint32_t>(value91)));
-        const float value231 = 100.0f;
-        if (!(callResult181 >= value231)) {
+    const uint8_t oldCurrentConfidence = self->cCurrentConfidence;
+    if (!(static_cast<uint8_t>(static_cast<uint32_t>(oldCurrentConfidence)) >= 4)) {
+        const float callResult181 = TESAIForm_GetConfidenceLevel_uchar(static_cast<uint8_t>(static_cast<uint32_t>(oldCurrentConfidence)));
+        if (!(callResult181 >= 100.0f)) {
             self->cCurrentConfidence = (self->cCurrentConfidence + 1);
             return 1;
         } else {
@@ -1601,14 +1595,13 @@ bool CombatState::CheckShouldFlee()
     Object5* __restrict value5;
     Actor* value6;
     int value7;
-    unsigned char result2;
+    unsigned char isChild;
     float result3;
     float fconfidence;
     float fconfidenceLevel;
     bool bresult;
     NiRefObject* sub2;
-    long result5;
-    void* result6;
+    long oldRefCount;
     if (pCombatController->hTarget != 0)
     {
         tmp = pCombatController->hAttacker;
@@ -1630,8 +1623,8 @@ bool CombatState::CheckShouldFlee()
         spattacker.tmp2.m8 = value6;
         if ((value7 & 0x1e0000) != 0xe0000)
         {
-            result2 = value6->IsChild();
-            if (result2 == 0)
+            isChild = value6->IsChild();
+            if (isChild == 0)
             {
                 auto t1 = pCombatController->pCombatInventory;
                 result3 = CombatInventory_CalculateMaximumDPS(t1, 0);
@@ -1653,10 +1646,10 @@ bool CombatState::CheckShouldFlee()
         if (value5 != 0)
         {
             sub2 = (NiRefObject*)&value5->m20;
-            result5 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
-            if (((result5 - 1) & 0x3ff) == 0)
+            oldRefCount = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
+            if (((oldRefCount - 1) & 0x3ff) == 0)
             {
-                result6 = sub2->DeleteThis();
+                sub2->DeleteThis();
             }
         }
         return bresult;
@@ -1670,11 +1663,7 @@ extern uint32_t HidingBlackboardFlag_uiFlag;
 
 bool CombatState_IsHiding(layout::CombatState* self)
 {
-    CombatController* value1 = self->pCombatController;
-    CombatBlackboard* value2 = value1->pCombatBlackboard;
-    const uint32_t value3 = value2->uiFlags;
-    const uint32_t value4 = HidingBlackboardFlag_uiFlag;
-    return (value4 & value3) > 0;
+    return (HidingBlackboardFlag_uiFlag & self->pCombatController->pCombatBlackboard->uiFlags) > 0;
 }
 
 // @f4 0x14108e730  game/ai/combat/CombatState.cpp:670
@@ -2238,9 +2227,9 @@ void CombatState::LoadGame(BGSLoadFormBuffer *apLoadGameBuffer) {
   unsigned locations = apLoadGameBuffer->LoadVariableSizedValue();
   BSTArray_UnreachableLocation_BSTArrayHeapAllocator_SetSize(&UnreachableLocations, locations);
   for (unsigned i = 0; i < locations; ++i) {
-    UnreachableLocation &entry = UnreachableLocations[i];
-    entry.Location.LoadGame(apLoadGameBuffer);
-    entry.fTimeStamp.LoadGame(apLoadGameBuffer);
+    UnreachableLocation &unreachableLocation = UnreachableLocations[i];
+    unreachableLocation.Location.LoadGame(apLoadGameBuffer);
+    unreachableLocation.fTimeStamp.LoadGame(apLoadGameBuffer);
   }
   unsigned threats = apLoadGameBuffer->LoadVariableSizedValue();
   BSTArray_NiPointer_CombatThreat_BSTArrayHeapAllocator_SetSize(&AnticipatedThreatArray, threats);
@@ -3264,66 +3253,27 @@ void UnreachableLocationArray::BSTArray_UnreachableLocation_BSTArrayHeapAllocato
 }   // namespace ns_BSTArray_UnreachableLocation_BSTArrayHeapAllocator_dtor
 
 // @f4 0x141090e40  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_CombatThreat_operator_assign_CombatState(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_CombatThreat_operator_assign {
+// Only the counted base of the class matters here.
+class CombatThreat : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatThreat_operator_assign
+template NiPointer<ns_NiPointer_CombatThreat_operator_assign::CombatThreat>&
+    NiPointer<ns_NiPointer_CombatThreat_operator_assign::CombatThreat>::operator=(
+        const NiPointer<ns_NiPointer_CombatThreat_operator_assign::CombatThreat>&);
+
 
 // @f4 0x141090e80  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct CombatThreat {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+namespace ns_NiPointer_CombatThreat_operator_assign_2 {
+// Only the counted base of the class matters here.
+class CombatThreat : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatThreat_operator_assign_2
+template NiPointer<ns_NiPointer_CombatThreat_operator_assign_2::CombatThreat>&
+    NiPointer<ns_NiPointer_CombatThreat_operator_assign_2::CombatThreat>::operator=(
+        ns_NiPointer_CombatThreat_operator_assign_2::CombatThreat*);
 
-struct RefCell42a {
-    CombatThreat* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CombatThreat_operator_assign_CombatState_2(RefCell42a* self, CombatThreat* apObject)
-{
-    CombatThreat* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141090fc0
 namespace ns_NiPointer_CombatThreat_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
 struct CombatThreat {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -3344,9 +3294,7 @@ NiPointer_CombatThreat* NiPointer_CombatThreat_scalar_deleting_dtor(NiPointer_Co
     }
 
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+        operator delete(holder);
     }
 
     return holder;

@@ -1,4 +1,7 @@
 // Functions of shared/pathfinding/searches/PathingRequestClosePoint in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <intrin.h>
 #include <stdint.h>
@@ -15,6 +18,11 @@
 #include "BSPathingLocation.h"
 #include "layout/BSTSmartPointer_IValidateGoalFunctor.h"
 #include "layout/PathingRequestClosePoint.h"
+#include "fields/PathingRequestClosePoint.h"
+#include "MemoryManager.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
+#include "NewOverloads.h"
 
 // @f4 0x14078e5e0  shared/pathfinding/searches/PathingRequestClosePoint.cpp:35
 namespace ns_PathingRequestClosePoint_ctor {
@@ -101,7 +109,7 @@ extern "C" void* PathingRequestClosePoint_vftable;
 struct Cls {
     uint8_t unk00[0x140];
     void* spValidGoalFunc;
-    uint8_t unk148[0x30];
+    uint8_t MinDistLoc[0x30];
     float fMinDistance;
     float fMaxDistance;
     uint8_t bPreferredTrisOnly;
@@ -119,7 +127,7 @@ extern "C" Cls* PathingRequestClosePoint_ctor_2(Cls* self, Cls* other)
     if (rax != nullptr) {
         _InterlockedIncrement(&reinterpret_cast<RefCounted*>(rax)->refCount);
     }
-    BSPathingLocation_ctor_2(&self->unk148, &other->unk148);
+    BSPathingLocation_ctor_2(&self->MinDistLoc, &other->MinDistLoc);
     self->fMinDistance = other->fMinDistance;
     self->fMaxDistance = other->fMaxDistance;
     self->bPreferredTrisOnly = other->bPreferredTrisOnly;
@@ -336,19 +344,17 @@ public:
 void PathingRequestClosePoint_Write(uint64_t self, uint64_t arStream)
 {
     PathingRequest_Write();
-    const float value3 = *reinterpret_cast<const float*>(self + 0x178);
-    reinterpret_cast<DispatchInterface_23*>(arStream)->DoWrite(value3);
-    const float value6 = *reinterpret_cast<const float*>(self + 0x17c);
-    reinterpret_cast<DispatchInterface_34*>(arStream)->DoWrite(value6);
-    const uint8_t value9 = *reinterpret_cast<const uint8_t*>(self + 0x180);
-    reinterpret_cast<DispatchInterface_44*>(arStream)->DoWrite(static_cast<uint32_t>(value9));
-    const uint8_t value12 = *reinterpret_cast<const uint8_t*>(self + 0x181);
-    reinterpret_cast<DispatchInterface_54*>(arStream)->DoWrite(static_cast<uint32_t>(value12));
+    reinterpret_cast<DispatchInterface_23*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x178));
+    reinterpret_cast<DispatchInterface_34*>(arStream)->DoWrite(*reinterpret_cast<const float*>(self + 0x17c));
+    const uint8_t preferredTrisOnly = *reinterpret_cast<const uint8_t*>(self + 0x180);
+    reinterpret_cast<DispatchInterface_44*>(arStream)->DoWrite(static_cast<uint32_t>(preferredTrisOnly));
+    const uint8_t nonPreferredTrisOnly = *reinterpret_cast<const uint8_t*>(self + 0x181);
+    reinterpret_cast<DispatchInterface_54*>(arStream)->DoWrite(static_cast<uint32_t>(nonPreferredTrisOnly));
     BSPathingLocation_Write(self + 0x148, arStream);
-    const uint8_t value16 = *reinterpret_cast<const uint8_t*>(self + 0x182);
-    reinterpret_cast<DispatchInterface_73*>(arStream)->DoWrite(static_cast<uint32_t>(value16));
-    const uint8_t value19 = *reinterpret_cast<const uint8_t*>(self + 0x183);
-    reinterpret_cast<DispatchInterface_8d*>(arStream)->DoWrite(static_cast<uint32_t>(value19));
+    const uint8_t stochastic = *reinterpret_cast<const uint8_t*>(self + 0x182);
+    reinterpret_cast<DispatchInterface_73*>(arStream)->DoWrite(static_cast<uint32_t>(stochastic));
+    const uint8_t succeeded = *reinterpret_cast<const uint8_t*>(self + 0x183);
+    reinterpret_cast<DispatchInterface_8d*>(arStream)->DoWrite(static_cast<uint32_t>(succeeded));
 }
 
 // @f4 0x14078e920  shared/pathfinding/searches/PathingRequestClosePoint.cpp:119
@@ -497,38 +503,13 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestClosePoint(Fa
 // @f4 0x14078ebd0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct IValidateGoalFunctor {
+struct IValidateGoalFunctor : public BSIntrusiveRefCounted {
     virtual ~IValidateGoalFunctor();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_IValidateGoalFunctor {
-    IValidateGoalFunctor* pPtr;
-
-    BSTSmartPointer_IValidateGoalFunctor* BSTSmartPointer_operator_assign_PathingRequestClosePoint(const BSTSmartPointer_IValidateGoalFunctor& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_IValidateGoalFunctor* BSTSmartPointer_IValidateGoalFunctor::BSTSmartPointer_operator_assign_PathingRequestClosePoint(const BSTSmartPointer_IValidateGoalFunctor& aRhs)
-{
-    IValidateGoalFunctor* newObject = aRhs.pPtr;
-    IValidateGoalFunctor* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint::IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint::IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_PathingRequestClosePoint::IValidateGoalFunctor, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x14078ec10  bssystem/BSTSmartPointer.h:175
 // A counted pointer.  src: modding community (BSTSmartPointer)
@@ -554,13 +535,7 @@ RefPtr* RefPtr::BSTSmartPointer_operator_assign_PathingRequestClosePoint_2(RefOb
 
 // @f4 0x14078ec90
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PathingRequestClosePoint {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingRequest_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestClosePoint(PolymorphicObject* object, uint32_t flags)
@@ -569,12 +544,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestClosePoint(Polymorp
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -583,13 +553,7 @@ void* AutoRegisterCreator_scalar_deleting_dtor_PathingRequestClosePoint(Polymorp
 
 // @f4 0x14078ece0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PathingRequestClosePoint {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingRequest_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestClosePoint(PolymorphicObject* object, uint32_t flags)
@@ -598,12 +562,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestClosePoint(Polymorp
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -612,13 +571,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestClosePoint(Polymorp
 
 // @f4 0x14078ed30
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestClosePoint {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingRequest_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestClosePoint(PolymorphicObject* object, uint32_t flags)
@@ -627,12 +580,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -649,12 +597,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<PathingRequestClosePoint, BSPathingRequest>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -662,10 +604,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestClosePoint_Scalar
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -674,10 +613,6 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestClosePoint_Scalar
 namespace ns_PathingRequestClosePoint_scalar_deleting_dtor {
 extern "C" void BSPathingLocation_dtor(void* self);
 extern "C" void PathingRequest_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct PathingRequestClosePoint_scalar_deleting_dtor_Ref {
     void* vtable;
@@ -701,10 +636,7 @@ extern "C" void* PathingRequestClosePoint_scalar_deleting_dtor(layout::PathingRe
     PathingRequest_dtor(self);
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
 
     return self;

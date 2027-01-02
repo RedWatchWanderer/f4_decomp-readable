@@ -95,14 +95,14 @@ struct hkStringPtr;
 
 struct hkStringPtr
 {
-	unsigned __int64 u0;
+	unsigned __int64 m_stringAndFlag;
 };
 
 void assign_hkStringPtr(unsigned __int64, unsigned __int64, unsigned int);
 
 unsigned __int64 hkStringPtr_operator_assign(unsigned __int64 auiArg0, hkStringPtr* string, unsigned int auiArg2)
 {
-	assign_hkStringPtr(auiArg0, string->u0 & 0xfffffffffffffffe, auiArg2 | 0xffffffff);
+	assign_hkStringPtr(auiArg0, string->m_stringAndFlag & 0xfffffffffffffffe, auiArg2 | 0xffffffff);
 	return auiArg0;
 }
 }   // namespace ns_hkStringPtr_operator_assign
@@ -190,7 +190,7 @@ void hkString_strNcpy(void* destination, void* source, int count);
 struct ThreadContext
 {
     uint8_t unk00[0x58];
-    void* unk58;
+    void* m_heap;
 };
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
@@ -203,7 +203,7 @@ char* strNdup_hkStringPtr(void* src, int maxlen)
         copyLength = maxlen;
 
     ThreadContext* threadContext = (ThreadContext*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    char* buffer = (char*)hkMemoryRouter_easyAlloc(threadContext->unk58, copyLength + 1);
+    char* buffer = (char*)hkMemoryRouter_easyAlloc(threadContext->m_heap, copyLength + 1);
 
     hkString_strNcpy(buffer, src, copyLength);
     buffer[copyLength] = 0;

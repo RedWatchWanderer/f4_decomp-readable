@@ -27,6 +27,8 @@
 #include "types/TBO_InstanceData.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "types/BGSSaveFormBuffer.h"
+#include "NewOverloads.h"
 
 // @f4 0x140d09300  game/savegame/buffers/BGSSaveFormBuffer.cpp:19
 namespace ns_BGSSaveFormBuffer_ctor {
@@ -97,9 +99,6 @@ namespace ns_BGSSaveFormBuffer_GetReference {
 
 
 // Private stand-ins until include/ has the types.
-class TESFile;
-class BGSSaveFormBuffer;
-class BGSVoiceType;
 template <class Key, class Value> class BSTHashMap;
 
 namespace BGSMod
@@ -113,20 +112,15 @@ namespace BGSMod
 
 
 
-// src: RTTI (BGSSaveFormBuffer); its vtable has four slots (f4decomp symbol map), 01 named by its offset
-class BGSSaveFormBuffer : public BGSSaveGameBuffer
-{
-public:
-    virtual TESForm* GetForm();
-    virtual TESObjectREFR* GetReference();
-};
+}   // namespace ns_BGSSaveFormBuffer_GetReference
 
 TESObjectREFR* BGSSaveFormBuffer::GetReference()
 {
+    using namespace ns_BGSSaveFormBuffer_GetReference;
     TESForm* pform = GetForm();
     return pform ? pform->IsReference() : NULL;
 }
-}   // namespace ns_BGSSaveFormBuffer_GetReference
+
 
 // @f4 0x140d09590  game/savegame/buffers/BGSSaveFormBuffer.cpp:101
 namespace ns_BGSSaveFormBuffer_GetActor {
@@ -187,8 +181,7 @@ uint64_t GetSizeTypeSize(uint32_t);
 
 uint64_t BGSSaveFormBuffer_GetOverhead(uint64_t self)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x14);
-    const uint64_t callResult1 = GetSizeTypeForSize(value1);
+    const uint64_t callResult1 = GetSizeTypeForSize(*reinterpret_cast<const uint32_t*>(self + 0x14));
     const uint64_t callResult2 = GetSizeTypeSize(static_cast<uint32_t>(callResult1));
     return (static_cast<uint64_t>((static_cast<uint32_t>(callResult2) + static_cast<uint32_t>(callResult2))) + 9);
 }
@@ -290,22 +283,14 @@ bool BGSSaveFormBuffer_lambda_8eea840d_helper_func_cdecl(void* aHandle)
 }   // namespace ns_BGSSaveFormBuffer_lambda_8eea840d_helper_func_cdecl
 
 // @f4 0x140d09830
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSSaveGameBuffer_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSSaveFormBuffer_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSSaveGameBuffer_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -102,10 +102,6 @@ namespace hclNSObjectSpaceDeformer
 			}
 		};
 
-		struct VertexData
-		{
-			hkVector4f m_blendValue;
-		};
 	};
 
 	struct SIMDComponent : public BaseComponent
@@ -224,17 +220,6 @@ public:
 		enum { NUM_BLENDS = 1 };
 		hkUint16 m_vertexIndices[16];
 		hkUint16 m_boneIndices[16];
-	};
-
-	struct LocalBlockUnpackedPNTB
-	{
-		hkVector4f m_localPosition[16];
-		hkVector4f m_localNormal[16];
-		hkVector4f m_localTangent[16];
-		hkVector4f m_localBiTangent[16];
-		static __forceinline const hkVector4f* getNormal(const LocalBlockUnpackedPNTB* b) { return b->m_localNormal; }
-		static __forceinline const hkVector4f* getTangent(const LocalBlockUnpackedPNTB* b) { return b->m_localTangent; }
-		static __forceinline const hkVector4f* getBiTangent(const LocalBlockUnpackedPNTB* b) { return b->m_localBiTangent; }
 	};
 
 	struct LocalBlockPNTB

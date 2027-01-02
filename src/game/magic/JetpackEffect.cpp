@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSSoundHandle.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -190,8 +191,7 @@ uint64_t JetpackEffect_JetpackStop(uint64_t);
 
 uint32_t JetpackEffect_ProcessEvent(uint64_t self, const MenuModeChangeEvent* arEvt)
 {
-    const uint8_t value1 = arEvt->bEnteringMenuMode;
-    if (value1 == 0) {
+    if (arEvt->bEnteringMenuMode == 0) {
         return Continue;
     }
     const uint8_t value2 = *reinterpret_cast<const uint8_t*>(self + 0x10);
@@ -597,10 +597,6 @@ bool JetpackEffect_lambda_9e9998f3_helper_func_cdecl(ManagedObject* const& aHand
 
 // @f4 0x140c61710
 namespace ns_JetpackEffect_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct JetpackEffect
 {
 	char pad00[0xb8];
@@ -619,9 +615,7 @@ JetpackEffect* JetpackEffect_scalar_deleting_dtor(JetpackEffect* apThis, unsigne
 	ActiveEffect_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }

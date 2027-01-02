@@ -3,6 +3,7 @@
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdio.h>
 #include <string.h>
 #include <io.h>
@@ -177,9 +178,7 @@ bool ArchiveManager::OpenMasterArchives()
             pfilename = list;
             strtok_s(list, ",", &list);
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(pstringAlloc, false);
+        operator delete[](pstringAlloc);
         GetTickCount64();
     }
     return bResult;
@@ -260,16 +259,6 @@ Archive* ArchiveManager::GetArchive(const char* apArchiveName)
 namespace ns_ArchiveManager_GetFile {
 enum ARCHIVE_TYPE { ARCHIVE_TYPE_ALL = 0xffff };
 class ArchiveFile;
-struct NiRefObject {
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long m_uiRefCount;
-  void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
-    if (!newRefCount)
-      DeleteThis();
-  }
-};
 class Archive {
 public:
   char streamState[0x1b0];
@@ -405,16 +394,6 @@ ArchiveFile *ArchiveManager::GetFile(const char *apFileName,
 // @f4 0x141b5b130  bssystem/Archive.cpp:865
 namespace ns_ArchiveManager_GetArchiveForFile {
 enum ARCHIVE_TYPE { ARCHIVE_TYPE_ALL = 0xffff };
-struct NiRefObject {
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long m_uiRefCount;
-  void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
-    if (!newRefCount)
-      DeleteThis();
-  }
-};
 class Archive {
 public:
   char streamState[0x1b0];
@@ -550,16 +529,6 @@ public:
   unsigned iCRC;
   static void MakeDirAndFile(char const *apString, BSHash &arDirHash,
                              BSHash &arFileHash);
-};
-struct NiRefObject {
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long m_uiRefCount;
-  void DecRefCount() {
-    long count = _InterlockedDecrement(&m_uiRefCount);
-    if (count == 0)
-      DeleteThis();
-  }
 };
 class Archive {
 public:
@@ -887,12 +856,6 @@ public:
 
 // src: PC_PDB_2019 (the archive and file classes): only the members this function reads, at the offsets the
 // class layouts give.
-class BSFileEntry : public BSHash
-{
-public:
-    unsigned int iSize;
-    unsigned int iOffset;
-};
 
 class BSDirectoryEntry : public BSHash
 {
@@ -1034,17 +997,6 @@ public:
     if (value > other.value)
       return 1;
     return 0;
-  }
-};
-
-struct NiRefObject {
-  virtual ~NiRefObject();
-  virtual void DeleteThis();
-  long m_uiRefCount;
-  void DecRefCount() {
-    unsigned newRefCount = _InterlockedDecrement(&m_uiRefCount);
-    if (!newRefCount)
-      DeleteThis();
   }
 };
 
@@ -1338,17 +1290,17 @@ void ArchiveManager::LoadInvalidationFile(const char* apFileName)
 			if (strstr(pstring, "\\"))
 			{
 				if (!ArchiveManager_pInvalidateDirectoryHashes)
-					ArchiveManager_pInvalidateDirectoryHashes = new (MemoryManager::Instance().Allocate(sizeof(BSTArray<BSHash*>), 0, false)) BSTArray<BSHash*>;
+					ArchiveManager_pInvalidateDirectoryHashes = new (operator new(sizeof(BSTArray<BSHash*>))) BSTArray<BSHash*>;
 				const char* pstring2 = pstring;
 				if (pstring[0] == '\\')
 					pstring2 = pstring + 1;
-				ArchiveManager_pInvalidateDirectoryHashes->push_back(new (MemoryManager::Instance().Allocate(sizeof(BSHash), 0, false)) BSHash(pstring2, static_cast<BSHash::HASHPROCESS>(::BSHash::HASH_DIRECTORY)));
+				ArchiveManager_pInvalidateDirectoryHashes->push_back(new BSHash(pstring2, static_cast<BSHash::HASHPROCESS>(::BSHash::HASH_DIRECTORY)));
 			}
 			else
 			{
 				if (!ArchiveManager_pInvalidateFileNameHashes)
-					ArchiveManager_pInvalidateFileNameHashes = new (MemoryManager::Instance().Allocate(sizeof(BSTArray<BSHash*>), 0, false)) BSTArray<BSHash*>;
-				ArchiveManager_pInvalidateFileNameHashes->push_back(new (MemoryManager::Instance().Allocate(sizeof(BSHash), 0, false)) BSHash(pstring, static_cast<BSHash::HASHPROCESS>(::BSHash::HASH_FILENAME)));
+					ArchiveManager_pInvalidateFileNameHashes = new (operator new(sizeof(BSTArray<BSHash*>))) BSTArray<BSHash*>;
+				ArchiveManager_pInvalidateFileNameHashes->push_back(new BSHash(pstring, static_cast<BSHash::HASHPROCESS>(::BSHash::HASH_FILENAME)));
 			}
 		}
 		// Q14: the file is deleted in each branch; one delete after the if gives an rsi/rdi rotation and moves the
@@ -1607,27 +1559,6 @@ bool ArchiveManager::InvalidateFile(const char* apFileName)
 
 // @f4 0x141b5f200  bssystem/Archive.cpp:3565
 namespace ns_CompressedArchiveFile_ctor {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-    // src: PC_PDB_2019 (bound names)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    void Deallocate(void* block, bool aligned);
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // zlib's stream, as its public header declares it (zlib 1.2.7).  src: zlib.h
 // zlib's inflateInit_ and inflateEnd, called by placeholder (the shared symbol map does not bind them).
 // src: modding community (Buffout 4 PDB names)
@@ -1648,12 +1579,11 @@ extern unsigned __int64 ArchiveManager_uiArchiveFileBufferSizeS;
 // A block from the game's heap.  src: reasoned
 inline void* HeapAllocate(size_t size)
 {
-    return MemoryManager::GetSingleton().Allocate(size, 0, false);
+    return operator new[](size);
 }
 // A zlib stream with its inflate state in the same block.  src: reasoned
 struct ArchiveInflateStream {
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     z_stream_s kStream;
     uint8_t kState[0x1be8];
 };

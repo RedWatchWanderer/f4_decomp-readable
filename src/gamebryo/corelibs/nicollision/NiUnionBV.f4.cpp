@@ -2,32 +2,16 @@
 #include "f4_common.h"
 #include "shared/NiBoundingVolume.h"
 #include "NiTransform.h"
+#include "NewOverloads.h"
 
 // @f4 0x141bf1e90  gamebryo/corelibs/nicollision/NiUnionBV.cpp:348
 namespace ns_NiUnionBV_CreateFromStream {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t stSize, unsigned int uiAlignment, bool bAligned);
-protected:
-    static void UpdateInitState(char* pInstance, unsigned int* puiState);
-};
-
 void* NiMalloc(size_t stSize);
 
 class NiStream;
 
 class NiMemObject {
 public:
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 };
 
@@ -156,24 +140,6 @@ NiUnionBV::NiUnionBV() : m_kBoundingVolume(2, 1)
 
 // @f4 0x141bf2370  gamebryo/corelibs/nicollision/NiUnionBV.cpp:89
 namespace ns_NiUnionBV_Create {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* fence);
-};
-
 void* NiMalloc(size_t size);
 
 template <class T>
@@ -242,10 +208,6 @@ public:
 class NiBoundingVolume
 {
 public:
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
-    }
 
     virtual ~NiBoundingVolume();
     // Slots 0x08-0x28 are not used here: placeholders.

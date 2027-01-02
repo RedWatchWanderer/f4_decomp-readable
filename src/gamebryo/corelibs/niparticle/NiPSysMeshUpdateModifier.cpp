@@ -15,12 +15,12 @@
 #include "types/NiNode.h"
 #include "layout/NiTObjectArray_NiAVObject.h"
 #include "shared/NiBinaryStream.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c65330  gamebryo/corelibs/niparticle/NiPSysMeshUpdateModifier.cpp:110
 namespace ns_NiPSysMeshUpdateModifier_CreateClone {
 struct NiAVObject;
 struct NiCloningProcess;
-struct MemoryManager;
 
 extern const void* const NiTObjectArray_NiPointer_NiAVObject_vftable[];
 
@@ -53,11 +53,7 @@ struct NiPSysMeshUpdateModifier
 };
 
 extern __declspec(thread) int32_t etMemContextS;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void NiPSysModifier_ctor(NiPSysMeshUpdateModifier* modifier);
 void NiPSysMeshUpdateModifier_CopyMembers(const NiPSysMeshUpdateModifier* source, NiPSysMeshUpdateModifier* clone,
                    NiCloningProcess& process);
@@ -89,10 +85,8 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_CreateClone(NiPSysMeshUpdateM
     AllocationContext context;
     context.Enter(0x3e);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     NiPSysMeshUpdateModifier* allocation = static_cast<NiPSysMeshUpdateModifier*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysMeshUpdateModifier), 0, false));
+        operator new(sizeof(NiPSysMeshUpdateModifier)));
     NiPSysMeshUpdateModifier* clone = allocation ? InitializeMeshModifier(allocation) : 0;
     NiPSysMeshUpdateModifier_CopyMembers(source, clone, kCloning);
 
@@ -257,10 +251,10 @@ void NiPSysModifier_SaveBinary(NiPSysMeshUpdateModifier* modifier, NiStream& str
 void SaveBinary(NiPSysMeshUpdateModifier* modifier, NiStream& kStream)
 {
     NiPSysModifier_SaveBinary(modifier, kStream);
-    unsigned int count = modifier->m_kMeshes_m_usSize;
+    unsigned int uiSize = modifier->m_kMeshes_m_usSize;
     NiBinaryStream* output = kStream.m_pkOstr;
-    output->Write(&count, sizeof(count));
-    for (unsigned int ui = 0; ui < count; ++ui) {
+    output->Write(&uiSize, sizeof(uiSize));
+    for (unsigned int ui = 0; ui < uiSize; ++ui) {
         kStream.SaveLinkID(modifier->m_kMeshes_m_pBase[ui]);
     }
 }
@@ -353,22 +347,18 @@ public:
 void NiPSysMeshUpdateModifier_ProcessClone(NiPSysMeshUpdateModifier* self, uint64_t kCloning)
 {
     const uint64_t callResult211 = NiPSysModifier_ProcessClone();
-    const uint16_t value281 = self->m_kMeshes.m_usSize;
     uint64_t loopValue1 = callResult211;
     uint32_t ui = 0;
-    if (!(static_cast<uint16_t>(0) >= value281)) {
+    if (!(static_cast<uint16_t>(0) >= self->m_kMeshes.m_usSize)) {
         for (;;) {
-            layout::NiPointer_NiAVObject* value341 = self->m_kMeshes.m_pBase;
-            loopValue1 = reinterpret_cast<uint64_t>(value341);
+            loopValue1 = reinterpret_cast<uint64_t>(self->m_kMeshes.m_pBase);
             const uint64_t value381 = *reinterpret_cast<const uint64_t*>(loopValue1 + (static_cast<uint64_t>(ui) * 8));
             if (value381 != 0) {
-                const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value381);
-                loopValue1 = value471;
+                loopValue1 = *reinterpret_cast<const uint64_t*>(value381);
                 const uint64_t callResult531 = reinterpret_cast<DispatchInterface_35*>(value381)->ProcessClone(kCloning);
                 loopValue1 = callResult531;
             }
-            const uint16_t value591 = self->m_kMeshes.m_usSize;
-            loopValue1 = static_cast<uint64_t>(static_cast<uint32_t>(value591));
+            loopValue1 = static_cast<uint64_t>(static_cast<uint32_t>(self->m_kMeshes.m_usSize));
             ui = (ui + 1);
             if (!(ui < static_cast<uint32_t>(loopValue1))) {
                 break;
@@ -570,7 +560,6 @@ void CreateNS_NiPSysMeshUpdateModifier_Create(void)
 // @f4 0x141c65e40
 namespace ns_NiPSysMeshUpdateModifier_scalar_deleting_dtor {
 struct NiAVObject;
-struct MemoryManager;
 
 struct NiTObjectArray_NiPointer_NiAVObject
 {
@@ -598,13 +587,9 @@ struct NiPSysMeshUpdateModifier : ParticleModifier
 };
 
 extern const void* const NiTArray_vftable_NiAVObject_NiTNewInterface[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void NiTNewInterface_NiPointer_NiAVObject_Deallocate(NiAVObject** objects);
 void NiPSysModifier_dtor(ParticleModifier* modifier);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_scalar_deleting_dtor(NiPSysMeshUpdateModifier* modifier, uint32_t deletionFlags)
 {
@@ -613,11 +598,7 @@ NiPSysMeshUpdateModifier* NiPSysMeshUpdateModifier_scalar_deleting_dtor(NiPSysMe
     NiPSysModifier_dtor(modifier);
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, modifier, false);
+        operator delete(modifier);
     }
     return modifier;
 }
@@ -756,7 +737,7 @@ class Object
 {
 public:
     virtual void Unknown00();
-    virtual void Destroy();
+    virtual void DeleteThis();
     volatile long refCount;     // 0x08
 };
 
@@ -790,7 +771,7 @@ Ptr* NiTArray_RemoveEnd_NiTNewInterface(Stack* self, Ptr* out, void* unused1, vo
     {
         *slot = 0;
         if (AtomicDecrement(&old->refCount) == 0)
-            old->Destroy();
+            old->DeleteThis();
     }
     if (top)
         --self->count;
@@ -799,7 +780,7 @@ Ptr* NiTArray_RemoveEnd_NiTNewInterface(Stack* self, Ptr* out, void* unused1, vo
         _InterlockedIncrement(&top->refCount);
     out->p = top;
     if (top && AtomicDecrement(&top->refCount) == 0)
-        top->Destroy();
+        top->DeleteThis();
     return out;
 }
 

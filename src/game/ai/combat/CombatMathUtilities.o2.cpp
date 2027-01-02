@@ -105,7 +105,7 @@ NiPoint3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Cone_2(NiPoi
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_2 {
 struct CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace {
     uint32_t field_00;
-    Vector3 field_04;
+    Vector3 mShape;
     float mShape_m_Plane_Normal_z;
     float mShape_m_Plane_fPosition;
     float mShape_Point_x;
@@ -126,7 +126,7 @@ Vector3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_2(Vector3* re
     float negatedZ = -arDirection->z;
     Vector3 negated = { negatedX, negatedY, negatedZ };
     Vector3 support2;
-    CombatMathUtilities_CalculateSupport_HalfSpace(&support2, &arShape2->field_04, &negated);
+    CombatMathUtilities_CalculateSupport_HalfSpace(&support2, &arShape2->mShape, &negated);
     if (arShape2->Translation.x * negatedX + arShape2->Translation.y * negatedY + arShape2->Translation.z * negatedZ > 0.0f) {
         support2.x += arShape2->Translation.x;
         support2.y += arShape2->Translation.y;
@@ -141,18 +141,6 @@ Vector3* CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_2(Vector3* re
 
 // @f4 0x14093f130  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Point_2 {
-
-struct AABB {
-    NiPoint3 minPt;
-    NiPoint3 maxPt;
-    NiPoint3 Support(const NiPoint3& d) const {
-        return NiPoint3(
-            (d.x > 0.0f) ? maxPt.x : minPt.x,
-            (d.y > 0.0f) ? maxPt.y : minPt.y,
-            (d.z > 0.0f) ? maxPt.z : minPt.z
-        );
-    }
-};
 
 struct Point {
     NiPoint3 pt;
@@ -175,8 +163,8 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Point {
 NiPoint3 ComputeSupportDiff(const void* arShape1, const CombatMathUtilities_SweptShape_CombatMathUtilities_Point& arShape2, const NiPoint3& arDirection) {
     NiPoint3 support1 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape1, arDirection);
     NiPoint3 negDir = -arDirection;
-    NiPoint3 supB = arShape2.Support(negDir);
-    return support1 - supB;
+    NiPoint3 support2 = arShape2.Support(negDir);
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_HalfSpace_SweptShape_Point_2
 
@@ -329,11 +317,6 @@ struct AABB {
     }
 };
 
-struct Point {
-    NiPoint3 pt;
-    NiPoint3 Support(const NiPoint3&) const { return pt; }
-};
-
 struct CombatMathUtilities_Point {
     uint32_t headerData[1];
     NiPoint3 m_Point;
@@ -393,21 +376,9 @@ public:
     float fLength;
 };
 
-class Cone : public ShapeT<Cone> {
-public:
-    NiPoint3 Apex;
-    NiPoint3 Axis;
-    float fAngleCos;
-    float fAngleSin;
-    float fLength;
-};
+class Cone;
 
-class HalfSpace : public ShapeT<HalfSpace> {
-public:
-    NiPoint3 Normal;
-    float fConstant;
-    NiPoint3 PointOnPlane;
-};
+class HalfSpace;
 
 class __declspec(align(16)) Box : public ShapeT<Box> {
 public:
@@ -501,23 +472,6 @@ struct NiPoint3 {
     }
 };
 
-struct AABB {
-    NiPoint3 minPt;
-    NiPoint3 maxPt;
-    NiPoint3 Support(const NiPoint3& d) const {
-        return NiPoint3(
-            (d.x > 0.0f) ? maxPt.x : minPt.x,
-            (d.y > 0.0f) ? maxPt.y : minPt.y,
-            (d.z > 0.0f) ? maxPt.z : minPt.z
-        );
-    }
-};
-
-struct Point {
-    NiPoint3 pt;
-    NiPoint3 Support(const NiPoint3&) const { return pt; }
-};
-
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Capsule(const void* shape, const NiPoint3& dir);
 struct CombatMathUtilities_Point {
     uint32_t headerData[1];
@@ -559,23 +513,6 @@ struct NiPoint3 {
         s += x * o.x;
         return s + z * o.z;
     }
-};
-
-struct AABB {
-    NiPoint3 minPt;
-    NiPoint3 maxPt;
-    NiPoint3 Support(const NiPoint3& d) const {
-        return NiPoint3(
-            (d.x > 0.0f) ? maxPt.x : minPt.x,
-            (d.y > 0.0f) ? maxPt.y : minPt.y,
-            (d.z > 0.0f) ? maxPt.z : minPt.z
-        );
-    }
-};
-
-struct Point {
-    NiPoint3 pt;
-    NiPoint3 Support(const NiPoint3&) const { return pt; }
 };
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Cone(const void* shape, const NiPoint3& dir);
@@ -621,23 +558,6 @@ struct NiPoint3 {
     }
 };
 
-struct AABB {
-    NiPoint3 minPt;
-    NiPoint3 maxPt;
-    NiPoint3 Support(const NiPoint3& d) const {
-        return NiPoint3(
-            (d.x > 0.0f) ? maxPt.x : minPt.x,
-            (d.y > 0.0f) ? maxPt.y : minPt.y,
-            (d.z > 0.0f) ? maxPt.z : minPt.z
-        );
-    }
-};
-
-struct Point {
-    NiPoint3 pt;
-    NiPoint3 Support(const NiPoint3&) const { return pt; }
-};
-
 extern NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(const void* shape, const NiPoint3& dir);
 struct CombatMathUtilities_Point {
     uint32_t headerData[1];
@@ -679,23 +599,6 @@ struct NiPoint3 {
         s += x * o.x;
         return s + z * o.z;
     }
-};
-
-struct AABB {
-    NiPoint3 minPt;
-    NiPoint3 maxPt;
-    NiPoint3 Support(const NiPoint3& d) const {
-        return NiPoint3(
-            (d.x > 0.0f) ? maxPt.x : minPt.x,
-            (d.y > 0.0f) ? maxPt.y : minPt.y,
-            (d.z > 0.0f) ? maxPt.z : minPt.z
-        );
-    }
-};
-
-struct Point {
-    NiPoint3 pt;
-    NiPoint3 Support(const NiPoint3&) const { return pt; }
 };
 
 struct CombatMathUtilities_Point {
@@ -752,11 +655,6 @@ struct AABB {
     }
 };
 
-struct Point {
-    NiPoint3 pt;
-    NiPoint3 Support(const NiPoint3&) const { return pt; }
-};
-
 struct CombatMathUtilities_Point {
     uint32_t headerData[1];
     NiPoint3 m_Point;
@@ -784,23 +682,6 @@ NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const Com
 // @f4 0x140940240  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Box_2 {
 
-struct AABB {
-    NiPoint3 minPt;
-    NiPoint3 maxPt;
-    NiPoint3 Support(const NiPoint3& d) const {
-        return NiPoint3(
-            (d.x > 0.0f) ? maxPt.x : minPt.x,
-            (d.y > 0.0f) ? maxPt.y : minPt.y,
-            (d.z > 0.0f) ? maxPt.z : minPt.z
-        );
-    }
-};
-
-struct Point {
-    NiPoint3 pt;
-    NiPoint3 Support(const NiPoint3&) const { return pt; }
-};
-
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Box(const void* shape, const NiPoint3& dir);
 struct CombatMathUtilities_Point {
     uint32_t headerData[1];
@@ -814,33 +695,16 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Box {
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs ext(s1))
 NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const CombatMathUtilities_SweptShape_CombatMathUtilities_Box& arShape2, const NiPoint3& arDirection) {
-    NiPoint3 supA = arShape1.m_Point;
+    NiPoint3 support1 = arShape1.m_Point;
     NiPoint3 negDir = -arDirection;
     NiPoint3 support2 = CombatMathUtilities_CalculateSupport_Box(arShape2.mShape, NiPoint3(negDir));
     if (arShape2.Translation.Dot(negDir) > 0.0f) support2 += arShape2.Translation;
-    return supA - support2;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Box_2
 
 // @f4 0x140940370  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Capsule_2 {
-
-struct AABB {
-    NiPoint3 minPt;
-    NiPoint3 maxPt;
-    NiPoint3 Support(const NiPoint3& d) const {
-        return NiPoint3(
-            (d.x > 0.0f) ? maxPt.x : minPt.x,
-            (d.y > 0.0f) ? maxPt.y : minPt.y,
-            (d.z > 0.0f) ? maxPt.z : minPt.z
-        );
-    }
-};
-
-struct Point {
-    NiPoint3 pt;
-    NiPoint3 Support(const NiPoint3&) const { return pt; }
-};
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Capsule(const void* shape, const NiPoint3& dir);
 struct CombatMathUtilities_Point {
@@ -855,33 +719,16 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule {
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs ext(s1))
 NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const CombatMathUtilities_SweptShape_CombatMathUtilities_Capsule& arShape2, const NiPoint3& arDirection) {
-    NiPoint3 supA = arShape1.m_Point;
+    NiPoint3 support1 = arShape1.m_Point;
     NiPoint3 negDir = -arDirection;
     NiPoint3 support2 = CombatMathUtilities_CalculateSupport_Capsule(arShape2.mShape, NiPoint3(negDir));
     if (arShape2.Translation.Dot(negDir) > 0.0f) support2 += arShape2.Translation;
-    return supA - support2;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Capsule_2
 
 // @f4 0x1409404a0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Cone_2 {
-
-struct AABB {
-    NiPoint3 minPt;
-    NiPoint3 maxPt;
-    NiPoint3 Support(const NiPoint3& d) const {
-        return NiPoint3(
-            (d.x > 0.0f) ? maxPt.x : minPt.x,
-            (d.y > 0.0f) ? maxPt.y : minPt.y,
-            (d.z > 0.0f) ? maxPt.z : minPt.z
-        );
-    }
-};
-
-struct Point {
-    NiPoint3 pt;
-    NiPoint3 Support(const NiPoint3&) const { return pt; }
-};
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_Cone(const void* shape, const NiPoint3& dir);
 struct CombatMathUtilities_Point {
@@ -896,33 +743,16 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_Cone {
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs ext(s1))
 NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const CombatMathUtilities_SweptShape_CombatMathUtilities_Cone& arShape2, const NiPoint3& arDirection) {
-    NiPoint3 supA = arShape1.m_Point;
+    NiPoint3 support1 = arShape1.m_Point;
     NiPoint3 negDir = -arDirection;
     NiPoint3 support2 = CombatMathUtilities_CalculateSupport_Cone(arShape2.mShape, NiPoint3(negDir));
     if (arShape2.Translation.Dot(negDir) > 0.0f) support2 += arShape2.Translation;
-    return supA - support2;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_Cone_2
 
 // @f4 0x1409405d0  game/ai/combat/CombatMathUtilities.cpp:1625
 namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_HalfSpace_2 {
-
-struct AABB {
-    NiPoint3 minPt;
-    NiPoint3 maxPt;
-    NiPoint3 Support(const NiPoint3& d) const {
-        return NiPoint3(
-            (d.x > 0.0f) ? maxPt.x : minPt.x,
-            (d.y > 0.0f) ? maxPt.y : minPt.y,
-            (d.z > 0.0f) ? maxPt.z : minPt.z
-        );
-    }
-};
-
-struct Point {
-    NiPoint3 pt;
-    NiPoint3 Support(const NiPoint3&) const { return pt; }
-};
 
 extern NiPoint3 CombatMathUtilities_CalculateSupport_HalfSpace(const void* shape, const NiPoint3& dir);
 struct CombatMathUtilities_Point {
@@ -937,11 +767,11 @@ struct CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace {
 
 // src: reasoned name (compute Minkowski support difference for point(s0) vs ext(s1))
 NiPoint3 ComputeSupportDiff(const CombatMathUtilities_Point& arShape1, const CombatMathUtilities_SweptShape_CombatMathUtilities_HalfSpace& arShape2, const NiPoint3& arDirection) {
-    NiPoint3 supA = arShape1.m_Point;
+    NiPoint3 support1 = arShape1.m_Point;
     NiPoint3 negDir = -arDirection;
     NiPoint3 support2 = CombatMathUtilities_CalculateSupport_HalfSpace(arShape2.mShape, NiPoint3(negDir));
     if (arShape2.Translation.Dot(negDir) > 0.0f) support2 += arShape2.Translation;
-    return supA - support2;
+    return support1 - support2;
 }
 }   // namespace ns_CombatMathUtilities_CalculateSupport_Point_SweptShape_HalfSpace_2
 
@@ -962,18 +792,6 @@ struct NiPoint3 {
         float s = y * o.y;
         s += x * o.x;
         return s + z * o.z;
-    }
-};
-
-struct AABB {
-    NiPoint3 minPt;
-    NiPoint3 maxPt;
-    NiPoint3 Support(const NiPoint3& d) const {
-        return NiPoint3(
-            (d.x > 0.0f) ? maxPt.x : minPt.x,
-            (d.y > 0.0f) ? maxPt.y : minPt.y,
-            (d.z > 0.0f) ? maxPt.z : minPt.z
-        );
     }
 };
 
@@ -22608,9 +22426,10 @@ struct Record { unsigned char unknown[0xc]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_SweptShape_Capsule(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Capsule
 
@@ -22620,9 +22439,10 @@ struct Record { unsigned char unknown[0xc]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_SweptShape_Cone(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Cone
 
@@ -22632,9 +22452,10 @@ struct Record { unsigned char unknown[0x1c]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace
 
@@ -22644,9 +22465,10 @@ struct Record { unsigned char unknown[0xc]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_SweptShape_Point(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Point
 
@@ -22656,9 +22478,10 @@ struct Record { unsigned char unknown[0xc]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_SweptShape_Sphere(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Sphere
 
@@ -22721,9 +22544,10 @@ struct Record { unsigned char unknown[0x50]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_SweptShape_Box_2(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Box_2
 
@@ -22733,9 +22557,10 @@ struct Record { unsigned char unknown[8]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_SweptShape_Capsule_2(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Capsule_2
 
@@ -22745,9 +22570,10 @@ struct Record { unsigned char unknown[8]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_SweptShape_Cone_2(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Cone_2
 
@@ -22757,9 +22583,10 @@ struct Record { unsigned char unknown[0x18]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace_2(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_HalfSpace_2
 
@@ -22769,9 +22596,10 @@ struct Record { unsigned char unknown[8]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_SweptShape_Point_2(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Point_2
 
@@ -22781,9 +22609,10 @@ struct Record { unsigned char unknown[8]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_SweptShape_Sphere_2(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_SweptShape_Sphere_2
 
@@ -22835,9 +22664,10 @@ struct Record { unsigned char unknown[0x40]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Box(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Box
 
@@ -22847,9 +22677,10 @@ struct Record { unsigned char unknown[4]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Capsule(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Capsule
 
@@ -22859,9 +22690,10 @@ struct Record { unsigned char unknown[4]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Cone(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Cone
 
@@ -22871,9 +22703,10 @@ struct Record { unsigned char unknown[0x14]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_HalfSpace(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_HalfSpace
 
@@ -22883,9 +22716,10 @@ struct Record { unsigned char unknown[4]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Point(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Point
 
@@ -22895,9 +22729,10 @@ struct Record { unsigned char unknown[4]; unsigned values[3]; };
 
 void CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Sphere(const Record* arShape, unsigned* arLocation)
 {
-    arLocation[0] = arShape->values[0];
-    arLocation[1] = arShape->values[1];
-    arLocation[2] = arShape->values[2];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arLocation);
+    reinterpret_cast<unsigned&>(pNiPoint3->x) = arShape->values[0];
+    reinterpret_cast<unsigned&>(pNiPoint3->y) = arShape->values[1];
+    reinterpret_cast<unsigned&>(pNiPoint3->z) = arShape->values[2];
 }
 }   // namespace ns_CombatMathUtilities_GetShapeLocation_CombatMathUtilities_Sphere
 
@@ -28421,12 +28256,12 @@ namespace ns_CombatMathUtilities_InitializeShapes_CombatMathUtilities_AABB {
 struct TechniqueEntry
 {
     void* unk00;                     // 0x00
-    const void* unk08;               // 0x08
-    const void* unk10;               // 0x10
-    const void* unk18;               // 0x18
-    const void* unk20;               // 0x20
-    const void* unk28;               // 0x28
-    const void* unk30;               // 0x30
+    const void* pGetLocationFunction;               // 0x08
+    const void* pSetLocationFunction;               // 0x10
+    const void* pCalculateLineIntersectionFunction;               // 0x18
+    const void* pCalculateSegmentIntersectionFunction;               // 0x20
+    const void* pSaveFunction;               // 0x28
+    const void* pLoadFunction;               // 0x30
     void* unk38;                     // 0x38
 };
 
@@ -28482,12 +28317,12 @@ void CombatMathUtilities_InitializeShapes_CombatMathUtilities_AABB(const char* a
 
     TechniqueEntry* swept = &CombatMathUtilities_pShapeDataArray[CombatMathUtilities_ShapeT_uiShapeType_AABB];
     BSCRC32_GenerateCRC_char_ForceCaseMode(swept, psweptName, BSCRC32::FORCE_CASE_NONE, 0);
-    swept->unk08 = CombatMathUtilities_GetShapeLocation_SweptShape_AABB_2;
-    swept->unk10 = CombatMathUtilities_SetShapeLocation_AABB_2;
-    swept->unk18 = CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB_2;
-    swept->unk20 = CombatMathUtilities_CalculateSegmentIntersection_SweptShape_AABB_2;
-    swept->unk28 = CombatMathUtilities_SaveShape_AABB_2;
-    swept->unk30 = CombatMathUtilities_LoadShape_AABB_2;
+    swept->pGetLocationFunction = CombatMathUtilities_GetShapeLocation_SweptShape_AABB_2;
+    swept->pSetLocationFunction = CombatMathUtilities_SetShapeLocation_AABB_2;
+    swept->pCalculateLineIntersectionFunction = CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB_2;
+    swept->pCalculateSegmentIntersectionFunction = CombatMathUtilities_CalculateSegmentIntersection_SweptShape_AABB_2;
+    swept->pSaveFunction = CombatMathUtilities_SaveShape_AABB_2;
+    swept->pLoadFunction = CombatMathUtilities_LoadShape_AABB_2;
 
     char psweptName2[260] = "Swept2x ";
     strcat_s(psweptName2, 260, apName);
@@ -28501,11 +28336,11 @@ void CombatMathUtilities_InitializeShapes_CombatMathUtilities_AABB(const char* a
 
     TechniqueEntry* swept2x = &CombatMathUtilities_pShapeDataArray[CombatMathUtilities_ShapeT_uiShapeType_AABB_2];
     BSCRC32_GenerateCRC_char_ForceCaseMode(swept2x, psweptName2, BSCRC32::FORCE_CASE_NONE, 0);
-    swept2x->unk08 = CombatMathUtilities_GetShapeLocation_SweptShape_AABB;
-    swept2x->unk10 = CombatMathUtilities_SetShapeLocation_AABB;
-    swept2x->unk18 = CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB;
-    swept2x->unk20 = CombatMathUtilities_CalculateSegmentIntersection_SweptShape_AABB;
-    swept2x->unk28 = CombatMathUtilities_SaveShape_AABB;
-    swept2x->unk30 = CombatMathUtilities_LoadShape_AABB;
+    swept2x->pGetLocationFunction = CombatMathUtilities_GetShapeLocation_SweptShape_AABB;
+    swept2x->pSetLocationFunction = CombatMathUtilities_SetShapeLocation_AABB;
+    swept2x->pCalculateLineIntersectionFunction = CombatMathUtilities_CalculateLineIntersection_SweptShape_AABB;
+    swept2x->pCalculateSegmentIntersectionFunction = CombatMathUtilities_CalculateSegmentIntersection_SweptShape_AABB;
+    swept2x->pSaveFunction = CombatMathUtilities_SaveShape_AABB;
+    swept2x->pLoadFunction = CombatMathUtilities_LoadShape_AABB;
 }
 }   // namespace ns_CombatMathUtilities_InitializeShapes_CombatMathUtilities_AABB

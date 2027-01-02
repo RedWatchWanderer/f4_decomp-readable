@@ -77,7 +77,7 @@ struct ExporterInfoImpl
     int SI_ExportFlags; // +0x1c
     unsigned char m20; // +0x20
     uint8_t pad21[0x7];
-    unsigned char m28; // +0x28
+    unsigned char SWFName; // +0x28
     uint8_t pad29[0x7];
     void* CodeOffsets_Data_Data; // +0x30
     void* CodeOffsets_Data_Size; // +0x38
@@ -89,7 +89,7 @@ void Scaleform_String_ctor_SF_String_2(void*);
 void* Scaleform_GFx_ExporterInfoImpl_ctor(ExporterInfoImpl* apArg1)
 {
     Scaleform_String_ctor_SF_String_2(&apArg1->m20);
-    Scaleform_String_ctor_SF_String_2(&apArg1->m28);
+    Scaleform_String_ctor_SF_String_2(&apArg1->SWFName);
     apArg1->CodeOffsets_Data_Data = 0;
     apArg1->CodeOffsets_Data_Size = 0;
     apArg1->CodeOffsets_Data_Policy = 0;
@@ -361,7 +361,7 @@ struct MovieHeaderData
     int mExporterInfo_SI_ExportFlags; // +0x4c
     unsigned char m50; // +0x50
     uint8_t pad51[0x7];
-    unsigned char m58; // +0x58
+    unsigned char mExporterInfo_SWFName; // +0x58
     uint8_t pad59[0x7];
     void* mExporterInfo_CodeOffsets_Data_Data; // +0x60
     void* mExporterInfo_CodeOffsets_Data_Size; // +0x68
@@ -379,7 +379,7 @@ MovieHeaderData* Scaleform_GFx_MovieHeaderData_ctor(MovieHeaderData* apArg1)
     (&apArg1->FPS)[0] = 0x3f800000;
     apArg1->SWFFlags = 0;
     Scaleform_String_ctor_SF_String_2(&apArg1->m50);
-    Scaleform_String_ctor_SF_String_2(&apArg1->m58);
+    Scaleform_String_ctor_SF_String_2(&apArg1->mExporterInfo_SWFName);
     apArg1->mExporterInfo_CodeOffsets_Data_Data = 0;
     apArg1->mExporterInfo_CodeOffsets_Data_Size = 0;
     apArg1->mExporterInfo_CodeOffsets_Data_Policy = 0;
@@ -565,6 +565,18 @@ MovieImageLoadTask::MovieImageLoadTask(MovieDataDef* pdef, MovieDefImpl* pdefImp
 }   // namespace ns_Scaleform_GFx_MovieImageLoadTask_ctor
 
 // @f4 0x14212ad20  Scaleform/gfx/GFx_LoaderImpl.h:178
+namespace Scaleform
+{
+namespace GFx
+{
+struct SWFProcessInfo
+{
+    char pad0[0x300];
+    unsigned short FileAttributes; // +0x300
+};
+}
+}
+
 extern void Scaleform_GFx_MovieHeaderData_ctor(uint64_t);
 extern void Scaleform_GFx_Stream_ctor_File(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
@@ -572,7 +584,7 @@ int64_t Scaleform_GFx_SWFProcessInfo_ctor(int64_t self,uint64_t pheap)
 {
   Scaleform_GFx_Stream_ctor_File((uint64_t)(self), (uint64_t)(0), pheap, (uint64_t)(0), (uint64_t)(0));
   Scaleform_GFx_MovieHeaderData_ctor((uint64_t)(self + 0x280));
-  *(uint16_t *)(self + 0x300) = 0;
+  reinterpret_cast<Scaleform::GFx::SWFProcessInfo*>(self)->FileAttributes = 0;
   return self;
 }
 
@@ -1683,25 +1695,7 @@ class SysAllocPaged;
 struct HeapDesc;
 class LimitHandler;
 
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void CreateArena(UPInt arena, SysAllocPaged* sysAlloc) = 0;
-    virtual void DestroyArena(UPInt arena) = 0;
-    virtual bool ArenaIsEmpty(UPInt arena) = 0;
-    virtual MemoryHeap* CreateHeap(const char* name, const HeapDesc& desc) = 0;
-    virtual void SetLimitHandler(LimitHandler* handler) = 0;
-    virtual void SetLimit(UPInt newLimit) = 0;
-    virtual void AddRef() = 0;
-    virtual void Release() = 0;
-    virtual void* Alloc(UPInt size, const AllocInfo* info = 0) = 0;
-    virtual void* Alloc(UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
-    virtual void* Realloc(void* oldPtr, UPInt newSize) = 0;
-    virtual void Free(void* ptr) = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
-};
+class MemoryHeap;
 }
 
 extern Scaleform::MemoryHeap* Scaleform_Memory_pGlobalHeap;   // Memory::pGlobalHeap
@@ -2208,17 +2202,17 @@ uint8_t * Scaleform_GFx_LoaderImpl_CreateMovie_LoadState(uint8_t *pls,uint8_t *p
     if (pmd != nullptr) {
         ((Scaleform::GFx::LoadStates *)(pls))->SetRelativePathForDataDef((Scaleform::GFx::MovieDataDef *)(pmd));
     }
-    uint8_t *v3 = nullptr;
+    uint8_t *result = nullptr;
     uint8_t *pbp = nullptr;
     uint8_t *createMovieDefImpl = Scaleform_GFx_LoaderImpl_CreateMovieDefImpl(pls,pmd,loadConstants,&pbp,false,(uint8_t *)0x0, memoryArena);
     w_v1.v = pbp;
     if (createMovieDefImpl != nullptr) {
-        v3 = ((uint8_t *)(Scaleform::GFx::LoaderImpl::BindMovieAndWait((Scaleform::GFx::MovieDefImpl *)(createMovieDefImpl), (Scaleform::GFx::MovieBindProcess *)(pbp), (Scaleform::GFx::LoadStates *)(pls), loadConstants, (Scaleform::GFx::LoaderImpl::LoadStackItem *)((uint8_t *)0x0))));
+        result = ((uint8_t *)(Scaleform::GFx::LoaderImpl::BindMovieAndWait((Scaleform::GFx::MovieDefImpl *)(createMovieDefImpl), (Scaleform::GFx::MovieBindProcess *)(pbp), (Scaleform::GFx::LoadStates *)(pls), loadConstants, (Scaleform::GFx::LoaderImpl::LoadStackItem *)((uint8_t *)0x0))));
     }
     if (w_v1.v != nullptr) {
         ((Scaleform::RefCountVImpl *)(w_v1.v))->Release();
     }
-    return v3;
+    return result;
 }
 }   // namespace ns_Scaleform_GFx_LoaderImpl_CreateMovie_LoadState_MovieDataDef
 

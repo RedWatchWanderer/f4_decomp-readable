@@ -9,6 +9,7 @@
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "types/BGSKeyword.h"
 #include "types/BGSEquipSlot.h"
@@ -390,22 +391,6 @@ public:
     TESRace* pDefaultDataRace;
 };
 
-class TESFullName : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;
-};
-
-
-class TESSpellList : public BaseFormComponent
-{
-public:
-    uint64_t uiUnknown08;
-};
-
-
-
-
 class BGSAttackDataForm : public BaseFormComponent
 {
 public:
@@ -743,8 +728,6 @@ class BGSAttackData : public NiRefObject {
 public:
     BGSAttackData();
 
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     BGSAttackData& operator=(const BGSAttackData& other)
     {
@@ -1181,34 +1164,6 @@ bool BGSAttackDataMap::GetBestAttackData(NiPointer<BGSAttackData>& arspAttackDat
 // @f4 0x1406a5410  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_BGSAttackData {
 struct BSTScatterTableDefaultKVStorage {};
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
-
-
-
 
 // src: PC_PDB_2019
 template <class Key>
@@ -1226,7 +1181,7 @@ struct BSTScatterTableEntry {
 // src: PC_PDB_2019
 template <class Entry>
 struct BSTScatterTableHeapAllocator {
-    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+    void Deallocate(Entry* block) { ourFree(block); }
 
     uint64_t unk00;
 };

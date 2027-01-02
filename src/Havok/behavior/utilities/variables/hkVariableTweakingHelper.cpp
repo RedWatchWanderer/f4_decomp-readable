@@ -226,16 +226,6 @@ public:
     class GlobalTransitionData;
     struct StateMachineInfo;
     enum VariableMode {};   // enumerators are not in the PDB facts
-    // havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraph.h:244  (size 0x60)
-    class GlobalTransitionData : public hkReferencedObject
-    {
-    public:
-        hkArray<hkbBehaviorGraph::StateMachineInfo,hkContainerHeapAllocator> m_stateMachineInfos;   // 0x10
-        hkArray<int,hkContainerHeapAllocator> m_eventlessGlobalTransitionStateMachineIndices;   // 0x20
-        hkPointerMap<hkbStateMachine *,int,hkContainerHeapAllocator> m_stateMachineTemplateToIndexMap;   // 0x30
-        hkPointerMap<int,hkArray<int,hkContainerHeapAllocator> *,hkContainerHeapAllocator> m_eventToStateMachineInfoIndices;   // 0x40
-        hkPointerMap<unsigned short,hkbStateMachine *,hkContainerHeapAllocator> m_idToStateMachineTemplateMap;   // 0x50
-    };
     hkEnum<hkbBehaviorGraph::VariableMode,signed char> m_variableMode;   // 0x88
     hkArray<unsigned short,hkContainerHeapAllocator> m_uniqueIdPool;   // 0x90
     hkPointerMap<unsigned short,hkbStateMachine *,hkContainerHeapAllocator>* m_idToStateMachineTemplateMap;   // 0xa0
@@ -270,90 +260,6 @@ public:
     hkBool m_updateActiveNodesForEnable;   // 0x1ad
     hkBool m_checkNodeValidity;   // 0x1ae
     hkBool m_stateOrTransitionChanged;   // 0x1af
-};
-// havok/source/behavior/behavior/node/hkbnodeinfo.h:52  (size 0x40)
-struct hkbNodeInfo
-{
-    enum Flags {};   // enumerators are not in the PDB facts
-    hkbNode* m_nodeTemplate;   // 0x0
-    hkbNode* m_nodeClone;   // 0x8
-    hkbBehaviorGraph* m_behavior;   // 0x10
-    hkbNode* m_rootwardmostParentClone;   // 0x18
-    hkbNode* m_parentClone;   // 0x20
-    hkArray<hkbNodeChildInfo,hkContainerHeapAllocator> m_activeChildren;   // 0x28
-    short m_index;   // 0x38
-    unsigned char m_numParents;   // 0x3a
-    unsigned char m_countParents;   // 0x3b
-    hkFlags<hkbNodeInfo::Flags,signed char> m_flags;   // 0x3c
-};
-// havok/source/behavior/behavior/generator/hkbgeneratorsyncinfo.h:23  (size 0xa8)
-class hkbGeneratorSyncInfo
-{
-public:
-    struct ActiveInterval;
-    struct SyncPoint;
-    // havok/source/behavior/behavior/generator/hkbgeneratorsyncinfo.h:57  (size 0x8)
-    struct SyncPoint
-    {
-        int m_id;   // 0x0
-        float m_time;   // 0x4
-    };
-    // havok/source/behavior/behavior/generator/hkbgeneratorsyncinfo.h:78  (size 0x14)
-    struct ActiveInterval
-    {
-        hkbGeneratorSyncInfo::SyncPoint m_syncPoints[2];   // 0x0
-        float m_fraction;   // 0x10
-    };
-    hkbGeneratorSyncInfo::SyncPoint m_syncPoints[16];   // 0x0
-    float m_duration;   // 0x80
-    float m_localTime;   // 0x84
-    float m_playbackSpeed;   // 0x88
-    char m_numSyncPoints;   // 0x8c
-    hkBool m_isCyclic;   // 0x8d
-    hkBool m_isMirrored;   // 0x8e
-    hkBool m_isAdditive;   // 0x8f
-    hkbGeneratorSyncInfo::ActiveInterval m_activeInterval;   // 0x90
-    float m_nativePlaybackSpeed;   // 0xa4
-};
-// Havok/behavior/behavior/statemachine/hkbstatemachine.h:44  (size 0x148)
-class hkbStateMachine : public hkbGenerator
-{
-public:
-    struct ActiveTransitionInfo;
-    struct DelayedTransitionInfo;
-    class StateInfo;
-    class TransitionInfoArray;
-    enum StartStateMode {};   // enumerators are not in the PDB facts
-    enum StateMachineSelfTransitionMode {};   // enumerators are not in the PDB facts
-    hkbEvent m_eventToSendWhenStateOrTransitionChanges;   // 0x88
-    hkRefPtr<hkbCustomIdSelector> m_startStateIdSelector;   // 0xa0
-    int m_startStateId;   // 0xa8
-    int m_returnToPreviousStateEventId;   // 0xac
-    int m_randomTransitionEventId;   // 0xb0
-    int m_transitionToNextHigherStateEventId;   // 0xb4
-    int m_transitionToNextLowerStateEventId;   // 0xb8
-    int m_syncVariableIndex;   // 0xbc
-    int m_currentStateId;   // 0xc0
-    hkBool m_wrapAroundStateId;   // 0xc4
-    char m_maxSimultaneousTransitions;   // 0xc5
-    hkEnum<hkbStateMachine::StartStateMode,signed char> m_startStateMode;   // 0xc6
-    hkEnum<hkbStateMachine::StateMachineSelfTransitionMode,signed char> m_selfTransitionMode;   // 0xc7
-    hkBool m_isActive;   // 0xc8
-    hkArray<hkbStateMachine::StateInfo *,hkContainerHeapAllocator> m_states;   // 0xd0
-    hkbStateMachine::TransitionInfoArray* m_wildcardTransitions;   // 0xe0
-    hkPointerMap<int,int,hkContainerHeapAllocator>* m_stateIdToIndexMap;   // 0xe8
-    hkArray<hkbStateMachine::ActiveTransitionInfo,hkContainerHeapAllocator> m_activeTransitions;   // 0xf0
-    hkArray<unsigned char,hkContainerHeapAllocator> m_transitionFlags;   // 0x100
-    hkArray<unsigned char,hkContainerHeapAllocator> m_wildcardTransitionFlags;   // 0x110
-    hkArray<hkbStateMachine::DelayedTransitionInfo,hkContainerHeapAllocator> m_delayedTransitions;   // 0x120
-    float m_timeInState;   // 0x130
-    float m_lastLocalTime;   // 0x134
-    int m_previousStateId;   // 0x138
-    int m_nextStartStateIndexOverride;   // 0x13c
-    hkBool m_stateOrTransitionChanged;   // 0x140
-    hkBool m_echoNextUpdate;   // 0x141
-    hkBool m_hasEventlessWildcardTransitions;   // 0x142
-    unsigned short m_sCurrentStateIndexAndEntered;   // 0x144
 };
 // havok/source/behavior/behavior/behaviorgraph/hkbbehaviorgraphdata.h:25  (size 0x70)
 class hkbBehaviorGraphData : public hkReferencedObject
@@ -784,6 +690,7 @@ extern uint64_t hkVariableTweakingHelper_getVector4VariableIndex(uint64_t, uint6
 
 void hkVariableTweakingHelper_setTweakOn(int64_t *self,uint64_t variableName,uint8_t tweakOn)
 {
+  fields::hkVariableTweakingHelper* pThis = reinterpret_cast<fields::hkVariableTweakingHelper*>(self);
   int value1 = (int)hkVariableTweakingHelper_getBoolVariableIndex();
   if (value1 != -1) {
     *(uint8_t *)(*self + 9 + (int64_t)value1 * 0x10) = tweakOn;
@@ -791,15 +698,15 @@ void hkVariableTweakingHelper_setTweakOn(int64_t *self,uint64_t variableName,uin
   }
   value1 = (int)hkVariableTweakingHelper_getRealVariableIndex((uint64_t)(self), variableName);
   if (value1 != -1) {
-    *(uint8_t *)(self[4] + 0xc + (int64_t)value1 * 0x10) = tweakOn;
+    *(uint8_t *)(reinterpret_cast<int64_t&>(pThis->m_realVariableInfo_m_data) + 0xc + (int64_t)value1 * 0x10) = tweakOn;
   }
   value1 = (int)hkVariableTweakingHelper_getIntVariableIndex((uint64_t)(self), variableName);
   if (value1 != -1) {
-    *(uint8_t *)(self[2] + 0xc + (int64_t)value1 * 0x10) = tweakOn;
+    *(uint8_t *)(reinterpret_cast<int64_t&>(pThis->m_intVariableInfo_m_data) + 0xc + (int64_t)value1 * 0x10) = tweakOn;
   }
   value1 = (int)hkVariableTweakingHelper_getVector4VariableIndex((uint64_t)(self), variableName);
   if (value1 != -1) {
-    *(uint8_t *)((int64_t)value1 * 0x20 + 0x18 + self[6]) = tweakOn;
+    *(uint8_t *)((int64_t)value1 * 0x20 + 0x18 + reinterpret_cast<int64_t&>(pThis->m_vector4VariableInfo_m_data)) = tweakOn;
   }
 }
 
@@ -1335,8 +1242,8 @@ struct RealVariableInfo
 struct Object3
 {
     void* m0;
-    int m8;
-    unsigned char mc;
+    int m_value;
+    unsigned char m_tweakOn;
 };
 
 void hkArrayUtil_reserveMore(void*, hkArrayBase_hkVariableTweakingHelper_RealVariableInfo*, int);
@@ -1352,8 +1259,8 @@ void hkArrayBase_hkVariableTweakingHelper_RealVariableInfo_pushBack(hkArrayBase_
     {
         Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 16);
         hkStringPtr_ctor_2(sub, t);
-        sub->m8 = t->m_value;
-        sub->mc = t->m_tweakOn;
+        sub->m_value = t->m_value;
+        sub->m_tweakOn = t->m_tweakOn;
     }
     ++apArg1->m_size;
 }
@@ -1586,7 +1493,7 @@ struct Object3
 {
     void* m0;
     int m_value;
-    unsigned char m10;
+    unsigned char m_tweakOn;
 };
 
 extern unsigned char hkContainerHeapAllocator_s_alloc[];
@@ -1604,7 +1511,7 @@ void hkArray_pushBack_RealVariableInfo(hkArray_hkVariableTweakingHelper_RealVari
         Object3* sub = (Object3*)((uint8_t*)apArg1->m_data + (__int64)apArg1->m_size * 16);
         hkStringPtr_ctor_2(sub, e);
         sub->m_value = e->m_value;
-        sub->m10 = e->m_tweakOn_m_bool;
+        sub->m_tweakOn = e->m_tweakOn_m_bool;
     }
     ++apArg1->m_size;
 }

@@ -70,7 +70,7 @@ struct FactionSource_GameScript_mem_Actor_RemoveFromAllFactions
     uint64_t unkA0;
     uint64_t unkA8;
     uint64_t unkB0;
-    uint64_t unkB8;
+    uint64_t FactionsA;
 };
 
 class GameScript_mem_Actor_RemoveFromAllFactions_
@@ -191,7 +191,7 @@ void GameScript_mem_Actor_RemoveFromAllFactions(void* apVM, void* auiStackID, Ga
     if (pnpc && pnpc->actorData.IsFlag5() && !pnpc->actorData.GetUsesLeveledTemplate(0xffffffff)) {
         FactionSource_GameScript_mem_Actor_RemoveFromAllFactions* source = Actor_GetActorBase(apSelf);
         FactionSmallArray myfactionsA;
-        FactionUtil_CopyFactionArray(&myfactionsA, &source->unkB8);
+        FactionUtil_CopyFactionArray(&myfactionsA, &source->FactionsA);
         TESFaction** it = myfactionsA.begin();
         TESFaction** end = myfactionsA.end();
         for (; it != end; ++it)

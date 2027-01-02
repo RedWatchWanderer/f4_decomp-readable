@@ -79,11 +79,8 @@ struct ObjectWithValue28
 
 void BSCRC32_GenerateCRC_uint64(uint32_t* hash, const char* key, uint32_t seed);
 const char* BSFixedStringCS_QString(const FixedText* text);
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
 
 struct TextBuffer;
-void MemoryManager_UpdateInitState(void* heap, int* state);
 bool BSStringT_char_1_DynamicMemoryManagementPol_Set(TextBuffer* buffer, const char* text, uint32_t length);
 extern FixedText PipboyPerksData_PerkChainListVisibilityKeySC;
 extern FixedText PipboyPerksData_PerkChainRankKeySC;
@@ -96,9 +93,7 @@ extern FixedText PipboyPerksData_PerkDescriptionKeySC;
 
 static inline void HeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 struct TextBuffer

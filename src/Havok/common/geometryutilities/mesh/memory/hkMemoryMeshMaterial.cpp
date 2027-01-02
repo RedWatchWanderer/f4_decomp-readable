@@ -172,8 +172,8 @@ extern void hkClass_equals(uint64_t, uint64_t);
 
 void hkMemoryMeshMaterial_isCompatible(uint64_t self,int64_t *buffer)
 {
-  uint64_t value1 = (uint64_t)((hkMeshVertexBuffer *)buffer)->getClassType();
-  hkClass_equals((uint64_t)(hkMemoryMeshVertexBufferClass), value1);
+  uint64_t classType = (uint64_t)((hkMeshVertexBuffer *)buffer)->getClassType();
+  hkClass_equals((uint64_t)(hkMemoryMeshVertexBufferClass), classType);
 }
 }   // namespace ns_hkMemoryMeshMaterial_isCompatible
 
@@ -259,7 +259,7 @@ struct hkMemoryMeshMaterial
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* m_pntr; // +0x0
 };
 
 static inline void HkAddReference(void* p)
@@ -305,11 +305,11 @@ void hkMemoryMeshMaterial_setTexture(hkMemoryMeshMaterial* apArg1, int i, hkMesh
         HkAddReference(texture);
         value3 = (Object2*)value2;
     }
-    if (value3->m0 != 0)
+    if (value3->m_pntr != 0)
     {
-        HkRemoveReference(value3->m0);
+        HkRemoveReference(value3->m_pntr);
     }
-    value3->m0 = texture;
+    value3->m_pntr = texture;
 }
 }   // namespace ns_hkMemoryMeshMaterial_setTexture
 

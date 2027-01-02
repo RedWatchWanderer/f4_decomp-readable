@@ -32,15 +32,12 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/NiPointer_NiAVObject.h"
 #include "BSTArray.inl"
+#include "NewOverloads.h"
 
 // @f4 0x14284a840  bsshader/shaders/BSParticleShaderEmitter.cpp:180
 namespace ns_BSParticleShaderEmitter_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* BSParticleShaderEmitter_vftable;
 extern "C" void* NiRefObject_vftable;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 extern "C" volatile long NiRefObject_ms_uiObjects;
 
 struct BSParticleShaderEmitter {
@@ -53,10 +50,7 @@ extern "C" void BSParticleShaderEmitter_dtor(BSParticleShaderEmitter* self)
 {
     void* rdi = self->pTextureAnims;
     self->vtable = &BSParticleShaderEmitter_vftable;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rdi, false);
+    operator delete[](rdi);
     self->vtable = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
 }
@@ -629,10 +623,10 @@ bool BSParticleShaderCollisionEmitter::Generate(bool abWorldSpace, NiPoint3 &arO
 
         if (pbone->m_kChildren.m_usESize > 0u && pbone->m_pkParent) {
             const NiNode *pbone2 = pbone->m_pkParent;
-            const float nodeWeight = BSRandom::Float0To1();
-            const float parentWeight = 1.0f - nodeWeight;
+            const float fblend = BSRandom::Float0To1();
+            const float parentWeight = 1.0f - fblend;
             const NiPoint3 weightedParent = pbone2->m_kWorld.m_Translate * parentWeight;
-            const NiPoint3 weightedNode = pbone->m_kWorld.m_Translate * nodeWeight;
+            const NiPoint3 weightedNode = pbone->m_kWorld.m_Translate * fblend;
             arOutPosition = NiPoint3(weightedNode.x + weightedParent.x, weightedParent.y + weightedNode.y,
                                      weightedNode.z + weightedParent.z);
 
@@ -783,6 +777,11 @@ bool BSParticleShaderEmitter_lambda_d0450b14_helper_func_cdecl(void* apArg)
 
 // @f4 0x14284b570  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BonePair {
+struct BSFlattenedBoneRef
+{
+    __int64 spBaseObj; // +0x0
+};
+
 struct NiRefObject {
     virtual void Unk_00();
     virtual void DeleteThis();
@@ -809,40 +808,39 @@ int BSTArray_Add_BonePair(__int64 obj, __int64 aP0, __int64 aP1)
         int eighth;
     } locals;
     __int64 ptr;
-    __int64 ptr2;
+    __int64 baseObj;
     unsigned int iBone2;
     __int64 sixth2;
     int interlockedDecrement;
     unsigned int value = *(int*)(obj + 8);
     locals.second = obj;
     __int64 value2 = (__int64)&locals;
-    __int64 value3 = obj + 16;
     locals.first = (__int64)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
-    unsigned int iindex = BSTArrayBase_AddUninitialized(value3, value2, value, 32);
+    unsigned int iindex = BSTArrayBase_AddUninitialized(obj + 16, value2, value, 32);
     if (iindex != -1) {
-        ptr = *(__int64*)aP1;
+        ptr = reinterpret_cast<BSFlattenedBoneRef*>(aP1)->spBaseObj;
         if (ptr != 0) {
             _InterlockedIncrement((long*)(ptr + 8));
         }
-        ptr2 = *(__int64*)aP0;
+        baseObj = reinterpret_cast<BSFlattenedBoneRef*>(aP0)->spBaseObj;
         locals.third = ptr;
         locals.fourth = (unsigned int)((fields::BSFlattenedBoneRef *)aP1)->iBone;
-        if (ptr2 != 0) {
-            _InterlockedIncrement((long*)(ptr2 + 8));
+        if (baseObj != 0) {
+            _InterlockedIncrement((long*)(baseObj + 8));
         }
-        locals.sixth = ptr2;
+        locals.sixth = baseObj;
         iBone2 = ((fields::BSFlattenedBoneRef *)aP0)->iBone;
         sixth2 = (__int64)&locals.sixth;
         locals.seventh = iBone2;
         BSTArray_ConstructItems_BSParticleShaderGeometryEmitter(obj, iindex, 1, sixth2, (__int64)&locals.third);
     }
-    __int64 ptr3 = *(__int64*)aP0;
+    __int64 ptr3 = reinterpret_cast<BSFlattenedBoneRef*>(aP0)->spBaseObj;
     if (ptr3 != 0) {
         if (_InterlockedDecrement((long*)(ptr3 + 8)) == 0) {
             ((NiRefObject*)ptr3)->DeleteThis();
         }
     }
-    __int64 ptr4 = *(__int64*)aP1;
+    __int64 ptr4 = reinterpret_cast<BSFlattenedBoneRef*>(aP1)->spBaseObj;
     if (ptr4 != 0) {
         interlockedDecrement = _InterlockedDecrement((long*)(ptr4 + 8));
         if (interlockedDecrement == 0) {
@@ -1054,10 +1052,6 @@ void BonePair::BSParticleShaderGeometryEmitter_BonePair_dtor()
 }   // namespace ns_BSParticleShaderGeometryEmitter_BonePair_dtor
 
 // @f4 0x14284b9a0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSParticleShaderGeometryEmitter_BonePair_dtor(void*, int);
 
 void* BSParticleShaderGeometryEmitter_BonePair_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1065,11 +1059,7 @@ void* BSParticleShaderGeometryEmitter_BonePair_scalar_deleting_dtor(void* apArg1
     BSParticleShaderGeometryEmitter_BonePair_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1262,16 +1252,14 @@ void BSFlattenedBoneSmartRef_ClearRef(BSFlattenedBoneSmartRef* self)
     if (pobj != 0) {
         const uint32_t atomicValue171 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(pobj)->value));
         if (atomicValue171 == 0) {
-            const uint64_t value281 = *reinterpret_cast<const uint64_t*>(pobj);
             reinterpret_cast<DispatchInterface_1f*>(pobj)->DeleteThis();
         }
-        NiAVObject* value341 = self->BaseRef.spBaseObj.m_pObject;
-        if (value341 != 0) {
+        NiAVObject* oldBaseObj = self->BaseRef.spBaseObj.m_pObject;
+        if (oldBaseObj != 0) {
             self->BaseRef.spBaseObj.m_pObject = nullptr;
-            const uint32_t atomicValue491 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value341)->value));
+            const uint32_t atomicValue491 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldBaseObj)->value));
             if (atomicValue491 == 0) {
-                const uint64_t value551 = *reinterpret_cast<const uint64_t*>(value341);
-                reinterpret_cast<DispatchInterface_3a*>(value341)->DeleteThis();
+                reinterpret_cast<DispatchInterface_3a*>(oldBaseObj)->DeleteThis();
             }
         }
     }
@@ -1291,11 +1279,6 @@ struct ArrayHeader {
     int field_04;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
-
 // Releases every reference held in a counted array of objects and frees the array block.
 void NiTNewInterface_NiPointer_NiNode_Deallocate(NiRefObject** items)
 {
@@ -1311,9 +1294,7 @@ void NiTNewInterface_NiPointer_NiNode_Deallocate(NiRefObject** items)
                     object->DeleteThis();
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, header, false);
+        operator delete[](header);
     }
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiNode_Deallocate

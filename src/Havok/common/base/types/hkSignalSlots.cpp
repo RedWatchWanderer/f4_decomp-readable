@@ -163,28 +163,28 @@ void hkSignal_printReport(uint64_t *self)
 
 {
   uint64_t value1;
-  uint8_t value3 [32];
-  uint8_t value4 [512];
+  uint8_t ostr [32];
+  uint8_t assertBuf [512];
 
-  hkErrStream_ctor((uint64_t)(value3),(uint64_t)(value4),(uint64_t)(0x200));
-  uint64_t value2 = hkOstream_operator_shl_char_2((uint64_t)(value3),(uint64_t)("<"));
+  hkErrStream_ctor((uint64_t)(ostr),(uint64_t)(assertBuf),(uint64_t)(0x200));
+  uint64_t value2 = hkOstream_operator_shl_char_2((uint64_t)(ostr),(uint64_t)("<"));
   value2 = hkOstream_operator_shl_char_2(value2,(uint64_t)("Unnamed"));
   value2 = hkOstream_operator_shl_char_2(value2,(uint64_t)(">("));
   value2 = hkOstream_operator_shl(value2,(uint64_t)(self));
   hkOstream_operator_shl_char_2(value2,(uint64_t)(")"));
-  hkError_messageReport((uint64_t)(0),(uint64_t)(value4),(uint64_t)(0),(uint64_t)(0));
-  hkErrStream_dtor((uint64_t)(value3));
+  hkError_messageReport((uint64_t)(0),(uint64_t)(assertBuf),(uint64_t)(0),(uint64_t)(0));
+  hkErrStream_dtor((uint64_t)(ostr));
   for (value1 = *self; value1 = value1 & 0xfffffffffffffffc, value1 != 0;
       value1 = *(uint64_t *)(value1 + 8)) {
     if ((*(uint8_t *)(value1 + 8) & 3) == 0) {
-      hkErrStream_ctor((uint64_t)(value3),(uint64_t)(value4),(uint64_t)(0x200));
-      value2 = hkOstream_operator_shl_char_2((uint64_t)(value3),(uint64_t)("\t["));
+      hkErrStream_ctor((uint64_t)(ostr),(uint64_t)(assertBuf),(uint64_t)(0x200));
+      value2 = hkOstream_operator_shl_char_2((uint64_t)(ostr),(uint64_t)("\t["));
       value2 = hkOstream_operator_shl_char_2(value2,(uint64_t)("Unnamed"));
       value2 = hkOstream_operator_shl_char_2(value2,(uint64_t)("]("));
       value2 = hkOstream_operator_shl(value2,value1);
       hkOstream_operator_shl_char_2(value2,(uint64_t)(")"));
-      hkError_messageReport((uint64_t)(0),(uint64_t)(value4),(uint64_t)(0),(uint64_t)(0));
-      hkErrStream_dtor((uint64_t)(value3));
+      hkError_messageReport((uint64_t)(0),(uint64_t)(assertBuf),(uint64_t)(0),(uint64_t)(0));
+      hkErrStream_dtor((uint64_t)(ostr));
     }
   }
 }

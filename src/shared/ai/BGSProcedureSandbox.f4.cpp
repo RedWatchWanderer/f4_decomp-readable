@@ -15,6 +15,7 @@
 #include <new>
 #include <xmmintrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include "shared/BGSSaveLoadBuffer.h"
 #include "shared/BGSTypedItem.h"
@@ -47,10 +48,6 @@ public:
     void SetTargeted(bool abVal);
 };
 
-// src: RTTI (Actor)
-class Actor : public TESObjectREFR {
-};
-
 // A smart pointer that holds a reference.  src: PC_PDB_2019 (NiPointer<Actor>)
 template <class T>
 class NiPointer {
@@ -65,15 +62,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -267,7 +262,7 @@ public:
             unsigned int uiAge = aHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
             spSmartPointerOut = static_cast<T*>(rEntry.spPointer.getPtr());
-            if (!rEntry.IsValid(uiAge) || spSmartPointerOut->QHandleEntryIndex() != uiIndex)
+            if (!rEntry.IsValid(uiAge) || (spSmartPointerOut->m_uiRefCount >> 11) != uiIndex)
             {
                 aHandle.SetBitwiseNull();
                 spSmartPointerOut = 0;
@@ -467,48 +462,6 @@ public:
     bool bPredestroyed;
 };
 
-// The actor's state interface (an Actor base at +0x128).  src: PC_PDB_2019 ActorState
-class ActorState {
-public:
-    virtual void Unk000();
-    virtual void DoGetNumericID();
-    virtual void DoGetPathingLocation();
-    virtual void DoGetLocation();
-    virtual void DoGetEulerAngles();
-    virtual void DoGetMovementSpeed();
-    virtual void DoGetAnimationSpeed();
-    virtual void DoGetCurrentSpeed();
-    virtual void DoGetRotationSpeed();
-    virtual void DoGetMovementRotation();
-    virtual void DoGetCurrentMaxSpeeds();
-    virtual void DoGetMovementRadius();
-    virtual void DoGetMovementWidth();
-    virtual void DoGetMovementLength();
-    virtual void DoGetMovementHeight();
-    virtual void DoGetMovementPitch();
-    virtual void DoGetLookingHeight();
-    virtual void DoGetPathingRadius();
-    virtual void DoMakeDefaultMovementParameters();
-    virtual void DoGetDefaultMovementParameters();
-    virtual void DoGetFlightAngleGain();
-    virtual void DoGetCharacterState();
-    virtual void DoGetUseVelocityObstacles();
-    virtual void DoGetCollisionFilter();
-    virtual void DoCanRotate();
-    virtual void DoUpdatePathingRequest();
-    virtual void DoGetFaceTargetSource();
-    virtual void DoGetFaceTargetAllowRoll();
-    virtual void DoShouldDecelerateToStop();
-    virtual void DoGetMaxAngles();
-    virtual void DoGetLookingLocation();
-    virtual void DoGetSprinting();
-    virtual void DoIsHovering();
-    virtual void SetWeaponMagicDrawn();
-    virtual void SetWeaponState();
-    virtual void DoSetSitSleepState();
-    virtual int DoGetSitSleepState() const;
-};
-
 // src: PC_PDB_2019 Actor (stand-in: only the state base is used here)
 class Actor : public TESObjectREFR {
 public:
@@ -532,15 +485,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -849,28 +800,6 @@ void BGSProcedureSandbox::InitActorLocation(BGSProcessContext& arContext, BGSVis
 
 // @f4 0x1406f41e0  shared/ai/BGSProcedureSandbox.cpp:380
 namespace ns_BGSProcedureSandboxExecState_ctor {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-    // src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // src: PC_PDB_2019 (bound name)
-    void Deallocate(void* block, bool aligned);
-protected:
-    // src: PC_PDB_2019 (bound name)
-    static void UpdateInitState(char* instance, unsigned int* state);
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // A reference count kept in the object.  src: PC_PDB_2019 (class name); layout src: modding community (CommonLibF4)
 class BSIntrusiveRefCounted {
 public:
@@ -943,28 +872,8 @@ struct BSReadWriteLock {
     volatile uint32_t lockCount;
 };
 
-// A value that is -1 until set.  src: reasoned (the first parameter is built by its own constructor)
-struct NiPoint3 {
-    NiPoint3() : value(-1.0f) {}
-    float value;
-};
-// The speeds and rotation rates an actor moves with (-1: the default).  src: PC_PDB_2019 (class name); layout src:
-// reasoned
-class MovementParameters : public BSIntrusiveRefCounted {
-public:
-    MovementParameters() : speedRun(-1.0f), speedSprint(-1.0f), speedSneak(-1.0f),
-                           rotateWalk(-1.0f), rotateRun(-1.0f), rotateSprint(-1.0f) {}
-    virtual ~MovementParameters();
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
-    uint32_t padC;
-    NiPoint3 speedWalk;
-    float speedRun, speedSprint, speedSneak, rotateWalk, rotateRun, rotateSprint;
-};
 // An actor's queue of pathing messages, with its lock.  src: PC_PDB_2019 (class name); layout src: reasoned
 struct BSActorPathingMessageQueue : public BSIntrusiveRefCounted {
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
 
     SmallArray messages;     // +08
     BSReadWriteLock lock;    // +30
@@ -1967,7 +1876,7 @@ public:
     virtual void GetRefDistanceSqFrom() const;
     virtual bool IsRefAt(const TESObjectREFR* apRef) const;     // 05
     virtual void GetOrientation() const;
-    virtual const NiPoint3& GetLocation() const;                        // 07
+    virtual const NiPoint3& GetLocationCoord() const;                        // 07
     virtual void GetParentCell() const; virtual void GetWorldSpace() const; virtual void Virtual0A() const;
     virtual void Virtual0B() const; virtual void Virtual0C() const; virtual void Virtual0D() const;
     virtual void Virtual0E() const; virtual void Virtual0F() const; virtual void GetWorldLocation() const;
@@ -2007,7 +1916,7 @@ bool BGSProcedureSandboxExecState::UpdateIsActorAtLocation(Actor& arActor)
     bool bAtLocation = bActorAtLocation || bfurnitureWithinSandbox;
     if (bAtLocation && pLocation->IsSpherical() && !arActor.IsFlying() && !(arActor.GetFloatHeight() > 0.0f))
     {
-        const NiPoint3& rLocation = pLocation->GetLocation();
+        const NiPoint3& rLocation = pLocation->GetLocationCoord();
         float fDelta = arActor.kLocation.z - rLocation.z;
         if (fDelta > HeightUp || !(fDelta >= HeightDown))
         {
@@ -2201,18 +2110,11 @@ bool BGSProcedureSandboxExecState::ForgetTargetAndPickProcedure(BGSProcessContex
 
 // @f4 0x1406f96a0  shared/ai/BGSProcedureSandbox.cpp:2011
 namespace ns_BGSProcedureSandboxExecState_InitLoadGame {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void BSTArrayBase_ctor(BSTArrayBase* array);
 
 inline void* AllocateMemory(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return operator new(size);
 }
 
 // The reference-counted part of a reference.
@@ -2303,22 +2205,24 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& pointer)
 {
-    uint32_t value = handle.handle;
-    if (value == 0) {
-        pointer = 0;
-        return false;
+    const unsigned int bits = handle.handle;
+    if (bits)
+    {
+        const unsigned int index = bits & 0x1fffff;
+        const unsigned int age = bits & 0x3e00000;
+        HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+        pointer = static_cast<T*>(entry.object);
+        if (!(entry.bits & 0x4000000) || (entry.bits & 0x3e00000) != age || (static_cast<unsigned int>(pointer->refCount) >> 11) != index)
+        {
+            handle.handle = 0;
+            pointer = 0;
+        }
     }
-
-    uint32_t index = value & 0x1fffff;
-    HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-    pointer = entry.object ? static_cast<T*>(entry.object) : 0;
-    if ((entry.bits & 0x4000000) != 0 && (entry.bits & 0x3e00000) == (value & 0x3e00000) &&
-        (pointer->refCount >> 11) == index)
-        return true;
-
-    handle.handle = 0;
-    pointer = 0;
-    return false;
+    else
+    {
+        pointer = 0;
+    }
+    return pointer != 0;
 }
 
 // A reference pointer filled from a handle that is only read.
@@ -2714,11 +2618,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -2939,23 +2842,12 @@ public:
 };
 
 class BSActorPathingMessageQueue;
-class MemoryManager;
 extern void BSTArrayBase_ctor(BSTArrayBase *) throw();
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *) throw();
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool) throw();
 extern void BSActorPathingMessageQueue_scalar_deleting_dtor(BSActorPathingMessageQueue *, unsigned) throw();
 class BSActorPathingMessageQueue {
 public:
   long uiRefCount;
 
-  static void *operator new(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), size,
-                         0, false);
-  }
   struct Messages {
     unsigned capacity;
     __declspec(align(8)) char localMessages[24];
@@ -2993,7 +2885,7 @@ public:
   virtual void Method4();
   virtual void Method5();
   virtual void Method6();
-  virtual const NiPoint3 &GetLocation() const;
+  virtual const NiPoint3 &GetLocationCoord() const;
   virtual TESObjectCELL *GetParentCell() const;
   virtual TESWorldSpace *GetWorldSpace() const;
   virtual float GetOuterBoundRadius() const;
@@ -3162,7 +3054,7 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor &arActor, TESQuest *apQuest,
     eState = BGSSandbox::STATE_GETTING_UP;
   TESObjectCELL *pcell = pLocation->GetParentCell();
   TESWorldSpace *world = pLocation->GetWorldSpace();
-  NiPoint3 packageLoc = pLocation->GetLocation();
+  NiPoint3 packageLoc = pLocation->GetLocationCoord();
   float fsearchDist = pLocation->GetOuterBoundRadius();
   if (!(fsearchDist > 0))
     fsearchDist = fSandBoxSearchRadius_uValue_str;
@@ -3206,10 +3098,6 @@ void BGSProcedureSandboxExecState::ScanWorld(Actor &arActor, TESQuest *apQuest,
 
 // @f4 0x1406fcf00  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureSandbox_IProcedure_Create {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -3236,12 +3124,6 @@ struct ParameterArray
 class BGSProcedureBase
 {
 public:
-    void* operator new(size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
-    }
     void operator delete(void* memory);
 
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}

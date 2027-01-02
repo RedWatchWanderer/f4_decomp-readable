@@ -12,7 +12,7 @@
 #include "BSScrapArray.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "BSFixedString.h"
 #include "BSTEventSink.h"
@@ -88,6 +88,7 @@
 #include "enums/EXTRA_DATA_TYPE.h"
 #include "enums/ITEM_REMOVE_REASON.h"
 #include "shared/BGSOpenCloseForm.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141263750  game/interface/menus/ContainerMenu.cpp:347
 namespace ns_ContainerMenu_ctor {
@@ -682,7 +683,7 @@ public:
   static void Release(T *apObject) {
     if (apObject && _InterlockedDecrement(&apObject->uiRefCount) == 0) {
       ExtraDataList_dtor(apObject);
-      MemoryManager::Instance().Deallocate(apObject, false);
+      operator delete(apObject);
     }
   }
   T *pPtr;
@@ -1103,7 +1104,7 @@ ContainerMenu::TRANSFER_RESULT ContainerMenu::TransferItem(const InventoryUserUI
         bool banyTempStack = false;
         ForEachStack(arEntry, StackFunc(uistackCount, this, spdroppedItem, spcontainer, pitemAliasExtra, banyTempStack,
                                         data));
-        const unsigned int uicount = bplantExplosive ? 1 : (auiAmount < uistackCount ? auiAmount : uistackCount);
+        const unsigned int uicount = bplantExplosive ? 1 : (BSMIN(auiAmount, uistackCount));
         data.iNumber = uicount;
         if (abFromContainer)
           pPlayer->PlayPickUpSound(pobj, true, false);
@@ -2245,11 +2246,6 @@ public:
 };
 
 // src: PDB 1.10.155 (the overload and its parameters), with the body of the game's own copy 0x140014400
-inline unsigned int BSMAX(unsigned int iA, unsigned int iB)
-{
-    return iA > iB ? iA : iB;
-}
-
 
 // src: PC_PDB_2019 0x14006b1f0 (QInstance); src: PDB 1.10.155 (class, base, QAGILITY, QPERCEPTION and the two members used)
 class ActorValue : public BSTSingletonImplicit<ActorValue>
@@ -4659,11 +4655,6 @@ namespace ns_TESContainer_ForEachContainerObject_lambda_32e381ea {
 
 // The heap allocator's buffer accessor and allocated size, which BSTArray.h declares, with the bodies of the game's own
 // copies (0x140011fe0, 0x1400248d0); the game's code inlines them.// src: PDB 1.10.155 (the overload and its parameters), with the body of the game's own copy 0x140014400
-inline unsigned int BSMAX(unsigned int iA, unsigned int iB)
-{
-    return iA > iB ? iA : iB;
-}
-
 // src: PDB 1.10.155 (enumerators)
 namespace BSContainer
 {
@@ -4973,15 +4964,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }

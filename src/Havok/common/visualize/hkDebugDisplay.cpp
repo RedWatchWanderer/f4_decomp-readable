@@ -147,14 +147,14 @@ void* hkDebugDisplay_dtor(hkDebugDisplay* apArg1)
     if (value != 0)
     {
         DeleteCriticalSection(value);
-        Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(value, 0x28);
+        Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(value, 0x28);
     }
-    int value5 = apArg1->m_debugDisplayHandlers_m_capacityAndFlags;
+    int capacityAndFlags = apArg1->m_debugDisplayHandlers_m_capacityAndFlags;
     apArg1->m_debugDisplayHandlers_m_size = 0;
-    if (value5 >= 0)
+    if (capacityAndFlags >= 0)
     {
-        ((Object4*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_debugDisplayHandlers_m_data, (value5 & 0x3fffffff) * 8);
+        ((Object4*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_debugDisplayHandlers_m_data, (capacityAndFlags & 0x3fffffff) * 8);
     }
     apArg1->m_debugDisplayHandlers_m_data = 0;
     (&apArg1->m_debugDisplayHandlers_m_capacityAndFlags)[0] = 0x80000000;
@@ -1218,7 +1218,7 @@ struct hkQsTransformf;
 struct hkQsTransformf
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char m_rotation; // +0x10
 };
 
 void hkVector4f_setRotatedDir_hkQuaternionf(void*, void*, void*);
@@ -1230,7 +1230,7 @@ void hkDebugDisplay_displayRayModelSpace(hkDebugDisplay* apArg1, hkQsTransformf*
     unsigned char startWorld[16];
     unsigned char directionWorld[16];
     hkVector4f_setTransformedPos_hkQsTransformf(startWorld, worldFromModel, start, direction);
-    hkVector4f_setRotatedDir_hkQuaternionf(directionWorld, &worldFromModel->m10, direction);
+    hkVector4f_setRotatedDir_hkQuaternionf(directionWorld, &worldFromModel->m_rotation, direction);
     hkDebugDisplay_displayRay(apArg1, startWorld, directionWorld, color, id, tag);
 }
 }   // namespace ns_hkDebugDisplay_displayRayModelSpace_hkQsTransformf
@@ -1394,29 +1394,7 @@ namespace hkColor
 
 
 
-class hkDebugDisplayHandler
-{
-public:
-    virtual ~hkDebugDisplayHandler();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual hkResult displayLine(const hkVector4f& start, const hkVector4f& end, hkColor::Argb color, int id, int tag);
-
-};
+class hkDebugDisplayHandler;
 
 class hkDebugDisplay : public hkReferencedObject
 {
@@ -1738,12 +1716,7 @@ public:
 
 
 
-class hkTransformf
-{
-public:
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
+class hkTransformf;
 
 
 
@@ -1752,29 +1725,7 @@ extern const hkColor::Argb hkColor_RED;
 extern const hkColor::Argb hkColor_GREEN;
 extern const hkColor::Argb hkColor_BLUE;
 
-class hkDebugDisplayHandler
-{
-public:
-    virtual ~hkDebugDisplayHandler();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual hkResult displayLine(const hkVector4f& start, const hkVector4f& end, hkColor::Argb color, int id, int tag);
-
-};
+class hkDebugDisplayHandler;
 
 class hkDebugDisplay : public hkReferencedObject
 {
@@ -1831,43 +1782,12 @@ class hkTransformf;
 
 
 
-class hkTransformf
-{
-public:
-    hkRotationf m_rotation;
-    hkVector4f m_translation;
-};
-
-
-
 // hkColor::RED, hkColor::GREEN, hkColor::BLUE
 extern const hkColor::Argb hkColor_RED;
 extern const hkColor::Argb hkColor_GREEN;
 extern const hkColor::Argb hkColor_BLUE;
 
-class hkDebugDisplayHandler
-{
-public:
-    virtual ~hkDebugDisplayHandler();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual hkResult displayLine(const hkVector4f& start, const hkVector4f& end, hkColor::Argb color, int id, int tag);
-
-};
+class hkDebugDisplayHandler;
 
 class hkDebugDisplay : public hkReferencedObject
 {
@@ -2116,52 +2036,9 @@ class hkDisplayGeometry;
 
 
 
-class hkCriticalSection
-{
-public:
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void enter() { EnterCriticalSection(&m_section); }
-    __forceinline void leave() { LeaveCriticalSection(&m_section); }
+class hkCriticalSection;
 
-    CRITICAL_SECTION m_section;
-};
-
-class hkDebugDisplayHandler
-{
-public:
-    virtual ~hkDebugDisplayHandler();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual hkResult displayLine(const hkVector4f& start, const hkVector4f& end, hkColor::Argb color, int id, int tag);
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual hkResult displayGeometry(const hkArrayBase<hkDisplayGeometry*>& geometries, const hkTransformf& transform, hkColor::Argb color, int id, int tag);
-    virtual hkResult displayGeometry(const hkArrayBase<hkDisplayGeometry*>& geometries, hkColor::Argb color, int id, int tag);
-
-    void displayModelSpacePose(int numTransforms, const short* parentIndices, const hkQsTransformf* modelSpacePose, const hkQsTransformf& worldFromModel, hkColor::Argb color, int id, int tag);
-
-};
+class hkDebugDisplayHandler;
 
 class hkDebugDisplay : public hkReferencedObject
 {
@@ -2372,14 +2249,6 @@ void hkDebugDisplaycreate()
 namespace ns_hkArray_hkDebugDisplayHandler_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418e9ab0)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 struct Elem {
@@ -2398,13 +2267,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -2498,14 +2360,6 @@ template void hkArrayBase<hkDebugDisplayHandler*>::_pushBack(hkMemoryAllocator&,
 // @f4 0x1418e9cd0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkDebugDisplayHandler {
 // src: PC_PDB_2019 0x140060630 (twin 0x1418e9cd0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

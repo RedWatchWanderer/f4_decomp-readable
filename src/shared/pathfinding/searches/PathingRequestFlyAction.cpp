@@ -1,6 +1,6 @@
 // Functions of shared/pathfinding/searches/PathingRequestFlyAction in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "BSTArray.h"
@@ -181,26 +181,17 @@ uint64_t PathingRequestFly_CopyTo(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void PathingRequestFlyAction_CopyTo(uint64_t self, uint64_t apDest, uint64_t arg3, uint64_t arg4)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x160);
-    *reinterpret_cast<uint32_t*>(apDest + 0x160) = value1;
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(self + 0x164);
-    *reinterpret_cast<uint32_t*>(apDest + 0x164) = value3;
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x168);
-    *reinterpret_cast<uint32_t*>(apDest + 0x168) = value5;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(self + 0x16c);
-    *reinterpret_cast<uint32_t*>(apDest + 0x16c) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(self + 0x170);
-    *reinterpret_cast<uint32_t*>(apDest + 0x170) = value9;
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(self + 0x178);
-    *reinterpret_cast<uint64_t*>(apDest + 0x178) = value11;
-    const uint64_t value13 = *reinterpret_cast<const uint64_t*>(self + 0x180);
-    *reinterpret_cast<uint64_t*>(apDest + 0x180) = value13;
-    const uint64_t value15 = *reinterpret_cast<const uint64_t*>(self + 0x188);
-    *reinterpret_cast<uint64_t*>(apDest + 0x188) = value15;
+    *reinterpret_cast<uint32_t*>(apDest + 0x160) = *reinterpret_cast<const uint32_t*>(self + 0x160);
+    *reinterpret_cast<uint32_t*>(apDest + 0x164) = *reinterpret_cast<const uint32_t*>(self + 0x164);
+    *reinterpret_cast<uint32_t*>(apDest + 0x168) = *reinterpret_cast<const uint32_t*>(self + 0x168);
+    *reinterpret_cast<uint32_t*>(apDest + 0x16c) = *reinterpret_cast<const uint32_t*>(self + 0x16c);
+    *reinterpret_cast<uint32_t*>(apDest + 0x170) = *reinterpret_cast<const uint32_t*>(self + 0x170);
+    *reinterpret_cast<uint64_t*>(apDest + 0x178) = *reinterpret_cast<const uint64_t*>(self + 0x178);
+    *reinterpret_cast<uint64_t*>(apDest + 0x180) = *reinterpret_cast<const uint64_t*>(self + 0x180);
+    *reinterpret_cast<uint64_t*>(apDest + 0x188) = *reinterpret_cast<const uint64_t*>(self + 0x188);
     const uint8_t value17 = *reinterpret_cast<const uint8_t*>(self + 0x190);
     *reinterpret_cast<uint8_t*>(apDest + 0x190) = static_cast<uint8_t>(static_cast<uint32_t>(value17));
-    const uint32_t value19 = *reinterpret_cast<const uint32_t*>(self + 0x194);
-    *reinterpret_cast<uint32_t*>(apDest + 0x194) = value19;
+    *reinterpret_cast<uint32_t*>(apDest + 0x194) = *reinterpret_cast<const uint32_t*>(self + 0x194);
     PathingRequestFly_CopyTo(self, apDest, arg3, arg4);
 }
 
@@ -564,11 +555,6 @@ Factory* AutoRegisterSmartPtrDerivedPathingType_ctor_PathingRequestFlyAction(Fac
 // @f4 0x140793a50
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_PathingRequestFlyAction {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 template <class Request>
 struct IBSTCreator
 {
@@ -583,9 +569,7 @@ IBSTCreator<BSPathingRequest>* IBSTCreator<BSPathingRequest>::AutoRegisterCreato
     this->IBSTCreator::~IBSTCreator();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -593,13 +577,7 @@ IBSTCreator<BSPathingRequest>* IBSTCreator<BSPathingRequest>::AutoRegisterCreato
 
 // @f4 0x140793aa0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PathingRequestFlyAction {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingRequest_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestFlyAction(PolymorphicObject* object, uint32_t flags)
@@ -608,12 +586,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestFlyAction(Polymorph
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -623,11 +596,6 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestFlyAction(Polymorph
 // @f4 0x140793af0
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestFlyAction {
 extern const unsigned char IBSTCreator_BSPathingRequest_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(void* cbuffer, void* initFence);      // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_Deallocate(void* cbuffer, void* ptr, bool zero); // MemoryManager::Deallocate  // src: PDB 1.10.155
 
 // AutoRegisterSmartPtrDerivedPathingType<PathingRequestFlyAction,BSPathingRequest,64>::`scalar deleting destructor'  // src: PDB 1.10.155
 void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestFlyAction(void* thisPtr, unsigned int shouldDeallocate)
@@ -636,9 +604,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if (shouldDeallocate & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisPtr, false);
+        operator delete(thisPtr);
     }
     return thisPtr;
 }
@@ -655,12 +621,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<PathingRequestFlyAction, BSPathingRequest>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -668,10 +628,7 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestFlyAction_ScalarD
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -679,22 +636,14 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestFlyAction_ScalarD
 
 // @f4 0x140793b90
 namespace ns_PathingRequestFlyAction_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PathingRequest_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* PathingRequestFlyAction_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     PathingRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

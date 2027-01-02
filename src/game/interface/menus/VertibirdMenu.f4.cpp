@@ -120,12 +120,7 @@ enum UI_MESSAGE_TYPE {
     kMessage_Reshow = 2,
     kMessage_Hide = 3,
 };
-// The queue of messages to the menus.  src: PC_PDB_2019 (class name)
-class UIMessageQueue {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
-};
+class UIMessageQueue;
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -229,17 +224,17 @@ void Scaleform_GFx_Value_ObjectInterface_SetMember(__int64, __int64, const char*
 void VertibirdMenu_Call(__int64 self, __int64 params)
 {
     struct { __int64 q[3]; } lframe;
-    __int64 v1005, v1006, v1038;
+    __int64 player, v1006, v1038;
     unsigned int v1007;
     unsigned char mount, v1026, v1041, t13;
 
     if (*(int*)(params + 48) == 0) {
         MountPtr spmount;
-        v1005 = (__int64)pPlayer;
+        player = (__int64)pPlayer;
         v1006 = (__int64)&spmount;
         v1007 = 0;
         spmount.m_p = (__int64)v1007;
-        mount = Actor_GetMount(v1005, v1006);
+        mount = Actor_GetMount(player, v1006);
         if (mount != 0) {
             v1026 = AIProcess_ForceMountToLand(spmount.m_p);
             *(unsigned char*)((char*)&lframe + 16) = (unsigned char)(v1026 == 0);

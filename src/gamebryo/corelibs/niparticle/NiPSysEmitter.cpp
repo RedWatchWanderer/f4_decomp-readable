@@ -9,6 +9,7 @@
 #include "types/NiParticleInfo.h"
 #include "types/NiStream.h"
 #include "shared/NiBinaryStream.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c62c90  gamebryo/corelibs/niparticle/NiPSysEmitter.cpp:187
 namespace ns_NiPSysEmitter_CopyMembers {
@@ -355,10 +356,6 @@ NiPSysEmitter::NiPSysEmitter() throw() :
 }   // namespace ns_NiPSysEmitter_ctor
 
 // @f4 0x141c636c0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifier_dtor(void*, int);
 
 void* NiPSysEmitter_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -366,11 +363,7 @@ void* NiPSysEmitter_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "BSSimpleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "TESObjectREFR.h"
 #include "BSUntypedPointerHandle_21_5.h"
@@ -56,8 +56,8 @@ public:
     // takes a reference to the new object before it lets go of the old one
     NiPointer& operator=(T* pObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != pObject) {
+        if (m_pObject != pObject) {
+            T* pOld = m_pObject;
             if (pObject)
                 pObject->BSHandleRefObject::IncRefCount();
             m_pObject = pObject;
@@ -256,7 +256,6 @@ struct REF_ACTIVATE_DATA
 {
     RefHandle hActivateRef;
     float fActivateDelay;
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 };
 class ActivateRefList
 {
@@ -271,7 +270,7 @@ public:
             m_item = following->m_item;
             following->m_pkNext = nullptr;
             following->BSSimpleList_REF_ACTIVATE_DATA_dtor();
-            MemoryManager::Instance().Deallocate(following, false);
+            operator delete(following);
         } else {
             m_item = nullptr;
         }

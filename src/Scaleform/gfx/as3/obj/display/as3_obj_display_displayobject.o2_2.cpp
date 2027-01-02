@@ -735,15 +735,36 @@ namespace Scaleform
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Graphics_beginFill
 
 // @f4 0x1422573b0  Scaleform/gfx/as3/obj/display/as3_obj_display_graphics.cpp:158
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_display
+{
+struct Graphics
+{
+    char pad0[0x40];
+    uint64_t pDrawing; // +0x40
+};
+}
+}
+}
+}
+}
+
 extern void Scaleform_GFx_AS3_Instances_fl_display_Graphics_CreateGradientHelper(uint64_t, uint32_t, uint64_t, uint64_t);
 extern void Scaleform_GFx_DrawingContext_BeginFill(uint64_t);
 extern uint64_t Scaleform_GFx_DrawingContext_CreateNewComplexFill(uint64_t);
 
 void Scaleform_GFx_AS3_Instances_fl_display_Graphics_beginGradientFill(int64_t self,uint64_t result,uint32_t argc,uint64_t argv)
 {
-  uint64_t createNewComplexFill = Scaleform_GFx_DrawingContext_CreateNewComplexFill(*(uint64_t *)(self + 0x40));
+  uint64_t createNewComplexFill = Scaleform_GFx_DrawingContext_CreateNewComplexFill(reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_display::Graphics*>(self)->pDrawing);
   Scaleform_GFx_AS3_Instances_fl_display_Graphics_CreateGradientHelper((uint64_t)(self), argc, argv, createNewComplexFill);
-  Scaleform_GFx_DrawingContext_BeginFill(*(uint64_t *)(self + 0x40));
+  Scaleform_GFx_DrawingContext_BeginFill(reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_display::Graphics*>(self)->pDrawing);
 }
 
 // @f4 0x142257400  Scaleform/gfx/as3/obj/display/as3_obj_display_bitmap.cpp:120
@@ -1661,9 +1682,9 @@ void LoaderInfo::bytesTotalGet(Object6* apArg2)
     DisplayObjectBase* result = Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(this);
     if (result != 0)
     {
-        DisplayObjectBase* result2 = Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(this);
-        Object2* result3 = result2->GetResourceMovieDef();
-        apArg2->FileLength = result3->m38->m18->m40->m50;
+        DisplayObjectBase* contentDispObj = Scaleform_GFx_AS3_Instances_fl_display_LoaderInfo_GetContentDispObj(this);
+        Object2* resourceMovieDef = contentDispObj->GetResourceMovieDef();
+        apArg2->FileLength = resourceMovieDef->m38->m18->m40->m50;
         return;
     }
     apArg2->FileLength = BytesTotal;
@@ -2084,7 +2105,7 @@ void Scaleform_GFx_AS3_Instances_fl_display_BitmapData_clone_SPtr(uint8_t* self,
                 *(uint64_t*)(result) = (t2 + 0xffffffffffffffffull);
             } else {
                 if ((((Scaleform::GFx::AS3::Instances::fl_display::BitmapData*)t2)->RefCount & 0x3fffff) != 0) {
-                    *(uint32_t*)((uint8_t*)t2 + 0x20) = (*(uint32_t*)((uint8_t*)t2 + 0x20) - 1);
+                    reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_display::BitmapData*>(t2)->RefCount = (reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_display::BitmapData*>(t2)->RefCount - 1);
                     Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal((uint8_t*)t2);
                 }
             }
@@ -3327,8 +3348,7 @@ struct VM
     void* CurrentDomain; // +0x1a0
 };
 
-// src: PDB 1.10.155 Scaleform::GFx::MovieDataDef::LoadTaskData
-struct LoadTaskData {};
+struct LoadTaskData;
 struct LoadTaskHolder
 {
     char pad00[0x40];
@@ -4178,13 +4198,7 @@ namespace Scaleform {
         };
 
         namespace AS3 {
-            class Value {
-            public:
-                unsigned long Flags;
-                uint64_t Bonus;
-                uint64_t ValueLo;
-                uint64_t ValueHi;
-            };
+            class Value;
 
             namespace Instances {
                 namespace fl {
@@ -5032,8 +5046,7 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 
-class Value {
-};
+class Value;
 
 namespace Instances {
 namespace fl_display {
@@ -5127,9 +5140,30 @@ void Stage::focusSet(const Value& result, InteractiveObject* value)
 // @f4 0x14225bab0  Scaleform/gfx/as3/obj/display/as3_obj_display_framelabel.cpp:50
 // Same code as 0x1421a5df0 (matched). Original: Scaleform::GFx::AS3::Instances::fl_display::FrameLabel::frameGet
 
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_display
+{
+struct FrameLabel
+{
+    char pad0[0x40];
+    unsigned long FrameNumber; // +0x40
+};
+}
+}
+}
+}
+}
+
 void Scaleform_GFx_AS3_Instances_fl_display_FrameLabel_frameGet(char* self, unsigned long& result)
 {
-    result = *reinterpret_cast<unsigned long*>(self + 0x40);
+    result = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_display::FrameLabel*>(self)->FrameNumber;
 }
 
 // @f4 0x14225bb40  Scaleform/gfx/as3/obj/display/as3_obj_display_stage.cpp:286
@@ -5848,7 +5882,7 @@ private:
 
 }} // namespace Instances::fl_display
 
-class AvmDisplayObjContainer {};
+class AvmDisplayObjContainer;
 extern "C" void Scaleform_GFx_AS3_AvmDisplayObjContainer_GetAS3ChildAt(AvmDisplayObjContainer* self,
     SPtr<Instances::fl_display::DisplayObject>& result, uint32_t index);
 
@@ -6957,7 +6991,7 @@ struct Object5
 struct Object6
 {
     uint8_t pad0[0x8];
-    int m8;
+    int RefCount;
 };
 
 struct Object7
@@ -6997,7 +7031,7 @@ void Sprite::graphicsGet(Scaleform_GFx_AS3_SPtr* apArg2)
             Object6* result2 = pDispObj->GetDrawingContext();
             if (result2 != 0)
             {
-                ++result2->m8;
+                ++result2->RefCount;
             }
             if (value3->pDrawing != 0)
             {
@@ -12803,9 +12837,7 @@ struct BitmapData {
     void setPixel32(void* context, long first, long second, unsigned long value);
 };
 
-struct DrawableImage {
-    uint64_t unk00;
-};
+struct DrawableImage;
 
 extern DrawableImage* Scaleform_GFx_AS3_Instances_fl_display_BitmapData_getDrawableImageFromBitmapData(BitmapData* container, void* context);
 extern void Scaleform_Render_DrawableImage_SetPixel32(DrawableImage* found, uint32_t first, uint32_t second, uint32_t* value);
@@ -13633,9 +13665,9 @@ void Stage::stageFocusRectSet(void* result, bool apArg3)
         pDispObj->mb8 |= 0x180;
         return;
     }
-    Object2* value2 = pDispObj;
+    Object2* dispObj = pDispObj;
     pDispObj->mb8 &= -0x81;
-    value2->mb8 |= 0x100;
+    dispObj->mb8 |= 0x100;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Stage_stageFocusRectSet
 
@@ -13740,15 +13772,6 @@ namespace Scaleform
             explicit ASConstString(ASStringNode* node) : ASStringNodeHolder(node) {}
 
             ASStringNode* GetNode() const { return pNode; }
-        };
-
-        // src: PDB 1.10.155 (class, base, the constructor from a node and from another string, the destructor)
-        class ASString : public ASConstString
-        {
-        public:
-            explicit ASString(ASStringNode* node) : ASConstString(node) { pNode->AddRef(); }
-            ASString(const ASString& other) : ASConstString(other.pNode) { pNode->AddRef(); }
-            ~ASString() { pNode->Release(); }
         };
 
         class AvmInteractiveObjBase;
@@ -16010,9 +16033,9 @@ void SimpleButton::useHandCursorSet(void* result, unsigned char apArg3)
         pDispObj->mb8 |= 0x600;
         return;
     }
-    Object2* value2 = pDispObj;
+    Object2* dispObj = pDispObj;
     pDispObj->mb8 &= -0x201;
-    value2->mb8 |= 0x400;
+    dispObj->mb8 |= 0x400;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_SimpleButton_useHandCursorSet
 
@@ -16044,9 +16067,9 @@ void Sprite::useHandCursorSet(void* result, unsigned char apArg3)
         pDispObj->mb8 |= 0x600;
         return;
     }
-    Object2* value2 = pDispObj;
+    Object2* dispObj = pDispObj;
     pDispObj->mb8 &= -0x201;
-    value2->mb8 |= 0x400;
+    dispObj->mb8 |= 0x400;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_display_Sprite_useHandCursorSet
 

@@ -15,6 +15,9 @@
 #include "types/NiTransformController.h"
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
+#include "MemoryManager.h"
+#include "NiPointer.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c44c90  gamebryo/corelibs/nianimation/NiSequence.cpp:155
 namespace ns_NiSequence_LoadBinary {
@@ -127,33 +130,20 @@ struct NiObject {
 
 void NiSequence_LinkObject(__int64 self, __int64 kStream)
 {
-    __int64 v1009;
-    __int64 v1010;
-    __int64 v1024;
     __int64 objectFromLinkID;
-    __int64 v1038;
-    __int64 v1039;
+    __int64 oldTextKeys;
     unsigned int uiSize;
-    __int64 v1054;
-    unsigned int v1055;
     __int64 v1060;
     __int64 v1069;
     unsigned int ui;
     __int64 v1071;
-    unsigned int v1072;
-    __int64 v1073;
     __int64 objectFromLinkID2;
-    __int64 v1087;
     unsigned int v1088;
-    unsigned int v1089;
     __int64 v1090;
-    unsigned int v1104;
+    unsigned int oldCtrlSize;
     unsigned int v1105;
     __int64 v1106;
     __int64 v1108;
-    __int64 v1109;
-    __int64 v1122;
-    __int64 v1123;
     __int64 t4;
     int t6;
     __int64 t8;
@@ -167,40 +157,31 @@ void NiSequence_LinkObject(__int64 self, __int64 kStream)
     int t37;
     __int64 t41;
     int t43;
-    v1009 = kStream;
-    v1010 = self;
     NiObject_LinkObject();
-    v1024 = v1009;
-    objectFromLinkID = NiStream_GetObjectFromLinkID(v1024);
-    v1038 = *(__int64*)((char*)(v1010) + 72);
-    if (v1038 != objectFromLinkID) {
+    objectFromLinkID = NiStream_GetObjectFromLinkID(kStream);
+    oldTextKeys = *(__int64*)((char*)(self) + 72);
+    if (oldTextKeys != objectFromLinkID) {
         if (objectFromLinkID != (__int64)0) {
             t4 = (__int64)&*(int*)((char*)(objectFromLinkID) + 8);
             t6 = (int)_InterlockedIncrement((long*)(t4));
         }
-        *(__int64*)((char*)(v1010) + 72) = objectFromLinkID;
-        if (v1038 != (__int64)0) {
-            t8 = (__int64)&*(int*)((char*)(v1038) + 8);
+        *(__int64*)((char*)(self) + 72) = objectFromLinkID;
+        if (oldTextKeys != (__int64)0) {
+            t8 = (__int64)&*(int*)((char*)(oldTextKeys) + 8);
             t10 = (int)_InterlockedDecrement((long*)(t8));
             if (t10 == 0) {
-                v1039 = *(__int64*)((char*)(v1038));
-                ((NiRefObject*)(v1038))->DeleteThis();
+                ((NiRefObject*)(oldTextKeys))->DeleteThis();
             }
         }
     }
-    uiSize = (unsigned int)(*(unsigned short*)((char*)(v1010) + 42));
-    v1054 = v1010 + (__int64)48;
-    v1055 = uiSize;
-    v1060 = NiTArray_SetSize_NiTransformController(v1054, (int)(v1055));
+    uiSize = (unsigned int)(*(unsigned short*)((char*)(self) + 42));
+    v1060 = NiTArray_SetSize_NiTransformController(self + (__int64)48, (int)(uiSize));
     v1069 = (unsigned int)0;
     ui = (unsigned int)(v1069);
     if (uiSize != (unsigned int)0) {
         v1071 = (unsigned int)(v1069);
-        v1072 = (unsigned int)(65535);
         do {
-            v1073 = v1009;
-            objectFromLinkID2 = NiStream_GetObjectFromLinkID(v1073);
-            v1087 = objectFromLinkID2;
+            objectFromLinkID2 = NiStream_GetObjectFromLinkID(kStream);
             if (objectFromLinkID2 != (__int64)0) {
                 t18 = (__int64)&*(int*)((char*)(objectFromLinkID2) + 8);
                 t20 = (int)_InterlockedIncrement((long*)(t18));
@@ -208,54 +189,50 @@ void NiSequence_LinkObject(__int64 self, __int64 kStream)
             v1088 = (unsigned int)(*(int*)NiTArray_local_static_guard_NiTransformController);
             t21 = (unsigned char)((unsigned char)(v1088) & (unsigned char)1);
             if (t21 == (unsigned char)0) {
-                v1089 = v1088 | (unsigned int)1;
                 v1090 = (__int64)atexit_NiTArray_tcmp_NiTransformController;
                 *(__int64*)NiTArray_tcmp_NiTransformController = v1069;
-                *(int*)NiTArray_local_static_guard_NiTransformController = (int)(v1089);
+                *(int*)NiTArray_local_static_guard_NiTransformController = (int)(v1088 | (unsigned int)1);
                 atexit_atonexit(v1090);
             }
-            v1104 = (unsigned int)(*(unsigned short*)((char*)(v1010) + 66));
-            if (ui >= v1104) {
+            oldCtrlSize = (unsigned int)(*(unsigned short*)((char*)(self) + 66));
+            if (ui >= oldCtrlSize) {
                 v1105 = ui + (unsigned int)1;
-                *(unsigned short*)((char*)(v1010) + 66) = (unsigned short)(v1105);
-                if (v1087 != *(__int64*)NiTArray_tcmp_NiTransformController) {
-                    *(unsigned short*)((char*)(v1010) + 68) += (unsigned short)1;
+                *(unsigned short*)((char*)(self) + 66) = (unsigned short)(v1105);
+                if (objectFromLinkID2 != *(__int64*)NiTArray_tcmp_NiTransformController) {
+                    *(unsigned short*)((char*)(self) + 68) += (unsigned short)1;
                 }
             } else {
                 v1106 = *(__int64*)NiTArray_tcmp_NiTransformController;
-                v1060 = *(__int64*)((char*)(v1010) + 56);
-                if (v1087 != v1106) {
+                v1060 = *(__int64*)((char*)(self) + 56);
+                if (objectFromLinkID2 != v1106) {
                     if (*(__int64*)((char*)(v1071) + v1060) == v1106) {
-                        *(unsigned short*)((char*)(v1010) + 68) += (unsigned short)1;
+                        *(unsigned short*)((char*)(self) + 68) += (unsigned short)1;
                     }
                 } else if (*(__int64*)((char*)(v1071) + v1060) != v1106) {
-                    *(unsigned short*)((char*)(v1010) + 68) += (unsigned short)(v1072);
+                    *(unsigned short*)((char*)(self) + 68) += (unsigned short)(65535);
                 }
             }
-            v1060 = *(__int64*)((char*)(v1010) + 56);
+            v1060 = *(__int64*)((char*)(self) + 56);
             v1108 = *(__int64*)((char*)(v1071) + v1060);
-            if (v1108 != v1087) {
-                if (v1087 != (__int64)0) {
-                    t31 = (__int64)&*(int*)((char*)(v1087) + 8);
+            if (v1108 != objectFromLinkID2) {
+                if (objectFromLinkID2 != (__int64)0) {
+                    t31 = (__int64)&*(int*)((char*)(objectFromLinkID2) + 8);
                     t33 = (int)_InterlockedIncrement((long*)(t31));
                 }
-                *(__int64*)((char*)(v1071) + v1060) = v1087;
+                *(__int64*)((char*)(v1071) + v1060) = objectFromLinkID2;
                 if (v1108 != (__int64)0) {
                     t35 = (__int64)&*(int*)((char*)(v1108) + 8);
                     t37 = (int)_InterlockedDecrement((long*)(t35));
                     if (t37 == 0) {
-                        v1109 = *(__int64*)((char*)(v1108));
                         v1060 = ((vc1*)(v1108))->s1();
                     }
                 }
             }
-            if (v1087 != (__int64)0) {
-                t41 = (__int64)&*(int*)((char*)(v1087) + 8);
+            if (objectFromLinkID2 != (__int64)0) {
+                t41 = (__int64)&*(int*)((char*)(objectFromLinkID2) + 8);
                 t43 = (int)_InterlockedDecrement((long*)(t41));
                 if (t43 == 0) {
-                    v1122 = *(__int64*)((char*)(v1087));
-                    v1123 = v1087;
-                    v1060 = reinterpret_cast<NiObject*>(v1123)->DeleteThis();
+                    v1060 = reinterpret_cast<NiObject*>(objectFromLinkID2)->DeleteThis();
                 }
             }
             ui = ui + (unsigned int)1;
@@ -283,27 +260,20 @@ void NiSequence_SaveBinary(void)
 }
 
 // @f4 0x141c44f40  gamebryo/corelibs/nianimation/NiSequence.cpp:194
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void NiSequence_IsEqual(void)
+bool NiSequence_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 
 // @f4 0x141c44f50  gamebryo/corelibs/nianimation/NiSequence.cpp:148
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiSequence_ctor(void*, int, int, int);
 
 void NiSequence_CreateObject()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 88, 0, 0);
+    void* result = operator new(88);
     if (result != 0) {
         NiSequence_ctor(result, 0, 12, 12);
     }
@@ -584,19 +554,11 @@ unsigned int NiSequence::NiSequence_AddNameControllerPair(const char* apcName, N
 
 // @f4 0x141c45570  gamebryo/corelibs/nianimation/NiSequence.cpp:151
 namespace ns_CreateNS_NiSequence_Create {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_Allocate(void*, int, int, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiSequence_ctor(void*, int, int, int);
 
 void CreateNS_NiSequence_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 88, 0, 0);
+    void* result = MemoryManager::Instance().Allocate(88, 0, false);
     if (result != 0) {
         NiSequence_ctor(result, 0, 12, 12);
     }
@@ -717,34 +679,15 @@ NiTPrimitiveArray_char_ptr* ConstructNiTPrimitiveArray_char(NiTPrimitiveArray_ch
 }   // namespace ns_NiTPrimitiveArray_char_ctor
 
 // @f4 0x141c457e0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiTransformController_operator_assign_NiSequence(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<NiTransformController>&
+    NiPointer<NiTransformController>::operator=(const NiPointer<NiTransformController>&);
+
 
 // @f4 0x141c45840
 namespace ns_NiPointer_NiTransformController_vector_deleting_dtor {
 // src: PC_PDB_2019 0x14282c700
 
-extern "C" char MemoryManager_Instance_cbuffer[];        // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence
-
-struct NiTexture
-{
-    void** vtbl;
-    volatile long m_uiRefCount;
-};
+class NiTexture;
 
 struct NiPointer
 {
@@ -761,9 +704,7 @@ public:
 
     static void FreeBlock(void* block)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(block, false);
+        ::MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -797,9 +738,6 @@ void* NiPointer_NiTransformController_vector_deleting_dtor(NiPointer* self, unsi
 
 // @f4 0x141c45930
 namespace ns_NiTArray_char_NiTMallocInterface_char_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_char_NiTMallocInterface_char_vftable;
 
 struct NiTArray_char_ptr_NiTMallocInterface_char {
@@ -808,8 +746,6 @@ struct NiTArray_char_ptr_NiTMallocInterface_char {
 };
 
 void NiFree_NiMemoryDefines(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTArray_char_NiTMallocInterface_char_scalar_deleting_dtor(NiTArray_char_ptr_NiTMallocInterface_char* self, uint32_t flags)
@@ -819,12 +755,7 @@ void* NiTArray_char_NiTMallocInterface_char_scalar_deleting_dtor(NiTArray_char_p
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        operator delete(self);
     }
 
     return self;
@@ -833,9 +764,6 @@ void* NiTArray_char_NiTMallocInterface_char_scalar_deleting_dtor(NiTArray_char_p
 
 // @f4 0x141c459a0
 namespace ns_NiTArray_scalar_deleting_dtor_NiTransformController {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_NiTransformController;
 
 struct NiTArray {
@@ -844,8 +772,6 @@ struct NiTArray {
 };
 
 void NiTNewInterface_NiPointer_NiTransformController_Deallocate(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTArray_scalar_deleting_dtor_NiTransformController(NiTArray* self, uint32_t flags)
@@ -855,12 +781,7 @@ void* NiTArray_scalar_deleting_dtor_NiTransformController(NiTArray* self, uint32
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        operator delete(self);
     }
 
     return self;
@@ -869,9 +790,6 @@ void* NiTArray_scalar_deleting_dtor_NiTransformController(NiTArray* self, uint32
 
 // @f4 0x141c45a10
 namespace ns_NiTObjectArray_NiPointer_NiTransformController_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_NiTransformController;
 
 struct NiTObjectArray_NiPointer_NiTransformController {
@@ -880,8 +798,6 @@ struct NiTObjectArray_NiPointer_NiTransformController {
 };
 
 void NiTNewInterface_NiPointer_NiTransformController_Deallocate(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTObjectArray_NiPointer_NiTransformController_scalar_deleting_dtor(NiTObjectArray_NiPointer_NiTransformController* self, uint32_t flags)
@@ -891,12 +807,7 @@ void* NiTObjectArray_NiPointer_NiTransformController_scalar_deleting_dtor(NiTObj
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        operator delete(self);
     }
 
     return self;
@@ -905,9 +816,6 @@ void* NiTObjectArray_NiPointer_NiTransformController_scalar_deleting_dtor(NiTObj
 
 // @f4 0x141c45a80
 namespace ns_NiTPrimitiveArray_char_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_char_NiTMallocInterface_char_vftable;
 
 struct NiTPrimitiveArray_char_ptr {
@@ -916,8 +824,6 @@ struct NiTPrimitiveArray_char_ptr {
 };
 
 void NiFree_NiMemoryDefines(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTPrimitiveArray_char_scalar_deleting_dtor(NiTPrimitiveArray_char_ptr* self, uint32_t flags)
@@ -927,12 +833,7 @@ void* NiTPrimitiveArray_char_scalar_deleting_dtor(NiTPrimitiveArray_char_ptr* se
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        operator delete(self);
     }
 
     return self;
@@ -941,10 +842,6 @@ void* NiTPrimitiveArray_char_scalar_deleting_dtor(NiTPrimitiveArray_char_ptr* se
 
 // @f4 0x141c45af0
 namespace ns_NiSequence_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiSequence_dtor(void*, int);
 
 void* NiSequence_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -952,11 +849,7 @@ void* NiSequence_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiSequence_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -975,11 +868,6 @@ struct ArrayHeader {
     int field_04;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
-
 // Releases every reference held in a counted array of objects and frees the array block.
 void NiTNewInterface_NiPointer_NiTransformController_Deallocate(NiRefObject** items)
 {
@@ -995,9 +883,7 @@ void NiTNewInterface_NiPointer_NiTransformController_Deallocate(NiRefObject** it
                     object->DeleteThis();
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, header, false);
+        operator delete[](header);
     }
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiTransformController_Deallocate

@@ -20,6 +20,7 @@
 #include "enums/BSGraphics.h"
 #include "enums/Movie_PLAYING_STATE.h"
 #include "BSTArray.inl"
+#include "NewOverloads.h"
 
 // @f4 0x142485000  bsmovie/win32/MoviePlayer_Win32.cpp:851
 namespace ns_Movie_OpenBink {
@@ -743,28 +744,7 @@ namespace BSGraphics
     };
 }
 
-class MemoryManager
-{
-public:
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-
-public:
-    static MemoryManager& GetSingleton();
-};
-
 extern BSGraphics::Renderer BSGraphics_gRenderer;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
 
 class BSTriShape
 {
@@ -845,7 +825,7 @@ void Close_RAD_3D_image_pow2(BINKTEXTURESET* rad_image)
         }
         rad_image->d3d_textures = 0;
         rad_image->ShapesA.Clear();
-        MemoryManager::GetSingleton().Deallocate(rad_image, false);
+        ourFree(rad_image);
     }
 }
 }   // namespace ns_Close_RAD_3D_image_pow2
@@ -905,9 +885,9 @@ int Lock_RAD_3D_image_pow2(BINKTEXTURESET* rad_image, void* out_pixel_buffer, un
                 *out_buffer_pitch = textureAccess.MappedResource_RowPitch;
             }
             uint32_t idx = rad_image->texture_count;
-            uint32_t cols = (rad_image->remnant_width != 0 ? 1 : 0) + rad_image->textures_across;
-            uint32_t y = idx / cols;
-            uint32_t x = idx - y * cols;
+            uint32_t acc = (rad_image->remnant_width != 0 ? 1 : 0) + rad_image->textures_across;
+            uint32_t y = idx / acc;
+            uint32_t x = idx - y * acc;
             if (src_x) {
                 *src_x = x * rad_image->maximum_texture_size;
             }

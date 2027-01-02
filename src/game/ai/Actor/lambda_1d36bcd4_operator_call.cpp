@@ -60,9 +60,10 @@ public:
     static bool GetSmartPointer(const BSPointerHandle<T,BSUntypedPointerHandle<21,5> >& h, NiPointer<T>& out) throw() {
         if (h.iBits) {
             unsigned index = h.iBits & 0x1fffff;
+            unsigned age = h.iBits & 0x3e00000;
             HandleEntry& e = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
             out.assign(static_cast<T*>(e.object));
-            if (!(e.state & 0x4000000) || ((e.state ^ h.iBits) & 0x3e00000) || (out.pObject->m_uiRefCount >> 11) != index)
+            if (!(e.state & 0x4000000) || (e.state & 0x3e00000) != age || (out.pObject->m_uiRefCount >> 11) != index)
                 out.assign(0);
         } else out.assign(0);
         return out.pObject != 0;

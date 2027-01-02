@@ -84,19 +84,19 @@ extern "C" void* hkOstream_operator_shl_uint(void* self, uint32_t value);
 
 struct hknpManifoldStatusEvent {
     uint8_t unk00[8];
-    uint32_t unk08;
-    uint32_t unk0c;
+    uint32_t m_bodyIds_0;
+    uint32_t m_bodyIds_1;
 };
 
 extern "C" void* hknpManifoldStatusEvent_printCommand(hknpManifoldStatusEvent* self, hknpWorld* world, void* out)
 {
-    uint32_t v0c = self->unk0c;
-    uint32_t v08 = self->unk08;
+    uint32_t v0c = self->m_bodyIds_1;
+    uint32_t bodyIds = self->m_bodyIds_0;
     void* rbx = hknpManifoldStatusEvent_getStatusAsString(self);
     void* r = hkOstream_operator_shl_char_2(out, "hknpManifoldStatusEvent ");
     r = hkOstream_operator_shl_char_2(r, static_cast<const char*>(rbx));
     r = hkOstream_operator_shl_char_2(r, " bodyIds=");
-    r = hkOstream_operator_shl_uint(r, v08);
+    r = hkOstream_operator_shl_uint(r, bodyIds);
     r = hkOstream_operator_shl_char_2(r, ",");
     return hkOstream_operator_shl_uint(r, v0c);
 }
@@ -254,29 +254,8 @@ struct hknpManifoldProcessedEvent : public hknpBinaryBodyEvent
 	hknpManifoldCollisionCache* m_manifoldCache;
 	hkcdManifold4 m_manifold;
 };
-struct hknpBodyIdBaseDiscriminant
-{
-};
-namespace hkcdGsk {
-	struct Cache
-	{
-		unsigned char m_vertexIds[4];
-		unsigned char m_dimAb;
-	};
-}
-struct hknpMaterialIdBaseDiscriminant
-{
-};
 namespace hkBlockStreamBase {
-	struct Block
-	{
-		unsigned int m_numElementsAndBytesUsed;
-		int m_blockIndexInStream;
-		hkBlockStreamBase::Block* m_next;
-		hkBlockStreamAllocator* m_allocator;
-		hkBlockStreamBase::Stream* m_blockStream;
-		unsigned char m_data[4064];
-	};
+	struct Block;
 }
 template<> struct hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >
 {

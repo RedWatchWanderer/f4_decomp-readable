@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include <stdint.h>
 #include "BSTArray.h"
@@ -81,18 +82,18 @@ void SimpleAnimationGraphManagerHolder_dtor(SimpleAnimationGraphManagerHolder* a
     }
     if (apArg1->spLoadingTask != 0)
     {
-        SimpleAnimationGraphManagerLoadingTask* value4 = apArg1->spLoadingTask;
+        SimpleAnimationGraphManagerLoadingTask* loadingTask = apArg1->spLoadingTask;
         if (_InterlockedDecrement((long*)&apArg1->spLoadingTask->iRefCount) == 0)
         {
-            value4->vf0(1);
+            loadingTask->vf0(1);
         }
     }
     if (apArg1->spAnimationGraphManager_pPtr != 0)
     {
-        BSAnimationGraphManager* value6 = apArg1->spAnimationGraphManager_pPtr;
+        BSAnimationGraphManager* animationGraphManager = apArg1->spAnimationGraphManager_pPtr;
         if (_InterlockedDecrement((long*)&apArg1->spAnimationGraphManager_pPtr->uiRefCount) == 0)
         {
-            value6->vf0(1);
+            animationGraphManager->vf0(1);
         }
     }
     IAnimationGraphManagerHolder_dtor(apArg1);
@@ -617,22 +618,14 @@ SimpleAnimationGraphManagerLoadingTask** NiPointer_SimpleAnimationGraphManagerLo
 
 // @f4 0x140822200
 namespace ns_SimpleAnimationGraphManagerHolder_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void SimpleAnimationGraphManagerHolder_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* SimpleAnimationGraphManagerHolder_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     SimpleAnimationGraphManagerHolder_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -651,14 +644,10 @@ struct SimpleAnimationGraphManagerLoadingTask
     void* m60; // +0x60
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char SimpleAnimationGraphManagerLoadingTask_vftable_QueuedFile[];
 extern unsigned char SimpleAnimationGraphManagerLoadingTask_vftable_BSResource[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* IAnimationGraphManagerLoadingTask_dtor(SimpleAnimationGraphManagerLoadingTask*);
 void* IAnimationGraphManagerLoadingTask_CancelLoadingTask(SimpleAnimationGraphManagerLoadingTask*, int);
-void* MemoryManager_Deallocate(void*, SimpleAnimationGraphManagerLoadingTask*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 SimpleAnimationGraphManagerLoadingTask* SimpleAnimationGraphManagerLoadingTask_scalar_deleting_dtor(SimpleAnimationGraphManagerLoadingTask* apArg1, int apArg2)
 {
@@ -671,11 +660,7 @@ SimpleAnimationGraphManagerLoadingTask* SimpleAnimationGraphManagerLoadingTask_s
     IAnimationGraphManagerLoadingTask_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

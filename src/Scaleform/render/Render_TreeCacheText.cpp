@@ -15,7 +15,7 @@ struct TreeCacheText {
     void* pRenderer2D;
     uint8_t unk30[0x88];
     uint64_t pNextNoBatch;
-    uint8_t unk_c0[0x10];
+    uint8_t TMProvider[0x10];
 };
 
 struct Owner {
@@ -51,7 +51,7 @@ TreeCacheText* Scaleform_Render_TreeCacheText_ctor(TreeCacheText* object, void* 
     object->vtable = &Scaleform_Render_TreeCacheText_vftable;
     object->pNextNoBatch = 0;
     void* src = owner->field_dd8;
-    Scaleform_Render_TextMeshProvider_ctor(&object->unk_c0, src);
+    Scaleform_Render_TextMeshProvider_ctor(&object->TMProvider, src);
 
     return object;
 }
@@ -173,6 +173,22 @@ void* TextLayout::GetParam() {
 }
 
 // @f4 0x1424578b0  Scaleform/render/Render_TreeCacheText.cpp:220
+namespace Scaleform
+{
+namespace Render
+{
+struct TreeCacheText
+{
+    char pad0[0x20];
+    __int64 pNode; // +0x20
+    char pad28[0x8];
+    __int64 pParent; // +0x30
+    char pad38[0x60];
+    __int64 SorterShapeNode_pBundle; // +0x98
+};
+}
+}
+
 struct VObject {
     virtual void Unk_00();
     virtual void Unk_01();
@@ -185,28 +201,29 @@ void Scaleform_Render_TextMeshProvider_Clear(__int64);
 
 void Scaleform_Render_TreeCacheText_HandleChanges(__int64 obj, int value)
 {
+    Scaleform::Render::TreeCacheText* pThis = reinterpret_cast<Scaleform::Render::TreeCacheText*>(obj);
     __int64 ptr;
-    __int64 value2;
-    __int64 ptr2;
+    __int64 node;
+    __int64 parent;
     __int64 ptr3;
     __int64 value3;
     unsigned int value4;
     unsigned int value5;
     unsigned int value6;
     if ((value & (unsigned int)1024) != 0) {
-        ptr = *(__int64*)(obj + 0x98);
+        ptr = pThis->SorterShapeNode_pBundle;
         if (ptr != 0) {
             ((VObject*)ptr)->UpdateMesh(obj + 112);
         }
         Scaleform_Render_TextMeshProvider_Clear(obj + 192);
     }
     if (((unsigned char)(unsigned int)value & 32) != 0) {
-        value2 = *(__int64*)(obj + 0x20);
-        ptr2 = *(__int64*)(obj + 0x30);
-        ptr3 = value2 & -4096;
-        value3 = (value2 - ptr3 - 56) / 56;
-        if (ptr2 != 0) {
-            value4 = (unsigned int)*(unsigned short*)(ptr2 + 0x4a) & 12;
+        node = pThis->pNode;
+        parent = pThis->pParent;
+        ptr3 = node & -4096;
+        value3 = (node - ptr3 - 56) / 56;
+        if (parent != 0) {
+            value4 = (unsigned int)*(unsigned short*)(parent + 0x4a) & 12;
             if (value4 != 12) goto done;
             value5 = value4;
             goto done2;
@@ -470,12 +487,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -504,9 +516,6 @@ class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -712,9 +721,6 @@ namespace Scaleform { namespace Render {
 class StateData
 {
 };
-class State : public StateData
-{
-};
 }}
 namespace Scaleform { namespace Render {
 class TreeNode : public Context::Entry
@@ -761,9 +767,7 @@ private:
 namespace Scaleform { namespace Render {
 class TreeCacheRoot;
 typedef void* SortKeyData;
-struct SortKeyInterface
-{
-};
+struct SortKeyInterface;
 class SortKey
 {
 protected:

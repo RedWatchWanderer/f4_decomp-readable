@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <xmmintrin.h>
 #include <type_traits>
@@ -150,11 +150,7 @@ struct NiFloatsExtraDataPoint3Controller
 
 extern const void* const NiFloatsExtraDataPoint3Controller_vftable[];
 extern __declspec(thread) int32_t etMemContextS;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void NiExtraDataController_ctor(NiFloatsExtraDataPoint3Controller* controller);
 void BSFixedString_ctor(FixedString* name);
 
@@ -178,10 +174,8 @@ NiFloatsExtraDataPoint3Controller* NiFloatsExtraDataPoint3Controller_CreateObjec
 {
     AllocationContext context;
     context.Enter(0x74);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     NiFloatsExtraDataPoint3Controller* pkObject = static_cast<NiFloatsExtraDataPoint3Controller*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiFloatsExtraDataPoint3Controller), 0, false));
+        operator new(sizeof(NiFloatsExtraDataPoint3Controller)));
 
     if (pkObject)
     {
@@ -327,12 +321,6 @@ void NiFloatsExtraDataPoint3Controller_Update(NiFloatsExtraDataPoint3Controller*
 
 // @f4 0x141c3adf0  gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller.cpp:45
 namespace ns_NiFloatsExtraDataPoint3Controller_CreatePoseInterpolator {
-class MemoryManager;
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class NiFloatsExtraData;
 float NiFloatsExtraData_GetValue(NiFloatsExtraData* data, uint32_t index);   // the float at that index
 
@@ -354,10 +342,7 @@ NiPoint3Interpolator* CreatePoseInterpolator(NiFloatsExtraDataPoint3Controller* 
     float z = NiFloatsExtraData_GetValue(pkFloatsED, controller->m_iFloatsExtraDataIndex + 2);
     float y = NiFloatsExtraData_GetValue(pkFloatsED, controller->m_iFloatsExtraDataIndex + 1);
     float x = NiFloatsExtraData_GetValue(pkFloatsED, controller->m_iFloatsExtraDataIndex);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
+    void* memory = operator new(0x38);
     if (memory) {
         return NiPoint3Interpolator_ctor_NiPoint3(memory, NiPoint3(x, y, z));
     }
@@ -445,19 +430,9 @@ void NiFloatsExtraDataPoint3Controller_SynchronizePoseInterpolator(NiFloatsExtra
 // @f4 0x141c3af90  gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller.cpp:77
 namespace ns_NiFloatsExtraDataPoint3Controller_CreateBlendInterpolator {
 class NiFloatsExtraDataPoint3Controller;
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
 
 struct NiBlendInterpolator
 {
-    static void* operator new(size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
-    }
     char data[0x58];
 };
 
@@ -518,10 +493,6 @@ const char* NiFloatsExtraDataController::GetCtlrID() {
 
 // @f4 0x141c3b100  gamebryo/corelibs/nianimation/NiFloatsExtraDataPoint3Controller.cpp:36
 namespace ns_NiFloatsExtraDataPoint3Controller_ctor {
-struct BSFixedString
-{
-	char pData[0x8];
-};
 
 struct NiFloatsExtraDataPoint3Controller
 {
@@ -570,20 +541,13 @@ void CreateNS_NiFloatsExtraDataPoint3Controller_Create(void)
 
 // @f4 0x141c3b170
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t NiFloatsExtraDataPoint3Controller_vftable[];
 void BSFixedString_dtor(void* ptr);
 void NiExtraDataController_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* NiFloatsExtraDataPoint3Controller_scalar_deleting_dtor(void** self, uint32_t flags) {

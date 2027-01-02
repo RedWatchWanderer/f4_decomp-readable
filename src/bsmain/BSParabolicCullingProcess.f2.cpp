@@ -15,11 +15,6 @@
 // @f4 0x1429777b0  bsmain/BSParabolicCullingProcess.cpp:307
 namespace ns_BSParabolicCullingProcess_TestBaseVisibility_NiBound {
 
-struct NiBound {
-    NiPoint3 m_kCenter;
-    float radius;
-};
-
 struct NiPlane {
     NiPoint3 m_kNormal;
     float m_fConstant;
@@ -41,8 +36,8 @@ public:
 bool BSParabolicCullingProcess::TestBaseVisibility(const NiBound& aBound) {
     float sphereDistance = (aBound.m_kCenter - kCameraBound.m_kCenter).Length();
     float fplanedist = kCameraPlane.Distance(aBound.m_kCenter);
-    if (sphereDistance - aBound.radius - kCameraBound.radius < 0.0f) {
-        if (fplanedist - aBound.radius < 0.0f)
+    if (sphereDistance - aBound.m_fRadius - kCameraBound.m_fRadius < 0.0f) {
+        if (fplanedist - aBound.m_fRadius < 0.0f)
             return true;
         int iboundside = fplanedist < 0.0f ? 2 : (fplanedist > 0.0f ? 1 : 0);
         if (spBackAccumulator_m_pObject || iboundside == 1)

@@ -109,7 +109,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -611,10 +611,7 @@ enum BuiltinType
     AS3Builtin_scroll,
     AS3BuiltinConst_Count_
 };
-class StringManager
-    : public ASStringBuiltinManagerT<BuiltinType, AS3BuiltinConst_Count_>
-{
-};
+class StringManager;
 }}}
 namespace Scaleform
 {
@@ -1020,14 +1017,9 @@ enum BuiltinTraitsType
     Traits_String,
     Traits_Namespace,
     Traits_Array,
-    Traits_ByteArray,
     Traits_Date,
     Traits_Function,
     Traits_Dictionary,
-    Traits_Vector_int,
-    Traits_Vector_uint,
-    Traits_Vector_double,
-    Traits_Vector_String,
     Traits_Vector_object,
     Traits_QName,
     Traits_XML,
@@ -1067,9 +1059,7 @@ public:
         return *pTraits;
     }
 protected:
-    struct UserDataHolder : public NewOverrideBase<StatMV_VM_Instance_Mem>
-    {
-    };
+    struct UserDataHolder;
 private:
     SPtr<Traits>    pTraits;
     DynAttrsType    DynAttrs;
@@ -1156,9 +1146,7 @@ namespace InstanceTraits { namespace fl
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class FlashUI
-{
-};
+class FlashUI;
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {

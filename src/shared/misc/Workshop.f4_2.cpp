@@ -4,6 +4,7 @@
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "shared/NiQuaternion.h"
@@ -270,7 +271,6 @@ struct hknpCollisionResult;
 
 // Private stand-ins until include/ has these types.
 // src: PDB 1.10.155 (member layout)
-struct hknpMaterialIdBaseDiscriminant {};
 
 struct hknpQueryFilterData
 {
@@ -1186,10 +1186,6 @@ template void shapeCastFlipped<&castShapeFunc<hknpStaticCompoundShape> >(hknpCol
 
 // @f4 0x140241160  shared/misc/Workshop.cpp:4691
 namespace ns_Workshop_PlacementItemData_Clear {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
-
 extern unsigned BSUntypedPointerHandle_21_5_hNull;   // the invalid handle value
 extern float Workshop_fWorkshopItemConnectPointQueryRadius_uValue_str;   // default snap point query radius (48)
 
@@ -1210,9 +1206,7 @@ public:
     BSFixedString ParentName, Name;
 
     static void operator delete(void* ptr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(ptr, false);
+        MemoryManager::Instance().Deallocate(ptr, false);
     }
 };
 }
@@ -1352,9 +1346,6 @@ void PlacementItemData::Clear() {
 
 // @f4 0x140241d40  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSConnectPoint {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
 struct BSIntrusiveRefCounted { long refCount; };
 
 namespace BSConnectPoint {
@@ -1364,11 +1355,6 @@ class Parent : public BSIntrusiveRefCounted {
     NiPoint3 Pos;
     float fScale;
 public:
-    static void operator delete(void* ptr) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(ptr, false);
-    }
 };
 }
 

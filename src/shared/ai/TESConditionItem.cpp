@@ -1,6 +1,6 @@
 // Functions of shared/ai/TESConditionItem in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <string.h>
 #include <intrin.h>
@@ -60,12 +60,6 @@ bool TESConditionItem_lambda_4b841932_operator_call(void* context, ManagedObject
 
 // @f4 0x14072bb60  shared/ai/TESConditionItem.cpp:143
 namespace ns_FUNCTION_DATA_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* pool, int* initFlag) throw();
-void MemoryManager_Deallocate(void* pool, void* ptr, int flags) throw();
-
 struct BSFixedString
 {
     ~BSFixedString() throw();
@@ -98,12 +92,7 @@ FUNCTION_DATA::~FUNCTION_DATA() throw()
         do {
             if (*param && TESParameters::GetParamIsString(*this, i)) {
                 BSFixedString* pstring = (BSFixedString*)*param;
-                if (pstring) {
-                    pstring->~BSFixedString();
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pstring, 0);
-                }
+                delete pstring;
                 *param = nullptr;
             }
             ++i;
@@ -245,11 +234,12 @@ void TESConditionItem_SetDefaultDataForFunction(uint64_t, uint64_t, uint64_t);
 uint64_t * TESConditionItem_ctor(uint64_t *self)
 
 {
+  fields::TESConditionItem* pThis = reinterpret_cast<fields::TESConditionItem*>(self);
   *self = 0;
   self[1] = 0;
   *(uint32_t *)(self + 2) = 0;
   ((fields::TESConditionItem *)self)->Data_uiDataID = 0xffffffff;
-  *(uint16_t *)(self + 3) = 0;
+  pThis->Data_FunctionData_iFunction = 0;
   self[4] = 0;
   self[5] = 0;
   *(uint16_t *)(self + 6) = 0;
@@ -882,10 +872,9 @@ float TESConditionItem::GetComparisonValue() const {
 // @f4 0x14072c470  shared/ai/TESConditionItem.cpp:395
 uint64_t TESConditionItem_GetComparisonValueGlobal(uint64_t self)
 {
-    const int8_t value1 = *reinterpret_cast<const int8_t*>(self + 0x30);
-    if ((static_cast<uint8_t>((static_cast<uint32_t>(static_cast<int32_t>(value1)) >> 2)) & 1) != 0) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-        return value2;
+    const int8_t flags =reinterpret_cast<fields::TESConditionItem*>(self)->Data_iFlags;
+    if ((static_cast<uint8_t>((static_cast<uint32_t>(static_cast<int32_t>(flags)) >> 2)) & 1) != 0) {
+        return *reinterpret_cast<const uint64_t*>(self + 0x8);
     }
     return static_cast<uint64_t>(0);
 }

@@ -16,14 +16,12 @@
 #include "BSTArray.h"
 #include "BSTAlignedHeapArrayAllocator_16.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <emmintrin.h>
 #include <intrin.h>
 #include <DirectXMath.h>
 
-// The game's global allocation functions use the memory manager.
-inline void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-inline void operator delete(void *memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
 inline BSFixedString::operator const char *() const { return QString(); }
 inline const __m128 &Row(const NiPoint4 &row) { return reinterpret_cast<const __m128 &>(row); }

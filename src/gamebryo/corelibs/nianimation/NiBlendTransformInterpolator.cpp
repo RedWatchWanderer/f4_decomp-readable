@@ -3,7 +3,7 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/ConstructedObject.h"
 #include "NiObjectNET.h"
@@ -98,11 +98,6 @@ bool NiBlendTransformInterpolator_IsEqual()
 
 // @f4 0x141c24760  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.cpp:307
 namespace ns_NiBlendTransformInterpolator_CreateObject {
-class NiBlendInterpolator
-{
-public:
-    virtual void vm00();
-};
 
 class NiBlendTransformInterpolator
 {
@@ -113,11 +108,6 @@ public:
 // Per-thread heap guard: .tls + 0x9c0 (template VA 0x146a8c9c0).
 extern __declspec(thread) int etMemContextS[1];
 
-extern unsigned char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* heap, unsigned int* state);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int align, unsigned int flags);
 void NiBlendInterpolator_ctor(void* self);
 
 // The saved guard value kept in a holder object.
@@ -131,9 +121,7 @@ NiBlendTransformInterpolator* NiBlendTransformInterpolator_CreateObject()
     Holder holder;
     holder.saved = etMemContextS[0];
     etMemContextS[0] = 0x74;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);
+    void* mem = operator new(0x48);
     if (mem != 0)
     {
         NiBlendInterpolator_ctor(mem);
@@ -215,19 +203,19 @@ void NiBlendTransformInterpolator_CreateCloneInPlace(void)
 
 // @f4 0x141c248e0  gamebryo/corelibs/nianimation/NiBlendTransformInterpolator.cpp:35
 namespace ns_NiBlendTransformInterpolator_ctor {
-// vftable of CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze>.  src: RTTI
+// vftable of NiBlendTransformInterpolator.  src: RTTI
 extern const void* const NiBlendTransformInterpolator_vftable[];
 
-struct CombatInventoryItem {
+struct NiBlendTransformInterpolator {
     const void* const* vftable;
 
-    CombatInventoryItem* NiBlendTransformInterpolator_ctor();
+    NiBlendTransformInterpolator* NiBlendTransformInterpolator_ctor();
 };
 // Base class constructor.
-void NiBlendInterpolator_ctor(CombatInventoryItem* item);
+void NiBlendInterpolator_ctor(NiBlendTransformInterpolator* self);
 
-// src: RTTI - CombatInventoryItemMagicT<CombatInventoryItemScroll, CombatMagicCasterParalyze> constructor.
-CombatInventoryItem* CombatInventoryItem::NiBlendTransformInterpolator_ctor()
+// src: RTTI - NiBlendTransformInterpolator constructor.
+NiBlendTransformInterpolator* NiBlendTransformInterpolator::NiBlendTransformInterpolator_ctor()
 {
     NiBlendInterpolator_ctor(this);
     vftable = NiBlendTransformInterpolator_vftable;
@@ -317,7 +305,6 @@ void CreateNS_NiBlendTransformInterpolator_Create(void)
 // @f4 0x141c24f70
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiBlendInterpolator_dtor(void*, int);
 
@@ -326,11 +313,7 @@ void* NiBlendTransformInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2
     NiBlendInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

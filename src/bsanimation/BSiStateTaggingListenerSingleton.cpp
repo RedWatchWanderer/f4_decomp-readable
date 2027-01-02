@@ -1,7 +1,7 @@
 // Functions of bsanimation/BSiStateTaggingListenerSingleton in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include <xmmintrin.h>
@@ -58,7 +58,6 @@ void BSiStateTaggingListenerSingleton_dtor(BSiStateTaggingListenerSingleton* apT
 {
 	apThis->pVtable = BSiStateTaggingListenerSingleton_vftable;
 	unsigned __int64 r0 = IiStateTaggingListenerSingleton_dtor();
-	unsigned __int64 v0 = r0;
 	BSTSingletonSDMBase_pinstanceS_BSiStateTaggingListenerSingleton = 0;
 }
 }   // namespace ns_BSiStateTaggingListenerSingleton_dtor
@@ -207,10 +206,7 @@ struct BSiStateTaggingListenerSingletonVtable {
     void* slot0;
 };
 
-// The singleton object.  src: RTTI (BSiStateTaggingListenerSingleton)
-struct BSiStateTaggingListenerSingleton {
-    BSiStateTaggingListenerSingletonVtable* vtable;  // +0x00
-};
+class BSiStateTaggingListenerSingleton;
 
 // The BSiStateTaggingListenerSingleton vtable.  src: RTTI
 extern "C" char BSiStateTaggingListenerSingleton_vftable[];
@@ -221,14 +217,7 @@ extern "C" void IiStateTaggingListenerSingleton_dtor(void* self);
 // Clears the process-wide singleton pointer.  src: reasoned name
 extern "C" void* BSTSingletonSDMBase_pinstanceS_BSiStateTaggingListenerSingleton;
 
-// The engine memory manager and its one-time-init state.  src: reasoned name
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" void MemoryManager_UpdateInitState(void* manager, int32_t* state);
-
 // Releases a block through the manager.  src: symbol
-// (?Deallocate@MemoryManager@@QEAAXPEAX_N@Z)
-extern "C" void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
 
 // Destroys the singleton and frees it when the scalar-deleting flag is set.
 // src: reasoned name (BSiStateTaggingListenerSingleton, virtual slot 0)
@@ -240,9 +229,7 @@ BSiStateTaggingListenerSingleton* DestroySingleton(BSiStateTaggingListenerSingle
     BSTSingletonSDMBase_pinstanceS_BSiStateTaggingListenerSingleton = NULL;
 
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
 
     return self;
@@ -251,22 +238,14 @@ BSiStateTaggingListenerSingleton* DestroySingleton(BSiStateTaggingListenerSingle
 
 // @f4 0x1416fd870
 namespace ns_IiStateTaggingListenerSingleton_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void IiStateTaggingListenerSingleton_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* IiStateTaggingListenerSingleton_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     IiStateTaggingListenerSingleton_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

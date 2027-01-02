@@ -1,6 +1,6 @@
 // Functions of bsgraphics/win32/directxtex/DirectXTexDDS in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <windows.h>
 #include <dxgiformat.h>
@@ -36,14 +36,7 @@ typedef long HRESULT;
 
 struct Image;
 
-struct ScratchImage
-{
-    size_t      _nimages;
-    size_t      _size;
-    TexMetadata _metadata;
-    Image*      _image;
-    uint8_t*    _memory;
-};
+struct ScratchImage;
 
 void DirectX_ScratchImage_Release(ScratchImage* images);                             // ScratchImage::Release
 HRESULT DirectX_ScratchImage_Initialize(ScratchImage* images, const TexMetadata& mdata); // ScratchImage::Initialize
@@ -912,8 +905,8 @@ struct LegacyDDS
 extern const LegacyDDS g_LegacyDDSMap[44];   // g_LegacyDDSMap
 
 const uint32_t DDS_PAL8 = 0x20;
-const uint32_t DDS_FLAGS_NO_LEGACY_EXPANSION = 0x1;
-const uint32_t DDS_FLAGS_NO_R10B10G10A2_FIXUP = 0x2;
+const uint32_t DDS_FLAGS_NO_LEGACY_EXPANSION = 0x2;
+const uint32_t DDS_FLAGS_NO_R10B10G10A2_FIXUP = 0x4;
 
 static DXGI_FORMAT _GetDXGIFormat(const DDS_PIXELFORMAT& ddpf, unsigned long flags, unsigned long* convFlags)
 {
@@ -1575,7 +1568,7 @@ class ImageArray
 {
 public:
     explicit ImageArray(Image* p) : _Myptr(p) {}
-    ~ImageArray() { MemoryManager::Instance().Deallocate(_Myptr, false); }
+    ~ImageArray() { operator delete[](_Myptr); }
     Image* get() const { return _Myptr; }
     Image& operator[](size_t i) const { return _Myptr[i]; }
 private:
@@ -1868,41 +1861,21 @@ int32_t DirectX_CopyImageInPlace(uint32_t convFlags, ResourceSet* image)
 }
 
 // @f4 0x141d3aed0  VC/Memory:1555
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_dtor(void* const* storage)
 {
     void* block = *storage;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    operator delete[](block);
 }
 
 // @f4 0x141d3af10  VC/Memory:1555
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void std_unique_ptr_DirectX_Image_0_std_default_delete_DirectX_Image_0_dtor(void* const* storage)
 {
     void* block = *storage;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    operator delete[](block);
 }
 
 // @f4 0x141d3af50  VC/Memory:1398
@@ -1981,100 +1954,36 @@ int std_unique_ptr_void_handle_closer::std_unique_ptr_operator_int_std_Bool_stru
 }   // namespace ns_std_unique_ptr_operator_int_std_Bool_struct_ptr64_handle_closer
 
 // @f4 0x141d3afb0  VC/Memory:1169
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void std_default_delete_unsigned_int_0_operator_call(void*, void* block)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    operator delete[](block);
 }
 
 // @f4 0x141d3aff0  VC/Memory:1169
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void std_default_delete_DirectX_Image_0_operator_call(void*, void* block)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    operator delete[](block);
 }
 
 // @f4 0x141d3b0a0  VC/Memory:1614
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_Delete(void* const* storage)
 {
     void* block = *storage;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    operator delete[](block);
 }
 
 // @f4 0x141d3b0e0  VC/Memory:1614
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void std_unique_ptr_DirectX_Image_0_std_default_delete_DirectX_Image_0_Delete(void* const* storage)
 {
     void* block = *storage;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    operator delete[](block);
 }
 
 // @f4 0x141d3b1a0  VC/Memory:1584
-namespace ns_std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
-struct std_unique_ptr_unsigned_int_0
-{
-    void std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset(void* newData);
-
-    void* _Myptr;
-};
-
-void std_unique_ptr_unsigned_int_0::std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset(void* _Ptr)
-{
-    void* old = _Myptr;
-    if (_Ptr != old)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, old, false);
-        _Myptr = _Ptr;
-    }
-}
-}   // namespace ns_std_unique_ptr_unsigned_int_0_std_default_delete_unsigned_int_0_reset
+template void std::unique_ptr<unsigned int [0],std::default_delete<unsigned int [0]> >::reset(unsigned int *);

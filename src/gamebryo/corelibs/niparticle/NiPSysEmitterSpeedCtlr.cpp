@@ -5,6 +5,7 @@
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c71890  gamebryo/corelibs/niparticle/NiPSysEmitterSpeedCtlr.cpp:61
 namespace ns_NiPSysEmitterSpeedCtlr_CreateClone {
@@ -13,13 +14,9 @@ namespace ns_NiPSysEmitterSpeedCtlr_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 void NiPSysModifierFloatCtlr_ctor(void* self);
 void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysEmitterSpeedCtlr_vftable;  // NiPSysEmitterSpeedCtlr vtable
 
 
@@ -39,9 +36,7 @@ struct NiPSysEmitterSpeedCtlr
 NiObject* NiPSysEmitterSpeedCtlr_CreateClone(NiPSysEmitterSpeedCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysEmitterSpeedCtlr_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysEmitterSpeedCtlr), 0, false);
+	void* memory = operator new(sizeof(NiPSysEmitterSpeedCtlr));
 	NiPSysEmitterSpeedCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -88,11 +83,11 @@ void NiPSysEmitterSpeedCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c719b0  gamebryo/corelibs/niparticle/NiPSysEmitterSpeedCtlr.cpp:96
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysEmitterSpeedCtlr_IsEqual(void)
+bool NiPSysEmitterSpeedCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c71a70  gamebryo/corelibs/niparticle/NiPSysEmitterSpeedCtlr.cpp:25
@@ -249,10 +244,6 @@ void NiPSysEmitterSpeedCtlr_dtor(void)
 }
 
 // @f4 0x141c71bb0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifierCtlr_dtor(void*, int);
 
 void* NiPSysEmitterSpeedCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -260,11 +251,7 @@ void* NiPSysEmitterSpeedCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

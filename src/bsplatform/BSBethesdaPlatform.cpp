@@ -1,3 +1,4 @@
+#define _VARIADIC_MAX 10
 // Functions of bsplatform/BSBethesdaPlatform in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
@@ -8,6 +9,7 @@
 #include <windows.h>
 #include <stdarg.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <vector>
 #include <chrono>
 #include "BSSpinLock.h"
@@ -26,6 +28,8 @@
 #include "shared/BSStaticStringT.h"
 #include "enums/bnet_BNetError.h"
 #include "enums/bnet_LoggerSeverity.h"
+#include <memory>
+#include <functional>
 
 // @f4 0x142571ec0  bsplatform/BSBethesdaPlatform.cpp:112
 namespace ns_BSPlatform_BSBethesdaPlatform_InitSDM {
@@ -1123,10 +1127,6 @@ namespace ns_std_Allocate_pair {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -1139,10 +1139,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_pair(size_t _Count)
@@ -1498,7 +1495,7 @@ struct bnet__impl_FixedString_256_0_0_bnet__impl_StdAllocator_char {
 struct Destination {
     uint8_t pad00[8];    // 0x00
     uint64_t m_length;     // 0x08
-    uint8_t field10;     // 0x10
+    uint8_t m_buffer_0;     // 0x10
 };
 
 // Transfers the source's subobject into the destination, clearing the source.
@@ -1506,7 +1503,7 @@ struct Destination {
 Destination* bnet_impl_FixedString_256_0_0_bnet_impl_StdAllocator_char_ctor_BSBethesdaPlatform(Destination* out, bnet__impl_FixedString_256_0_0_bnet__impl_StdAllocator_char* other)
 {
     out->m_length = 0;
-    out->field10 = 0;
+    out->m_buffer_0 = 0;
     bnet_impl_detail_FixedString_Append_char_256_0_uint64(out, (uint8_t*)other + 0x10, other->m_length);
     other->m_length = 0;
     other->field10 = 0;
@@ -2543,70 +2540,19 @@ void bnet_UniquePtr_bnet_BaseCallback_dtor(CallbackSlot* slot) {
 }
 
 // @f4 0x142579290  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    struct BSExternalServerStatusInfo;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1425792c0  VC/functional:516
-namespace ns_std_Func_class_dtor_BSTArray_uint {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSTArray_uint(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_dtor_BSTArray_uint
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<unsigned int,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1425792f0  VC/functional:516
 namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethesdaPlatform {
@@ -2642,301 +2588,72 @@ void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethe
 }   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethesdaPlatform
 
 // @f4 0x142579320  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSCreation;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSCreation,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x142579350  VC/functional:516
-namespace ns_std_Func_class_dtor_BSEntitlement {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSEntitlement(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSEntitlement;
 }
-}   // namespace ns_std_Func_class_dtor_BSEntitlement
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSEntitlement,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x142579380  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSLegalDocument;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBethesdaPlatform
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSLegalDocument,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1425793b0  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSUserContent;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSBethesdaPlatform
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSUserContent,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1425793e0  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSCreation_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSCreation_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSCreation;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSCreation_BSBethesdaPlatform
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSCreation const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x142579410  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSUserContent;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSUserContent const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x142579440  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x142579470  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,char const *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1425794a0  VC/functional:516
-namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_dtor_BSPlatform_BNetResult_uint64_BSBethesdaPlatform
+template std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::~_Func_class(void);
 
 // @f4 0x1425794d0  VC/xtree:1188
 namespace ns_std_Tree_dtor_uint64 {
@@ -2975,124 +2692,50 @@ void* std_Tree_dtor_uint64(std__Tree* head)
 
 // @f4 0x142579530  VC/xtree:782
 namespace ns_std_Tree_alloc_dtor_uint64 {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_Tree_alloc_dtor_uint64(void* const* storage)
 {
     void* block = *storage;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    operator delete(block);
 }
 }   // namespace ns_std_Tree_alloc_dtor_uint64
 
 // @f4 0x142579570
 namespace ns_std_Tree_buy_dtor_uint64 {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_Tree_buy_dtor_uint64(void* const* storage)
 {
     void* block = *storage;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    operator delete(block);
 }
 }   // namespace ns_std_Tree_buy_dtor_uint64
 
 // @f4 0x1425795b0
 namespace ns_std_Tree_comp_dtor_uint64 {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_Tree_comp_dtor_uint64(void* const* storage)
 {
     void* block = *storage;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    operator delete(block);
 }
 }   // namespace ns_std_Tree_comp_dtor_uint64
 
 // @f4 0x1425795f0  VC/functional:637
-namespace ns_std_function_dtor_uint {
-struct std_function
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_uint();
-};
-
-void std_function::std_function_dtor_uint()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_function_dtor_uint
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template std::function<void(enum BSPlatform::BNetResult,unsigned __int64,BSTArray<unsigned int,BSTArrayHeapAllocator> const &)>::~function(void);
 
 // @f4 0x142579640  VC/functional:637
-namespace ns_std_function_dtor_BSEntitlement {
-struct std_function
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_BSEntitlement();
-};
-
-void std_function::std_function_dtor_BSEntitlement()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSEntitlement;
 }
-}   // namespace ns_std_function_dtor_BSEntitlement
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template std::function<void(enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSEntitlement,BSTArrayHeapAllocator> const &)>::~function(void);
 
 // @f4 0x142579690
 namespace ns_std_map_dtor_uint64 {
@@ -3243,30 +2886,13 @@ namespace bnet {
 
 // @f4 0x1425797b0
 namespace ns_BSPlatform_BSBNetEnvironment_dtor {
-// The game heap: a static buffer that is set up on first use.
-extern char MemoryManager_Instance_cbuffer[];       // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence; // uiinitFence
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void Deallocate(void* pMemory, bool bAligned);
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
-
-
 template <class T, int N, class MemoryPolicy>
 class BSStringT {
 public:
     ~BSStringT() {
         T* pOld = pString;
         if (pOld) {
-            MemoryManager::GetSingleton().Deallocate(pOld, false);
+            operator delete[](pOld);
             pString = 0;
         }
     }
@@ -3304,11 +2930,6 @@ BSBNetEnvironment::~BSBNetEnvironment() {}
 
 // @f4 0x142579910
 namespace ns_BSPlatform_BSBizIntEventManager_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_Deallocate(void*, char*, bool);
-extern void MemoryManager_UpdateInitState(void*, unsigned*);
-
 // src: PDB 1.10.155
 template <class CharT, int N>
 struct FixedLengthMemoryManagementPol
@@ -3354,9 +2975,7 @@ struct BSStringT<CharT, N, DynamicMemoryManagementPol> : DynamicMemoryManagement
 		CharT* accountId = pString;
 		if (accountId != nullptr)
 		{
-			if (MemoryManager_Instance_uiinitFence != 2)
-				MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-			MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, accountId, false);
+			operator delete[](accountId);
 			pString = nullptr;
 		}
 	}
@@ -3725,14 +3344,6 @@ namespace ns_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_scalar_deleting
 // vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
 extern const void* const bnet_BaseCallback_vftable[];
 
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-// Initialise the heap singleton.
-void MemoryManager_UpdateInitState(void* heap, int* state);
-// Free a block: heap, block, aligned.
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
 struct EventSink {
     const void* const* vftable;
@@ -3746,11 +3357,7 @@ EventSink* EventSink::bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_scalar
     vftable = bnet_BaseCallback_vftable;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3759,10 +3366,6 @@ EventSink* EventSink::bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_scalar
 // @f4 0x142579e80
 namespace ns_bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_scalar_deleting_dtor {
 extern char bnet_BaseCallback_vftable;                 // ??_7BaseCallback@bnet@@6B@
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
 class Cls {
@@ -3776,10 +3379,7 @@ Cls* Cls::bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_scalar_deleting_dto
 {
     vtbl = &bnet_BaseCallback_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
     return this;
 }
@@ -3788,18 +3388,11 @@ Cls* Cls::bnet_Callback_bnet_BNetError_bnet_HttpResponseInfo_scalar_deleting_dto
 // @f4 0x142579ed0
 namespace ns_bnet_CallbackWrapper_scalar_deleting_dtor_BNetErrorResult {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t bnet_BaseCallback_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* bnet_CallbackWrapper_scalar_deleting_dtor_BNetErrorResult(void** self, uint32_t flags) {
@@ -3816,23 +3409,15 @@ namespace ns_BSPlatform_BSBNetAccountManager_scalar_deleting_dtor {
 namespace BSPlatform {
 struct BSBNetAccountManager;
 }
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSPlatform_BSBNetAccountManager_dtor(BSPlatform::BSBNetAccountManager* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 BSPlatform::BSBNetAccountManager* BSPlatform_BSBNetAccountManager_scalar_deleting_dtor(BSPlatform::BSBNetAccountManager* object, unsigned flags)
 {
     BSPlatform_BSBNetAccountManager_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3840,10 +3425,6 @@ BSPlatform::BSBNetAccountManager* BSPlatform_BSBNetAccountManager_scalar_deletin
 
 // @f4 0x142579f80
 namespace ns_BSPlatform_BSBethesdaPlatform_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPlatform_BSBethesdaPlatform_dtor(void*, int);
 
 void* BSPlatform_BSBethesdaPlatform_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3851,11 +3432,7 @@ void* BSPlatform_BSBethesdaPlatform_scalar_deleting_dtor(void* apArg1, int apArg
     BSPlatform_BSBethesdaPlatform_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3863,13 +3440,6 @@ void* BSPlatform_BSBethesdaPlatform_scalar_deleting_dtor(void* apArg1, int apArg
 
 // @f4 0x142579fe0
 namespace ns_BSPlatform_BSCoreServicesManager_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct BSCoreServicesManager
 {
     void BSPlatform_BSCoreServicesManager_dtor();
@@ -3880,9 +3450,7 @@ BSCoreServicesManager* BSPlatform_BSCoreServicesManager_scalar_deleting_dtor(BSC
     object->BSPlatform_BSCoreServicesManager_dtor();
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3890,10 +3458,6 @@ BSCoreServicesManager* BSPlatform_BSCoreServicesManager_scalar_deleting_dtor(BSC
 
 // @f4 0x14257a040
 namespace ns_BSPlatform_BSCreationClubManager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPlatform_BSCreationClubManager_dtor(void*, int);
 
 void* BSPlatform_BSCreationClubManager_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3901,11 +3465,7 @@ void* BSPlatform_BSCreationClubManager_scalar_deleting_dtor(void* apArg1, int ap
     BSPlatform_BSCreationClubManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3923,23 +3483,13 @@ void* BSPlatform_BSModsManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPlatform_BSModsManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 
 // @f4 0x14257a100
 namespace ns_BSPlatform_BSTerminatedCallback_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 namespace bnet
 {
 class BaseCallback
@@ -3954,9 +3504,7 @@ BaseCallback* BaseCallback::BSPlatform_BSTerminatedCallback_scalar_deleting_dtor
     this->BaseCallback::~BaseCallback();
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3966,18 +3514,11 @@ BaseCallback* BaseCallback::BSPlatform_BSTerminatedCallback_scalar_deleting_dtor
 // @f4 0x14257a150
 namespace ns_bnet_BaseCallback_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t bnet_BaseCallback_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* bnet_BaseCallback_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -5089,80 +4630,16 @@ namespace bnet
 }   // namespace ns_bnet_Callback_bnet_BNetErrorResult_bnet_EmptyStatus_MoveData
 
 // @f4 0x14257b460  VC/xtree:897
-namespace ns_std_Tree_buy_Buynode0_uint64 {
-namespace std { __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc(); }
-
-struct std__Tree_node
-{
-    std__Tree_node* _Left;
-    std__Tree_node* _Parent;
-    std__Tree_node* _Right;
-    char _Color;
-    char _Isnil;
-    uint64_t _Myval_first;
-    void* _Myval_second;
-};
-
-struct NodeAllocator
-{
-    static std__Tree_node* allocate(size_t count)
-    {
-        void* memory = MemoryManager::Instance().Allocate(count * sizeof(std__Tree_node), 0, false);
-        if (memory == 0)
-            std::_Xbad_alloc();
-        return static_cast<std__Tree_node*>(memory);
-    }
-    static __forceinline void deallocate(std__Tree_node* node, size_t)
-    {
-        MemoryManager::Instance().Deallocate(node, false);
-    }
-    static void construct(std__Tree_node** where, std__Tree_node* const& value)
-    {
-        ::new (where) std__Tree_node*(value);
-    }
-};
-
-struct std__Tree_buy : NodeAllocator
-{
-    std__Tree_node* _Myhead;
-
-    std__Tree_node* std_Tree_buy_Buynode0_uint64();
-};
-
-std__Tree_node* std__Tree_buy::std_Tree_buy_Buynode0_uint64()
-{
-    std__Tree_node* node = allocate(1);
-    try
-    {
-        construct(&node->_Left, _Myhead);
-        construct(&node->_Parent, _Myhead);
-        construct(&node->_Right, _Myhead);
-    }
-    catch (...)
-    {
-        deallocate(node, 1);
-        throw;
-    }
-    return node;
+namespace BSPlatform {
+    class BSAsyncRequestBase;
 }
-}   // namespace ns_std_Tree_buy_Buynode0_uint64
+template std::_Tree_node<std::pair<unsigned __int64 const ,BSPlatform::BSAsyncRequestBase *>,void *> *std::_Tree_buy<std::pair<unsigned __int64 const ,BSPlatform::BSAsyncRequestBase *>,std::allocator<std::pair<unsigned __int64 const ,BSPlatform::BSAsyncRequestBase *> > >::_Buynode0(void);
 
 // @f4 0x14257b520  VC/xtree:1651
 namespace ns_std_Tree_Destroy_if_not_nil_uint64 {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_Tree_Destroy_if_not_nil_uint64(void*, void* _Newnode)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Newnode, false);
+    operator delete(_Newnode);
 }
 }   // namespace ns_std_Tree_Destroy_if_not_nil_uint64
 
@@ -5178,10 +4655,6 @@ struct std__Tree_node {
 };
 
 extern "C" {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* pool, unsigned* initState);
-void MemoryManager_Deallocate(void* pool, void* block, bool releaseNode);
 void std_Tree_Erase_uint64(void* map, std__Tree_node* root);
 }
 
@@ -5194,9 +4667,7 @@ void std_Tree_Erase_uint64(void* map, std__Tree_node* _Rootnode)
         do {
             std_Tree_Erase_uint64(map, node->_Right);
             node = node->_Left;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, last, false);
+            operator delete(last);
             last = node;
         } while (node->_Isnil == 0);
     }
@@ -5205,39 +4676,17 @@ void std_Tree_Erase_uint64(void* map, std__Tree_node* _Rootnode)
 
 // @f4 0x14257b5e0  VC/xtree:862
 namespace ns_std_Tree_alloc_Freeheadnode_uint64 {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_Tree_alloc_Freeheadnode_uint64(void*, void* _Pnode)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Pnode, false);
+    operator delete(_Pnode);
 }
 }   // namespace ns_std_Tree_alloc_Freeheadnode_uint64
 
 // @f4 0x14257b620  VC/xtree:916
 namespace ns_std_Tree_buy_Freenode0_uint64 {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_Tree_buy_Freenode0_uint64(void*, void* _Pnode)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Pnode, false);
+    operator delete(_Pnode);
 }
 }   // namespace ns_std_Tree_buy_Freenode0_uint64
 
@@ -5647,19 +5096,19 @@ struct std__Tree
 
 void std__Tree::std_Tree_Rrotate_uint64(std__Tree_node* _Wherenode)
 {
-    std__Tree_node* promoted = _Wherenode->_Left;
-    _Wherenode->_Left = promoted->_Right;
-    if (!promoted->_Right->_Isnil)
-        promoted->_Right->_Parent = _Wherenode;
-    promoted->_Parent = _Wherenode->_Parent;
+    std__Tree_node* _Pnode = _Wherenode->_Left;
+    _Wherenode->_Left = _Pnode->_Right;
+    if (!_Pnode->_Right->_Isnil)
+        _Pnode->_Right->_Parent = _Wherenode;
+    _Pnode->_Parent = _Wherenode->_Parent;
     if (_Wherenode == _Myhead->_Parent)
-        _Myhead->_Parent = promoted;
+        _Myhead->_Parent = _Pnode;
     else if (_Wherenode == _Wherenode->_Parent->_Right)
-        _Wherenode->_Parent->_Right = promoted;
+        _Wherenode->_Parent->_Right = _Pnode;
     else
-        _Wherenode->_Parent->_Left = promoted;
-    promoted->_Right = _Wherenode;
-    _Wherenode->_Parent = promoted;
+        _Wherenode->_Parent->_Left = _Pnode;
+    _Pnode->_Right = _Wherenode;
+    _Wherenode->_Parent = _Pnode;
 }
 }   // namespace ns_std_Tree_Rrotate_uint64
 
@@ -5840,70 +5289,19 @@ void std_Func_class_Set_BSBethesdaPlatform(std__Func_class* self, void* _Ptr) {
 }   // namespace ns_std_Func_class_Set_BSBethesdaPlatform
 
 // @f4 0x14257bde0  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    struct BSExternalServerStatusInfo;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSExternalServerStatusInfo_BSBethesdaPlatform
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSExternalServerStatusInfo const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257be10  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSTArray_uint {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSTArray_uint(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_Tidy_BSTArray_uint
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<unsigned int,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257be40  VC/functional:516
 namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethesdaPlatform {
@@ -5939,136 +5337,40 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethe
 }   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSStringT_BSBethesdaPlatform
 
 // @f4 0x14257be70  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSCreation;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSCreation_BSBethesdaPlatform
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSCreation,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257bea0  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSEntitlement {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSEntitlement(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSEntitlement;
 }
-}   // namespace ns_std_Func_class_Tidy_BSEntitlement
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSEntitlement,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257bed0  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSLegalDocument;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSLegalDocument_BSBethesdaPlatform
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSLegalDocument,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257bf00  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSUserContent;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSTArray_BSUserContent_BSBethesdaPlatform
+template<class T0, class T1> class BSTArray;
+class BSTArrayHeapAllocator;
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSTArray<BSPlatform::BSUserContent,BSTArrayHeapAllocator> const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257bf30  VC/functional:516
 struct SubordinateLink {
@@ -6094,136 +5396,29 @@ void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSCreation_BSBethesdaPlatf
 }
 
 // @f4 0x14257bf60  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
+    class BSUserContent;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSUserContent_BSBethesdaPlatform
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,BSPlatform::BSUserContent const &,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257bf90  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_int_BSBethesdaPlatform
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,int,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257bfc0  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void releaseOwner(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->releaseOwner(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_char_BSBethesdaPlatform
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,char const *,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257bff0  VC/functional:516
-namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSBethesdaPlatform {
-// Private stand-in (Q5 debt): block released through its vft slot 4.
-struct OwnedBlock239D {
-    virtual void open();     // 0x00
-    virtual void close();    // 0x08
-    virtual void sync();     // 0x10
-    virtual void query();    // 0x18
-    virtual void _Delete_this(bool keep);   // 0x20
-    unsigned long long f08;
-    unsigned long long f10;
-    unsigned long long back;  // 0x18 — owner link, cleared after release
-    unsigned long long f20;
-};
-
-struct std__Func_class {
-    char pad0000[0x18];
-    OwnedBlock239D* _Impl;    // 0x18
-};
-
-// Gives up the owned block: ask it to release itself (it keeps its own
-// memory when it is not the owner record), then detach it from this owner.
-void std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSBethesdaPlatform(std__Func_class* self)
-{
-    OwnedBlock239D* block = self->_Impl;
-
-    if (block != NULL) {
-        block->_Delete_this(block != static_cast<const void*>(self));
-        self->_Impl = NULL;
-    }
+namespace BSPlatform {
+    enum BNetResult : int;
 }
-}   // namespace ns_std_Func_class_Tidy_BSPlatform_BNetResult_uint64_BSBethesdaPlatform
+template void std::_Func_class<void,enum BSPlatform::BNetResult,unsigned __int64,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil,std::_Nil>::_Tidy(void);
 
 // @f4 0x14257c020  VC/xtree:2215
 namespace ns_std_Tree_Tidy_uint64 {
@@ -6252,10 +5447,6 @@ namespace ns_std_Wrap_alloc_allocate_BSPlatform {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t _Left;  // 00
     uint64_t _Parent;  // 08
@@ -6268,10 +5459,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -6297,10 +5485,6 @@ namespace ns_std_allocator_allocate_BSAsyncRequestBase {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t _Left;  // 00
     uint64_t _Parent;  // 08
@@ -6313,10 +5497,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -6337,63 +5518,24 @@ Item* Allocator::std_allocator_allocate_BSAsyncRequestBase(size_t _Count)
 }   // namespace ns_std_allocator_allocate_BSAsyncRequestBase
 
 // @f4 0x14257c1e0  VC/xtree:1532
-namespace ns_std_Tree_clear_uint64 {
-extern "C" void std_Tree_Erase_uint64(void* self, void* node);
-
-struct std__Tree {
-    void* _Myhead;
-    uint64_t _Mysize;
-};
-
-extern "C" void std_Tree_clear_uint64(std__Tree* self)
-{
-    void* node = self->_Myhead;
-    std_Tree_Erase_uint64(self, *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(node) + 8));
-    void* head = self->_Myhead;
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(head) + 8) = head;
-    head = self->_Myhead;
-    *reinterpret_cast<void**>(head) = head;
-    head = self->_Myhead;
-    *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(head) + 0x10) = head;
-    self->_Mysize = 0;
+namespace BSPlatform {
+    class BSAsyncRequestBase;
 }
-}   // namespace ns_std_Tree_clear_uint64
+template void std::_Tree<std::_Tmap_traits<unsigned __int64,BSPlatform::BSAsyncRequestBase *,std::less<unsigned __int64>,std::allocator<std::pair<unsigned __int64 const ,BSPlatform::BSAsyncRequestBase *> >,0> >::clear(void);
 
 // @f4 0x14257c2f0  VC/xmemory0:886
 namespace ns_std_Wrap_alloc_deallocate_BSPlatform {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_Wrap_alloc_deallocate_BSPlatform(void*, void* _Ptr, unsigned __int64 _Count)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_Wrap_alloc_deallocate_BSPlatform
 
 // @f4 0x14257c330  VC/xmemory0:585
 namespace ns_std_allocator_deallocate_BSAsyncRequestBase {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_allocator_deallocate_BSAsyncRequestBase(void*, void* _Ptr, unsigned __int64)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    operator delete(_Ptr);
 }
 }   // namespace ns_std_allocator_deallocate_BSAsyncRequestBase
 
@@ -6488,9 +5630,6 @@ TreeIterator std__Tree::std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaP
 // @f4 0x14257c4b0  VC/xtree:1323
 namespace ns_std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBethesdaPlatform_2 {
 namespace std {__declspec(dllimport) __declspec(noreturn) void _Xout_of_range(const char*);}
-extern int MemoryManager_Instance_uiinitFence;
-struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};
-extern Allocator MemoryManager_Instance_cbuffer;
 struct std__Tree_node{std__Tree_node* _Left;std__Tree_node* _Parent;std__Tree_node* _Right;char _Color;char _Isnil;};
 template<class T> void SwapValue(T& a,T& b){T t=a;a=b;b=t;}
 struct std__Tree{
@@ -6701,8 +5840,7 @@ std__Tree::iterator std__Tree::std_Tree_erase_Tmap_traits_uint64_BSPlatform_BSBe
         _Color(_Fixnode) = _Black;  // ensure stopping node is black
     }
 
-    if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(_Erasednode,false);
+    operator delete(_Erasednode);
 
     if (0 < _Mysize)
         --_Mysize;

@@ -853,9 +853,7 @@ ShaderVariant* BSImagespaceShaderVLSScatterAccum_GetImagespaceFXMacros(const Sha
 
 // @f4 0x142803970  bsshader/shaders/bsimagespaceshadervls.h:71
 namespace ns_BSImagespaceShaderVLSSliceCoord_GetImagespaceFXMacros {
-struct BSImagespaceShaderVLSSliceCoord {
-    char m_pad[1];
-};
+class BSImagespaceShaderVLSSliceCoord;
 void* BSImagespaceShaderVLSSliceCoord_GetImagespaceFXMacros(BSImagespaceShaderVLSSliceCoord* self, layout::BSGraphics_ShaderMacro* apMacros) { apMacros->Name = nullptr; apMacros->Definition = nullptr; return apMacros; }
 }   // namespace ns_BSImagespaceShaderVLSSliceCoord_GetImagespaceFXMacros
 
@@ -1367,10 +1365,9 @@ ConstantGroup* BSGraphics_Renderer_GetShaderConstantGroup_VertexShader(void*, un
 	Localm18 mappedData;
 	BSGraphics_CheckCurrentThread();
 	ConstantGroup* pgroup = BSGraphics_Context_GetConstantBuffer_VertexShader(BSGraphics_pCurContext, apShader, aeLevel);
-	unsigned __int64 v0 = pgroup->pBuffer;
-	if (v0)
+	if (pgroup->pBuffer)
 	{
-	BSGraphics_pContext->Map(v0, 0, 4, 0, &mappedData);
+	BSGraphics_pContext->Map(pgroup->pBuffer, 0, 4, 0, &mappedData);
 	pgroup->pData = mappedData.u0;
 	}
 	return pgroup;

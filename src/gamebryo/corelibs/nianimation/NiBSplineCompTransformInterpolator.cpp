@@ -9,6 +9,7 @@
 #include <stddef.h>
 #include "shared/NiQuaternion.h"
 #include "shared/NiBinaryStream.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c37dd0  gamebryo/corelibs/nianimation/NiBSplineCompTransformInterpolator.cpp:190
 extern "C" void NiBSplineTransformInterpolator_CopyMembers(void* self, void* other);
@@ -16,7 +17,7 @@ extern "C" void NiBSplineTransformInterpolator_CopyMembers(void* self, void* oth
 struct NiBSplineCompTransformInterpolator_CopyMembers_Struct
 {
     uint8_t unk00[0x60];
-    uint32_t unk60;
+    uint32_t m_afCompScalars_0;
     uint32_t unk64;
     uint32_t unk68;
     uint32_t unk6c;
@@ -27,7 +28,7 @@ struct NiBSplineCompTransformInterpolator_CopyMembers_Struct
 extern "C" void NiBSplineCompTransformInterpolator_CopyMembers(NiBSplineCompTransformInterpolator_CopyMembers_Struct* self, NiBSplineCompTransformInterpolator_CopyMembers_Struct* pkDest)
 {
     NiBSplineTransformInterpolator_CopyMembers(self, pkDest);
-    pkDest->unk60 = self->unk60;
+    pkDest->m_afCompScalars_0 = self->m_afCompScalars_0;
     pkDest->unk64 = self->unk64;
     pkDest->unk68 = self->unk68;
     pkDest->unk6c = self->unk6c;
@@ -235,10 +236,6 @@ void NiBSplineTransformInterpolator_dtor(void)
 }
 
 // @f4 0x141c38490
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiBSplineInterpolator_dtor(void*, int);
 
 void* NiBSplineCompTransformInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -246,11 +243,7 @@ void* NiBSplineCompTransformInterpolator_scalar_deleting_dtor(void* apArg1, int 
     NiBSplineInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

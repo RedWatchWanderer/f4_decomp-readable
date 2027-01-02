@@ -15,6 +15,7 @@
 #include <intrin.h>
 #include "NiPoint2.h"
 #include "types/BSNavmeshMath.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1424c4370  bspathfinding/BSNavmeshMath.cpp:2652
 namespace ns_BSNavmeshMath_OrientedBoundingBox_Contains {
@@ -175,10 +176,10 @@ float BSNavmeshMath::SqrDistanceFromLine(const NiPoint3A& arPointC, const NiPoin
 // src: PC_PDB_2019 0x1424c4d60
 float BSNavmeshMath::GetTriangleSmallestAngle(const NiPoint3& aV0, const NiPoint3& aV1, const NiPoint3& aV2)
 {
-    float fAngle0 = GetInnerAngle(aV0, aV1, aV2);
-    float fmin = fAngle0;
+    float f0 = GetInnerAngle(aV0, aV1, aV2);
+    float fmin = f0;
     float f1 = GetInnerAngle(aV1, aV0, aV2);
-    float fSum = fAngle0 + f1;
+    float fSum = f0 + f1;
     if (fSum >= 180.0f)
         return 0.0f;
 
@@ -540,19 +541,18 @@ bool BSNavmeshMath::CheckSegmentsOverlap(NiPoint3 const& arSegment1Start, NiPoin
 {
     const NiPoint3 segment1Vec = arSegment1End - arSegment1Start;
     const float fsegment1LengthSquared = segment1Vec.SqrLength();
-    const float fStart = (arSegment2Start - arSegment1Start).Dot(segment1Vec);
-    if (fStart >= fsegment1LengthSquared)
+    const float fdot1 = (arSegment2Start - arSegment1Start).Dot(segment1Vec);
+    if (fdot1 >= fsegment1LengthSquared)
         return false;
 
-    const float fEnd = (arSegment2End - arSegment1Start).Dot(segment1Vec);
-    if (fEnd > 0.0f)
+    const float fdot2 = (arSegment2End - arSegment1Start).Dot(segment1Vec);
+    if (fdot2 > 0.0f)
     {
         const float finverseLength = 1.0f / fsegment1LengthSquared;
-        const float fOverlapStart = finverseLength * fStart;
-        arfOverlapStart = fOverlapStart > 0.0f ? fOverlapStart : 0.0f;
-        float fOverlapEnd = finverseLength * fEnd;
-        if (fOverlapEnd >= 1.0f)
-            fOverlapEnd = 1.0f;
+        const float fOverlapStart = finverseLength * fdot1;
+        arfOverlapStart = BSMAX(fOverlapStart, 0.0f);
+        float fOverlapEnd = finverseLength * fdot2;
+        fOverlapEnd = BSMIN(fOverlapEnd, 1.0f);
         arfOverlapEnd = fOverlapEnd;
         return true;
     }
@@ -741,41 +741,40 @@ void BSNavmeshMath::RandomPointOnTriangle(const NiPoint3& aVert0, const NiPoint3
     const NiPoint3 edge1 = aVert1 - aVert0;
     const NiPoint3 edge2 = aVert2 - aVert0;
     float frandEdge1 = BSRandom::Float0To1();
-    float secondWeight = BSRandom::Float0To1();
+    float frandEdge2 = BSRandom::Float0To1();
 
-    if (secondWeight + frandEdge1 >= 1.0f) {
+    if (frandEdge2 + frandEdge1 >= 1.0f) {
         frandEdge1 = 1.0f - frandEdge1;
-        secondWeight = 1.0f - secondWeight;
+        frandEdge2 = 1.0f - frandEdge2;
     }
 
     arRetPoint = aVert0;
-    arRetPoint += edge1 * frandEdge1 + edge2 * secondWeight;
+    arRetPoint += edge1 * frandEdge1 + edge2 * frandEdge2;
 }
 
 // @f4 0x1424c9680  bspathfinding/BSNavmeshMath.cpp:2464
 float BSNavmeshMath_SqrLengthFromVerticalSegment(NiPoint3* arPoint, NiPoint3* arSegmentMidPoint, float afSegmentHalfHeight)
 {
-    const float value1 = arSegmentMidPoint->z;
-    const float value2 = arPoint->z;
-    if (!(value2 >= (value1 - afSegmentHalfHeight))) {
+    const float segmentMidPointZ = arSegmentMidPoint->z;
+    const float pointZ = arPoint->z;
+    if (!(pointZ >= (segmentMidPointZ - afSegmentHalfHeight))) {
         const float value3 = arSegmentMidPoint->x;
         const float value4 = arSegmentMidPoint->y;
         const float value5 = arPoint->y;
         const float value6 = arPoint->x;
-        return ((((value4 - value5) * (value4 - value5)) + ((value3 - value6) * (value3 - value6))) + (((value1 - afSegmentHalfHeight) - value2) * ((value1 - afSegmentHalfHeight) - value2)));
+        return ((((value4 - value5) * (value4 - value5)) + ((value3 - value6) * (value3 - value6))) + (((segmentMidPointZ - afSegmentHalfHeight) - pointZ) * ((segmentMidPointZ - afSegmentHalfHeight) - pointZ)));
     }
-    if (!(!(value2 > (value1 + afSegmentHalfHeight)))) {
+    if (!(!(pointZ > (segmentMidPointZ + afSegmentHalfHeight)))) {
         const float value3 = arSegmentMidPoint->x;
         const float value4 = arSegmentMidPoint->y;
         const float value5 = arPoint->y;
         const float value6 = arPoint->x;
-        return ((((value4 - value5) * (value4 - value5)) + ((value3 - value6) * (value3 - value6))) + (((value1 + afSegmentHalfHeight) - value2) * ((value1 + afSegmentHalfHeight) - value2)));
+        return ((((value4 - value5) * (value4 - value5)) + ((value3 - value6) * (value3 - value6))) + (((segmentMidPointZ + afSegmentHalfHeight) - pointZ) * ((segmentMidPointZ + afSegmentHalfHeight) - pointZ)));
     }
     const float value3 = arPoint->x;
     const float value4 = arPoint->y;
     const float value5 = arSegmentMidPoint->y;
-    const float value6 = arSegmentMidPoint->x;
-    return (((value4 - value5) * (value4 - value5)) + ((value3 - value6) * (value3 - value6)));
+    return (((value4 - value5) * (value4 - value5)) + ((value3 - arSegmentMidPoint->x) * (value3 - arSegmentMidPoint->x)));
 }
 
 // @f4 0x1424ca620  bspathfinding/BSNavmeshMath.cpp:2641

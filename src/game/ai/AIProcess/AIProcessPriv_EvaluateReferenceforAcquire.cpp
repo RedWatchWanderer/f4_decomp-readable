@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "BSPointerHandle.h"
@@ -19,10 +19,6 @@ class TESActorBase;
 class BGSInventoryItem;
 class TESObjectREFR;
 
-namespace BSContainer
-{
-    enum ForEachResult { kStop, kContinue };
-}
 
 enum PACKAGE_OBJECT_TYPE {};
 
@@ -42,12 +38,6 @@ public:
 
     MEM_CONTEXT eOldContext;
 };
-
-// The game's heap delete (MemoryManager), inline as in its callers.
-inline void __cdecl operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 
@@ -378,7 +368,7 @@ bool AIProcessPriv::EvaluateReferenceforAcquire(TESObjectREFR* apRef, __int64 ai
         BSTArrayPrivate::BSTArray<BGSInventoryItem, BSTArrayHeapAllocator>::Iter pEnd = pList->DataA.end();
         for (; pItem != pEnd; ++pItem)
         {
-            if (addIf(*pItem) != BSContainer::kContinue)
+            if (addIf(*pItem) != BSContainer::Continue)
                 break;
         }
     }

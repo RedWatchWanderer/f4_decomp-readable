@@ -4,6 +4,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BaseFormComponent.h"
 #include "IKeywordFormBase.h"
 #include <stdint.h>
@@ -66,13 +67,10 @@ struct BGSKeywordForm
 	unsigned __int64 pKeywordsA;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BGSKeywordForm_vftable_BaseFormComponent[];
 extern void* BGSKeywordForm_vftable_IKeywordFormBase[];
 extern void* IKeywordFormBase_vftable[];
 extern void* BaseFormComponent_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BGSKeywordForm_dtor(BGSKeywordForm* apThis)
 {
@@ -81,11 +79,7 @@ void BGSKeywordForm_dtor(BGSKeywordForm* apThis)
 	apThis->pVtable8 = BGSKeywordForm_vftable_IKeywordFormBase;
 	if (u102)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u102, false);
+	operator delete[]((void*)u102);
 	}
 	apThis->pVtable8 = IKeywordFormBase_vftable;
 	apThis->pVtable = BaseFormComponent_vftable;
@@ -797,13 +791,7 @@ template void InstantiateVtable_140141f68<BGSKeywordForm>();
 
 // @f4 0x140141f80
 namespace ns_BGSKeywordForm_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSKeywordForm_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSKeywordForm_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -811,9 +799,7 @@ void* BGSKeywordForm_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSKeywordForm_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -821,21 +807,12 @@ void* BGSKeywordForm_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x140141fe0
 namespace ns_IKeywordFormBase_scalar_deleting_dtor {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* mgr, uint32_t* initFlag);
-void MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
-
 class IKeywordFormBase {  // src: RTTI
 public:
     virtual ~IKeywordFormBase() {}
 
     static void FreeData(void* ptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+        operator delete(ptr);
     }
 };
 

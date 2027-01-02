@@ -1,26 +1,27 @@
+// BSFastNavmeshTriHandle: struct, one triangle of a navmesh
+// src: PDB 1.10.155 type record; the inline bodies compile to the game's kept copies, whose addresses stand beside them
 #pragma once
 #include "f4_common.h"
 
-#if defined(BSFASTNAVMESH_SPECIAL_MEMBERS)
 class BSNavmesh;
-#endif
 
-struct BSFastNavmeshTriHandle {
-#if defined(BSFASTNAVMESH_SPECIAL_MEMBERS)
-    // opt-in: members of the original type record
-    BSFastNavmeshTriHandle() {}
-    BSFastNavmeshTriHandle(BSNavmesh* apNavmesh, unsigned short ausTriangle) : pNavmesh(apNavmesh), usTriangle(ausTriangle) {}
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& arOther) : pNavmesh(arOther.pNavmesh), usTriangle(arOther.usTriangle) {}
-    BSFastNavmeshTriHandle& operator=(const BSFastNavmeshTriHandle& arOther)
+struct BSFastNavmeshTriHandle
+{
+public:
+    BSFastNavmeshTriHandle() {}   // 0x14001f310
+    BSFastNavmeshTriHandle(BSNavmesh *apNavMesh, unsigned short ausTriangle) : pNavMesh(apNavMesh), usTriangle(ausTriangle) {}   // 0x14001f300
+    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle &arOther) : pNavMesh(arOther.pNavMesh), usTriangle(arOther.usTriangle) {}   // 0x14001f2e0
+    BSFastNavmeshTriHandle &operator=(const BSFastNavmeshTriHandle &arOther)   // 0x1407837e0
     {
-        pNavmesh = arOther.pNavmesh;
+        pNavMesh = arOther.pNavMesh;
         usTriangle = arOther.usTriangle;
         return *this;
     }
-#endif
-    void* pNavmesh;
-    uint16_t usTriangle;
-    bool operator==(const BSFastNavmeshTriHandle& rhs) const {
-        return pNavmesh == rhs.pNavmesh && usTriangle == rhs.usTriangle;
-    }
-};
+    bool operator==(const BSFastNavmeshTriHandle &arOther) const { return pNavMesh == arOther.pNavMesh && usTriangle == arOther.usTriangle; }   // 0x1408643e0
+    bool operator!=(const BSFastNavmeshTriHandle &arOther) const { return pNavMesh != arOther.pNavMesh || usTriangle != arOther.usTriangle; }   // 0x140783880
+    operator unsigned __int64() const;
+    void Print(char *, unsigned int) const;
+
+    BSNavmesh *pNavMesh;   // 0x0
+    unsigned short usTriangle;   // 0x8
+};   // 0x10

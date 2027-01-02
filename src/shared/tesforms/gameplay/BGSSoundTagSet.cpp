@@ -19,7 +19,7 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "shared/FixedStr.h"
 #include "shared/FixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BGSSoundDescriptorForm.h"
 #include "enums/OBJECT_TYPE.h"
 #include "layout/BSTScatterTableKernel_BSFixedString_BGSSoundDescriptorForm.h"
@@ -770,13 +770,8 @@ struct BGSSoundTagSet
     HashMap table;        // 0x28
 };
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void BSTScatterTableKernel_NoOpFunctor_BSFixedString_BGSSoundDescriptorForm(MapEntry* entry, uint64_t* value);
 void BSFixedString_dtor(MapEntry* entry);
-void MemoryManager_UpdateInitState(void* global, int* flag);
-void MemoryManager_Deallocate(void* global, void* block, bool mode);
 
 void BGSSoundTagSet_ClearData(BGSSoundTagSet* owner)
 {
@@ -791,9 +786,7 @@ void BGSSoundTagSet_ClearData(BGSSoundTagSet* owner)
             ++entry;
         }
         entry = owner->table.buckets;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entry, false);
+        ourFree(entry);
         owner->table.count = 0;
         owner->table.unk08 = 0;
         owner->table.buckets = 0;
@@ -812,7 +805,7 @@ extern "C" void BSFixedString_ctor_2(void* self, const void* other);
 
 struct LocalBSFixedString {
     void* data;
-    uint32_t unk08;
+    uint32_t uiDescriptorFormID;
 };
 
 
@@ -820,9 +813,9 @@ extern "C" LocalBSFixedString* BGSSoundTagSet_TagMapTESFileHelper_ctor_BSFixedSt
 {
     BSFixedString_ctor_2(self, asTag);
     if (apDescriptor != nullptr) {
-        self->unk08 = apDescriptor->iFormID;
+        self->uiDescriptorFormID = apDescriptor->iFormID;
     } else {
-        self->unk08 = 0;
+        self->uiDescriptorFormID = 0;
     }
     return self;
 }
@@ -1118,10 +1111,6 @@ ConcreteFormFactory<BGSSoundTagSet, 153>::~ConcreteFormFactory()
 }   // namespace ns_ConcreteFormFactory_BGSSoundTagSet_153_dtor
 
 // @f4 0x1402dfea0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BGSSoundDescriptorForm(void* apArg1, int apArg2)
@@ -1130,11 +1119,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BGSSoundDescriptor
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1142,10 +1127,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BGSSoundDescriptor
 // @f4 0x1402dff00
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSSoundTagSet_153_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1167,10 +1148,7 @@ ConcreteFormFactory<BGSSoundTagSet, 153>* ConcreteFormFactory_BGSSoundTagSet_153
 {
     object->ConcreteFormFactory<BGSSoundTagSet, 153>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1180,10 +1158,6 @@ ConcreteFormFactory<BGSSoundTagSet, 153>* ConcreteFormFactory_BGSSoundTagSet_153
 // @f4 0x1402dff70
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSSoundTagSet_153_122_8_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1205,10 +1179,7 @@ ConcreteFormFactory<BGSSoundTagSet, 153>* ConcreteObjectFormFactory_BGSSoundTagS
 {
     object->ConcreteFormFactory<BGSSoundTagSet, 153>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1218,20 +1189,13 @@ ConcreteFormFactory<BGSSoundTagSet, 153>* ConcreteObjectFormFactory_BGSSoundTagS
 // @f4 0x1402dffe0
 namespace ns_BGSSoundTagSet_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BGSSoundTagSet_vftable[];
 void BSTScatterTableBase_dtor_BSFixedString_BGSSoundDescriptorForm(void* ptr);
 void TESForm_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BGSSoundTagSet_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1253,11 +1217,6 @@ template void BSTDefaultScatterTable<BSFixedString, BGSSoundDescriptorForm*>::Ta
 
 // @f4 0x1402e0160  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSSoundTagSet_153_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
 class TESForm;
 extern void TESForm_ctor(TESForm*) throw();
 
@@ -1314,9 +1273,7 @@ template<class Form, int FormID>
 // src: PC_PDB_2019 0x1402e0160
 TESForm* ConcreteFormFactory<Form, FormID>::Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Form), 0, false);
+    void* storage = operator new(sizeof(Form));
     return new (storage) Form;
 }
 

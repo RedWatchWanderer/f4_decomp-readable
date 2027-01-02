@@ -1,4 +1,5 @@
 #include "f4_common.h"
+#include "NewOverloads.h"
 
 class BSFixedString {
 public:
@@ -24,15 +25,6 @@ public:
 };
 }
 }
-class MemoryManager {
-public:
-    void* Allocate(size_t size, unsigned alignment, bool aligned);
-    friend void* operator new[](size_t size);
-protected:
-    static void UpdateInitState(char* name, unsigned* fence);
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;  // cbuffer
-extern unsigned MemoryManager_Instance_uiinitFence;       // MemoryManager_Instance_uiinitFence
 template <class T> struct BSScrapArray {
     void* pScrapHeap;
     T* pBuffer;
@@ -86,12 +78,6 @@ public:
     ScriptFunction(CreationParameters& akParams);
 };
 }
-}
-
-inline void* operator new[](size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
 }
 
 // src: PC_PDB_2019 0x1427ac870

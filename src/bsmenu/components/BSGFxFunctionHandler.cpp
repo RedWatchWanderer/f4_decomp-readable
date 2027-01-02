@@ -7,6 +7,7 @@
 #include "fields/BSGFxFunctionBase.h"
 #include "types/BSFixedStringCS.h"
 #include "types/BSGFxFunctionBase.h"
+#include "NewOverloads.h"
 
 // @f4 0x1420f0190  bsmenu/components/BSGFxFunctionHandler.cpp:30
 namespace ns_BSGFxFunctionHandler_ctor {
@@ -351,11 +352,7 @@ struct BSGFxFunctionBase
     void* FuncName; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSGFxFunctionBase_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedStringCS_dtor(void*);
 void* BSGFxFunctionHandler_ClearFunctionHandler(void*, int);
 void* Scaleform_RefCountImpl_Release(void*);
@@ -371,11 +368,7 @@ void* BSGFxFunctionBase_scalar_deleting_dtor(BSGFxFunctionBase* apArg1, int apAr
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

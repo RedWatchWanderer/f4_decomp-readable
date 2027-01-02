@@ -8,7 +8,8 @@
 #include <intrin.h>
 #include "types/TESRegionPoint.h"
 #include "types/TESRegionPointList.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402972e0  shared/regions/TESRegionPointList.cpp:203
 namespace ns_TESRegionPointList_Add {
@@ -23,7 +24,6 @@ extern float TESRegionPoint_GetDistanceSquared(const TESRegionPoint *self, const
 extern bool TESRegionPoint_LineSegmentsIntersect(const TESRegionPoint *apP1, const TESRegionPoint *apP2, const TESRegionPoint *apR1, const TESRegionPoint *apR2);
 extern void BSSimpleList_TESRegionPoint_RemoveAll(void *self, void *apDeallocateFn, void *apArg);
 extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
 extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem, bool abAlignmentRequired);
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned int MemoryManager_Instance_uiinitFence;
@@ -52,9 +52,7 @@ bool TESRegionPointList::Add(TESRegionPoint *apPoint, float afMaxDelta) {
   if (m_item && m_item->GetDistanceSquared(apPoint) < afMaxDelta * afMaxDelta)
     return false;
   if (m_item) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState((char *)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    PointNode *node = (PointNode *)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+    PointNode *node = (PointNode *)operator new(0x10);
     PointNode *n;
     if (node) {
       TESRegionPoint *item = m_item;
@@ -544,18 +542,18 @@ bool TESRegionPointList::IsInsideRegion(const TESRegionPoint* apTest) const
         const TESRegionPoint* pcurrentItem = pcurrent->m_item;
         const TESRegionPoint* pnextItem = pnext->m_item;
 
-        const float fX1 = pcurrentItem->Point.x;
-        const float fX2 = pnextItem->Point.x;
+        const float fxcurrent = pcurrentItem->Point.x;
+        const float fxnext = pnextItem->Point.x;
 
-        if ((fX1 > fxtest && fX2 > fxtest) ||
-            ((fX1 > fxtest || fX2 > fxtest) &&
+        if ((fxcurrent > fxtest && fxnext > fxtest) ||
+            ((fxcurrent > fxtest || fxnext > fxtest) &&
              TESRegionPoint::XIntercept(pcurrentItem, pnextItem, fytest) > fxtest))
         {
-            const float fY1 = pcurrentItem->Point.y;
-            const float fY2 = pnextItem->Point.y;
+            const float fycurrent = pcurrentItem->Point.y;
+            const float fynext = pnextItem->Point.y;
 
-            if ((fY1 > fytest && fytest >= fY2) ||
-                (fY1 <= fytest && fytest < fY2))
+            if ((fycurrent > fytest && fytest >= fynext) ||
+                (fycurrent <= fytest && fytest < fynext))
                 ++icrossings;
         }
 
@@ -710,15 +708,15 @@ float TESRegionPointList::CalcDistanceToPoint(void* apTest)
         TESRegionPointList* pnext = pcurrent->m_pkNext;
         if (pnext == 0) { pnext = this; bQuit = true; }
         float fdistsqPV1 = TESRegionPoint_GetDistanceSquared(apTest, pcurrent->m_item);
-        float db = TESRegionPoint_GetDistanceSquared(apTest, pnext->m_item);
+        float fdistsqPV2 = TESRegionPoint_GetDistanceSquared(apTest, pnext->m_item);
         float fdistV1V2 = TESRegionPoint_GetDistance(pcurrent->m_item, pnext->m_item);
         float fdistsqV1V2 = TESRegionPoint_GetDistanceSquared(pcurrent->m_item, pnext->m_item);
-        float proj = (fdistsqV1V2 - db + fdistsqPV1) / (fdistV1V2 * two);
-        float mn = fdistsqPV1;
-        if (!(proj < fdistV1V2)) mn = db;
-        else if (!(proj > 0.0f)) mn = fdistsqPV1;
-        else mn = fdistsqPV1 - proj * proj;
-        if (mn < fminDistPI) fminDistPI = mn;
+        float proj = (fdistsqV1V2 - fdistsqPV2 + fdistsqPV1) / (fdistV1V2 * two);
+        float fdistPI = fdistsqPV1;
+        if (!(proj < fdistV1V2)) fdistPI = fdistsqPV2;
+        else if (!(proj > 0.0f)) fdistPI = fdistsqPV1;
+        else fdistPI = fdistsqPV1 - proj * proj;
+        if (fdistPI < fminDistPI) fminDistPI = fdistPI;
         pcurrent = pnext;
     } while (!bQuit);
     return sqrtf(fminDistPI);

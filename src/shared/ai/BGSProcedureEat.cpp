@@ -30,6 +30,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406cbb70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSProcedureEat_lambda_3917b636_operator_call {
@@ -151,12 +152,20 @@ extern "C" uint64_t      autoRegBGSProcedureEat;
 extern "C" uint32_t      S14_BGSProcedureEat;
 extern "C" void          atexit_BGSProcedureEat_InitSDM_autoRegBGSProcedureEat();
 
+// The first virtual function of a creator is its destructor; Create comes after it.
+template <class Base>
+class IBSTCreator // src: RTTI
+{
+public:
+    virtual ~IBSTCreator() {}
+    virtual void* Create() const;
+};
+
 template <class Creator, class FactoryManager>
-class AutoRegisterFactory // src: RTTI
+class AutoRegisterFactory : public IBSTCreator<Creator> // src: RTTI
 {
 public:
     AutoRegisterFactory() {}
-    virtual void Create() {}
 };
 
 template <class Product, class FactoryManager>
@@ -286,10 +295,10 @@ extern "C" void BGSSaveGameBuffer_ExpandBuffer(void* self, uint32_t count);
 
 struct Cls {
     uint8_t unk00[8];
-    void* unk08;
-    uint32_t unk10;
-    uint8_t unk14;
-    uint8_t unk15;
+    void* pTargetFoodObject;
+    uint32_t uiTargetFoodType;
+    uint8_t bAteRealFood;
+    uint8_t bCreateFakeFood;
 };
 
 struct Buf {
@@ -301,17 +310,17 @@ struct Buf {
 
 extern "C" void BGSProcedureEatExecState_SaveGame(Cls* self, Buf* apSaveGameBuffer)
 {
-    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, self->unk08, 0);
+    BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, self->pTargetFoodObject, 0);
 
     uint32_t edi = apSaveGameBuffer->iBufferPosition + 4;
-    uint32_t ebp = self->unk10;
+    uint32_t ebp = self->uiTargetFoodType;
     if (edi > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, edi);
     }
     *reinterpret_cast<uint32_t*>(apSaveGameBuffer->Buffer + apSaveGameBuffer->iBufferPosition) = ebp;
     apSaveGameBuffer->iBufferPosition = edi;
 
-    uint8_t b1 = self->unk14;
+    uint8_t b1 = self->bAteRealFood;
     ++edi;
     if (edi > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, edi);
@@ -319,7 +328,7 @@ extern "C" void BGSProcedureEatExecState_SaveGame(Cls* self, Buf* apSaveGameBuff
     apSaveGameBuffer->Buffer[apSaveGameBuffer->iBufferPosition] = b1;
     apSaveGameBuffer->iBufferPosition = edi;
 
-    uint8_t b2 = self->unk15;
+    uint8_t b2 = self->bCreateFakeFood;
     ++edi;
     if (edi > apSaveGameBuffer->iBufferSize) {
         BGSSaveGameBuffer_ExpandBuffer(apSaveGameBuffer, edi);
@@ -450,6 +459,12 @@ int BGSProcedureEat_lambda_ab951320_helper_func_cdecl(Closable221* apAlias)
 
 // @f4 0x1406cc5b0  shared/ai/BGSProcedureEat.cpp:312
 namespace ns_BGSProcedureEat_lambda_1f523da6_operator_call {
+struct BGSProcedureEatExecState
+{
+    char pad0[0x10];
+    unsigned int uiTargetFoodType; // +0x10
+};
+
 struct Inner {
     void* unk00;
     uint64_t key;
@@ -465,7 +480,7 @@ uint8_t TESPackage_FormMatchesPackageObjectType(uint64_t value, int kind);
 bool BGSProcedureEat_lambda_1f523da6_operator_call(Outer* obj, BGSInventoryItem* arItem)
 {
     Inner* inner = obj->__this;
-    if (inner->key && reinterpret_cast<uint64_t>(arItem->pObject) == inner->key || !inner->key && TESPackage_FormMatchesPackageObjectType(reinterpret_cast<uint64_t>(arItem->pObject), *(int*)((uint8_t*)inner + 0x10)))
+    if (inner->key && reinterpret_cast<uint64_t>(arItem->pObject) == inner->key || !inner->key && TESPackage_FormMatchesPackageObjectType(reinterpret_cast<uint64_t>(arItem->pObject), reinterpret_cast<BGSProcedureEatExecState*>(inner)->uiTargetFoodType))
         *obj->bfoundItem = 1;
     return *obj->bfoundItem == 0;
 }
@@ -1203,13 +1218,7 @@ BGSProcedureEat::BGSProcedureEat()
 
 // @f4 0x1406ccfc0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureEat {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* IBSTCreator_IProcedure_vftable[];
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 struct ProcedureCreator
 {
@@ -1221,9 +1230,7 @@ ProcedureCreator* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureEat(Proce
     creator->dispatchTable = IBSTCreator_IProcedure_vftable;
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1231,13 +1238,7 @@ ProcedureCreator* AutoRegisterCreator_scalar_deleting_dtor_BGSProcedureEat(Proce
 
 // @f4 0x1406cd010
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureEat {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_IProcedure_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureEat(PolymorphicObject* object, uint32_t flags)
@@ -1246,12 +1247,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureEat(PolymorphicObject
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -1260,22 +1256,14 @@ void* AutoRegisterFactory_scalar_deleting_dtor_BGSProcedureEat(PolymorphicObject
 
 // @f4 0x1406cd060
 namespace ns_BGSProcedureTyped_scalar_deleting_dtor_kProcedureEatParamTypes {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSProcedureBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSProcedureTyped_scalar_deleting_dtor_kProcedureEatParamTypes(void* apArg1, int apArg2)
 {
     BGSProcedureBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1291,12 +1279,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<BGSProcedureEat, IProcedure>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1304,23 +1286,13 @@ IBSTCreator<IProcedure>* BSTDerivedCreator_BGSProcedureEat_ScalarDeletingDestruc
 {
     creator->IBSTCreator<IProcedure>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
 
 // @f4 0x1406cd110
 namespace ns_BGSProcedureEat_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void BGSProcedureBase_dtor(void* object);
 
@@ -1337,9 +1309,7 @@ void* BGSProcedureEat::BGSProcedureEat_scalar_deleting_dtor(unsigned int flags)
 {
 	this->BGSProcedureEat::~BGSProcedureEat();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }

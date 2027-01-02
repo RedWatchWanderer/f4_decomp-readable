@@ -36,13 +36,8 @@ struct __declspec(align(16)) NiPoint3A : NiPoint3 {
 };
 extern NiPoint3 NiPoint3_ZERO;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, uint32_t *apuiInitFence) throw();
 inline void MemoryFree(void *apMem) throw() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-  MemoryManager_Instance_cbuffer.Deallocate(apMem, false);
+  MemoryManager::Instance().Deallocate(apMem, false);
 }
 
 extern void BSTArrayBase_dtor(BSTArrayBase *self) throw();

@@ -7,7 +7,7 @@
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "BSFixedString.h"
@@ -79,9 +79,6 @@ public:
       pNext->DeleteChildren();
     delete pNext;
     pNext = 0;
-  }
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
   }
 };
 class BSCullingProcess {
@@ -381,6 +378,7 @@ void NiCamera_SetViewFrustum(uint8_t*, uint8_t*);
 
 void UI3DSceneManager_RestoreCamera(uint8_t* self)
 {
+    UI3DSceneManager* pThis = reinterpret_cast<UI3DSceneManager*>(self);
     uint64_t l28[4];
     float t1;
     float t2;
@@ -429,9 +427,9 @@ void UI3DSceneManager_RestoreCamera(uint8_t* self)
         ((fields::UI3DSceneManager *)self)->kLastCameraTranslate_z = NiPoint3_ZERO_z;
         t10 = DirectX_g_XMIdentityR1;
         t11 = DirectX_g_XMIdentityR2;
-        *(__m128*)(self + 0xd0) = DirectX_g_XMIdentityR0;
-        *(__m128*)(self + 0xe0) = t10;
-        *(__m128*)(self + 0xf0) = t11;
+        reinterpret_cast<__m128&>(pThis->kLastCameraRotate.m_pEntry[0]) = DirectX_g_XMIdentityR0;
+        reinterpret_cast<__m128&>(pThis->kLastCameraRotate.m_pEntry[1]) = t10;
+        reinterpret_cast<__m128&>(pThis->kLastCameraRotate.m_pEntry[2]) = t11;
         t12 = ((uint64_t*)(self + 0x18))[0];
         *(float*)(l28) = 0.0f;
         NiAVObject_Update((uint8_t*)t12, ((uint8_t*)l28));
@@ -486,8 +484,7 @@ void UI3DSceneManager::SetCameraPosition(const NiPoint3& akPos)
 	{
 	p182->m_kLocal_m_Translate_x = akPos.x;
 	p182->m_kLocal_m_Translate_y = akPos.y;
-	unsigned int v1 = akPos.z;
-	p182->m_kLocal_m_Translate_z = v1;
+	p182->m_kLocal_m_Translate_z = akPos.z;
 	data.pCamera = 0;
 	data.u10 = 0;
 	data.FadeNodeDepth = 0;
@@ -1129,7 +1126,7 @@ struct Global
     uint64_t m_toClass;
     uint64_t unk18;
     uint64_t unk20;
-    ShadowSceneNode* unk28;
+    ShadowSceneNode* pShadowNode;
 };
 
 extern Global* BSTSingletonSDMBase_pinstanceS_UI3DSceneManager;
@@ -1144,13 +1141,13 @@ void MenuLight_ClearLights(MenuLight* object)
     if (object->spLight)
     {
         Global* global = BSTSingletonSDMBase_pinstanceS_UI3DSceneManager;
-        ShadowSceneNode_RemoveLight_NiPointer(global->unk28, &object->spLight);
+        ShadowSceneNode_RemoveLight_NiPointer(global->pShadowNode, &object->spLight);
 
         ShadowSceneNode* manager;
         if (object->bAttachedToNode && object->pNode)
             manager = object->pNode;
         else
-            manager = BSTSingletonSDMBase_pinstanceS_UI3DSceneManager->unk28;
+            manager = BSTSingletonSDMBase_pinstanceS_UI3DSceneManager->pShadowNode;
 
         manager->DetachChild(object->spLight->spLight_m_pObject);
 
@@ -1244,11 +1241,7 @@ void MenuLight::AttachLightsToNode(NiNode* apNode)
 // @f4 0x1412b76a0  game/interface/UI3DSceneManager.cpp:731
 // src: PC_PDB_2019 0x1412b76a0 (declaration types; members are read and written at byte offsets)
 
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t MemoryManager_Instance_uiinitFence[];
 void MenuLight_DeleteChildren(uint8_t*);
-void MemoryManager_Deallocate(uint8_t*, uint8_t*, bool);
-void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 void MenuLight_DeleteChildren(uint8_t* self)
 {
@@ -1263,10 +1256,7 @@ void MenuLight_DeleteChildren(uint8_t* self)
         if (t1 != (uint64_t)0) {
             ((NiRefObject *)t1)->DecRefCount();
         }
-        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t0, false);
+        operator delete((uint8_t*)t0);
         v0 = t0;
     } else {
         v0 = (uint64_t)0;
@@ -1388,18 +1378,8 @@ template BSTArray<INTERFACE_LIGHT_SCHEME, BSTArrayHeapAllocator>::~BSTArray();
 namespace ns_NiPointer_ImageSpaceModifierInstance_scalar_deleting_dtor {
 struct NiPointer_ImageSpaceModifierInstance { ImageSpaceModifierInstance* m_pObject; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* NiPointer_ImageSpaceModifierInstance_scalar_deleting_dtor(NiPointer_ImageSpaceModifierInstance* self, uint32_t flags) {
@@ -1416,9 +1396,6 @@ void* NiPointer_ImageSpaceModifierInstance_scalar_deleting_dtor(NiPointer_ImageS
 
 // @f4 0x1412b7b80
 namespace ns_MenuLight_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -1443,9 +1420,7 @@ MenuLight* MenuLight_scalar_deleting_dtor(MenuLight* apThis, unsigned int auiFla
 	}
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -1771,7 +1746,7 @@ void Setting_dtor(void* obj);
 
 template <class T> class SettingT {
 public:
-    virtual void Unk0() {}
+    virtual void Unk0();
 };
 template class SettingT<INISettingCollection>;
 

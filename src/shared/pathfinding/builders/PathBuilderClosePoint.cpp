@@ -9,6 +9,8 @@
 #include "shared/PolymorphicObject.h"
 #include "NiPoint3.h"
 #include "BSTArray.inl"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1407990d0  bscore/BSTArray.inl:641
 namespace ns_BSTArray_Add_BSPathingNode {
@@ -19,7 +21,7 @@ struct Object2;
 
 struct Object
 {
-    void* m0;
+    void* pBuffer;
     int m8;
     uint8_t padc[0x4];
     unsigned char m10;
@@ -65,7 +67,7 @@ int BSTArray_Add_BSPathingNode(Object* aP0, void* aP1, Object2* apArg1, Tag)
         tmp3.z = value4;
         void* result2 = BSPathingLocation_ctor_2(tmp2, aP1);
         uint64_t idx = iindex;
-        void* target = (uint8_t*)aP0->m0 + idx * 72;
+        void* target = (uint8_t*)aP0->pBuffer + idx * 72;
         if (target != 0)
         {
             BSPathingNode_ctor_BSPathingLocation_NiPoint3(target, result2, &tmp3);
@@ -137,13 +139,7 @@ void** AutoRegisterPathBuilderFactory_ctor_PathingRequestClosePoint(void** self,
 
 // @f4 0x1407992e0
 namespace ns_AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestClosePoint {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IPathBuilderFactoryBase_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestClosePoint(PolymorphicObject* object, uint32_t flags)
@@ -152,12 +148,7 @@ void* AutoRegisterPathBuilderFactory_scalar_deleting_dtor_PathingRequestClosePoi
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -217,11 +208,6 @@ template unsigned int BSTArray<ns_BSTArray_BSPathingNode_BSTArrayHeapAllocator_A
 
 // @f4 0x1407993c0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_PathingRequestClosePoint {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* pool, int* initFlag) throw();
-void MemoryManager_Deallocate(void* pool, void* ptr, int flags) throw();
-
 struct PathingRequest
 {
     virtual ~PathingRequest();
@@ -271,9 +257,7 @@ struct BSTSmartPointer_BSPathingSolution
         BSPathingSolution* path = pPtr;
         if (path && _InterlockedDecrement((long*)&path->uiRefCount) == 0) {
             BSPathingSolution_dtor(path);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, path, 0);
+            MemoryManager::Instance().Deallocate(path, false);
         }
     }
 };

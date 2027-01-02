@@ -19,6 +19,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSFixedString.h"
+#include "NewOverloads.h"
 
 // @f4 0x14056e290  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSNote_lambda_3917b636_operator_call {
@@ -85,17 +86,7 @@ extern "C" uint8_t BGSNote_vftable_TESIcon[];
 extern "C" uint8_t BGSNote_vftable_BGSPickupPutdownSounds[];
 extern "C" uint8_t BaseFormComponent_vftable[];
 
-struct BGSNote {
-    uint8_t unk00[0x68];
-    uint8_t unk68[0x10];
-    uint8_t unk78[0x10];
-    uint8_t unk88[0x30];
-    uint8_t unk_b8[0x8];
-    uint8_t unk_c0[0x8];
-    uint8_t unk_c8[0x10];
-    uint8_t unk_d8[0x18];
-    uint8_t unk_f0[0x8];
-};
+class BGSNote;
 
 extern "C" void BGSNote_dtor(BGSNote* self)
 {
@@ -366,9 +357,8 @@ public:
 
 void BGSNote_SetHasBeenRead(uint64_t self, uint64_t abRead)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x101);
-    if (value1 != static_cast<uint8_t>(abRead)) {
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
+    const uint8_t oldHasBeenRead = *reinterpret_cast<const uint8_t*>(self + 0x101);
+    if (oldHasBeenRead != static_cast<uint8_t>(abRead)) {
         *reinterpret_cast<uint8_t*>(self + 0x101) = static_cast<uint8_t>(abRead);
         if (static_cast<uint8_t>(abRead) != 0) {
             reinterpret_cast<DispatchInterface_1a*>(self)->AddChange(0x80000000u);
@@ -680,11 +670,6 @@ ConcreteFormFactory<BGSNote, 50>::~ConcreteFormFactory()
 
 // @f4 0x14056f050
 namespace ns_ConcreteObjectFormFactory_BGSNote_50_54_1_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for BGSNote (form type 0x32).
 struct BGSNoteFormFactory {
     const void* vtable;
@@ -701,22 +686,15 @@ BGSNoteFormFactory* ConcreteObjectFormFactory_BGSNote_ScalarDeletingDestructor(B
     IFormFactory_UnregisterFormFactory(0x32);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        operator delete(factory);
     }
     return factory;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSNote_50_54_1_scalar_deleting_dtor
 
 // @f4 0x14056f0c0
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BGSNote_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSNote_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -724,36 +702,13 @@ void* BGSNote_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSNote_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
 
 // @f4 0x14056f120  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSNote_50_Create {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
-
 // BGSNote: a form class (0x108 bytes).
 class BGSNote {
 public:
@@ -771,7 +726,7 @@ public:
 // Allocates and constructs a new BGSNote.
 TESForm* BGSNoteFormFactory::Create()
 {
-    void* memory = GetMemoryManager().Allocate(0x108, 0, false);  // sizeof(BGSNote)
+    void* memory = operator new(0x108);  // sizeof(BGSNote)
     if (memory) {
         return static_cast<BGSNote*>(memory)->BGSNote_ctor();
     }

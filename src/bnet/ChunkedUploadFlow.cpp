@@ -210,7 +210,7 @@ extern void *(*bnet_impl_Memory_s_allocator)(size_t);
 // Every type below is a private stand-in whose layout is read off the listing (offsets and vtable slots the function
 // touches), in the shape of the matched bnet flows (submitted 0x142615090) and the parked sibling tried/0x1426177a0.
 namespace bnet_std {
-struct void_t {};
+struct void_t;
 }
 namespace bnet {
 // 64-bit: the listing stores the error register whole (mov qword) into two u64 fields

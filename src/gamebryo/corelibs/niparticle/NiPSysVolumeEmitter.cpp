@@ -5,7 +5,7 @@
 #include "NiObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <xmmintrin.h>
 #include "NiTransform.h"
 #include "shared/NiColorA.h"
@@ -51,10 +51,8 @@ unsigned __int64 NiStream_GetObjectFromLinkID(unsigned __int64);
 void NiPSysVolumeEmitter_LinkObject(NiPSysVolumeEmitter* apThis, unsigned __int64 kStream)
 {
 	unsigned __int64 linkObject = NiPSysEmitter_LinkObject();
-	unsigned __int64 v0 = linkObject;
 	unsigned __int64 objectFromLinkID = NiStream_GetObjectFromLinkID(kStream);
-	unsigned __int64 v1 = objectFromLinkID;
-	apThis->m_pkEmitterObj = v1;
+	apThis->m_pkEmitterObj = objectFromLinkID;
 }
 }   // namespace ns_NiPSysVolumeEmitter_LinkObject
 
@@ -454,20 +452,11 @@ void NiPSysVolumeEmitter::ComputeInitialPositionAndVelocity(
 #pragma pop_macro("NIPOINT3_SPECIAL_MEMBERS")
 
 // @f4 0x141c7fc00
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    operator delete(memory);
 }
 
 // Particle-system volume emitter (NiPSysVolumeEmitter).

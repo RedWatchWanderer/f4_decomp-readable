@@ -1,7 +1,7 @@
 // Functions of bscompanion/BSCompanionDirectConnection in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <memory>
 #include <stdint.h>
@@ -110,12 +110,8 @@ void BSCompanionDirectConnection_SendCore(uint64_t self, uint64_t apData, uint64
     uint32_t errorCode;
     if (apData != 0) {
         if (aLength != 0) {
-            const uint64_t value311 = *reinterpret_cast<const uint64_t*>((self + 0x98));
             reinterpret_cast<BSCompanionSocket*>((self + 0x98))->Send(reinterpret_cast<uintptr_t>(&errorCode), apData, aLength);
-            const uint32_t value411 = errorCode;
-            const uint32_t value451 = BSSocketError_NONE;
-            if (value451 != value411) {
-                const uint64_t value531 = *reinterpret_cast<const uint64_t*>(self);
+            if (BSSocketError_NONE != errorCode) {
                 reinterpret_cast<BSCompanionDirectConnection*>(self)->IsConnected();
             }
         }
@@ -144,21 +140,18 @@ void BSCompanionDirectConnection_ReceiveCore(uint64_t self, uint64_t apData, uin
 {
     uint32_t outputValue1;
     reinterpret_cast<BSCompanionSocket*>((self + 0x98))->Receive(reinterpret_cast<uintptr_t>(&outputValue1), apData, aLength, arBytesReceived);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arBytesReceived);
-    if (value3 <= 0) {
+    const uint64_t bytesReceived = *reinterpret_cast<const uint64_t*>(arBytesReceived);
+    if (bytesReceived <= 0) {
         return;
     }
     const uint32_t value4 = outputValue1;
-    const uint32_t value5 = BSSocketError_NONE;
-    if (value5 == value4) {
+    if (BSSocketError_NONE == value4) {
         return;
     }
-    const uint32_t value6 = BSSocketError_TIMEDOUT;
-    if (value6 == value4) {
+    if (BSSocketError_TIMEDOUT == value4) {
         return;
     }
-    const uint32_t value7 = BSSocketError_WOULDBLOCK;
-    if (value7 == value4) {
+    if (BSSocketError_WOULDBLOCK == value4) {
         return;
     }
     reinterpret_cast<BSCompanionDirectConnection*>(self)->IsConnected();
@@ -185,13 +178,6 @@ void BSCompanionDirectConnection_Disconnect(BSCompanionDirectConnection* apArg1)
 
 // @f4 0x141b0ced0
 namespace ns_BSCompanionDirectConnection_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
-
 class Base_BSCompanionConnection_dtor
 {
 public:
@@ -203,12 +189,6 @@ public:
 class BSCompanionDirectConnection : public Base_BSCompanionConnection_dtor
 {
 public:
-    static void operator delete(void* memory)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
-    }
 
     virtual ~BSCompanionDirectConnection() throw() {}
     void* BSCompanionDirectConnection_scalar_deleting_dtor(uint32_t flags);

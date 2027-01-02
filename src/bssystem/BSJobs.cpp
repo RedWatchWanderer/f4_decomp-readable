@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <windows.h>
 #include <intrin.h>
 #include <new>
@@ -62,10 +63,6 @@ JobListLocal** BSJobs_JobList_ctor(JobListLocal** out, void* arName, bool aPrior
 namespace ns_BSJobs_JobList_dtor {
 extern "C" void BSJobs_JobListLocal_Free(void* self);
 extern "C" void BSJobs_JobListLocal_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct JobList {
     void* pJob;
@@ -77,10 +74,7 @@ extern "C" void BSJobs_JobList_dtor(JobList* self)
     void* node = self->pJob;
     if (node != nullptr) {
         BSJobs_JobListLocal_dtor(node);
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+        operator delete(node);
     }
 }
 }   // namespace ns_BSJobs_JobList_dtor
@@ -501,8 +495,7 @@ void BSJobs_GetCPUCount(Object* arLogicalNum, Arg1* arCoreNum, Arg2* arPackageNu
 	BSJobs_GetCPUInfo(&cpuInfo);
 	arCoreNum->u0 = cpuInfo.processorCoreCount;
 	arLogicalNum->u0 = cpuInfo.logicalProcessorCount;
-	unsigned int v0 = cpuInfo.processorPackageCount;
-	arPackageNum->u0 = v0;
+	arPackageNum->u0 = cpuInfo.processorPackageCount;
 }
 }   // namespace ns_BSJobs_GetCPUCount
 
@@ -1722,6 +1715,31 @@ void BSTAtomicValueInt64Array::BSTArray_BSTAtomicValue_int64_BSTArrayHeapAllocat
 
 // @f4 0x141b52540  bssystem/BSJobs.cpp:626
 namespace ns_BSJobs_JobListLocal_dtor {
+namespace BSJobs
+{
+struct JobListLocal
+{
+    char pad0[0x10];
+    unsigned int JobA_iSize; // +0x10
+    char pad14[0x4];
+    __int64 SignalJobCountA_pBuffer; // +0x18
+    char pad20[0x8];
+    unsigned int SignalJobCountA_iSize; // +0x28
+    char pad2C[0x4];
+    __int64 SignalJobCountAStatic_pBuffer; // +0x30
+    char pad38[0x8];
+    unsigned int SignalJobCountAStatic_iSize; // +0x40
+    char pad44[0x4];
+    __int64 StalledJobCountA_pBuffer; // +0x48
+    char pad50[0x8];
+    unsigned int StalledJobCountA_iSize; // +0x58
+    char pad5C[0xC];
+    __int64 ThreadSignOffEvent; // +0x68
+    char pad70[0x58];
+    unsigned int Flags; // +0xC8
+};
+}
+
 typedef void (*Callback)(void);
 typedef void (*Callback2)(__int64, int, int);
 typedef void (*Callback3)(__int64);
@@ -1736,54 +1754,55 @@ void BSJobs_JobListLocal_Reset(__int64);
 
 void BSJobs_JobListLocal_dtor(__int64 obj, int value)
 {
-    unsigned int value3;
+    BSJobs::JobListLocal* pJobListLocal = reinterpret_cast<BSJobs::JobListLocal*>(obj);
+    unsigned int signalJobCountASize;
     __int64 ptr;
-    unsigned int value2 = (unsigned int)*(int*)(obj + 0xc8) >> 1;
+    unsigned int value2 = (unsigned int)pJobListLocal->Flags >> 1;
     if (((unsigned char)~(unsigned char)(unsigned int)(unsigned char)value2 & 1) != 0) {
-        if ((unsigned int)*(int*)(obj + 0x10) > 0) {
-            if (((unsigned char)value2 & 1) != 0 || *(int*)(obj + 0x28) == 0) goto done;
+        if ((unsigned int)pJobListLocal->JobA_iSize > 0) {
+            if (((unsigned char)value2 & 1) != 0 || pJobListLocal->SignalJobCountA_iSize == 0) goto done;
             for (;;) {
-                value3 = *(int*)(obj + 0x28);
-                if (value3 == 0) {
+                signalJobCountASize = pJobListLocal->SignalJobCountA_iSize;
+                if (signalJobCountASize == 0) {
                     ptr = 0;
                 } else {
-                    ptr = *(__int64*)(obj + 0x18) + ((__int64)(value3 - 1) << 3);
+                    ptr = pJobListLocal->SignalJobCountA_pBuffer + ((__int64)(signalJobCountASize - 1) << 3);
                 }
                 if (!(*(__int64*)ptr > 0)) break;
                 ((Callback)imp_SwitchToThread)();
             }
             _InterlockedIncrement64((__int64*)(obj + 0xa0));
             while (*(__int64*)(obj + 0x98) > 0) {
-                ((Callback2)imp_WaitForSingleObjectEx)(*(__int64*)(obj + 0x68), (int)(value | (unsigned int)-1), 0);
+                ((Callback2)imp_WaitForSingleObjectEx)(pJobListLocal->ThreadSignOffEvent, (int)(value | (unsigned int)-1), 0);
             }
             BSJobs_JobListLocal_Reset(obj);
         }
-        *(int*)(obj + 0xc8) |= 2;
+        pJobListLocal->Flags |= 2;
     }
     done:
-    ((Callback3)imp_CloseHandle)(*(__int64*)(obj + 0x68));
+    ((Callback3)imp_CloseHandle)(pJobListLocal->ThreadSignOffEvent);
     BSFixedString_dtor(obj + 96);
-    if (*(__int64*)(obj + 0x48) != 0) {
+    if (pJobListLocal->StalledJobCountA_pBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate(obj + 72);
-        *(int*)(obj + 0x58) = 0;
+        pJobListLocal->StalledJobCountA_iSize = 0;
     }
     BSTArrayBase_dtor(obj + 88);
     BSTArrayHeapAllocator_dtor(obj + 72);
-    if (*(__int64*)(obj + 0x30) != 0) {
+    if (pJobListLocal->SignalJobCountAStatic_pBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate(obj + 48);
-        *(int*)(obj + 0x40) = 0;
+        pJobListLocal->SignalJobCountAStatic_iSize = 0;
     }
     BSTArrayBase_dtor(obj + 64);
     BSTArrayHeapAllocator_dtor(obj + 48);
-    if (*(__int64*)(obj + 0x18) != 0) {
+    if (pJobListLocal->SignalJobCountA_pBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate(obj + 24);
-        *(int*)(obj + 0x28) = 0;
+        pJobListLocal->SignalJobCountA_iSize = 0;
     }
     BSTArrayBase_dtor(obj + 40);
     BSTArrayHeapAllocator_dtor(obj + 24);
     if (*(__int64*)obj != 0) {
         BSTArrayHeapAllocator_Deallocate(obj);
-        *(int*)(obj + 0x10) = 0;
+        pJobListLocal->JobA_iSize = 0;
     }
     BSTArrayBase_dtor(obj + 16);
     BSTArrayHeapAllocator_dtor(obj);
@@ -1805,10 +1824,6 @@ void BSJobs_ThreadJobListState_default_ctor_closure(BSJobs_ThreadJobListState* s
 
 // @f4 0x141b52850
 namespace ns_BSJobs_JobListLocal_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSJobs_JobListLocal_dtor(void*, int);
 
 void* BSJobs_JobListLocal_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1816,11 +1831,7 @@ void* BSJobs_JobListLocal_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSJobs_JobListLocal_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1828,11 +1839,6 @@ void* BSJobs_JobListLocal_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141b528b0
 namespace ns_BSJobs_JobThread_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSJobs {
     class JobThread;
 }
@@ -1845,10 +1851,7 @@ void* ScalarDeletingDestructor(BSJobs::JobThread* object, unsigned int flags)
 {
     BSThread_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2281,19 +2284,19 @@ struct SubmitRingBuffer
 
 BSJobs_JobThread_SubmitRingBuffer_Desc* SubmitRingBuffer::Next(uint64_t* arLocalCursor)
 {
-    BSJobs_JobThread_SubmitRingBuffer_Desc* result = 0;
+    BSJobs_JobThread_SubmitRingBuffer_Desc* presult = 0;
     BSJobs_JobThread_SubmitRingBuffer_AdvanceCursor();
     uint64_t committed = Committed;
-    while (*arLocalCursor != committed && result == 0)
+    while (*arLocalCursor != committed && presult == 0)
     {
         uint64_t cursor = *arLocalCursor;
         if (BufferA[(uint8_t)cursor].ToConsume > 0)
-            result = &BufferA[(uint8_t)cursor];
+            presult = &BufferA[(uint8_t)cursor];
         else
             *arLocalCursor = cursor + 1;
         committed = Committed;
     }
-    return result;
+    return presult;
 }
 }   // namespace ns_BSJobs_JobThread_SubmitRingBuffer_Next
 
@@ -2984,13 +2987,13 @@ bool BSJobs::JobThread::SubmitRingBuffer::TrySubmit(const SubmitJobDesc& arDesc,
     unsigned __int64 witness = Claimed.Value;
     unsigned __int64 cursor = Cursor.Value;
     unsigned __int64 next = witness + 1;
-    bool bSubmitted = false;
+    bool bresult = false;
     unsigned __int64 curr = witness;
-    while (!bSubmitted && static_cast<unsigned char>(cursor ^ next) != 0)
+    while (!bresult && static_cast<unsigned char>(cursor ^ next) != 0)
     {
         witness = Claimed.CompareAndSwap(next, witness);
-        bSubmitted = (witness == curr);
-        if (bSubmitted)
+        bresult = (witness == curr);
+        if (bresult)
         {
             Desc desc(arDesc, aToConsume);
             BufferA[curr & 0xFF] = desc;
@@ -3010,7 +3013,7 @@ bool BSJobs::JobThread::SubmitRingBuffer::TrySubmit(const SubmitJobDesc& arDesc,
         curr = witness;
         next = witness + 1;
     }
-    return bSubmitted;
+    return bresult;
 }
 }   // namespace ns_BSJobs_JobThread_SubmitRingBuffer_TrySubmit
 

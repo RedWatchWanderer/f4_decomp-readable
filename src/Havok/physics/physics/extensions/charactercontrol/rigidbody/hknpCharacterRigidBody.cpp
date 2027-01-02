@@ -534,14 +534,14 @@ struct hknpCharacterRigidBody;
 struct hknpCharacterRigidBody
 {
     uint8_t pad0[0x68];
-    unsigned char m68; // +0x68
+    unsigned char m_manifold; // +0x68
 };
 
 void hknpCharacterRigidBody_findSupportingContacts_ContactPointInfo(hknpCharacterRigidBody*, void*, void*, void*);
 
 void hknpCharacterRigidBody_findSupportingContacts(hknpCharacterRigidBody* apArg1, void* stepInfo, void* contactIndicesOut)
 {
-    hknpCharacterRigidBody_findSupportingContacts_ContactPointInfo(apArg1, stepInfo, contactIndicesOut, &apArg1->m68);
+    hknpCharacterRigidBody_findSupportingContacts_ContactPointInfo(apArg1, stepInfo, contactIndicesOut, &apArg1->m_manifold);
 }
 }   // namespace ns_hknpCharacterRigidBody_findSupportingContacts
 
@@ -552,14 +552,14 @@ struct hknpCharacterRigidBody;
 struct hknpCharacterRigidBody
 {
     uint8_t pad0[0x68];
-    unsigned char m68; // +0x68
+    unsigned char m_manifold; // +0x68
 };
 
 void hknpCharacterRigidBody_getGround_ContactPointInfo(hknpCharacterRigidBody*, void*, void*, void*);
 
 void hknpCharacterRigidBody_getGround(hknpCharacterRigidBody* apArg1, void* contactIndices, void* ground)
 {
-    hknpCharacterRigidBody_getGround_ContactPointInfo(apArg1, contactIndices, ground, &apArg1->m68);
+    hknpCharacterRigidBody_getGround_ContactPointInfo(apArg1, contactIndices, ground, &apArg1->m_manifold);
 }
 }   // namespace ns_hknpCharacterRigidBody_getGround
 
@@ -1004,9 +1004,6 @@ public:
 	hkVector4f m_acceleration;
 	float m_maxForce;
 	hkArray<hknpCharacterRigidBody::ContactPointInfo,hkContainerHeapAllocator> m_manifold;
-};
-struct hknpBodyIdBaseDiscriminant
-{
 };
 struct hknpCollisionDispatchType
 {
@@ -1770,16 +1767,11 @@ extern "C" void hknpCharacterRigidBody_setPosition(hknpCharacterRigidBody* self,
     uint8_t* elem = base + (idx + idx * 8) * 0x10;
     hknpThreadSafetyCheck_releaseReadAccess(reinterpret_cast<uint8_t*>(sub) + 0x690);
     uint8_t transform[0x40];
-    __m128 v0 = _mm_load_ps(reinterpret_cast<const float*>(elem));
-    _mm_store_ps(reinterpret_cast<float*>(transform), v0);
-    __m128 v1 = _mm_load_ps(reinterpret_cast<const float*>(elem + 0x10));
-    _mm_store_ps(reinterpret_cast<float*>(transform + 0x10), v1);
-    __m128 v2 = _mm_load_ps(reinterpret_cast<const float*>(elem + 0x20));
-    _mm_store_ps(reinterpret_cast<float*>(transform + 0x20), v2);
-    __m128 v3 = _mm_load_ps(reinterpret_cast<const float*>(elem + 0x30));
-    _mm_store_ps(reinterpret_cast<float*>(transform + 0x30), v3);
-    __m128 v4 = _mm_load_ps(reinterpret_cast<const float*>(position));
-    _mm_store_ps(reinterpret_cast<float*>(transform + 0x30), v4);
+    _mm_store_ps(reinterpret_cast<float*>(transform), _mm_load_ps(reinterpret_cast<const float*>(elem)));
+    _mm_store_ps(reinterpret_cast<float*>(transform + 0x10), _mm_load_ps(reinterpret_cast<const float*>(elem + 0x10)));
+    _mm_store_ps(reinterpret_cast<float*>(transform + 0x20), _mm_load_ps(reinterpret_cast<const float*>(elem + 0x20)));
+    _mm_store_ps(reinterpret_cast<float*>(transform + 0x30), _mm_load_ps(reinterpret_cast<const float*>(elem + 0x30)));
+    _mm_store_ps(reinterpret_cast<float*>(transform + 0x30), _mm_load_ps(reinterpret_cast<const float*>(position)));
     hknpWorld_setBodyTransform(self->m_world, static_cast<uint32_t>(self->m_bodyId), transform, hknpActivationBehavior::ACTIVATE);
 }
 }   // namespace ns_hknpCharacterRigidBody_setPosition
@@ -3539,7 +3531,7 @@ struct hknpDeactivationManager
 struct Object5
 {
     uint8_t pad0[0x59];
-    unsigned char m59; // +0x59
+    unsigned char m_isMarkedForActivation; // +0x59
 };
 
 struct hkBool
@@ -3553,14 +3545,14 @@ void hknpThreadSafetyCheck_releaseReadAccess(void*);
 void* hknpCharacterRigidBody_isActive(hknpCharacterRigidBody* apArg1, hkBool* apArg2)
 {
     hknpWorld* value = apArg1->m_world;
-    __int64 value2 = (__int64)apArg1->m_bodyId;
+    __int64 bodyId = (__int64)apArg1->m_bodyId;
     hknpThreadSafetyCheck_acquireReadAccess(apArg1->m_world->m_threadSafetyCheck, apArg2);
-    Object3* value3 = (Object3*)((uint8_t*)value->m_bodyManager_m_bodies_m_data + (value2 * 144));
+    Object3* value3 = (Object3*)((uint8_t*)value->m_bodyManager_m_bodies_m_data + (bodyId * 144));
     hknpThreadSafetyCheck_releaseReadAccess(value->m_threadSafetyCheck);
     if ((value3->m40 & 8) == 0)
     {
         Object5* sub = (Object5*)((void**)apArg1->m_world->m_deactivationManager->m_deactivatedIslands_m_data)[(__int64)value3->m78];
-        if (sub->m59 != 0)
+        if (sub->m_isMarkedForActivation != 0)
         {
             apArg2->m_bool = 1;
             return apArg2;

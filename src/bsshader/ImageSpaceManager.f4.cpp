@@ -2,7 +2,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSTArray.h"
 #include "NiRefObject.h"
@@ -65,14 +65,6 @@ struct MemoryContext {
     explicit MemoryContext(unsigned context) : previous(etMemContextS) { etMemContextS = context; }
     ~MemoryContext() { etMemContextS = previous; }
 };
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned* apuiInitFence);
-static inline void FreeMemory(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Deallocate(p, false);
-}
 extern void ImageSpaceManager_InitEffects(ImageSpaceManager* self);
 extern void ImageSpaceManager_InitGeometry(ImageSpaceManager* self);
 extern void ImageSpaceManager_ResetToBaseData(ImageSpaceManager* self);
@@ -95,8 +87,8 @@ void ImageSpaceManager::Initialize() {
     }
     {
         MemoryContext freeContext(31);
-        FreeMemory(BSImagespaceShader_DefaultParam_pfVertexConstantGroup);
-        FreeMemory(BSImagespaceShader_DefaultParam_pfPixelConstantGroup);
+        operator delete[](BSImagespaceShader_DefaultParam_pfVertexConstantGroup);
+        operator delete[](BSImagespaceShader_DefaultParam_pfPixelConstantGroup);
     }
     kRefractionTint.r = 0.0f;
     kRefractionTint.g = 0.0f;
@@ -177,32 +169,32 @@ void ImageSpaceManager::RenderEffectRange(int aiFirst, int aiLast, int aiSourceT
     bool oddSame = (ImageSpaceManager_iActiveEffectsCount & 1) && aiSourceTarget == aiDestTarget;
     bool same = aiSourceTarget == aiDestTarget;
     if (ImageSpaceManager_iLastEffect != -1) {
-        int source = aiSourceTarget;
-        int dest;
+        int isrcbuffer = aiSourceTarget;
+        int idstbuffer;
         if (ImageSpaceManager_iActiveEffectsCount == 1 && !oddSame) {
             if (bSaveTarget)
-                ImageSpaceManager_iSaveTarget = dest = ImageSpaceManager_iSwapTarget;
+                ImageSpaceManager_iSaveTarget = idstbuffer = ImageSpaceManager_iSwapTarget;
             else
-                dest = aiDestTarget;
+                idstbuffer = aiDestTarget;
         } else
-            dest = ImageSpaceManager_iSwapTarget;
+            idstbuffer = ImageSpaceManager_iSwapTarget;
         for (int index = aiFirst; index <= ImageSpaceManager_iLastEffect; ++index) {
             if (index == ImageSpaceManager_iLastEffect && !oddSame && !same) {
                 if (bSaveTarget)
-                    ImageSpaceManager_iSaveTarget = dest;
+                    ImageSpaceManager_iSaveTarget = idstbuffer;
                 else
-                    dest = aiDestTarget;
+                    idstbuffer = aiDestTarget;
             }
             if (pEffectList[index] && pEffectList[index]->IsActive()) {
                 {
                     ImageSpaceContext context;
-                    ImageSpaceManager_RenderEffect_ImageSpaceEffect(this, pEffectList[index], source, dest, 0);
+                    ImageSpaceManager_RenderEffect_ImageSpaceEffect(this, pEffectList[index], isrcbuffer, idstbuffer, 0);
                 }
-                if (index == ImageSpaceManager_iLastEffect && same && dest == ImageSpaceManager_iSwapTarget)
+                if (index == ImageSpaceManager_iLastEffect && same && idstbuffer == ImageSpaceManager_iSwapTarget)
                     CopyTarget(aiDestTarget, ImageSpaceManager_iSwapTarget);
-                int old = source;
-                source = dest;
-                dest = old;
+                int old = isrcbuffer;
+                isrcbuffer = idstbuffer;
+                idstbuffer = old;
             }
         }
     } else {

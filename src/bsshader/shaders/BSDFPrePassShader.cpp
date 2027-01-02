@@ -13,6 +13,7 @@
 #include "shared/BSShader.h"
 #include "types/BSDFPrePassShader.h"
 #include "enums/BSGraphics.h"
+#include "NewOverloads.h"
 
 // @f4 0x142861d60  bsshader/shaders/BSDFPrePassShader.cpp:2418
 
@@ -610,11 +611,11 @@ inline TexturePipelineState &GetRendererShadowState() {
 struct BSDFPrePassShader {
     unsigned char shaderData[0x118];
     unsigned uiCurrentTechniqueID;
-    void SetupMaterial(const MaterialTextures *material);
+    void SetupMaterialSecondary(const MaterialTextures *material);
 };
 
 // src: RTTI BSDFPrePassShader, material texture bindings in virtual slot 6
-void BSDFPrePassShader::SetupMaterial(const MaterialTextures *apMaterial) {
+void BSDFPrePassShader::SetupMaterialSecondary(const MaterialTextures *apMaterial) {
     if ((uiCurrentTechniqueID & (1u << 21)) || (uiCurrentTechniqueID & (1u << 22))) {
         {
             const TextureResource *resource = apMaterial->slot9 ? apMaterial->slot9->resource : 0;
@@ -911,11 +912,6 @@ bool BSDFPrePassShader_lambda_f86af920_helper_func_cdecl(void* aHandle)
 
 // @f4 0x142867ec0
 namespace ns_BSDFPrePassShader_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // BSDFPrePassShader (src: RTTI)
 struct BSDFPrePassShader {
     const void* const* vtable;
@@ -938,9 +934,7 @@ BSDFPrePassShader* BSDFPrePassShader_ScalarDeletingDestructor(BSDFPrePassShader*
     BSDFPrePassShader_pInstance = 0;
     BSShader_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }

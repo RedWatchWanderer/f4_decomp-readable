@@ -187,10 +187,7 @@ template<> class hkBlockStream<hknpBodyIdPair> : public hkBlockStreamBase::Strea
 {
 public:
 	class Writer;
-	class Writer : public hkBlockStreamBase::Writer
-	{
-	public:
-	};
+	class Writer;
 };
 class hknpHybridBroadPhase : public hknpBroadPhase
 {
@@ -211,10 +208,7 @@ template<> class hkBlockStream<hkCommand> : public hkBlockStreamBase::Stream
 {
 public:
 	class Writer;
-	class Writer : public hkBlockStreamBase::Writer
-	{
-	public:
-	};
+	class Writer;
 };
 namespace hkBlockStreamBase {
 	class Range
@@ -950,20 +944,7 @@ class hknpBroadPhaseConfig : public hkReferencedObject
 public:
     // virtual list not emitted: slot 4 (+0x20) holds _purecall, not a hknpBroadPhaseConfig member (folded code or pure virtual)
 };
-class hknpHybridBroadPhaseTaskContext
-{
-public:
-    hknpSimulationContext* m_simulationContext;   // 0x0
-    hknpHybridBroadPhase* m_broadPhase;   // 0x8
-    hknpBody* m_bodies;   // 0x10
-    const hkAabb16* m_previousAabbs;   // 0x18
-    hknpBodyManager* m_bodyManager;   // 0x20
-    hknpHBPUpdateDirtyBodiesTask* m_updateDirtyBodiesTask;   // 0x28
-    hknpHBPUpdateTreeTask* m_updateTreeTaskPool[8];   // 0x30
-    hknpHBPTreeVsTreeTask* m_treeVsTreeTaskPool[16];   // 0x70
-    hknpHBPFinishUpdateTask* m_finishUpdateTask;   // 0xf0
-    hkBlockStream<hknpBodyIdPair>* m_newPairsStream;   // 0xf8
-};
+class hknpHybridBroadPhaseTaskContext;
 namespace hkBlockStreamBase {
     // havok/source/common/base/container/blockstream/hkblockstreambasestream.h:28  (size 0x100)
     class Stream
@@ -1012,53 +993,6 @@ class hknpCommandGrid : public hknpGrid<hkBlockStreamBase::LinkedRange>
 {
 public:
 };
-class hknpSimulationContext
-{
-public:
-    hkTaskGraph* m_taskGraph;   // 0x0
-    int m_numCpuThreads;   // 0x8
-    int m_numSpuThreads;   // 0xc
-    hknpSimulationThreadContext m_threadContexts[12];   // 0x10
-    hknpCommandGrid m_commandGrid;   // 0x2e90
-    hkBlockStream<hkCommand> m_deferredCommandStream;   // 0x2ea0
-    hkThreadLocalBlockStreamAllocator* m_deferredCommandStreamAllocator;   // 0x2fa0
-    unsigned char pad_2fa8[0x8];
-};
-class hknpBodyManager
-{
-public:
-    struct PropertyBuffer;
-    struct ScheduledBodyChange;
-    hknpWorld* m_world;   // 0x0
-    hknpMotionManager* m_motionManager;   // 0x8
-    hkArray<hknpBody,hkContainerHeapAllocator> m_bodies;   // 0x10
-    hkBool m_bodyBufferIsUserOwned;   // 0x20
-    hknpBodyId m_firstFreeBodyId;   // 0x24
-    hkArray<hkAabb16,hkContainerHeapAllocator> m_previousAabbs;   // 0x28
-    hkArray<hkStringPtr,hkContainerHeapAllocator> m_bodyNames;   // 0x38
-    hkMap<unsigned short,hknpBodyManager::PropertyBuffer *,hkMapOperations<unsigned short>,hkContainerHeapAllocator> m_propertyMap;   // 0x48
-    unsigned int m_numAllocatedBodies;   // 0x58
-    unsigned int m_numMarkedBodies;   // 0x5c
-    unsigned int m_peakBodyIndex;   // 0x60
-    hkArray<hknpBodyId,hkContainerHeapAllocator> m_activeBodyIds;   // 0x68
-    hkArray<unsigned char,hkContainerHeapAllocator> m_bodyIdToCellIndexMap;   // 0x78
-    hkArray<hknpBodyManager::ScheduledBodyChange,hkContainerHeapAllocator> m_scheduledBodyChanges;   // 0x88
-    hkArray<unsigned int,hkContainerHeapAllocator> m_scheduledBodyChangeIndices;   // 0x98
-    hkArray<hknpBodyId,hkContainerHeapAllocator> m_bodiesToAddAsActive;   // 0xa8
-    hkArray<hknpBodyId,hkContainerHeapAllocator> m_bodiesToAddAsInactive;   // 0xb8
-};
-class hknpHBPUpdateDirtyBodiesTask : public hkTask
-{
-public:
-    const hknpHybridBroadPhaseTaskContext* m_context;   // 0x10
-    unsigned char pad_0018[0x8];
-};
-class hknpHBPUpdateTreeTask : public hkTask
-{
-public:
-    const hknpHybridBroadPhaseTaskContext* m_context;   // 0x10
-    const int m_treeIndex;   // 0x18
-};
 template<> class hkBlockStream<hknpBodyIdPair> : public hkBlockStreamBase::Stream
 {
 public:
@@ -1067,19 +1001,6 @@ struct hknpBodyIdPair
 {
     hknpBodyId m_bodyA;   // 0x0
     hknpBodyId m_bodyB;   // 0x4
-};
-class hknpHBPTreeVsTreeTask : public hkTask
-{
-public:
-    const hknpHybridBroadPhaseTaskContext* m_context;   // 0x10
-    const int m_treePairIndex;   // 0x18
-    hkBlockStream<hknpBodyIdPair> m_bodyPairsStream;   // 0x20
-};
-class hknpHBPFinishUpdateTask : public hkTask
-{
-public:
-    hknpHybridBroadPhaseTaskContext* m_context;   // 0x10
-    unsigned char pad_0018[0x8];
 };
 class hknpCollisionFilter : public hkReferencedObject
 {
@@ -1291,7 +1212,7 @@ public:
 struct hknpShapeCastQuery : public hknpCollisionQuery {
     const hknpConvexShape* m_shape;           // 0x20
     hkUint8 m_pad28[0x18];                    // 0x28
-    hkVector4f m_ray;                         // 0x40
+    hkVector4f m_ray_m_direction;                         // 0x40
     hkUint8 m_pad50[0x10];                    // 0x50
     hkFloat32 m_maxExtraPenetration;          // 0x60
     hkFloat32 m_startFraction;                // 0x64
@@ -1730,7 +1651,7 @@ void hknpCastShapeFuncs_castShapeConvex_hknpHybridBroadPhase(
             hitFound = true;
             break;
         }
-        curBToA.getTranslation() = query.m_ray;
+        curBToA.getTranslation() = query.m_ray_m_direction;
         hkSimdFloat32 projCastDir = curBToA.getTranslation().dot<3>(normal);
         if (projCastDir >= zero) {
             break;

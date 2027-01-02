@@ -9,6 +9,7 @@
 #include <chrono>
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1425b2070  bsplatform/BSBNetEnvironment.cpp:337
 namespace ns_BSPlatform_BSBNetEnvironment_SetToTesting {
@@ -28,10 +29,10 @@ struct BSBNetEnvironment {
     uint32_t eEnvironment;
     uint32_t unk04;
     uint8_t unk08[0x10];
-    uint8_t unk18[0x10];
+    uint8_t sOAuthId[0x10];
     uint32_t iEntitlementsProductId;
     uint32_t iMotdProductId;
-    uint8_t unk30[0x10];
+    uint8_t sLoggingKey[0x10];
     uint32_t iLoggingProductId;
     uint8_t bEnableLogging;
     uint8_t unk45[0x3];
@@ -39,8 +40,8 @@ struct BSBNetEnvironment {
     uint8_t bEnableEventLogging;
     uint8_t bIsLiveEventLogging;
     uint8_t unk4e[0x2];
-    uint8_t unk50[0x10];
-    uint8_t unk60[0x10];
+    uint8_t sAccountsURL[0x10];
+    uint8_t sModsURL[0x10];
 };
 
 extern "C" void BSPlatform_BSBNetEnvironment_SetToTesting(BSBNetEnvironment* self, bool abEditor)
@@ -51,17 +52,17 @@ extern "C" void BSPlatform_BSBNetEnvironment_SetToTesting(BSBNetEnvironment* sel
         str = szTestingEditorKey;
     }
     BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk08, str, false);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk18, szTestingOAuthId, false);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->sOAuthId, szTestingOAuthId, false);
     self->iEntitlementsProductId = 5;
     self->iMotdProductId = 8;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk30, szTestingLoggingKey, false);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->sLoggingKey, szTestingLoggingKey, false);
     self->iLoggingProductId = 0x61;
     self->bEnableLogging = bTestingEnableLogging;
     self->iMinHttpResonseStatusToLog = iTestingMinHttpResonseStatusToLog;
     self->bEnableEventLogging = bTestingEnableEventLogging;
     self->bIsLiveEventLogging = bTestingIsLiveEventLogging;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk50, szTestingAccountsURL, false);
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->unk60, szTestingModsURL, false);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->sAccountsURL, szTestingAccountsURL, false);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(&self->sModsURL, szTestingModsURL, false);
 }
 }   // namespace ns_BSPlatform_BSBNetEnvironment_SetToTesting
 
@@ -85,25 +86,17 @@ void BSPlatform_BSBNetEnvironment_SetToIntegration(uint64_t self, uint64_t abEdi
     const uint64_t value2 = szIntegrationClientKey;
     const uint64_t value3 = szIntegrationEditorKey;
     BSStringT_char_1_DynamicMemoryManagementPol_Set((self + 8), (static_cast<uint8_t>(abEditor) != 0) ? value3 : value2, 0);
-    const uint64_t value5 = szIntegrationOAuthId;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x18, value5, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x18, szIntegrationOAuthId, 0);
     *reinterpret_cast<uint32_t*>(self + 0x28) = 5;
     *reinterpret_cast<uint32_t*>(self + 0x2c) = 8;
-    const uint64_t value9 = szIntegrationLoggingKey;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x30, value9, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x30, szIntegrationLoggingKey, 0);
     *reinterpret_cast<uint32_t*>(self + 0x40) = 0x46;
-    const uint8_t value12 = bIntegrationEnableLogging;
-    *reinterpret_cast<uint8_t*>(self + 0x44) = static_cast<uint8_t>(static_cast<uint32_t>(value12));
-    const uint32_t value14 = iIntegrationMinHttpResonseStatusToLog;
-    *reinterpret_cast<uint32_t*>(self + 0x48) = value14;
-    const uint8_t value16 = bIntegrationEnableEventLogging;
-    *reinterpret_cast<uint8_t*>(self + 0x4c) = static_cast<uint8_t>(static_cast<uint32_t>(value16));
-    const uint8_t value18 = bIntegrationIsLiveEventLogging;
-    *reinterpret_cast<uint8_t*>(self + 0x4d) = static_cast<uint8_t>(static_cast<uint32_t>(value18));
-    const uint64_t value20 = szIntegrationAccountsURL;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x50, value20, 0);
-    const uint64_t value22 = szIntegrationModsURL;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, value22, 0);
+    *reinterpret_cast<uint8_t*>(self + 0x44) = static_cast<uint8_t>(static_cast<uint32_t>(bIntegrationEnableLogging));
+    *reinterpret_cast<uint32_t*>(self + 0x48) = iIntegrationMinHttpResonseStatusToLog;
+    *reinterpret_cast<uint8_t*>(self + 0x4c) = static_cast<uint8_t>(static_cast<uint32_t>(bIntegrationEnableEventLogging));
+    *reinterpret_cast<uint8_t*>(self + 0x4d) = static_cast<uint8_t>(static_cast<uint32_t>(bIntegrationIsLiveEventLogging));
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x50, szIntegrationAccountsURL, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, szIntegrationModsURL, 0);
 }
 
 // @f4 0x1425b2210  bsplatform/BSBNetEnvironment.cpp:389
@@ -126,25 +119,17 @@ void BSPlatform_BSBNetEnvironment_SetToStaging(uint64_t self, uint8_t abEditor)
     const uint64_t value2 = szStagingClientKey;
     const uint64_t value3 = szStagingEditorKey;
     BSStringT_char_1_DynamicMemoryManagementPol_Set((self + 8), (static_cast<uint8_t>(static_cast<uint32_t>(abEditor)) != 0) ? value3 : value2, 0);
-    const uint64_t value5 = szStagingOAuthId;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x18, value5, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x18, szStagingOAuthId, 0);
     *reinterpret_cast<uint32_t*>(self + 0x28) = 5;
     *reinterpret_cast<uint32_t*>(self + 0x2c) = 8;
-    const uint64_t value9 = szStagingLoggingKey;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x30, value9, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x30, szStagingLoggingKey, 0);
     *reinterpret_cast<uint32_t*>(self + 0x40) = 0x46;
-    const uint8_t value12 = bStagingEnableLogging;
-    *reinterpret_cast<uint8_t*>(self + 0x44) = static_cast<uint8_t>(static_cast<uint32_t>(value12));
-    const uint32_t value14 = iStagingMinHttpResonseStatusToLog;
-    *reinterpret_cast<uint32_t*>(self + 0x48) = value14;
-    const uint8_t value16 = bStagingEnableEventLogging;
-    *reinterpret_cast<uint8_t*>(self + 0x4c) = static_cast<uint8_t>(static_cast<uint32_t>(value16));
-    const uint8_t value18 = bStagingIsLiveEventLogging;
-    *reinterpret_cast<uint8_t*>(self + 0x4d) = static_cast<uint8_t>(static_cast<uint32_t>(value18));
-    const uint64_t value20 = szStagingAccountsURL;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x50, value20, 0);
-    const uint64_t value22 = szStagingModsURL;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, value22, 0);
+    *reinterpret_cast<uint8_t*>(self + 0x44) = static_cast<uint8_t>(static_cast<uint32_t>(bStagingEnableLogging));
+    *reinterpret_cast<uint32_t*>(self + 0x48) = iStagingMinHttpResonseStatusToLog;
+    *reinterpret_cast<uint8_t*>(self + 0x4c) = static_cast<uint8_t>(static_cast<uint32_t>(bStagingEnableEventLogging));
+    *reinterpret_cast<uint8_t*>(self + 0x4d) = static_cast<uint8_t>(static_cast<uint32_t>(bStagingIsLiveEventLogging));
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x50, szStagingAccountsURL, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, szStagingModsURL, 0);
 }
 
 // @f4 0x1425b22e0  bsplatform/BSBNetEnvironment.cpp:415
@@ -167,25 +152,17 @@ void BSPlatform_BSBNetEnvironment_SetToCertification(uint64_t self, uint8_t abEd
     const uint64_t value2 = szCertificationClientKey;
     const uint64_t value3 = szCertificationEditorKey;
     BSStringT_char_1_DynamicMemoryManagementPol_Set((self + 8), (static_cast<uint8_t>(static_cast<uint32_t>(abEditor)) != 0) ? value3 : value2, 0);
-    const uint64_t value5 = szCertificationOAuthId;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x18, value5, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x18, szCertificationOAuthId, 0);
     *reinterpret_cast<uint32_t*>(self + 0x28) = 4;
     *reinterpret_cast<uint32_t*>(self + 0x2c) = 6;
-    const uint64_t value9 = szCertificationLoggingKey;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x30, value9, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x30, szCertificationLoggingKey, 0);
     *reinterpret_cast<uint32_t*>(self + 0x40) = 0x49;
-    const uint8_t value12 = bCertificationEnableLogging;
-    *reinterpret_cast<uint8_t*>(self + 0x44) = static_cast<uint8_t>(static_cast<uint32_t>(value12));
-    const uint32_t value14 = iCertificationMinHttpResonseStatusToLog;
-    *reinterpret_cast<uint32_t*>(self + 0x48) = value14;
-    const uint8_t value16 = bCertificationEnableEventLogging;
-    *reinterpret_cast<uint8_t*>(self + 0x4c) = static_cast<uint8_t>(static_cast<uint32_t>(value16));
-    const uint8_t value18 = bCertificationIsLiveEventLogging;
-    *reinterpret_cast<uint8_t*>(self + 0x4d) = static_cast<uint8_t>(static_cast<uint32_t>(value18));
-    const uint64_t value20 = szCertificationAccountsURL;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x50, value20, 0);
-    const uint64_t value22 = szCertificationModsURL;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, value22, 0);
+    *reinterpret_cast<uint8_t*>(self + 0x44) = static_cast<uint8_t>(static_cast<uint32_t>(bCertificationEnableLogging));
+    *reinterpret_cast<uint32_t*>(self + 0x48) = iCertificationMinHttpResonseStatusToLog;
+    *reinterpret_cast<uint8_t*>(self + 0x4c) = static_cast<uint8_t>(static_cast<uint32_t>(bCertificationEnableEventLogging));
+    *reinterpret_cast<uint8_t*>(self + 0x4d) = static_cast<uint8_t>(static_cast<uint32_t>(bCertificationIsLiveEventLogging));
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x50, szCertificationAccountsURL, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, szCertificationModsURL, 0);
 }
 
 // @f4 0x1425b23b0  bsplatform/BSBNetEnvironment.cpp:441
@@ -208,32 +185,20 @@ void BSPlatform_BSBNetEnvironment_SetToProduction(uint64_t self, uint64_t abEdit
     const uint64_t value2 = szProductionClientKey;
     const uint64_t value3 = szProductionEditorKey;
     BSStringT_char_1_DynamicMemoryManagementPol_Set((self + 8), (static_cast<uint8_t>(abEditor) != 0) ? value3 : value2, 0);
-    const uint64_t value5 = szProductionOAuthId;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x18, value5, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x18, szProductionOAuthId, 0);
     *reinterpret_cast<uint32_t*>(self + 0x28) = 4;
     *reinterpret_cast<uint32_t*>(self + 0x2c) = 6;
-    const uint64_t value9 = szProductionLoggingKey;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x30, value9, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x30, szProductionLoggingKey, 0);
     *reinterpret_cast<uint32_t*>(self + 0x40) = 0x4c;
-    const uint8_t value12 = bProductionEnableLogging;
-    *reinterpret_cast<uint8_t*>(self + 0x44) = static_cast<uint8_t>(static_cast<uint32_t>(value12));
-    const uint32_t value14 = iProductionMinHttpResonseStatusToLog;
-    *reinterpret_cast<uint32_t*>(self + 0x48) = value14;
-    const uint8_t value16 = bProductionEnableEventLogging;
-    *reinterpret_cast<uint8_t*>(self + 0x4c) = static_cast<uint8_t>(static_cast<uint32_t>(value16));
-    const uint8_t value18 = bProductionIsLiveEventLogging;
-    *reinterpret_cast<uint8_t*>(self + 0x4d) = static_cast<uint8_t>(static_cast<uint32_t>(value18));
-    const uint64_t value20 = szProductionAccountsURL;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x50, value20, 0);
-    const uint64_t value22 = szProductionModsURL;
-    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, value22, 0);
+    *reinterpret_cast<uint8_t*>(self + 0x44) = static_cast<uint8_t>(static_cast<uint32_t>(bProductionEnableLogging));
+    *reinterpret_cast<uint32_t*>(self + 0x48) = iProductionMinHttpResonseStatusToLog;
+    *reinterpret_cast<uint8_t*>(self + 0x4c) = static_cast<uint8_t>(static_cast<uint32_t>(bProductionEnableEventLogging));
+    *reinterpret_cast<uint8_t*>(self + 0x4d) = static_cast<uint8_t>(static_cast<uint32_t>(bProductionIsLiveEventLogging));
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x50, szProductionAccountsURL, 0);
+    BSStringT_char_1_DynamicMemoryManagementPol_Set(self + 0x60, szProductionModsURL, 0);
 }
 
 // @f4 0x1425b2480  bsplatform/BSBNetEnvironment.cpp:466
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
-extern void MemoryManager_Deallocate(MemoryManager* self, void* apMem, bool abAlignmentRequired);
 
 template<class T, int N>
 class DynamicMemoryManagementPol {
@@ -241,16 +206,12 @@ protected:
     size_t Allocate(size_t count, T*& buffer) {
         if (count > static_cast<size_t>(N))
             count = static_cast<size_t>(N);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        buffer = static_cast<T*>(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(count * sizeof(T), 0, false));
+        buffer = static_cast<T*>(MemoryManager::Instance().Allocate(count * sizeof(T), 0, false));
         return buffer ? count : 0;
     }
     void Deallocate(T*& buffer) {
         T* allocation = buffer;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), allocation, false);
+        operator delete[](allocation);
         buffer = 0;
     }
 };

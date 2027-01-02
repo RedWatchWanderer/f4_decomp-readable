@@ -1,6 +1,6 @@
 // Functions of shared/ai/BGSProcedureActivate in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
 #include "TESForm.h"
@@ -37,17 +37,7 @@ namespace ns_BGSProcedureActivateExecState_RecycleChildren {
 extern "C" {
     __declspec(thread) extern uint32_t Macros_BSMeshCombinerComputeShader;
     __declspec(thread) extern uint32_t etMemContextS;
-    extern uint32_t MemoryManager_Instance_uiinitFence;
-    extern uint8_t MemoryManager_Instance_cbuffer;
 }
-
-class MemoryManager {
-    friend class BGSProcedureActivateExecState;
-protected:
-    static void UpdateInitState(char* mgr, uint32_t* state);
-public:
-    void Deallocate(void* ptr, bool aligned);
-};
 
 class IAIWorldLocation {
 public:
@@ -125,10 +115,7 @@ void BGSProcedureActivateExecState::RecycleChildren()
     {
         ScopedMemCtx memCtx(0x70);
         void* p = pCompletionInfo;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->Deallocate(p, false);
+        operator delete(p);
     }
     IAIWorldLocation* loc = pLocation;
     pActivateItem = 0;
@@ -344,7 +331,7 @@ public:
     virtual void unk650();
     virtual void unk658();
     virtual void unk660();
-    virtual void unk668(TESObjectREFR* apFurniture, unsigned int auiMarker);
+    virtual void PutActorInChairBedQuick(TESObjectREFR* apFurniture, unsigned int auiMarker);
 
     bool SetPathfindingGoal(TESObjectREFR* apTarget, float afRadius, BSPathingAvoidNodeArray* apAvoid);
     void GetCurrentPathingRequest(BSTSmartPointer<BSPathingRequest>& arRequest);   // GetCurrentPathingSolution
@@ -514,7 +501,7 @@ void BGSProcedureActivateExecState::ProcessLow(BGSProcessContext& arContext)
                             if (ractor->GetProcessLevel() <= 1) {
                                 unsigned int iindex = sptarget->SetFirstFreeMarkerUsed(*ractor, true);
                                 if (iindex != 0xffffffff)
-                                    ractor->unk668(sptarget, iindex);
+                                    ractor->PutActorInChairBedQuick(sptarget, iindex);
                             } else if (!PowerArmor::QActorInPowerArmor(*ractor) && !sptarget->IsDisabled()) {
                                 BGSKeyword* pKeyword = PowerArmor_GetFurnitureKeyword();
                                 if ((sptarget)->HasKeyword(pKeyword, 0))
@@ -813,15 +800,6 @@ public:
     TESQuest* pQuest;
 };
 
-class IAIWorldLocationHandle
-{
-public:
-    virtual ~IAIWorldLocationHandle();
-    virtual const IAIWorldLocation* AllocateLocation(AIWorldLocationContext&) const = 0;
-    virtual void ReleaseLocation(const IAIWorldLocation*) const = 0;
-    virtual bool IsRefAtLocation(AIWorldLocationContext&, TESObjectREFR*) const = 0;
-};
-
 class IAITarget : public IAIWorldLocationHandle, public IPackageData
 {
 public:
@@ -903,14 +881,14 @@ public:
   T *m_pObject;
   NiPointer() throw() : m_pObject(0) {}
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (value != old) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->DecRef();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->DecRef();
+      }
   }
   ~NiPointer() throw() {
     if (m_pObject)
@@ -1410,10 +1388,6 @@ bool ShouldExitPowerArmor(Actor& arActor, BSPointerHandle<TESObjectREFR> ahTarge
 
 // @f4 0x1406c7cd0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedureActivate_IProcedure_Create {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -1440,12 +1414,6 @@ struct ParameterArray
 class BGSProcedureBase
 {
 public:
-    void* operator new(size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
-    }
     void operator delete(void* memory);
 
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}

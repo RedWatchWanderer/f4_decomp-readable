@@ -1,6 +1,6 @@
 #include "BSFixedString.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
 #include <string.h>
@@ -34,14 +34,14 @@ public:
   T *m_pObject;
   NiPointer() : m_pObject(0) {}
   void Assign(T *p) {
-    T *old = m_pObject;
-    if (old != p) {
-      if (p)
-        p->IncRefCount();
-      m_pObject = p;
-      if (old)
-        old->DecRefCount();
-    }
+      if (m_pObject != p) {
+          T *old = m_pObject;
+          if (p)
+              p->IncRefCount();
+          m_pObject = p;
+          if (old)
+              old->DecRefCount();
+      }
   }
   ~NiPointer() {
     if (m_pObject)
@@ -101,9 +101,6 @@ enum COMPILER_NAME { ScriptCompilerName, ConsoleCompilerName };
 class ScriptLocals {
 public:
   ~ScriptLocals() throw();
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
-  }
 };
 class Script : public TESForm {
 public:

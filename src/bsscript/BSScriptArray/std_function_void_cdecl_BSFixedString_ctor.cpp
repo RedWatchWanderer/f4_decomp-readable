@@ -4,9 +4,6 @@
 #include "f4_common.h"
 
 class ScrapHeap;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 void* ScrapHeap_Allocate(ScrapHeap* apHeap, unsigned int auiSize, unsigned int auiAlign);
 extern void* std_Func_impl_vftable_lambda_2f5407eb[];
 struct Lambda { void* curVar; void* aNameGenerator; };
@@ -14,7 +11,6 @@ inline void* operator new(unsigned __int64 auiSize, ScrapHeap* apHeap) { return 
 void operator delete(void*, ScrapHeap*);
 inline void* operator new(unsigned __int64, void* p) { return p; }
 inline void operator delete(void*, void*) {}
-inline ScrapHeap* Heap() { if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence); return MemoryManager_Instance_cbuffer.GetThreadScrapHeap(); }
 struct Allocator
 {
 	Allocator() {}
@@ -30,6 +26,6 @@ struct FuncImpl
 
 void* std_function_void_cdecl_BSFixedString_ctor_lambda_2f5407eb(char* apThis, void* apA, void* _Ax, const Lambda* _Func)
 {
-	*reinterpret_cast<FuncImpl**>(apThis + 0x18) = new (Heap()) FuncImpl(*_Func, Allocator());
+	*reinterpret_cast<FuncImpl**>(apThis + 0x18) = new (MemoryManager::Instance().GetThreadScrapHeap()) FuncImpl(*_Func, Allocator());
 	return apThis;
 }

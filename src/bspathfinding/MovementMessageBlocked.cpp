@@ -7,16 +7,22 @@
 #include "NiPoint3.h"
 #include "shared/Factory.h"
 #include "shared/MovementMessage.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/BSCRC32.h"
 
 // @f4 0x142536860  bspathfinding/MovementMessageBlocked.cpp:29
 namespace ns_MovementMessageBlocked_ctor {
+struct MovementMessageBlocked
+{
+    char pad0[0x8];
+    unsigned int uiRefCount; // +0x8
+};
+
 extern void* MovementMessageBlocked_vftable[];
 
 void** MovementMessageBlocked_ctor(void** apThis)
 {
-	*reinterpret_cast<unsigned int*>(apThis + 1) = 0;
+	reinterpret_cast<MovementMessageBlocked*>(apThis)->uiRefCount = 0;
 	*apThis = MovementMessageBlocked_vftable;
 	return apThis;
 }
@@ -193,10 +199,6 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 
 // @f4 0x142536ba0
 namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageBlocked {
-extern "C" void MemoryManager_UpdateInitState(void *pool, int *state);
-extern "C" void MemoryManager_Deallocate(void *pool, void *item, unsigned int mode);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" unsigned char MemoryManager_Instance_cbuffer[8];
 extern "C" char IBSTCreator_MovementMessage_vftable;
 
 struct CreatorStub
@@ -211,9 +213,7 @@ void *CreatorStub::Destroy(unsigned char flag)
     *(void **)this = &IBSTCreator_MovementMessage_vftable;
 
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
 
     return this;
@@ -253,13 +253,6 @@ void* IBSTCreator<MovementMessage>::BSTDerivedCreator_scalar_deleting_dtor_Movem
 
 // @f4 0x142536c40
 namespace ns_MovementMessageBlocked_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void MovementMessage_dtor(void* object);
 
@@ -276,9 +269,7 @@ void* MovementMessageBlocked::MovementMessageBlocked_scalar_deleting_dtor(unsign
 {
 	this->MovementMessageBlocked::~MovementMessageBlocked();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -286,18 +277,11 @@ void* MovementMessageBlocked::MovementMessageBlocked_scalar_deleting_dtor(unsign
 
 // @f4 0x142536ca0  bssystem/bstcreatefactory.h:110
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t MovementMessageBlocked_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t align, uint32_t zero);
 }
 
 static inline void* HeapAlloc(uint64_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, 0);
+    return operator new(size);
 }
 
 void* BSTDerivedCreator_MovementMessageBlocked_MovementMessage_Create(void) {

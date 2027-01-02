@@ -321,10 +321,7 @@ template<class T> inline const T Abs(const T v) { return (v >= 0) ? v : -v; }
 
 namespace Render {
 
-class Font {
-public:
-    virtual ~Font();
-};
+class Font;
 
 namespace Text {
 

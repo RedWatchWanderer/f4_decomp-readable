@@ -1,10 +1,13 @@
 // Functions of shared/ai/PackageDataCustom in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BaseFormComponent.h"
 #include <stdint.h>
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSFixedString.h"
@@ -41,6 +44,8 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x14071fe20  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -151,17 +156,6 @@ int32_t PackageDataCustom_lambda_2228d060_operator_call(void** owner)
 namespace ns_TESCustomPackageData_ctor_TESFile {
 class TESFile;
 class TESPackage;
-
-void MemoryManager_UpdateInitState(MemoryManager* apInstance, uint32_t* apState);     // UpdateInitState: creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                                   // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                        // its initialization state (2 = ready)
-
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The form type being loaded, per thread.
 extern __declspec(thread) uint32_t etMemContextS;
@@ -278,7 +272,7 @@ TESCustomPackageData::TESCustomPackageData(TESFile* apFile, PACK_CUSTOM_DATA aCu
     pTemplateParent = (TESPackage*)(uintptr_t)aCustomData.iTemplateParentFormID;
     if (!aCustomData.iTemplateParentFormID) {
         pProcedureTree = LoadProcedureTreeItem(apFile);
-        void* pMemory = GetMemoryManager().Allocate(sizeof(BGSPackageDataNameMap), 0, false);
+        void* pMemory = operator new(sizeof(BGSPackageDataNameMap));
         spNameMap = pMemory ? ((BGSPackageDataNameMap*)pMemory)->Construct() : 0;
         spNameMap.pPtr->Load(apFile);
     }
@@ -291,11 +285,6 @@ namespace ns_TESCustomPackageData_dtor {
 struct TESCustomPackageData;
 class IProcedureTreeItem;
 struct BGSPackageDataNameMap;
-
-struct BGSPackageDataList
-{
-	char data[0x18];
-};
 
 struct TESCustomPackageData
 {
@@ -318,12 +307,9 @@ struct BGSPackageDataNameMap
 	volatile long uiRefCount;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* TESCustomPackageData_vftable[];
 extern void* TESPackageData_vftable[];
 void BGSPackageDataNameMap_dtor(BGSPackageDataNameMap*);
-void MemoryManager_UpdateInitState(void*, void*);
 void BGSPackageDataList_dtor(void*);
 
 void TESCustomPackageData_dtor(TESCustomPackageData* apThis)
@@ -343,11 +329,7 @@ void TESCustomPackageData_dtor(TESCustomPackageData* apThis)
 	if (!_InterlockedDecrement(&p282->uiRefCount))
 	{
 	BGSPackageDataNameMap_dtor(p282);
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate(p282, false);
+	MemoryManager::Instance().Deallocate(p282, false);
 	}
 	}
 	BGSPackageDataList_dtor(&apThis->Data);
@@ -781,13 +763,6 @@ public:
     void SetProcedure(IProcedure* apProcedure);
 };
 
-// src: symbol map (BGSProcedureTreeBranch)
-class BGSProcedureTreeBranch : public IProcedureTreeItem
-{
-public:
-    virtual void AddChild(IProcedureTreeItem* apChild);    // slot 18
-};
-
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedure>, 256, BSTSingletonImplicit> ProcedureFactory;
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedureTreeItem>, 32, BSTSingletonImplicit> ProcedureTreeItemFactory;
 
@@ -994,13 +969,6 @@ public:
     void SetProcedure(IProcedure* apProcedure);
 };
 
-// src: symbol map (BGSProcedureTreeBranch)
-class BGSProcedureTreeBranch : public IProcedureTreeItem
-{
-public:
-    virtual void AddChild(IProcedureTreeItem* apChild);    // slot 18
-};
-
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedure>, 256, BSTSingletonImplicit> ProcedureFactory;
 typedef BSTFactoryManager<BSFixedString, IBSTCreator<IProcedureTreeItem>, 32, BSTSingletonImplicit> ProcedureTreeItemFactory;
 
@@ -1113,7 +1081,7 @@ public:
     virtual ~IPackageData();
     virtual void UnknownVirtual08();   // unused here
     virtual void Load(TESFile* apFile);
-    virtual void CopyFrom(IPackageData* apOther);
+    virtual void Copy(IPackageData* apOther);
     virtual bool Compare(const IPackageData* apOther) const;
     virtual void UnknownVirtual28();   // unused here
     virtual void UnknownVirtual30();   // unused here
@@ -1273,7 +1241,7 @@ void TESCustomPackageData::InitWarnToLeavePackageData(Actor* apActorToPursue, co
     const Creator* locCreator = Factory::QInstance().GetFactory(locationType);
     if (locCreator)
         location = locCreator->Create();
-    location->CopyFrom(const_cast<IPackageDataAIWorldLocationHandle*>(apWhileWithinLoc));
+    location->Copy(const_cast<IPackageDataAIWorldLocationHandle*>(apWhileWithinLoc));
 
     BGSPackageDataBool* exitFlag = static_cast<BGSPackageDataBool*>(Factory::QInstance().Create(kPackageDataBoolTypeName));
     exitFlag->uiFlags |= 2;
@@ -1516,19 +1484,6 @@ namespace BSCRC32
     void GenerateCRC(uint32_t& crc, uint64_t key, uint32_t seed);
 }
 
-// src: symbol map (MemoryManager::UpdateInitState)
-void MemoryManager_UpdateInitState(MemoryManager* instance, uint32_t* state);     // creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                               // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                    // its initialization state (2 = ready)
-
-// src: reasoned name (the memory manager singleton, created on first use)
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // stand-in: the first package data type of the template (a 32-bit value at +0x10)
 class PackageDataValue : public IPackageData
 {
@@ -1668,7 +1623,7 @@ void TESCustomPackageData::InitWaitForDialoguePackageData()
     PackageDataFlags* pFlags = static_cast<PackageDataFlags*>(CreatePackageData(kPackageDataBoolTypeName));
     pFlags->uiFlags |= 2;
     BGSPackageDataLocation* phere = static_cast<BGSPackageDataLocation*>(CreatePackageData(kPackageDataLocationTypeName));
-    void* pMemory = GetMemoryManager().Allocate(sizeof(PackageLocation), 0, false);
+    void* pMemory = operator new(sizeof(PackageLocation));
     PackageLocation* phereLoc = pMemory ? static_cast<PackageLocation*>(pMemory)->PackageLocation_ctor() : 0;
     phereLoc->SetLocType((PACK_LOC_TYPE)PLT_CURRLOC);
     phere->pLocation = phereLoc;
@@ -1824,14 +1779,6 @@ class PackageDataTarget : public PackageDataTargetBase, public IPackageData
 public:
     uint8_t pad10[0x18 - 0x10];
     PackageTarget* pTarget;             // 18
-};
-
-// src: PC_PDB_2019 (PACKAGE_DATA)
-struct PACKAGE_DATA
-{
-    uint32_t iPackFlags;                // 00
-    char cPackType;                     // 04
-    uint8_t pad05[0x10 - 0x05];
 };
 
 // src: PC_PDB_2019 (TESPackage)
@@ -2676,12 +2623,8 @@ namespace ns_BSTSmartPointer_dtor_BGSPackageDataNameMap {
 struct OwnedObject;
 
 // Allocator instance used for the block and the lock word that guards it.
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BGSPackageDataNameMap_dtor(RefCountedBlock* object);
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
 // Drops the count of the held block; the last owner runs its finaliser and
 // hands the block to the default allocator.
@@ -2696,10 +2639,7 @@ void BSTSmartPointer_dtor_BGSPackageDataNameMap(RefCountedBlock** slot)
 
     BGSPackageDataNameMap_dtor(object);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)object, false);
+    MemoryManager::Instance().Deallocate((OwnedObject*)object, false);
 }
 }   // namespace ns_BSTSmartPointer_dtor_BGSPackageDataNameMap
 
@@ -2764,19 +2704,13 @@ BGSPackageDataNameMap::~BGSPackageDataNameMap() throw()
 
 // @f4 0x140722420  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_PackageDataCustom {
-struct BGSPackageDataNameMap {
-    uint32_t uiRefCount;
-};
+struct BGSPackageDataNameMap : public BSIntrusiveRefCounted {};
 
 struct BSTSmartPointer_BGSPackageDataNameMap {
     BGSPackageDataNameMap* pPtr;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
 void BGSPackageDataNameMap_dtor(BGSPackageDataNameMap* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
 BSTSmartPointer_BGSPackageDataNameMap* BSTSmartPointer_operator_assign_PackageDataCustom(BSTSmartPointer_BGSPackageDataNameMap* handle, BSTSmartPointer_BGSPackageDataNameMap* aRhs)
@@ -2784,14 +2718,10 @@ BSTSmartPointer_BGSPackageDataNameMap* BSTSmartPointer_operator_assign_PackageDa
     BGSPackageDataNameMap* incoming = aRhs->pPtr;
     BGSPackageDataNameMap* ptmp = handle->pPtr;
     if (incoming != ptmp) {
-        if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
-        handle->pPtr = incoming;
+        handle->pPtr = BSTSmartPointerIntrusiveRefCount<BGSPackageDataNameMap>::Acquire(incoming);
         if (ptmp && _InterlockedDecrement(reinterpret_cast<long*>(&ptmp->uiRefCount)) == 0) {
             BGSPackageDataNameMap_dtor(ptmp);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(ptmp, false);
+            MemoryManager::Instance().Deallocate(ptmp, false);
         }
     }
     return handle;
@@ -2800,18 +2730,11 @@ BSTSmartPointer_BGSPackageDataNameMap* BSTSmartPointer_operator_assign_PackageDa
 
 // @f4 0x1407224a0  bssystem/BSTSmartPointer.h:175
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void BGSPackageDataNameMap_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void** BSTSmartPointer_operator_assign_PackageDataCustom_2(void** self, long* rhs) {
@@ -2831,22 +2754,14 @@ void** BSTSmartPointer_operator_assign_PackageDataCustom_2(void** self, long* rh
 
 // @f4 0x140722560
 namespace ns_BGSPackageDataNameMap_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSPackageDataNameMap_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSPackageDataNameMap_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSPackageDataNameMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2854,22 +2769,14 @@ void* BGSPackageDataNameMap_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1407225c0
 namespace ns_TESCustomPackageData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void TESCustomPackageData_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* TESCustomPackageData_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     TESCustomPackageData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2963,28 +2870,28 @@ struct BGSPackageDataNameMap
 
 struct HeapManager;
 
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BGSPackageDataNameMap_dtor(BGSPackageDataNameMap* data);
-void MemoryManager_UpdateInitState(HeapManager* heap, int32_t* state);
-void MemoryManager_Deallocate(HeapManager* heap, void* allocation, bool aligned);
 
 void BSTSmartPointerIntrusiveRefCount_BGSPackageDataNameMap_Release(BGSPackageDataNameMap* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0)
     {
         BGSPackageDataNameMap_dtor(apPtr);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
+        MemoryManager::Instance().Deallocate(apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BGSPackageDataNameMap_Release
 
 // @f4 0x140722720  shared/ai/PackageDataCustom.cpp:327
+namespace CustomUtils
+{
+struct HasForceGreetVisitor
+{
+    char pad0[0x8];
+    uint8_t bHasForceGreet; // +0x8
+};
+}
+
 class DispatchInterface_f {
 public:
     virtual void ReservedSlot0() = 0;
@@ -3019,7 +2926,7 @@ public:
 void CustomUtils_HasForceGreetVisitor_VisitProcedure(uint64_t self, uint64_t apProcedure)
 {
     const uint64_t callResult1 = reinterpret_cast<DispatchInterface_f*>(apProcedure)->IsForceGreet();
-    *reinterpret_cast<uint8_t*>(self + 0x8) = static_cast<uint8_t>(callResult1);
+    reinterpret_cast<CustomUtils::HasForceGreetVisitor*>(self)->bHasForceGreet = static_cast<uint8_t>(callResult1);
 }
 
 // @f4 0x140722740  shared/ai/IProcedureTreeItem.h:94

@@ -5,7 +5,7 @@
 #include "f4_common.h"
 #include "NiPoint3.h"
 #include <float.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiTransform.h"
 #include "shared/NiBoundingVolume.h"
 #include "types/NiBoxBV.h"
@@ -182,10 +182,6 @@ float NiBoxCapsuleIntersector::Pseudodistance(const NiPoint3& kV0, const NiPoint
 }   // namespace ns_NiBoxCapsuleIntersector_Pseudodistance
 
 // @f4 0x141bfe2b0
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class NiBoxCapsuleIntersector;
 
@@ -197,10 +193,7 @@ void* ScalarDeletingDestructor(NiBoxCapsuleIntersector* object, unsigned int fla
 {
     NiIntersector_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

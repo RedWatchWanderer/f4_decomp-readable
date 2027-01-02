@@ -25,11 +25,6 @@ enum SCENE_ACTOR_FLAG
     SAF_OPTIONAL = 0x1
 };
 
-enum SCENE_ACTION_TYPE
-{
-    SAT_PACKAGE = 0x1,
-    SAT_START_SCENE = 0x4
-};
 
 typedef BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > ObjectRefHandle;
 

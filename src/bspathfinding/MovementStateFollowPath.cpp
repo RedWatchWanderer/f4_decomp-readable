@@ -19,7 +19,7 @@
 #include "shared/MovementAgent.h"
 #include "NiPoint3A.h"
 #include "BSPathingLocation.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "types/IMovementQueryTweener.h"
 
@@ -779,12 +779,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<MovementStateFollowPath, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -792,10 +786,7 @@ IBSTCreator<MovementAgent>* AutoRegisterCreator_MovementStateFollowPath_ScalarDe
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -873,12 +864,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<MovementStateFollowPath, MovementAgent>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -886,20 +871,13 @@ IBSTCreator<MovementAgent>* BSTDerivedCreator_MovementStateFollowPath_ScalarDele
 {
     creator->IBSTCreator<MovementAgent>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
 
 // @f4 0x14254f380
 namespace ns_MovementStateFollowPath_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void MovementStateFollowPath_dtor(void*, int);
 
 void* MovementStateFollowPath_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -907,11 +885,7 @@ void* MovementStateFollowPath_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementStateFollowPath_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -919,12 +893,6 @@ void* MovementStateFollowPath_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x14254f3e0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementStateFollowPath_MovementAgent_Create {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 // src: RTTI vtable ??_7MovementStateFollowPath@@6B@
 extern const void* const MovementStateFollowPath_vftable_MovementAgent[];
 // src: RTTI vtable ??_7MovementStateFollowPath@@6BMovementStateTransformOverride@@@
@@ -944,9 +912,7 @@ void MovementAgent_ctor(MovementStateFollowPath* object);
 // src: RTTI (allocates and constructs a MovementStateFollowPath)
 MovementStateFollowPath* CreateMovementStateFollowPath()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MovementStateFollowPath* object = static_cast<MovementStateFollowPath*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MovementStateFollowPath), 0, false));
+    MovementStateFollowPath* object = static_cast<MovementStateFollowPath*>(operator new(sizeof(MovementStateFollowPath)));
     if (object) {
         MovementAgent_ctor(object);
         object->pRegisterInterface = 0;

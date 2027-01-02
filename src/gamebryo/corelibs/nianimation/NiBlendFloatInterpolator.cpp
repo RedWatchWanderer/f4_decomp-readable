@@ -3,7 +3,7 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiObject.h"
 #include "shared/NiBinaryStream.h"
@@ -167,8 +167,7 @@ uint64_t NiBlendFloatInterpolator_ctor_bool(uint64_t self)
 {
     NiBlendInterpolator_ctor_bool();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiBlendFloatInterpolator_vftable);
-    const float value3 = NiInterpolator_INVALID_FLOAT;
-    *reinterpret_cast<float*>(self + 0x48) = value3;
+    *reinterpret_cast<float*>(self + 0x48) = NiInterpolator_INVALID_FLOAT;
     return self;
 }
 
@@ -223,8 +222,7 @@ NiBlendFloatInterpolator* NiBlendFloatInterpolator_ctor(NiBlendFloatInterpolator
 {
     NiBlendInterpolator_ctor();
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiBlendFloatInterpolator_vftable);
-    const float value3 = NiInterpolator_INVALID_FLOAT;
-    self->m_fFloatValue = value3;
+    self->m_fFloatValue = NiInterpolator_INVALID_FLOAT;
     return self;
 }
 
@@ -304,10 +302,6 @@ void CreateNS_NiBlendFloatInterpolator_Create(void)
 }
 
 // @f4 0x141c256f0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiBlendInterpolator_dtor(void*, int);
 
 void* NiBlendFloatInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -315,11 +309,7 @@ void* NiBlendFloatInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiBlendInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

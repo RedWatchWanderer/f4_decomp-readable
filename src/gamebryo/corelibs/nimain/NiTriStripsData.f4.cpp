@@ -1,32 +1,12 @@
 // Functions of gamebryo/corelibs/nimain/NiTriStripsData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 
 // @f4 0x141bd6910  gamebryo/corelibs/nimain/NiTriStripsData.cpp:250
 namespace ns_NiTriStripsData_CreateObject {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -66,20 +46,12 @@ public:
 NiObject* NiTriStripsData::CreateObject()
 {
     MemoryContextScope context(0x3B);
-    void* memory = GetMemoryManager().Allocate(sizeof(NiTriStripsData), 0, false);
-    if (memory) {
-        return new (memory) NiTriStripsData;
-    }
-    return 0;
+    return new NiTriStripsData;
 }
 }   // namespace ns_NiTriStripsData_CreateObject
 
 // @f4 0x141bd6ea0  gamebryo/corelibs/nimain/NiTriStripsData.cpp:149
 namespace ns_NiTriStripsData_dtor {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
 void NiFree(void* p);
 
 struct NiObjectGroup
@@ -114,9 +86,7 @@ static inline void ReleaseBlock(NiObjectGroup* block)
     if (--block->m_uiRefCount == 0)
     {
         NiObjectGroup_dtor(block);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(block, false);
+        operator delete(block);
     }
 }
 

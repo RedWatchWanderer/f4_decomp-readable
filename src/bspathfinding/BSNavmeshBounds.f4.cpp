@@ -8,6 +8,7 @@
 #include "types/EditorNavMeshBoundsVertex.h"
 #include "types/EditorNavMeshBoundsTriangle.h"
 #include "NiPoint3.h"
+#include "MemoryManager.h"
 
 // @f4 0x142511550  bspathfinding/BSNavmeshBounds.cpp:446
 namespace ns_EditorNavMeshBounds_dtor {
@@ -147,31 +148,9 @@ void EditorNavMeshBounds::MakeConvex(const BSScrapArray<EditorNavMeshBounds*>& a
 
 // @f4 0x142511a10  bspathfinding/BSNavmeshBounds.cpp:712
 namespace ns_EditorNavMeshBounds_FromNavMeshBounds {
-// MemoryManager::GetSingleton's storage and its initialization fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 // BSTArrayAllocatorFunctor<BSScrapArrayAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
 extern const void* BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 extern const void* BSTArrayBase_IAllocatorFunctor_vftable[];
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    ScrapHeap* GetThreadScrapHeap();
-
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
 
 class BSScrapArrayAllocator
 {
@@ -287,7 +266,7 @@ struct EditorNavMeshBoundsVertex
 {
     static void* operator new(size_t stSize)
     {
-        return MemoryManager::GetSingleton().GetThreadScrapHeap()->Allocate(stSize, 8);
+        return MemoryManager::Instance().GetThreadScrapHeap()->Allocate(stSize, 8);
     }
 
     NiPoint3 Location;
@@ -299,7 +278,7 @@ struct EditorNavMeshBoundsTriangle
 {
     static void* operator new(size_t stSize)
     {
-        return MemoryManager::GetSingleton().GetThreadScrapHeap()->Allocate(stSize, 8);
+        return MemoryManager::Instance().GetThreadScrapHeap()->Allocate(stSize, 8);
     }
 
     EditorNavMeshBoundsVertex* pVertices[3];
@@ -393,16 +372,9 @@ public:
     static void ScrapFree(void* apMemory);
 };
 
-// The memory manager and its init state.  src: f4decomp_symbols.json
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 inline void MemoryManager::ScrapFree(void* apMemory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.GetThreadScrapHeap()->Deallocate(apMemory);
+    ::MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(apMemory);
 }
 
 struct EditorNavMeshBoundsTriangle;

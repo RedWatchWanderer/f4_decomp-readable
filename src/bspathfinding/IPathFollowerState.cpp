@@ -4,7 +4,7 @@
 #include "BSScrapArray.h"
 #include <intrin.h>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x142567810  bspathfinding/IPathFollowerState.cpp:28
 namespace ns_IPathFollowerState_ctor {
@@ -92,16 +92,16 @@ public:
 Object* PathFollowerStateUpdateData_ctor(Object* apThis, Arg1* apArg1, Arg2* apArg2, IMovementState* apArg3, unsigned __int64 auiArg4, unsigned __int64 auiArg5, float afArg6, float afArg7, float afArg8)
 {
 	apThis->spRequest = apArg1->pPtr;
-	Type1_0* v0 = apArg1->pPtr;
-	if (v0)
+	Type1_0* pathingRequest = apArg1->pPtr;
+	if (pathingRequest)
 	{
-	_InterlockedIncrement(&v0->uiRefCount);
+	_InterlockedIncrement(&pathingRequest->uiRefCount);
 	}
 	apThis->spPath = apArg2->pPtr;
-	Type4_0* v1 = apArg2->pPtr;
-	if (v1)
+	Type4_0* pathingSolution = apArg2->pPtr;
+	if (pathingSolution)
 	{
-	_InterlockedIncrement(&v1->uiRefCount);
+	_InterlockedIncrement(&pathingSolution->uiRefCount);
 	}
 	apThis->pRegisterInterface = auiArg4;
 	apThis->rMovementState = apArg3;
@@ -168,13 +168,6 @@ void ICheckEndReachedFunctorMapper_dtor(void* self)
 
 // @f4 0x1425679a0
 namespace ns_ICheckEndReachedFunctor_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (ICheckEndReachedFunctor, vtable slot 0 is its scalar deleting destructor)
 class ICheckEndReachedFunctor
 {
@@ -188,9 +181,7 @@ void* ICheckEndReachedFunctor::ICheckEndReachedFunctor_scalar_deleting_dtor(unsi
 {
 	this->ICheckEndReachedFunctor::~ICheckEndReachedFunctor();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -198,12 +189,6 @@ void* ICheckEndReachedFunctor::ICheckEndReachedFunctor_scalar_deleting_dtor(unsi
 
 // @f4 0x1425679f0
 namespace ns_IPathFollowerState_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (IPathFollowerState, vtable slot 0 is its scalar deleting destructor)
 class IPathFollowerState
 {
@@ -217,9 +202,7 @@ void* IPathFollowerState::IPathFollowerState_scalar_deleting_dtor(unsigned int f
 {
 	this->IPathFollowerState::~IPathFollowerState();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }

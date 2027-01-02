@@ -4,7 +4,7 @@
 #include "Scaleform_GFx_Value.h"
 #include "BSTArray_inst.h"
 #include <memory>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include "shared/EntryManager.h"
@@ -247,11 +247,6 @@ template class std::allocator<HUDCriticalMeter>;
 
 // @f4 0x140a23830
 namespace ns_HUDCriticalMeter_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (HUDCriticalMeter), seen only as the member destroyed at +0x330.
 struct HUDCriticalMeter {
     char unk000[0x330];
@@ -268,10 +263,7 @@ void* HUDCriticalMeter_scalar_deleting_dtor(HUDCriticalMeter* object, unsigned i
     BSGFxShaderFXTarget_dtor(object->member);
     HUDMeterBase_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

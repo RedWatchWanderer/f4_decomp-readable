@@ -8,6 +8,7 @@
 #include <xmmintrin.h>
 #include "types/NiRTTI.h"
 #include "types/NiPlane.h"
+#include "MemoryManager.h"
 
 // @f4 0x141bd05b0  gamebryo/corelibs/nimain/NiBSPNode.cpp:83
 namespace ns_NiBSPNode_CreateClone {
@@ -284,20 +285,20 @@ extern "C" void NiTArray_SetSize_NiAVObject_NiTNewInterface(void* self, uint32_t
 struct NiBSPNode {
     void* vtable;
     uint8_t unk08[0x118];
-    uint8_t unk120[0x16];
+    uint8_t m_kChildren[0x16];
     uint16_t m_kChildren_m_usGrowBy;
     uint8_t unk138[0x08];
-    uint8_t unk140[0x10];
-    uint8_t unk150[0x08];
+    uint8_t m_kModelPlane[0x10];
+    uint8_t m_kWorldPlane[0x08];
 };
 
 extern "C" NiBSPNode* NiBSPNode_ctor(NiBSPNode* self)
 {
     NiNode_ctor(self, 0);
     self->vtable = &NiBSPNode_vftable;
-    NiPlane_ctor(&self->unk140);
-    NiPlane_ctor(&self->unk150);
-    NiTArray_SetSize_NiAVObject_NiTNewInterface(&self->unk120, 2);
+    NiPlane_ctor(&self->m_kModelPlane);
+    NiPlane_ctor(&self->m_kWorldPlane);
+    NiTArray_SetSize_NiAVObject_NiTNewInterface(&self->m_kChildren, 2);
     self->m_kChildren_m_usGrowBy = 0;
     return self;
 }
@@ -306,7 +307,6 @@ extern "C" NiBSPNode* NiBSPNode_ctor(NiBSPNode* self)
 // @f4 0x141bd0ca0
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiNode_dtor(void*, int);
 
@@ -315,11 +315,7 @@ void* NiBSPNode_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -343,9 +339,10 @@ const NiRTTI* NiBSPNode::GetRTTI() const
 // @f4 0x141bd0d10  gamebryo/corelibs/nimain/NiPlane.inl:42
 // src: PDB 1.10.155 name NiPlane::SetNormal; description (ours): copies the observed fields in order.
 void NiPlane_SetNormal(uint32_t* dest, const uint32_t* kNormal) {
-    dest[0] = kNormal[0];
-    dest[1] = kNormal[1];
-    dest[2] = kNormal[2];
+    NiPlane* pThis = reinterpret_cast<NiPlane*>(dest);
+    reinterpret_cast<uint32_t&>(pThis->m_kNormal.x) = kNormal[0];
+    reinterpret_cast<uint32_t&>(pThis->m_kNormal.y) = kNormal[1];
+    reinterpret_cast<uint32_t&>(pThis->m_kNormal.z) = kNormal[2];
 }
 
 // @f4 0x142aefe70  gamebryo/corelibs/nimain/NiBSPNode.cpp:22

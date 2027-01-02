@@ -1,7 +1,7 @@
 // Functions of game/magic/SoulTrapEffect in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <new>
 #include "Setting.h"
@@ -417,10 +417,8 @@ void SoulTrapEffect_Update(SoulTrapEffect* apArg1, float delta)
     Object3* value5;
     unsigned char result3;
     unsigned char result4;
-    void* result5;
     NiRefObject* sub;
-    long result6;
-    void* result7;
+    long oldRefCount;
     Actor* value2;
     if (apArg1->pTarget != 0)
     {
@@ -432,9 +430,9 @@ void SoulTrapEffect_Update(SoulTrapEffect* apArg1, float delta)
         value2 = 0;
     }
     int tmp2 = apArg1->hCaster;
-    int value3 = apArg1->hCaster;
+    int casterHandle = apArg1->hCaster;
     void* spcaster = 0;
-    void* result2 = BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &spcaster);
+    BSPointerHandleManagerInterface_Actor_HandleManager_GetSmartPointer_BGSProcedureRange_2(&tmp2, &spcaster);
     void* value8 = spcaster;
     if (value2 != 0)
     {
@@ -451,16 +449,16 @@ void SoulTrapEffect_Update(SoulTrapEffect* apArg1, float delta)
         }
         value8 = value5;
     }
-    result5 = ActiveEffect_Dispel(apArg1, 0);
+    ActiveEffect_Dispel(apArg1, 0);
     value10 = (Object4*)value8;
 L_83: ;
     if (value10 != 0)
     {
         sub = (NiRefObject*)&value10->m20;
-        result6 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result6 - 1) & 0x3ff) == 0)
+        oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
-            result7 = sub->DeleteThis();
+            sub->DeleteThis();
         }
     }
 }
@@ -525,8 +523,8 @@ void SoulTrapEffect_Finish(SoulTrapEffect* apArg1)
             value7 = (Object2*)value5;
         }
         NiRefObject* sub = (NiRefObject*)&value7->m20;
-        long result4 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result4 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -646,11 +644,6 @@ ConstructedObject* SoulTrapEffect_ctor(ConstructedObject* object, Actor* apCaste
 
 // @f4 0x140c84010
 namespace ns_SoulTrapEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class SoulTrapEffect;
 
 void ActiveEffect_dtor(SoulTrapEffect* object);  // SoulTrapEffect's destructor
@@ -661,10 +654,7 @@ void* ScalarDeletingDestructor(SoulTrapEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

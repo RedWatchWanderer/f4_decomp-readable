@@ -11,6 +11,7 @@
 #include "BSSoundHandle.h"
 #include "types/NiNode.h"
 #include "types/BGSReverbParameters.h"
+#include "NewOverloads.h"
 
 // @f4 0x1407d3210  shared/water/BGSWaterAudio.cpp:129
 namespace ns_BGSWaterAudio_dtor {
@@ -108,12 +109,8 @@ extern bool BSSoundHandle_Stop(BSSoundHandle *);
 
 extern void BSTArrayBase_dtor(BSTArrayBase *);
 extern void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator *);
-extern void MemoryManager_Deallocate(void *, void *, bool);
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
 extern void BSCRC32_GenerateCRC_uint64(unsigned &, unsigned __int64, unsigned);
 extern __declspec(thread) unsigned etMemContextS;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern BSSpinLock AudioRegistrationLock;
 struct SoundArray : BSTArrayHeapAllocator, BSTArrayBase {
   struct IteratorBase {
@@ -150,11 +147,6 @@ struct SoundArray : BSTArrayHeapAllocator, BSTArrayBase {
     }
     BSTArrayBase_dtor(this);
     BSTArrayHeapAllocator_dtor(this);
-  }
-  static void operator delete(void *p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, false);
   }
 };
 struct SoundTable {

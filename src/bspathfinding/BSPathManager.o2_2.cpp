@@ -10,6 +10,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include <stdint.h>
@@ -37,18 +38,11 @@
 // @f4 0x1424aa230
 namespace ns_BSTCommonStaticMessageQueue_scalar_deleting_dtor_NiPointer {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTMessageQueue_NiPointer_NiAVObject_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTCommonStaticMessageQueue_scalar_deleting_dtor_NiPointer(void** self, uint32_t flags) {
@@ -64,18 +58,11 @@ void* BSTCommonStaticMessageQueue_scalar_deleting_dtor_NiPointer(void** self, ui
 // @f4 0x1424aa290
 namespace ns_BSTMessageQueue_NiPointer_NiAVObject_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTMessageQueue_NiPointer_NiAVObject_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTMessageQueue_NiPointer_NiAVObject_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -89,24 +76,6 @@ void* BSTMessageQueue_NiPointer_NiAVObject_scalar_deleting_dtor(void** self, uin
 
 // @f4 0x1424aa2e0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PathingTaskData {
-struct MemoryManager
-{
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned); // frees a block
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct Owner;
 
 void BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(Owner* owner); // forgets the registration
@@ -127,7 +96,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
     BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(Value);
     if (flags & 1)
     {
-        MemoryManager_Deallocate(&MemoryManager::GetSingleton(), this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -140,10 +109,6 @@ namespace ns_BSTSmartPointer_scalar_deleting_dtor_PathingTaskData {
 
 extern "C" {
 void PathingTaskData_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* tracker, void* state);
-void MemoryManager_Deallocate(void* tracker, void* ptr, void* tag);
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 }
 
 extern "C" long _InterlockedDecrement(volatile long* value);
@@ -163,17 +128,11 @@ BSTSmartPointer_PathingTaskData* BSTSmartPointer_PathingTaskData::BSTSmartPointe
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0) {
             PathingTaskData_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -181,54 +140,34 @@ BSTSmartPointer_PathingTaskData* BSTSmartPointer_PathingTaskData::BSTSmartPointe
 
 // @f4 0x1424aa3f0
 namespace ns_BSRayCastPath_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSRayCastPath_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSRayCastPath_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSRayCastPath_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 }   // namespace ns_BSRayCastPath_scalar_deleting_dtor
 
 // @f4 0x1424aa450
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSRayCastPathRequest_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSRayCastPathRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSRayCastPathRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 
 // @f4 0x1424aa4b0
 namespace ns_PathManagerImpl_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void PathManagerImpl_dtor(void*, int);
 
 void* PathManagerImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -236,11 +175,7 @@ void* PathManagerImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
     PathManagerImpl_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -248,18 +183,7 @@ void* PathManagerImpl_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x1424aa510
 namespace ns_PathManagerMessage_scalar_deleting_dtor {
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-extern "C" void MemoryManager_UpdateInitState(void* pObject, uint32_t* puiState);
 extern "C" void BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(void* pObject);
-
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return (MemoryManager*)MemoryManager_Instance_cbuffer;
-}
 
 // The refcounted pointer held by the object.  Original: PathManagerMessage::scalar deleting destructor. src: reasoned name
 
@@ -274,7 +198,7 @@ void* PathManagerMessage_scalar_deleting_dtor(PathManagerMessage* pOwner, uint32
 {
     BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release(pOwner->spTaskData);
     if ((uiFlags & 1) != 0)
-        GetMemoryManager()->Deallocate(pOwner, false);
+        operator delete(pOwner);
     return pOwner;
 }
 }   // namespace ns_PathManagerMessage_scalar_deleting_dtor
@@ -291,12 +215,8 @@ struct PathManagerServer
     void* WorkComplete; // +0x68
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char PathManagerServer_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" __declspec(dllimport) void* __stdcall CloseHandle(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSThread_dtor(void*);
 
 void* PathManagerServer_scalar_deleting_dtor(PathManagerServer* apArg1, int apArg2)
@@ -307,11 +227,7 @@ void* PathManagerServer_scalar_deleting_dtor(PathManagerServer* apArg1, int apAr
     BSThread_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -319,10 +235,6 @@ void* PathManagerServer_scalar_deleting_dtor(PathManagerServer* apArg1, int apAr
 
 // @f4 0x1424aa5f0
 namespace ns_PathingTaskData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void PathingTaskData_dtor(void*, int);
 
 void* PathingTaskData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -330,11 +242,7 @@ void* PathingTaskData_scalar_deleting_dtor(void* apArg1, int apArg2)
     PathingTaskData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -465,22 +373,21 @@ unsigned int BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add(Object* apThi
 	unsigned int capacity2 = apThis->k0.capacity;
 	BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> kLocalm18(&apThis->k0);
 	unsigned int iindex = apThis->k10.AddUninitialized(kLocalm18, capacity2, 0x10);
-	unsigned int v1 = iindex;
 	if (iindex != 0xffffffff)
 	{
-	Elem2_0* v2 = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)v1];
-	if (v2)
+	Elem2_0* ploc = &((Elem2_0*)apThis->k0.data)[(unsigned __int64)iindex];
+	if (ploc)
 	{
-	v2->p0 = aValue->spTaskData;
+	ploc->p0 = aValue->spTaskData;
 	PathingTaskData* v3 = aValue->spTaskData;
 	if (v3)
 	{
 	_InterlockedIncrement(&v3->uiRefCount);
 	}
-	v2->u8 = aValue->msgType;
+	ploc->u8 = aValue->msgType;
 	}
 	}
-	return v1;
+	return iindex;
 }
 }   // namespace ns_BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Add
 
@@ -696,8 +603,7 @@ unsigned char BSPathManager::CheckUpdateTime()
 	if (UpdateTimer_iTargetTime)
 	{
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
-	unsigned __int64 v0 = timer - UpdateTimer_iStartTime;
-	if ((__int64)(v0) > (__int64)UpdateTimer_iTargetTime)
+	if ((__int64)(timer - UpdateTimer_iStartTime) > (__int64)UpdateTimer_iTargetTime)
 	{
 	return 1;
 	}
@@ -751,29 +657,6 @@ extern "C" void BSTArray_PathManagerMessage_BSTArrayHeapAllocator_Clear(BSTArray
 namespace ns_BSTObjectArena_Clear_PathingTaskData {
 // The page allocator of an object arena: pages from the scrap heap.  src: PC_PDB_2019 (class name)
 
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // A reference count kept inside the object.  src: PC_PDB_2019 (class name)
 class BSIntrusiveRefCounted {
 public:
@@ -810,7 +693,7 @@ class PathingTaskData : public BSIntrusiveRefCounted {
 public:
     // PathingTaskData::~PathingTaskData  // src: PC_PDB_2019 0x1424a53b0
     ~PathingTaskData();
-    void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 };
 
 // An arena of objects in pages of N items, used as a queue: items are added at the back and removed from the front.
@@ -922,11 +805,7 @@ void BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0::BSTLocklessQu
 
 // @f4 0x1424aaf80  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_PathingTaskData {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PathingTaskData_dtor(void*);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTObjectArena_RemoveHeadPage_PathingTaskData(void*, uint8_t);
 extern "C" long _InterlockedDecrement(long volatile*);
 
@@ -957,11 +836,7 @@ void BSTObjectArena_ClearFront_PathingTaskData(BSTObjectArena* self, uint8_t abF
         if (_InterlockedDecrement(obj) == 0)
         {
             PathingTaskData_dtor(obj);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+            MemoryManager::Instance().Deallocate(obj, false);
         }
     }
     ++self->pCurrHeadPos;

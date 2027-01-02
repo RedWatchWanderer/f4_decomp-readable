@@ -73,9 +73,6 @@ struct PageMH : public ListNode<PageMH>
 struct MagicHeader
 {
 };
-struct TreeNodeAccessor
-{
-};
 struct MagicHeadersInfo
 {
     MagicHeader* Header1;
@@ -254,9 +251,6 @@ struct PageMH : public ListNode<PageMH>
     UByte*         Start;
 };
 struct MagicHeader
-{
-};
-struct TreeNodeAccessor
 {
 };
 struct MagicHeadersInfo

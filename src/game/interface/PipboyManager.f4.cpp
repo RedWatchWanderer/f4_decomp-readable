@@ -192,19 +192,6 @@ void PipboyManager::OnPipboyClosed()
 // @f4 0x140c20a20  game/interface/PipboyManager.cpp:1182
 namespace ns_PipboyManager_RefreshPipboyRenderSurface {
 
-class TESObjectREFR {
-public:
-    NiAVObject* Get3D() const { return vtable->get3D(this); }
-
-private:
-    struct VTable {
-        void* precedingMethods[0x460 / sizeof(void*)];
-        NiAVObject* (*get3D)(const TESObjectREFR*);
-    };
-    const VTable* vtable;
-    unsigned char referenceState[0x108];
-};
-
 class MagicTarget {
 public:
     bool IsInvisible() const { return (ucFlags >> 1) & 1; }
@@ -447,8 +434,8 @@ void BSAnimationGraphManager::ForEachAnimationGraph(PipboyListeningFunctor* arFu
     ScopedMemoryContext context(0x73);
     BSAutoLock<BSSpinLock> autoUpdateLock(slUpdateLock);
 
-    for (uint32_t i = 0; i < graphs.size; ++i) {
-        AnimationGraph* graph = static_cast<AnimationGraph**>(graphsAllocator.QBuffer())[i];
+    for (uint32_t uigraph = 0; uigraph < graphs.size; ++uigraph) {
+        AnimationGraph* graph = static_cast<AnimationGraph**>(graphsAllocator.QBuffer())[uigraph];
         if (graph && !arFunctor->bThird) {
             if (arFunctor->bListen) {
                 graph->animationGraphEventSource.RegisterSink(arFunctor->rPipboySink);

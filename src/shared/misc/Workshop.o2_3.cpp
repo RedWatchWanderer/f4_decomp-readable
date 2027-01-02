@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "Setting.h"
 #include "BSHandleRefObject.h"
@@ -2611,9 +2611,8 @@ void atexit_Workshop_CreatedPhysicsA()
         if (Workshop_CreatedPhysicsA_at_10 != 0)
         {
             void* value = Workshop_CreatedPhysicsA;
-            int value2 = Workshop_CreatedPhysicsA_at_10;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)Workshop_CreatedPhysicsA_at_10;
             do
             {
                 if (cur->m0 != 0)
@@ -6425,15 +6424,10 @@ void SettingDestructor_sWorkshopWire()
 
 // @f4 0x142b609c0
 struct Object;
-struct MemoryManager;
 
 extern Object* Workshop_spInputLayer;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 int BSInputEnableLayer_DecRef(Object* object);
-void MemoryManager_UpdateInitState(MemoryManager* pool, int* state);
-void MemoryManager_Deallocate(MemoryManager* pool, void* object, int flags);
 
 void atexit_Workshop_spInputLayer()
 {
@@ -6442,9 +6436,7 @@ void atexit_Workshop_spInputLayer()
         return;
     if (BSInputEnableLayer_DecRef(object) != 0)
         return;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+    operator delete(object);
 }
 
 // @f4 0x142b60a20

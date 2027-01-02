@@ -5,6 +5,7 @@
 #include "Setting.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/AllocatorStub.h"
 #include "shared/ManagedObject.h"
@@ -30,32 +31,33 @@ extern char StreamingInstallMenu_vftable_BSInputEventUser[];
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void StreamingInstallMenu_dtor(char* self)
 {
+    StreamingInstallMenu* pThis = reinterpret_cast<StreamingInstallMenu*>(self);
     *reinterpret_cast<char**>(((self + 0x128) - 0x128)) = StreamingInstallMenu_vftable_SWFToCodeFunctionHandler;
     *reinterpret_cast<char**>(((self + 0x128) - 0x118)) = StreamingInstallMenu_vftable_BSInputEventUser;
     BSTArray_dtor_CreationClubMenu((self + 0x128));
-    char* value2 = *reinterpret_cast<char**>((self + 0x110));
-    if (value2 != 0) {
-        delete reinterpret_cast<BSGFxShaderFXTarget*>(value2);
+    char* backgroundScreen = reinterpret_cast<char*&>(pThis->pBackgroundScreen);
+    if (backgroundScreen != 0) {
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(backgroundScreen);
     }
-    char* value6 = *reinterpret_cast<char**>((self + 0x108));
-    if (value6 != 0) {
-        delete reinterpret_cast<BSGFxShaderFXTarget*>(value6);
+    char* loadingIcon = reinterpret_cast<char*&>(pThis->pLoadingIcon);
+    if (loadingIcon != 0) {
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(loadingIcon);
     }
-    char* value10 = *reinterpret_cast<char**>((self + 0x100));
-    if (value10 != 0) {
-        delete reinterpret_cast<BSGFxShaderFXTarget*>(value10);
+    char* filterHolder = reinterpret_cast<char*&>(pThis->pFilterHolder);
+    if (filterHolder != 0) {
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(filterHolder);
     }
-    char* value14 = *reinterpret_cast<char**>((self + 0xF8));
-    if (value14 != 0) {
-        delete reinterpret_cast<BSGFxShaderFXTarget*>(value14);
+    char* progressPercentCharTextbox = reinterpret_cast<char*&>(pThis->pProgressPercentCharTextbox);
+    if (progressPercentCharTextbox != 0) {
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(progressPercentCharTextbox);
     }
-    char* value18 = *reinterpret_cast<char**>((self + 0xF0));
-    if (value18 != 0) {
-        delete reinterpret_cast<BSGFxShaderFXTarget*>(value18);
+    char* progressNumberTextbox = reinterpret_cast<char*&>(pThis->pProgressNumberTextbox);
+    if (progressNumberTextbox != 0) {
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(progressNumberTextbox);
     }
-    char* value22 = *reinterpret_cast<char**>((self + 0xE8));
-    if (value22 != 0) {
-        delete reinterpret_cast<BSGFxShaderFXTarget*>(value22);
+    char* progressTextTextbox = reinterpret_cast<char*&>(pThis->pProgressTextTextbox);
+    if (progressTextTextbox != 0) {
+        delete reinterpret_cast<BSGFxShaderFXTarget*>(progressTextTextbox);
     }
     GameMenuBase_dtor(self);
 }
@@ -250,7 +252,7 @@ public:
 // src: PC_PDB_2019 0x140bc5980
 UI_MESSAGE_RESULTS StreamingInstallMenu::ProcessMessage(UIMessage& arMessage)
 {
-    UI_MESSAGE_RESULTS result = UIMR_HANDLED;
+    UI_MESSAGE_RESULTS eresult = UIMR_HANDLED;
     switch (arMessage.eType) {
     case kMessage_Show:
         BSTSingletonSDMBase_pinstanceS_ControlMap->PopInputContext(UserEvents::kContext_StreamingInstallMenu);
@@ -281,10 +283,10 @@ UI_MESSAGE_RESULTS StreamingInstallMenu::ProcessMessage(UIMessage& arMessage)
         }
         break;
     default:
-        result = IMenu::ProcessMessage(arMessage);
+        eresult = IMenu::ProcessMessage(arMessage);
         break;
     }
-    return result;
+    return eresult;
 }
 }   // namespace ns_StreamingInstallMenu_ProcessMessage
 
@@ -589,10 +591,6 @@ void __fastcall StreamingInstallMenu_OnThreadVideoLoaded(void)
 
 // @f4 0x140bc63d0  game/interface/menus/StreamingInstallMenu.cpp:389
 namespace ns_StreamingInstallMenu_InitializeMovieSources {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
-
 struct BSStringT_char_1 {
     void* pString;
     uint64_t other;
@@ -626,9 +624,7 @@ void StreamingInstallMenu::StreamingInstallMenu_InitializeMovieSources()
             do {
                 void* block = it->pString;
                 if (block) {
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Instance_cbuffer.Deallocate(block, false);
+                    MemoryManager::Instance().Deallocate(block, false);
                     it->pString = 0;
                 }
                 ++it;
@@ -761,19 +757,12 @@ struct std_unique_ptr_BSGFxShaderFXTarget {
     }
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Movie(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Movie_30(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Movie(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Movie_30
@@ -1042,22 +1031,14 @@ void atexit_StreamingInstallMenu_MsgThreadHasFinishedPreLoadingVideo() { BSFixed
 
 // @f4 0x142bd0be0
 namespace ns_atexit_StreamingInstallMenu_VideoToPlay {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* StreamingInstallMenu_VideoToPlay;
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void atexit_StreamingInstallMenu_VideoToPlay()
 {
     void* rbx = StreamingInstallMenu_VideoToPlay;
     if (rbx != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
+        operator delete[](rbx);
         StreamingInstallMenu_VideoToPlay = 0;
     }
 }
@@ -1065,22 +1046,14 @@ void atexit_StreamingInstallMenu_VideoToPlay()
 
 // @f4 0x142bd0c40
 namespace ns_atexit_StreamingInstallMenu_VideoToPlaySuffixToTry {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* StreamingInstallMenu_VideoToPlaySuffixToTry;
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void atexit_StreamingInstallMenu_VideoToPlaySuffixToTry()
 {
     void* rbx = StreamingInstallMenu_VideoToPlaySuffixToTry;
     if (rbx != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
+        operator delete[](rbx);
         StreamingInstallMenu_VideoToPlaySuffixToTry = 0;
     }
 }

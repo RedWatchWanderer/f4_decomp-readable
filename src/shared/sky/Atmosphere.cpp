@@ -14,6 +14,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "NewOverloads.h"
+#include "NiPointer.h"
 
 // @f4 0x140644750  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -282,34 +284,34 @@ void Atmosphere_dtor(Atmosphere* apThis)
     }
     if (apThis->spSkyQuad_m_pObject != 0)
     {
-        NiRefObject* value9 = apThis->spSkyQuad_m_pObject;
+        NiRefObject* oldSkyQuad = apThis->spSkyQuad_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spSkyQuad_m_pObject->m_uiRefCount) == 0)
         {
-            value9->DeleteThis();
+            oldSkyQuad->DeleteThis();
         }
     }
     if (apThis->spSkyQuadNode_m_pObject != 0)
     {
-        NiNode* value11 = apThis->spSkyQuadNode_m_pObject;
+        NiNode* oldSkyQuadNode = apThis->spSkyQuadNode_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spSkyQuadNode_m_pObject->m_uiRefCount) == 0)
         {
-            value11->DeleteThis();
+            oldSkyQuadNode->DeleteThis();
         }
     }
     if (apThis->spFog_m_pObject != 0)
     {
-        BSFogProperty* value13 = apThis->spFog_m_pObject;
+        BSFogProperty* oldFog = apThis->spFog_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spFog_m_pObject->m_uiRefCount) == 0)
         {
-            value13->DeleteThis();
+            oldFog->DeleteThis();
         }
     }
     if (apThis->spAtmosphere_m_pObject != 0)
     {
-        BSTriShape* value15 = apThis->spAtmosphere_m_pObject;
+        BSTriShape* oldAtmosphere = apThis->spAtmosphere_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spAtmosphere_m_pObject->m_uiRefCount) == 0)
         {
-            value15->DeleteThis();
+            oldAtmosphere->DeleteThis();
         }
     }
     SkyObject_dtor(apThis);
@@ -461,48 +463,12 @@ bool Atmosphere_lambda_e1dd500f_helper_func_cdecl(void* const& aHandle)
 }   // namespace ns_Atmosphere_lambda_e1dd500f_helper_func_cdecl
 
 // @f4 0x140645460  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSFogProperty>& NiPointer<BSFogProperty>::operator=(BSFogProperty*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSFogProperty_operator_assign(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x140645570
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void Atmosphere_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* Atmosphere_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -510,9 +476,7 @@ void* Atmosphere_scalar_deleting_dtor(void* object, uint32_t flags)
     Atmosphere_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }

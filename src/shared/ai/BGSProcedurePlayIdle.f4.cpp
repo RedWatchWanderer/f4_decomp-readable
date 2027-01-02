@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "TESForm.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include "shared/BGSTypedItem.h"
@@ -294,26 +294,6 @@ namespace ns_BGSActionData_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x140014210
 // Shared/AI/BGSProcedurePlayIdle.cpp
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class TESIdleForm;
 
 
@@ -343,7 +323,7 @@ void* BGSActionData_scalar_deleting_dtor(BGSActionData* p, unsigned int uiFlags)
 {
     p->BGSActionData::~BGSActionData();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_BGSActionData_scalar_deleting_dtor
@@ -352,26 +332,6 @@ void* BGSActionData_scalar_deleting_dtor(BGSActionData* p, unsigned int uiFlags)
 namespace ns_TESActionData_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x140014380
 // Shared/AI/BGSProcedurePlayIdle.cpp
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 class TESIdleForm;
 
@@ -407,17 +367,13 @@ void* TESActionData_scalar_deleting_dtor(TESActionData* p, unsigned int uiFlags)
 {
     p->TESActionData::~TESActionData();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_TESActionData_scalar_deleting_dtor
 
 // @f4 0x1400144e0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSProcedurePlayIdle_IProcedure_Create {
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 BSTArrayHeapAllocator* BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 BSTArrayBase* BSTArrayBase_ctor(BSTArrayBase* base);
 
@@ -444,12 +400,6 @@ struct ParameterArray
 class BGSProcedureBase
 {
 public:
-    void* operator new(size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
-    }
     void operator delete(void* memory);
 
     BGSProcedureBase() : uiFlags(0), pFlagOverrides(0) {}
@@ -474,25 +424,6 @@ BGSProcedureBase* BSTDerivedCreator_BGSProcedurePlayIdle_IProcedure_Create()
 
 // @f4 0x140014580  shared/misc/BGSActionData.h:160
 namespace ns_BGSActionData_CreateCopy {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-	__forceinline static MemoryManager& GetSingleton()
-	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		return MemoryManager_Instance_cbuffer;
-	}
-	void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-	static void UpdateInitState(char* apManager, unsigned int* apState);
-};
-
 struct ActionInput
 {
 	virtual ~ActionInput();
@@ -531,7 +462,6 @@ struct ActionOutput
 class BGSActionData : public ActionInput, public ActionOutput
 {
 public:
-	__forceinline static void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
 	virtual BGSActionData* CreateCopy() const;
 	unsigned int uiFlags;
 protected:

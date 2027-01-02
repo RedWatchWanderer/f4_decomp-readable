@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <utility>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <new>
 #include "BSSpinLock.h"
@@ -69,8 +69,8 @@ class CachedErrorMessageImpl : public ErrorMessageBase_BSScript_ICachedErrorMess
 {
 public:
     CachedErrorMessageImpl(T v) throw() : value(v) { BSFixedString_ctor(&text); }
-    virtual void Dummy0() {}
-    virtual void Dummy1() {}
+    virtual void Dummy0();
+    virtual void Dummy1();
     T value;
     FixedString text;
 };
@@ -299,10 +299,6 @@ bool BGSTESEffectShaderBindings_lambda_b2925ff1_helper_func_cdecl(void* aHandle)
 
 // @f4 0x1413e97f0
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_TESEffectShader {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_scalar_deleting_dtor_TESEffectShader(void* apArg1, int apArg2)
@@ -310,21 +306,13 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_TESEffectShader(void* apArg1
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 }   // namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_TESEffectShader
 
 // @f4 0x1413e9850
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction2_scalar_deleting_dtor_TESEffectShader(void* apArg1, int apArg2)
@@ -332,11 +320,7 @@ void* BSScript_NativeFunction2_scalar_deleting_dtor_TESEffectShader(void* apArg1
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -554,7 +538,7 @@ TESEffectShader* BSScript_TypeTraits_TESEffectShader_ExtractFromVariable(Variabl
 // @f4 0x1413e9b50  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_HasStub {
 class BSFile;
-class TESFile {
+class NativeFunction1 {
 public:
     bool BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_HasStub();
 
@@ -564,7 +548,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_HasStub()
+bool NativeFunction1::BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_HasStub()
 {
     return pStub != 0;
 }
@@ -573,7 +557,7 @@ bool TESFile::BSScript_NativeFunction1_TESEffectShader_void_TESObjectREFR_HasStu
 // @f4 0x1413e9b60  bsscript/bsscriptnativefunctionimpl.inl:160
 namespace ns_BSScript_NativeFunction2_HasStub_TESEffectShader {
 class BSFile;
-class TESFile {
+class NativeFunction2 {
 public:
     bool BSScript_NativeFunction2_HasStub_TESEffectShader();
 
@@ -583,7 +567,7 @@ public:
     BSFile* pStub;
 };
 
-bool TESFile::BSScript_NativeFunction2_HasStub_TESEffectShader()
+bool NativeFunction2::BSScript_NativeFunction2_HasStub_TESEffectShader()
 {
     return pStub != 0;
 }

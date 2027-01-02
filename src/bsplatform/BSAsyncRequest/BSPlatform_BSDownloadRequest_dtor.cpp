@@ -3,32 +3,7 @@
 #include <memory>
 #include "shared/DynamicMemoryManagementPol.h"
 #include "shared/BSStorage.h"
-
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
-// The game's array delete goes to the memory manager.
-inline void operator delete[](void* apMemory)
-{
-    MemoryManager::GetSingleton().Deallocate(apMemory, false);
-}
+#include "NewOverloads.h"
 
 
 // src: PC_PDB_2019 (BSStringT<char, -1, DynamicMemoryManagementPol>, reduced)
@@ -41,7 +16,7 @@ public:
         CharT* pOld = pString;
         if (pOld)
         {
-            MemoryManager::GetSingleton().Deallocate(pOld, false);
+            operator delete[](pOld);
             pString = 0;
         }
     }

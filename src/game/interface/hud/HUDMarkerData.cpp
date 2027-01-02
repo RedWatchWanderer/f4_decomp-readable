@@ -83,11 +83,10 @@ Object* HUDMarkerData_ctor(Object* apThis)
 	apThis->hMarkerTarget = BSUntypedPointerHandle_21_5_hNull;
 	apThis->tMarkerLocation_x = NiPoint3_ZERO;
 	apThis->tMarkerLocation_y = NiPoint3_ZERO_y;
-	float v0 = NiPoint3_ZERO_z;
-	apThis->tMarkerLocation_z = v0;
-	unsigned __int64 v1 = NiPoint2_ZERO;
+	apThis->tMarkerLocation_z = NiPoint3_ZERO_z;
+	unsigned __int64 zero = NiPoint2_ZERO;
 	apThis->eMapMarkerType = 0x5a;
-	apThis->MovieCoords = v1;
+	apThis->MovieCoords = zero;
 	apThis->u18 = 0;
 	apThis->u20 = 0;
 	apThis->u28 = 0;

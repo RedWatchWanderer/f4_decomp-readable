@@ -12,6 +12,7 @@
 #include <emmintrin.h>
 #include <float.h>
 #include "types/BSVirtualPathingNode.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1424a1af0  bspathfinding/BSPathingSpline.h:256
 namespace ns_BSPathingSpline_FindPointOnSpline_SqrLengthFromPointFunctor {
@@ -103,11 +104,7 @@ bool BSPathingSpline::FindPointOnSpline<BSPathingSpline::SqrLengthFromPointFunct
         const float upperDifference = arFunctor(maxParamLocation) - fgoalDistSqr;
         const float toleranceScale = lowerDifference * upperDifference < 0.0f ? BSPathingSpline_fCoarseParameterEpsilonMultiplierSC : 0.01f;
         float fparameterEpsilon = finvLowerBoundLength * afEpsilon * toleranceScale;
-        if (fparameterEpsilon > 0.1f) {
-            fparameterEpsilon = 0.1f;
-        } else if (fparameterEpsilon < 0.0001f) {
-            fparameterEpsilon = 0.0001f;
-        }
+        BSClamp(fparameterEpsilon, 0.0001f, 0.1f);
 
         for (;;) {
             if ((fdistSqr < fgoalDistMinusEpsSqr && abForward) ||
@@ -257,7 +254,7 @@ void BSPathingSolution::IterateOverPathTangentAndAcceleration<FindMinimumTurnRad
   }
   if (found) {
     float value = (sampled - parameter) * maxStep;
-    step = value < maxStep ? value : maxStep;
+    step = BSMIN(value, maxStep);
   } else if (hasPoints) {
     step = sampled;
   }

@@ -1,6 +1,7 @@
 // Functions of game/interface/UIMessageData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
@@ -326,25 +327,6 @@ enum UI_MESSAGE_TYPE
     UIMT_UPDATE = 0
 };
 
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t uiSize, uint32_t uiAlignment, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 class UIMessage
 {
 public:
@@ -360,7 +342,7 @@ protected:
 class RefHandleUIData : public UIMessage
 {
 public:
-    static void* operator new(size_t uiSize) { return MemoryManager::GetSingleton().Allocate(uiSize, 0, false); }
+    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
     static void operator delete(void* pMemory);
 
     RefHandleUIData() {}
@@ -410,18 +392,8 @@ enum UI_MESSAGE_TYPE {
 
 class TESFormUIData;
 
-class MemoryManager {
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-    friend class TESFormUIData;
-};
-
 extern "C" {
     extern __declspec(thread) uint32_t etMemContextS;
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
 }
 
 class UIMessage {
@@ -440,10 +412,7 @@ public:
     virtual ~TESFormUIData();
 
     static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void*) {}
 };
@@ -540,10 +509,6 @@ extern unsigned tls_index;
 // Thread-local memory context tag at .tls + 0x9c0  // src: PDB 1.10.155
 extern __declspec(thread) int etMemContextS;
 
-// MemoryManager::Instance static buffer and init fence  // src: PC_PDB_2019 0x1412b9da0
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
 // UIMessageQueue singleton pointer  // src: PC_PDB_2019 0x1412b9da0
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -557,8 +522,6 @@ struct DialogueMessageData;
 }
 
 extern void UIMessage_ctor(UIMessage* aThis);
-extern void* MemoryManager_Allocate(void* aBuffer, unsigned int aSize, unsigned int aAlign, bool aZeroInit);
-extern void MemoryManager_UpdateInitState(void* aBuffer, unsigned* aFence);
 extern void BSFixedString_ctor(BSFixedString* aThis);
 extern void BSFixedString_operator_assign(BSFixedString* aThis, const BSFixedString* aSrc);
 extern const BSFixedString* InterfaceStrings_QDialogueLookingAtSpeaker();
@@ -608,12 +571,8 @@ namespace DialogueMenuUtils {
 void SetLookingAtSpeaker(bool aFlag) {
     AutoAllocTag allocTag(0x42);
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-
     DialogueMessageData* rawMsg = static_cast<DialogueMessageData*>(
-        MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x40, 0, false));
+        MemoryManager::Instance().Allocate(0x40, 0, false));
     if (rawMsg != nullptr) {
         UIMessage_ctor(rawMsg);
         new (rawMsg) DialogueMessageData();
@@ -640,10 +599,6 @@ extern unsigned tls_index;
 // Thread-local memory context tag at .tls + 0x9c0  // src: PDB 1.10.155
 extern __declspec(thread) int etMemContextS;
 
-// MemoryManager::Instance static buffer and init fence  // src: PC_PDB_2019 0x1412b9ec0
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
 // UIMessageQueue singleton pointer  // src: PC_PDB_2019 0x1412b9ec0
 extern void* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -657,8 +612,6 @@ struct DialogueMessageData;
 }
 
 extern void UIMessage_ctor(UIMessage* aThis);
-extern void* MemoryManager_Allocate(void* aBuffer, unsigned int aSize, unsigned int aAlign, bool aZeroInit);
-extern void MemoryManager_UpdateInitState(void* aBuffer, unsigned* aFence);
 extern void BSFixedString_ctor(BSFixedString* aThis);
 extern void BSFixedString_operator_assign(BSFixedString* aThis, const BSFixedString* aSrc);
 extern const BSFixedString* InterfaceStrings_QDialogueInDialogueCamera();
@@ -708,12 +661,8 @@ namespace DialogueMenuUtils {
 void SetInDialogueCameraMode(bool aFlag) {
     AutoAllocTag allocTag(0x42);
 
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-
     DialogueMessageData* rawMsg = static_cast<DialogueMessageData*>(
-        MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x40, 0, false));
+        MemoryManager::Instance().Allocate(0x40, 0, false));
     if (rawMsg != nullptr) {
         UIMessage_ctor(rawMsg);
         new (rawMsg) DialogueMessageData();
@@ -804,8 +753,6 @@ private:
 enum UI_MESSAGE_TYPE { UIMT_USER_EVENT = 6 };
 enum MEM_CONTEXT { kUIContext = 0x42 };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 
 class AutoMemContext {
 public:
@@ -817,20 +764,6 @@ public:
 
 private:
     MEM_CONTEXT previous;
-};
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
 };
 
 class UIMessage {
@@ -849,7 +782,7 @@ class IUIMessageData : public UIMessage {
 public:
     static void* operator new(size_t size)
     {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* storage);
 };
@@ -923,8 +856,6 @@ private:
 enum UI_MESSAGE_TYPE { UIMT_USER_EVENT = 6 };
 enum MEM_CONTEXT { kUIContext = 0x42 };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 
 class AutoMemContext {
 public:
@@ -936,20 +867,6 @@ public:
 
 private:
     MEM_CONTEXT previous;
-};
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
 };
 
 class UIMessage {
@@ -968,7 +885,7 @@ class IUIMessageData : public UIMessage {
 public:
     static void* operator new(size_t size)
     {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* storage);
 };
@@ -1410,11 +1327,8 @@ void UIMessageQueue::AddMessage(void* arMenu, int aeType, Object** aspMessage)
 
 // @f4 0x1412baf60  bsmenu/IUIMessageData.h:32
 namespace ns_UIMessageDataFactory_CreateT_DialogueMenuUtils_DialogueMessageData {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern const void* DialogueMenuUtils_DialogueMessageData_vftable[];
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void UIMessage_ctor(void* message);
 void BSFixedString_ctor(void* string);
 
@@ -1464,10 +1378,7 @@ struct DialogueMessagePtr {
 // Creates an empty dialogue message on the default heap.
 DialogueMessagePtr UIMessageDataFactory_CreateT_DialogueMenuUtils_DialogueMessageData()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(sizeof(DialogueMessageData), 0, false);
+    void* memory = operator new(sizeof(DialogueMessageData));
     return DialogueMessagePtr(memory ? new (memory) DialogueMessageData() : 0);
 }
 }   // namespace ns_UIMessageDataFactory_CreateT_DialogueMenuUtils_DialogueMessageData

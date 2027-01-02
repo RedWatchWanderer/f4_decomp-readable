@@ -289,12 +289,7 @@ public:
     unsigned char Data[8];
 };
 
-// What a failed insert reports.
-class hkResult
-{
-public:
-    int m_enum;          // 0x00
-};
+struct hkResult;
 
 extern MapGlobal hkContainerHeapAllocator_s_alloc;
 

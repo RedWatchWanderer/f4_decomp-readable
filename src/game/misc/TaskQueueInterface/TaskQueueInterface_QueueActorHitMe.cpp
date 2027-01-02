@@ -5,32 +5,9 @@
 #include "shared/BGSObjectInstance.h"
 #include "shared/BGSObjectInstanceT.h"
 #include "NiPointer.h"
+#include "NewOverloads.h"
 
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
-
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t uiSize, unsigned int uiAlignment, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
-// The game's global new: its heap, no failure check (same body as the game's own copy at 0x1400030d0).
-inline void* __cdecl operator new(size_t uiSize)
-{
-    return MemoryManager::GetSingleton().Allocate(uiSize, 0, false);
-}
 
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT

@@ -1416,11 +1416,7 @@ class Script;
 enum SCRIPT_PARAM_TYPE { SCRIPT_PARAM_TYPE_NONE = 0 };
 enum ENUM_LOD_MULT { LOD_MULT_NONE = 0 };
 
-struct SCRIPT_PARAMETER {
-    const char* pParamName;         // 0x00
-    SCRIPT_PARAM_TYPE eParamType;   // 0x08
-    bool bOptional;                 // 0x0C
-};
+struct SCRIPT_PARAMETER;
 
 class SCRIPT_EFFECT_DATA;
 class ScriptLocals {
@@ -2219,7 +2215,7 @@ public:
     bool ProcessGreet(Actor* apActor, TESTopic* apTopic, TESTopicInfo* apInfo, bool abSubtitle, bool abA, bool abB, bool abC);
 };
 
-enum PROCESS_TYPE { PROCESS_TYPE_NONE };
+enum PROCESS_TYPE { PROCESS_TYPE_NONE = -1 };
 
 class Actor : public TESObjectREFR {
 public:

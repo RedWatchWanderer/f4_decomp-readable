@@ -422,13 +422,13 @@ struct GlyphQueue
     uint8_t pad34[0x4];
     void* Slots_FirstEmptySlot;
     uint8_t pad40[0x8];
-    unsigned char m48;
+    unsigned char SlotQueue;
     uint8_t pad49[0xf];
     int SlotQueueSize;
     uint8_t pad5c[0x4];
     unsigned char m60;
     uint8_t pad61[0x67];
-    unsigned char mc8;
+    unsigned char Glyphs;
     uint8_t padc9[0x27];
     void* Bands_Data;
     void* Bands_Size;
@@ -436,7 +436,7 @@ struct GlyphQueue
     void* GlyphHTable;
     int NumUsedBands;
     uint8_t pad114[0x4];
-    unsigned char m118;
+    unsigned char Notifiers;
     uint8_t pad119[0x27];
     void* pEvictNotifier;
 };
@@ -452,12 +452,12 @@ struct Object3
 struct Object4
 {
     uint8_t pad0[0x28];
-    void* m28;
-    void* m30;
+    void* Root_pPrevActive;
+    void* Root_pNextActive;
     uint8_t pad38[0x18];
-    unsigned char m50;
+    unsigned char Root_TextFields;
     uint8_t pad51[0xf];
-    void* m60;
+    void* Root_SlotFence;
 };
 
 struct Object5
@@ -498,18 +498,18 @@ GlyphQueue* Scaleform_Render_GlyphQueue_ctor(GlyphQueue* apArg1)
     apArg1->Slots_FirstEmptySlot = 0;
     Object3* sub = (Object3*)&apArg1->Slots_FirstPage;
     sub->m20 = sub;
-    Object3* sub2 = (Object3*)&apArg1->m48;
-    sub2->m0 = &apArg1->m48;
+    Object3* sub2 = (Object3*)&apArg1->SlotQueue;
+    sub2->m0 = &apArg1->SlotQueue;
     sub2->m8 = sub2;
     apArg1->SlotQueueSize = 0;
     Object4* sub3 = (Object4*)&apArg1->m60;
-    Object5* sub4 = (Object5*)&sub3->m50;
-    sub4->m0 = &sub3->m50;
+    Object5* sub4 = (Object5*)&sub3->Root_TextFields;
+    sub4->m0 = &sub3->Root_TextFields;
     sub4->m8 = sub4;
-    sub3->m60 = 0;
-    sub3->m28 = sub3;
-    sub3->m30 = sub3;
-    Object6* sub5 = (Object6*)&apArg1->mc8;
+    sub3->Root_SlotFence = 0;
+    sub3->Root_pPrevActive = sub3;
+    sub3->Root_pNextActive = sub3;
+    Object6* sub5 = (Object6*)&apArg1->Glyphs;
     sub5->m0 = 0;
     sub5->m8 = 0;
     sub5->m10 = 0x7f;
@@ -520,7 +520,7 @@ GlyphQueue* Scaleform_Render_GlyphQueue_ctor(GlyphQueue* apArg1)
     (&apArg1->Bands_Capacity)[0] = 0;
     (&apArg1->GlyphHTable)[0] = 0;
     apArg1->NumUsedBands = 0;
-    Object7* sub6 = (Object7*)&apArg1->m118;
+    Object7* sub6 = (Object7*)&apArg1->Notifiers;
     sub6->m0 = 0;
     sub6->m8 = 0;
     sub6->m10 = 0x7f;
@@ -636,7 +636,6 @@ struct Type3_8
 void Scaleform_HashNode_operator_assign_GlyphParamHash(Object* apThis, Scaleform_HashNode_NodeRef* src)
 {
 	apThis->First = src->pFirst->u0;
-	Type3_8* v0 = src->pSecond;
 	apThis->Second = src->pSecond->u0;
 }
 }   // namespace ns_Scaleform_HashNode_operator_assign_GlyphParamHash
@@ -916,6 +915,17 @@ uint64_t Scaleform_Render_GlyphParamHash_operator_call(void* unused, HashNode** 
 }   // namespace ns_Scaleform_Render_GlyphParamHash_operator_call
 
 // @f4 0x1424734a0  Scaleform/kernel/sf_hash.h:1300
+namespace Scaleform
+{
+namespace Render
+{
+struct GlyphParamHash
+{
+    uint64_t Param; // +0x0
+};
+}
+}
+
 uint64_t Scaleform_HashSetBase_add_HashNode_Render_GlyphParamHash_Render_GlyphQueue_2(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void Scaleform_Hash_Add_GlyphParamHash(uint64_t self, uint64_t key, uint64_t value)
@@ -926,17 +936,17 @@ void Scaleform_Hash_Add_GlyphParamHash(uint64_t self, uint64_t key, uint64_t val
     };
     LocalHelperState1 localState1;
     localState1.value2 = value;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(key);
+    const uint64_t param = reinterpret_cast<Scaleform::Render::GlyphParamHash*>(key)->Param;
     localState1.value1 = key;
-    const uint16_t value4 = *reinterpret_cast<const uint16_t*>(value2 + 0x12);
-    const uint16_t value5 = *reinterpret_cast<const uint16_t*>(value2 + 0x10);
-    const uint16_t value6 = *reinterpret_cast<const uint16_t*>(value2 + 0xe);
-    const uint16_t value7 = *reinterpret_cast<const uint16_t*>(value2 + 0xc);
-    const uint16_t value8 = *reinterpret_cast<const uint16_t*>(value2 + 0xa);
-    const uint16_t value9 = *reinterpret_cast<const uint16_t*>(value2 + 0x8);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(value2);
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value2);
-    Scaleform_HashSetBase_add_HashNode_Render_GlyphParamHash_Render_GlyphQueue_2(self, self, reinterpret_cast<uintptr_t>(&localState1), ((((((((static_cast<uint64_t>(static_cast<uint32_t>(value5)) + static_cast<uint64_t>(static_cast<uint32_t>(value5))) ^ static_cast<uint64_t>(static_cast<uint32_t>(value4))) ^ static_cast<uint64_t>(static_cast<uint32_t>(value6))) ^ static_cast<uint64_t>(static_cast<uint32_t>(value7))) ^ static_cast<uint64_t>(static_cast<uint32_t>(value8))) ^ static_cast<uint64_t>(static_cast<uint32_t>(value9))) ^ (value10 >> 6)) ^ value11));
+    const uint16_t blurStrength = *reinterpret_cast<const uint16_t*>(param + 0x12);
+    const uint16_t blurY = *reinterpret_cast<const uint16_t*>(param + 0x10);
+    const uint16_t blurX = *reinterpret_cast<const uint16_t*>(param + 0xe);
+    const uint16_t flags = *reinterpret_cast<const uint16_t*>(param + 0xc);
+    const uint16_t fontSize = *reinterpret_cast<const uint16_t*>(param + 0xa);
+    const uint16_t glyphIndex = *reinterpret_cast<const uint16_t*>(param + 0x8);
+    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(param);
+    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(param);
+    Scaleform_HashSetBase_add_HashNode_Render_GlyphParamHash_Render_GlyphQueue_2(self, self, reinterpret_cast<uintptr_t>(&localState1), ((((((((static_cast<uint64_t>(static_cast<uint32_t>(blurY)) + static_cast<uint64_t>(static_cast<uint32_t>(blurY))) ^ static_cast<uint64_t>(static_cast<uint32_t>(blurStrength))) ^ static_cast<uint64_t>(static_cast<uint32_t>(blurX))) ^ static_cast<uint64_t>(static_cast<uint32_t>(flags))) ^ static_cast<uint64_t>(static_cast<uint32_t>(fontSize))) ^ static_cast<uint64_t>(static_cast<uint32_t>(glyphIndex))) ^ (value10 >> 6)) ^ value11));
 }
 
 // @f4 0x142473500  Scaleform/kernel/sf_allocator.h:154
@@ -994,10 +1004,10 @@ GlyphNode* Scaleform_ListAllocBase_Alloc_GlyphNode(uint64_t self,GlyphNode* v)
 {
   GlyphNode* value2 = Scaleform_ListAllocBase_allocate_GlyphNode();
   *(glyph_head *)value2 = *(glyph_head *)v;
-  uint16_t value1 = v->Origin.x;
-  uint16_t value3 = v->Origin.y;
-  value2->Origin.x = value1;
-  value2->Origin.y = value3;
+  uint16_t originX = v->Origin.x;
+  uint16_t originY = v->Origin.y;
+  value2->Origin.x = originX;
+  value2->Origin.y = originY;
   *reinterpret_cast<uint32_t*>(&value2->Scale) = *reinterpret_cast<uint32_t*>(&v->Scale);
   return value2;
 }
@@ -1732,10 +1742,9 @@ extern MemoryHeap* Scaleform_Memory_pGlobalHeap;
 
 void Scaleform_ListAllocBase_ClearAndRelease_GlyphSlot(Scaleform_ListAllocBase* apThis)
 {
-	Type1_0* v0 = apThis->FirstPage;
-	if (v0)
+	if (apThis->FirstPage)
 	{
-	Type1_0* v1 = v0;
+	Type1_0* v1 = apThis->FirstPage;
 	do
 	{
 	unsigned __int64 u33982 = v1->u3398;
@@ -1824,39 +1833,51 @@ uint32_t GlyphQueue::ComputeUsedArea()
 
 // @f4 0x142473f90  Scaleform/render/Render_GlyphQueue.cpp:726
 namespace ns_Scaleform_Render_GlyphQueue_CreateNotifier {
+namespace Scaleform
+{
+namespace Render
+{
+struct TextNotifier
+{
+    char pad0[0x18];
+    uint64_t pSlot; // +0x18
+};
+}
+}
+
 struct GlyphNode { char pad00[0x18]; layout::Render_GlyphSlot* pSlot; };   // the members used here
 
 uint64_t Scaleform_ListAllocBase_allocate_TextNotifier(uint64_t);
 
 uint64_t Scaleform_Render_GlyphQueue_CreateNotifier(uint64_t self, GlyphNode* node, uint64_t tm)
 {
-    layout::Render_GlyphSlot* value1 = node->pSlot;
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(&value1->TextFields);
-    if (value2 != reinterpret_cast<uint64_t>(&value1->TextFields)) {
+    layout::Render_GlyphSlot* slot = node->pSlot;
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(&slot->TextFields);
+    if (value2 != reinterpret_cast<uint64_t>(&slot->TextFields)) {
         const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0x10);
         if (tm == value3) {
             return static_cast<uint64_t>(0);
         }
         const uint64_t callResult1 = Scaleform_ListAllocBase_allocate_TextNotifier((self + 0x118));
-        *reinterpret_cast<uint64_t*>(callResult1 + 0x18) = reinterpret_cast<uint64_t>(value1);
+        reinterpret_cast<Scaleform::Render::TextNotifier*>(callResult1)->pSlot = reinterpret_cast<uint64_t>(slot);
         *reinterpret_cast<uint64_t*>(callResult1 + 0x10) = tm;
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(&value1->TextFields);
-        *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = reinterpret_cast<uint64_t>(&value1->TextFields);
+        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(&slot->TextFields);
+        *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = reinterpret_cast<uint64_t>(&slot->TextFields);
         *reinterpret_cast<uint64_t*>(callResult1) = value7;
-        const uint64_t value10 = *reinterpret_cast<const uint64_t*>(&value1->TextFields);
+        const uint64_t value10 = *reinterpret_cast<const uint64_t*>(&slot->TextFields);
         *reinterpret_cast<uint64_t*>(value10 + 0x8) = callResult1;
-        *reinterpret_cast<uint64_t*>(&value1->TextFields) = callResult1;
+        *reinterpret_cast<uint64_t*>(&slot->TextFields) = callResult1;
         return callResult1;
     }
     const uint64_t callResult1 = Scaleform_ListAllocBase_allocate_TextNotifier((self + 0x118));
-    *reinterpret_cast<uint64_t*>(callResult1 + 0x18) = reinterpret_cast<uint64_t>(value1);
+    *reinterpret_cast<uint64_t*>(callResult1 + 0x18) = reinterpret_cast<uint64_t>(slot);
     *reinterpret_cast<uint64_t*>(callResult1 + 0x10) = tm;
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(&value1->TextFields);
-    *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = reinterpret_cast<uint64_t>(&value1->TextFields);
+    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(&slot->TextFields);
+    *reinterpret_cast<uint64_t*>(callResult1 + 0x8) = reinterpret_cast<uint64_t>(&slot->TextFields);
     *reinterpret_cast<uint64_t*>(callResult1) = value6;
-    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(&value1->TextFields);
+    const uint64_t value9 = *reinterpret_cast<const uint64_t*>(&slot->TextFields);
     *reinterpret_cast<uint64_t*>(value9 + 0x8) = callResult1;
-    *reinterpret_cast<uint64_t*>(&value1->TextFields) = callResult1;
+    *reinterpret_cast<uint64_t*>(&slot->TextFields) = callResult1;
     return callResult1;
 }
 }   // namespace ns_Scaleform_Render_GlyphQueue_CreateNotifier
@@ -2070,12 +2091,7 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -2190,12 +2206,8 @@ namespace Scaleform {
 template<class T, int PageSize, class Allocator> class ListAllocBase
 {
 private:
-    struct PageType
-    {
-    };
-    struct NodeType
-    {
-    };
+    struct PageType;
+    struct NodeType;
 private:
     PageType*   FirstPage;
     PageType*   LastPage;
@@ -2232,9 +2244,6 @@ enum FenceType
     FenceType_Vertex,
     FenceType_Fragment
 };
-class FenceImpl
-{
-};
 class Fence
 {
 };
@@ -2242,9 +2251,7 @@ class Fence
 namespace Scaleform { namespace Render {
 struct GlyphNode;
 struct GlyphBand;
-class GlyphEvictNotifier
-{
-};
+class GlyphEvictNotifier;
 struct TextNotifier : public ListNode<TextNotifier>
 {
 };
@@ -2621,11 +2628,10 @@ struct Scaleform_List2 { layout::Render_GlyphSlot Root; };   // the members used
 
 void Scaleform_List2_PushBack(Scaleform_List2* self, layout::Render_GlyphSlot* p)
 {
-    layout::Render_GlyphSlot* value1 = self->Root.pPrevInBand;
+    layout::Render_GlyphSlot* oldPrevInBand = self->Root.pPrevInBand;
     p->pNextInBand = reinterpret_cast<layout::Render_GlyphSlot*>(self);
-    p->pPrevInBand = value1;
-    layout::Render_GlyphSlot* value4 = self->Root.pPrevInBand;
-    value4->pNextInBand = p;
+    p->pPrevInBand = oldPrevInBand;
+    self->Root.pPrevInBand->pNextInBand = p;
     self->Root.pPrevInBand = p;
 }
 }   // namespace ns_Scaleform_List2_PushBack
@@ -2676,11 +2682,10 @@ struct Scaleform_List2 { layout::Render_GlyphSlot Root; };   // the members used
 
 void Scaleform_List2_PushFront(Scaleform_List2* self, layout::Render_GlyphSlot* p)
 {
-    layout::Render_GlyphSlot* value1 = self->Root.pNextActive;
+    layout::Render_GlyphSlot* oldNextActive = self->Root.pNextActive;
     p->pPrevActive = reinterpret_cast<layout::Render_GlyphSlot*>(self);
-    p->pNextActive = value1;
-    layout::Render_GlyphSlot* value4 = self->Root.pNextActive;
-    value4->pPrevActive = p;
+    p->pNextActive = oldNextActive;
+    self->Root.pNextActive->pPrevActive = p;
     self->Root.pNextActive = p;
 }
 }   // namespace ns_Scaleform_List2_PushFront
@@ -2691,8 +2696,7 @@ void Scaleform_List_PushFront_GlyphSlot(uint64_t self, uint64_t p)
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x8);
     *reinterpret_cast<uint64_t*>(p) = self;
     *reinterpret_cast<uint64_t*>(p + 0x8) = value1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    *reinterpret_cast<uint64_t*>(value4) = p;
+    *reinterpret_cast<uint64_t*>(*reinterpret_cast<const uint64_t*>(self + 0x8)) = p;
     *reinterpret_cast<uint64_t*>(self + 0x8) = p;
 }
 
@@ -2707,12 +2711,8 @@ void Scaleform_Hash_Remove_Render(void)
 // @f4 0x142474940  Scaleform/kernel/sf_list.h:419
 void Scaleform_List2_Remove_GlyphSlot_Active(layout::Render_GlyphSlot* p)
 {
-    layout::Render_GlyphSlot* value1 = p->pPrevActive;
-    layout::Render_GlyphSlot* value2 = p->pNextActive;
-    value1->pNextActive = value2;
-    layout::Render_GlyphSlot* value4 = p->pNextActive;
-    layout::Render_GlyphSlot* value5 = p->pPrevActive;
-    value4->pPrevActive = value5;
+    p->pPrevActive->pNextActive = p->pNextActive;
+    p->pNextActive->pPrevActive = p->pPrevActive;
 }
 
 // @f4 0x142474960  Scaleform/kernel/sf_list.h:419
@@ -2734,11 +2734,8 @@ void Scaleform_List2_Remove_GlyphSlot_Band(GlyphSlot* p)
 void Scaleform_List_Remove(uint64_t p)
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(p);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(p + 0x8);
-    *reinterpret_cast<uint64_t*>(value1 + 0x8) = value2;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(p + 0x8);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(p);
-    *reinterpret_cast<uint64_t*>(value4) = value5;
+    *reinterpret_cast<uint64_t*>(value1 + 0x8) = *reinterpret_cast<const uint64_t*>(p + 0x8);
+    *reinterpret_cast<uint64_t*>(*reinterpret_cast<const uint64_t*>(p + 0x8)) = *reinterpret_cast<const uint64_t*>(p);
 }
 
 // @f4 0x1424749a0  Scaleform/kernel/sf_list.h:49
@@ -3079,9 +3076,8 @@ void* Scaleform_ListAllocBase_allocate_GlyphSlot(Scaleform_ListAllocBase* apArg1
         ++apArg1->NumElementsInPage;
         return value2;
     }
-    void* value4 = apArg1->pHeapOrPtr;
     int tmp = 0x4b;
-    Object4* result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(value4, 0x33a0, &tmp);
+    Object4* result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(apArg1->pHeapOrPtr, 0x33a0, &tmp);
     result->m3398 = 0;
     if (apArg1->LastPage != 0)
     {
@@ -3236,10 +3232,7 @@ namespace Scaleform
     {
     public:
         struct PageType;
-        struct NodeType
-        {
-            NodeType* pNext;
-        };
+        struct NodeType;
 
         void Free(Item* element)
         {
@@ -3617,12 +3610,7 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -3698,12 +3686,8 @@ namespace Scaleform {
 template<class T, int PageSize, class Allocator> class ListAllocBase
 {
 private:
-    struct PageType
-    {
-    };
-    struct NodeType
-    {
-    };
+    struct PageType;
+    struct NodeType;
 private:
     PageType*   FirstPage;
     PageType*   LastPage;
@@ -4860,12 +4844,7 @@ private:
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -4931,12 +4910,8 @@ namespace Scaleform {
 template<class T, int PageSize, class Allocator> class ListAllocBase
 {
 private:
-    struct PageType
-    {
-    };
-    struct NodeType
-    {
-    };
+    struct PageType;
+    struct NodeType;
 public:
     T* Alloc(const T& v);
 private:
@@ -4986,9 +4961,6 @@ enum FenceType
 {
     FenceType_Vertex,
     FenceType_Fragment
-};
-class FenceImpl
-{
 };
 class Fence
 {

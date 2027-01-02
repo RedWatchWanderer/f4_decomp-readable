@@ -92,13 +92,7 @@ public:
 		CONVEX_RADIUS_DISPLAY_ROUNDED = 2,
 	};
 
-	struct BuildSurfaceGeometryConfig
-	{
-		ConvexRadiusDisplayMode m_radiusMode;
-		hkBool m_storeShapeKeyInTriangleMaterial;
-		hknpShapeKeyMask* m_shapeKeyMask;
-		int m_levelOfDetail;
-	};
+	struct BuildSurfaceGeometryConfig;
 
 	enum FlagsEnum
 	{

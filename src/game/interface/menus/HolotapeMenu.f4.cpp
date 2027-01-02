@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 #include <new>
 #include <memory>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSHandleRefObject.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
@@ -229,18 +229,6 @@ void HolotapeDataManager::LoadGame(BGSLoadGameBuffer* apLoadGameBuffer)
 namespace ns_HolotapeMenu_Call {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140b828a0 (function name, parameter and the locals)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
@@ -471,10 +459,7 @@ public:
     uint8_t unknown020[0x48];
 };
 
-// src: PDB 1.10.155 (base)
-class BGSNote : public TESBoundObject
-{
-};
+class BGSNote;
 
 // src: PDB 1.10.155 (members, the copy constructor)
 template <int IndexBits, int AgeBits>
@@ -1109,14 +1094,6 @@ namespace Scaleform {
 namespace GFx {
 class Movie;
 
-// The base of the Flash callback handlers.  src: PC_PDB_2019 Scaleform::GFx::FunctionHandler
-class FunctionHandler {
-public:
-    virtual ~FunctionHandler();
-
-    void* pRefCountImpl;
-};
-
 // A user-interface value.  src: PC_PDB_2019 Scaleform::GFx::Value; f4decomp_symbols.json (ObjectInterface members)
 class Value {
 public:
@@ -1598,8 +1575,7 @@ Object2* TMenuFactory_CreateMenu_TerminalHolotapeMenu(void* apArg1)
         result->m0 = TerminalHolotapeMenu_vftable_SWFToCodeFunctionHandler;
         result->m10 = TerminalHolotapeMenu_vftable_BSInputEventUser;
         result->me0 = TerminalHolotapeMenu_vftable;
-        void* result3 = InterfaceStrings_QTerminalMenu();
-        BSFixedString_operator_assign(&result->m48, result3);
+        BSFixedString_operator_assign(&result->m48, InterfaceStrings_QTerminalMenu());
         TESAudio_ActivateCategoryDucking(TESAudio::HOLOTAPE_PROGRAM);
         TerminalMenuUtils_PlayHolotapeMovie(result->pUIMovie);
     }

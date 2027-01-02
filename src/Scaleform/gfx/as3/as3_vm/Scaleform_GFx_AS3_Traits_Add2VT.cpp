@@ -83,7 +83,7 @@ class Memory { public:
 	static MemoryHeap *Scaleform_Memory_pGlobalHeap;
 	static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase { public:
@@ -179,10 +179,6 @@ inline UPInt __cdecl SFstrlen(const char* str) { return strlen(str); }
 namespace Scaleform { namespace Alg {
 }}
 namespace Scaleform {
-class String { public:
-	String(const char* data);
-	operator const char*() const        ;
-};
 }
 namespace Scaleform {
 template<class C, class HashF>
@@ -416,8 +412,6 @@ class RefCountNTSImplCore {
 };
 class RefCountImpl : public RefCountImplCore { public:
 	 void    Release();
-};
-class RefCountVImpl : public RefCountImplCore {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore { public:
 	 void    Release() const;
@@ -1121,15 +1115,36 @@ class Multiname { public:
 	Multiname(Instances::fl::Namespace& ns, const Value& name = Value::GetUndefined());
 };
 enum BuiltinTraitsType {
-	Traits_Unknown, Traits_Boolean, Traits_SInt, Traits_UInt,
-	Traits_Number, Traits_String, Traits_Namespace, Traits_Array,
-	Traits_ByteArray, Traits_Date, Traits_Function, Traits_Dictionary,
-	Traits_Vector_int, Traits_Vector_uint, Traits_Vector_double, Traits_Vector_String,
-	Traits_Vector_object, Traits_QName, Traits_XML, Traits_XMLList,
-	Traits_Activation, Traits_Catch, Traits_DisplayObject_Begin, Traits_DisplayObject = Traits_DisplayObject_Begin,
-	Traits_InteractiveObject, Traits_Shape, Traits_MorphShape, Traits_AVM1Movie,
-	Traits_Bitmap, Traits_SimpleButton, Traits_DisplayObjectContainer, Traits_Sprite,
-	Traits_MovieClip, Traits_Stage, Traits_Loader,
+	Traits_Unknown,
+	Traits_Boolean,
+	Traits_SInt,
+	Traits_UInt,
+	Traits_Number,
+	Traits_String,
+	Traits_Namespace,
+	Traits_Array,
+	Traits_Date,
+	Traits_Function,
+	Traits_Dictionary,
+	Traits_Vector_object,
+	Traits_QName,
+	Traits_XML,
+	Traits_XMLList,
+	Traits_Activation,
+	Traits_Catch,
+	Traits_DisplayObject_Begin,
+	Traits_DisplayObject = Traits_DisplayObject_Begin,
+	Traits_InteractiveObject,
+	Traits_Shape,
+	Traits_MorphShape,
+	Traits_AVM1Movie,
+	Traits_Bitmap,
+	Traits_SimpleButton,
+	Traits_DisplayObjectContainer,
+	Traits_Sprite,
+	Traits_MovieClip,
+	Traits_Stage,
+	Traits_Loader,
 	Traits_DisplayObject_End
 };
 class Object : public GASRefCountBase { public:

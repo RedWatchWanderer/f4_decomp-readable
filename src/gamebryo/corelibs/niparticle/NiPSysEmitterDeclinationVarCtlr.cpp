@@ -5,6 +5,7 @@
 #include "NiObject.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiRTTI.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c70640  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr.cpp:61
 namespace ns_NiPSysEmitterDeclinationVarCtlr_CreateClone {
@@ -13,13 +14,9 @@ namespace ns_NiPSysEmitterDeclinationVarCtlr_CreateClone {
 
 extern __declspec(thread) uint32_t etMemContextS;
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 void NiPSysModifierFloatCtlr_ctor(void* self);
 void NiPSysModifierFloatCtlr_CopyMembers(void* self, void* clone, void* cloning);
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern void* NiPSysEmitterDeclinationVarCtlr_vftable;  // NiPSysEmitterDeclinationVarCtlr vtable
 
 
@@ -39,9 +36,7 @@ struct NiPSysEmitterDeclinationVarCtlr
 NiObject* NiPSysEmitterDeclinationVarCtlr_CreateClone(NiPSysEmitterDeclinationVarCtlr* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysEmitterDeclinationVarCtlr_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysEmitterDeclinationVarCtlr), 0, false);
+	void* memory = operator new(sizeof(NiPSysEmitterDeclinationVarCtlr));
 	NiPSysEmitterDeclinationVarCtlr* clone;
 	if (memory) {
 		NiPSysModifierFloatCtlr_ctor(memory);
@@ -88,11 +83,11 @@ void NiPSysEmitterDeclinationVarCtlr_SaveBinary(void)
 }
 
 // @f4 0x141c70760  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr.cpp:96
-void NiPSysModifierFloatCtlr_IsEqual();
+bool NiPSysModifierFloatCtlr_IsEqual();
 
-void NiPSysEmitterDeclinationVarCtlr_IsEqual(void)
+bool NiPSysEmitterDeclinationVarCtlr_IsEqual(void)
 {
-    NiPSysModifierFloatCtlr_IsEqual();
+    return NiPSysModifierFloatCtlr_IsEqual();
 }
 
 // @f4 0x141c70820  gamebryo/corelibs/niparticle/NiPSysEmitterDeclinationVarCtlr.cpp:25
@@ -250,10 +245,6 @@ void NiPSysEmitterDeclinationVarCtlr_dtor(void)
 }
 
 // @f4 0x141c70960
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifierCtlr_dtor(void*, int);
 
 void* NiPSysEmitterDeclinationVarCtlr_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -261,11 +252,7 @@ void* NiPSysEmitterDeclinationVarCtlr_scalar_deleting_dtor(void* apArg1, int apA
     NiPSysModifierCtlr_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

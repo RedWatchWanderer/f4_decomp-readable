@@ -6,30 +6,11 @@
 #include <intrin.h>
 #include "BSExtraData.h"
 #include "types/BGSScene.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14008ba70  shared/extradata/ExtraDataList.cpp:8375
 namespace ns_ExtraDataList_RemoveRunOnceDayPackage {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
@@ -49,8 +30,6 @@ class TESPackage;
 
 // src: PC_PDB_2019 (struct name).  Reasoned field.
 struct RunOncePackage {
-    static void operator delete(void* pvMem) { MemoryManager::GetSingleton().Deallocate(pvMem, false); }
-
     TESPackage* pPackage;  // 00
 };
 
@@ -61,7 +40,7 @@ void BSSimpleList_RunOncePackage_dtor(BSSimpleList<RunOncePackage*>* apNode);
 static __forceinline void DeleteNode(BSSimpleList<RunOncePackage*>* apNode)
 {
     BSSimpleList_RunOncePackage_dtor(apNode);
-    MemoryManager::GetSingleton().Deallocate(apNode, false);
+    operator delete(apNode);
 }
 
 // BSSimpleList<T>::Remove, inlined.
@@ -129,27 +108,6 @@ void ExtraDataList::RemoveRunOnceDayPackage(TESPackage* apPackage)
 
 // @f4 0x14008bf90  shared/extradata/ExtraDataList.cpp:8487
 namespace ns_ExtraDataList_SetEnableStateParent {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
@@ -165,33 +123,6 @@ enum EXTRA_DATA_TYPE {
     kExtraData_EnableStateParent = 0x36
 };
 
-
-// src: PC_PDB_2019 (class name).  The reference count's low 10 bits count references.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
-
-// src: PC_PDB_2019 (class name).  Reasoned layout.
-class TESObjectREFR {
-public:
-    virtual ~TESObjectREFR();
-
-    uint8_t unk08[0x20 - 0x08];
-    BSHandleRefObject kHandleRef;
-
-    void DecRefCount() { kHandleRef.DecRefCount(); }
-};
 
 // A handle to a reference (BSPointerHandle<TESObjectREFR>).  src: PC_PDB_2019 (class name)
 class BSPointerHandle_TESObjectREFR {
@@ -213,7 +144,6 @@ public:
     explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;
@@ -264,27 +194,6 @@ void ExtraDataList::SetEnableStateParent(BSPointerHandle_TESObjectREFR ahParent)
 
 // @f4 0x14008f260  shared/extradata/ExtraDataList.cpp:9845
 namespace ns_ExtraDataList_RemoveActivateRefChild {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
@@ -345,7 +254,7 @@ public:
     explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
+    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;
@@ -413,23 +322,23 @@ void ExtraDataList::RemoveActivateRefChild(TESObjectREFR* apRef)
         return;
     }
     BSSimpleList<REF_ACTIVATE_DATA*>* pList = &pExtra->kChildren;
-    BSSimpleList<REF_ACTIVATE_DATA*>* pNode = pList;
+    BSSimpleList<REF_ACTIVATE_DATA*>* plist = pList;
     const ObjectRefHandle hRef = apRef->GetHandle();
-    for (; pNode; pNode = pNode->m_pkNext) {
-        if (!pNode->m_pkNext && !pNode->m_item) {
+    for (; plist; plist = plist->m_pkNext) {
+        if (!plist->m_pkNext && !plist->m_item) {
             break;
         }
-        REF_ACTIVATE_DATA* pdata = pNode->m_item;
+        REF_ACTIVATE_DATA* pdata = plist->m_item;
         if (pdata->hActivateRef == hRef) {
-            BSSimpleList<REF_ACTIVATE_DATA*>* pNext = pNode->m_pkNext;
+            BSSimpleList<REF_ACTIVATE_DATA*>* pNext = plist->m_pkNext;
             if (pNext) {
-                pNode->m_pkNext = pNext->m_pkNext;
-                pNode->m_item = pNext->m_item;
+                plist->m_pkNext = pNext->m_pkNext;
+                plist->m_item = pNext->m_item;
                 pNext->m_pkNext = nullptr;
                 BSSimpleList_REF_ACTIVATE_DATA_dtor(pNext);
-                MemoryManager::GetSingleton().Deallocate(pNext, false);
+                operator delete(pNext);
             } else {
-                pNode->m_item = nullptr;
+                plist->m_item = nullptr;
             }
             FreeDefaultAlignedAllocation(pdata);
             break;
@@ -447,27 +356,6 @@ void ExtraDataList::RemoveActivateRefChild(TESObjectREFR* apRef)
 
 // @f4 0x14008faa0  shared/extradata/ExtraDataList.cpp:10745
 namespace ns_ExtraDataList_SetSceneExtra {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
@@ -483,33 +371,6 @@ enum EXTRA_DATA_TYPE {
     kExtraData_SceneData = 0x92
 };
 
-
-// src: PC_PDB_2019 (class name).  The reference count's low 10 bits count references.
-class BSHandleRefObject {
-public:
-    virtual ~BSHandleRefObject();
-    virtual void DeleteThis();
-
-    void DecRefCount()
-    {
-        if ((_InterlockedDecrement(&m_uiRefCount) & 0x3ff) == 0) {
-            DeleteThis();
-        }
-    }
-
-    volatile long m_uiRefCount;
-};
-
-// src: PC_PDB_2019 (class name).  Reasoned layout.
-class TESObjectREFR {
-public:
-    virtual ~TESObjectREFR();
-
-    uint8_t unk08[0x20 - 0x08];
-    BSHandleRefObject kHandleRef;
-
-    void DecRefCount() { kHandleRef.DecRefCount(); }
-};
 
 // A handle to a reference (BSPointerHandle<TESObjectREFR>).  src: PC_PDB_2019 (class name)
 class ObjectRefHandle {
@@ -531,7 +392,6 @@ public:
     explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;
@@ -579,27 +439,6 @@ void ExtraDataList::SetSceneExtra(BGSScene* apScene)
 
 // @f4 0x14008fce0  shared/extradata/ExtraDataList.cpp:6865
 namespace ns_ExtraDataList_SetPoison {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-    void Deallocate(void* pBlock, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // Files this thread's allocations under a memory context until the end of the scope.
 class ScopedMemoryContext {
 public:
@@ -619,7 +458,6 @@ public:
     explicit BSExtraData(uint8_t aeType) : pNext(nullptr), usFlags(0), cEtype(aeType) {}
     virtual ~BSExtraData();
 
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     BSExtraData* pNext;

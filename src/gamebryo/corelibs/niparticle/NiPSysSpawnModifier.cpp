@@ -5,6 +5,7 @@
 #include <float.h>
 #include "types/NiStream.h"
 #include "shared/NiBinaryStream.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c78df0  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:253
 struct Object;
@@ -13,15 +14,15 @@ struct NiPSysSpawnModifier;
 struct Object
 {
 	char pad00[0x30];
-	unsigned short u30;
+	unsigned short m_usNumSpawnGenerations;
 	char pad32[0x2];
 	unsigned int m_fPercentageSpawned;
-	unsigned short u38;
-	unsigned short u3a;
+	unsigned short m_usMinNumToSpawn;
+	unsigned short m_usMaxNumToSpawn;
 	unsigned int m_fSpawnSpeedChaos;
 	unsigned int m_fSpawnDirChaos;
 	unsigned int m_fLifeSpan;
-	unsigned int u48;
+	unsigned int m_fLifeSpanVar;
 };
 
 struct NiPSysSpawnModifier
@@ -43,14 +44,14 @@ void NiPSysModifier_CopyMembers();
 void NiPSysSpawnModifier_CopyMembers(Object* apThis, NiPSysSpawnModifier* pkDest)
 {
 	NiPSysModifier_CopyMembers();
-	pkDest->m_usNumSpawnGenerations = apThis->u30;
+	pkDest->m_usNumSpawnGenerations = apThis->m_usNumSpawnGenerations;
 	pkDest->m_fPercentageSpawned = apThis->m_fPercentageSpawned;
-	pkDest->m_usMinNumToSpawn = apThis->u38;
-	pkDest->m_usMaxNumToSpawn = apThis->u3a;
+	pkDest->m_usMinNumToSpawn = apThis->m_usMinNumToSpawn;
+	pkDest->m_usMaxNumToSpawn = apThis->m_usMaxNumToSpawn;
 	pkDest->m_fSpawnSpeedChaos = apThis->m_fSpawnSpeedChaos;
 	pkDest->m_fSpawnDirChaos = apThis->m_fSpawnDirChaos;
 	pkDest->m_fLifeSpan = apThis->m_fLifeSpan;
-	unsigned int u482 = apThis->u48;
+	unsigned int u482 = apThis->m_fLifeSpanVar;
 	pkDest->m_fLifeSpanVar = u482;
 }
 
@@ -139,9 +140,6 @@ void NiPSysSpawnModifier_SaveBinary(uint64_t self, NiStream* kStream)
 
 // @f4 0x141c79140  gamebryo/corelibs/niparticle/NiPSysSpawnModifier.cpp:270
 namespace ns_NiPSysSpawnModifier_CreateObject {
-// The shared scrap heap and its one-time setup state.
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 // Vtable stamped on a freshly created object.  src: RTTI (??_7NiPSysSpawnModifier@@6B@)
 extern "C" char NiPSysSpawnModifier_vftable;
 // Thread-local allocation-context marker at offset 0x9c0.  src: engine TLS slot
@@ -159,8 +157,6 @@ struct AllocationContext {
     void Leave() { etMemContextS = previous; }
 };
 
-extern "C" void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern "C" void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
 extern "C" void NiPSysModifier_ctor(void* object);
 
 // NiPSysSpawnModifier stand-in: named fields at their offsets.
@@ -183,9 +179,7 @@ void* NiPSysSpawnModifier_CreateObject()
 {
     AllocationContext context;
     context.Enter(0x3e);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, false);
+    void* memory = operator new(0x50);
     if (memory) {
         NiPSysModifier_ctor(memory);
         NiPSysSpawnModifier* object = (NiPSysSpawnModifier*)memory;
@@ -302,10 +296,6 @@ void CreateNS_NiPSysSpawnModifier_Create(void)
 }
 
 // @f4 0x141c793a0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifier_dtor(void*, int);
 
 void* NiPSysSpawnModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -313,11 +303,7 @@ void* NiPSysSpawnModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

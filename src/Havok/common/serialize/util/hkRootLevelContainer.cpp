@@ -189,7 +189,7 @@ struct NamedVariant;
 struct NamedVariant
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char m_className; // +0x8
     uint8_t pad9[0x7];
     void* m_variant; // +0x10
 };
@@ -222,7 +222,7 @@ void hkRootLevelContainer_NamedVariant_dtor(NamedVariant* apArg1)
         HkRemoveReference(apArg1->m_variant);
     }
     apArg1->m_variant = 0;
-    hkStringPtr_dtor(&apArg1->m8);
+    hkStringPtr_dtor(&apArg1->m_className);
     hkStringPtr_dtor(apArg1);
 }
 }   // namespace ns_hkRootLevelContainer_NamedVariant_dtor
@@ -327,7 +327,7 @@ struct hkMemoryAllocator;
 struct NamedVariant
 {
     uint8_t pad0[0x8];
-    unsigned char m8; // +0x8
+    unsigned char m_className; // +0x8
     uint8_t pad9[0x7];
     void* m_variant; // +0x10
 };
@@ -375,12 +375,12 @@ NamedVariant* hkRootLevelContainer_NamedVariant_scalar_deleting_dtor(NamedVarian
         HkRemoveReference(apArg1->m_variant);
     }
     apArg1->m_variant = 0;
-    hkStringPtr_dtor(&apArg1->m8);
+    hkStringPtr_dtor(&apArg1->m_className);
     hkStringPtr_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        Object2* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result3->m58->blockFree(apArg1, 0x18);
+        Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, 0x18);
     }
     return apArg1;
 }

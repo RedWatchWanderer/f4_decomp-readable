@@ -8,7 +8,7 @@
 #include <stdint.h>
 #include <stddef.h>
 #include <windows.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSIMusicTrack.h"
 #include "enums/BSCRC32.h"
 #include "CHUNK_ID.h"
@@ -254,12 +254,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<BGSMusicSilenceTrack, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -267,10 +261,7 @@ IBSTCreator<BSIMusicTrack>* AutoRegisterCreator_BGSMusicSilenceTrack_ScalarDelet
 {
     creator->IBSTCreator<BSIMusicTrack>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -287,12 +278,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterFactory<BSTDerivedCreator<BGSMusicSilenceTrack, BSIMusicTrack>, BSTCreateFactoryManager<unsigned int, BSIMusicTrack, 8>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -300,10 +285,7 @@ IBSTCreator<BSIMusicTrack>* AutoRegisterFactory_BSTDerivedCreator_BGSMusicSilenc
 {
     object->IBSTCreator<BSIMusicTrack>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -344,13 +326,8 @@ IBSTCreator<BSIMusicTrack>* BSTDerivedCreator_scalar_deleting_dtor_BGSMusicSilen
 }   // namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSMusicSilenceTrack
 
 // @f4 0x1404b8cb0
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BGSMusicTrack_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSMusicSilenceTrack_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -358,9 +335,7 @@ void* BGSMusicSilenceTrack_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSMusicTrack_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }

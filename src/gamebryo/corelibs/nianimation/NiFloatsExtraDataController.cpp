@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nianimation/NiFloatsExtraDataController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <xmmintrin.h>
 #include <type_traits>
@@ -135,13 +135,9 @@ unsigned char ComparedRecord::NiFloatsExtraDataController_IsEqual(const Compared
 // @f4 0x141c3a4a0  gamebryo/corelibs/nianimation/NiFloatsExtraDataController.cpp:151
 namespace ns_NiFloatsExtraDataController_CreateObject {
 extern const unsigned char NiFloatsExtraDataController_vftable[];        // NiFloatsExtraDataController vtable
-extern unsigned char MemoryManager_Instance_cbuffer[];              // MemoryManager cbuffer
-extern unsigned MemoryManager_Instance_uiinitFence;                     // MemoryManager initFence
 extern "C" __declspec(thread) int etMemContextS;   // dynamic-initialization guard
 
 extern "C" {
-void MemoryManager_UpdateInitState(unsigned char* buffer, unsigned int* fence);              // MemoryManager::UpdateInitState
-void* MemoryManager_Allocate(unsigned char* buffer, unsigned int size, unsigned int alignment, bool flag);  // MemoryManager::Allocate
 void NiExtraDataController_ctor(void* self);                                             // NiExtraDataController::NiExtraDataController
 void BSFixedString_ctor_char(void* string, const char* value);                        // BSFixedString::BSFixedString
 }
@@ -169,11 +165,8 @@ NiFloatsExtraDataController* NiFloatsExtraDataController::CreateObject()
 {
     AllocationTagScope scope(0x74);
 
-    if (MemoryManager_Instance_uiinitFence != 2u)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     NiFloatsExtraDataController* pkObject =
-        (NiFloatsExtraDataController*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x70u, 0u, false);
+        (NiFloatsExtraDataController*)operator new(0x70u);
     if (pkObject != nullptr)
     {
         NiExtraDataController_ctor(pkObject);
@@ -230,16 +223,10 @@ void NiFloatsExtraDataController_dtor(void* param) {
 }
 
 // @f4 0x141c3a5e0  gamebryo/corelibs/nianimation/NiFloatsExtraDataController.cpp:97
-extern float NiInterpController_INVALID_TIME;extern float real_437f0000;struct Target{void* field0;void* field8;void* m_kName;void* m_spControllers;void* pExtra;unsigned short field28;unsigned char value;};struct Interpolator{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual bool Update(float,Target*,float&);virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual bool AlwaysUpdate();};struct Values{void NiFloatsExtraData_SetValue(unsigned,float);};struct Controller{void* vtable;void* field08;unsigned short m_uFlags;unsigned short field12;float m_fFrequency;void* field18;void* field20;void* field28;float m_fScaledTime;unsigned field34;Target* m_pkTarget;void* m_spNext;Interpolator* m_spInterpolator;void* m_kExtraDataName;Values* m_spExtraData;unsigned m_iFloatsExtraDataIndex;bool NiTimeController_DontDoUpdate(float);void NiFloatsExtraDataController_Update(float&);};void Controller::NiFloatsExtraDataController_Update(float& input){bool b=(m_uFlags&0x20)!=0;if((unsigned char)b&1)m_fScaledTime=NiInterpController_INVALID_TIME;else if(NiTimeController_DontDoUpdate(input)){if(!m_spInterpolator || !m_spInterpolator->AlwaysUpdate())return;}if(m_spInterpolator){float value;if(m_spInterpolator->Update(m_fScaledTime,m_pkTarget,value)){if(m_spExtraData)m_spExtraData->NiFloatsExtraData_SetValue(m_iFloatsExtraDataIndex,value);}}}
+extern float NiInterpController_INVALID_TIME;extern float real_437f0000;struct Target{void* field0;void* field8;void* m_kName;void* m_spControllers;void* pExtra;unsigned short field28;unsigned char value;};struct Interpolator{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual bool Update(float,Target*,float&);virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual bool AlwaysUpdate();};struct Values{void NiFloatsExtraData_SetValue(unsigned,float);};struct Controller{void* vtable;void* field08;unsigned short m_uFlags;unsigned short field12;float m_fFrequency;void* field18;void* field20;void* field28;float m_fScaledTime;unsigned field34;Target* m_pkTarget;void* m_spNext;Interpolator* m_spInterpolator;void* m_kExtraDataName;Values* m_spExtraData;unsigned m_iFloatsExtraDataIndex;bool NiTimeController_DontDoUpdate(float);void NiFloatsExtraDataController_Update(float&);};void Controller::NiFloatsExtraDataController_Update(float& input){bool b=(m_uFlags&0x20)!=0;if((unsigned char)b&1)m_fScaledTime=NiInterpController_INVALID_TIME;else if(NiTimeController_DontDoUpdate(input)){if(!m_spInterpolator || !m_spInterpolator->AlwaysUpdate())return;}if(m_spInterpolator){float fValue;if(m_spInterpolator->Update(m_fScaledTime,m_pkTarget,fValue)){if(m_spExtraData)m_spExtraData->NiFloatsExtraData_SetValue(m_iFloatsExtraDataIndex,fValue);}}}
 
 // @f4 0x141c3a670  gamebryo/corelibs/nianimation/NiFloatsExtraDataController.cpp:45
 namespace ns_NiFloatsExtraDataController_CreatePoseInterpolator {
-class MemoryManager;
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 float NiFloatsExtraData_GetValue(NiFloatsExtraData* data, uint32_t index);       // the float at that index
 NiFloatInterpolator* NiFloatInterpolator_ctor_float(void* memory, float value);       // NiFloatInterpolator's constructor; returns it
 
@@ -254,10 +241,7 @@ struct NiFloatsExtraDataController {
 // interpolator on the engine heap holding the controlled float's current value.
 NiFloatInterpolator* CreatePoseInterpolator(NiFloatsExtraDataController* controller)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x30, 0, false);
+    void* memory = operator new(0x30);
     if (memory) {
         return NiFloatInterpolator_ctor_float(memory, NiFloatsExtraData_GetValue(controller->m_spExtraData, controller->m_iFloatsExtraDataIndex));
     }
@@ -339,22 +323,14 @@ void NiFloatsExtraDataController_SynchronizePoseInterpolator(NiFloatsExtraDataCo
 
 // @f4 0x141c3a770  gamebryo/corelibs/nianimation/NiFloatsExtraDataController.cpp:69
 // Thread-safe singleton state for the floats extra-data controller.
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer;
 
 // src: modding community (engine runtime helpers)
-void MemoryManager_UpdateInitState(void* singleton, int* guard);
-void* MemoryManager_Allocate(void* singleton, unsigned int size, unsigned int flags, unsigned int extra);
 void* NiBlendFloatInterpolator_ctor_bool(void* object, bool enabled, float value, unsigned char index);
 
 // NiFloatsExtraDataController_CreateBlendInterpolator: 99 bytes, NiFloatsExtraDataController virtual slot 60.
 // Creates a controller-owned float record from the supplied value and index.
 void* NiFloatsExtraDataController_CreateBlendInterpolator(int slot, int flags, bool enabled, int reserved, float value, unsigned char index) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-
-    void* record = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);
+    void* record = operator new(0x50);
     if (record) {
         return NiBlendFloatInterpolator_ctor_bool(record, enabled, value, index);
     }
@@ -509,13 +485,6 @@ namespace ns_NiFloatsExtraDataController_scalar_deleting_dtor {
 // Releases the extra-data name, runs the NiExtraDataController teardown, then returns the object
 // to its pool when bit 0 of a_flags asks for it.
 
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
-
-
 void BSFixedString_dtor(NameString* a_name);
 
 class NiFloatsExtraDataController;
@@ -539,10 +508,7 @@ NiFloatsExtraDataController* NiFloatsExtraDataController::NiFloatsExtraDataContr
     BSFixedString_dtor(&m_kCtlrID);
     NiExtraDataController_dtor(this);
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
     return this;
 }

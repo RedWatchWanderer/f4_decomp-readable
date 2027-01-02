@@ -1,6 +1,6 @@
 // Functions of game/ai/movement/MovementParametersFixed in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -228,9 +228,10 @@ float MovementParametersFixed_GetDeceleration()
 // @f4 0x1409c3dd0  game/ai/movement/MovementParametersFixed.cpp:85
 // src: PDB 1.10.155 name MovementParametersFixed::GetRotationSpeedMult; description (ours): copies the observed fields in order.
 void MovementParametersFixed_GetRotationSpeedMult(const uint32_t* src, uint32_t* arOutMaxRotationSpeed) {
-    arOutMaxRotationSpeed[0] = src[4];
-    arOutMaxRotationSpeed[1] = src[5];
-    arOutMaxRotationSpeed[2] = src[6];
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arOutMaxRotationSpeed);
+    reinterpret_cast<uint32_t&>(pNiPoint3->x) = src[4];
+    reinterpret_cast<uint32_t&>(pNiPoint3->y) = src[5];
+    reinterpret_cast<uint32_t&>(pNiPoint3->z) = src[6];
 }
 
 // @f4 0x1409c3df0  game/ai/movement/MovementParametersFixed.cpp:90
@@ -421,20 +422,11 @@ public:
     IMovementParameters* MovementParametersFixed_scalar_deleting_dtor(uint32_t deleteFlags);
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 IMovementParameters* IMovementParameters::MovementParametersFixed_scalar_deleting_dtor(uint32_t deleteFlags)
 {
     IMovementParameters::~IMovementParameters();
     if (deleteFlags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }

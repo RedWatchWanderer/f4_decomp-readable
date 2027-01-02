@@ -6,6 +6,7 @@
 #include "BSFixedString.h"
 #include <float.h>
 #include "types/VATS.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141244140  game/ai/camera/FirstPersonState.cpp:558
 extern float NI_HALF_PI_FirstPersonState;
@@ -50,21 +51,6 @@ extern SettingT<INISettingCollection> fPlayerMaxLookUp;
 
 extern const float DEG_TO_RAD_FirstPersonState;   // degrees to radians
 extern float appTimer_fDelta;         // frame time
-
-// The part of the player at +0x128 with the sit/sleep state query (virtual slot 36).
-class ActorState
-{
-public:
-    virtual void Unk00(); virtual void DoGetNumericID(); virtual void DoGetPathingLocation(); virtual void DoGetLocation(); virtual void DoGetEulerAngles();
-    virtual void DoGetMovementSpeed(); virtual void DoGetAnimationSpeed(); virtual void DoGetCurrentSpeed(); virtual void DoGetRotationSpeed(); virtual void DoGetMovementRotation();
-    virtual void DoGetCurrentMaxSpeeds(); virtual void DoGetMovementRadius(); virtual void DoGetMovementWidth(); virtual void DoGetMovementLength(); virtual void DoGetMovementHeight();
-    virtual void DoGetMovementPitch(); virtual void DoGetLookingHeight(); virtual void DoGetPathingRadius(); virtual void DoMakeDefaultMovementParameters(); virtual void DoGetDefaultMovementParameters();
-    virtual void DoGetFlightAngleGain(); virtual void DoGetCharacterState(); virtual void DoGetUseVelocityObstacles(); virtual void DoGetCollisionFilter(); virtual void DoCanRotate();
-    virtual void DoUpdatePathingRequest(); virtual void DoGetFaceTargetSource(); virtual void DoGetFaceTargetAllowRoll(); virtual void DoShouldDecelerateToStop(); virtual void DoGetMaxAngles();
-    virtual void DoGetLookingLocation(); virtual void DoGetSprinting(); virtual void DoIsHovering(); virtual void SetWeaponMagicDrawn(); virtual void SetWeaponState();
-    virtual void DoSetSitSleepState();
-    virtual int DoGetSitSleepState();
-};
 
 struct PlayerCharacter
 {
@@ -145,16 +131,10 @@ void FirstPersonState::FirstPersonState_UpdateSittingRotation()
         if (pdoLimit && pdoLimit->maxYaw > 0.0f)
             flimit = pdoLimit->maxYaw;
         float minYaw = -flimit;
-        if (fSittingRotation > flimit)
-            fSittingRotation = flimit;
-        else if (fSittingRotation < minYaw)
-            fSittingRotation = minYaw;
+        BSClamp(fSittingRotation, minYaw, flimit);
         float maxDown = fSittingMaxLookingDown.uValue.f * DEG_TO_RAD_FirstPersonState;
         float maxUp = -(fPlayerMaxLookUp.uValue.f * DEG_TO_RAD_FirstPersonState);
-        if (fSittingPitch > maxDown)
-            fSittingPitch = maxDown;
-        else if (fSittingPitch < maxUp)
-            fSittingPitch = maxUp;
+        BSClamp(fSittingPitch, maxUp, maxDown);
     }
     else
     {
@@ -171,30 +151,6 @@ class NiAVObject {
 public:
     uint8_t pad00[0x70];
     NiMatrix3 m_kWorld_m_Rotate;
-};
-
-class IAnimationGraphManagerHolder {
-public:
-    virtual void vfunc00();
-    virtual void NotifyAnimationGraphImpl();
-    virtual void EventSuccessfullyProcessed();
-    virtual void ModifyInitialAnimationStateImpl();
-    virtual void GetAnimationGraphManagerImpl();
-    virtual void SetAnimationGraphManagerImpl();
-    virtual void PopulateGraphNodesToTarget();
-    virtual void ConstructAnimationGraph();
-    virtual void InitializeAnimationGraphVariables();
-    virtual void SetupAnimEventSinks();
-    virtual void DoFailedToLoadGraph();
-    virtual void CreateAnimationChannels();
-    virtual void PostCreateAnimationGraphManager();
-    virtual void PostChangeAnimationManager();
-    virtual void ShouldUpdateAnimation();
-    virtual void GetGraphVariableCacheSize();
-    virtual void vfunc16();
-    virtual void vfunc17();
-    virtual void vfunc18();
-    virtual bool GetGraphVariableImpl(const BSFixedString& name, float& out) const;
 };
 
 class Actor {
@@ -294,10 +250,7 @@ void FirstPersonState::CalculatePitchOffsetMult(float afTarget) {
     fCurrPitchOffsetMult = MovementUtils::QuadraticSmoothing(current, velocity, afTarget, 0.0f, fframeDelta, faccel,
                                                         fmaxSpeed, afTarget * 0.01f, fmaxSpeed * 0.01f);
     const float minimum = f1stPitchOffsetTarget_G.uValue.f * 0.99f;
-    if (fCurrPitchOffsetMult > 1.01f)
-        fCurrPitchOffsetMult = 1.01f;
-    else if (!(fCurrPitchOffsetMult >= minimum))
-        fCurrPitchOffsetMult = minimum;
+    BSClamp(fCurrPitchOffsetMult, minimum, 1.01f);
 }
 }   // namespace ns_FirstPersonState_CalculatePitchOffsetMult
 

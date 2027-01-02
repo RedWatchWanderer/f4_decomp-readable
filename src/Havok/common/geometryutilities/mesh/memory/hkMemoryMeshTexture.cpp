@@ -233,12 +233,12 @@ namespace ns_hkMemoryMeshTexture_setHasMipMaps {
 struct hkMemoryMeshTexture
 {
     char pad[41];
-    char m_filterMode;
+    char m_hasMipMaps;
 };
 
 void hkMemoryMeshTexture_setHasMipMaps(hkMemoryMeshTexture* p, bool hasMipMaps)
 {
-    p->m_filterMode = hasMipMaps;
+    p->m_hasMipMaps = hasMipMaps;
 }
 }   // namespace ns_hkMemoryMeshTexture_setHasMipMaps
 
@@ -253,12 +253,12 @@ namespace ns_hkMemoryMeshTexture_setFilterMode {
 struct hkMemoryMeshTexture
 {
     char pad[42];
-    char m_usageHint;
+    char m_filterMode;
 };
 
 void hkMemoryMeshTexture_setFilterMode(hkMemoryMeshTexture* p, char filterMode)
 {
-    p->m_usageHint = filterMode;
+    p->m_filterMode = filterMode;
 }
 }   // namespace ns_hkMemoryMeshTexture_setFilterMode
 
@@ -321,6 +321,12 @@ void hkMemoryMeshTexture::setTextureCoordChannel(int channelIndex)
 
 // @f4 0x141f5d620  Havok/common/geometryutilities/mesh/memory/hkMemoryMeshTexture.cpp:132
 namespace ns_hkMemoryMeshTexture_createSampler {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkMemoryMeshTexture_Sampler_ctor(uint64_t, uint64_t);
@@ -328,7 +334,7 @@ extern void hkMemoryMeshTexture_Sampler_ctor(uint64_t, uint64_t);
 void hkMemoryMeshTexture_createSampler(int64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x18);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0x18);
   if (value1 == 0) {
     return;
   }
@@ -513,13 +519,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

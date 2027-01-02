@@ -6,15 +6,10 @@
 #include <stdint.h>
 #include "types/TESRegionGrassObjectList.h"
 #include "enums/REGION_DATA_ID.h"
+#include "NewOverloads.h"
 
 // @f4 0x14028c5a0  shared/regions/TESRegionDataGrass.cpp:31
 namespace ns_TESRegionDataGrass_ctor {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 // Stand-in for TESRegionData (src: RTTI); its default constructor is TESRegionData_ctor.
 class TESRegionData_ctor_
 {
@@ -40,9 +35,7 @@ public:
 
 TESRegionDataGrass::TESRegionDataGrass() throw()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    void* memory = operator new(0x20);
     pObjects = memory ? TESRegionGrassObjectList_ctor(memory, true) : 0;
 }
 }   // namespace ns_TESRegionDataGrass_ctor
@@ -77,12 +70,8 @@ TESRegionDataGrass* TESRegionDataGrass_ctor_2(TESRegionDataGrass* apThis, TESReg
 namespace ns_TESRegionDataGrass_ctor_TESRegionData {
 extern "C" void TESRegionData_ctor_2(void* self);
 extern "C" void* TESRegionGrassObjectList_Copy(void* self, uint32_t flags);
-extern "C" void MemoryManager_UpdateInitState(void* self, void* a);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t a, bool b);
 extern "C" void* TESRegionGrassObjectList_ctor(void* self, bool flag);
 extern "C" uint8_t TESRegionDataGrass_vftable;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 class TESRegionGrassObjectList;
 struct TESRegionDataGrass {
@@ -107,10 +96,7 @@ extern "C" void* TESRegionDataGrass_ctor_TESRegionData(TESRegionDataGrass* self,
         self->pObjects = TESRegionGrassObjectList_Copy(*reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(aData) + 0x10), 0);
         return self;
     }
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+    void* mem = operator new(0x20);
     void* result;
     if (mem != nullptr) {
         result = TESRegionGrassObjectList_ctor(mem, true);
@@ -146,7 +132,6 @@ extern "C" void TESRegionDataGrass_dtor(TESRegionDataGrass* self)
 
 // @f4 0x14028c8f0  shared/regions/TESRegionDataGrass.cpp:242
 namespace ns_TESRegionDataGrass_Copy {
-struct MemoryManager;
 class TESRegionGrassObjectList;
 
 struct TESRegionDataGrass
@@ -158,12 +143,8 @@ struct TESRegionDataGrass
     TESRegionGrassObjectList* grassObjects;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* const TESRegionDataGrass_vftable[];
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 TESRegionDataGrass* TESRegionData_ctor_2(TESRegionDataGrass* data, const TESRegionDataGrass& source);
 TESRegionGrassObjectList* TESRegionGrassObjectList_Copy(const TESRegionGrassObjectList* source, TESRegionGrassObjectList* destination);
 
@@ -177,11 +158,7 @@ inline TESRegionDataGrass* CopyGrassData(TESRegionDataGrass* data, const TESRegi
 
 TESRegionDataGrass* TESRegionDataGrass_Copy(const TESRegionDataGrass& source)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    TESRegionDataGrass* pdata = static_cast<TESRegionDataGrass*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(TESRegionDataGrass), 0, false));
+    TESRegionDataGrass* pdata = static_cast<TESRegionDataGrass*>(operator new(sizeof(TESRegionDataGrass)));
     return pdata ? CopyGrassData(pdata, source) : 0;
 }
 }   // namespace ns_TESRegionDataGrass_Copy
@@ -220,10 +197,6 @@ bool TESRegionDataGrass_Validate(const TESRegionDataGrass*)
 namespace ns_TESRegionDataGrass_scalar_deleting_dtor {
 extern "C" void* TESRegionDataGrass_vftable;
 extern "C" void TESRegionData_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct TESRegionDataGrass {
     void* vtable;
@@ -241,10 +214,7 @@ extern "C" void* TESRegionDataGrass_scalar_deleting_dtor(TESRegionDataGrass* sel
     }
     TESRegionData_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }

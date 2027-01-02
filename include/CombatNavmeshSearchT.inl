@@ -236,7 +236,7 @@ bool CombatNavmeshSearchT<GoalType, SearchType>::GetNodeConnections(const NodeT*
 
             // the place on the edge that is nearest to the node, moved towards the middle of the next triangle
             NiPoint3 edgeVertexArray[2];
-            static_cast<BSNavmesh*>(hmatchingEdge.pNavmesh)->GetEdgeVertices(hmatchingEdge.usTriangle, hmatchingEdge.iEdgeIndex, &edgeVertexArray[0], &edgeVertexArray[1]);
+            static_cast<BSNavmesh*>(hmatchingEdge.pNavMesh)->GetEdgeVertices(hmatchingEdge.usTriangle, hmatchingEdge.iEdgeIndex, &edgeVertexArray[0], &edgeVertexArray[1]);
             NiPoint3 vec = edgeVertexArray[1] - edgeVertexArray[0];
             float fvecSquaredLength = BSMAX(vec.SqrLength(), FPERROR);
             float fdot = BSLimit((apNode->QNodeData().Location - edgeVertexArray[0]).Dot(vec) / fvecSquaredLength, 0.0f, 1.0f);

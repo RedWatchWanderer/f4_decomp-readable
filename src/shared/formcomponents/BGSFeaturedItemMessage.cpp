@@ -6,6 +6,7 @@
 #include <typeinfo>
 #include "types/BGSMessage.h"
 #include "types/BGSFeaturedItemMessage.h"
+#include "NewOverloads.h"
 
 // @f4 0x140049b10  shared/formcomponents/BGSFeaturedItemMessage.cpp:25
 namespace ns_BGSFeaturedItemMessage_ctor {
@@ -86,10 +87,9 @@ void BGSFeaturedItemMessage_InitComponent(uint64_t self, uint64_t apOwner)
         if (apOwner != 0) {
             const uint64_t callResult341 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(apOwner) | 0xffffffffu));
             TESForm_AddCompileIndex(reinterpret_cast<uintptr_t>(&outputValue1), callResult341);
-            const uint32_t value521 = outputValue1;
-            const uint64_t callResult561 = TESForm_GetFormByNumericID(value521);
+            const uint64_t callResult561 = TESForm_GetFormByNumericID(outputValue1);
             const uint64_t callResult881 = RTDynamicCast(callResult561, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSMessage_RTTI_Type_Descriptor), 0);
-            *reinterpret_cast<uint64_t*>(self + 0x8) = callResult881;
+            reinterpret_cast<uint64_t&>(reinterpret_cast<BGSFeaturedItemMessage*>(self)->pFeaturedItemMessage) = callResult881;
         }
     }
 }
@@ -168,11 +168,7 @@ struct Object
     void* pFeaturedItemMessage; // +0x8
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BaseFormComponent_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSFeaturedItemMessage_scalar_deleting_dtor(Object* apArg1, unsigned char apArg2)
 {
@@ -180,11 +176,7 @@ void* BGSFeaturedItemMessage_scalar_deleting_dtor(Object* apArg1, unsigned char 
     apArg1->m0 = BaseFormComponent_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

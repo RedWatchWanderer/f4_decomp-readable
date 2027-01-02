@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "BSScrapArray.h"
@@ -304,11 +305,6 @@ CombatCoverReservation::CombatCoverReservation(const CombatCoverEdge& arCoverEdg
 
 // @f4 0x141004320  game/ai/combat/CombatCoverMap.cpp:247
 namespace ns_CombatCoverReservation_ReserveCover_CombatCoverEdgeSegment {
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 extern float fCombatCoverReservationRadius_uValue_str;
 static const float fReservationEpsilon = 0.0001f;
 
@@ -339,11 +335,6 @@ class CombatCoverLocation {
 public:
     CombatCoverLocation(const CombatCoverEdge& arCoverEdge, const CombatCoverEdgeSegment& arCoverEdgeSegment,
                         const CombatCoverSearchData& arSearchData, float afCoverOffset) throw();
-    static void* operator new(size_t aSize) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(aSize, 0, false);
-    }
     static void operator delete(void*) throw();
     char data[0xc0];
 };
@@ -901,29 +892,29 @@ struct CombatCoverSegment;
 
 __int64 __fastcall CombatCoverMap_lambda_df021635_operator_call(CombatCoverSegment *arCoverSegment, CombatCoverSegment* a2)
 {
-    layout::CombatCoverLocation* v2 = a2->pCoverLocation;
+    layout::CombatCoverLocation* coverLocation = a2->pCoverLocation;
     if (a2->pCoverLocation != 0)
     {
         __int64 pCoverLocation = *(__int64 *)arCoverSegment;
-        v2->CoverEdge.hEdge.pNavMeshInfo = reinterpret_cast<BSNavmeshInfo*>(*(__int64 *)pCoverLocation);
-        v2->CoverEdge.hEdge.usTriangle = *(uint16_t *)(pCoverLocation + 8);
-        v2->CoverEdge.hEdge.iEdgeIndex = *(uint32_t *)(pCoverLocation + 0x10);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.VertexArray[0].x) = *(uint32_t *)(pCoverLocation + 0x18);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.VertexArray[0].y) = *(uint32_t *)(pCoverLocation + 0x1C);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.VertexArray[0].z) = *(uint32_t *)(pCoverLocation + 0x20);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.VertexArray[1].x) = *(uint32_t *)(pCoverLocation + 0x24);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.VertexArray[1].y) = *(uint32_t *)(pCoverLocation + 0x28);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.VertexArray[1].z) = *(uint32_t *)(pCoverLocation + 0x2C);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.Normal.x) = *(uint32_t *)(pCoverLocation + 0x30);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.Normal.y) = *(uint32_t *)(pCoverLocation + 0x34);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.Normal.z) = *(uint32_t *)(pCoverLocation + 0x38);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.EdgeVector.x) = *(uint32_t *)(pCoverLocation + 0x3C);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.EdgeVector.y) = *(uint32_t *)(pCoverLocation + 0x40);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.EdgeVector.z) = *(uint32_t *)(pCoverLocation + 0x44);
-        *reinterpret_cast<uint32_t*>(&v2->CoverEdge.fLength) = *(uint32_t *)(pCoverLocation + 0x48);
-        v2->CoverEdge.uiCoverKey = *(uint32_t *)(pCoverLocation + 0x4C);
-        v2->CoverEdge.usCoverEdgeIndexArray[0] = *(uint16_t *)(pCoverLocation + 0x50);
-        v2->CoverEdge.usCoverEdgeIndexArray[1] = *(uint16_t *)(pCoverLocation + 0x52);
+        coverLocation->CoverEdge.hEdge.pNavMeshInfo = reinterpret_cast<BSNavmeshInfo*>(*(__int64 *)pCoverLocation);
+        coverLocation->CoverEdge.hEdge.usTriangle = *(uint16_t *)(pCoverLocation + 8);
+        coverLocation->CoverEdge.hEdge.iEdgeIndex = *(uint32_t *)(pCoverLocation + 0x10);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.VertexArray[0].x) = *(uint32_t *)(pCoverLocation + 0x18);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.VertexArray[0].y) = *(uint32_t *)(pCoverLocation + 0x1C);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.VertexArray[0].z) = *(uint32_t *)(pCoverLocation + 0x20);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.VertexArray[1].x) = *(uint32_t *)(pCoverLocation + 0x24);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.VertexArray[1].y) = *(uint32_t *)(pCoverLocation + 0x28);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.VertexArray[1].z) = *(uint32_t *)(pCoverLocation + 0x2C);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.Normal.x) = *(uint32_t *)(pCoverLocation + 0x30);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.Normal.y) = *(uint32_t *)(pCoverLocation + 0x34);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.Normal.z) = *(uint32_t *)(pCoverLocation + 0x38);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.EdgeVector.x) = *(uint32_t *)(pCoverLocation + 0x3C);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.EdgeVector.y) = *(uint32_t *)(pCoverLocation + 0x40);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.EdgeVector.z) = *(uint32_t *)(pCoverLocation + 0x44);
+        *reinterpret_cast<uint32_t*>(&coverLocation->CoverEdge.fLength) = *(uint32_t *)(pCoverLocation + 0x48);
+        coverLocation->CoverEdge.uiCoverKey = *(uint32_t *)(pCoverLocation + 0x4C);
+        coverLocation->CoverEdge.usCoverEdgeIndexArray[0] = *(uint16_t *)(pCoverLocation + 0x50);
+        coverLocation->CoverEdge.usCoverEdgeIndexArray[1] = *(uint16_t *)(pCoverLocation + 0x52);
     }
     return BSContainer::Continue;
 }
@@ -1425,21 +1416,6 @@ void CombatCoverReservation::CombatCoverReservation_dtor()
 
 // @f4 0x141006d10  bscore/bsthashmaputils.h:36
 namespace ns_BSContainer_HashMapDeleter_operator_call_CombatCoverReservation {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-// The engine's heap, set up on first use.
-inline MemoryManager* GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -1466,8 +1442,6 @@ struct ElementArray : BSTArrayHeapAllocator, BSTArrayBase {
 };
 
 struct Record {
-    void operator delete(void* block) { MemoryManager_Deallocate(GetMemoryManager(), block, false); }
-
     uint64_t CoverEdge_hEdge_pNavMeshInfo;
     uint64_t unk08;
     uint64_t unk10;
@@ -1492,12 +1466,6 @@ uint32_t BSContainer_HashMapDeleter_operator_call_CombatCoverReservation(void* o
 
 // @f4 0x141006da0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatCoverReservation {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* a, void* b, void* c);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern int MemoryManager_Instance_cbuffer;
-
 // Stand-in for the object this function initializes; the only field touched is the
 // 64-bit handle at offset 0x10, which is cleared on entry.
 struct TrackedObject {
@@ -1511,9 +1479,7 @@ TrackedObject* BSTScatterTableEntry_scalar_deleting_dtor_CombatCoverReservation(
 {
     self->pNext = 0;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        operator delete(self);
     }
     return self;
 }
@@ -1521,13 +1487,8 @@ TrackedObject* BSTScatterTableEntry_scalar_deleting_dtor_CombatCoverReservation(
 
 // @f4 0x141006df0
 namespace ns_CombatCoverReservation_scalar_deleting_dtor {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
 void BSTArrayBase_dtor(void* base);
 void BSTArrayHeapAllocator_dtor(void* allocator);
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
 
 struct ItemArray : BSTArrayHeapAllocator {
     BSTArrayBase items;
@@ -1564,10 +1525,7 @@ CombatCoverReservation* CombatCoverReservation_scalar_deleting_dtor(CombatCoverR
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
 
     return object;
@@ -1868,8 +1826,8 @@ template const unsigned int& BSTScatterTableEntry<unsigned int, CombatCoverReser
 // @f4 0x141007760  game/ai/combat/CombatCoverUtilities.h:114
 // CombatCoverData_QLeftEdgeOpen: low bit of the signed word at 0x6.
 // src: reasoned â€” movsx of a signed short field (Q4).
-int CombatCoverData_QLeftEdgeOpen(void* self) {
-    return (*(short*)((char*)self + 6)) & 1;
+int CombatCoverData_QLeftEdgeOpen(CombatCoverData* self) {
+    return (reinterpret_cast<short&>(self->Flags)) & 1;
 }
 
 // @f4 0x141007770  game/ai/combat/CombatCoverUtilities.h:173

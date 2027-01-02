@@ -8,6 +8,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT4_SPECIAL_MEMBERS
+#define NDEBUG    // the game was built without the checks of DirectXMath.h
 #include "f4_common.h"
 #include "MagicTarget.h"
 #include "BSTArray.h"
@@ -23,7 +24,7 @@
 #include "BSTSmallArrayHeapAllocator_112.h"
 #include "TESForm.h"
 #include "OBJ_REFR.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <math.h>
 #include <new>
 #include <DirectXMath.h>
@@ -527,8 +528,6 @@ class PathingRequestFlyOrbit : public PathingRequestFly
 {
 public:
     PathingRequestFlyOrbit(const PathingRequestFlyOrbit& arOther);
-    void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     float fMinOrbitRadius;   // 0x160
     int iOrbitDirection;   // 0x164

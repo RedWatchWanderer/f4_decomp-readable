@@ -164,7 +164,7 @@ struct MeshKeySet
     uint8_t pad8[0x10];
     void* pManager; // +0x18
     void* pDelegate; // +0x20
-    unsigned char m28; // +0x28
+    unsigned char Meshes; // +0x28
 };
 
 struct Object2
@@ -185,8 +185,8 @@ void* Scaleform_Render_MeshKeySet_ctor(MeshKeySet* apArg1, void* manager, void* 
     }
     (&apArg1->pManager)[0] = manager;
     apArg1->pDelegate = provider;
-    Object2* sub = (Object2*)&apArg1->m28;
-    sub->m0 = &apArg1->m28;
+    Object2* sub = (Object2*)&apArg1->Meshes;
+    sub->m0 = &apArg1->Meshes;
     sub->m8 = sub;
     return apArg1;
 }
@@ -203,12 +203,12 @@ uint64_t Scaleform_Render_MeshKeySet_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_Render_MeshKeySet_vftable);
     Scaleform_Render_MeshKeySet_DestroyAllKeys();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    if (value3 == 0) {
+    const uint64_t oldManager = *reinterpret_cast<const uint64_t*>(self + 0x18);
+    if (oldManager == 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_Render_MeshProvider_vftable);
         return reinterpret_cast<uintptr_t>(Scaleform_Render_MeshProvider_vftable);
     }
-    Scaleform_RefCountImpl_Release(value3);
+    Scaleform_RefCountImpl_Release(oldManager);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_Render_MeshProvider_vftable);
     return reinterpret_cast<uintptr_t>(Scaleform_Render_MeshProvider_vftable);
 }
@@ -427,12 +427,12 @@ public:
 
 void Scaleform_Render_MeshBase_ClearProvider(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x58);
-    if (value1 == 0) {
+    const uint64_t oldProvider = *reinterpret_cast<const uint64_t*>(self + 0x58);
+    if (oldProvider == 0) {
         *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
         return;
     }
-    reinterpret_cast<DispatchInterface_15*>(value1)->Release();
+    reinterpret_cast<DispatchInterface_15*>(oldProvider)->Release();
     *reinterpret_cast<uint64_t*>(self + 0x58) = 0;
 }
 
@@ -673,7 +673,7 @@ public:
     static MemoryHeap *Scaleform_Memory_pGlobalHeap;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -786,9 +786,7 @@ class MeshKeySetHandle
 {
     friend class MeshKeyManager;
 };
-class MeshProvider_KeySupport : public MeshProvider_RCImpl
-{
-};
+class MeshProvider_KeySupport;
 class MeshKeySet : public ListNode<MeshKeySet>, public MeshProvider,
                    public NewOverrideBase<StatRender_Mem>
 {
@@ -1946,12 +1944,7 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -1961,6 +1954,8 @@ class NewOverrideBase
 namespace Scaleform {
 class RefCountImplCore
 {
+protected:
+    int RefCount;
 public:
      virtual ~RefCountImplCore();
 };
@@ -2031,7 +2026,7 @@ class Matrix2x4Data
 {
 public:
     static const unsigned Rows = 2;
-    T   M[Rows][4];
+    __declspec(align(16)) T   M[Rows][4];
 };
 template <typename T>
 class Matrix2x4 : public Matrix2x4Data<T>
@@ -2059,6 +2054,10 @@ enum GStatRenderer
 namespace Scaleform { namespace Render {
 struct ToleranceParams
 {
+    float      Epsilon;
+    float      CurveTolerance;
+    float      CollinearityTolerance;
+    float      IntersectionEpsilon;
     float      FillLowerScale;
     float      FillUpperScale;
     float      FillAliasedLowerScale;
@@ -2069,13 +2068,18 @@ struct ToleranceParams
     float      HintedStrokeUpperScale;
     float      Scale9LowerScale;
     float      Scale9UpperScale;
+    float      EdgeAAScale;
     float      MorphTolerance;
+    float      MinDet3D;
+    float      MinScale3D;
 };
 }}
 namespace Scaleform { namespace Render {
 class Renderer2DImpl;
 struct MeshStagingNode : public ListNode<MeshStagingNode>
 {
+    virtual ~MeshStagingNode();
+
     UPInt       StagingBufferSize;
     UPInt       StagingBufferOffset;
     UPInt       StagingBufferIndexOffset;
@@ -2131,15 +2135,14 @@ public:
     Ptr<MeshBase> pMesh;
     UInt16      Size;
     UInt16      Flags;
+    unsigned    UseCount;
     float       Data[1];
 };
 class MeshKeySetHandle
 {
     friend class MeshKeyManager;
 };
-class MeshProvider_KeySupport : public MeshProvider_RCImpl
-{
-};
+class MeshProvider_KeySupport;
 class MeshKeySet : public ListNode<MeshKeySet>, public MeshProvider,
                    public NewOverrideBase<StatRender_Mem>
 {
@@ -2313,9 +2316,6 @@ private:
 };
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
 template<class T>
 class AtomicValueBase
 {
@@ -2374,22 +2374,7 @@ enum StatGroup
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
-struct AllocInfo
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2452,9 +2437,7 @@ class MeshKeySetHandle
     AtomicPtr<MeshKeyManager> pManager;
     MeshKeySet* pKeySet;
 };
-class MeshProvider_KeySupport : public MeshProvider_RCImpl
-{
-};
+class MeshProvider_KeySupport;
 class MeshKeySet : public ListNode<MeshKeySet>, public MeshProvider,
                    public NewOverrideBase<StatRender_Mem>
 {
@@ -2511,20 +2494,20 @@ void Scaleform_Render_MeshKeySetHandle_releaseCache(void** slot)
 // @f4 0x14236eeb0  Scaleform/render/Render_MeshKey.cpp:456
 uint64_t Scaleform_RefCountImpl_Release(uint64_t);
 
-void Scaleform_Render_MeshKeySet_releaseDelegate_RenderThread(uint64_t self)
+void Scaleform_Render_MeshKeySet_releaseDelegate_RenderThread(Scaleform::Render::MeshKeySet* self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-    if (value1 == 0) {
+    const uint64_t delegate = reinterpret_cast<const uint64_t&>(self->pDelegate);
+    if (delegate == 0) {
         return;
     }
-    *reinterpret_cast<uint64_t*>(value1 + 0x20) = 0;
-    const uint64_t atomicValue3 = reinterpret_cast<std::atomic<uint64_t>*>(value1 + 0x18)->exchange(static_cast<uint64_t>(0));
+    *reinterpret_cast<uint64_t*>(delegate + 0x20) = 0;
+    const uint64_t atomicValue3 = reinterpret_cast<std::atomic<uint64_t>*>(delegate + 0x18)->exchange(static_cast<uint64_t>(0));
     if (atomicValue3 == 0) {
-        *reinterpret_cast<uint64_t*>(self + 0x20) = 0;
+        reinterpret_cast<uint64_t&>(self->pDelegate) = 0;
         return;
     }
     Scaleform_RefCountImpl_Release(atomicValue3);
-    *reinterpret_cast<uint64_t*>(self + 0x20) = 0;
+    reinterpret_cast<uint64_t&>(self->pDelegate) = 0;
 }
 
 // @f4 0x142b31850  Scaleform/kernel/sf_array.h:61

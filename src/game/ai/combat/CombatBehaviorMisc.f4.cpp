@@ -12,6 +12,7 @@
 #include "AITimeStamp.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
@@ -930,14 +931,23 @@ public:
 	TESWorldSpace* pSpace;
 };
 
-class CombatObject : public NiRefObject
+class BGSSaveGameBuffer;
+class BGSLoadGameBuffer;
+
+class CombatObjectBase : public NiRefObject
+{
+public:
+	virtual ~CombatObjectBase();
+	virtual unsigned int GetObjectType() const = 0;
+};
+
+class CombatObject : public CombatObjectBase
 {
 public:
 	unsigned int DecRef() { return _InterlockedDecrement((long*)&m_uiRefCount); }
 	void CallDeleteThis() { DeleteThis(); }
-	virtual int GetObjectType() const;
-	virtual void SaveGame(void*) const;
-	virtual void LoadGame(void*);
+	virtual void SaveGame(BGSSaveGameBuffer* apBuffer) const;
+	virtual void LoadGame(BGSLoadGameBuffer* apBuffer);
 	virtual void Update();
 	virtual void Queue();
 };
@@ -960,16 +970,53 @@ inline void StartAITimer(AITimer& arTimer, float afDuration)
 	arTimer.fTargetTime = afDuration;
 }
 
+template <class T>
+class CombatFlagsT;
+class BSPathingLocation;
+class BSPathingRequest;
+class CombatPathingRequest;
+
 class CombatPath : public CombatObject
 {
 public:
+	CombatPath(Actor* apActor, CombatFlagsT<__int64> aFlags);
+
+	virtual void Update();
+	virtual void Queue();
 	virtual void Start();   // slot 7
+	virtual void* GetPathDestination(unsigned int auiType) = 0;
+	virtual bool GetPathDestination(BSPathingLocation& arLocation) const;
+	virtual bool GetPathDistance(float& arDistance) const;
+	virtual bool CheckFinalPathSegment() const;
+	virtual bool CalculatePathLocation(float afDistance, NiPoint3& arLocation) const;
+	virtual void SetSpeed(float afSpeed);
+	virtual void SetSpeed(int aeSpeed);
+	virtual void SetAccelerationDecelerationMult(float afAcceleration, float afDeceleration);
+	virtual void* GetPathRequest(unsigned int auiType) = 0;
+	virtual CombatPathingRequest* GetRequest() const = 0;
+	virtual BSPathingRequest* GetPathingRequest() const = 0;
+	virtual unsigned int GetPathType() const = 0;
+	virtual unsigned int GetRequestType() const = 0;
+	virtual void BuildRequest(CombatFlagsT<__int64> aFlags);   // slot 21
+	virtual void UpdateDestination() = 0;
+	virtual void SetupDestination() = 0;
+	virtual void SetupRequest() = 0;
+	virtual bool StartRequest() = 0;
+	virtual bool QueueRequest() = 0;
+	virtual bool BuildPath() = 0;
+	virtual CombatPathingRequest* CreateRequest() = 0;
+	virtual CombatPathingRequest* CloneRequest() = 0;
 
 	AITimer& QRetryTimer() { return RetryTimer; }
 
-	uint64_t unk10;
-	uint64_t unk18;
+	ActorHandle hActor;     // 0x10
+	int eState;             // 0x14, STATE
+	int eLastState;         // 0x18, STATE
+	int eSpeed;             // 0x1c, SPEED
 	AITimer RetryTimer;     // 0x20
+	AITimer WaitTimer;      // 0x28
+	void* spPathController; // 0x30, CombatPathController
+	int Flags;              // 0x38
 };
 
 class CombatController
@@ -1083,35 +1130,19 @@ struct BSFastNavmeshTriLocation : public BSFastNavmeshTriHandle
 
 class CombatPathingRequest;
 
+class CombatNavmeshSearch;
+
 class CombatPathingGoalPolicy
 {
 public:
-	CombatPathingGoalPolicy() {}
-	CombatPathingGoalPolicy(const CombatPathingGoalPolicy&) : pRequest(0) {}
-	CombatPathingRequest* pRequest;
+	CombatPathingGoalPolicy() : pSearch(0) {}
+	CombatNavmeshSearch* pSearch;
 };
 
 class CombatPathingGoalPolicyLocation : public CombatPathingGoalPolicy
 {
 public:
 	BSFastNavmeshTriLocation kGoal;
-};
-
-template <class T>
-struct AreaPtrPolicy
-{
-	static T* Acquire(T* apPtr) { if (apPtr) apPtr->IncRefCount(); return apPtr; }
-	static void Release(T*& apPtr) { if (apPtr && apPtr->DecRef() == 0) apPtr->CallDeleteThis(); }
-};
-
-template <class T>
-class AreaPtr
-{
-public:
-	AreaPtr(T* apPtr = 0) : pPtr(apPtr) { if (apPtr) apPtr->IncRefCount(); }
-	AreaPtr(const AreaPtr& ar) { pPtr = AreaPtrPolicy<T>::Acquire(ar.pPtr); }
-	~AreaPtr() { AreaPtrPolicy<T>::Release(pPtr); }
-	T* pPtr;
 };
 
 class CombatPathingGoalPolicyReturnToCombatArea : public CombatPathingGoalPolicyLocation
@@ -1125,7 +1156,7 @@ public:
 		GoalLocation.y = a.GoalLocation.y;
 		GoalLocation.z = a.GoalLocation.z;
 	}
-	AreaPtr<CombatArea> spCombatArea;
+	NiPointer<CombatArea> spCombatArea;
 	NiPoint3 GoalLocation;
 };
 
@@ -1159,6 +1190,7 @@ class CombatPathingRequest
 {
 public:
 	virtual void DeleteThis(unsigned int auiFlags);
+	unsigned int IncRef() { return _InterlockedIncrement((long*)&uiRefCount); }
 	unsigned int DecRef() { return _InterlockedDecrement((long*)&uiRefCount); }
 	uint32_t uiRefCount;
 };
@@ -1178,6 +1210,11 @@ class BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount>
 {
 public:
 	BSTSmartPointer() : pPtr(0) {}
+	BSTSmartPointer(const BSTSmartPointer& arOther) : pPtr(arOther.pPtr)
+	{
+		if (arOther.pPtr)
+			arOther.pPtr->IncRef();
+	}
 	~BSTSmartPointer() { BSTSmartPointerIntrusiveRefCount<CombatPathingRequest>::Release(pPtr); }
 	CombatPathingRequest* pPtr;
 };
@@ -1185,7 +1222,6 @@ public:
 class CombatPathRequest
 {
 public:
-	void CreateRequest(Actor* apActor) const;
 	BSTSmartPointer<CombatPathingRequest, BSTSmartPointerIntrusiveRefCount> spRequest;
 };
 
@@ -1207,6 +1243,88 @@ public:
 	float fRadius;
 };
 
+class CombatCoveredPath : public CombatPath
+{
+public:
+	CombatCoveredPath(Actor* apActor, CombatFlagsT<__int64> aFlags);
+
+	virtual void Update();
+	virtual void Queue();
+	virtual void Start();
+	virtual bool GetPathDestination(BSPathingLocation& arLocation) const;
+	virtual bool GetPathDistance(float& arDistance) const;
+	virtual bool CheckFinalPathSegment() const;
+	virtual void SetSpeed(float afSpeed);
+	virtual void SetSpeed(int aeSpeed);
+	virtual void SetAccelerationDecelerationMult(float afAcceleration, float afDeceleration);
+
+	// the smart pointers are written as plain pointers here
+	int eInternalState;               // 0x40, CombatPath::STATE
+	CombatPath* spCoveredPath;        // 0x48
+	void* spCoverLocation;            // 0x50, CombatCoverLocation
+	void* spCoverSearchResult;        // 0x58, CombatCoverSearchResult
+	void* spAimController;            // 0x60, CombatAimController
+	void* spSuppressiveFireBehavior;  // 0x68, CombatSuppressiveFireBehavior
+	AITimer CoverTimer;               // 0x70
+};
+
+template <class TBase>
+class CombatSharedPathT : public TBase
+{
+public:
+	CombatSharedPathT(Actor* apActor, CombatFlagsT<__int64> aFlags);
+
+	virtual void Update();
+	virtual void Queue();
+	virtual void Start();
+	virtual bool GetPathDestination(BSPathingLocation& arLocation) const;
+	virtual bool GetPathDistance(float& arDistance) const;
+	virtual void BuildRequest(CombatFlagsT<__int64> aFlags);
+
+	// the offsets are those of CombatSharedPathT<CombatPath>; the smart pointers are written as plain pointers here
+	void* spPath;                     // 0x40, BSPathingSolution
+	CombatPath* spMeetPartnerPath;    // 0x48
+	CombatPath* spPartnerPath;        // 0x50
+	CombatPath* spPartnerFollowPath;  // 0x58
+	void* spMovementRequest;          // 0x60, CombatMovementRequest
+	uint64_t PartnerArray[3];         // 0x68, BSTArray of actor handles
+	int eInternalState;               // 0x80, CombatPath::STATE
+	int InternalFlags;                // 0x84
+	AITimer UpdateTimer;              // 0x88
+	float fPathLength;                // 0x90
+	float fFollowPathLength;          // 0x94
+};
+
+template <class TBase, class TRequest, class TDestination>
+class CombatPathT : public TBase, private TRequest, private TDestination
+{
+public:
+	CombatPathT(Actor* apActor, const TRequest& arRequest, const TDestination& arDestination, CombatFlagsT<__int64> aFlags)
+		: TBase(apActor, aFlags), TRequest(arRequest), TDestination(arDestination)
+	{
+	}
+	virtual unsigned int GetObjectType() const;
+	virtual void SaveGame(BGSSaveGameBuffer* apBuffer) const;
+	virtual void LoadGame(BGSLoadGameBuffer* apBuffer);
+	virtual void* GetPathDestination(unsigned int auiType);
+	virtual void* GetPathRequest(unsigned int auiType);
+	virtual CombatPathingRequest* GetRequest() const;
+	virtual BSPathingRequest* GetPathingRequest() const;
+	virtual unsigned int GetPathType() const;
+	virtual unsigned int GetRequestType() const;
+	virtual void UpdateDestination();
+	virtual void SetupDestination();
+	virtual void SetupRequest();
+	virtual bool StartRequest();
+	virtual bool QueueRequest();
+	virtual bool BuildPath();
+	virtual CombatPathingRequest* CreateRequest();
+	virtual CombatPathingRequest* CloneRequest();
+
+	static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+	static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
+};
+
 class CombatPathUtilities
 {
 public:
@@ -1217,30 +1335,29 @@ public:
 	}
 	static CombatPath* CreatePath(Actor* apActor, const BGSWorldLocation& arLocation, float afDistance, CombatFlagsT<__int64> aFlags);
 protected:
+	static bool CheckUseCoveredPath(Actor* apActor, CombatFlagsT<__int64> aFlags);
+	static bool CheckUseSharedPath(Actor* apActor, CombatFlagsT<__int64> aFlags);
+
 	// @f4-second-body 0x1411713b0
-	// Template instantiated in CombatBehaviorMisc.obj; visible in this translation unit so the compiler
-	// knows arDestination does not escape while arRequest is passed to request creation.
-	template <class R, class D>
-	static CombatPath* CreateCombatPath(Actor* apActor, const R& arRequest, const D& arDestination, CombatFlagsT<__int64> aFlags)
+	template <class TRequest, class TDestination>
+	static CombatPath* CreateCombatPath(Actor* apActor, const TRequest& arRequest, const TDestination& arDestination, CombatFlagsT<__int64> aFlags)
 	{
-		arRequest.CreateRequest(apActor);
-		BGSWorldLocation loc = arDestination.Destination;
-		CombatPath* pPath = CreatePath(apActor, loc, arDestination.fRadius, aFlags);
-		for (int i = 0; i < 4; ++i)
+		CombatPath* pPath;
+		if (CheckUseCoveredPath(apActor, aFlags))
 		{
-			if (pPath)
-			{
-				pPath->Update();
-				pPath->Queue();
-				if (arRequest.spRequest.pPtr)
-					pPath->Start();
-				if (arDestination.fRadius > 0.0f)
-					pPath->Update();
-				if (aFlags.Flags.Value & (1LL << i))
-					pPath->Queue();
-				pPath->Start();
-			}
+			if (CheckUseSharedPath(apActor, aFlags))
+				pPath = new CombatPathT<CombatSharedPathT<CombatCoveredPath>, TRequest, TDestination>(apActor, arRequest, arDestination, aFlags);
+			else
+				pPath = new CombatPathT<CombatCoveredPath, TRequest, TDestination>(apActor, arRequest, arDestination, aFlags);
 		}
+		else
+		{
+			if (CheckUseSharedPath(apActor, aFlags))
+				pPath = new CombatPathT<CombatSharedPathT<CombatPath>, TRequest, TDestination>(apActor, arRequest, arDestination, aFlags);
+			else
+				pPath = new CombatPathT<CombatPath, TRequest, TDestination>(apActor, arRequest, arDestination, aFlags);
+		}
+		pPath->BuildRequest(aFlags);
 		return pPath;
 	}
 };
@@ -1300,12 +1417,6 @@ void CombatBehaviorReturnToCombatArea::Enter()
 
 // @f4 0x14116f0f0  game/ai/combat/CombatBehaviorMisc.cpp:828
 namespace ns_CombatBehaviorFindValidLocation_Enter {
-class TESForm {
-public:
-  virtual ~TESForm();
-  char formState[0x18];
-};
-class TESObjectREFR : public TESForm, public BSHandleRefObject {};
 class NiRefObject {
 public:
   virtual ~NiRefObject();
@@ -1586,7 +1697,6 @@ class BSTArray : public Allocator, public BSTArrayBase {};
 
 // Actor bases from the 2019 symbols; only the members this function needs are named.
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 
 template <class T> class BSTEventSink { public: virtual ~BSTEventSink(); };
 
@@ -2506,7 +2616,7 @@ public:
 		IN_USE_BIT = 1 << (INDEX_BITS + AGE_BITS)
 	};
 
-	bool IsInUse() const { return (iBits & IN_USE_BIT) != 0; }
+	unsigned int IsInUse() const { return iBits & IN_USE_BIT; }
 	uint32_t QAge() const { return iBits & AGE_MASK; }
 
 	uint32_t iBits;
@@ -2701,16 +2811,15 @@ class BSTSmartPointer
 public:
 	BSTSmartPointer& operator=(T* apPtr)
 	{
-		T* pOld = pPtr;
-		if (pOld != apPtr)
-		{
-			if (apPtr)
-				apPtr->IncRef();
-			pPtr = apPtr;
-			if (pOld)
-				pOld->DecRef();
-		}
-		return *this;
+	    if (pPtr != apPtr) {
+	        T* pOld = pPtr;
+	        if (apPtr)
+	            apPtr->IncRef();
+	        pPtr = apPtr;
+	        if (pOld)
+	            pOld->DecRef();
+	    }
+	    return *this;
 	}
 	operator T*() const { return pPtr; }
 	T* operator->() const { return pPtr; }
@@ -3433,12 +3542,6 @@ void TargetTable::ForEachImpl<lambda_22b4460330db9b0fa76196f0e02b73c8>(
 
 // @f4 0x141179fe0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindValidLocation {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, size_t flags);
-
 struct BSPathingSolution {
     int uiRefCount;
     void Release() {
@@ -3454,10 +3557,7 @@ void BSPathingSolution_dtor(BSPathingSolution* object);
 inline void BSPathingSolution::Destroy()
 {
     BSPathingSolution_dtor(this);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+    MemoryManager::Instance().Deallocate(this, false);
 }
 
 struct BSTSmartPointer_BSPathingSolution {
@@ -3521,12 +3621,6 @@ bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFindValidLo
 // @f4 0x14117a0e0  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyReturnToCombatArea {
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, size_t flags);
-
 struct BSPathingSolution {
     int uiRefCount;
     void Release() {
@@ -3542,10 +3636,7 @@ void BSPathingSolution_dtor(BSPathingSolution* object);
 inline void BSPathingSolution::Destroy()
 {
     BSPathingSolution_dtor(this);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+    MemoryManager::Instance().Deallocate(this, false);
 }
 
 struct BSTSmartPointer_BSPathingSolution {
@@ -3612,17 +3703,6 @@ bool AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyReturnToCom
 namespace ns_CombatBehaviorTreeCheckUnreachableTarget_Initialize {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(char* apBuffer, uint32_t* apFence);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 int BSsprintf(char* apBuffer, uint64_t auiSize, const char* apFormat, ...);
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
@@ -3644,8 +3724,8 @@ public:
 
     void AddChild(CombatBehaviorTreeNode* apChild);
 
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
+    void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
+    void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     BSFixedString Name;
     BSTArray<CombatBehaviorTreeNode*> children;

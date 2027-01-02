@@ -26,13 +26,13 @@ void Scaleform_HashSet_Add_FixedSizeHash(uint64_t self,int64_t key)
 {
   int64_t value1;
 
-  int64_t value2 = 4;
+  int64_t i = 4;
   int64_t value3 = 0x1505;
   do {
-    value1 = value2 - 1;
-    --value2;
+    value1 = i - 1;
+    --i;
     value3 = value3 * 0x1003f + (uint64_t)*(uint8_t *)(value1 + key);
-  } while (value2 != 0);
+  } while (i != 0);
   Scaleform_HashSetBase_add_uint_HashsetCachedEntry(self, self, (uint64_t)(key), (uint64_t)(value3));
 }
 
@@ -72,14 +72,11 @@ uint64_t Scaleform_RefCountImpl_AddRef(uint64_t);
 uint64_t Scaleform_Construct_Scaleform_Render_FillStyleType(uint64_t p, FillStyleType* source)
 {
     if (p != 0) {
-        const uint32_t value211 = source->Color;
-        *reinterpret_cast<uint32_t*>(p) = value211;
-        layout::Render_ComplexFill* value251 = source->pFill.pObject;
-        if (value251 != 0) {
-            Scaleform_RefCountImpl_AddRef(reinterpret_cast<uint64_t>(value251));
+        *reinterpret_cast<uint32_t*>(p) = source->Color;
+        if (source->pFill.pObject != 0) {
+            Scaleform_RefCountImpl_AddRef(reinterpret_cast<uint64_t>(source->pFill.pObject));
         }
-        layout::Render_ComplexFill* value391 = source->pFill.pObject;
-        *reinterpret_cast<uint64_t*>(p + 0x8) = reinterpret_cast<uint64_t>(value391);
+        *reinterpret_cast<uint64_t*>(p + 0x8) = reinterpret_cast<uint64_t>(source->pFill.pObject);
         return p;
     } else {
         return static_cast<uint64_t>(0);
@@ -934,9 +931,9 @@ extern unsigned char Scaleform_GFx_Resource_vftable[];
 uint64_t Scaleform_GFx_ShapeBaseCharacterDef_dtor(ShapeBaseCharacterDef* self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_ShapeBaseCharacterDef_vftable);
-    layout::Render_ShapeMeshProvider* value191 = self->pShapeMeshProvider.pObject;
-    if (value191 != 0) {
-        reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<uint64_t>(value191) + 16)->Release();
+    layout::Render_ShapeMeshProvider* shapeMeshProvider = self->pShapeMeshProvider.pObject;
+    if (shapeMeshProvider != 0) {
+        reinterpret_cast<Scaleform::Render::MeshProvider*>(reinterpret_cast<uint64_t>(shapeMeshProvider) + 16)->Release();
     }
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
     return reinterpret_cast<uintptr_t>(Scaleform_GFx_Resource_vftable);
@@ -1075,11 +1072,7 @@ struct ShapeMeshProvider {
     MeshProvider_RCImpl   provider;       // 0x10
 };
 
-struct ShapeDataInterface {
-    virtual void Unk00() {}
-    virtual void Unk01() {}
-    virtual void Release() {}
-};
+struct ShapeDataInterface;
 
 struct MemoryHeap {
     virtual void Unk00() {}
@@ -1184,9 +1177,9 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 uint64_t Scaleform_AllocatorBaseGH_259_Alloc(uint64_t arg1, uint64_t size, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
+    const uint64_t globalHeap = Scaleform_Memory_pGlobalHeap;
     uint32_t outputValue1 = 0x103;
-    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value1)->Alloc(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
+    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(globalHeap)->Alloc(size, reinterpret_cast<uintptr_t>(&outputValue1), arg4);
     return callResult1;
 }
 }   // namespace ns_Scaleform_AllocatorBaseGH_259_Alloc
@@ -1395,9 +1388,9 @@ extern uint64_t Scaleform_Memory_pGlobalHeap;
 
 uint64_t Scaleform_GFx_ConstShapeWithStyles_Clone(uint64_t self)
 {
-    const uint64_t value1 = Scaleform_Memory_pGlobalHeap;
+    const uint64_t globalHeap = Scaleform_Memory_pGlobalHeap;
     uint32_t outputValue1 = 0x47;
-    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(value1)->AllocAutoHeap(self, 0x50, reinterpret_cast<uintptr_t>(&outputValue1));
+    const uint64_t callResult1 = reinterpret_cast<MemoryHeap*>(globalHeap)->AllocAutoHeap(self, 0x50, reinterpret_cast<uintptr_t>(&outputValue1));
     if (callResult1 != 0) {
         const uint64_t callResult2 = Scaleform_GFx_ConstShapeWithStyles_ctor_GFx_ShapeSwf(callResult1, self);
         return callResult2;
@@ -1662,10 +1655,7 @@ struct StrokeStyleType {
 }
 }
 
-struct ConstShapeWithStyles {
-  uint64_t groups;
-  uint32_t styleCount;
-};
+struct ConstShapeWithStyles;
 
 // Returns the stroke style at the given index through the caller's destination.
 Scaleform::Render::StrokeStyleType& Scaleform_GFx_ConstShapeWithStyles_GetStrokeStyle(const ConstShapeWithStyles* self,
@@ -1772,11 +1762,9 @@ struct ComplexFill
 
 unsigned char FillStyleSwfReader::HasTextureFill()
 {
-	ComplexFill* v0 = FillStyle->pFill;
-	FillStyleType* v1 = FillStyle;
-	if (v0)
+	if (FillStyle->pFill)
 	{
-	if (v0->pImage || v0->BindIndex != 0xffffffff)
+	if (FillStyle->pFill->pImage || FillStyle->pFill->BindIndex != 0xffffffff)
 	{
 	return 1;
 	}
@@ -1814,7 +1802,6 @@ struct ComplexFill
 unsigned char StrokeStyleSwfReader::HasTextureFill()
 {
 	ComplexFill* p182 = StrokeStyle->pFill;
-	StrokeStyleType* v1 = StrokeStyle;
 	if (p182)
 	{
 	if (p182->pImage || p182->BindIndex != 0xffffffff)
@@ -1913,7 +1900,6 @@ struct ComplexFill
 unsigned char StrokeStyleSwfReader::NeedsResolving()
 {
 	ComplexFill* p182 = StrokeStyle->pFill;
-	StrokeStyleType* v1 = StrokeStyle;
 	if (p182)
 	{
 	if (p182->BindIndex != 0xffffffff)
@@ -1971,7 +1957,7 @@ struct LoadProcess
 struct LoadTaskData
 {
 	char pad00[0x30];
-	unsigned __int64 u30;
+	unsigned __int64 pPathAllocator;
 };
 
 struct Scaleform_GFx_ShapeSwfReader
@@ -1995,7 +1981,7 @@ unsigned char Scaleform_GFx_ConstShapeNoStyles_Read(unsigned __int64 auiArg0, Lo
 	Scaleform_GFx_ShapeSwfReader reader;
 	LoadTaskData* p382 = p->pLoadData;
 	reader.Shape = auiArg0;
-	unsigned __int64 u302 = p382->u30;
+	unsigned __int64 u302 = p382->pPathAllocator;
 	reader.FillStyles_Data_Data = 0;
 	reader.FillStyles_Data_Size = 0;
 	reader.FillStyles_Data_Policy = 0;
@@ -2821,17 +2807,10 @@ struct ListNode
 };
 }
 namespace Scaleform {
-struct AllocInfo
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2853,9 +2832,6 @@ class RefCountImpl : public RefCountImplCore
 {
 };
 class RefCountVImpl : public RefCountImplCore
-{
-};
-class RefCountNTSImpl : public RefCountNTSImplCore
 {
 };
 template<class Base, int StatType>
@@ -2923,9 +2899,6 @@ namespace Scaleform { namespace Render {
 class Color
 {
 public:
-    struct Rgb32
-    {
-    };
     inline UInt32          ToColor32       () const                 ;
 };
 }}
@@ -3037,9 +3010,7 @@ namespace Scaleform {
 class String
 {
 protected:
-    struct DataDesc
-    {
-    };
+    struct DataDesc;
     union {
         DataDesc* pData;
         UPInt     HeapTypeBits;
@@ -3127,9 +3098,6 @@ enum GStatRenderer
 };
 }
 namespace Scaleform { namespace GFx {
-class ResourceId
-{
-};
 class FileTypeConstants
 {
 public:
@@ -3162,9 +3130,6 @@ public:
         File_MultiFormat = 65534,
         File_Original  = 65535
     };
-};
-class ResourceLibBase : public RefCountBase<ResourceLibBase, Stat_Default_Mem>
-{
 };
 class Resource : public NewOverrideBase<Stat_Default_Mem>
 {

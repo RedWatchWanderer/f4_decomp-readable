@@ -1,5 +1,8 @@
 // Functions of shared/pathfinding/obstacle/NavMeshObstacleManager in the original source (src: PDB 1.10.155).
 #define NIPOINT3_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiTransform.h"
 #include "NiMatrix3.h"
@@ -19,6 +22,7 @@
 #include "NiPoint3.h"
 #include <float.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <cstdint>
 #include "shared/AlwaysMatch.h"
@@ -80,6 +84,8 @@
 #include "BSTSet.h"
 #include "BSTScrapHashMap.h"
 #include "BSTHashMap.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class ObstacleTaskData;
@@ -204,7 +210,7 @@ struct NavMeshObstacleManager
     uint8_t pad58[0x8];
     int QueuedRefsToRemoveA_iSize; // +0x60
     uint8_t pad64[0x4];
-    unsigned char m68; // +0x68
+    unsigned char ObstaclesUpdateA; // +0x68
     uint8_t pad69[0x17];
     void* ObstaclesToAddToUpdateA_pBuffer; // +0x80
     uint8_t pad88[0x8];
@@ -214,7 +220,7 @@ struct NavMeshObstacleManager
     uint8_t pada0[0x8];
     int ObstaclesToRemoveFromUpdateA_iSize; // +0xa8
     uint8_t padac[0x4];
-    unsigned char mb0; // +0xb0
+    unsigned char ColObjToObstacleMap; // +0xb0
     uint8_t padb1[0x7];
     unsigned char mb8; // +0xb8
     uint8_t padb9[0x2f];
@@ -238,7 +244,7 @@ struct NavMeshObstacleManager
     uint8_t pad191[0x2f];
     unsigned char m1c0; // +0x1c0
     uint8_t pad1c1[0x27];
-    unsigned char m1e8; // +0x1e8
+    unsigned char ObstacleTaskletJobber; // +0x1e8
     uint8_t pad1e9[0x5f];
     unsigned char m248; // +0x248
     uint8_t pad249[0x27];
@@ -272,9 +278,9 @@ NavMeshObstacleManager::~NavMeshObstacleManager()
 {
     int value = etMemContextS;
     etMemContextS = 0x4b;
-    BSContainer_ForEachKey(&this->mb0, NavMeshObstacleManager_RemoveColObjHelper);
+    BSContainer_ForEachKey(&this->ColObjToObstacleMap, NavMeshObstacleManager_RemoveColObjHelper);
     NavMeshObstacleManager_ClearAllObstacles(this);
-    BSTaskJobber_Shutdown(&this->m1e8);
+    BSTaskJobber_Shutdown(&this->ObstacleTaskletJobber);
     etMemContextS = value;
     if (this->ProcessedTasks_pBuffer != 0)
     {
@@ -291,7 +297,7 @@ NavMeshObstacleManager::~NavMeshObstacleManager()
     BSTArrayBase_dtor(&this->BackgroundTasks_iSize);
     BSTArrayHeapAllocator_dtor(&this->BackgroundTasks_pBuffer);
     BSTScatterTableBase_dtor_ObstacleTaskData(&this->m248);
-    BSTaskJobber_dtor(&this->m1e8);
+    BSTaskJobber_dtor(&this->ObstacleTaskletJobber);
     BSTScatterTableBase_dtor_BSNavmeshReferenceObstacleArray(&this->m1c0);
     BSTScatterTableBase_dtor_BSNavmeshReferenceObstacleArray(&this->m190);
     if (this->QueuedRemovedDoorA_pBuffer != 0)
@@ -332,7 +338,7 @@ NavMeshObstacleManager::~NavMeshObstacleManager()
     }
     BSTArrayBase_dtor(&this->ObstaclesToAddToUpdateA_iSize);
     BSTArrayHeapAllocator_dtor(&this->ObstaclesToAddToUpdateA_pBuffer);
-    BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor(&this->m68);
+    BSTArray_NiPointer_BSNavmeshObstacleData_BSTArrayHeapAllocator_dtor(&this->ObstaclesUpdateA);
     if (this->QueuedRefsToRemoveA_pBuffer != 0)
     {
         BSTArrayHeapAllocator_Deallocate(&this->QueuedRefsToRemoveA_pBuffer);
@@ -360,10 +366,6 @@ class ObstacleTaskData;
 extern void NavMeshObstacleManager_ForceUpdateAllObstacles(NavMeshObstacleManager *self) throw();
 extern int ClearObstaclesFtor_operator_call(void *self, unsigned int __formal,
                          void *aspArray) throw();
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer,
-                          unsigned int *apuiInitFence) throw();
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem,
-                          bool abAlignmentRequired) throw();
 extern void
 BSTScatterTableKernel_NoOpFunctor_BSNavmeshReferenceObstacleArray(unsigned int const &arg0,
               const NiPointer<BSNavmeshReferenceObstacleArray> &arg1) throw();
@@ -373,8 +375,6 @@ extern void BSTScatterTableKernel_NoOpFunctor_ObstacleTaskData(unsigned const &k
                           ObstacleTaskData *const &value) throw();
 extern BSReadWriteLock UpdateLock;
 extern unsigned __declspec(thread) etMemContextS;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 class BSNavmeshObstacleData : public NiRefObject {};
 typedef const bhkNPCollisionObject *CollisionPtr;
 struct ClearObstaclesFtor {
@@ -421,10 +421,7 @@ public:
       }
       if (freeMemory) {
         Entry *mem = entries;
-        if (MemoryManager_Instance_uiinitFence != 2)
-          MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer),
-                        &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, mem, false);
+        ourFree(mem);
         entries = 0;
         capacity = 0;
       }
@@ -789,11 +786,7 @@ public:
 
 extern void BSCRC32_GenerateCRC_2(unsigned int &aiCRC, unsigned int auiData, unsigned int aInitialValue) throw();
 template <class K, class V> class ObstacleTable {
-  struct Entry {
-    K key;
-    V value;
-    Entry *next;
-  };
+  struct Entry;
   char policy[12];
   unsigned capacity;
   unsigned freeCount, freeOffset;
@@ -2521,15 +2514,9 @@ extern "C" __declspec(dllimport) int memcpy_s(void* apDestination, size_t auiDes
                                               const void* apSource, size_t auiCount);
 
 
-struct hknpBSWorld
-{
-    unsigned char pad00[0x01];
-};
+class hknpBSWorld;
 
-struct hknpWorld
-{
-    unsigned char pad00[0x01];
-};
+class hknpWorld;
 
 struct BSTScatterTableEntry  // one node of the manager's pointer set  // src: PDB 1.10.155
 {
@@ -2844,9 +2831,7 @@ namespace ns_NavMeshObstacleManager_CheckTasks {
 extern uint8_t ValidateTask;
 void BSTScatterTableBase_ForEachImpl_BSNavmeshReferenceObstacleArray_ForEachResult(ScatterTable* table, const void* callback);
 
-struct TES {
-    uint64_t unk00;
-};
+class TES;
 
 struct TESWorldSpace;
 struct NavMeshArray;
@@ -3503,13 +3488,6 @@ public:
     BSScrapArray_TESObjectCELL_ptr allocator;
     BSTArrayBase base;
 };
-
-// A NiPoint3 padded to 16 bytes.  src: PC_PDB_2019 NiPoint3A
-class NiPoint3A : public NiPoint3 {
-public:
-    float w;
-};
-
 
 // An obstacle on the navmeshes; only the fields up to the bounds.  src: PC_PDB_2019 BSNavmeshObstacleData
 class BSNavmeshObstacleData : public NiRefObject {
@@ -4830,16 +4808,16 @@ struct ListedItem
 	bool HasNavmmeshObstacleCollider_Recursive_NiAVObject();  // the tested condition
 };
 
-// Stores the item's result and keeps going while it is false.
+// Stores the item's econtinue and keeps going while it is false.
 struct AnyItemFunctor
 {
 	uint32_t operator()(ListedItem* a_item)
 	{
-		*result = a_item->HasNavmmeshObstacleCollider_Recursive_NiAVObject();
-		return *result == false;
+		*econtinue = a_item->HasNavmmeshObstacleCollider_Recursive_NiAVObject();
+		return *econtinue == false;
 	}
 
-	bool* result;  // 00
+	bool* econtinue;  // 00
 };
 
 // src: reasoned - ForEach over the item list at +0x128 until the functor stops.
@@ -4855,36 +4833,17 @@ struct ItemListOwner
 
 uint32_t ItemListOwner::NiNode_ForEachChild_lambda_64e5c9ff(AnyItemFunctor& aFunctor)
 {
-	uint32_t result = 1;
-	for (uint32_t uicurChild = 0; result == 1 && uicurChild < m_kChildren_m_usSize; ++uicurChild) {
+	uint32_t econtinue = 1;
+	for (uint32_t uicurChild = 0; econtinue == 1 && uicurChild < m_kChildren_m_usSize; ++uicurChild) {
 		if (m_kChildren_m_pBase[uicurChild])
-			result = aFunctor(m_kChildren_m_pBase[uicurChild]);
+			econtinue = aFunctor(m_kChildren_m_pBase[uicurChild]);
 	}
-	return result;
+	return econtinue;
 }
 
 // @f4 0x14075f590  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_7346a7c8 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -4984,26 +4943,7 @@ BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_7346a7c8<GatherObs
 
 // @f4 0x14075f600  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_8bb11850 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -5103,26 +5043,7 @@ BSContainer::ForEachResult NiNode::NiNode_ForEachChild_lambda_8bb11850<GatherObs
 
 // @f4 0x14075f670  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_BSNavmeshReferenceObstacleArray_ForEachResult {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -5279,26 +5200,7 @@ void PointerMap::BSTScatterTableBase_ForEachImpl_ObstacleTaskData(DebugTextPrint
 
 // @f4 0x14075f7b0  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_BSNavmeshReferenceObstacleArray_DebugTextPrinterFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -5431,26 +5333,7 @@ void BSTScatterTableBase_ForEachImpl_lambda_5ce1cbf0(EntryTable* table, void* aF
 
 // @f4 0x14075f900  bscore/BSTScatterTable.h:1520
 namespace ns_BSTScatterTableBase_ForEachImpl_bhkNPCollisionObject_ForEachKeyFunctor {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -5729,10 +5612,10 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
         done2:
         NavMeshObstacleManager_GatherObstaclesFor3DRecursive_BSScrapArrayAllocator(value2, flag4, arOUTspObstaclesA);
     }
-    __int64 value3 = arOUTspObstaclesA->iSize;
+    __int64 ouTspObstaclesASize = arOUTspObstaclesA->iSize;
     unsigned int index = 0;
     __int64 index2 = index;
-    if (value3 > 0) {
+    if (ouTspObstaclesASize > 0) {
         do {
             ptr = reinterpret_cast<__int64>(arOUTspObstaclesA->pBuffer);
             ptr2 = ptr + (index2 << 3);
@@ -5756,7 +5639,7 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSScrapArrayAllocator(__
             NavMeshObstacleManager_UpdateObstacleData(*(__int64*)ptr2);
             ++index2;
             ++index;
-        } while (index2 < value3);
+        } while (index2 < ouTspObstaclesASize);
     }
     BSFixedString_dtor((__int64)&value);
 }
@@ -5822,10 +5705,10 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
         done2:
         NavMeshObstacleManager_GatherObstaclesFor3DRecursive(value2, flag4, arOUTspObstaclesA);
     }
-    __int64 value3 = arOUTspObstaclesA->iSize;
+    __int64 ouTspObstaclesASize = arOUTspObstaclesA->iSize;
     unsigned int index = 0;
     __int64 index2 = index;
-    if (value3 > 0) {
+    if (ouTspObstaclesASize > 0) {
         do {
             ptr = reinterpret_cast<__int64>(arOUTspObstaclesA->pBuffer);
             ptr2 = ptr + (index2 << 3);
@@ -5849,7 +5732,7 @@ void NavMeshObstacleManager_GatherObstaclesForReference_BSTArrayHeapAllocator(__
             NavMeshObstacleManager_UpdateObstacleData(*(__int64*)ptr2);
             ++index2;
             ++index;
-        } while (index2 < value3);
+        } while (index2 < ouTspObstaclesASize);
     }
     BSFixedString_dtor((__int64)&value);
 }
@@ -6026,18 +5909,6 @@ template void BSTSet<bhkNPCollisionObject const*>::TableBase::KillTable(void (&)
 
 // @f4 0x140760830  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_bhkNPCollisionObject_BSNavmeshObstacleData {
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the memory manager
-extern int MemoryManager_Instance_uiinitFence;            // its initialisation state (2 once set up)
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
-// The memory manager, set up on first use.
-inline MemoryManager& GetMemoryManager()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Instance_cbuffer;
-}
-
 // A reference-counted object (count at +8) that deletes itself through its second virtual.
 class BSNavmeshObstacleData
 {
@@ -6112,7 +5983,7 @@ void HashMap::BSTScatterTableBase_KillTable_bhkNPCollisionObject_BSNavmeshObstac
 		if (abFreeMemory)
 		{
 			BSTScatterTableEntry* entries = m_entries;
-			GetMemoryManager().Deallocate(entries, false);
+			ourFree(entries);
 			m_capacity = 0;
 			m_entries = 0;
 		}
@@ -6126,18 +5997,8 @@ void HashMap::BSTScatterTableBase_KillTable_bhkNPCollisionObject_BSNavmeshObstac
 
 // @f4 0x140760900  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_ClearObstaclesFtor {
-class MemoryManager;
 void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t a1,uint64_t a2,char a3);
-class MemoryManager {
-    friend void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t a1,uint64_t a2,char a3);
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 uint8_t ClearObstaclesFtor_operator_call(uint64_t, uint32_t, uint32_t *);
 
 inline uint32_t decref_17(int64_t * v1, int64_t * v2)
@@ -6151,9 +6012,8 @@ inline uint32_t decref_17(int64_t * v1, int64_t * v2)
 
 void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t self,uint64_t aFunctor,char abFreeMemory)
 {
-    int64_t *v1;
     int64_t *v2;
-    uint8_t *v3;
+    uint8_t *oldTable;
     unsigned int uisize;
 
     uint32_t *v5 = *(uint32_t **)(self + 0x20);
@@ -6166,18 +6026,14 @@ void BSTScatterTableBase_KillTable_ClearObstaclesFtor(int64_t self,uint64_t aFun
                 v2 = *(int64_t **)(v5 + 2);
                 *(uint64_t *)(v5 + 4) = 0;
                 if (v2 != nullptr) {
-                    v1 = v2 + 1;
-                    decref_17(v1, v2);
+                    decref_17(v2 + 1, v2);
                 }
             }
             v5 += 6;
         }
         if (abFreeMemory != '\0') {
-            v3 = *(uint8_t **)(self + 0x20);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v3), false);
+            oldTable = *(uint8_t **)(self + 0x20);
+            ourFree((void *)(oldTable));
             *(uint32_t *)(self + 4) = 0;
             *(uint64_t *)(self + 0x20) = 0;
         }
@@ -7201,11 +7057,6 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 class NiRefObject
 {
 public:
@@ -7253,9 +7104,7 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_bhkNPCollisionObject_BSNavmes
 			++entry;
 		}
 		Entry* storage = pTable;
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(storage, false);
+		ourFree(storage);
 		uiSize = 0;
 		pTable = 0;
 	}
@@ -7318,20 +7167,9 @@ void* hkSignal2_MemberSlot_operator_new_hknpBodyId_NavMeshObstacleManager()
 
 // @f4 0x140762810  bspathfinding/BSNavmeshObstacleData.h:66
 namespace ns_BSNavmeshObstacleData_operator_new {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
-
 void* BSNavmeshObstacleData_operator_new(size_t blocksize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, blocksize, 16, true);
+    return MemoryManager::Instance().Allocate(blocksize, 16, true);
 }
 }   // namespace ns_BSNavmeshObstacleData_operator_new
 
@@ -7391,132 +7229,29 @@ void hkSignal2_MemberSlot_operator_delete_hknpBodyId_NavMeshObstacleManager(void
 
 // @f4 0x1407628f0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_NavMeshObstacleManager {
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct BSTSmartPointer_BSNavmesh {
-    RefObject* pPtr;
-
-    BSTSmartPointer_BSNavmesh* BSTSmartPointer_operator_assign_NavMeshObstacleManager(RefObject* other);
-};
-
-// Takes a reference to the new object and releases the old one.
-BSTSmartPointer_BSNavmesh* BSTSmartPointer_BSNavmesh::BSTSmartPointer_operator_assign_NavMeshObstacleManager(RefObject* apRhs)
+struct BSNavmesh : public BSIntrusiveRefCounted
 {
-    RefObject* ptmp = pPtr;
-    if (apRhs != ptmp) {
-        if (apRhs)
-            _InterlockedIncrement(&apRhs->refCount);
-        pPtr = apRhs;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+    virtual ~BSNavmesh();
+};
 }   // namespace ns_BSTSmartPointer_operator_assign_NavMeshObstacleManager
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_NavMeshObstacleManager::BSNavmesh, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_NavMeshObstacleManager::BSNavmesh, BSTSmartPointerIntrusiveRefCount>::operator=(
+        ns_BSTSmartPointer_operator_assign_NavMeshObstacleManager::BSNavmesh*);
 
 // @f4 0x140762930  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSNavmeshObstacleCoverData_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSNavmeshObstacleCoverData>&
+    NiPointer<BSNavmeshObstacleCoverData>::operator=(BSNavmeshObstacleCoverData*);
 
-struct NiPointer_BSNavmeshObstacleCoverData {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSNavmeshObstacleCoverData* NiPointer_BSNavmeshObstacleCoverData_operator_assign(NiPointer_BSNavmeshObstacleCoverData* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSNavmeshObstacleCoverData_operator_assign
 
 // @f4 0x140762970  gamebryo/corelibs/nimain/nismartpointer.h:143
-// A ref-counted engine object: vtable pointer at offset 0, refcount at offset 8.
-// The second virtual method is invoked when the refcount drops to zero.
-struct RefCountedObject {
-    virtual void unusedVirtual();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;  // offset 8
-};
+template NiPointer<BSNavmeshReferenceObstacleArray>&
+    NiPointer<BSNavmeshReferenceObstacleArray>::operator=(const NiPointer<BSNavmeshReferenceObstacleArray>&);
 
-// A wrapper holding one reference-counted pointer at offset 0.
-struct RefCountedHandle {
-    RefCountedObject* m_pObject;  // offset 0
-
-    RefCountedHandle& NiPointer_BSNavmeshReferenceObstacleArray_operator_assign_NavMeshObstacleManager(const RefCountedHandle& arPtr);  // src: reasoned name from refcount assignment semantics
-};
-
-RefCountedHandle& RefCountedHandle::NiPointer_BSNavmeshReferenceObstacleArray_operator_assign_NavMeshObstacleManager(const RefCountedHandle& arPtr) {
-    RefCountedObject* newObject = arPtr.m_pObject;
-    RefCountedObject* ptmp = this->m_pObject;
-    if (ptmp == newObject)
-        return *this;
-    if (newObject)
-        _InterlockedIncrement(&newObject->m_uiRefCount);
-    this->m_pObject = newObject;
-    if (ptmp) {
-        if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0)
-            ptmp->DeleteThis();
-    }
-    return *this;
-}
 
 // @f4 0x1407629b0  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_BSNavmeshReferenceObstacleArray_operator_assign_NavMeshObstacleManager_2 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSNavmeshReferenceObstacleArray>&
+    NiPointer<BSNavmeshReferenceObstacleArray>::operator=(BSNavmeshReferenceObstacleArray*);
 
-struct NiPointer_BSNavmeshReferenceObstacleArray {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSNavmeshReferenceObstacleArray* NiPointer_BSNavmeshReferenceObstacleArray_operator_assign_NavMeshObstacleManager_2(NiPointer_BSNavmeshReferenceObstacleArray* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_BSNavmeshReferenceObstacleArray_operator_assign_NavMeshObstacleManager_2
 
 // @f4 0x140762cb0  shared/pathfinding/obstacle/NavMeshObstacleManager.cpp:360
 namespace ns_ClearObstaclesFtor_operator_call {
@@ -7611,18 +7346,8 @@ unsigned int DebugTextPrinterFunctor_operator_call_ObstacleTaskData(Object* apTh
 
 // @f4 0x140762ed0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_ObstacleTaskData {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_ObstacleTaskData(void** self, uint32_t flags) {
@@ -7636,18 +7361,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_ObstacleTaskData(void** self, ui
 
 // @f4 0x140762f20
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshReferenceObstacleArray {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshReferenceObstacleArray(void** self, uint32_t flags) {
@@ -7665,18 +7380,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSNavmeshReferenceObstacleArray(
 
 // @f4 0x140762f90
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObject_BSTSetKeyValuePolicy {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObject_BSTSetKeyValuePolicy(void** self, uint32_t flags) {
@@ -7690,18 +7395,8 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObject_BSTSetKeyVa
 
 // @f4 0x140762fe0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObject_BSNavmeshObstacleData {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_bhkNPCollisionObject_BSNavmeshObstacleData(void** self, uint32_t flags) {
@@ -7777,18 +7472,8 @@ void* hkSignal2_MemberSlot_scalar_deleting_dtor_NavMeshObstacleManager(hkSlot* s
 
 // @f4 0x1407630d0
 namespace ns_NiPointer_BSNavmeshObstacleData_scalar_deleting_dtor {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* NiPointer_BSNavmeshObstacleData_scalar_deleting_dtor(layout::NiPointer_BSNavmeshObstacleData* self, uint32_t flags) {
@@ -7806,18 +7491,10 @@ void* NiPointer_BSNavmeshObstacleData_scalar_deleting_dtor(layout::NiPointer_BSN
 // @f4 0x140763140
 namespace ns_BSNavmeshReferenceObstacleArray_scalar_deleting_dtor {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    operator delete(memory);
 }
 
 // Count of live reference-counted objects (NiRefObject::ms_uiObjects).
@@ -7951,10 +7628,10 @@ unsigned int BSTArray_Add_BSTSmartPointer_NavMesh_BSTSmartPointerIntrusiveRefCou
 	if (v1)
 	{
 	v1->p0 = aValue->pPtr;
-	NavMesh* v2 = aValue->pPtr;
-	if (v2)
+	NavMesh* navMesh = aValue->pPtr;
+	if (navMesh)
 	{
-	_InterlockedIncrement(&v2->uiRefCount);
+	_InterlockedIncrement(&navMesh->uiRefCount);
 	}
 	}
 	}
@@ -8119,22 +7796,12 @@ template BSTScatterTableEntry<bhkNPCollisionObject const*, bhkNPCollisionObject 
 
 // @f4 0x140763630  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObject_BSNavmeshObstacleData {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObject_BSNavmeshObstacleData(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_bhkNPCollisionObject_BSNavmeshObstacleData
 
@@ -8287,20 +7954,9 @@ template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<bhkNPCollisionOb
 
 // @f4 0x140763c00  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_bhkNPCollisionObject_BSNavmeshObstacleData {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_bhkNPCollisionObject_BSNavmeshObstacleData(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_bhkNPCollisionObject_BSNavmeshObstacleData
 
@@ -8590,9 +8246,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_bhkNPCollisionObject_BSN
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -8771,30 +8427,16 @@ template void BSTSet<bhkNPCollisionObject const*>::TableBase::Rehash();
 // @f4 0x1407652a0  bscore/BSTScatterTable.h:916
 namespace ns_BSTScatterTableBase_Rehash_bhkNPCollisionObject_BSNavmeshObstacleData {
 // src: modding community
-struct MemoryManager;
 // src: reasoned
-extern "C" void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
 // src: reasoned
-extern "C" void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 // src: reasoned
-extern "C" void MemoryManager_Deallocate(MemoryManager* manager, void* ptr, bool aligned);
 // src: reasoned
 extern "C" void BSCRC32_GenerateCRC_uint64(uint32_t* outHash, uint64_t key, uint32_t seed);
 
 // src: reasoned
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
 // src: reasoned
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 
 // src: modding community
-struct MemoryManager {
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return &MemoryManager_Instance_cbuffer;
-    }
-};
 
 // src: modding community
 struct BSTScatterTable;
@@ -8825,11 +8467,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_bhkNPCollisionObject_BSNavmeshO
     uint32_t uinewsize = (oldCapacity != 0) ? (oldCapacity * 2) : 8;
 
     ScatterEntry* newEntries = static_cast<ScatterEntry*>(
-        MemoryManager_Allocate(
-            MemoryManager::GetSingleton(),
-            static_cast<size_t>(uinewsize) * sizeof(ScatterEntry),
-            0,
-            false));
+        ourMalloc(static_cast<size_t>(uinewsize) * sizeof(ScatterEntry)));
     capacity = uinewsize;
     freeCount = uinewsize;
     entries = newEntries;
@@ -8855,7 +8493,7 @@ void BSTScatterTable::BSTScatterTableBase_Rehash_bhkNPCollisionObject_BSNavmeshO
             }
             ++pentry;
         }
-        MemoryManager_Deallocate(MemoryManager::GetSingleton(), poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_bhkNPCollisionObject_BSNavmeshObstacleData

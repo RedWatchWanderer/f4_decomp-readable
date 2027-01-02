@@ -1,21 +1,12 @@
 #include "f4_common.h"
+#include "NewOverloads.h"
 
 class CombatManager;
-class MemoryManager;
 class CombatManager {
 public:
     void ClearData();
 };
-class MemoryManager {
-    friend class ::CombatManager;
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
 extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatDebugManager;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_CombatPathManager;
@@ -53,10 +44,7 @@ void CombatManager::ClearData()
         this_00 = (*(uint8_t ***)(self + 0x10))[i];
         if (this_00 != (uint8_t *)0x0) {
             CombatGroup_dtor(this_00);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-            }
-            ((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_00), false);
+            operator delete((void *)(this_00));
         }
     }
     for (index2 = 0; index2 < *(uint16_t *)(self + 0x1a); index2++) {
@@ -111,19 +99,13 @@ void CombatManager::ClearData()
     v2 = *(uint8_t **)(self + 0x20);
     if (v2 != (uint8_t *)0x0) {
         BSTScatterTableBase_dtor_int64 ((uint8_t *)((int64_t)v2 + 8));
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-        }
-        ((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v2), false);
+        operator delete((void *)(v2));
     }
     this_01 = *(uint8_t **)(self + 0x28);
     *(uint64_t *)(self + 0x20) = 0;
     if (this_01 != (uint8_t *)0x0) {
         CombatBlackboard_dtor(this_01);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-        }
-        ((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Deallocate((void *)(this_01), false);
+        operator delete((void *)(this_01));
     }
     *(uint64_t *)(self + 0x28) = 0;
     return;

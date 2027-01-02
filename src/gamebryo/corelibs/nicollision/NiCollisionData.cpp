@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <stdint.h>
@@ -37,15 +38,15 @@ uint64_t NiCollisionData_SetModelSpaceABV(uint64_t, uint64_t);
 void NiCollisionData_CopyMembers(NiCollisionData* self, NiCollisionData* pkDest)
 {
     NiCollisionObject_CopyMembers();
-    const uint32_t value2 = self->m_ePropagationMode;
-    pkDest->m_ePropagationMode = value2;
-    const uint32_t value4 = self->m_eCollisionMode;
-    pkDest->m_eCollisionMode = value4;
-    const uint64_t value6 = reinterpret_cast<uint64_t>(self->m_pkModelABV);
-    if (value6 == 0) {
+    const uint32_t propagationMode = self->m_ePropagationMode;
+    pkDest->m_ePropagationMode = propagationMode;
+    const uint32_t collisionMode = self->m_eCollisionMode;
+    pkDest->m_eCollisionMode = collisionMode;
+    const uint64_t modelABV = reinterpret_cast<uint64_t>(self->m_pkModelABV);
+    if (modelABV == 0) {
         return;
     }
-    const uint64_t callResult2 = reinterpret_cast<NiBoundingVolume*>(value6)->Clone();
+    const uint64_t callResult2 = reinterpret_cast<NiBoundingVolume*>(modelABV)->Clone();
     NiCollisionData_SetModelSpaceABV(reinterpret_cast<uint64_t>(pkDest), callResult2);
 }
 }   // namespace ns_NiCollisionData_CopyMembers
@@ -303,8 +304,8 @@ NiCollisionData* NiCollisionData::NiCollisionData_ctor_NiAVObject(NiAVObject* pk
 namespace ns_NiCollisionData_dtor {
 // src: FNV nicollisiondata.cpp teardown; target layout and vtable binding.
 extern const unsigned char NiCollisionData_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
-inline void FreeBuffer(void* data){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(data,false);}
+
+inline void FreeBuffer(void* data){operator delete[](data);}
 struct NiBoundingVolume{virtual void LoadBinary();virtual void SaveBinary();virtual void Delete(unsigned);};struct NiOBBRoot{virtual void Delete(unsigned);};
 struct NiCollisionData{const void* vptr;void* field8;void* m_pkSceneObject;void* field18;void* field20;void* field28;void* field30;NiBoundingVolume* m_pkModelABV;NiBoundingVolume* m_pkWorldABV;NiOBBRoot* m_pkOBBRoot;void* m_pfnCollideCallback;void* m_pvCollideCallbackData;void* m_pkWorldVertex;void* m_pkWorldNormal;void NiCollisionObject_dtor();void NiCollisionData_dtor();};
 void NiCollisionData::NiCollisionData_dtor(){void* buffer=m_pkWorldVertex;vptr=NiCollisionData_vftable;FreeBuffer(buffer);FreeBuffer(m_pkWorldNormal);if(m_pkModelABV)m_pkModelABV->Delete(1);if(m_pkWorldABV)m_pkWorldABV->Delete(1);if(m_pkOBBRoot)m_pkOBBRoot->Delete(1);m_pkOBBRoot=0;NiCollisionObject_dtor();}
@@ -332,11 +333,6 @@ void NiCollisionData_UpdateWorldVertices()
 
 // @f4 0x141be04d0  gamebryo/corelibs/nicollision/NiCollisionData.cpp:462
 namespace ns_NiCollisionData_DestroyWorldVertices {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 class NiPoint3;
 struct NiCollisionData {
     uint8_t unk00[0x60];
@@ -348,10 +344,7 @@ struct NiCollisionData {
 extern "C" void NiCollisionData_DestroyWorldVertices(NiCollisionData* self)
 {
     void* p = self->m_pkWorldVertex;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+    operator delete[](p);
     self->m_pkWorldVertex = nullptr;
     self->m_bWorldVerticesNeedUpdate = 0;
 }
@@ -1218,10 +1211,7 @@ void* ScalarDeletingDestructor(NiCollisionData* object, unsigned int flags)
 {
     NiCollisionData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1379,9 +1369,10 @@ void NiCollisionData::SetPropagationMode(uint32_t ePropagation)
 // @f4 0x141be1220  gamebryo/corelibs/nicollision/NiOBBRoot.inl:32
 // src: PDB 1.10.155 name NiOBBRoot::SetVelocity; description (ours): copies the observed fields in order.
 void NiOBBRoot_SetVelocity(uint32_t* dest, const uint32_t* velocity) {
-    dest[7] = velocity[0];
-    dest[8] = velocity[1];
-    dest[9] = velocity[2];
+    NiOBBRoot* pThis = reinterpret_cast<NiOBBRoot*>(dest);
+    reinterpret_cast<uint32_t&>(pThis->m_velocity.x) = velocity[0];
+    reinterpret_cast<uint32_t&>(pThis->m_velocity.y) = velocity[1];
+    reinterpret_cast<uint32_t&>(pThis->m_velocity.z) = velocity[2];
 }
 
 // @f4 0x142af0720  gamebryo/corelibs/nicollision/NiCollisionData.cpp:25

@@ -10,6 +10,7 @@
 #include <new>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/RefBase.h"
 #include "TESForm.h"
 #include "shared/IFormFactory.h"
@@ -160,12 +161,7 @@ namespace ns_BGSMaterialObject_ClearData {
 extern __declspec(thread) unsigned int etMemContextS;
 
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-extern "C" void MemoryManager_UpdateInitState(char* pBuffer, unsigned int* pFence);
 extern "C" void BSTArrayHeapAllocator_Deallocate(void* pAllocator);
-extern "C" void MemoryManager_Deallocate(void* pManager, void* pMemory, bool aligned);
 
 struct StateGuard
 {
@@ -219,9 +215,7 @@ void BGSMaterialObject::BGSMaterialObject_ClearData() throw()
                 do
                 {
                     void* block = pFiles->pFile;
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+                    MemoryManager::Instance().Deallocate(block, false);
                     ++pFiles;
                 } while (--left);
             };
@@ -509,13 +503,6 @@ BSMaterialObject::BSMaterialObject()
 
 // @f4 0x1404b2500  bscore/BSTArray.inl:155
 namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 struct BufferEntry
 {
     void* data;
@@ -525,9 +512,7 @@ struct BufferEntry
     void Release()
     {
         void* memory = data;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 };
 
@@ -637,22 +622,11 @@ ConcreteFormFactory<BGSMaterialObject, 130>::~ConcreteFormFactory()
 namespace ns_BGSMaterialObject_FILE_DATA_dtor {
 struct FILE_DATA { char* pBuffer; };   // the members used here
 
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BGSMaterialObject_FILE_DATA_dtor(const FILE_DATA* storage)
 {
     void* block = storage->pBuffer;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    operator delete[](block);
 }
 }   // namespace ns_BGSMaterialObject_FILE_DATA_dtor
 
@@ -747,11 +721,6 @@ int LocalPropertyFreeFunc::BGSMaterialObject_PropertyFreeFunc_operator_call(TESF
 
 // @f4 0x1404b2780
 namespace ns_ConcreteFormFactory_BGSMaterialObject_130_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for BGSMaterialObject (form type 0x82).
 struct BGSMaterialObjectFormFactory {
     const void* vtable;
@@ -768,9 +737,7 @@ BGSMaterialObjectFormFactory* BGSMaterialObjectFormFactory_DeletingDestructor(BG
     IFormFactory_UnregisterFormFactory(0x82);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        operator delete(factory);
     }
     return factory;
 }
@@ -781,10 +748,6 @@ namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSMaterialObject {
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_BGSMaterialObject_130_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteObjectFormFactoryOfBGSMaterialObject; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteObjectFormFactoryOfBGSMaterialObject(void* object, uint32_t flags) {
@@ -792,10 +755,7 @@ void* DeleteConcreteObjectFormFactoryOfBGSMaterialObject(void* object, uint32_t 
     IFormFactory_UnregisterFormFactory(130);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -810,10 +770,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* NiPointer_NiProperty_scalar_deleting_dtor(layout::NiPointer_NiProperty* self, uint32_t flags) {
@@ -829,13 +786,7 @@ void* NiPointer_NiProperty_scalar_deleting_dtor(layout::NiPointer_NiProperty* se
 
 // @f4 0x1404b28d0
 namespace ns_BGSMaterialObject_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSMaterialObject_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSMaterialObject_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -843,9 +794,7 @@ void* BGSMaterialObject_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSMaterialObject_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -858,12 +807,7 @@ namespace ns_BSMaterialObject_scalar_deleting_dtor {
 
 class BSMaterialObject;
 
-extern unsigned char MemoryManager_Instance_cbuffer[];  // memory manager initialization buffer
-extern unsigned MemoryManager_Instance_uiinitFence;         // memory manager initialization fence
-
 void BSMaterialObject_dtor(BSMaterialObject* obj);  // ~BSMaterialObject
-void MemoryManager_Deallocate(void* buffer, const void* memory, bool aligned);  // MemoryManager::Deallocate
-void MemoryManager_UpdateInitState(void* buffer, unsigned* fence);                   // MemoryManager::UpdateInitState
 
 BSMaterialObject* BSMaterialObject_scalar_deleting_dtor(BSMaterialObject* self, int flags)
 {
@@ -871,9 +815,7 @@ BSMaterialObject* BSMaterialObject_scalar_deleting_dtor(BSMaterialObject* self, 
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -881,12 +823,6 @@ BSMaterialObject* BSMaterialObject_scalar_deleting_dtor(BSMaterialObject* self, 
 
 // @f4 0x1404b2990
 namespace ns_BGSMaterialObject_FILE_DATA_scalar_deleting_dtor {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
-
 struct FILE_DATA
 {
     void* pBuffer;
@@ -896,17 +832,11 @@ FILE_DATA* BGSMaterialObject_FILE_DATA_scalar_deleting_dtor(FILE_DATA* object, i
 {
     void* block = object->pBuffer;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        MemoryManager::Instance().Deallocate(object, false);
     }
 
     return object;
@@ -978,33 +908,19 @@ template void BSTArray<NiPointer<NiProperty>, BSTArrayHeapAllocator>::Clear(bool
 
 // @f4 0x1404b2ca0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSMaterialObject_130_Create {
-struct MemoryManager;
 struct BGSMaterialObject;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 BGSMaterialObject* BGSMaterialObject_ctor(void* memory);
 
 BGSMaterialObject* ConcreteFormFactory_BGSMaterialObject_130_Create()
 {
     const size_t materialObjectSize = 0xb8;
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, materialObjectSize, 0, false);
+    void* memory = operator new(materialObjectSize);
     return memory ? BGSMaterialObject_ctor(memory) : 0;
 }
 }   // namespace ns_ConcreteFormFactory_BGSMaterialObject_130_Create
 
 // @f4 0x1404b2cf0  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_DestructItems {
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-
 struct BGSMaterialObject_FILE_DATA
 {
     void* pBuffer;
@@ -1023,10 +939,7 @@ void BSTArray_BGSMaterialObject_FILE_DATA_BSTArrayHeapAllocator_DestructItems(BS
     {
         void* block = ploc->pBuffer;
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(block, false);
+        operator delete[](block);
         ++ploc;
     }
 }

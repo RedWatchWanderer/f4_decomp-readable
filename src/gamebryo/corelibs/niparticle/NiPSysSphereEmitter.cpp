@@ -4,6 +4,7 @@
 #include <float.h>
 #include "shared/NiColorA.h"
 #include "types/NiRTTI.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c794f0  gamebryo/corelibs/niparticle/NiPSysSphereEmitter.cpp:75
 struct Object;
@@ -12,7 +13,7 @@ struct Arg1;
 struct Object
 {
 	char pad00[0x78];
-	unsigned int u78;
+	unsigned int m_fEmitterRadius;
 };
 
 struct Arg1
@@ -26,7 +27,7 @@ void NiPSysVolumeEmitter_CopyMembers();
 void NiPSysSphereEmitter_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiPSysVolumeEmitter_CopyMembers();
-	unsigned int u782 = apThis->u78;
+	unsigned int u782 = apThis->m_fEmitterRadius;
 	apArg1->m_fEmitterRadius = u782;
 }
 
@@ -228,10 +229,6 @@ void CreateNS_NiPSysSphereEmitter_Create(void)
 }
 
 // @f4 0x141c79a60
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifier_dtor(void*, int);
 
 void* NiPSysSphereEmitter_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -239,11 +236,7 @@ void* NiPSysSphereEmitter_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -163,22 +163,7 @@ __forceinline void hkReferencedObject::operator delete(void *memory, size_t size
 
 class hkbWorld;
 class hkbCharacter;
-// Earlier listener virtual signatures are not recovered yet.
-class hkbWorldListener
-{
-  public:
-    virtual ~hkbWorldListener();
-    virtual void characterAddedCallback();
-    virtual void characterRemovedCallback();
-    virtual void characterBehaviorChangedCallback();
-    virtual void activeNodesChangedCallback();
-    virtual void characterActivatedCallback();
-    virtual void characterDeactivatedCallback();
-    virtual void eventRaisedCallback();
-    virtual void postGenerateCallback();
-    virtual void postLinkCallback();
-    virtual void worldDeletedCallback(hkbWorld *);
-};
+class hkbWorldListener;
 class hkCriticalSection
 {
   public:
@@ -459,15 +444,7 @@ hkbWorld::hkbWorld(const hkbWorldCinfo &cinfo)
 
 // @f4 0x1418c1940  Havok/behavior/behavior/world/hkbWorld.cpp:132
 namespace ns_hkbWorld_dtor {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-    virtual void* blockAlloc(int) = 0;
-    virtual void blockFree(void*, int) = 0;
-    virtual void* bufAlloc(int&) = 0;
-    virtual void bufFree(void*, int) = 0;
-};
+class hkMemoryAllocator;
 struct hkContainerHeapAllocator
 {
     struct Allocator;
@@ -1319,7 +1296,7 @@ extern "C" {
     __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* lpCriticalSection);
 }
 
-class hkbNode { public: void** vtbl; };
+class hkbNode;
 
 class hkbEvent {
 public:
@@ -1460,7 +1437,7 @@ public:
 
 protected:
   char m_pad0[0x100];
-  StepWorkingData *m_characters;
+  StepWorkingData *m_workingData;
   char m_pad1[8];
   hkbSharedEventQueue *m_sharedEventQueue;
 };
@@ -1468,10 +1445,10 @@ protected:
 // src: PC_PDB_2019 0x1418c3cb0
 void hkbWorld::transferSharedEvents() {
   if (m_sharedEventQueue->m_queue_m_size > 0) {
-    hkLocalPointerMap<const hkbCharacter *, hkbEventQueue *> characterToEventQueue(m_characters->m_numCharacters);
-    hkLocalPointerMap<const hkbCharacter *, int> characterToId(m_characters->m_numCharacters);
-    for (int i = 0; i < m_characters->m_numCharacters; i++) {
-      const hkbCharacter *character = m_characters->m_contexts[i].m_character;
+    hkLocalPointerMap<const hkbCharacter *, hkbEventQueue *> characterToEventQueue(m_workingData->m_numCharacters);
+    hkLocalPointerMap<const hkbCharacter *, int> characterToId(m_workingData->m_numCharacters);
+    for (int i = 0; i < m_workingData->m_numCharacters; i++) {
+      const hkbCharacter *character = m_workingData->m_contexts[i].m_character;
       characterToEventQueue.insert(character, character->m_eventQueue);
       characterToId.insert(character, i);
     }

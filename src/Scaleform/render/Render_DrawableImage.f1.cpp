@@ -98,15 +98,15 @@ uint64_t Scaleform_Render_DICommand_ColorTransform_ctor_DrawableImage(uint8_t *,
 
 void Scaleform_Render_DrawableImage_ColorTransform(uint8_t *self,uint8_t *rect,uint8_t *cxform)
 {
-    int64_t v1;
+    int64_t controlContext;
     uint64_t v3;
     __m128 buf_88[2];
     struct { uint8_t **f0; int64_t *f1; int64_t *f2; uint8_t rest[56]; } m_s68;
 
     uint64_t s18 = security_cookie ^ (uint64_t)buf_88;
     uint8_t *this_00 = (uint8_t *) Scaleform_Render_DICommand_ColorTransform_ctor_DrawableImage((uint8_t *)&m_s68.f0,self,rect,cxform);
-    if ((*(int64_t *)(self + 0xb0) != 0) && (v1 = *(int64_t *)(*(int64_t *)(self + 0xb0) + 0x148), v1 != 0)) {
-        ((Scaleform::Render::ContextImpl::Context*)v1)->DIChangesRequired = 1;
+    if ((*(int64_t *)(self + 0xb0) != 0) && (controlContext = *(int64_t *)(*(int64_t *)(self + 0xb0) + 0x148), controlContext != 0)) {
+        ((Scaleform::Render::ContextImpl::Context*)controlContext)->DIChangesRequired = 1;
     }
     bool v2 = ((Scaleform::Render::DICommand *)(this_00))->ExecuteSWOnAddCommand((Scaleform::Render::DrawableImage *)(self));
     if (!v2) {
@@ -685,24 +685,11 @@ template<class T, class Accessor> class List2
 };
 }
 namespace Scaleform {
-class SysAllocBase
-{
-};
-}
-namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
 class RefCountImplCore
-{
-};
-class RefCountNTSImplCore
 {
 };
 class RefCountImpl : public RefCountImplCore
@@ -868,9 +855,6 @@ public:
     inline const EntryData* GetReadOnlyDataBase() const;
     inline Entry*       GetParent() const { return pParent; }
 };
-struct EntryListAccessor
-{
-};
 class EntryData
 {
 public:
@@ -950,11 +934,6 @@ namespace Scaleform { namespace Render {
         static Matrix3x4    Identity;
     };
     typedef Matrix3x4<float> Matrix3F;
-}}
-namespace Scaleform { namespace Render {
-class StateData
-{
-};
 }}
 namespace Scaleform { namespace Render {
 template <typename T>

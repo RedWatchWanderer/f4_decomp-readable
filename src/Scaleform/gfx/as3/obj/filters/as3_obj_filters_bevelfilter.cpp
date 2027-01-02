@@ -1942,7 +1942,7 @@ void Scaleform_GFx_AS3_Value_Pick_GlowFilter(void* a_first, void* v, Less a_pred
 namespace ns_Scaleform_GFx_AS3_Impl_ConvertUnsafe_ctor_fl_filters {
 
 struct Holder { char pad[1]; };
-struct Value { char pad[1]; };
+struct Value;
 
 void Scaleform_GFx_AS3_Value_AssignUnsafe_Object(Value* target, Counted* value);
 void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(Counted* value);
@@ -1979,21 +1979,7 @@ namespace Scaleform
 {
     typedef unsigned __int64 UPInt;
 
-    class MemoryHeap
-    {
-    public:
-        virtual void vf00();
-        virtual void vf08();
-        virtual void vf10();
-        virtual void vf18();
-        virtual void vf20();
-        virtual void vf28();
-        virtual void vf30();
-        virtual void vf38();
-        virtual void vf40();
-        virtual void vf48();
-        virtual void* Alloc(UPInt size, unsigned flags);
-    };
+    class MemoryHeap;
 }
 
 // Scaleform::Memory::pGlobalHeap
@@ -2262,11 +2248,11 @@ void* Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_ctor(BevelFilter* apArg
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apArg1);
     apArg1->FilterData = 0;
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_vftable;
-    void* result2 = Scaleform_Memory_pGlobalHeap->Alloc(0 + 0x48, 0);
+    void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0 + 0x48, 0);
     void* value4 = 0;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        void* result3 = Scaleform_Render_BevelFilter_ctor_uint(result2, 4.0f, 4.0f, 0 + 1);
+        void* result3 = Scaleform_Render_BevelFilter_ctor_uint(memory, 4.0f, 4.0f, 0 + 1);
         value4 = result3;
     }
     if (apArg1->FilterData != 0)
@@ -2815,12 +2801,11 @@ void* Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_ctor(ColorMatrixF
     Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(apArg1);
     apArg1->FilterData = 0;
     (&apArg1->m0)[0] = Scaleform_GFx_AS3_Instances_fl_filters_ColorMatrixFilter_vftable;
-    void* result2 = Scaleform_Memory_pGlobalHeap->Alloc(0 + 0x68, 0);
+    void* memory = Scaleform_Memory_pGlobalHeap->Alloc(0 + 0x68, 0);
     void* value4 = 0;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        void* result3 = Scaleform_Render_ColorMatrixFilter_ctor(result2);
-        value4 = result3;
+        value4 = Scaleform_Render_ColorMatrixFilter_ctor(memory);
     }
     if (apArg1->FilterData != 0)
     {
@@ -2905,7 +2890,7 @@ namespace Scaleform {
 namespace GFx {
 namespace AS3 {
 namespace InstanceTraits {
-class Traits {};
+class Traits;
 }
 namespace Instances {
 namespace fl {
@@ -3986,6 +3971,27 @@ void Scaleform_GFx_AS3_ClassTraits_fl_filters_DisplacementMapFilter_dtor(Displac
 
 // @f4 0x1423dc550
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+namespace Instances
+{
+namespace fl_display
+{
+struct BitmapData
+{
+    char pad0[0x20];
+    unsigned long RefCount; // +0x20
+};
+}
+}
+}
+}
+}
+
 extern "C" void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void* self);
 extern "C" void Scaleform_RefCountImpl_Release(void* self);
 extern "C" void Scaleform_GFx_AS3_Instance_dtor(void* self);
@@ -4003,10 +4009,10 @@ extern "C" void Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_dto
         if (reinterpret_cast<uintptr_t>(p) & 1) {
             self->MapBitmap = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(p) - 1);
         } else {
-            uint32_t v = *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x20);
+            uint32_t v = reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_display::BitmapData*>(p)->RefCount;
             if ((v & 0x3FFFFF) != 0) {
                 v -= 1;
-                *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(p) + 0x20) = v;
+                reinterpret_cast<Scaleform::GFx::AS3::Instances::fl_display::BitmapData*>(p)->RefCount = v;
                 Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(p);
             }
         }
@@ -5236,9 +5242,7 @@ uint64_t Scaleform_GFx_AS3_Instances_fl_filters_DisplacementMapFilter_scalar_del
     }
     Scaleform_GFx_AS3_Instance_dtor(arg1);
     if ((static_cast<uint8_t>(arg2) & 1) != 0) {
-        const uint64_t value871 = Scaleform_Memory_pGlobalHeap;
-        const uint64_t value971 = *reinterpret_cast<const uint64_t*>(value871);
-        reinterpret_cast<MemoryHeap*>(value871)->Free(arg1);
+        reinterpret_cast<MemoryHeap*>(Scaleform_Memory_pGlobalHeap)->Free(arg1);
     }
     return arg1;
 }
@@ -6292,43 +6296,11 @@ namespace Scaleform
     {
         class ASStringManager;
 
-        struct ASStringNode
-        {
-            void AddRef() { ++RefCount; }
-            void Release()
-            {
-                if (--RefCount == 0)
-                    ReleaseNode();
-            }
-            void ReleaseNode();
+        struct ASStringNode;
 
-            const char* pData;
-            ASStringManager* pManager;
-            ASStringNode* pNextAlloc;
-            unsigned int RefCount;
-            unsigned int HashFlags;
-            unsigned int Size;
-        };
+        class ASString;
 
-        class ASString
-        {
-        public:
-            explicit ASString(ASStringNode* pnode) : pNode(pnode) { pNode->AddRef(); }
-            ~ASString() { pNode->Release(); }
-
-            ASStringNode* pNode;
-        };
-
-        class ASStringManager
-        {
-        public:
-            ASStringNode* CreateConstStringNode(const char* pstr, UPInt length, unsigned long stringFlags);
-            ASString CreateConstString(const char* pstr, UPInt length, unsigned long stringFlags = 0)
-            {
-                return ASString(CreateConstStringNode(pstr, length, stringFlags));
-            }
-            ASString CreateConstString(const char* pstr) { return CreateConstString(pstr, strlen(pstr)); }
-        };
+        class ASStringManager;
 
         namespace AS3
         {
@@ -6434,9 +6406,7 @@ namespace Scaleform
                 {
                     class Object;
 
-                    class Namespace : public GASRefCountBase
-                    {
-                    };
+                    class Namespace;
                 }
             }
 
@@ -6522,15 +6492,7 @@ namespace Scaleform
                 } value;
             };
 
-            class Multiname
-            {
-            public:
-                Multiname(Instances::fl::Namespace& ns, const Value& name);
-
-                unsigned int Kind;
-                SPtr<Instances::fl::Namespace> Obj;
-                Value Name;
-            };
+            class Multiname;
 
             class Traits;
             class VMAbcFile;
@@ -6559,15 +6521,6 @@ namespace Scaleform
                     class XMLList;
                     class GlobalObject;
                 }
-            }
-
-            namespace Abc
-            {
-                class MbiInd
-                {
-                public:
-                    long Ind;
-                };
             }
 
             struct ArrayDefaultPolicy
@@ -6615,58 +6568,11 @@ namespace Scaleform
                 T DefaultValue;
             };
 
-            class VSBase
-            {
-            public:
-                Value* pCurrent;
-                Value* pStack;
-            };
-
-            class ValueStack : public VSBase
-            {
-            public:
-                struct Page;
-
-                Page* pCurrentPage;
-                Page* pReserved;
-            };
-
             class VRFBase
             {
             public:
                 Value* pRF;
                 UPInt ReservedNum;
-            };
-
-            class ValueRegisterFile : public VRFBase
-            {
-            public:
-                struct Page;
-
-                unsigned short MaxReservedPageSize;
-                unsigned short MaxAllocatedPageSize;
-                Page* pCurrentPage;
-                Page* pReserved;
-            };
-
-            class CallFrame
-            {
-            public:
-                bool DiscardResult;
-                bool ACopy;
-                unsigned __int64 ScopeStackBaseInd;
-                const unsigned __int64* CP;
-                ValueRegisterFile* pRegisterFile;
-                MemoryHeap* pHeap;
-                VMAbcFile* pFile;
-                Abc::MbiInd MBIIndex;
-                const ArrayDH<Value, 2>* pSavedScope;
-                const Traits* OriginationTraits;
-                ArrayDH<Value, 2>* pScopeStack;
-                Value* PrevInitialStackPos;
-                SPtr<Instances::fl::Namespace> DefXMLNamespace;
-                Value* PrevFirstStackPos;
-                Value Invoker;
             };
 
             enum BuiltinType
@@ -6682,59 +6588,7 @@ namespace Scaleform
                 ASStringManager* pStringManager;
             };
 
-            class StringManager : public ASStringBuiltinManagerT<BuiltinType, 65>
-            {
-            public:
-                ASString CreateConstString(const char* pstr) { return pStringManager->CreateConstString(pstr); }
-            };
-
-            class VM
-            {
-            public:
-                class GCGuard
-                {
-                public:
-                    RefCountCollector<328>* pRCC;
-                };
-
-                virtual ~VM();
-
-                StringManager& GetStringManager() const { return StringManagerRef; }
-                Instances::fl::Namespace& GetPublicNamespace() const { return *PublicNamespace.GetPtr(); }
-
-                bool Initialized;
-                bool InDestructor;
-                bool LoadingAbcFile;
-                StringManager& StringManagerRef;
-                GCGuard GC;
-                FlashUI& UI;
-                int InInitializer;
-                MemoryHeap* MHeap;
-                SPtr<XMLSupport> XMLSupport_;
-                ValueStack OpStack;
-                ValueRegisterFile RegisterFile;
-                ArrayDH<Value, 2> ScopeStack;
-                bool HandleException;
-                Value ExceptionObj;
-                ArrayLH<Instances::fl::GlobalObject*, 2> GlobalObjects;
-                ArrayPagedCC<CallFrame, 6, 64, 329> CallStack;
-                SPtr<VMAppDomain> SystemDomain;
-                SPtr<VMAppDomain> CurrentDomain;
-                SPtr<Instances::fl::Namespace> PublicNamespace;
-            };
-
-            class ASVM : public VM
-            {
-            public:
-                template <class T>
-                bool ConstructInstance(SPtr<T>& result, Object* _class, unsigned argc, const Value* argv)
-                {
-                    return _constructInstance(reinterpret_cast<SPtr<Object>&>(result), _class, argc, argv);
-                }
-
-            private:
-                bool _constructInstance(SPtr<Object>& result, Object* _class, unsigned argc, const Value* argv);
-            };
+            class VM;
 
             class Slots
             {
@@ -7826,29 +7680,7 @@ namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_angleSet {
 extern "C" float cosf_2(float x);
 extern "C" float sinf_2(float x);
 
-struct BevelFilter {
-    virtual void* FUN_0000();
-    virtual void* FUN_0008();
-    virtual void* FUN_0010();
-    virtual void* FUN_0018();
-    virtual void* FUN_0020();
-    virtual void* FUN_0028();
-    virtual void* FUN_0030();
-    virtual void* FUN_0038();
-    virtual void* FUN_0040();
-    virtual void* FUN_0048();
-    virtual void* FUN_0050();
-    virtual void* FUN_0058();
-    virtual void* FUN_0060();
-    virtual void* FUN_0068();
-    virtual void* FUN_0070();
-    virtual void* FUN_0078();
-    virtual void* FUN_0080();
-    virtual void* FUN_0088();
-    virtual void* FUN_0090();
-    virtual void* FUN_0098();
-    virtual void* FUN_00a0();
-};
+struct BevelFilter;
 
 struct Sub {
     uint8_t unk00[0x28];
@@ -7916,7 +7748,7 @@ struct BevelFilter
 struct Object
 {
     char pad000[0x20];
-    float m_f20;  // 0x20
+    float Params_BlurX;  // 0x20
 };
 
 // Stores the scaled value as a double.
@@ -7924,7 +7756,7 @@ struct Object
 void BevelFilter::blurXGet(double* result)
 {
     Object* obj = (Object*)m_pVtbl->GetBevelFilterData(this);
-    *result = (double)(obj->m_f20 * 0.05f);
+    *result = (double)(obj->Params_BlurX * 0.05f);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurXGet
 
@@ -8089,7 +7921,6 @@ struct Result0
 void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurXSet(BevelFilter* apThis, void*, double value)
 {
 	Result0* r0 = apThis->GetBevelFilterData();
-	Result0* v0 = r0;
 	r0->f20 = (float)value * 20.0f;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurXSet
@@ -8181,7 +8012,7 @@ struct BevelFilter
 struct Object
 {
     char pad000[0x24];
-    float m_f24;  // 0x24
+    float Params_BlurY;  // 0x24
 };
 
 // Stores the scaled value as a double.
@@ -8189,7 +8020,7 @@ struct Object
 void BevelFilter::blurYGet(double* result)
 {
     Object* obj = (Object*)m_pVtbl->GetBevelFilterData(this);
-    *result = (double)(obj->m_f24 * 0.05f);
+    *result = (double)(obj->Params_BlurY * 0.05f);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurYGet
 
@@ -8357,7 +8188,6 @@ struct Result0
 void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurYSet(BevelFilter* apThis, void*, double value)
 {
 	Result0* r0 = apThis->GetBevelFilterData();
-	Result0* v0 = r0;
 	r0->f24 = (float)value * 20.0f;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_blurYSet
@@ -9691,7 +9521,7 @@ struct BevelFilter
 struct Object
 {
     char pad000[0x3c];
-    float m_f3c;  // 0x3c
+    float Distance;  // 0x3c
 };
 
 // Stores the scaled value as a double.
@@ -9699,7 +9529,7 @@ struct Object
 void BevelFilter::distanceGet(double* result)
 {
     Object* obj = (Object*)m_pVtbl->GetBevelFilterData(this);
-    *result = (double)(obj->m_f3c * 0.05f);
+    *result = (double)(obj->Distance * 0.05f);
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_distanceGet
 
@@ -9756,14 +9586,7 @@ namespace GFx
 {
 namespace AS3
 {
-class Value
-{
-public:
-    unsigned long Flags;
-    uint8_t pad08[8 - sizeof(unsigned long)];
-    uint64_t Bonus;
-    uint64_t value;
-};
+class Value;
 
 namespace Instances
 {
@@ -11040,6 +10863,18 @@ void DisplacementMapFilter::modeSet(const Value&, const ASString& value)
 
 // @f4 0x1423e08f0  Scaleform/gfx/as3/obj/filters/as3_obj_filters_bevelfilter.cpp:188
 namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualityGet {
+namespace Scaleform
+{
+namespace Render
+{
+struct BevelFilter
+{
+    char pad0[0x1C];
+    unsigned int Params_Passes; // +0x1C
+};
+}
+}
+
 class BevelFilter {
 public:
     virtual void ReservedSlot0() = 0;
@@ -11068,8 +10903,7 @@ public:
 void Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualityGet(uint64_t self, uint64_t result)
 {
     const uint64_t callResult1 = reinterpret_cast<BevelFilter*>(self)->GetBevelFilterData();
-    const uint32_t value3 = *reinterpret_cast<const uint32_t*>(callResult1 + 0x1c);
-    *reinterpret_cast<uint32_t*>(result) = value3;
+    *reinterpret_cast<uint32_t*>(result) = reinterpret_cast<Scaleform::Render::BevelFilter*>(callResult1)->Params_Passes;
 }
 }   // namespace ns_Scaleform_GFx_AS3_Instances_fl_filters_BevelFilter_qualityGet
 

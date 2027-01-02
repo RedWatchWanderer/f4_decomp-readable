@@ -21,6 +21,7 @@
 #include "types/CombatBehaviorController.h"
 #include "types/CombatBlackboard.h"
 #include "enums/CombatSuppressiveFireBehavior_TYPE.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1409b5550  game/ai/combat/CombatTacticalUtilities.cpp:200
 namespace ns_CombatSuppressiveFireRequest_ctor {
@@ -385,11 +386,9 @@ float CombatSuppressiveFireRequest::CalculateSuppressorScore(Actor* apSuppressor
                 if (ftimeUntilReload > fCombatSuppressiveFireReloadCheckCoverTime_uValue_str || !apSuppressor->IsAttackingFromCover())
                 {
                     fscore = fCombatSuppressiveFireScoreDistance_uValue_str * fCombatSuppressiveFireScoreDistance_uValue_str / fsquaredDistance;
-                    if (fscore >= fCombatSuppressiveFireScoreDistanceMax_uValue_str)
-                        fscore = fCombatSuppressiveFireScoreDistanceMax_uValue_str;
+                    fscore = BSMIN(fscore, fCombatSuppressiveFireScoreDistanceMax_uValue_str);
                     float fAngleScore = fCombatSuppressiveFireScoreAngle_uValue_str * DEG_1_CombatTacticalUtilities / fabsf(fAngleDelta);    // the clamped angle factor, adjusted below (the PDB lists no such local)
-                    if (fAngleScore >= fCombatSuppressiveFireScoreAngleMax_uValue_str)
-                        fAngleScore = fCombatSuppressiveFireScoreAngleMax_uValue_str;
+                    fAngleScore = BSMIN(fAngleScore, fCombatSuppressiveFireScoreAngleMax_uValue_str);
                     fscore *= fAngleScore;
                     float fReloadFactor;    // the reload factor, assigned in the branches below (the PDB lists no such local)
                     if (ftimeUntilReload < fCombatSuppressiveFireReloadCheckTime_uValue_str)

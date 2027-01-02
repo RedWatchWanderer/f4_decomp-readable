@@ -1078,9 +1078,7 @@ int hkbInternal_hks_netTransport_Create(void* apArg1, int apArg2, unsigned char 
 
 // @f4 0x141a14270  Havok/script/vm/debugger/netTransportTCPIP.cpp:43
 namespace ns_hkbInternal_hks_netTransport_Destroy {
-struct Debugger {
-    unsigned long long opaque;
-};
+struct Debugger;
 
 class netTransport {
 public:
@@ -1407,8 +1405,8 @@ int hkbInternal_hks_netTransportTCPIP_CheckForNewClient(netTransportTCPIP* apArg
     int result2 = hkbInternal_hks_netTransportTCPIP_isInvalidSocket(result);
     if (result2 != 0)
     {
-        int result3 = hkbInternal_hks_netTransportTCPIP_getNetworkErrorCode(apArg1);
-        if (result3 != 0x2733)
+        int networkErrorCode = hkbInternal_hks_netTransportTCPIP_getNetworkErrorCode(apArg1);
+        if (networkErrorCode != 0x2733)
         {
             int result4 = hkbInternal_hks_netTransportTCPIP_isInvalidSocket(apArg1->m_sock);
             if (result4 != 0)
@@ -2986,12 +2984,7 @@ namespace hkbInternal
     {
         class LuaObject;
 
-        class LuaState
-        {
-        public:
-            int Equal(const LuaObject& index1, const LuaObject& index2);
-            int LessThan(const LuaObject& index1, const LuaObject& index2);
-        };
+        class LuaState;
 
         class LuaObject
         {
@@ -3583,7 +3576,7 @@ struct HksFile {
 };
 
 // src: PC_PDB_2019 0x141a16d40
-int hksf_feof(HksFile* file)
+int hksf_pclose(HksFile* file)
 {
     return _pclose(file->m_file);
 }
@@ -3619,7 +3612,7 @@ struct HksFile
 };
 
 // Reports whether the file's stream has hit its end.
-int hksf_fgetc(HksFile* file)
+int hksf_feof(HksFile* file)
 {
     return feof(file->m_file);
 }
@@ -3988,8 +3981,8 @@ struct LuaStateOutFile;
 struct LuaStateOutFile
 {
     void* m0; // +0x0
-    void* m8; // +0x8
-    unsigned char m10; // +0x10
+    void* m_file; // +0x8
+    unsigned char m_fileOwner; // +0x10
 };
 
 extern unsigned char hkbInternal_LuaPlus_LuaStateOutFile_vftable[];
@@ -3997,9 +3990,9 @@ void hkbInternal_LuaPlus_LuaStateOutFile_Open(LuaStateOutFile*, hkbInternal::lua
 
 void* hkbInternal_LuaPlus_LuaStateOutFile_ctor_lua_State(LuaStateOutFile* apArg1, hkbInternal::lua_State* s, const char* fileName)
 {
-    apArg1->m8 = 0;
+    apArg1->m_file = 0;
     apArg1->m0 = hkbInternal_LuaPlus_LuaStateOutFile_vftable;
-    apArg1->m10 = 0;
+    apArg1->m_fileOwner = 0;
     hkbInternal_LuaPlus_LuaStateOutFile_Open(apArg1, s, fileName);
     return apArg1;
 }
@@ -4081,9 +4074,7 @@ namespace ns_hkbInternal_LuaPlus_LuaStateOutFile_Print {
 
 namespace hkbInternal
 {
-    struct HksFile
-    {
-    };
+    struct HksFile;
 
     // The printf-style helper of the Lua file interface.
     int hksf_fprintf(HksFile* pFile, char const* pfmt, ...);

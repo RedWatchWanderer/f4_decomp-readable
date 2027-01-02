@@ -395,14 +395,6 @@ public:
 };
 
 // src: PC_PDB_2019 0x140c04260 (GetSize); src: PDB 1.10.155 (class PipboyArray: base, Elements; size 0x80)
-class PipboyArray : public PipboyValue
-{
-public:
-    unsigned int GetSize() const;
-
-    BSTArray<PipboyValue*, BSTArrayHeapAllocator> Elements;  // 18
-    uint8_t unknown030[0x50];
-};
 
 // src: PDB 1.10.155 (base; the size, 0x68)
 class TESBoundObject : public TESForm
@@ -991,11 +983,7 @@ public:
     T Value;   // 18
 };
 
-// src: RTTI (PipboyObject, reduced)
-class PipboyObject : public PipboyValue
-{
-public:
-};
+class PipboyObject;
 
 PipboyPrimitiveValue<int>* PipboyObject_GetPrimitiveMember_int_PipboyQuestMenu(PipboyObject* apObject, const BSFixedString& aName);     // PipboyObject::GetPrimitiveMember<int>
 PipboyPrimitiveValue<float>* PipboyObject_GetPrimitiveMember_float(PipboyObject* apObject, const BSFixedString& aName);   // PipboyObject::GetPrimitiveMember<float>
@@ -1078,12 +1066,12 @@ void SetComparisonDifference_float(void* aValueID, void* apItemObj, void* apComp
     PipboyPrimitiveValue_float* r = PipboyObject_GetPrimitiveMember_float(pitemEntry, &PipboyInventoryData_ValueKeySC);
     float itemVal = r->Value;
 
-    float xmm6;
+    float compareVal;
     if (pcompareEntry) {
         PipboyPrimitiveValue_float* s = PipboyObject_GetPrimitiveMember_float(pcompareEntry, &PipboyInventoryData_ValueKeySC);
-        xmm6 = s->Value;
+        compareVal = s->Value;
     } else {
-        xmm6 = 0.0f;
+        compareVal = 0.0f;
     }
 
     void* pdifferenceVal = PipboyObject_GetPrimitiveMember_float(pitemEntry, &PipboyInventoryData_DifferenceKeySC);
@@ -1096,14 +1084,14 @@ void SetComparisonDifference_float(void* aValueID, void* apItemObj, void* apComp
         return;
     }
 
-    float diff = itemVal - xmm6;
+    float diff = itemVal - compareVal;
     float* pu = (float*)((char*)pdifferenceVal + 0x18);
     if (diff != *pu) {
         *pu = diff;
         reinterpret_cast<VObj*>(pdifferenceVal)->OnValueChanged();
     }
 
-    int rv = PipboyInventoryUtils_GetComparisonDiff(itemVal, xmm6);
+    int rv = PipboyInventoryUtils_GetComparisonDiff(itemVal, compareVal);
     int* pw = (int*)((char*)w + 0x18);
     if (*pw != rv) {
         *pw = rv;
@@ -1173,29 +1161,29 @@ int ItemEntrySorter_ItemCardValueSorter(void* self, PipboyObject* apP0, PipboyOb
 {
     PipboyObject* pvalueEntry0 = GetItemCardEntry(apP0, arEntryName);
     PipboyObject* pvalueEntry1 = GetItemCardEntry(apP1, arEntryName);
-    int result = CompareNullable(pvalueEntry0, pvalueEntry1);
-    if (!pvalueEntry0 || !pvalueEntry1) return result;
+    int retVal = CompareNullable(pvalueEntry0, pvalueEntry1);
+    if (!pvalueEntry0 || !pvalueEntry1) return retVal;
     PipboyPrimitiveValue_unsigned_int* ptype = PipboyObject_GetPrimitiveMember_unsigned_int_PipboyMapMenu(pvalueEntry0, PipboyInventoryData_ValueTypeKeySC);
     switch (ptype->Value) {
     case 0: {
         PipboyPrimitiveValue_int* a = PipboyObject_GetPrimitiveMember_int_PipboyQuestMenu(pvalueEntry0, PipboyInventoryData_ValueKeySC);
         PipboyPrimitiveValue_int* b = PipboyObject_GetPrimitiveMember_int_PipboyQuestMenu(pvalueEntry1, PipboyInventoryData_ValueKeySC);
-        result = CompareNullable(a, b);
-        if (!a || !b) return result;
-        if (a->Value < b->Value) result = 1;
-        else if (a->Value > b->Value) result = -1;
+        retVal = CompareNullable(a, b);
+        if (!a || !b) return retVal;
+        if (a->Value < b->Value) retVal = 1;
+        else if (a->Value > b->Value) retVal = -1;
         break;
     }
     case 2: {
         PipboyPrimitiveValue_float* a = PipboyObject_GetPrimitiveMember_float(pvalueEntry0, PipboyInventoryData_ValueKeySC);
         PipboyPrimitiveValue_float* b = PipboyObject_GetPrimitiveMember_float(pvalueEntry1, PipboyInventoryData_ValueKeySC);
-        result = CompareNullable(a, b);
-        if (!a || !b) return result;
-        if (a->Value < b->Value) result = 1;
-        else if (a->Value > b->Value) result = -1;
+        retVal = CompareNullable(a, b);
+        if (!a || !b) return retVal;
+        if (a->Value < b->Value) retVal = 1;
+        else if (a->Value > b->Value) retVal = -1;
         break;
     }
     }
-    return result;
+    return retVal;
 }
 }   // namespace ns_ItemEntrySorter_ItemCardValueSorter

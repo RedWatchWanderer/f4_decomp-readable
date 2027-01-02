@@ -13,7 +13,7 @@
 #include "NiPoint3.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSimpleList.h"
 #include "BSPointerHandle.h"
 #include "TESObjectREFR.h"
@@ -88,27 +88,6 @@ public:
     uint8_t pad08[0x12];
     uint8_t formType;   // +1A
     uint8_t pad1B[5];
-};
-// A form with bounds.  src: PC_PDB_2019 (class name)
-class TESBoundObject : public TESForm {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundObject();
-    virtual ~TESBoundObject();
-    uint8_t pad20[0x48];
-};
-// A form with bounds and animations.  src: PC_PDB_2019 (class name)
-class TESBoundAnimObject : public TESBoundObject {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundAnimObject();
-    virtual ~TESBoundAnimObject();
-};
-// A form's name.  src: PC_PDB_2019 (class name and field name)
-class TESFullName : public BaseFormComponent {
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString fullName;   // +08
 };
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
@@ -256,12 +235,6 @@ public:
 
 struct TESCondition {
     TESConditionItem* pHead;
-};
-
-
-class TESFullName : public BaseFormComponent {
-public:
-    BSFixedString cFullName;
 };
 
 
@@ -1174,12 +1147,6 @@ class SceneResultsCallBack : public REFREventCallbacks::IEventCallback {
 public:
   unsigned int iSceneFormID;
   explicit SceneResultsCallBack(unsigned int formID) : iSceneFormID(formID) {}
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
-  static void operator delete(void *p) {
-    MemoryManager::Instance().Deallocate(p, false);
-  }
   virtual ~SceneResultsCallBack();
   virtual void operator()();
   virtual bool Save(BSStorage &) const;
@@ -1409,8 +1376,8 @@ public:
       ptr->Release();
   }
   void Set(T *const &value) throw() {
-    T *old = ptr;
-    if (old != value) {
+    if (ptr != value) {
+      T* old = ptr;
       if (value)
         _InterlockedIncrement(&value->refCount);
       ptr = value;
@@ -1530,8 +1497,6 @@ class SceneResultsCallBack : public REFREventCallbacks::IEventCallback {
 public:
     unsigned int iSceneFormID;
     explicit SceneResultsCallBack(unsigned int formID) : iSceneFormID(formID) {}
-    static void* operator new(size_t size) throw() { return MemoryManager::Instance().Allocate(size, 0, false); }
-    static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
     virtual ~SceneResultsCallBack();
     virtual void operator()();
     virtual bool Save(BSStorage&) const;
@@ -2107,7 +2072,6 @@ public:
 };
 extern MenuTopicManager* BSTSingletonSDMBase_pinstanceS_MenuTopicManager; // MenuTopicManager::pinstanceS
 
-class IPostAnimationChannelUpdateFunctor { public: virtual ~IPostAnimationChannelUpdateFunctor(); };
 class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
 class BSSubGraphActivationUpdate;
@@ -2126,7 +2090,6 @@ class MagicItem;
 class CastPowerItem;
 class TESRace;
 class Perks;
-struct Modifiers { float fModifiers[3]; };
 
 
 template <class Key, class Value> class BSTDefaultScatterTable;
@@ -3132,8 +3095,7 @@ public:
     virtual void DeleteThis();
     volatile long refCount;
     void DecRef() {
-        unsigned count = _InterlockedDecrement(&refCount);
-        if (!(count & 0x3ff)) DeleteThis();
+        if ((_InterlockedDecrement(&refCount) & 0x3ff) == 0) DeleteThis();
     }
 };
 class TESForm {
@@ -3183,14 +3145,14 @@ public:
       m_pObject->DecRef();
   }
   void Set(T *value) {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->DecRef();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->DecRef();
+      }
   }
 };
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -3206,20 +3168,26 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(
-      const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
-      NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      out.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
-        out.Set(0);
+        const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
+        NiPointer<T> &out)
+  {
+      const unsigned int bits = handle.value;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          out.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(out.m_pObject->refCount) >> 11) != index)
+          {
+              out.Set(0);
+          }
       }
-    } else
-      out.Set(0);
-    return out.m_pObject != 0;
+      else
+      {
+          out.Set(0);
+      }
+      return out.m_pObject != 0;
   }
 };
 struct AliasReference : NiPointer<TESObjectREFR> {
@@ -3938,11 +3906,6 @@ public:
 template <class Handle>
 class BSPointerHandleManager {
 public:
-    // src: PC_PDB_2019 BSPointerHandleManager<BSUntypedPointerHandle<21,5> >::Entry
-    struct Entry {
-        unsigned int iHandleEntryBits;
-        NiPointer<BSHandleRefObject> spPointer;
-    };
 };
 
 

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include "types/BSSysInfoSystemUtility.h"
@@ -122,7 +122,7 @@ class Resettable
 public:
     virtual void v0();
     virtual void v1();
-    virtual void Reset();       // 0x10
+    virtual void Destroy();       // 0x10
 };
 
 struct Manager;
@@ -180,9 +180,9 @@ void BSSystemUtility::BSSystemUtility_Destroy()
 {
     UserEngaged = 0;
     BSSysInfoSystemUtility_Destroy(BSSysInfoSystemUtility_QInstance());
-    BSDiscBootSystemUtility_QInstance()->Reset();
-    BSSaveDataSystemUtility_QInstance()->Reset();
-    BSSystemUtilitiesStrings_QInstance()->Reset();
+    BSDiscBootSystemUtility_QInstance()->Destroy();
+    BSSaveDataSystemUtility_QInstance()->Destroy();
+    BSSystemUtilitiesStrings_QInstance()->Destroy();
     BSGameDataSystemUtility_Destroy(BSGameDataSystemUtility_QInstance());
     BSCacheDriveSystemUtility_Destroy(BSCacheDriveSystemUtility_QInstance());
     memset(cTitle, 0, sizeof(cTitle));
@@ -323,7 +323,7 @@ namespace ns_BSSystemUtility_DisplaySelectUserDialog {
 class BSSystemUtility
 {
 public:
-    void DisplayNoUserWarningDialog();
+    void DisplaySelectUserDialog();
 
 private:
     virtual void Slot0();
@@ -341,7 +341,7 @@ private:
 };
 
 // src: PC_PDB_2019 0x14292c710
-void BSSystemUtility::DisplayNoUserWarningDialog()
+void BSSystemUtility::DisplaySelectUserDialog()
 {
     DisplayNoUserWarningDialogImpl();
 }
@@ -797,11 +797,7 @@ struct Object3
     virtual void* _Delete_this(bool);
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSSystemUtility_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, BSSystemUtility*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 BSSystemUtility* BSSystemUtility_scalar_deleting_dtor(BSSystemUtility* apArg1, int apArg2)
 {
@@ -819,11 +815,7 @@ BSSystemUtility* BSSystemUtility_scalar_deleting_dtor(BSSystemUtility* apArg1, i
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

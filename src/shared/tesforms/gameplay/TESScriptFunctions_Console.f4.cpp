@@ -14,6 +14,7 @@
 #include "NiRefObject.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "TESForm.h"
 #include "TESObjectREFR.h"
@@ -570,7 +571,6 @@ struct BSStreamObjectRefMap {
     void* traits;
     char table[0x30];
     ~BSStreamObjectRefMap() { BSTScatterTableBase_dtor_NiObjectNET(table); }
-    static void operator delete(void* object) { MemoryManager::Instance().Deallocate(object, false); }
 };
 class BSStream : public NiStream {
 public:
@@ -1149,8 +1149,7 @@ public:
   virtual void DeleteThis();
   __forceinline void Release() throw() { DeleteThis(); }
   void DecRefCount() throw() {
-    unsigned count = _InterlockedDecrement(reinterpret_cast<long *>(&refCount));
-    if ((count & 0x3ff) == 0)
+    if ((_InterlockedDecrement(reinterpret_cast<long *>(&refCount)) & 0x3ff) == 0)
       Release();
   }
   void IncRefCount() throw() {
@@ -1203,14 +1202,14 @@ public:
       m_pObject->DecRefCount();
   }
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      m_pObject = value;
-      if (old)
-        old->DecRefCount();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              value->IncRefCount();
+          m_pObject = value;
+          if (old)
+              old->DecRefCount();
+      }
   }
 };
 
@@ -1224,23 +1223,26 @@ template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   typedef T Object;
   static bool GetSmartPointer(
-      const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
-      NiPointer<T> &spSmartPointerOut) throw() {
-    unsigned value = aHandle.handle;
-    if (!value) {
-      spSmartPointerOut.Set(0);
-    } else {
-      unsigned index = value & 0x1fffff;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      spSmartPointerOut.Set(static_cast<T *>(entry.object));
-      if (!(entry.state & 0x4000000) ||
-          ((entry.state ^ value) & 0x3e00000) != 0 ||
-          (spSmartPointerOut.m_pObject->refCount >> 11) !=
-              index) {
-        spSmartPointerOut.Set(0);
+        const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &aHandle,
+        NiPointer<T> &spSmartPointerOut) throw()
+  {
+      const unsigned int bits = aHandle.handle;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          spSmartPointerOut.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.m_pObject->refCount) >> 11) != index)
+          {
+              spSmartPointerOut.Set(0);
+          }
       }
-    }
-    return spSmartPointerOut.m_pObject != 0;
+      else
+      {
+          spSmartPointerOut.Set(0);
+      }
+      return spSmartPointerOut.m_pObject != 0;
   }
 };
 
@@ -1422,24 +1424,13 @@ public:
 extern TES *tes;
 extern TESWorldSpace *TES_GetWorldSpace(const TES *);
 
-struct MemoryManager {
-  void UpdateInitState(unsigned *);
-  ScrapHeap *GetThreadScrapHeap();
-};
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-static ScrapHeap *currentHeap() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_Instance_cbuffer.UpdateInitState(&MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Instance_cbuffer.GetThreadScrapHeap();
-}
 struct ScrapString {
   char *data;
   ScrapString() {
-    data = static_cast<char *>(currentHeap()->Allocate(512, 8));
+    data = static_cast<char *>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(512, 8));
     data[0] = 0;
   }
-  void release() { currentHeap()->Deallocate(data); }
+  void release() { MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(data); }
 };
 
 struct BSSystemFile {
@@ -2412,9 +2403,8 @@ public:
     }
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
             m_pObject = apObject;
@@ -2755,9 +2745,9 @@ public:
     NiPointer& operator=(T* apObject)
     {
         if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRef();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRef();
@@ -3058,10 +3048,6 @@ namespace ns_TESScriptFunctions_Console_lambda_37053430_operator_call {
 // inventory stack of the source to the target reference and, when the stack was equipped and there is an actor,
 // equips the item on the actor under the next stack id. Its real name is a compiler-generated lambda name.
 
-extern unsigned int MemoryManager_Instance_uiinitFence;      // MemoryManager::uiinitFence
-extern MemoryManager MemoryManager_Instance_cbuffer;     // MemoryManager singleton storage (cbuffer)
-void MemoryManager_UpdateInitState(MemoryManager* apBuffer, unsigned int* apFence);   // MemoryManager::UpdateInitState
-
 // src: PC_PDB_2019 (ExtraDataList; BSIntrusiveRefCounted count at +00)
 class ExtraDataList {
 public:
@@ -3069,9 +3055,7 @@ public:
 
     static void operator delete(void* apMemory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(apMemory, false);
+        MemoryManager::Instance().Deallocate(apMemory, false);
     }
 
     volatile long uiRefCount;   // 00
@@ -5236,18 +5220,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-            {
-                apObject->IncRefCount();
-            }
+        if (m_pObject != apObject) {
             T* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
             m_pObject = apObject;
             if (pOld)
-            {
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -5284,27 +5263,23 @@ class BSPointerHandleManagerInterface
 public:
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer)
     {
-        uint32_t uiHandle = arHandle.uiHandle;
-        if (uiHandle != 0)
+        const unsigned int bits = arHandle.uiHandle;
+        if (bits)
         {
-            uint32_t uiIndex = uiHandle & 0x1FFFFF;
-            uint32_t uiAge = uiHandle & 0x3E00000;
-            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-            BSHandleRefObject* pObj = rEntry.pObject;
-            arSmartPointer = pObj ? static_cast<T*>(pObj) : 0;
-            uint32_t uiEntryFlags = rEntry.uiFlags;
-            if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge)
+            const unsigned int index = bits & 0x1fffff;
+            const unsigned int age = bits & 0x3e00000;
+            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+            arSmartPointer = static_cast<T*>(rEntry.pObject);
+            if (!(rEntry.uiFlags & 0x4000000) || (rEntry.uiFlags & 0x3e00000) != age || (static_cast<unsigned int>(arSmartPointer.m_pObject->iRefCount) >> 11) != index)
             {
-                if ((static_cast<uint32_t>(arSmartPointer.m_pObject->iRefCount) >> 11) == uiIndex)
-                {
-                    return arSmartPointer != 0;
-                }
+                arHandle.uiHandle = 0;
+                arSmartPointer = 0;
             }
-            arHandle.uiHandle = 0;
-            arSmartPointer = 0;
-            return arSmartPointer != 0;
         }
-        arSmartPointer = 0;
+        else
+        {
+            arSmartPointer = 0;
+        }
         return arSmartPointer != 0;
     }
 };
@@ -5466,10 +5441,7 @@ void BSTArray<HkxHandleEntry, BSTSmallArrayHeapAllocator<48> >::Clear(bool abFre
 namespace ns_BSScript_TypeTraits_int_CreateVarFromValue {
 namespace BSScript {
 
-class IVirtualMachine {
-public:
-    virtual ~IVirtualMachine();
-};
+class IVirtualMachine;
 
 // The type of a script value.  src: PC_PDB_2019
 class TypeInfo {

@@ -4,7 +4,7 @@
 #include "BSSpinLock.h"
 #include <stdint.h>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ManagedObject.h"
 #include "shared/MatchContext.h"
 #include "shared/PointerList.h"
@@ -21,6 +21,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14007d200  bsmain/BSModelDB.h:365
 namespace ns_SpellItem_lambda_3763db3e_ctor {
@@ -247,8 +248,8 @@ void SpellItem::InitItemImpl()
 {
     uint8_t *self = (uint8_t *)this;
     int64_t v1;
-    uint8_t *v2;
-    uint8_t *v3;
+    uint8_t *file;
+    uint8_t *form;
     uint64_t v4;
     uint32_t uiID;
 
@@ -261,10 +262,10 @@ void SpellItem::InitItemImpl()
         v4 = *(uint64_t *)(self + 0x128);
         uiID = (uint32_t)v4;
         if (uiID != 0) {
-            v2 = ((uint8_t *)(((TESForm *)(self))->GetFile(-1)));
-            TESForm::AddCompileIndex(*&uiID, (TESFile *)(v2));
-            v3 = ((uint8_t *)(TESForm::GetFormByNumericID(uiID)));
-            v4 = RTDynamicCast(v3,0,(uint8_t **)(&TESForm_RTTI_Type_Descriptor), (uint8_t **)(&BGSPerk_RTTI_Type_Descriptor),0);
+            file = ((uint8_t *)(((TESForm *)(self))->GetFile(-1)));
+            TESForm::AddCompileIndex(*&uiID, (TESFile *)(file));
+            form = ((uint8_t *)(TESForm::GetFormByNumericID(uiID)));
+            v4 = RTDynamicCast(form,0,(uint8_t **)(&TESForm_RTTI_Type_Descriptor), (uint8_t **)(&BGSPerk_RTTI_Type_Descriptor),0);
         }
         *(uint64_t *)(self + 0x128) = v4;
     }
@@ -1255,8 +1256,7 @@ bool SpellItem::GetSkillUsageData(MagicItem::SkillUsageData& arData) const
             if (!this->IsAutoCalc())
             {
                 float fCostOverride = (float)this->GetData()->iCostOverride;
-                if (fcost >= fCostOverride)
-                    fcost = fCostOverride;
+                fcost = BSMIN(fcost, fCostOverride);
             }
 
             arData.fMagnitude = fcost * peffectSetting->data.fSkillUsageMult;
@@ -1489,7 +1489,7 @@ bool SpellItem_IsTwoHanded(char* self)
 namespace ns_SpellItem_InitFromChunk {
 class SpellItem;
 extern "C" void TESFile_GetChunkDataStructStream_SpellItem_Data(void* a, void* b);
-struct TESFile { char pad[0x108]; };
+class TESFile;
 
 void SpellItem_InitFromChunk(SpellItem* a, TESFile* apFile)
 {
@@ -2028,10 +2028,6 @@ ConcreteObjectFormFactory<SpellItem, 25, 15, 2>::~ConcreteObjectFormFactory()
 // @f4 0x14007e660
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_SpellItem_25_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -2053,10 +2049,7 @@ ConcreteFormFactory<SpellItem, 25>* ConcreteFormFactory_SpellItem_25_scalar_dele
 {
     object->ConcreteFormFactory<SpellItem, 25>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2066,10 +2059,6 @@ ConcreteFormFactory<SpellItem, 25>* ConcreteFormFactory_SpellItem_25_scalar_dele
 // @f4 0x14007e6d0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_SpellItem_25_15_2_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -2091,10 +2080,7 @@ ConcreteFormFactory<SpellItem, 25>* ConcreteObjectFormFactory_SpellItem_25_15_2_
 {
     object->ConcreteFormFactory<SpellItem, 25>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2108,20 +2094,13 @@ public:
     void* SpellItem_scalar_deleting_dtor(unsigned int flags);
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void SpellItem_dtor(void* object);
 
 void* SpellItem::SpellItem_scalar_deleting_dtor(unsigned int flags)
 {
     SpellItem_dtor(this);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2129,14 +2108,9 @@ void* SpellItem::SpellItem_scalar_deleting_dtor(unsigned int flags)
 
 // @f4 0x14007e7a0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_SpellItem_25_Create {
-class MemoryManager;
 class SpellItem;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern SpellItem* SpellItem_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -2152,12 +2126,9 @@ public:
 SpellItem* ConcreteFormFactory<SpellItem, static_cast<ENUM_FORM_ID>(25)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x130;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return SpellItem_ctor(storage);
     }

@@ -10,7 +10,7 @@
 #include "shared/DispatchObject.h"
 #include "shared/Factory.h"
 #include "shared/MovementMessage.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/BSCRC32.h"
 
 // @f4 0x1424f5f30  bspathfinding/MovementMessageAnimationGraphControl.cpp:39
@@ -188,12 +188,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<MovementMessageFreezeDirection, BSTSmartPointerPathingFactoryManager<MovementMessage, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -201,10 +195,7 @@ IBSTCreator<MovementMessage>* AutoRegisterCreator_MovementMessageFreezeDirection
 {
     creator->IBSTCreator<MovementMessage>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -244,18 +235,10 @@ void* IBSTCreator<MovementMessage>::AutoRegisterFactory_scalar_deleting_dtor_Mov
 // @f4 0x1424f62f0
 namespace ns_AutoRegisterPathing_scalar_deleting_dtor_MovementMessageFreezeDirection {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    operator delete(memory);
 }
 
 // Factory interface that creates objects of type T.  src: RTTI (struct key)
@@ -291,12 +274,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<MovementMessageFreezeDirection, MovementMessage>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -304,23 +281,13 @@ IBSTCreator<MovementMessage>* BSTDerivedCreator_MovementMessageFreezeDirection_S
 {
     creator->IBSTCreator<MovementMessage>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
 
 // @f4 0x1424f6390
 namespace ns_MovementMessageFreezeDirection_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void MovementMessage_dtor(void* object);
 
@@ -337,9 +304,7 @@ void* MovementMessageFreezeDirection::MovementMessageFreezeDirection_scalar_dele
 {
 	this->MovementMessageFreezeDirection::~MovementMessageFreezeDirection();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -347,11 +312,6 @@ void* MovementMessageFreezeDirection::MovementMessageFreezeDirection_scalar_dele
 
 // @f4 0x1424f63f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementMessageFreezeDirection_MovementMessage_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
 struct BSIntrusiveRefCounted {
     BSIntrusiveRefCounted() : refCount(0) {}
     unsigned refCount;
@@ -364,12 +324,6 @@ public:
 
 class MovementMessageFreezeDirection : public MovementMessage {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-    }
     MovementMessageFreezeDirection() : direction(1), duration(0.0f) {}
     virtual ~MovementMessageFreezeDirection();
     int direction;

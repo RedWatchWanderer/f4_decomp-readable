@@ -424,13 +424,13 @@ extern void hkJobQueue_releaseOneWaitingThread(uint64_t, uint64_t);
 void hkJobQueue_checkQueueAndReleaseOneWaitingThread(int64_t self,int queueIndex,int64_t data)
 {
   int64_t value1;
-  short value2;
+  short numThreadsWaiting;
 
   if (queueIndex < ((fields::hkJobQueue *)self)->m_numQueueSemaphores) {
     value1 = data + (int64_t)queueIndex * 2;
-    value2 = *(short *)(value1 + 0x2a);
-    if (value2 != 0) {
-      *(short *)(value1 + 0x2a) = value2 - 1;
+    numThreadsWaiting = *(short *)(value1 + 0x2a);
+    if (numThreadsWaiting != 0) {
+      *(short *)(value1 + 0x2a) = numThreadsWaiting - 1;
       hkSemaphore_release_hkWin32Semaphore_2(*(uint64_t *)(self + 0xa0 + (int64_t)queueIndex * 8), (uint64_t)(1));
       return;
     }
@@ -464,7 +464,7 @@ private:
 void hkJobQueue::releaseWaitingThreads(DynamicData* data)
 {
     int index = 0;
-    if (*(int*)((uint8_t*)this + 0xc8) <= 0)
+    if (reinterpret_cast<fields::hkJobQueue*>(this)->m_numQueueSemaphores <= 0)
         return;
 
     uint16_t* counts = data->m_numThreadsWaiting;
@@ -484,7 +484,7 @@ void hkJobQueue::releaseWaitingThreads(DynamicData* data)
         ++index;
         ++counts;
         ++semaphores;
-    } while (index < *(int*)((uint8_t*)this + 0xc8));
+    } while (index < reinterpret_cast<fields::hkJobQueue*>(this)->m_numQueueSemaphores);
 }
 }   // namespace ns_hkJobQueue_releaseWaitingThreads
 
@@ -769,82 +769,6 @@ namespace hkTrait
 }
 
 
-class hkVector4f
-{
-public:
-    void operator=(const hkVector4f& v) { m_quad = v.m_quad; }
-
-    __m128 m_quad;
-};
-
-class hkQuaternionf
-{
-public:
-    void operator=(const hkQuaternionf& q) { m_vec = q.m_vec; }
-
-    hkVector4f m_vec;
-};
-
-class hkStringPtr
-{
-public:
-    hkStringPtr();
-    hkStringPtr(const hkStringPtr& strRef);
-    ~hkStringPtr();
-    hkStringPtr& operator=(const hkStringPtr& string);
-
-    const char* m_stringAndFlag;
-};
-
-class hkReferencedObject
-{
-public:
-    virtual ~hkReferencedObject();
-    virtual void __first_virtual_table_function__();
-    virtual const void* getClassType() const;
-    virtual void deleteThisReferencedObject() const;
-
-    hkUint16 getMemorySizeAndFlags() const { return static_cast<hkUint16>(m_memSizeAndRefCount >> 16); }
-
-    // The low 16 bits are the reference count; objects without a memory size are not counted.
-    // (Havok declares these HK_FORCE_INLINE.)
-    __forceinline void addReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue + 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount,
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-        }
-    }
-
-    __forceinline void removeReference() const
-    {
-        if (getMemorySizeAndFlags() != 0)
-        {
-            hkUint32 oldValue;
-            hkUint32 newValue;
-            do
-            {
-                oldValue = m_memSizeAndRefCount;
-                newValue = (((oldValue - 1) ^ oldValue) & 0xffff) ^ oldValue;
-            } while (_InterlockedCompareExchange(&m_memSizeAndRefCount,
-                                                 static_cast<long>(newValue), static_cast<long>(oldValue)) != static_cast<long>(oldValue));
-            if ((newValue & 0xffff) == 0)
-            {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    mutable hkUint32 m_memSizeAndRefCount;
-};
-
 template<typename T>
 class hkRefPtr
 {
@@ -1016,10 +940,7 @@ namespace ns_hkQueue_hkJobQueue_JobQueueEntry_dtor {
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct JobQueueEntry
-{
-    uint8_t unknown000[0x10];
-};
+struct JobQueueEntry;
 
 struct hkQueue_hkJobQueue_JobQueueEntry
 {
@@ -1062,9 +983,7 @@ struct Handle {
 
 void hkQueue_hkJobQueue_JobQueueEntry_dtor(Handle* handle);
 
-struct DynamicData {
-    uint8_t unk00[0x218];
-};
+struct DynamicData;
 
 void hkJobQueue_DynamicData_dtor(DynamicData* owner)
 {
@@ -1130,8 +1049,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkJobQueue_DynamicData_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x220);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x220);
 }
 }   // namespace ns_hkJobQueue_DynamicData_operator_new
 
@@ -1142,8 +1061,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkSemaphore_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(8);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(8);
 }
 }   // namespace ns_hkSemaphore_operator_new
 
@@ -1184,11 +1103,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkSemaphore_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 8);
   }
 }
 }   // namespace ns_hkSemaphore_operator_delete
@@ -2127,10 +2046,7 @@ namespace ns_hkQueue_hkJobQueue_JobQueueEntry_releaseMemory {
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 
-struct JobQueueEntry
-{
-    uint8_t unknown000[0x10];
-};
+struct JobQueueEntry;
 
 struct hkQueue_hkJobQueue_JobQueueEntry
 {

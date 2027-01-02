@@ -934,10 +934,7 @@ template hkaQuantizedAnimation::TrackCompressionParams* hkMemoryAllocator::_bufA
 
 // @f4 0x141faa740  Havok/common/base/container/array/hkArrayUtil.inl:15
 namespace ns_hkArrayUtil_construct_hkaQuantizedAnimation_TrackCompressionParams {
-struct TrackCompressionParams
-{
-    uint8_t unk00[0x10];
-};
+struct TrackCompressionParams;
 
 void hkaQuantizedAnimation_TrackCompressionParams_ctor(TrackCompressionParams* item);
 

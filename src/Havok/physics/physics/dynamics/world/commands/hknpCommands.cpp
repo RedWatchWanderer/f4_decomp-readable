@@ -415,8 +415,8 @@ class hknpActivationBehavior
 public:
 	enum Enum
 	{
-		ACTIVATE = 0,
-		DONT_ACTIVATE = 1
+		KEEP_DEACTIVATED,
+		ACTIVATE
 	};
 };
 
@@ -476,9 +476,7 @@ struct hknpAttachBodyCommand {
     int m_updateInertia;        // +0x10
 };
 
-struct hknpWorld {
-    unsigned long long opaque;
-};
+class hknpWorld;
 
 extern void hknpWorld_attachBodies(hknpWorld* world, int bodyId, unsigned long long* payload,
                           int one, int updateInertia);
@@ -500,8 +498,8 @@ class hknpActivationBehavior
 public:
 	enum Enum
 	{
-		ACTIVATE = 0,
-		DONT_ACTIVATE = 1
+		KEEP_DEACTIVATED,
+		ACTIVATE
 	};
 };
 
@@ -1149,7 +1147,7 @@ class hknpSetBodyMaterialCommand
 {
 public:
     uint8_t data[8];
-    uint32_t m_material;
+    uint32_t m_bodyId;
     uint16_t m_material_m_value;
     uint8_t m_collisionCacheBehavior;
 
@@ -1160,7 +1158,7 @@ public:
 void hknpSetBodyMaterialCommand::printCommand(hknpWorld* world, hkOstream& out) const
 {
     uint16_t materialId = m_material_m_value;
-    uint32_t id = m_material;
+    uint32_t id = m_bodyId;
     uint8_t cacheBehavior = m_collisionCacheBehavior;
 
     hkOstream& stream = hkOstream_operator_shl_char_2(out, "setBodyMaterial Id=");
@@ -1294,8 +1292,8 @@ struct hknpWorld;
 struct hknpSetBodyQualityCommand
 {
     uint8_t pad0[8];
-    uint32_t m_qualityId;
-    unsigned char m_qualityIdByte;
+    uint32_t m_bodyId;
+    unsigned char m_qualityId;
     unsigned char m_collisionCacheBehavior;
 
     void printCommand(hknpWorld* world, hkOstream& out) const;
@@ -1309,8 +1307,8 @@ hkOstream& hkOstream_operator_shl_uint(hkOstream& stream, unsigned int value);
 // src: PC_PDB_2019 0x141771730
 void hknpSetBodyQualityCommand::printCommand(hknpWorld* world, hkOstream& out) const
 {
-    unsigned char qualityId = m_qualityIdByte;
-    unsigned int id = m_qualityId;
+    unsigned char qualityId = m_qualityId;
+    unsigned int id = m_bodyId;
     const hknpSetBodyQualityCommand* self = this;
     hkOstream& stream = hkOstream_operator_shl_char_2(out, "setBodyQuality Id=");
     hkOstream& stream2 = hkOstream_operator_shl_uint(stream, id);
@@ -1348,7 +1346,7 @@ class hknpWorld;
 
 struct hknpActivationBehavior
 {
-	enum Enum { ACTIVATE, DO_NOT_ACTIVATE };
+	enum Enum { KEEP_DEACTIVATED, ACTIVATE };
 };
 
 
@@ -1539,15 +1537,6 @@ void hknpSetPointVelocityCommand::printCommand(hknpWorld* world, hkOstream& out)
 namespace ns_hknpSetWorldGravityCommand_printCommand {
 
 class hknpWorld;
-
-
-struct hkCommand
-{
-    uint16_t m_sizePaddedTo16;
-    uint8_t  m_filterBits;
-    uint8_t  m_primaryType;
-    uint16_t m_secondaryType;
-};
 
 
 struct hknpSetWorldGravityCommand : public hknpApiCommand

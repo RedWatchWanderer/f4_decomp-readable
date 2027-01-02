@@ -13,6 +13,7 @@
 #include "NiMatrix3.h"
 #include "enums/Movement_SPEED_DIRECTION.h"
 #include "NiPoint3A.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1424e9a20  bspathfinding/MovementUtils.cpp:37
 namespace ns_MovementUtils_ComputeRotationFromDelta {
@@ -209,9 +210,7 @@ public:
 };
 
 namespace Movement {
-struct MaxSpeeds {
-    float Speeds[7][4];
-};
+struct MaxSpeeds;
 }  // namespace Movement
 
 namespace MovementUtils {
@@ -316,7 +315,7 @@ bool CanReachDestinationByTurning(const NiPoint3 &arLocationC, const NiPoint3 &a
                                   float afSpeedC, const MovementRates &arCurrentMaxSpeedsC) {
     NiPoint3 forward(sinf(afHeadingC), cosf(afHeadingC), 0.0f);
     float lateral = (arGoalC - arLocationC).Cross(forward).z;
-    bool reachable = true;
+    bool bret = true;
     if (fabsf(lateral) > 0.1f) {
         const MovementBand &ratesForward = arCurrentMaxSpeedsC.directions[2];
         float gait;
@@ -346,12 +345,12 @@ bool CanReachDestinationByTurning(const NiPoint3 &arLocationC, const NiPoint3 &a
             NiPoint3 offset = forward.Cross(NiPoint3_UNIT_Z) * radius * sign;
             NiPoint3 center = arLocationC + offset;
             NiPoint3 delta(arGoalC.x - center.x, arGoalC.y - center.y, 0.0f);
-            reachable = delta.SqrLength() >= fturnRadiusSqrC;
+            bret = delta.SqrLength() >= fturnRadiusSqrC;
         } else {
-            reachable = false;
+            bret = false;
         }
     }
-    return reachable;
+    return bret;
 }
 }   // namespace ns_MovementUtils_CanReachGoalAtCurrentSpeed
 
@@ -454,22 +453,19 @@ float LimitAngularVelocityComponent(float afRequestedAngularVelocityC, float afF
 // src: PC_PDB_2019 0x1424eabd0
 float MovementUtils::LimitAngularVelocityComponent(float afRequestedAngularVelocityC, float afFrameDeltaTimeC, float afMaxAccelerationC, float afAngularDistanceC)
 {
-    if (afAngularDistanceC > 3.14159274f)
-        afAngularDistanceC = fmodf(afAngularDistanceC - -3.14159274f, 6.28318548f) - 3.14159274f;
-    else if (afAngularDistanceC < -3.14159274f)
-        afAngularDistanceC = fmodf(afAngularDistanceC - -3.14159274f, 6.28318548f) + 3.14159274f;
+    BSWrap(afAngularDistanceC, -3.14159274f, 3.14159274f);
     float fAbsVelocity = fabsf(afRequestedAngularVelocityC);
-    float fLimit = fAbsVelocity;
+    float fspeedToReachTarget = fAbsVelocity;
     float fAbsDistance = fabsf(afAngularDistanceC);
     float fAcceleration = (fAbsVelocity > 0.0f) ? -afMaxAccelerationC : afMaxAccelerationC;
     float fRadicand = fAcceleration * -2.0f * fAbsDistance;
     if (fRadicand >= 0.0f)
-        fLimit = sqrtf(fRadicand);
+        fspeedToReachTarget = sqrtf(fRadicand);
     float fadjustAmountC = afFrameDeltaTimeC * 0.5f * afMaxAccelerationC;
-    if (fLimit <= fadjustAmountC)
+    if (fspeedToReachTarget <= fadjustAmountC)
         fadjustAmountC = 0.0f;
-    fLimit -= fadjustAmountC;
-    float fabsAngularVelocityToRequest = fAbsVelocity > fLimit ? fLimit : fAbsVelocity;
+    fspeedToReachTarget -= fadjustAmountC;
+    float fabsAngularVelocityToRequest = fAbsVelocity > fspeedToReachTarget ? fspeedToReachTarget : fAbsVelocity;
     if (afRequestedAngularVelocityC < 0.0f)
         fabsAngularVelocityToRequest = -fabsAngularVelocityToRequest;
     return fabsAngularVelocityToRequest;
@@ -1059,35 +1055,35 @@ namespace MovementUtils
 {
 float ComputeSpeedToReachMaxSpeedOnCurveAtDistance(float aCurrentRotationSpeedC, float aRotationAccelerationC, float aMaxRotationSpeedC, float aDistanceC, float aYawDifferenceC)
 {
-	float time = 0.0f;
+	float timeToTurn = 0.0f;
 	float dist = fabsf(aYawDifferenceC);
 	if (aRotationAccelerationC > 0.0f)
 	{
-		float speed = aCurrentRotationSpeedC;
+		float currentRotationSpeed = aCurrentRotationSpeedC;
 		if (aCurrentRotationSpeedC * aYawDifferenceC < 0.0f)
 		{
 			float s = fabsf(aCurrentRotationSpeedC);
-			time = fabsf(-s) / aRotationAccelerationC;
-			dist += (s + (0.0f - s) * 0.5f) * time;
-			speed = 0.0f;
+			timeToTurn = fabsf(-s) / aRotationAccelerationC;
+			dist += (s + (0.0f - s) * 0.5f) * timeToTurn;
+			currentRotationSpeed = 0.0f;
 		}
-		speed = fabsf(speed);
+		currentRotationSpeed = fabsf(currentRotationSpeed);
 		float inv = 1.0f / aRotationAccelerationC;
-		float dv = aMaxRotationSpeedC - speed;
-		float t2 = fabsf(dv) * inv;
-		float distanceToReachFullSpeed = (speed + dv * 0.5f) * t2;
+		float dv = aMaxRotationSpeedC - currentRotationSpeed;
+		float timeToReachFullSpeed = fabsf(dv) * inv;
+		float distanceToReachFullSpeed = (currentRotationSpeed + dv * 0.5f) * timeToReachFullSpeed;
 		if (distanceToReachFullSpeed > dist)
 		{
-			time = (sqrtf(aRotationAccelerationC * 2.0f * dist + speed * speed) - speed) * inv;
+			timeToTurn = (sqrtf(aRotationAccelerationC * 2.0f * dist + currentRotationSpeed * currentRotationSpeed) - currentRotationSpeed) * inv;
 		}
 		else
 		{
-			time += (dist - distanceToReachFullSpeed) / aMaxRotationSpeedC + t2;
+			timeToTurn += (dist - distanceToReachFullSpeed) / aMaxRotationSpeedC + timeToReachFullSpeed;
 		}
 	}
-	if (time > 0.0f)
+	if (timeToTurn > 0.0f)
 	{
-		return aDistanceC / time;
+		return aDistanceC / timeToTurn;
 	}
 	return FLT_MAX;
 }
@@ -1105,50 +1101,44 @@ float MovementUtils_QuadraticSmoothing(float afCurrentValue, float afCurrentSpee
     if (fabsf(fdeltaValue) >= afValueThreshold || fabsf(fdeltaSpeed) >= afSpeedThreshold) {
         float faccAngle = fdeltaValue * afAcceleration;
         float fdeltaSpeedSqrOver2 = fdeltaSpeed * fdeltaSpeed * 0.5f;
-        float signedAcceleration = afAcceleration;
+        float facceleration = afAcceleration;
         float fmaxVelDeltaThisFrame = afTimeDelta * afAcceleration;
         if (faccAngle < -fdeltaSpeedSqrOver2) {
             faccAngle *= -1.0f;
-            signedAcceleration = -afAcceleration;
+            facceleration = -afAcceleration;
         }
         float fdelta = fdeltaSpeedSqrOver2 + faccAngle;
         if (fdelta > afSpeedThreshold * afSpeedThreshold * afSpeedThreshold) {
             float brakeTime = sqrtf(fdelta) / afAcceleration;
-            float switchTime = fdeltaSpeed / signedAcceleration + brakeTime;
+            float ftMaxVel = fdeltaSpeed / facceleration + brakeTime;
             float change;
-            if (afTimeDelta > switchTime) {
-                if (afTimeDelta > switchTime + brakeTime)
+            if (afTimeDelta > ftMaxVel) {
+                if (afTimeDelta > ftMaxVel + brakeTime)
                     change = fdeltaValue / afTimeDelta + fdeltaSpeed;
                 else
-                    change = (2.0f * switchTime - switchTime * switchTime / afTimeDelta - 0.5f * afTimeDelta) * signedAcceleration;
+                    change = (2.0f * ftMaxVel - ftMaxVel * ftMaxVel / afTimeDelta - 0.5f * afTimeDelta) * facceleration;
             } else {
-                float targetTravel = (switchTime + brakeTime) * afTargetSpeed + fdeltaValue;
-                float predictedSpeed = signedAcceleration * afTimeDelta + afCurrentSpeed;
+                float fendVelAngleDelta = (ftMaxVel + brakeTime) * afTargetSpeed + fdeltaValue;
+                float predictedSpeed = facceleration * afTimeDelta + afCurrentSpeed;
                 float fframeAngleDelta = predictedSpeed * afTimeDelta;
-                float fraction = 1.0f;
+                float fscalingFactor = 1.0f;
                 if (fabsf(fframeAngleDelta / afTimeDelta) > afSpeedThreshold) {
                     float inverseStep = 1.0f / fframeAngleDelta;
-                    float switchFraction = (switchTime * signedAcceleration * switchTime * 0.5f + switchTime * afCurrentSpeed) * inverseStep;
-                    if (switchFraction >= 0.0f && switchFraction < fraction)
-                        fraction = switchFraction;
-                    float fendVelAngleDeltaRatio = inverseStep * targetTravel;
-                    if (fendVelAngleDeltaRatio >= 0.0f && fendVelAngleDeltaRatio < fraction)
-                        fraction = fendVelAngleDeltaRatio;
+                    float fmaxVelAngleDeltaRatio = (ftMaxVel * facceleration * ftMaxVel * 0.5f + ftMaxVel * afCurrentSpeed) * inverseStep;
+                    if (fmaxVelAngleDeltaRatio >= 0.0f && fmaxVelAngleDeltaRatio < fscalingFactor)
+                        fscalingFactor = fmaxVelAngleDeltaRatio;
+                    float fendVelAngleDeltaRatio = inverseStep * fendVelAngleDelta;
+                    if (fendVelAngleDeltaRatio >= 0.0f && fendVelAngleDeltaRatio < fscalingFactor)
+                        fscalingFactor = fendVelAngleDeltaRatio;
                 }
-                change = (fraction * (afCurrentSpeed + signedAcceleration * afTimeDelta)) - afCurrentSpeed;
+                change = (fscalingFactor * (afCurrentSpeed + facceleration * afTimeDelta)) - afCurrentSpeed;
             }
             float lowerLimit = -fmaxVelDeltaThisFrame;
-            if (change > fmaxVelDeltaThisFrame)
-                change = fmaxVelDeltaThisFrame;
-            else if (change < lowerLimit)
-                change = lowerLimit;
+            BSClamp(change, lowerLimit, fmaxVelDeltaThisFrame);
             newVelocity = change + afCurrentSpeed;
         }
     }
     float minSpeed = -afMaxSpeed;
-    if (newVelocity > afMaxSpeed)
-        newVelocity = afMaxSpeed;
-    else if (newVelocity < minSpeed)
-        newVelocity = minSpeed;
+    BSClamp(newVelocity, minSpeed, afMaxSpeed);
     return newVelocity * afTimeDelta + afCurrentValue;
 }

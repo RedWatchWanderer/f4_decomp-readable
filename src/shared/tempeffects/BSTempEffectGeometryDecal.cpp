@@ -19,7 +19,8 @@
 #include "types/BSGeometrySegmentData.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "types/ScrapHeap.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/NiRTTI.h"
 #include "types/BSTempEffectGeometryDecal.h"
 #include "types/SkinnedDecalCSData.h"
@@ -1121,11 +1122,6 @@ bool BSLoadGameAVObject_NiNode_NiPointer(ModelSource* apLoadGameBuffer, NiPointe
 
 // @f4 0x140733a80  shared/tempeffects/BSTempEffectGeometryDecal.cpp:66
 namespace ns_BSTEAutoScrapPtr_unsigned_char_ctor {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_GetThreadScrapHeap(void* manager);
 void* ScrapHeap_Allocate(void* heap, size_t size, uint32_t alignment);
 
 struct BSTEAutoScrapPtr_unsigned_char
@@ -1135,35 +1131,19 @@ struct BSTEAutoScrapPtr_unsigned_char
 
 BSTEAutoScrapPtr_unsigned_char* BSTEAutoScrapPtr_unsigned_char_ctor(BSTEAutoScrapPtr_unsigned_char* self, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    self->pBase = ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), auiCount, 0x10);
+    self->pBase = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), auiCount, 0x10);
     return self;
 }
 }   // namespace ns_BSTEAutoScrapPtr_unsigned_char_ctor
 
 // @f4 0x140733ae0  shared/tempeffects/BSTempEffectGeometryDecal.cpp:66
 namespace ns_BSTEAutoScrapPtr_unsigned_short_ctor {
-class MemoryManager;
 uint8_t * BSTEAutoScrapPtr_unsigned_short_ctor(uint8_t *self,uint32_t a1);
-class MemoryManager {
-    friend uint8_t * BSTEAutoScrapPtr_unsigned_short_ctor(uint8_t *self,uint32_t a1);
-public:
-    ScrapHeap * GetThreadScrapHeap();
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
-
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 uint8_t * BSTEAutoScrapPtr_unsigned_short_ctor(uint8_t *self,uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    uint8_t *v1 = ((uint8_t *)(((ScrapHeap *)(((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->GetThreadScrapHeap()))))->Allocate((uint64_t)auiCount * 2, 0x10)));
-    *(uint8_t **)self = v1;
+    uint8_t *memory = ((uint8_t *)(((ScrapHeap *)(((uint8_t *)(MemoryManager::Instance().GetThreadScrapHeap()))))->Allocate((uint64_t)auiCount * 2, 0x10)));
+    *(uint8_t **)self = memory;
     return self;
 }
 }   // namespace ns_BSTEAutoScrapPtr_unsigned_short_ctor
@@ -1172,10 +1152,6 @@ uint8_t * BSTEAutoScrapPtr_unsigned_short_ctor(uint8_t *self,uint32_t auiCount)
 namespace ns_BSTEAutoScrapPtr_unsigned_int_ctor {
 
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t alignment);
 
 struct BSTEAutoScrapPtr_unsigned_int
@@ -1185,9 +1161,7 @@ struct BSTEAutoScrapPtr_unsigned_int
 
 BSTEAutoScrapPtr_unsigned_int* BSTEAutoScrapPtr_unsigned_int_ctor(BSTEAutoScrapPtr_unsigned_int* self, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    self->pBase = ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)auiCount << 2, 0x10);
+    self->pBase = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), (uint64_t)auiCount << 2, 0x10);
     return self;
 }
 }   // namespace ns_BSTEAutoScrapPtr_unsigned_int_ctor
@@ -1196,10 +1170,6 @@ BSTEAutoScrapPtr_unsigned_int* BSTEAutoScrapPtr_unsigned_int_ctor(BSTEAutoScrapP
 namespace ns_BSTEAutoScrapPtr_m128_ctor {
 
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void* ScrapHeap_Allocate(ScrapHeap* heap, size_t size, uint32_t alignment);
 
 struct BSTEAutoScrapPtr_m128
@@ -1209,9 +1179,7 @@ struct BSTEAutoScrapPtr_m128
 
 BSTEAutoScrapPtr_m128* BSTEAutoScrapPtr_m128_ctor(BSTEAutoScrapPtr_m128* self, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    self->pBase = ScrapHeap_Allocate(MemoryManager_Instance_cbuffer.GetThreadScrapHeap(), (uint64_t)auiCount << 4, 0x10);
+    self->pBase = ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), (uint64_t)auiCount << 4, 0x10);
     return self;
 }
 }   // namespace ns_BSTEAutoScrapPtr_m128_ctor
@@ -1234,23 +1202,11 @@ uint64_t ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_ctor(uint64_t sel
 namespace ns_BSTEAutoScrapPtr_unsigned_char_dtor {
 struct BSTEAutoScrapPtr_unsigned_char { unsigned char* pBase; };   // the members used here
 
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
-
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
 void BSTEAutoScrapPtr_unsigned_char_dtor(const BSTEAutoScrapPtr_unsigned_char* storage)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(heap, storage->pBase);
 }
 }   // namespace ns_BSTEAutoScrapPtr_unsigned_char_dtor
@@ -1259,23 +1215,11 @@ void BSTEAutoScrapPtr_unsigned_char_dtor(const BSTEAutoScrapPtr_unsigned_char* s
 namespace ns_BSTEAutoScrapPtr_unsigned_short_dtor {
 struct BSTEAutoScrapPtr_unsigned_short { unsigned short* pBase; };   // the members used here
 
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
-
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
 void BSTEAutoScrapPtr_unsigned_short_dtor(const BSTEAutoScrapPtr_unsigned_short* storage)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(heap, storage->pBase);
 }
 }   // namespace ns_BSTEAutoScrapPtr_unsigned_short_dtor
@@ -1284,46 +1228,22 @@ void BSTEAutoScrapPtr_unsigned_short_dtor(const BSTEAutoScrapPtr_unsigned_short*
 namespace ns_BSTEAutoScrapPtr_unsigned_int_dtor {
 struct BSTEAutoScrapPtr_unsigned_int { unsigned int* pBase; };   // the members used here
 
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
-
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
 void BSTEAutoScrapPtr_unsigned_int_dtor(const BSTEAutoScrapPtr_unsigned_int* storage)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(heap, storage->pBase);
 }
 }   // namespace ns_BSTEAutoScrapPtr_unsigned_int_dtor
 
 // @f4 0x140733d20  shared/tempeffects/BSTempEffectGeometryDecal.cpp:67
 namespace ns_BSTEAutoScrapPtr_m128_dtor {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
-
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
 void BSTEAutoScrapPtr_m128_dtor(void* const* storage)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(heap, *storage);
 }
 }   // namespace ns_BSTEAutoScrapPtr_m128_dtor
@@ -1353,13 +1273,9 @@ struct Object
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char ITempEffectFactory_vftable[];
 extern unsigned char ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* ITempEffectFactory_UnregisterFactory(unsigned char, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* ConcreteTempEffectFactory_scalar_deleting_dtor_BSTempEffectGeometryDecal(Object* apArg1, int apArg2)
 {
@@ -1368,47 +1284,30 @@ void* ConcreteTempEffectFactory_scalar_deleting_dtor_BSTempEffectGeometryDecal(O
     apArg1->m0 = ITempEffectFactory_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 }   // namespace ns_ConcreteTempEffectFactory_scalar_deleting_dtor_BSTempEffectGeometryDecal
 
 // @f4 0x140733e80
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTempEffectGeometryDecal_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTempEffectGeometryDecal_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSTempEffectGeometryDecal_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 
 // @f4 0x140733ee0  shared/tempeffects/BSTempEffect.h:104
 namespace ns_ConcreteTempEffectFactory_BSTempEffectGeometryDecal_3_Create {
-class MemoryManager;
 class BSTempEffectGeometryDecal;
 enum class TEMP_EFFECT_TYPE : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BSTempEffectGeometryDecal* BSTempEffectGeometryDecal_ctor(void* storage);
 
 template <class Effect, TEMP_EFFECT_TYPE Type>
@@ -1425,12 +1324,9 @@ public:
 BSTempEffectGeometryDecal* ConcreteTempEffectFactory<BSTempEffectGeometryDecal, static_cast<TEMP_EFFECT_TYPE>(3)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0xd0;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return BSTempEffectGeometryDecal_ctor(storage);
     }
@@ -1553,10 +1449,8 @@ extern "C" uint16_t DirectX_PackedVector_XMConvertFloatToHalf(float f);
 
 void DirectX_PackedVector_XMStoreHalf2(uint16_t* pDestination, Vec* V)
 {
-    __m128 v0 = _mm_load_ps(&V->x);
-    pDestination[0] = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(v0));
-    __m128 v1 = _mm_load_ss(&V->y);
-    pDestination[1] = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(v1));
+    pDestination[0] = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(_mm_load_ps(&V->x)));
+    pDestination[1] = DirectX_PackedVector_XMConvertFloatToHalf(_mm_cvtss_f32(_mm_load_ss(&V->y)));
 }
 }   // namespace ns_DirectX_PackedVector_XMStoreHalf2
 

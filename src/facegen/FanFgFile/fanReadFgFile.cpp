@@ -1,5 +1,6 @@
 #include "f4_common.h"
 #include <string>
+#include "NewOverloads.h"
 
 typedef std::basic_string<char, std::char_traits<char>, std::allocator<char> > Str;
 
@@ -13,24 +14,6 @@ public:
 private:
     char m_data[72];
 };
-
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-public:
-    void Deallocate(void*, bool);
-    friend void operator delete(void*) throw();
-};
-
-inline void operator delete(void* p) throw()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(p, false);
-}
 
 extern "C" bool readCoordData(void*, unsigned int&, unsigned int&, unsigned int&, unsigned int&,
     FR2MatrixVTC<float>&, FR2MatrixVTC<float>&, FR2MatrixVTC<float>&, FR2MatrixVTC<float>&);

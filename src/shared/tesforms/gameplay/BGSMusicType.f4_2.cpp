@@ -2,13 +2,9 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1404bc3b0  shared/formcomponents/TESForm.h:210
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 
 class TESForm;
 class BSIMusicType;
@@ -56,11 +52,6 @@ public:
     BGSMusicType() { cFormType = 113; }
     virtual ~BGSMusicType();
     virtual void DoUpdate();
-    static void* operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-    }
     BSFixedString formEditorID;
 };
 template<class Form, int ID> class ConcreteFormFactory {

@@ -15,6 +15,7 @@
 #include "types/BSPathingStreamWrite.h"
 #include "types/MovementErrorTracker.h"
 #include "BSTArray.inl"
+#include "shared/bscoremath.h"
 
 // @f4 0x14256a6c0  bspathfinding/MovementError.cpp:37
 namespace ns_MovementErrorTracker_ctor {
@@ -127,7 +128,7 @@ void MovementErrorTracker::Reset(const NiPoint3& arCurrentLocation, float afTime
 {
     if (Frames.data)
         Frames.size = 0;
-    fTimeWindow = afTimeWindow > 2.0f ? afTimeWindow : 2.0f;
+    fTimeWindow = BSMAX(afTimeWindow, 2.0f);
     const uint16_t frameCount = static_cast<uint16_t>(fTimeWindow * 30.0f);
     Frames.Reserve(frameCount);
     ErrorBufferSize = frameCount;
@@ -251,6 +252,7 @@ char BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(int64_t *a1,uint3
 
 void MovementErrorTracker_Read(int64_t *self,int64_t *arStream)
 {
+  fields::MovementErrorTracker* pThis = reinterpret_cast<fields::MovementErrorTracker*>(self);
   uint32_t h8 [2];
 
   (**(code_t **)(*arStream + 8))(arStream,self + 3);
@@ -266,10 +268,10 @@ void MovementErrorTracker_Read(int64_t *self,int64_t *arStream)
   (**(code_t **)(*arStream + 8))(arStream,(int64_t)self + 0x24);
   (**(code_t **)(*arStream + 8))(arStream,self + 5);
   (**(code_t **)(*arStream + 8))(arStream,(int64_t)self + 0x2c);
-  *(short *)(self + 6) = (short)(int64_t)(*(float *)(self + 3) * 30.0f);
-  bool b2 = ((uint32_t)(int64_t)(*(float *)(self + 3) * 30.0f) & 0xffff) == *(uint32_t *)(self + 2);
+  pThis->ErrorBufferSize = (short)(int64_t)(pThis->fTimeWindow * 30.0f);
+  bool b2 = ((uint32_t)(int64_t)(pThis->fTimeWindow * 30.0f) & 0xffff) == pThis->Frames_iSize;
   ((fields::MovementErrorTracker *)self)->Buffering = b2;
-  ((fields::MovementErrorTracker *)self)->ErrorFrameCurrentIndex = b2 ? 0 : (uint16_t)(*(uint32_t *)(self + 2) - 1);
+  ((fields::MovementErrorTracker *)self)->ErrorFrameCurrentIndex = b2 ? 0 : (uint16_t)(pThis->Frames_iSize - 1);
 }
 }   // namespace ns_MovementErrorTracker_Read
 
@@ -671,9 +673,7 @@ namespace ns_BSPathingStream_Trait_Read_MovementErrorFrame {
 extern "C" void BSTArray_MovementErrorFrame_BSTArrayHeapAllocator_SetSize(void* self, uint32_t count);
 extern "C" void MovementErrorFrame_Read(void* item, void* arg);
 
-struct BSPathingStreamRead {
-    void* vtable;
-};
+class BSPathingStreamRead;
 
 struct BSTArray_MovementErrorFrame {
     void* pBuffer;

@@ -11,9 +11,10 @@
 #include "shared/Member18_Object.h"
 #include "BaseFormComponent.h"
 #include "Setting.h"
-#include "types/MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/PackageList.h"
 #include "types/TESPackage.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14014c810  bsmain/Setting.h:704
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -487,10 +488,7 @@ inline float CeilValue(float a_value)
 
 float TESAIForm_GetConfidenceLevel_float(float afConfidence)
 {
-	if (afConfidence > 4.0f)
-		afConfidence = 4.0f;
-	else if (!(afConfidence >= 0.0f))
-		afConfidence = 0.0f;
+	BSClamp(afConfidence, 0.0f, 4.0f);
 	uint32_t low = static_cast<uint32_t>(FloorValue(afConfidence));
 	uint32_t high = static_cast<uint32_t>(CeilValue(afConfidence));
 	float lowValue = pConfidenceLevelsA[low]->value;
@@ -858,14 +856,14 @@ struct TESAIForm
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
-    void HasPackage(TESPackage* apPack);
+    bool HasPackage(TESPackage* apPack);
 };
 
-void PackageList_HasPackage(void*, TESPackage*);
+bool PackageList_HasPackage(void*, TESPackage*);
 
-void TESAIForm::HasPackage(TESPackage* apPack)
+bool TESAIForm::HasPackage(TESPackage* apPack)
 {
-    PackageList_HasPackage(&m18, apPack);
+    return PackageList_HasPackage(&m18, apPack);
 }
 }   // namespace ns_TESAIForm_HasPackage
 
@@ -1153,15 +1151,11 @@ bool TESAIForm_lambda_62660755_helper_func_cdecl(void* const& item)
 
 // @f4 0x14014d1b0
 namespace ns_TESAIForm_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* const TESAIForm_vftable[];
 extern const void* const BaseFormComponent_vftable[];
 
 void PackageList_FreePackageList(PackageList* packages);
 void PackageList_dtor(PackageList* packages);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 
 struct TESAIForm
@@ -1182,9 +1176,7 @@ TESAIForm* TESAIForm::TESAIForm_scalar_deleting_dtor(uint32_t deleteFlags)
     dispatch = BaseFormComponent_vftable;
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }

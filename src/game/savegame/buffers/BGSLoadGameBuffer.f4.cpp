@@ -1,35 +1,16 @@
 // Functions of game/savegame/buffers/BGSLoadGameBuffer in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <string.h>
+#include "NewOverloads.h"
 
 // @f4 0x140d06c40  game/savegame/buffers/BGSLoadGameBuffer.cpp:110
 // The calling thread's current allocation context id.
 extern __declspec(thread) uint32_t etMemContextS;
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-// The engine's heap; it lives in a static buffer and is set up on first use.
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned* initFence);
-};
-
 // Takes a block from the engine's heap.
 inline void* BSMalloc(size_t auiSize)
 {
-    return MemoryManager::GetSingleton().Allocate(auiSize, 0, false);
+    return operator new[](auiSize);
 }
 
 // Switches the thread's allocation context for as long as it lives.

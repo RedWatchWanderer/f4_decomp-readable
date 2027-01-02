@@ -1,6 +1,6 @@
 // Functions of game/interface/companionapp/commands/ToggleComponentFavoriteCommand in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "shared/ManagedObject.h"
@@ -91,13 +91,10 @@ unsigned int Json_Value_asUInt(unsigned __int64);
 void ToggleComponentFavoriteCommand_Init(ToggleComponentFavoriteCommand* apThis, unsigned __int64 arParams)
 {
 	unsigned __int64 jsoncpp = Json_Value_operator_index_uint_jsoncpp(arParams, 0);
-	unsigned __int64 v0 = jsoncpp;
-	unsigned int asUInt = Json_Value_asUInt(v0);
+	unsigned int asUInt = Json_Value_asUInt(jsoncpp);
 	apThis->uiComponentID = asUInt;
-	unsigned __int64 v1 = asUInt;
 	unsigned __int64 jsoncpp2 = Json_Value_operator_index_uint_jsoncpp(arParams, 1);
-	unsigned __int64 v2 = jsoncpp2;
-	unsigned int asUInt2 = Json_Value_asUInt(v2);
+	unsigned int asUInt2 = Json_Value_asUInt(jsoncpp2);
 	unsigned __int64 v3 = asUInt2;
 	apThis->uiInventoryVersion = (unsigned int)v3;
 }
@@ -108,10 +105,6 @@ namespace ns_ToggleComponentFavoriteCommand_DoValidate {
 struct LocalMemoryManager;
 
 struct MemoryManagerCopy;
-extern LocalMemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(LocalMemoryManager*,int32_t*);
-void* MemoryManager_Allocate(LocalMemoryManager*,size_t,uint32_t,bool);
 
 struct ToggleComponentFavoriteCommand {
     uint8_t unk00[8];
@@ -128,9 +121,7 @@ void* PipboyCommandResult_ctor(void* object, uint32_t id, bool satisfied, uint32
 void* ToggleComponentFavoriteCommand_DoValidate(const ToggleComponentFavoriteCommand* request)
 {
     bool bisValid = request->uiInventoryVersion == PipboyInventoryData_QInventoryVersion(BSTSingletonSDMBase_pinstanceS_PipboyDataManager + 0x358);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x10, 0, false);
+    void* memory = operator new(0x10);
     if (memory)
         return PipboyCommandResult_ctor(memory, request->uiId, bisValid, 0);
     return 0;
@@ -149,20 +140,13 @@ struct ToggleComponentFavoriteCommand
 	unsigned int uiComponentID;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 void PipboyInventoryMenu_ToggleComponentFavorite(unsigned int);
-void MemoryManager_UpdateInitState(void*, void*);
 void PipboyCommandResult_ctor(unsigned __int64, unsigned int, unsigned char, unsigned int);
 
 void ToggleComponentFavoriteCommand_DoExecute(ToggleComponentFavoriteCommand* apThis)
 {
 	PipboyInventoryMenu_ToggleComponentFavorite(apThis->uiComponentID);
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)operator new(0x10);
 	if (r2)
 	{
 	PipboyCommandResult_ctor(r2, apThis->uiId, 1, 0);
@@ -280,22 +264,14 @@ bool ToggleComponentFavoriteCommand_lambda_349e365c_helper_func_cdecl(ManagedObj
 
 // @f4 0x1409fb630
 namespace ns_ToggleComponentFavoriteCommand_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PipboyCommand_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* ToggleComponentFavoriteCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     PipboyCommand_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -3,7 +3,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/ListNode.h"
 #include "shared/Member8_Object.h"
@@ -44,21 +44,9 @@ class TESRegionObject;
 // embedded node, later ones get a 16-byte node from the engine heap. Counts the items added.
 // src: reasoned name unknown; kept as the placeholder.
 
-extern uint8_t MemoryManager_Instance_cbuffer[];   // the engine heap
-extern int32_t MemoryManager_Instance_uiinitFence;     // its initialisation state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* heap, int32_t* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
 struct BSSimpleList_TESRegionObject_ptr {
     BSSimpleList_TESRegionObject_ptr(void* item) : m_item(item), m_pkNext(0) {}
 
-    static void* operator new(size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
-    }
     static void operator delete(void*) {}
 
     void* m_item;
@@ -135,10 +123,6 @@ bool ItemOwner::TESRegionObjectList_RemoveTOL(ListItem* apObject)
 
 // @f4 0x140295c10  shared/regions/TESRegionObjectList.cpp:74
 namespace ns_TESRegionObjectList_Clear {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-
 struct BSSimpleList_TESRegionObject_ptr
 {
     TESRegionObject* m_item;                  // src: PDB 1.10.155
@@ -156,14 +140,12 @@ struct TESRegionObjectList
 };
 
 extern void BSSimpleList_TESRegionObject_RemoveAll(BSSimpleList_TESRegionObject_ptr* a, void* b, void* c);
-extern void MemoryManager_Deallocate(unsigned char* a, void* b, bool c);
-extern void MemoryManager_UpdateInitState(unsigned char* a, unsigned int* b);
 
 // TESRegionObjectList::Clear  // src: PDB 1.10.155
 void TESRegionObjectList::Clear()
 {
-    TESRegionObject* item = m_item;
-    if (item != nullptr)
+    TESRegionObject* premove = m_item;
+    if (premove != nullptr)
     {
         do
         {
@@ -174,18 +156,16 @@ void TESRegionObjectList::Clear()
                 m_item = next->m_item;
                 next->m_pkNext = nullptr;
                 BSSimpleList_TESRegionObject_RemoveAll(next, nullptr, nullptr);
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, next, false);
+                operator delete(next);
             }
             else
             {
                 m_item = nullptr;
             }
-            if (bOwnsTESRegionObjectMemory && item != nullptr)
-                delete item;
-            item = m_item;
-        } while (item != nullptr);
+            if (bOwnsTESRegionObjectMemory && premove != nullptr)
+                delete premove;
+            premove = m_item;
+        } while (premove != nullptr);
         iCount = 0;
     }
     else
@@ -406,11 +386,6 @@ TESRegionObject*TESRegionObjectList::CheckForZeroRadius(TESRegionObject* apParen
 
 // @f4 0x1402961d0  bscore/BSSimpleList.inl:40
 namespace ns_BSSimpleList_TESRegionObject_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, int flags);
-
 // Releases every node of a singly linked list, recursively releasing each node's own list.
 void BSSimpleList_TESRegionObject_dtor(ListNode* list)
 {
@@ -420,9 +395,7 @@ void BSSimpleList_TESRegionObject_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_TESRegionObject_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -432,10 +405,6 @@ void BSSimpleList_TESRegionObject_dtor(ListNode* list)
 
 // @f4 0x140296270
 namespace ns_BSSimpleList_TESRegionObject_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 extern void BSSimpleList_TESRegionObject_RemoveAll(void*, int, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
@@ -450,10 +419,7 @@ Cls* Cls::BSSimpleList_TESRegionObject_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_TESRegionObject_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
     return this;
 }
@@ -461,11 +427,6 @@ Cls* Cls::BSSimpleList_TESRegionObject_scalar_deleting_dtor(int flags)
 
 // @f4 0x1402962d0
 namespace ns_TESRegionObjectList_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 // Stand-in for the member; its destructor is BSSimpleList_TESRegionObject_dtor.
 class Member_BSSimpleList_TESRegionObject_dtor
 {
@@ -479,12 +440,6 @@ public:
 class TESRegionObjectList
 {
 public:
-    static void operator delete(void* memory)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
-    }
 
     virtual ~TESRegionObjectList() throw()
     {
@@ -508,12 +463,6 @@ void* TESRegionObjectList::TESRegionObjectList_scalar_deleting_dtor(uint32_t fla
 
 // @f4 0x140296340  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_TESRegionObject_AddTail {
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
 // BSSimpleList<T*> node: the item and the next node.
 struct BSSimpleList_TESRegionObject_ptr {
     explicit BSSimpleList_TESRegionObject_ptr(void* const& value)
@@ -548,11 +497,7 @@ void BSSimpleList_TESRegionObject_ptr::BSSimpleList_TESRegionObject_AddTail(void
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_TESRegionObject_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_TESRegionObject_ptr));
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_TESRegionObject_ptr(item) : NULL;
         return;
     }
@@ -701,18 +646,8 @@ struct BSSimpleList_TESRegionObject_ptr   // the members used here
     BSSimpleList_TESRegionObject_ptr* m_pkNext;   // 0x08
 };
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void BSSimpleList_TESRegionObject_RemoveAll(BSSimpleList_TESRegionObject_ptr* self, void (*fn)(void*, void*), void* ctx) {
@@ -749,12 +684,7 @@ struct BSSimpleList_TESRegionObject_ptr
 
 typedef void (*DisposeNode)(BSSimpleList_TESRegionObject_ptr* node, void* context);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSSimpleList_TESRegionObject_RemoveAll(BSSimpleList_TESRegionObject_ptr* node, DisposeNode dispose, void* context);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 void BSSimpleList_TESRegionObject_RemoveHead(BSSimpleList_TESRegionObject_ptr* head, DisposeNode apDeallocateFn, void* apArg)
 {
@@ -770,11 +700,7 @@ void BSSimpleList_TESRegionObject_RemoveHead(BSSimpleList_TESRegionObject_ptr* h
         }
 
         BSSimpleList_TESRegionObject_RemoveAll(pkNext, 0, 0);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, false);
+        return operator delete(pkNext);
     }
     head->m_item = 0;
 }

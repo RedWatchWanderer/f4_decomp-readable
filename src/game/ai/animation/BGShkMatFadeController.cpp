@@ -1,6 +1,6 @@
 // Functions of game/ai/animation/BGShkMatFadeController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "shared/BShkNonTransformController.h"
@@ -8,11 +8,6 @@
 
 // @f4 0x140f9a7c0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGShkMatFadeController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BGShkMatFadeController;
 
 class BSFixedString;
@@ -63,10 +58,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BGShkMatFadeController, BSTCr
 {
     object->AutoRegisterCreator<BGShkMatFadeController, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -74,11 +66,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BGShkMatFadeController, BSTCr
 
 // @f4 0x140f9a810
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BGShkMatFadeController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BGShkMatFadeController;
 
 class BSFixedString;
@@ -120,10 +107,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BGShkMatFad
 {
     object->AutoRegisterFactory<BSTDerivedCreator<BGShkMatFadeController, BShkNonTransformController>, BSTCreateFactoryManager<BSFixedString, BShkNonTransformController, 32>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -131,11 +115,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BGShkMatFad
 
 // @f4 0x140f9a860
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGShkMatFadeController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BGShkMatFadeController;
 
 class BShkNonTransformController;
@@ -164,10 +143,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<BGShkMatFadeController, BShkNon
 {
     object->BSTDerivedCreator<BGShkMatFadeController, BShkNonTransformController>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -175,9 +151,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<BGShkMatFadeController, BShkNon
 
 // @f4 0x140f9a8b0
 namespace ns_BGShkMatFadeController_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 class NiRefObject
 {
 public:
@@ -204,9 +177,7 @@ BGShkMatFadeController* BGShkMatFadeController_scalar_deleting_dtor(BGShkMatFade
 	}
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -214,15 +185,6 @@ BGShkMatFadeController* BGShkMatFadeController_scalar_deleting_dtor(BGShkMatFade
 
 // @f4 0x140f9a920  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BGShkMatFadeController {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* initState);
-
-inline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: reasoned (stand-in layouts)
 class NiRefObject;
 class BShkNonTransformController {
@@ -238,7 +200,6 @@ public:
     float fLastFade;
     BGShkMatFadeController() : fLastFade(3.402820018375656e+38f) {}
     virtual ~BGShkMatFadeController();
-    static void* operator new(size_t size) { return GetMemoryManager().Allocate(size, 0, false); }
 };
 
 template <class T, class B>

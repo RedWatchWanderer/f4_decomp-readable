@@ -1,7 +1,7 @@
 // Functions of bsscript/BSScriptInternalScriptFunction in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdlib.h>
 #include "BSTArray.h"
@@ -9,6 +9,7 @@
 #include <intrin.h>
 #include "types/BSScript_IFunction.h"
 #include "BSFixedString.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1427ac7e0  bsscript/BSScriptInternalScriptFunction.cpp:31
 namespace ns_BSScript_Internal_ScriptFunction_CreationParameters_ctor {
@@ -109,11 +110,8 @@ struct ScriptFunction
 	unsigned __int64 pLineNumbersA;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSScript_Internal_ScriptFunction_vftable[];
 extern void* BSScript_IFunction_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_ByteCode_PackedInstructionStream_dtor(void*);
 void BSScript_Internal_VDescTable_dtor(void*);
 
@@ -121,11 +119,7 @@ void BSScript_Internal_ScriptFunction_dtor(ScriptFunction* apThis)
 {
 	unsigned __int64 u782 = apThis->pLineNumbersA;
 	apThis->pVtable = BSScript_Internal_ScriptFunction_vftable;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u782, false);
+	operator delete[]((void*)u782);
 	apThis->sSourceFilename.~BSFixedString();
 	apThis->sDocString.~BSFixedString();
 	BSScript_ByteCode_PackedInstructionStream_dtor(&apThis->k48);
@@ -599,7 +593,7 @@ bool BSScript::Internal::ScriptFunction::TranslateIPToLineNumber(unsigned int au
     {
         unsigned int uiLast = uiLineNumberCount - 1;
         unsigned int uiInstruction = kInstructions.GetInstructionNumberForOffset(auiIP);
-        aruiLineNumber = pLineNumbersA[uiInstruction < uiLast ? uiInstruction : uiLast];
+        aruiLineNumber = pLineNumbersA[BSMIN(uiInstruction, uiLast)];
     }
     else
     {
@@ -643,13 +637,6 @@ void* BSTSmartPointer_ctor_BSScript(void** self) { *self = NULL; return self; }
 
 // @f4 0x1427acea0
 namespace ns_BSScript_Internal_ScriptFunction_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* initializationState);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 struct ScriptFunction
 {
     ScriptFunction* BSScript_Internal_ScriptFunction_scalar_deleting_dtor(uint32_t destructionFlags);
@@ -662,11 +649,7 @@ ScriptFunction* ScriptFunction::BSScript_Internal_ScriptFunction_scalar_deleting
     BSScript_Internal_ScriptFunction_dtor(this);
     if (destructionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }

@@ -571,9 +571,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_IAIWorldLocation(BSTScat
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -609,9 +609,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_IProcedureTreeExecState(
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -647,9 +647,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_IProcedureTreeItem(BSTSc
     BSTScatterTableEntry* presult = NULL;
     const uint32_t freeCount = table->uiFree;
     if (freeCount) {
-        const uint32_t mask = table->uiSize - 1;
+        const uint32_t uimask = table->uiSize - 1;
         do {
-            table->uiLastFree = (table->uiLastFree - 1) & mask;
+            table->uiLastFree = (table->uiLastFree - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->uiLastFree];
             if (!pentry->pNext) {
                 presult = pentry;
@@ -1587,9 +1587,15 @@ extern "C" uint32_t BGSProcedureTreeRandomExecState_QNodeIndex(Lookup* self)
 
 // @f4 0x1406bf340  shared/ai/BGSProcedureTree.h:295
 // Reads the dword the object keeps at offset 0x10; no other part of the type is visible here.
+struct BGSProcedureTreeSequenceExecState
+{
+    char pad0[0x10];
+    unsigned int iNodeIndex; // +0x10
+};
+
 uint32_t BGSProcedureTreeSequenceExecState_QNodeIndex(uint32_t* object)
 {
-    return object[4];
+    return reinterpret_cast<BGSProcedureTreeSequenceExecState*>(object)->iNodeIndex;
 }
 
 // @f4 0x1406bf350  shared/ai/BGSProcedureTree.h:326
@@ -2558,7 +2564,7 @@ public:
     virtual void SaveGame();
     virtual void LoadGame();
     virtual void Clear();
-    virtual const BSFixedString& GetName() const;
+    virtual const BSFixedString& QType() const;
 };
 
 struct IBSTCreator_IProcedureTreeExecState {
@@ -2612,7 +2618,7 @@ void BGSProcedureTreeSimultaneousExecState::RecycleChildren()
     for (ChildInfo& child : ChildInfoA) {
         IProcedureTreeExecState* state = child.execState;
         if (state) {
-            const BSFixedString& name = state->GetName();
+            const BSFixedString& name = state->QType();
             IBSTCreator_IProcedureTreeExecState* creator = BSTFactoryManager_GetFactory_IProcedureTreeExecState(&BSTSingletonImplicit_QInstance_IProcedureTreeExecState(), name);
             if (creator) {
                 creator->Destroy(state);

@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "BSFixedString.h"
 #include <string.h>
@@ -47,7 +48,6 @@ void BSScript_Variable::BSScript_Variable_FromString(const BSFixedString& asValu
 
 // @f4 0x1426ef370  bsscript/BSScriptVariable.cpp:198
 namespace ns_BSScript_Variable_FromVar {
-class MemoryManager;
 namespace BSScript {
 class TypeInfo;
 class Variable;
@@ -67,16 +67,7 @@ private:
     void Assign(BSScript::Variable const &);
 };
 }
-class MemoryManager {
-    friend class BSScript::Variable;
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 
 class MemoryContextScope {
@@ -101,10 +92,7 @@ void BSScript::Variable::FromVar(BSScript::Variable const & apValue)
             *(uint64_t *)(self + 8) = 0;
         }
         else {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            }
-            uint8_t *mem = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x10, 0, false)));
+            uint8_t *mem = ((uint8_t *)(operator new(0x10)));
             if (mem != nullptr) {
                 *(uint64_t *)mem = 0;
                 *(uint32_t *)mem = 0;
@@ -559,7 +547,7 @@ public:
 // src: PC_PDB_2019 0x1426ef6f0
 bool Variable::WriteVariable(BSStorage& arStorage, const IVMSaveLoadInterface& aSaveLoadInterface) const
 {
-    bool bResult = arStorage.Write<unsigned char>(static_cast<unsigned char>(VarType.GetRawType())) == BSStorageDefs::kSuccess;
+    bool bsuccess = arStorage.Write<unsigned char>(static_cast<unsigned char>(VarType.GetRawType())) == BSStorageDefs::kSuccess;
     if (IsArray()) {
         if (VarType.IsArray()) {
             unsigned int uiElement = VarType.GetUnmangledRawType();
@@ -568,10 +556,10 @@ bool Variable::WriteVariable(BSStorage& arStorage, const IVMSaveLoadInterface& a
             }
             if (uiElement == TypeInfo::kObject) {
                 ObjectTypeInfo* pInfo = VarType.GetArrayObjectTypeInfo();
-                bResult = pInfo && bResult && aSaveLoadInterface.GetWritableStringTable().WriteString(arStorage, pInfo->GetName());
+                bsuccess = pInfo && bsuccess && aSaveLoadInterface.GetWritableStringTable().WriteString(arStorage, pInfo->GetName());
             } else if (uiElement == TypeInfo::kStruct) {
                 StructTypeInfo* pInfo = VarType.GetArrayStructTypeInfo();
-                bResult = pInfo && bResult && aSaveLoadInterface.GetWritableStringTable().WriteString(arStorage, pInfo->GetName());
+                bsuccess = pInfo && bsuccess && aSaveLoadInterface.GetWritableStringTable().WriteString(arStorage, pInfo->GetName());
             }
         }
         unsigned __int64 uiID = 0;
@@ -579,12 +567,12 @@ bool Variable::WriteVariable(BSStorage& arStorage, const IVMSaveLoadInterface& a
         if (pArray) {
             uiID = aSaveLoadInterface.GetSaveHandleForArray(pArray);
         }
-        bResult = bResult && arStorage.Write<unsigned __int64>(uiID) == BSStorageDefs::kSuccess;
+        bsuccess = bsuccess && arStorage.Write<unsigned __int64>(uiID) == BSStorageDefs::kSuccess;
     } else {
         switch (VarType.GetRawType()) {
         case TypeInfo::kObject: {
             ObjectTypeInfo* pobjType = VarType.GetObjectTypeInfo();
-            bResult = pobjType && bResult && aSaveLoadInterface.GetWritableStringTable().WriteString(arStorage, pobjType->GetName());
+            bsuccess = pobjType && bsuccess && aSaveLoadInterface.GetWritableStringTable().WriteString(arStorage, pobjType->GetName());
             Object* pObject = GetObject().get();
             if (pObject) {
                 pObject->IncRef();
@@ -593,20 +581,20 @@ bool Variable::WriteVariable(BSStorage& arStorage, const IVMSaveLoadInterface& a
             if (pObject) {
                 uiID = aSaveLoadInterface.GetSaveHandleForObject(pObject);
             }
-            bResult = bResult && arStorage.Write<unsigned __int64>(uiID) == BSStorageDefs::kSuccess;
+            bsuccess = bsuccess && arStorage.Write<unsigned __int64>(uiID) == BSStorageDefs::kSuccess;
             if (pObject && pObject->DecRef() == 0) {
                 delete pObject;
             }
         } break;
         case TypeInfo::kString:
-            bResult = bResult && aSaveLoadInterface.GetWritableStringTable().WriteString(arStorage, AsStringReference());
+            bsuccess = bsuccess && aSaveLoadInterface.GetWritableStringTable().WriteString(arStorage, AsStringReference());
             break;
         case TypeInfo::kVar:
-            bResult = bResult && AsVar().WriteVariable(arStorage, aSaveLoadInterface);
+            bsuccess = bsuccess && AsVar().WriteVariable(arStorage, aSaveLoadInterface);
             break;
         case TypeInfo::kStruct: {
             StructTypeInfo* pstructType = VarType.GetStructTypeInfo();
-            bResult = pstructType && bResult && aSaveLoadInterface.GetWritableStringTable().WriteString(arStorage, pstructType->GetName());
+            bsuccess = pstructType && bsuccess && aSaveLoadInterface.GetWritableStringTable().WriteString(arStorage, pstructType->GetName());
             Struct* pStruct = GetStruct().get();
             if (pStruct) {
                 pStruct->IncRef();
@@ -615,17 +603,17 @@ bool Variable::WriteVariable(BSStorage& arStorage, const IVMSaveLoadInterface& a
             if (pStruct) {
                 uiID = aSaveLoadInterface.GetSaveHandleForStruct(pStruct);
             }
-            bResult = bResult && arStorage.Write<unsigned __int64>(uiID) == BSStorageDefs::kSuccess;
+            bsuccess = bsuccess && arStorage.Write<unsigned __int64>(uiID) == BSStorageDefs::kSuccess;
             if (pStruct && pStruct->DecRef() == 0) {
                 delete pStruct;
             }
         } break;
         default:
-            bResult = bResult && arStorage.Write<unsigned int>(static_cast<unsigned int>(uiValue)) == BSStorageDefs::kSuccess;
+            bsuccess = bsuccess && arStorage.Write<unsigned int>(static_cast<unsigned int>(uiValue)) == BSStorageDefs::kSuccess;
             break;
         }
     }
-    return bResult;
+    return bsuccess;
 }
 }
 }   // namespace ns_BSScript_Variable_WriteVariable
@@ -1118,26 +1106,26 @@ public:
 // src: PC_PDB_2019 0x1426f03e0
 void Variable::CastToString(char* asBuffer, unsigned int auiBufferSize, bool abQuoteStringType, bool abObjectHandleOnly) const
 {
-    unsigned int uiLength = auiBufferSize - 1;   // the usable buffer length; recomputing it at each use measures 860 bytes
+    unsigned int uistrnCopyBufferSize = auiBufferSize - 1;   // the usable buffer length; recomputing it at each use measures 860 bytes
     if (asBuffer) {
         if (VarType.QIsArrayType()) {
             const BSTSmartPointer<Array, BSTSmartPointerIntrusiveRefCount>& parray = AsArrayReference();
             if (parray.GetPtr()) {
                 parray->CastToString(asBuffer, auiBufferSize, abObjectHandleOnly);
             } else {
-                strncpy_s(asBuffer, (rsize_t)uiLength + 1, "[]", uiLength);
+                strncpy_s(asBuffer, (rsize_t)uistrnCopyBufferSize + 1, "[]", uistrnCopyBufferSize);
             }
         } else {
             switch (VarType.GetRawType()) {
             case TypeInfo::kNone:
-                strncpy_s(asBuffer, (rsize_t)uiLength + 1, "None", uiLength);
+                strncpy_s(asBuffer, (rsize_t)uistrnCopyBufferSize + 1, "None", uistrnCopyBufferSize);
                 break;
             case TypeInfo::kObject: {
                 const BSTSmartPointer<Object, BSTSmartPointerIntrusiveRefCount>& spObject = AsObjectReference();
                 if (spObject.GetPtr()) {
                     spObject->CastToString(asBuffer, auiBufferSize, abObjectHandleOnly);
                 } else {
-                    strncpy_s(asBuffer, (rsize_t)uiLength + 1, "None", uiLength);
+                    strncpy_s(asBuffer, (rsize_t)uistrnCopyBufferSize + 1, "None", uistrnCopyBufferSize);
                 }
                 break;
             }
@@ -1146,7 +1134,7 @@ void Variable::CastToString(char* asBuffer, unsigned int auiBufferSize, bool abQ
                 if (spStruct.GetPtr()) {
                     spStruct->CastToString(asBuffer, auiBufferSize, abObjectHandleOnly);
                 } else {
-                    strncpy_s(asBuffer, (rsize_t)uiLength + 1, "None", uiLength);
+                    strncpy_s(asBuffer, (rsize_t)uistrnCopyBufferSize + 1, "None", uistrnCopyBufferSize);
                 }
                 break;
             }
@@ -1157,28 +1145,28 @@ void Variable::CastToString(char* asBuffer, unsigned int auiBufferSize, bool abQ
                 FormatTextBuffer(asBuffer, auiBufferSize, "%f", AsFloat());
                 break;
             case TypeInfo::kBool:
-                strncpy_s(asBuffer, (rsize_t)uiLength + 1, AsBool() ? "True" : "False", uiLength);
+                strncpy_s(asBuffer, (rsize_t)uistrnCopyBufferSize + 1, AsBool() ? "True" : "False", uistrnCopyBufferSize);
                 break;
             case TypeInfo::kString:
                 if (abQuoteStringType) {
                     if (auiBufferSize >= 3) {
                         BSFixedString sstringValue(AsStringReference());
                         if (sstringValue.QString()) {
-                            unsigned int uiMax = auiBufferSize - 3;   // the longest quoted content that fits; spelling it out at each use measures 848 bytes
+                            unsigned int uimaxStringSize = auiBufferSize - 3;   // the longest quoted content that fits; spelling it out at each use measures 848 bytes
                             const char* asString = sstringValue.QString();   // Q14: the string pointer for the length test, kept for the bytes (the PDB lists no such local); 856 B with it (exact), 848 B without
-                            if (strlen(asString) > uiMax) {
+                            if (strlen(asString) > uimaxStringSize) {
                                 asBuffer[0] = '"';
-                                strncpy_s(asBuffer + 1, (rsize_t)uiMax + 1, sstringValue.QString(), uiMax);
+                                strncpy_s(asBuffer + 1, (rsize_t)uimaxStringSize + 1, sstringValue.QString(), uimaxStringSize);
                                 asBuffer[auiBufferSize - 2] = '"';
                             } else {
                                 FormatTextBuffer(asBuffer, auiBufferSize, "\"%s\"", sstringValue.QString());
                             }
                         } else {
-                            strncpy_s(asBuffer, (rsize_t)uiLength + 1, "\"\"", uiLength);
+                            strncpy_s(asBuffer, (rsize_t)uistrnCopyBufferSize + 1, "\"\"", uistrnCopyBufferSize);
                         }
                     }
                 } else {
-                    strncpy_s(asBuffer, (rsize_t)uiLength + 1, AsStringReference().QString(), uiLength);
+                    strncpy_s(asBuffer, (rsize_t)uistrnCopyBufferSize + 1, AsStringReference().QString(), uistrnCopyBufferSize);
                 }
                 break;
             case TypeInfo::kVar: {
@@ -1187,11 +1175,11 @@ void Variable::CastToString(char* asBuffer, unsigned int auiBufferSize, bool abQ
                 break;
             }
             default:
-                strncpy_s(asBuffer, (rsize_t)uiLength + 1, "<unknown type>", uiLength);
+                strncpy_s(asBuffer, (rsize_t)uistrnCopyBufferSize + 1, "<unknown type>", uistrnCopyBufferSize);
                 break;
             }
         }
-        asBuffer[uiLength] = 0;
+        asBuffer[uistrnCopyBufferSize] = 0;
     }
 }
 }
@@ -1282,7 +1270,6 @@ public:
     TypeInfo VarType;
     uint64_t uiValue;
 
-    void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 
 }

@@ -186,12 +186,7 @@ struct hknpCollisionQuery
     hkUint8 m_levelOfDetail;
 };
 
-struct hknpClosestPointsQuery : public hknpCollisionQuery
-{
-    hkPadSpu<const hknpShape*> m_shape;
-    hkPadSpu<float> m_maxDistance;
-    hkPadSpu<const hknpBody*> m_body;
-};
+struct hknpClosestPointsQuery;
 
 
 struct hknpShapeCastQuery : public hknpCollisionQuery

@@ -16,6 +16,7 @@
 #include "types/CombatBehaviorResource.h"
 #include "types/CombatBehaviorBranch.h"
 #include "BSFixedString.h"
+#include "NewOverloads.h"
 
 // @f4 0x1410c5810  game/ai/combat/CombatBehaviorResource.cpp:23
 namespace ns_CombatBehaviorResource_ctor {
@@ -131,17 +132,6 @@ public:
 };
 
 extern __declspec(thread) CombatBehaviorThread* CombatBehaviorController_pCurrentThread;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-struct MemoryManager {
-    void* Allocate(unsigned __int64 size, unsigned int alignment, bool clear);
-    friend class CombatBehaviorAcquireResource;
-protected:
-    static void UpdateInitState(char* data, unsigned int* fence);
-public:
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
 
 class CombatBehaviorAcquireResource : public CombatBehaviorBranch {
 public:
@@ -164,10 +154,7 @@ void CombatBehaviorAcquireResource::LoadGame(BGSLoadFormBuffer* apLoadGameBuffer
     pthread->pController->GetResource(resourceID, spResource);
 
     if (Flags.value & 0x80000000) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-
-        void* memory = MemoryManager_Instance_cbuffer.Allocate(0x198, 0, false);
+        void* memory = operator new(0x198);
         pChildThread = memory ? new (memory) CombatBehaviorThread(pthread->pController, pthread) : 0;
         pChildThread->Descend(pthread->pCurrentNode);
         CombatBehaviorThread::Load(apLoadGameBuffer, pChildThread);

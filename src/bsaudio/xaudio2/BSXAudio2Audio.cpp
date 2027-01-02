@@ -11,6 +11,7 @@
 #include <intrin.h>
 #include <emmintrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include <stdint.h>
@@ -34,18 +35,19 @@
 #include "BSTArray.inl"
 #include "shared/IBSTCreator.h"
 #include "BSTScatterTable.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141af1270  bsaudio/xaudio2/BSXAudio2Audio.cpp:775
 namespace ns_BSXAudio2Audio_GetSystemName {
 extern char XAudio2Name;
 
-class BGSProcedureRangeExecState
+class BSXAudio2Audio
 {
 public:
     const void* BSXAudio2Audio_GetSystemName() const;
 };
 
-const void* BGSProcedureRangeExecState::BSXAudio2Audio_GetSystemName() const
+const void* BSXAudio2Audio::BSXAudio2Audio_GetSystemName() const
 {
     return &XAudio2Name;
 }
@@ -412,10 +414,6 @@ void BSXAudio2Audio_KillSDM()
 
 // @f4 0x141af1fe0  bsaudio/xaudio2/BSXAudio2Audio.cpp:757
 namespace ns_CreateGraphs {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
-
 struct AudioEngine
 {
     char pad000[0x131];
@@ -424,9 +422,7 @@ struct AudioEngine
 
     static void* operator new(size_t size) throw()
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 };
 
@@ -1239,14 +1235,7 @@ void SmallArray::BSTSmallArray_XAudio2Monitor_8_dtor()
 
 // @f4 0x141af2a10  bsaudio/xaudio2/BSXAudio2Audio.cpp:477
 namespace ns_BSXAudio2Graph_dtor {
-// The engine-callback interface the graph implements: the three slots of its
-// vtable.  src: RTTI (??_7BSXAudio2Graph@?A0x10161111@@6B@ lists exactly these)
-class IXAudio2EngineCallback {
-public:
-    virtual void OnProcessingPassStart() = 0;
-    virtual void OnProcessingPassEnd() = 0;
-    virtual void OnCriticalError(long error) = 0;
-};
+struct IXAudio2EngineCallback;
 
 // The voice interface the graph destroys; DestroyVoice is its last slot.
 // src: modding community (XAudio2)
@@ -1416,11 +1405,6 @@ int MonitorReleaser_operator_call(void* self, ObjectHolder* arMonitor)
 
 // @f4 0x141af2bb0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BSXAudio2Audio {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSAudio;
 
 class BSFixedString;
@@ -1471,10 +1455,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BSXAudio2Audio, BSTCreateFact
 {
     object->AutoRegisterCreator<BSXAudio2Audio, BSTCreateFactoryManager<BSFixedString, BSAudio, 4>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1482,11 +1463,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BSXAudio2Audio, BSTCreateFact
 
 // @f4 0x141af2c00
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSXAudio2Audio {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSAudio;
 
 class BSFixedString;
@@ -1528,10 +1504,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BSXAudio2Au
 {
     object->AutoRegisterFactory<BSTDerivedCreator<BSXAudio2Audio, BSAudio>, BSTCreateFactoryManager<BSFixedString, BSAudio, 4>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1539,11 +1512,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BSXAudio2Au
 
 // @f4 0x141af2c50
 namespace ns_BSTDerivedCreator_BSXAudio2Audio_BSAudio_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSAudio;
 
 class BSXAudio2Audio;
@@ -1572,10 +1540,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<BSXAudio2Audio, BSAudio>* objec
 {
     object->BSTDerivedCreator<BSXAudio2Audio, BSAudio>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1583,11 +1548,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<BSXAudio2Audio, BSAudio>* objec
 
 // @f4 0x141af2ca0
 namespace ns_IBSTCreator_BSAudio_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSAudio;
 
 template <class TBase> struct IBSTCreator;
@@ -1605,10 +1565,7 @@ void* ScalarDeletingDestructor(IBSTCreator<BSAudio>* object, unsigned int flags)
 {
     object->IBSTCreator<BSAudio>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1619,13 +1576,9 @@ namespace ns_BSXAudio2Audio_scalar_deleting_dtor {
 // BSXAudio2Audio::`scalar deleting destructor' // src: PDB 1.10.155
 
 extern const unsigned char BSXAudio2Audio_vftable[];  // BSXAudio2Audio::`vftable' // src: PDB 1.10.155
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 void __fastcall BSXAudio2GameSound_ClearDefaultOutputMatrices();                                  // BSXAudio2GameSound::ClearDefaultOutputMatrices // src: PDB 1.10.155
 void __fastcall BSAudio_dtor(void* thisptr);                     // BSAudio::~BSAudio // src: PDB 1.10.155
-void __fastcall MemoryManager_UpdateInitState(unsigned char* cbuffer, unsigned* uinitFence);
-void __fastcall MemoryManager_Deallocate(unsigned char* cbuffer, void* ptr, int a3);
 
 struct BSAudioListener;  // src: PDB 1.10.155
 
@@ -1656,9 +1609,7 @@ BSXAudio2Audio* __fastcall BSXAudio2Audio_scalar_deleting_dtor(BSXAudio2Audio* t
     BSAudio_dtor(thisptr);
     if (deallocate & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisptr, 0);
+        operator delete(thisptr);
     }
     return thisptr;
 }
@@ -1714,11 +1665,7 @@ struct IXAudio2
     virtual void* UnregisterForCallbacks(void*);
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSXAudio2Graph_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BSXAudio2Graph_scalar_deleting_dtor(BSXAudio2Graph* apArg1, int apArg2)
 {
@@ -1739,11 +1686,7 @@ void* BSXAudio2Graph_scalar_deleting_dtor(BSXAudio2Graph* apArg1, int apArg2)
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1751,22 +1694,14 @@ void* BSXAudio2Graph_scalar_deleting_dtor(BSXAudio2Graph* apArg1, int apArg2)
 
 // @f4 0x141af2e30
 namespace ns_MonitorAPO_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CXAPOBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* MonitorAPO_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CXAPOBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1975,19 +1910,12 @@ struct Result1
 	unsigned int u28;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* BSXAudio2Audio_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void BSAudio_ctor(Result1*);
 
 Result1* BSTDerivedCreator_BSXAudio2Audio_BSAudio_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0x30, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0x30));
 	if (r1)
 	{
 	BSAudio_ctor(r1);
@@ -2095,7 +2023,7 @@ void BSXAudio2Graph::GetDeviceInfo(void* arInfoString)
 
     DeviceInfo testDetails;
     char clocalBufA[0x400];
-    int selected = -1;
+    int uiselectedDevice = -1;
     uint32_t uidevices = 0;
     pXAudio2->GetDeviceCount(&uidevices);
 
@@ -2107,8 +2035,8 @@ void BSXAudio2Graph::GetDeviceInfo(void* arInfoString)
 
         pXAudio2->GetDeviceDetails(ui, &testDetails);
 
-        if (selected == -1 && (testDetails.data.flagBits & 8))
-            selected = (int)ui;
+        if (uiselectedDevice == -1 && (testDetails.data.flagBits & 8))
+            uiselectedDevice = (int)ui;
 
         FormatTextBuffer(clocalBufA, 0x400, "Index %u: Name: %ls, Channels: %hu, ChannelMask: 0x%X, SampleRate: %u, BitRate: %hu, Role: 0x%X\n", ui, testDetails.data.DisplayName,
                          testDetails.data.OutputFormat_Format_nChannels, testDetails.data.OutputFormat_dwChannelMask, testDetails.data.OutputFormat_Format_nSamplesPerSec,
@@ -2116,10 +2044,10 @@ void BSXAudio2Graph::GetDeviceInfo(void* arInfoString)
         BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(arInfoString, clocalBufA);
     }
 
-    if (selected == -1)
-        selected = 0;
+    if (uiselectedDevice == -1)
+        uiselectedDevice = 0;
 
-    FormatTextBuffer(clocalBufA, 0x400, "Selected device: %u", selected);
+    FormatTextBuffer(clocalBufA, 0x400, "Selected device: %u", uiselectedDevice);
     BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(arInfoString, clocalBufA);
 }
 }   // namespace ns_BSXAudio2Graph_GetDeviceInfo
@@ -2148,9 +2076,9 @@ BSFixedStringIBSTCreatorBSAudioEntry* BSFixedStringIBSTCreatorBSAudioEntryKernel
 {
     BSFixedStringIBSTCreatorBSAudioEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].next) {
                 presult = &apTable[uiLastFree];
             }
@@ -2856,7 +2784,7 @@ void MonitorAPO_Reset(Fade_141af4530* fade, float afDecayHalflife)
 {
     fade->unk30 = 0;
     fade->fPeakDecayScalar = 0;
-    fade->fPeakDecayHalflife = afDecayHalflife > 0.001f ? afDecayHalflife : 0.001f;
+    fade->fPeakDecayHalflife = BSMAX(afDecayHalflife, 0.001f);
 }
 
 // @f4 0x141af47a0  bscore/BSTScatterTable.h:370

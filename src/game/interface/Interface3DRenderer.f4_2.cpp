@@ -91,13 +91,8 @@ struct OldScreenEffectControl {
     float settings[28];
     OldScreenEffectControl();
 };
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
 static inline void *Allocate(size_t size, unsigned alignment) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, alignment, alignment != 0);
+    return MemoryManager::Instance().Allocate(size, alignment, alignment != 0);
 }
 extern __declspec(thread) unsigned etMemContextS;
 extern unsigned BSGraphics_gRenderTargetManager_pRenderTargetDataA_60_uiWidth, BSGraphics_gRenderTargetManager_pRenderTargetDataA_60_uiHeight, BSGraphics_gRenderTargetManager, BSGraphics_gRenderTargetManager_pRenderTargetDataA_0_uiHeight;

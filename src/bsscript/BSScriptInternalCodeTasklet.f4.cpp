@@ -193,7 +193,7 @@ bool CodeTasklet::GetFunctionCallInfo(unsigned &areCallType,
                                       BSFixedString &arsName,
                                       Variable &arkSelf,
                                       ScrapArray &arkArguments) const {
-  bool bresult = false;
+  bool bsuccess = false;
   if (pTopFrame->uiIP < uiInstructionDataBitCount) {
     BSBitReader callInstruction(pInstructionDataStart,
                                 pTopFrame->uiIP);
@@ -212,7 +212,7 @@ bool CodeTasklet::GetFunctionCallInfo(unsigned &areCallType,
         if (ByteCode::Argument::ReadBitStream(selfArg, callInstruction,
                                               ubLocalVarBitCount,
                                               ubMemberVarBitCount)) {
-          bresult = true;
+          bsuccess = true;
           if (ConvertArgument(selfArg, arkSelf) &&
               BSScript_TypeTraits_TypeMatches(&arkSelf, rkVM) && !BSScript_Variable_IsNone(&arkSelf))
             BSScript_Object_QObjectType(BSScript_Variable_AsObjectReference(&arkSelf).ptr, arkObjectType);
@@ -223,18 +223,18 @@ bool CodeTasklet::GetFunctionCallInfo(unsigned &areCallType,
     case 0x18: {
       numArgs = static_cast<unsigned>(callInstruction.Read(9));
       areCallType = 0;
-      bresult = ByteCode::Argument::ReadBitStream(
+      bsuccess = ByteCode::Argument::ReadBitStream(
           funcNameArg, callInstruction, ubLocalVarBitCount,
           ubMemberVarBitCount);
       arkSelf = pTopFrame->kSelf;
       SmartPtr<Object> spSelf = pTopFrame->pOwningFunction;
-      if (bresult &&
+      if (bsuccess &&
           rkVM.GetScriptObjectType(spSelf.ptr->GetTypeName(), arkObjectType) &&
           arkObjectType.ptr) {
-        bresult = true;
+        bsuccess = true;
         BSScript_ObjectTypeInfo_QParent(arkObjectType.ptr, arkObjectType);
       } else
-        bresult = false;
+        bsuccess = false;
       break;
     }
     case 0x19: {
@@ -248,7 +248,7 @@ bool CodeTasklet::GetFunctionCallInfo(unsigned &areCallType,
         BSFixedString sobjectName;
         sobjectNameArg.GetStringLiteral(sobjectName);
         if (rkVM.GetScriptObjectType(sobjectName, arkObjectType))
-          bresult = ByteCode::Argument::ReadBitStream(
+          bsuccess = ByteCode::Argument::ReadBitStream(
               funcNameArg, callInstruction, ubLocalVarBitCount,
               ubMemberVarBitCount);
       }
@@ -263,7 +263,7 @@ bool CodeTasklet::GetFunctionCallInfo(unsigned &areCallType,
         if (ByteCode::Argument::ReadBitStream(selfArg, callInstruction,
                                               ubLocalVarBitCount,
                                               ubMemberVarBitCount)) {
-          bresult = true;
+          bsuccess = true;
           if (ConvertArgument(selfArg, arkSelf) &&
               BSScript_TypeTraits_TypeMatches(&arkSelf, rkVM) && !BSScript_Variable_IsNone(&arkSelf))
             BSScript_Object_QObjectType(BSScript_Variable_AsObjectReference(&arkSelf).ptr, arkObjectType);
@@ -282,7 +282,7 @@ bool CodeTasklet::GetFunctionCallInfo(unsigned &areCallType,
         if (ByteCode::Argument::ReadBitStream(selfArg, callInstruction,
                                               ubLocalVarBitCount,
                                               ubMemberVarBitCount)) {
-          bresult = true;
+          bsuccess = true;
           if (ConvertArgument(selfArg, arkSelf) &&
               BSScript_TypeTraits_TypeMatches(&arkSelf, rkVM) && !BSScript_Variable_IsNone(&arkSelf))
             BSScript_Object_QObjectType(BSScript_Variable_AsObjectReference(&arkSelf).ptr, arkObjectType);
@@ -291,26 +291,26 @@ bool CodeTasklet::GetFunctionCallInfo(unsigned &areCallType,
       break;
     }
     default:
-      bresult = false;
+      bsuccess = false;
       break;
     }
-    if (bresult) {
+    if (bsuccess) {
       if (skipDest)
         ByteCode::Argument::SkipBitStream(callInstruction, ubLocalVarBitCount,
                                           ubMemberVarBitCount);
       ScopedMemoryContext context;
       funcNameArg.GetStringLiteral(arsName);
       BSTArray_BSScript_Variable_BSScrapArrayAllocator_SetSize(&arkArguments, numArgs);
-      for (unsigned i = 0; bresult && i < numArgs; ++i) {
+      for (unsigned i = 0; bsuccess && i < numArgs; ++i) {
         ByteCode::Argument funcArg;
-        bresult = ByteCode::Argument::ReadBitStream(
+        bsuccess = ByteCode::Argument::ReadBitStream(
                       funcArg, callInstruction, ubLocalVarBitCount,
                       ubMemberVarBitCount) &&
                   ConvertArgument(funcArg, arkArguments.data[i]);
       }
     }
   }
-  return bresult;
+  return bsuccess;
 }
 } // namespace Internal
 } // namespace BSScript
@@ -514,7 +514,7 @@ public:
     BSFixedString cached;
 
     CachedErrorMessageImpl(T m) : msg(m) {}
-    virtual void GetErrorMsg(BSFixedString&) const {}
+    virtual void GetErrorMsg(BSFixedString&) const;
 };
 
 class CodeTasklet {
@@ -771,7 +771,7 @@ public:
     BSFixedString cached;
 
     CachedErrorMessageImpl(T m) : msg(m) {}
-    virtual void GetErrorMsg(BSFixedString&) const {}
+    virtual void GetErrorMsg(BSFixedString&) const;
 };
 
 class CodeTasklet {
@@ -1002,7 +1002,7 @@ public:
     BSFixedString cached;
 
     CachedErrorMessageImpl(T m) : msg(m) {}
-    virtual void GetErrorMsg(BSFixedString&) const {}
+    virtual void GetErrorMsg(BSFixedString&) const;
 };
 
 class CodeTasklet {
@@ -1507,7 +1507,7 @@ public:
     BSFixedString cached;
 
     CachedErrorMessageImpl(T m) : msg(m) {}
-    virtual void GetErrorMsg(BSFixedString&) const {}
+    virtual void GetErrorMsg(BSFixedString&) const;
 };
 
 class CodeTasklet {
@@ -1738,7 +1738,7 @@ public:
     BSFixedString cached;
 
     CachedErrorMessageImpl(T m) : msg(m) {}
-    virtual void GetErrorMsg(BSFixedString&) const {}
+    virtual void GetErrorMsg(BSFixedString&) const;
 };
 
 class CodeTasklet {
@@ -1969,7 +1969,7 @@ public:
     BSFixedString cached;
 
     CachedErrorMessageImpl(T m) : msg(m) {}
-    virtual void GetErrorMsg(BSFixedString&) const {}
+    virtual void GetErrorMsg(BSFixedString&) const;
 };
 
 class CodeTasklet {
@@ -2385,7 +2385,7 @@ public:
     BSFixedString cached;
 
     CachedErrorMessageImpl(T m) : msg(m) {}
-    virtual void GetErrorMsg(BSFixedString&) const {}
+    virtual void GetErrorMsg(BSFixedString&) const;
 };
 
 class CodeTasklet {
@@ -3036,7 +3036,7 @@ public:
     BSFixedString cached;
 
     CachedErrorMessageImpl(T m) : msg(m) {}
-    virtual void GetErrorMsg(BSFixedString&) const {}
+    virtual void GetErrorMsg(BSFixedString&) const;
 };
 
 class CodeTasklet {
@@ -3266,7 +3266,7 @@ public:
     BSFixedString cached;
 
     CachedErrorMessageImpl(T m) : msg(m) {}
-    virtual void GetErrorMsg(BSFixedString&) const {}
+    virtual void GetErrorMsg(BSFixedString&) const;
 };
 
 class CodeTasklet {
@@ -3679,7 +3679,7 @@ public:
     BSFixedString cached;
 
     CachedErrorMessageImpl(T m) : msg(m) {}
-    virtual void GetErrorMsg(BSFixedString&) const {}
+    virtual void GetErrorMsg(BSFixedString&) const;
 };
 
 class CodeTasklet {
@@ -4050,7 +4050,7 @@ void BSScript::Internal::CodeTasklet::HandleCompareEQ(BSBitReader& akArgStream)
                 reinterpret_cast<ICachedErrorMessage*>(&kMsg)->ICachedErrorMessage::~ICachedErrorMessage();
             }
         } else {
-            int iCmp = CompareVariables(vars.ksource1, vars.ksource2);
+            int iresult = CompareVariables(vars.ksource1, vars.ksource2);
             ScrapFuncs sf;
             sf.t1.Init();
             sf.t3.Init();
@@ -4058,7 +4058,7 @@ void BSScript::Internal::CodeTasklet::HandleCompareEQ(BSBitReader& akArgStream)
             {
                 Variable kResult((TypeInfo(TypeInfo::kBool)));
                 if (kResult.VarType.GetRawType() == TypeInfo::kBool)
-                    kResult.uiValue = (iCmp == 0);
+                    kResult.uiValue = (iresult == 0);
                 SetVariable(destArg.arg, kResult, false, sf.t2, sf.t3, sf.t1);
                 kResult.Cleanup();
             }
@@ -4302,13 +4302,13 @@ void BSScript::Internal::CodeTasklet::HandleCompareLT(BSBitReader& akArgStream)
             } else if (ksource1.VarType.GetRawType() == TypeInfo::kStruct) {
                 POST_COMPARE_ERROR_1427724B0(BSScript_Internal_CachedErrorMessageImpl_lambda_3d8bdbfe_vftable);
             } else {
-                int iCmp = CompareVariables(ksource1, ksource2);
+                int iresult = CompareVariables(ksource1, ksource2);
                 BSTThreadScrapFunction<Variable*(Variable&)> retain;
                 BSTThreadScrapFunction<void(Variable&)> cleanup;
                 BSTThreadScrapFunction<Variable*(Variable&)> getVar;
                 Variable kResult((TypeInfo(TypeInfo::kBool)));
                 if (kResult.VarType.GetRawType() == TypeInfo::kBool)
-                    kResult.uiValue = (iCmp < 0);
+                    kResult.uiValue = (iresult < 0);
                 SetVariable(destArg, kResult, false, getVar, cleanup, retain);
             }
         }
@@ -4549,13 +4549,13 @@ void BSScript::Internal::CodeTasklet::HandleCompareLTE(BSBitReader& akArgStream)
             } else if (ksource1.VarType.GetRawType() == TypeInfo::kStruct) {
                 POST_COMPARE_ERROR_1427728F0(BSScript_Internal_CachedErrorMessageImpl_lambda_ea75c84e_vftable);
             } else {
-                int iCmp = CompareVariables(ksource1, ksource2);
+                int iresult = CompareVariables(ksource1, ksource2);
                 BSTThreadScrapFunction<Variable*(Variable&)> retain;
                 BSTThreadScrapFunction<void(Variable&)> cleanup;
                 BSTThreadScrapFunction<Variable*(Variable&)> getVar;
                 Variable kResult((TypeInfo(TypeInfo::kBool)));
                 if (kResult.VarType.GetRawType() == TypeInfo::kBool)
-                    kResult.uiValue = (iCmp <= 0);
+                    kResult.uiValue = (iresult <= 0);
                 SetVariable(destArg, kResult, false, getVar, cleanup, retain);
             }
         }
@@ -4796,13 +4796,13 @@ void BSScript::Internal::CodeTasklet::HandleCompareGT(BSBitReader& akArgStream)
             } else if (ksource1.VarType.GetRawType() == TypeInfo::kStruct) {
                 POST_COMPARE_ERROR_142772D30(BSScript_Internal_CachedErrorMessageImpl_lambda_b33dd30f_vftable);
             } else {
-                int iCmp = CompareVariables(ksource1, ksource2);
+                int iresult = CompareVariables(ksource1, ksource2);
                 BSTThreadScrapFunction<Variable*(Variable&)> retain;
                 BSTThreadScrapFunction<void(Variable&)> cleanup;
                 BSTThreadScrapFunction<Variable*(Variable&)> getVar;
                 Variable kResult((TypeInfo(TypeInfo::kBool)));
                 if (kResult.VarType.GetRawType() == TypeInfo::kBool)
-                    kResult.uiValue = (iCmp > 0);
+                    kResult.uiValue = (iresult > 0);
                 SetVariable(destArg, kResult, false, getVar, cleanup, retain);
             }
         }
@@ -5043,13 +5043,13 @@ void BSScript::Internal::CodeTasklet::HandleCompareGTE(BSBitReader& akArgStream)
             } else if (ksource1.VarType.GetRawType() == TypeInfo::kStruct) {
                 POST_COMPARE_ERROR(BSScript_Internal_CachedErrorMessageImpl_lambda_05e45791_vftable);
             } else {
-                int iCmp = CompareVariables(ksource1, ksource2);
+                int iresult = CompareVariables(ksource1, ksource2);
                 BSTThreadScrapFunction<Variable*(Variable&)> retain;
                 BSTThreadScrapFunction<void(Variable&)> cleanup;
                 BSTThreadScrapFunction<Variable*(Variable&)> getVar;
                 Variable kResult((TypeInfo(TypeInfo::kBool)));
                 if (kResult.VarType.GetRawType() == TypeInfo::kBool)
-                    kResult.uiValue = (iCmp >= 0);
+                    kResult.uiValue = (iresult >= 0);
                 SetVariable(destArg, kResult, false, getVar, cleanup, retain);
             }
         }
@@ -5093,13 +5093,7 @@ public:
 template <class Sig>
 class BSTThreadScrapFunction {
 public:
-    struct Impl {
-        virtual void f0() = 0;
-        virtual void f1() = 0;
-        virtual void f2() = 0;
-        virtual void f3() = 0;
-        virtual void Destroy(bool freeHeap) = 0;
-    };
+    struct Impl;
     uint8_t storage[0x18];
     Impl* impl;
 
@@ -5333,13 +5327,7 @@ public:
 template <class Sig>
 class BSTThreadScrapFunction {
 public:
-    struct Impl {
-        virtual void f0() = 0;
-        virtual void f1() = 0;
-        virtual void f2() = 0;
-        virtual void f3() = 0;
-        virtual void Destroy(bool freeHeap) = 0;
-    };
+    struct Impl;
     uint8_t storage[0x18];
     Impl* impl;
 
@@ -5992,7 +5980,7 @@ public:
     BSFixedString cached;
 
     CachedErrorMessageImpl(T m) : msg(m) {}
-    virtual void GetErrorMsg(BSFixedString&) const {}
+    virtual void GetErrorMsg(BSFixedString&) const;
 };
 
 class CodeTasklet {
@@ -7145,15 +7133,7 @@ void FormatError(Stack* apStack, const char* apMessage, ErrorLogger::Severity ae
 
 namespace ByteCode {
 
-class Argument {
-public:
-    enum Type {
-        kInvalid = 0
-    };
-
-    Type kType;
-    char cValBuffer[8];
-};
+class Argument;
 
 }  // namespace ByteCode
 
@@ -7829,15 +7809,9 @@ public:
 };
 
 
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
 struct MemoryManagerHelper : public MemoryManager {
     static __forceinline void Free(void* p) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(p, false);
+        MemoryManager::Instance().Deallocate(p, false);
     }
 };
 

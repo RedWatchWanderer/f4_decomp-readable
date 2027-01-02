@@ -245,13 +245,13 @@ void hclBoneSpaceMeshMeshDeformPNTOperator::hclBoneSpaceMeshMeshDeformPNTOperato
         default: hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockPNT_PackedBlockData_FloatComponent(this, value8, inputMesh, bufferOut); break;
         }
     } else {
-        void* value12 = this->m_localUnpackedPNTs_m_data;
+        void* localUnpackedPNTs = this->m_localUnpackedPNTs_m_data;
         switch (value)
         {
-        case 0x100: hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu_2(this, value12, inputMesh, bufferOut); break;
-        case 0x110: hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu(this, value12, inputMesh, bufferOut); break;
-        case 0x111: hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(this, value12, inputMesh, bufferOut); break;
-        default: hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(this, value12, inputMesh, bufferOut); break;
+        case 0x100: hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu_2(this, localUnpackedPNTs, inputMesh, bufferOut); break;
+        case 0x110: hclBoneSpaceMeshMeshDeformOperator_executeCpu_hclBoneSpaceMeshMeshDeformPNTOperatorCpu(this, localUnpackedPNTs, inputMesh, bufferOut); break;
+        case 0x111: hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_SIMDComponent_IgnoreComponent(this, localUnpackedPNTs, inputMesh, bufferOut); break;
+        default: hclBoneSpaceMeshMeshDeformOperator_executeCpu_LocalBlockUnpackedPNT_UnpackedBlockData_FloatComponent(this, localUnpackedPNTs, inputMesh, bufferOut); break;
         }
     }
     if (result->m8 < result->m18)

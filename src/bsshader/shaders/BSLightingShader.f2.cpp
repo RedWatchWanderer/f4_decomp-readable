@@ -5,6 +5,7 @@
 #include "NiPoint3.h"
 #include "shared/BSShader.h"
 #include "types/ID3D11Buffer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14289dd10  bsshader/shaders/BSLightingShader.cpp:595
 namespace ns_BSLightingShader_SetupGeometry {
@@ -473,16 +474,16 @@ void BSLightingShader::GeometrySetupConstantLandBlendParams(BSGraphics::Constant
     float* blendparams = offset != 0xff ? apPerGeometryVS->pData + offset : BSGraphics_Renderer_GetShaderConstantPointer_tmp;
 
     const float ratio = (BSShaderManager_St_fTimerValues_0 - BSShaderManager_St_kfGriddArrayLerpStart) / (BSShaderManager_St_fLandLOFadeSeconds * 5.0f);
-    float blend = 0.0f;
+    float flerpval = 0.0f;
     if (ratio >= 0.0f)
     {
-        blend = ratio;
+        flerpval = ratio;
         if (ratio > 1.0f)
-            blend = 1.0f;
+            flerpval = 1.0f;
     }
 
-    const NiPoint2 lerpedcenter = BSShaderManager_St_kOldGridArrayCenter_x + (BSShaderManager_St_kGridArrayCenter_x - BSShaderManager_St_kOldGridArrayCenter_x) * blend;
-    if (blend == 1.0f)
+    const NiPoint2 lerpedcenter = BSShaderManager_St_kOldGridArrayCenter_x + (BSShaderManager_St_kGridArrayCenter_x - BSShaderManager_St_kOldGridArrayCenter_x) * flerpval;
+    if (flerpval == 1.0f)
         BSShaderManager_St_bLODFadeInProgress = false;
 
     blendparams[0] = afOffsetX;
@@ -795,8 +796,8 @@ void BSLightingShader::GeometrySetupConstantTreeParams(BSGraphics::ConstantGroup
     float fAmplitude = pleafanimnode ? pleafanimnode->GetAdjustedAmplitude() : 1.0f;
     float fScaled = (0.0f - fAmplitude) * ((ftreedist - fstart) / (fend - fstart)) + fAmplitude;
     float fClamped = 0.0f;
-    if (fScaled >= fClamped) fClamped = fScaled;
-    if (fAmplitude >= fClamped) fAmplitude = fClamped;
+    fClamped = BSMAX(fClamped, fScaled);
+    fAmplitude = BSMIN(fAmplitude, fClamped);
     pParams[2] = fAmplitude;
     pParams[3] = pleafanimnode ? pleafanimnode->fLeafFrequency : 1.0f;
 }

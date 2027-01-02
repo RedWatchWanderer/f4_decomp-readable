@@ -1,4 +1,5 @@
 #include "hkPlanarPrelude.h"
+#include "enums/BSEventNotifyControl.h"
 #define NIPOINT3A_SPECIAL_MEMBERS
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "Actor.h"
@@ -148,7 +149,6 @@ public:
   virtual IMovementMotionDrivenControl *GetInterface(const BSFixedString &arName);
 };
 
-enum BSEventNotifyControl { Continue };
 extern float VATS_GetUpdateMult(VATS const *self, class TESObjectREFR const *apUpdatingRef);
 extern bhkCharacterController *AIProcess_GetCharController(AIProcess *self);
 extern void NiQuaternion_ToRotation(NiQuaternion const *self, NiMatrix3 &rot);

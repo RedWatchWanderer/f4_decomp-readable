@@ -1,13 +1,13 @@
 // Functions of bsmain/BSMultiBoundSphere in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include "NiPoint3.h"
 
 // @f4 0x141cc7270  bsmain/BSMultiBoundSphere.cpp:46
-extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
+
 struct NiCloningProcess;struct Vector {float x,y,z;};
 struct __declspec(novtable) Base_BSMultiBoundShape_ctor {
 virtual void slot0();
@@ -61,4 +61,4 @@ virtual void GetPointWithin();
 virtual void SetCenter(const Vector*);void* field8;void* field10;Base_BSMultiBoundShape_ctor();};
 // src: RTTI BSMultiBoundSphere in original vtable installation.
 struct BSMultiBoundSphere:Base_BSMultiBoundShape_ctor {Vector center;unsigned radius;BSMultiBoundSphere(){};void BSMultiBoundShape_CopyMembers(BSMultiBoundSphere*,NiCloningProcess*);BSMultiBoundSphere* CreateClone(NiCloningProcess*);};
-BSMultiBoundSphere* BSMultiBoundSphere::CreateClone(NiCloningProcess* arCloneData){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* storage=MemoryManager_Instance_cbuffer.Allocate(sizeof(BSMultiBoundSphere),0,false);BSMultiBoundSphere* result=storage?new(storage)BSMultiBoundSphere:0;BSMultiBoundShape_CopyMembers(result,arCloneData);result->SetCenter(&center);result->radius=radius;return result;}
+BSMultiBoundSphere* BSMultiBoundSphere::CreateClone(NiCloningProcess* arCloneData){void* storage=operator new(sizeof(BSMultiBoundSphere));BSMultiBoundSphere* result=storage?new(storage)BSMultiBoundSphere:0;BSMultiBoundShape_CopyMembers(result,arCloneData);result->SetCenter(&center);result->radius=radius;return result;}

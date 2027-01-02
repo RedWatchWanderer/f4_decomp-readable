@@ -19,6 +19,8 @@
 #include "enums/BSScript_TypeInfo_RawType.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413b18d0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -235,6 +237,12 @@ Refr* GameScript_mem_ReferenceAlias_GetReference(void* apVM, void* auiStackID, B
 
 // @f4 0x1413b1b60  game/script/bindings/BGSBGSRefAliasBindings.cpp:84
 namespace ns_GameScript_mem_ReferenceAlias_ForceRefTo {
+struct BGSRefAlias
+{
+    char pad0[0x10];
+    uint64_t pOwningQuest; // +0x10
+};
+
 uint64_t GameScript_LogAliasError(uint64_t, uint64_t, uint64_t, uint32_t, uint32_t);
 uint64_t TESQuest_ForceRefIntoAlias(uint64_t, uint32_t, uint64_t);
 
@@ -242,12 +250,11 @@ uint64_t TESQuest_ForceRefIntoAlias(uint64_t, uint32_t, uint64_t);
 uint64_t GameScript_mem_ReferenceAlias_ForceRefTo(uint64_t apVM, uint64_t auiStackID, uint64_t apSelf, uint64_t arg1)
 {
     if (arg1 != 0) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apSelf + 0x10);
-        if (value1 != 0) {
-            const uint8_t value2 = *reinterpret_cast<const uint8_t*>(value1 + 0xf4);
+        const uint64_t owningQuest = reinterpret_cast<BGSRefAlias*>(apSelf)->pOwningQuest;
+        if (owningQuest != 0) {
+            const uint8_t value2 = *reinterpret_cast<const uint8_t*>(owningQuest + 0xf4);
             if ((value2 & 1) != 0) {
-                const uint32_t value3 = *reinterpret_cast<const uint32_t*>(apSelf + 0x18);
-                return TESQuest_ForceRefIntoAlias(value1, value3, arg1);
+                return TESQuest_ForceRefIntoAlias(owningQuest, *reinterpret_cast<const uint32_t*>(apSelf + 0x18), arg1);
             }
             const uint64_t callResult1 = GameScript_LogAliasError(apSelf, reinterpret_cast<uintptr_t>("Cannot force into an alias on a non-enabled quest"), apVM, static_cast<uint32_t>(auiStackID), BSScript::ErrorLogger::ERR_ERROR);
             return callResult1;
@@ -315,12 +322,7 @@ struct ParameterList {
   unsigned short totalCount;
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) int etMemContextS;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *) throw();
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, size_t, bool) throw();
 
 class TESObjectREFR;
 typedef void (*RefCommand)(PapyrusVM *, unsigned, BGSRefAlias *,
@@ -364,9 +366,7 @@ struct NativeFunctionBase {
   unsigned uiUserFlags;
   const char *sDocString;
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
   static void operator delete(void *);
   NativeFunctionBase(const char *name, const char *object, bool isStatic,
@@ -589,10 +589,6 @@ void BSScript_Object_dtor(Object* object);
 
 // The pool script objects live in.
 struct ObjectPool;
-extern ObjectPool MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(ObjectPool* pool, int32_t* initState);
-void MemoryManager_Deallocate(ObjectPool* pool, void* block, uint32_t flags);
 
 // Holds a reference to a bound script object.
 struct BSTSmartPointer_BSScript_Object
@@ -603,9 +599,7 @@ struct BSTSmartPointer_BSScript_Object
         if (object && BSScript_Object_DecRef(object) == 0)
         {
             BSScript_Object_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+            ourFree(object);
         }
     }
 
@@ -929,10 +923,6 @@ NativeFunction* BSScript_NativeFunction0_BGSRefAlias_void_ctor(NativeFunction* a
 
 // @f4 0x1413b2840
 namespace ns_BSScript_NativeFunction0_BGSRefAlias_TESObjectREFR_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_BGSRefAlias_TESObjectREFR_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -940,11 +930,7 @@ void* BSScript_NativeFunction0_BGSRefAlias_TESObjectREFR_scalar_deleting_dtor(vo
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -952,10 +938,6 @@ void* BSScript_NativeFunction0_BGSRefAlias_TESObjectREFR_scalar_deleting_dtor(vo
 
 // @f4 0x1413b28a0
 namespace ns_BSScript_NativeFunction0_BGSRefAlias_void_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction0_BGSRefAlias_void_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -963,11 +945,7 @@ void* BSScript_NativeFunction0_BGSRefAlias_void_scalar_deleting_dtor(void* apArg
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -975,10 +953,6 @@ void* BSScript_NativeFunction0_BGSRefAlias_void_scalar_deleting_dtor(void* apArg
 
 // @f4 0x1413b2900
 namespace ns_BSScript_NativeFunction1_scalar_deleting_dtor_BGSRefAlias {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSScript_NF_util_NativeFunctionBase_dtor(void*, int);
 
 void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSRefAlias(void* apArg1, int apArg2)
@@ -986,11 +960,7 @@ void* BSScript_NativeFunction1_scalar_deleting_dtor_BGSRefAlias(void* apArg1, in
     BSScript_NF_util_NativeFunctionBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

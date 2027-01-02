@@ -1,6 +1,6 @@
 // Functions of gamebryo/corelibs/nicollision/NiIntersector in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <float.h>
 #include "types/NiIntersector.h"
@@ -135,11 +135,6 @@ void* NiIntersector::GetContactNormal() {
 }   // namespace ns_NiIntersector_GetContactNormal
 
 // @f4 0x141bfbf50
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 
 // src: RTTI (slot 0 of NiIntersector's vtable: its scalar deleting destructor, written out). Runs the destructor
 // chain, which only restores the base vtable, and returns the memory to the engine heap when bit 0 of flags is set.
@@ -147,10 +142,7 @@ void* ScalarDeletingDestructor(NiIntersector* object, unsigned int flags)
 {
     object->NiIntersector::~NiIntersector();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

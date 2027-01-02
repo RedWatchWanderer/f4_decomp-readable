@@ -911,32 +911,32 @@ void BSShaderUtil::RenderSceneDeferred(
     BSGraphics_gRenderTargetManager.SetCurrentDepthStencilTarget(auiDepthBuffer, BSGraphics::SRTM_NO_CLEAR, 0, false);
     BSGraphics_gRenderTargetManager.SetCurrentViewportDefault();
 
-    unsigned int uiCompositePass = 0x28;
+    unsigned int uicomptechnique = 0x28;
     if (!apAccumulator->QPassesWithinRange(6, 0, 0xFFFFFFFF))
     {
-        uiCompositePass = 0x68;
+        uicomptechnique = 0x68;
     }
     if (ImageSpaceManager_pInstance->pEffectList_m_pBase[ImageSpaceManager::EFFECT_AO]->IsActive() ||
         ImageSpaceManager_pInstance->pEffectList_m_pBase[ImageSpaceManager::EFFECT_SAO]->IsActive() ||
         static_cast<ImageSpaceEffectScalableAmbientObscuranceCS*>(
             ImageSpaceManager_pInstance->pEffectList_m_pBase[ImageSpaceManager::EFFECT_SAO_CS])->AOEnabled)
     {
-        uiCompositePass |= 0x200;
+        uicomptechnique |= 0x200;
     }
     if (pActiveSSN->fWorldWetnessLevel > 0.0f)
     {
-        uiCompositePass |= 0x20000;
+        uicomptechnique |= 0x20000;
     }
     if (aRenderAlphaMask)
     {
-        uiCompositePass |= 0x100000;
+        uicomptechnique |= 0x100000;
     }
 
     BSRenderPass temppass(
         BSDFCompositeShader_pInstance,
         0,
         static_cast<BSDFCompositeShader*>(BSShaderManager::GetShader(6))->spScreenTriShape,
-        uiCompositePass,
+        uicomptechnique,
         0,
         0);
     temppass.ucLODMode = 0;
@@ -945,7 +945,7 @@ void BSShaderUtil::RenderSceneDeferred(
 
     apAccumulator->RenderBatches(6, false, -1);
 
-    if ((uiCompositePass & 0x40) == 0)
+    if ((uicomptechnique & 0x40) == 0)
     {
         BSRenderPass temppass2(
             BSDFCompositeShader_pInstance,

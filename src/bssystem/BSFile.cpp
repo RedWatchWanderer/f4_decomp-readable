@@ -1,9 +1,12 @@
 // Functions of bssystem/BSFile in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <wchar.h>
 #include <stdlib.h>
@@ -18,18 +21,14 @@
 #include "types/BSCriticalSection.h"
 #include "layout/BSFile.h"
 #include "layout/BSTSmartPointer_PageCache.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x141b544c0  bssystem/BSFile.cpp:1944
 namespace ns_BSFile_PageCache_dtor {
 extern "C" __declspec(dllimport) int __stdcall VirtualFree(void* address, size_t size, uint32_t freeType);
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void* handle);
 
-
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
 
 struct Pending {
     uint64_t pAvail, pLRU, ppTable, pInfoA, unk20, unk28, pMemory, unk38;
@@ -66,9 +65,7 @@ struct PageCache {
 
 static inline void ReleaseBlock(void* block)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 void BSFile_PageCache_dtor(PageCache* self)
@@ -331,12 +328,8 @@ namespace ns_BSFile_dtor {
 extern "C" void BSFile_Close(void* self);
 extern "C" void BSSystemFileStreamer_ID_dtor(void* self);
 extern "C" void BSFile_PageCache_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void NiFile_dtor(void* self);
 extern "C" void* BSFile_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" int MemoryManager_Instance_cbuffer;
 
 struct PageCache {
     volatile long uiRefCount;
@@ -346,22 +339,19 @@ struct BSFile {
     void* vtable;
     uint8_t unk08[0x190];
     PageCache* spPageCache;
-    uint8_t unk_1a0[0x10];
+    uint8_t PathID[0x10];
 };
 
 extern "C" void BSFile_dtor(BSFile* self)
 {
     self->vtable = &BSFile_vftable;
     BSFile_Close(self);
-    BSSystemFileStreamer_ID_dtor(&self->unk_1a0);
+    BSSystemFileStreamer_ID_dtor(&self->PathID);
     PageCache* rbx = self->spPageCache;
     if (rbx != nullptr) {
         if (_InterlockedDecrement(&rbx->uiRefCount) == 0) {
             BSFile_PageCache_dtor(rbx);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+            MemoryManager::Instance().Deallocate(rbx, false);
         }
     }
     NiFile_dtor(self);
@@ -475,18 +465,6 @@ extern "C" Out* BSFile_GetLastSaveTime(Cls* self, Out* out)
 
 // @f4 0x141b54f60  bssystem/BSFile.cpp:790
 namespace ns_BSFile_Close {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-// Returns the memory manager, initialising it on first use.
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 struct StateGuard {
     uint64_t unk00;
     uint64_t hFile;
@@ -519,7 +497,7 @@ void BSFile::BSFile_Close() {
     BSSystemFile_dtor(&guard);
     void* block = m_pBuffer;
     if (block) {
-        GetMemoryManager()->Deallocate(block, false);
+        operator delete[](block);
         m_pBuffer = 0;
     }
     m_bGood = false;
@@ -529,11 +507,6 @@ void BSFile::BSFile_Close() {
 // @f4 0x141b55290  bssystem/BSFile.cpp:144
 namespace ns_BSFile_OpenByFilePointer {
 class BSSystemFile;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned);
 
 struct Pending {
     uint32_t m_kSystemFile_uiFlags;
@@ -562,9 +535,7 @@ public:
 
 static inline void ReleaseBlock(void* block)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    operator delete[](block);
 }
 
 bool BSFile::OpenByFilePointer(BSSystemFile* apFile)
@@ -1246,13 +1217,10 @@ public:
 
 uint64_t BSFile_DoRead(layout::BSFile* self, uint64_t apBuffer, uint64_t auiBytes)
 {
-    const uint32_t value151 = self->m_kSystemFile.uiFlags;
-    if (!(((value151 & 0x3fffffff) == 0) || ((value151 & 0x3fffffff) == 3))) {
-        const uint64_t value391 = *reinterpret_cast<const uint64_t*>(self);
+    if (!(((self->m_kSystemFile.uiFlags & 0x3fffffff) == 0) || ((self->m_kSystemFile.uiFlags & 0x3fffffff) == 3))) {
         reinterpret_cast<DispatchInterface_2f*>(self)->Open(0, 0);
     }
-    const uint8_t value501 = self->bReadThroughStreamer;
-    if ((value501 != 0) || ((self->spPageCache.pPtr) != 0)) {
+    if ((self->bReadThroughStreamer != 0) || ((self->spPageCache.pPtr) != 0)) {
         const uint64_t callResult941 = BSFile_ReadUsingExtraFeatures(self, apBuffer, auiBytes);
         self->uiTrueFilePos = (self->uiTrueFilePos + callResult941);
         return callResult941;
@@ -1357,7 +1325,6 @@ unsigned __int64 BSTSmartPointer_operator_assign_BSFile(void*);
 void BSFile_SetPageCache(BSFile* apThis, void*, unsigned char aBasePageOffset)
 {
 	unsigned __int64 k1982 = BSTSmartPointer_operator_assign_BSFile(&apThis->k198);
-	unsigned __int64 v0 = k1982;
 	apThis->BasePageOffset = aBasePageOffset;
 }
 }   // namespace ns_BSFile_SetPageCache
@@ -1526,30 +1493,18 @@ struct BSFile
     void AllocateBuffer(unsigned __int64 auiArg1);
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-
 void BSFile::AllocateBuffer(unsigned __int64 auiNewSize)
 {
 	unsigned __int64 u302 = m_pBuffer;
 	if (u302)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u302, false);
+	operator delete[]((void*)u302);
 	m_pBuffer = 0;
 	}
 	m_uiBufferAllocSize = auiNewSize;
 	if (auiNewSize)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r3 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(auiNewSize, 0, false);
+	unsigned __int64 r3 = (unsigned __int64)operator new[](auiNewSize);
 	m_pBuffer = r3;
 	}
 }
@@ -1558,14 +1513,6 @@ void BSFile::AllocateBuffer(unsigned __int64 auiNewSize)
 // @f4 0x141b55fa0  bssystem/BSFile.cpp:1827
 namespace ns_BSFile_FreeBuffer {
 // Forward declarations from DECLS.txt
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-// MemoryManager::UpdateInitState(FreeList*, unsigned int*) // src: PDB 1.10.155
-void __fastcall MemoryManager_UpdateInitState(void* cbuffer, unsigned int* uiinitFence);
-
-// MemoryManager::Deallocate(FreeList*, void* ptr, bool) // src: PDB 1.10.155
-void __fastcall MemoryManager_Deallocate(void* cbuffer, void* ptr, bool flag);
 
 // NiBinaryStream: vftable@0, m_uiAbsoluteCurrentPos@8 (16 bytes total) // src: PDB 1.10.155
 // NiFile: extends NiBinaryStream with m_uiBufferAllocSize@16, m_uiBufferReadSize@24,
@@ -1587,9 +1534,7 @@ void __fastcall BSFile_FreeBuffer(NiFile* file)
     char* m_pBuffer = file->m_pBuffer;
     if (m_pBuffer != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, m_pBuffer, false);
+        operator delete[](m_pBuffer);
         file->m_pBuffer = nullptr;
     }
 }
@@ -1736,19 +1681,13 @@ void* BSStringT_wchar_t_1_DynamicMemoryManagementPol_operator_assign(void* apArg
 
 // @f4 0x141b561f0  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSFile {
-struct BSFile_PageCache {
-    uint32_t uiRefCount;
-};
+struct BSFile_PageCache : public BSIntrusiveRefCounted {};
 
 struct BSTSmartPointer_BSFile_PageCache {
     BSFile_PageCache* pPtr;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
 void BSFile_PageCache_dtor(BSFile_PageCache* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
 BSTSmartPointer_BSFile_PageCache* BSTSmartPointer_operator_assign_BSFile(BSTSmartPointer_BSFile_PageCache* handle, BSTSmartPointer_BSFile_PageCache* aRhs)
@@ -1756,14 +1695,10 @@ BSTSmartPointer_BSFile_PageCache* BSTSmartPointer_operator_assign_BSFile(BSTSmar
     BSFile_PageCache* incoming = aRhs->pPtr;
     BSFile_PageCache* previous = handle->pPtr;
     if (incoming != previous) {
-        if (incoming)
-            _InterlockedIncrement(reinterpret_cast<long*>(&incoming->uiRefCount));
-        handle->pPtr = incoming;
+        handle->pPtr = BSTSmartPointerIntrusiveRefCount<BSFile_PageCache>::Acquire(incoming);
         if (previous && _InterlockedDecrement(reinterpret_cast<long*>(&previous->uiRefCount)) == 0) {
             BSFile_PageCache_dtor(previous);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(previous, false);
+            MemoryManager::Instance().Deallocate(previous, false);
         }
     }
     return handle;
@@ -1825,11 +1760,6 @@ LocalBSStringT& LocalBSStringT::Append(const wchar_t* apStr) {
 
 // @f4 0x141b56450
 namespace ns_BSFile_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSFile;
 
 void BSFile_dtor(BSFile* object);  // BSFile's destructor
@@ -1840,10 +1770,7 @@ void* ScalarDeletingDestructor(BSFile* object, unsigned int flags)
 {
     BSFile_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1851,13 +1778,6 @@ void* ScalarDeletingDestructor(BSFile* object, unsigned int flags)
 
 // @f4 0x141b564b0
 namespace ns_BSFile_PageCache_PhysReadType_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void BSSystemFileAsyncFunctor_dtor(void* object);
 
@@ -1878,9 +1798,7 @@ namespace BSFile
 		{
 			this->PhysReadType::~PhysReadType();
 			if (flags & 1) {
-				if (MemoryManager_Instance_uiinitFence != 2)
-					MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-				MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+				operator delete(this);
 			}
 			return this;
 		}
@@ -1908,20 +1826,10 @@ int64_t BSBTreeFile_PageCache_16_Acquire(int64_t self,uint64_t auiPageIndex,uint
 
 // @f4 0x141b56580  bscore/bsstring.h:918
 namespace ns_DynamicMemoryManagementPol_wchar_t_1_Allocate {
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
-
 // The 16-bit element the buffer is allocated for.  src: reasoned name
 struct Element16 {
     uint16_t value;
 
-    static void* operator new[](size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
-    }
 };
 
 // Allocates a buffer for the given number of 16-bit elements and returns the element
@@ -1937,18 +1845,10 @@ uint64_t DynamicMemoryManagementPol_wchar_t_1_Allocate(void* self, uint64_t uiSi
 
 // @f4 0x141b56660  bscore/bsstring.h:926
 namespace ns_DynamicMemoryManagementPol_wchar_t_1_Deallocate {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 extern "C" void DynamicMemoryManagementPol_wchar_t_1_Deallocate(void* self, void** arpArray)
 {
     void* node = *arpArray;
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+    operator delete[](node);
     *arpArray = nullptr;
 }
 }   // namespace ns_DynamicMemoryManagementPol_wchar_t_1_Deallocate
@@ -2082,11 +1982,7 @@ void BSBTreeFile_PageCache_16_Release(Object* apThis, Arg1* arpPage)
 // @f4 0x141b56840  bscore/bsstring.h:717
 namespace ns_BSStringT_wchar_t_1_DynamicMemoryManagementPol_Set {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 size_t __fastcall DynamicMemoryManagementPol_wchar_t_1_Allocate(void* self, size_t minCap, wchar_t** outPtr);
-void __fastcall MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-void __fastcall MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
 }
 
 struct BSStringT_wchar_t_1 {
@@ -2141,10 +2037,7 @@ bool BSStringT_wchar_t_1::Set(const wchar_t* apString, size_t auiMaxLen) {
             sMaxLen = 0;
         }
         if (poldString != pString && poldString) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldString, false);
+            MemoryManager::Instance().Deallocate(poldString, false);
         }
     }
     return slen != 0;

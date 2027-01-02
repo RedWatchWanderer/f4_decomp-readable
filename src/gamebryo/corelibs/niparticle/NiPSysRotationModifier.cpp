@@ -13,6 +13,7 @@
 #include "types/NiCollisionObject.h"
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c780d0  gamebryo/corelibs/niparticle/NiPSysRotationModifier.cpp:154
 namespace ns_NiPSysRotationModifier_CopyMembers {
@@ -149,9 +150,9 @@ void NiPSysRotationModifier::LoadBinary(NiStream& kStream)
         kStream.ReadBytes(&bRandomRotSpeedSign, 1);
         m_bRandomRotSpeedSign = bRandomRotSpeedSign != 0;
     }
-    uint8_t signFlag;
-    kStream.ReadBytes(&signFlag, 1);
-    m_bRandomInitialAxis = signFlag != 0;
+    uint8_t bRandomInitialAxis;
+    kStream.ReadBytes(&bRandomInitialAxis, 1);
+    m_bRandomInitialAxis = bRandomInitialAxis != 0;
     NiPoint3_LoadBinary(m_kInitialAxis, &kStream);
 }
 }   // namespace ns_NiPSysRotationModifier_LoadBinary
@@ -229,7 +230,7 @@ struct NiPSysRotationModifier {
     uint32_t m_fInitialRotSpeedVar;
     uint32_t m_fInitialRotAngle;
     uint32_t m_fInitialRotAngleVar;
-    uint64_t unk40;
+    uint64_t m_kInitialAxis;
     uint8_t unk48[4];
     uint8_t m_bRandomInitialAxis;
     uint8_t m_bRandomRotSpeedSign;
@@ -247,7 +248,7 @@ void NiPSysRotationModifier_SaveBinary(NiPSysRotationModifier* self, NiStream& k
     WriteBytes(&kStream, &self->m_fInitialRotAngleVar, 4);
     WriteByte(&kStream, self->m_bRandomRotSpeedSign);
     WriteByte(&kStream, self->m_bRandomInitialAxis);
-    NiPoint3_SaveBinary((Record*)&self->unk40, (LocalStream*)&kStream);
+    NiPoint3_SaveBinary((Record*)&self->m_kInitialAxis, (LocalStream*)&kStream);
 }
 }   // namespace ns_NiPSysRotationModifier_SaveBinary
 
@@ -476,10 +477,6 @@ void CreateNS_NiPSysRotationModifier_Create(void)
 
 // @f4 0x141c78c50
 extern "C" void NiPSysModifier_dtor(void *obj);
-extern "C" void MemoryManager_UpdateInitState(void *pool, int *state);
-extern "C" void MemoryManager_Deallocate(void *pool, void *item, unsigned int mode);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" unsigned char MemoryManager_Instance_cbuffer[8];
 
 struct ObjStub
 {
@@ -492,9 +489,7 @@ void *ObjStub::DestroyAndRelease(unsigned int mode)
     NiPSysModifier_dtor(this);
 
     if (mode & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
 
     return this;

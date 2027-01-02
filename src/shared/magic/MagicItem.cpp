@@ -45,6 +45,8 @@
 #include "types/MagicItem.h"
 #include "BSTArray.inl"
 #include "BSTSmallArrayHeapAllocator.h"
+#include "NewOverloads.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1400775e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_MagicItem_lambda_3917b636_operator_call {
@@ -98,6 +100,7 @@ extern unsigned char MagicItem_vftable_IKeywordFormBase[];
 
 uint64_t MagicItem_ctor(uint64_t self)
 {
+    fields::MagicItem* pThis = reinterpret_cast<fields::MagicItem*>(self);
     TESBoundObject_ctor();
     *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
     BGSLocalizedString_ctor(self + 0x70);
@@ -108,9 +111,9 @@ uint64_t MagicItem_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x80) = reinterpret_cast<uintptr_t>(MagicItem_vftable_IKeywordFormBase);
     BSTArrayHeapAllocator_ctor(self + 0x98);
     BSTArrayBase_ctor(self + 0xa8);
-    *reinterpret_cast<uint32_t*>(self + 0xb0) = 0;
-    *reinterpret_cast<uint64_t*>(self + 0xb8) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint32_t*>(self + 0xc0) = 0;
+    pThis->iHostileCount = 0;
+    reinterpret_cast<uint64_t&>(pThis->pAVEffectSetting) = static_cast<uint64_t>(0);
+    pThis->uiPreloadCount = 0;
     *reinterpret_cast<uint64_t*>(self + 0xc8) = static_cast<uint64_t>(0);
     return self;
 }
@@ -559,15 +562,6 @@ public:
 };
 
 
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    uint8_t pad08[0x10 - 0x08];
-};
-
 class TESFullName
 {
 public:
@@ -877,10 +871,6 @@ struct MagicItem {
 };
 
 extern "C" {
-    extern int MemoryManager_Instance_uiinitFence;
-    extern uint8_t MemoryManager_Instance_cbuffer[];
-    void MemoryManager_UpdateInitState(void* heap, int* state);
-    void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
     void TESForm_CopyAllComponents(MagicItem* owner, Source* source);
     void MagicItem_RemoveAllEffects(MagicItem* owner);
     void* EffectItem_ctor(void* memory, void* element);
@@ -898,9 +888,7 @@ void MagicItem_Copy(MagicItem* owner, Source* apCopy)
     MagicItem_RemoveAllEffects(owner);
 
     for (uint32_t i = 0; i < apCopy->count; ++i) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* item = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
+        void* item = operator new(0x28);
         if (item) {
             void* element = apCopy->elements[i];
             item = EffectItem_ctor(item, element);
@@ -1224,8 +1212,6 @@ namespace ns_MagicItem_Preload {
 extern const unsigned char PreloadCountVisitor_vftable[];
 extern const unsigned char PreloadModelsVisitor_vftable[];
 extern const unsigned char BSAutoQueuedResourceCollection_vftable_AnimationSystemUtils[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern "C" __declspec(thread) int etMemContextS;
 
 // Saves the thread-local allocation tag for the duration of the preload.
@@ -1241,10 +1227,6 @@ void* MagicItem_GetAVEffect(void* aItem);
 void MagicItem_ForAllPreloadables(void* aItem, void* aVisitor);
 // `anonymous namespace'::QueuedMagicItem::QueuedMagicItem  // src: PC_PDB_2019 0x14007a000
 void* QueuedMagicItem_ctor(void* aMemory, void* aItem, void* aEffect);
-// MemoryManager::Allocate  // src: PC_PDB_2019 0x141b0efd0
-void* MemoryManager_Allocate(void* aPool, unsigned aSize, unsigned aAlign, bool aClear);
-// MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-void MemoryManager_UpdateInitState(void* aBuffer, void* aFence);
 // QueuedFile::QueueMe  // src: PC_PDB_2019 0x141ca7d50
 void QueuedFile_QueueMe(void* aFile);
 }
@@ -1302,10 +1284,8 @@ void MagicItem::Preload()
             AllocationTagScope scope(0x57);
 
             void* pavEffectSetting = MagicItem_GetAVEffect(this);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-            void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xf0, 0, false);
+            void* memory = operator new(0xf0);
             QueuedFile* queuedFile;
             if (memory != nullptr)
                 queuedFile = (QueuedFile*)QueuedMagicItem_ctor(memory, this, pavEffectSetting);
@@ -1395,22 +1375,18 @@ struct ObservedLayout1 {
 
 void MagicItem_Unload(ObservedLayout1* typed1)
 {
-    const uint32_t value61 = typed1->fieldc0;
-    if (!(value61 <= 0)) {
+    if (!(typed1->fieldc0 <= 0)) {
         const uint32_t atomicValue181 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4Atc0*>(reinterpret_cast<uintptr_t>(typed1))->value));
         if (atomicValue181 == 0) {
-            const uint64_t value321 = typed1->fieldc8;
-            if (value321 != 0) {
-                const uint64_t value441 = pIOManager;
-                if (value441 != 0) {
-                    IOManager_CancelTask(value441, value321, 0);
+            if (typed1->fieldc8 != 0) {
+                if (pIOManager != 0) {
+                    IOManager_CancelTask(pIOManager, typed1->fieldc8, 0);
                 }
                 const uint64_t value641 = typed1->fieldc8;
                 if (value641 != 0) {
                     typed1->fieldc8 = 0;
                     const uint32_t atomicValue871 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At30*>(value641)->value));
                     if (atomicValue871 == 0) {
-                        const uint64_t value931 = *reinterpret_cast<const uint64_t*>(value641);
                         delete reinterpret_cast<DispatchInterface_65*>(value641);
                     }
                 }
@@ -1964,13 +1940,7 @@ bool HasEntryOfType2D(const void* owner)
 
 // @f4 0x140078cf0  shared/magic/MagicItem.cpp:744
 namespace ns_MagicItem_RemoveAllEffects {
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-
 extern void EffectItem_dtor(EffectItem* effect);
-extern void MemoryManager_UpdateInitState(char* buffer, uint32_t* initFence);
-extern void MemoryManager_Deallocate(char* buffer, void* memory, bool aligned);
 
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -2027,11 +1997,7 @@ void MagicItem::RemoveAllEffects()
         if (effect)
         {
             EffectItem_dtor(effect);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, effect, false);
+            operator delete(effect);
         }
     }
     listOfEffects.Clear();
@@ -2233,10 +2199,10 @@ float MagicItem::GetCost(Actor* apActor) const
 
     if (apActor)
     {
-        BGSObjectInstance instanceData(const_cast<TESForm*>(static_cast<const TESForm*>(this)), 0);
-        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kEntryPoint_Cost, apActor, &instanceData, &resultcost);
+        BGSObjectInstance instance(const_cast<TESForm*>(static_cast<const TESForm*>(this)), 0);
+        BGSEntryPoint::HandleEntryPoint(BGSEntryPoint::kEntryPoint_Cost, apActor, &instance, &resultcost);
 
-        TBO_InstanceData* pInstance = instanceData.spInstance;
+        TBO_InstanceData* pInstance = instance.spInstance;
         if (pInstance && _InterlockedDecrement(&pInstance->refCount) == 0)
             delete pInstance;
     }
@@ -3207,7 +3173,7 @@ TESQueuedHandles* ConstructTESModelDB_TESQueuedHandles(TESQueuedHandles* handles
 namespace ns_BSAutoQueuedResourceCollection_dtor_AnimationSystemUtils {
 // src: RTTI vtable ??_7?$BSAutoQueuedResourceCollection@VTESModelAndAnimationHandles@AnimationSystemUtils@@@@6B@
 namespace AnimationSystemUtils { class TESModelAndAnimationHandles {}; }
-template<class T> class BSAutoQueuedResourceCollection { public: virtual void f() {} };
+template<class T> class BSAutoQueuedResourceCollection { public: virtual void f();};
 typedef BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> Type;
 extern void QueuedFile_QueueMe(void*);
 void BSAutoQueuedResourceCollection_dtor_AnimationSystemUtils(Type* self)
@@ -3505,11 +3471,6 @@ public:
 	volatile long iRefCount;  // 30
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 // The constructor of the object created here (0xe0 bytes): takes the owner's word at +0x18 and pointer at +0x10.
 IOTask* AnimationSystemUtils_TESModelAndAnimationHandles_ctor(void* a_memory, unsigned int a_value, void* a_pointer);
 
@@ -3529,9 +3490,7 @@ struct LazyObjectOwnereb500
 NiPointer<IOTask>& LazyObjectOwnereb500::BSAutoQueuedResourceCollection_operator_arrow_AnimationSystemUtils()
 {
 	if (!m_object.m_object) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		void* memory = MemoryManager_Instance_cbuffer.Allocate(0xe0, 0, false);
+		void* memory = operator new(0xe0);
 		IOTask* object = memory ? AnimationSystemUtils_TESModelAndAnimationHandles_ctor(memory, m_value, m_pointer) : 0;
 		IOTask* old = m_object.m_object;
 		if (object != old) {
@@ -3573,8 +3532,7 @@ uint32_t LargestAreaFunctor::operator()(const EffectItem* apItem)
 {
     int32_t largest = area;
     int32_t current = EffectItem_GetArea(apItem);
-    if (current > largest)
-        largest = current;
+    largest = BSMAX(current, largest);
     area = largest;
     return 1;
 }
@@ -3597,23 +3555,22 @@ uint32_t LongestDurationFunctor::operator()(const EffectItem* apItem)
 {
     int32_t largest = duration;
     int32_t current = EffectItem_GetDuration(apItem);
-    if (current > largest)
-        largest = current;
+    largest = BSMAX(current, largest);
     duration = largest;
     return 1;
 }
 }   // namespace ns_LongestDurationFunctor_operator_call
 
 // @f4 0x14007a770  shared/magic/MagicItemFindFunctor.h:53
-struct S { char pad[8]; uint32_t f8; uint32_t pad2; uint32_t f10; };
+struct S { char pad[8]; uint32_t f8; uint32_t pad2; uint32_t uiIndexCount; };
 int MagicItemFindFunctor_operator_call(S* self)
 {
     bool (**vt)(S*) = (bool (**)(S*))*(void***)self;
     if (vt[2](self)) {
-        self->f8 = self->f10;
+        self->f8 = self->uiIndexCount;
         return false;
     }
-    ++self->f10;
+    ++self->uiIndexCount;
     return true;
 }
 
@@ -3621,13 +3578,9 @@ int MagicItemFindFunctor_operator_call(S* self)
 namespace ns_BSAutoQueuedResourceCollection_scalar_deleting_dtor_AnimationSystemUtils {
 // src: RTTI vtable ??_7?$BSAutoQueuedResourceCollection@VTESModelAndAnimationHandles@AnimationSystemUtils@@@@6B@
 namespace AnimationSystemUtils { class TESModelAndAnimationHandles {}; }
-template<class T> class BSAutoQueuedResourceCollection { public: virtual void f() {} };
+template<class T> class BSAutoQueuedResourceCollection { public: virtual void f();};
 typedef BSAutoQueuedResourceCollection<AnimationSystemUtils::TESModelAndAnimationHandles> Type;
 extern void QueuedFile_QueueMe(void*);
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 void* BSAutoQueuedResourceCollection_scalar_deleting_dtor_AnimationSystemUtils(Type* self, uint32_t flags)
 {
     self->Type::BSAutoQueuedResourceCollection();
@@ -3638,9 +3591,7 @@ void* BSAutoQueuedResourceCollection_scalar_deleting_dtor_AnimationSystemUtils(T
         delete reinterpret_cast<IOTask*>(p);
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, 0);
+        operator delete(self);
     }
     return self;
 }
@@ -3651,11 +3602,6 @@ namespace ns_BSQueuedResourceCollection_scalar_deleting_dtor_BSModelDB_2 {
 // src: PC_PDB_2019 0x14007a890
 // BSQueuedResourceCollection<BSResource::EntryDB<BSModelDB::DBTraits>,2>::`scalar deleting destructor'
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* allocator, int* lockState) throw();
-void MemoryManager_Deallocate(void* allocator, void* block, bool aligned) throw();
 void BSTArray_Clear_BSModelDB_48(void* state, bool flag) throw();
 void BSTArrayBase_dtor(void* array) throw();
 void BSResource_IEntryDB_PostFlushNotify_dtor(void* subObject) throw();
@@ -3712,9 +3658,7 @@ struct QueuedCollection : QueuedFile, PostFlushNotify {
 };
 
 static inline void HeapFree(void* block) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // Destroys the queued collection and, when asked, returns its memory to the heap.
@@ -3728,20 +3672,13 @@ QueuedCollection* BSQueuedResourceCollection_scalar_deleting_dtor_BSModelDB_2(Qu
 
 // @f4 0x14007a920
 namespace ns_EffectItem_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void EffectItem_dtor(void* object);
 
 void* EffectItem_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     EffectItem_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3750,11 +3687,6 @@ void* EffectItem_scalar_deleting_dtor(void* object, unsigned int flags)
 // @f4 0x14007a980
 #pragma push_macro("MagicItemTraversalFunctor_DESTRUCTOR_DECLARED")
 namespace ns_FindEqualsFunctor_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #define MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #endif
@@ -3763,10 +3695,7 @@ MagicItemTraversalFunctor* FindEqualsFunctor_scalar_deleting_dtor(MagicItemTrave
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3776,11 +3705,6 @@ MagicItemTraversalFunctor* FindEqualsFunctor_scalar_deleting_dtor(MagicItemTrave
 // @f4 0x14007a9d0
 #pragma push_macro("MagicItemTraversalFunctor_DESTRUCTOR_DECLARED")
 namespace ns_FindNonExcludedDeliveryFunctor_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #define MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #endif
@@ -3789,10 +3713,7 @@ MagicItemTraversalFunctor* FindNonExcludedDeliveryFunctor_scalar_deleting_dtor(M
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3802,11 +3723,6 @@ MagicItemTraversalFunctor* FindNonExcludedDeliveryFunctor_scalar_deleting_dtor(M
 // @f4 0x14007aa20
 #pragma push_macro("MagicItemTraversalFunctor_DESTRUCTOR_DECLARED")
 namespace ns_GetCostliestEffectFunctor_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #define MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #endif
@@ -3815,10 +3731,7 @@ MagicItemTraversalFunctor* GetCostliestEffectFunctor_scalar_deleting_dtor(MagicI
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3827,20 +3740,13 @@ MagicItemTraversalFunctor* GetCostliestEffectFunctor_scalar_deleting_dtor(MagicI
 
 // @f4 0x14007aa70
 namespace ns_BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSModelDB_2 {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_2(void* object);
 
 void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSModelDB_2(void* object, unsigned int flags)
 {
     BSQueuedResourceCollection_HandleEntry_dtor_BSModelDB_2(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3849,11 +3755,6 @@ void* BSQueuedResourceCollection_HandleEntry_scalar_deleting_dtor_BSModelDB_2(vo
 // @f4 0x14007aad0
 #pragma push_macro("MagicItemTraversalFunctor_DESTRUCTOR_DECLARED")
 namespace ns_LargestAreaFunctor_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #define MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #endif
@@ -3862,10 +3763,7 @@ MagicItemTraversalFunctor* LargestAreaFunctor_scalar_deleting_dtor(MagicItemTrav
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3875,11 +3773,6 @@ MagicItemTraversalFunctor* LargestAreaFunctor_scalar_deleting_dtor(MagicItemTrav
 // @f4 0x14007ab20
 #pragma push_macro("MagicItemTraversalFunctor_DESTRUCTOR_DECLARED")
 namespace ns_LongestDurationFunctor_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #define MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #endif
@@ -3888,10 +3781,7 @@ MagicItemTraversalFunctor* LongestDurationFunctor_scalar_deleting_dtor(MagicItem
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3905,20 +3795,13 @@ public:
     void* MagicItem_scalar_deleting_dtor(unsigned int flags);
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void MagicItem_dtor(void* object);
 
 void* MagicItem::MagicItem_scalar_deleting_dtor(unsigned int flags)
 {
     MagicItem_dtor(this);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -3927,11 +3810,6 @@ void* MagicItem::MagicItem_scalar_deleting_dtor(unsigned int flags)
 // @f4 0x14007abd0
 #pragma push_macro("MagicItemTraversalFunctor_DESTRUCTOR_DECLARED")
 namespace ns_MagicItemFindFunctor_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #define MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #endif
@@ -3940,10 +3818,7 @@ MagicItemTraversalFunctor* MagicItemFindFunctor_scalar_deleting_dtor(MagicItemTr
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3953,11 +3828,6 @@ MagicItemTraversalFunctor* MagicItemFindFunctor_scalar_deleting_dtor(MagicItemTr
 // @f4 0x14007ac20
 #pragma push_macro("MagicItemTraversalFunctor_DESTRUCTOR_DECLARED")
 namespace ns_MagicItemFindKeywordFunctor_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #define MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #endif
@@ -3966,10 +3836,7 @@ MagicItemTraversalFunctor* MagicItemFindKeywordFunctor_scalar_deleting_dtor(Magi
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -3978,21 +3845,12 @@ MagicItemTraversalFunctor* MagicItemFindKeywordFunctor_scalar_deleting_dtor(Magi
 
 // @f4 0x14007ac70
 namespace ns_MagicItemTraversalFunctor_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
-
 MagicItemTraversalFunctor* MagicItemTraversalFunctor_scalar_deleting_dtor(MagicItemTraversalFunctor* functor, uint32_t flags)
 {
     functor->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, functor, false);
+        operator delete(functor);
     }
     return functor;
 }
@@ -4000,20 +3858,13 @@ MagicItemTraversalFunctor* MagicItemTraversalFunctor_scalar_deleting_dtor(MagicI
 
 // @f4 0x14007acc0
 namespace ns_BSModelDB_QueuedHandles_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSModelDB_QueuedHandles_dtor(void* object);
 
 void* BSModelDB_QueuedHandles_scalar_deleting_dtor(void* object, unsigned int flags)
 {
     BSModelDB_QueuedHandles_dtor(object);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4022,20 +3873,13 @@ void* BSModelDB_QueuedHandles_scalar_deleting_dtor(void* object, unsigned int fl
 // @f4 0x14007ad20
 namespace ns_QueuedMagicItem_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t TESModelDB_TESQueuedHandles_vftable_QueuedFile[];
 extern uint8_t TESModelDB_TESQueuedHandles_vftable_BSResource[];
 void BSModelDB_QueuedHandles_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* QueuedMagicItem_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -4052,12 +3896,8 @@ void* QueuedMagicItem_scalar_deleting_dtor(void** self, uint32_t flags) {
 // @f4 0x14007ad90
 namespace ns_AnimationSystemUtils_TESModelAndAnimationHandles_scalar_deleting_dtor {
 extern "C" void BSModelDB_QueuedHandles_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* TESModelDB_TESQueuedHandles_vftable_QueuedFile;
 extern "C" void* TESModelDB_TESQueuedHandles_vftable_BSResource;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct TESModelAndAnimationHandles {
     void* vtable;
@@ -4071,10 +3911,7 @@ extern "C" TESModelAndAnimationHandles* AnimationSystemUtils_TESModelAndAnimatio
     self->vtable60 = &TESModelDB_TESQueuedHandles_vftable_BSResource;
     BSModelDB_QueuedHandles_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -4082,11 +3919,6 @@ extern "C" TESModelAndAnimationHandles* AnimationSystemUtils_TESModelAndAnimatio
 
 // @f4 0x14007ae00
 namespace ns_TESModelDB_TESQueuedHandles_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // TESModelDB_TESQueuedHandles (src: RTTI)
 struct TESModelDB_TESQueuedHandles {
     const void* const* vtable;
@@ -4107,9 +3939,7 @@ TESModelDB_TESQueuedHandles* TESModelDB_TESQueuedHandles_ScalarDeletingDestructo
     object->vtablePostFlushNotify = TESModelDB_TESQueuedHandles_vftable_BSResource;
     BSModelDB_QueuedHandles_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }

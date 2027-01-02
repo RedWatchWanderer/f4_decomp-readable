@@ -4,6 +4,7 @@
 #include "Actor.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <memory>
 #include <new>
 #include <string.h>
@@ -523,15 +524,8 @@ LooksMenu::LooksMenu(const UIMessage&)
 namespace ns_LooksMenu_dtor {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool);
 static inline void MemoryFree(void *apMem) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apMem, false);
+    operator delete(apMem);
 }
 
 class SWFToCodeFunctionHandler {
@@ -1896,18 +1890,6 @@ public:
     bool bUnknown08;  // meaning unknown
 };
 
-namespace Scaleform
-{
-class RefCountVImpl
-{
-public:
-    virtual ~RefCountVImpl();
-
-    unsigned long uiUnknown08;  // meaning unknown
-};
-}
-
-
 class IMenu : public SWFToCodeFunctionHandler, public BSInputEventUser
 {
 protected:
@@ -1936,14 +1918,6 @@ public:
     const NiPoint3& GetWeight() const;
     static bool ConvertWeightToTriangleCoord(NiPoint2& arCoord, const NiPoint3& arWeight);
     static float GetBodyMorphOffsetFromTriangleCoord(NiPoint2& arCoord);
-};
-
-class IAnimationGraphManagerHolder
-{
-public:
-    virtual ~IAnimationGraphManagerHolder();
-
-    bool SetGraphVariable(const BSFixedString& arName, float afValue);
 };
 
 struct BSActiveGraphIfInactiveEvent;
@@ -2674,13 +2648,13 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
             LooksMenuUtils_HeadTrackPitch = 0.0f;
             UpdateLookTarget();
             if (!bpendingface && !bdoNotInterrupt) {
-                uint32_t prevChar = LooksMenu_uiSelectedCharacter;
-                if (LooksMenuUtils_pChargenUtils[prevChar] != nullptr && LooksMenuUtils_pChargenUtils[prevChar]->GetTargetActor().pCurrentProcess != nullptr) {
-                    LooksMenuUtils_pChargenUtils[prevChar]->GetTargetActor().pCurrentProcess->ClearProcedureHeadTrackTarget(&LooksMenuUtils_pChargenUtils[prevChar]->GetTargetActor(), false);
+                uint32_t uilastCharacter = LooksMenu_uiSelectedCharacter;
+                if (LooksMenuUtils_pChargenUtils[uilastCharacter] != nullptr && LooksMenuUtils_pChargenUtils[uilastCharacter]->GetTargetActor().pCurrentProcess != nullptr) {
+                    LooksMenuUtils_pChargenUtils[uilastCharacter]->GetTargetActor().pCurrentProcess->ClearProcedureHeadTrackTarget(&LooksMenuUtils_pChargenUtils[uilastCharacter]->GetTargetActor(), false);
                     LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor().AnimGraphHolder.SetGraphVariable(strLookAtGainC, fLookAtOnGain);
-                    prevChar = LooksMenu_uiSelectedCharacter;
+                    uilastCharacter = LooksMenu_uiSelectedCharacter;
                 }
-                LooksMenu_uiSelectedCharacter = (prevChar == 0) ? 1u : 0u;
+                LooksMenu_uiSelectedCharacter = (uilastCharacter == 0) ? 1u : 0u;
                 if (LooksMenuUtils_pChargenUtils[0] != nullptr && LooksMenuUtils_pChargenUtils[0]->GetTargetActor().pCurrentProcess != nullptr) {
                     TESIdleForm* pIdle = (LooksMenu_uiSelectedCharacter == 0) ? AnimationSystemUtils_GetMaleToMirrorFrontIdle() : AnimationSystemUtils_GetFemaleToMirrorFrontIdle();
                     LooksMenuUtils_pChargenUtils[0]->GetTargetActor().pCurrentProcess->SetupSpecialIdle(*pPlayer, static_cast<DEFAULT_OBJECT>(DO_ACTION_IDLE), pIdle, false, nullptr);
@@ -2694,14 +2668,14 @@ void LooksMenu::Call(const Scaleform::GFx::FunctionHandler::Params& aParams) {
                 if (spLookTarget != nullptr && LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter] != nullptr && LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor().pCurrentProcess != nullptr) {
                     LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor().pCurrentProcess->SetProcedureHeadTrackTarget(&LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->GetTargetActor(), spLookTarget);
                 }
-                if (LooksMenuUtils_pChargenUtils[prevChar]->GetTargetActor().pCurrentProcess != nullptr) {
-                    LooksMenuUtils_pChargenUtils[prevChar]->GetTargetActor().pCurrentProcess->SetProcedureHeadTrackTarget(&LooksMenuUtils_pChargenUtils[prevChar]->GetTargetActor(), spMirrorTarget);
+                if (LooksMenuUtils_pChargenUtils[uilastCharacter]->GetTargetActor().pCurrentProcess != nullptr) {
+                    LooksMenuUtils_pChargenUtils[uilastCharacter]->GetTargetActor().pCurrentProcess->SetProcedureHeadTrackTarget(&LooksMenuUtils_pChargenUtils[uilastCharacter]->GetTargetActor(), spMirrorTarget);
                 }
                 Scaleform::GFx::Value dirty;
                 MenuObj.GetMember("dirty", &dirty);
-                DirtyA[prevChar] = dirty.GetBool();
+                DirtyA[uilastCharacter] = dirty.GetBool();
                 MenuObj.SetMember("dirty", Scaleform::GFx::Value(DirtyA[LooksMenu_uiSelectedCharacter]));
-                LooksMenuUtils_pChargenUtils[prevChar]->UnloadAllPresetTextures();
+                LooksMenuUtils_pChargenUtils[uilastCharacter]->UnloadAllPresetTextures();
                 LooksMenuUtils_pChargenUtils[LooksMenu_uiSelectedCharacter]->PreLoadAllPresetTextures();
                 if (LooksMenu_uiSelectedCharacter == 1 && LooksMenuUtils_pSwapTarget != nullptr) {
                     Actor* pswapActor = LooksMenuUtils_pSwapTarget->AsActor();

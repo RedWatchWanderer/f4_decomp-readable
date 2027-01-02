@@ -28,6 +28,8 @@
 #include "shared/RegistryKey.h"
 #include "BSTSmallArrayHeapAllocator.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x1408327d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_ActivateChoiceListener_lambda_3917b636_operator_call {
@@ -271,26 +273,14 @@ size_t BSStrrchr_char_1_DynamicMemoryManagementPol(const CountedString16* arStri
 }
 
 // @f4 0x140833100  bssystem/BSTSmartPointer.h:175
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* pPtr;
-
-    RefPtr* BSTSmartPointer_operator_assign_ActivateChoiceListener(RefObject* other);
+struct IMultiActivateUser : public BSIntrusiveRefCounted
+{
+    virtual ~IMultiActivateUser();
 };
 
-// Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_ActivateChoiceListener(RefObject* other)
-{
-    RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+template const BSTSmartPointer<IMultiActivateUser, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<IMultiActivateUser, BSTSmartPointerIntrusiveRefCount>::operator=(IMultiActivateUser*);
+
 
 // @f4 0x140833170  bscore/BSTArray.inl:1188
 class BGSEntryPointFunctionDataActivateChoice;

@@ -1,5 +1,6 @@
 // Functions of bsshader/ImageSpaceEffectMotionBlur in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
+#include "NewOverloads.h"
 
 // @f4 0x142871590  bsshader/ImageSpaceEffectMotionBlur.cpp:17
 namespace ns_ImageSpaceEffectMotionBlur_ctor {
@@ -100,9 +101,9 @@ struct Object2
 struct Object3
 {
     uint8_t pad0[0x124];
-    float m124; // +0x124
+    float kCurrentEOFData_kModData_fDataA_19; // +0x124
     uint8_t pad128[0x84];
-    float m1ac; // +0x1ac
+    float MotionBlurMaxBlur; // +0x1ac
 };
 
 extern Object3* ImageSpaceManager_pInstance;
@@ -117,7 +118,7 @@ void ImageSpaceShaderParam_SetPixelConstant_2(void*, int, float, float, float, f
 bool ImageSpaceEffectMotionBlur_UpdateParams(ImageSpaceEffectMotionBlur* apArg1)
 {
     void* pparam = apArg1->pEffectParamList_m_pBase->m0;
-    ImageSpaceShaderParam_SetPixelConstant_2(apArg1->pEffectParamList_m_pBase->m0, 0, (ImageSpaceManager_pInstance->m124 * 0.001f) * (1.0f / appTimer_fRealTimeDelta), ImageSpaceManager_pInstance->m1ac, ImageSpaceEffectMotionBlur_fThreshold, 0.0f);
+    ImageSpaceShaderParam_SetPixelConstant_2(apArg1->pEffectParamList_m_pBase->m0, 0, (ImageSpaceManager_pInstance->kCurrentEOFData_kModData_fDataA_19 * 0.001f) * (1.0f / appTimer_fRealTimeDelta), ImageSpaceManager_pInstance->MotionBlurMaxBlur, ImageSpaceEffectMotionBlur_fThreshold, 0.0f);
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 1, BSGraphics_gRenderTargetManager_fDynamicWidthRatio, BSGraphics_gRenderTargetManager_fDynamicHeightRatio, ((float)((__int64)((unsigned int)(((int)((__int64)(((float)((__int64)((unsigned int)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth))) * BSGraphics_gRenderTargetManager_fDynamicWidthRatio))) - 1)))) / ((float)((__int64)((unsigned int)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth))), ((float)((__int64)((unsigned int)(((int)((__int64)(((float)((__int64)((unsigned int)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight))) * BSGraphics_gRenderTargetManager_fDynamicHeightRatio))) - 1)))) / ((float)((__int64)((unsigned int)BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight))));
     return true;
 }
@@ -140,22 +141,12 @@ bool ImageSpaceEffectMotionBlur_IsActive(const ImageSpaceEffectMotionBlur* objec
 
 // @f4 0x142871930
 class ImageSpaceEffectMotionBlur;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 
 void ImageSpaceEffectMotionBlur_dtor(ImageSpaceEffectMotionBlur* effect);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
 
 inline void ReleaseMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    operator delete(memory);
 }
 
 class ImageSpaceEffectMotionBlur

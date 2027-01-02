@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiTextKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include "BSFixedString.h"
@@ -68,12 +68,6 @@ void NiTextKey::SetText()
 
 // @f4 0x141c56b20  gamebryo/corelibs/nianimation/NiTextKey.cpp:39
 namespace ns_NiTextKey_Copy {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned) throw();
-
 class BSFixedString
 {
 public:
@@ -86,13 +80,6 @@ class NiTextKey
 {
 public:
     NiTextKey* Copy();
-
-    static void* operator new(size_t aSize) throw()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, aSize, 0, false);
-    }
 
     float m_fTime;              // 0x00
     BSFixedString m_kText;      // 0x08

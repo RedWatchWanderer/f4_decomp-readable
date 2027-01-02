@@ -139,17 +139,17 @@ bool bhkCharRigidBodyManager::RegisterCharRigidBodyController(bhkCharRigidBodyCo
 namespace ns_bhkCharRigidBodyManager_UnregisterCharRigidBodyController {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-2 (kylechoidev)
 
-class bhkCharProxyController;
+class bhkCharRigidBodyController;
 
 namespace BSCRC32 {
 void GenerateCRC(unsigned &aiCRC, unsigned __int64 auiData, unsigned aInitialValue);
 }
 
 struct BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int {
-  bhkCharProxyController *key;
+  bhkCharRigidBodyController *key;
   unsigned int Value;
   BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int *pNext;
-  BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int(bhkCharProxyController *const &k, const unsigned &v, BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int *link)
+  BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int(bhkCharRigidBodyController *const &k, const unsigned &v, BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int *link)
       : key(k), Value(v), pNext(link) {}
 };
 
@@ -163,16 +163,16 @@ struct ControllerIndexTable {
   BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int *pTable;
 
   bool BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor(BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int *apTable, unsigned int auiHashValue,
-                     bhkCharProxyController *const &aKey, const unsigned int &aValue,
+                     bhkCharRigidBodyController *const &aKey, const unsigned int &aValue,
                      NoOpPreviousValueFunctor &arPreviousValueHandler);
   void BSTScatterTableBase_Rehash_bhkCharRigidBodyController();
 
-  static unsigned int Hash(bhkCharProxyController *const &key) {
+  static unsigned int Hash(bhkCharRigidBodyController *const &key) {
     unsigned int crc;
     BSCRC32::GenerateCRC(crc, reinterpret_cast<unsigned __int64>(key), 0);
     return crc;
   }
-  __forceinline bool GetAndRemove(bhkCharProxyController *const &key, unsigned int &value) {
+  __forceinline bool GetAndRemove(bhkCharRigidBodyController *const &key, unsigned int &value) {
     int hash = Hash(key);
     if (pTable) {
       BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int *entry = pTable + (hash & (uiCapacity - 1));
@@ -201,7 +201,7 @@ struct ControllerIndexTable {
     }
     return false;
   }
-  __forceinline void SetAt(bhkCharProxyController *const &key, const unsigned int &value) {
+  __forceinline void SetAt(bhkCharRigidBodyController *const &key, const unsigned int &value) {
     unsigned int hash = Hash(key);
     NoOpPreviousValueFunctor functor;
     while (!BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor(pTable, hash, key, value, functor))
@@ -214,7 +214,7 @@ extern BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int *BSTScat
 
 // @f4-second-body 0x141dd2bd0
 bool ControllerIndexTable::BSTScatterTableKernel_SetAt_bhkCharRigidBodyController_NoOpPreviousValueFunctor(BSTScatterTableEntry_bhkCharRigidBodyController_ptr_unsigned_int *apTable, unsigned int auiHashValue,
-                                         bhkCharProxyController *const &aKey,
+                                         bhkCharRigidBodyController *const &aKey,
                                          const unsigned int &aValue,
                                          NoOpPreviousValueFunctor &arPreviousValueHandler) {
   bool result = false;
@@ -262,49 +262,49 @@ struct ControllerIndexMap {
   void *pAllocator;
   ControllerIndexTable kernel;
 
-  __forceinline bool GetAndRemove(bhkCharProxyController *const &key, unsigned int &value) {
+  __forceinline bool GetAndRemove(bhkCharRigidBodyController *const &key, unsigned int &value) {
     return kernel.GetAndRemove(key, value);
   }
 
-  __forceinline void SetAt(bhkCharProxyController *const &key, const unsigned int &value) {
+  __forceinline void SetAt(bhkCharRigidBodyController *const &key, const unsigned int &value) {
     kernel.SetAt(key, value);
   }
 };
 
-class ControllerArray : public BSTArray<bhkCharProxyController *, BSTArrayHeapAllocator> {
+class ControllerArray : public BSTArray<bhkCharRigidBodyController *, BSTArrayHeapAllocator> {
 public:
-  bhkCharProxyController *&operator[](unsigned int i) {
-    return static_cast<bhkCharProxyController **>(data)[i];
+  bhkCharRigidBodyController *&operator[](unsigned int i) {
+    return static_cast<bhkCharRigidBodyController **>(data)[i];
   }
-  __forceinline void RemoveFast(unsigned int auiIndex, bhkCharProxyController *&last) {
+  __forceinline void RemoveFast(unsigned int auiIndex, bhkCharRigidBodyController *&last) {
     unsigned int oldSize = size;
     last = (*this)[oldSize - 1];
     unsigned int count = oldSize - auiIndex - 1;
     int moved = count < 1 ? count : 1;
-    MoveItems(data, auiIndex, oldSize - moved, moved, sizeof(bhkCharProxyController *));
+    MoveItems(data, auiIndex, oldSize - moved, moved, sizeof(bhkCharRigidBodyController *));
     --size;
   }
 };
 
 
-class bhkCharProxyManager : public bhkIWorldStepListener {
+class bhkCharRigidBodyManager : public bhkIWorldStepListener {
 public:
-  bool UnregisterCharProxyController(bhkCharProxyController *apController);
+  bool UnregisterCharProxyController(bhkCharRigidBodyController *apController);
 
-  ControllerArray ProxyControllersA;
-  ControllerIndexMap mProxyControllerIndex;
+  ControllerArray RigidBodyControllersA;
+  ControllerIndexMap mRigidBodyControllerIndex;
 };
 
 // src: PC_PDB_2019 0x141dd4290
-bool bhkCharProxyManager::UnregisterCharProxyController(bhkCharProxyController *apController) {
+bool bhkCharRigidBodyManager::UnregisterCharProxyController(bhkCharRigidBodyController *apController) {
   unsigned int index;
   bool success = false;
-  if (mProxyControllerIndex.GetAndRemove(apController, index)) {
-    bhkCharProxyController *plastController;
-    ProxyControllersA.RemoveFast(index, plastController);
+  if (mRigidBodyControllerIndex.GetAndRemove(apController, index)) {
+    bhkCharRigidBodyController *plastController;
+    RigidBodyControllersA.RemoveFast(index, plastController);
     success = true;
     if (plastController != apController)
-      mProxyControllerIndex.SetAt(plastController, index);
+      mRigidBodyControllerIndex.SetAt(plastController, index);
   }
   return success;
 }
@@ -583,7 +583,7 @@ struct bhkCharRigidBodyManager {
     uint8_t pad1c[0x4];
     uint32_t RigidBodyControllersA_iSize;
     uint8_t pad24[0x34];
-    uint8_t field58;
+    uint8_t DeferredCommandsA;
 
     void bhkCharRigidBodyManager_BetweenPhysicsCollideAndSolve_GenerateGraphImpl(int32_t arg2, hkTaskGraph* arr, void* arg4);
 };
@@ -598,14 +598,14 @@ void bhkCharRigidBodyManager::bhkCharRigidBodyManager_BetweenPhysicsCollideAndSo
         prof->cur = h + 1;
     }
 
-    BSTArray_SetSize_bhkCharRigidBodyManager(&this->field58, aiNumThreads + 1);
+    BSTArray_SetSize_bhkCharRigidBodyManager(&this->DeferredCommandsA, aiNumThreads + 1);
 
     for (uint32_t i = 0; i < this->RigidBodyControllersA_iSize; ++i) {
         bhkCharRigidBodyController* pcontroller = this->RigidBodyControllersA_pBuffer[i];
         if (pcontroller->CharRigidBody_spCharRigidObject->flag != 0) {
             TlsAlloc* tlsAlloc = (TlsAlloc*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             void* mem = tlsAlloc->alloc->blockAlloc(0x30);
-            CharRigidBodyBetweenCollideAndSolveTask* task = new (mem) CharRigidBodyBetweenCollideAndSolveTask(pcontroller, apSolverData, &this->field58, this->pDeferredReleaseColObjs);
+            CharRigidBodyBetweenCollideAndSolveTask* task = new (mem) CharRigidBodyBetweenCollideAndSolveTask(pcontroller, apSolverData, &this->DeferredCommandsA, this->pDeferredReleaseColObjs);
 
             if (apTaskGraphOut->m_tasks_m_size == (apTaskGraphOut->m_tasks_m_capacityAndFlags & 0x3fffffff)) {
                 hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, apTaskGraphOut, 0x10);

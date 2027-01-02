@@ -7,7 +7,7 @@
 #include "BSTArray_inst.h"
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "TESForm.h"
 #include "Actor.h"
@@ -18,9 +18,6 @@
 #include "types/BGSKeyword.h"
 #include "TESObjectREFR.h"
 
-// The engine routes every heap allocation through its memory manager.
-inline void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-inline void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
 int FormatTextBuffer(char* apBuffer, size_t auiSize, const char* apFormat, ...);
 
@@ -332,7 +329,7 @@ public:
     {
         char* pstring = pString;
         if (pstring)
-            MemoryManager::Instance().Deallocate(pstring, false);
+            operator delete[](pstring);
     }
     const char* QString() const { return pString ? pString : ""; }
 

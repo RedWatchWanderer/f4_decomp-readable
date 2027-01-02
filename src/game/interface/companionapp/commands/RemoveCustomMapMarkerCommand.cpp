@@ -1,6 +1,6 @@
 // Functions of game/interface/companionapp/commands/RemoveCustomMapMarkerCommand in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <intrin.h>
 #include "shared/ManagedObject.h"
@@ -74,20 +74,13 @@ struct RemoveCustomMapMarkerCommand
 };
 
 extern unsigned __int64 pPlayer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 void PlayerCharacter_RemovePlayerMapMarker(unsigned __int64);
-void MemoryManager_UpdateInitState(void*, void*);
 void PipboyCommandResult_ctor(unsigned __int64, unsigned int, unsigned char, unsigned int);
 
 void RemoveCustomMapMarkerCommand_DoExecute(RemoveCustomMapMarkerCommand* apThis)
 {
 	PlayerCharacter_RemovePlayerMapMarker(pPlayer);
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	unsigned __int64 r2 = (unsigned __int64)MemoryManager_Instance_cbuffer.Allocate(0x10, 0, false);
+	unsigned __int64 r2 = (unsigned __int64)operator new(0x10);
 	if (r2)
 	{
 	PipboyCommandResult_ctor(r2, apThis->uiId, 1, 0);
@@ -225,22 +218,14 @@ bool RemoveCustomMapMarkerCommand_lambda_fafb79c1_helper_func_cdecl(ManagedObjec
 }   // namespace ns_RemoveCustomMapMarkerCommand_lambda_fafb79c1_helper_func_cdecl
 
 // @f4 0x1409f9e60
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PipboyCommand_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* RemoveCustomMapMarkerCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     PipboyCommand_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

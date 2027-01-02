@@ -5,30 +5,11 @@
 #include <intrin.h>
 #include <string.h>
 #include "types/NiBlendTransformInterpolator.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c1c4a0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:318
 namespace ns_NiMultiTargetTransformController_CreateObject {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: PC_PDB_2019 0x141b0efd0
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -67,21 +48,12 @@ public:
 NiObject* NiMultiTargetTransformController::CreateObject()
 {
     MemoryContextScope context(0x74);
-    void* memory = GetMemoryManager().MemoryManager_Allocate(sizeof(NiMultiTargetTransformController), 0, false);
-    if (memory) {
-        return new (memory) NiMultiTargetTransformController;
-    }
-    return 0;
+    return new NiMultiTargetTransformController;
 }
 }   // namespace ns_NiMultiTargetTransformController_CreateObject
 
 // @f4 0x141c1cfa0  gamebryo/corelibs/nianimation/NiMultiTargetTransformController.cpp:162
 namespace ns_NiMultiTargetTransformController_AllocateStorage {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
-void MemoryManager_UpdateInitState(void*, uint32_t*);
-void* MemoryManager_Allocate(void*, size_t, uint32_t, uint32_t);
 void NiBlendTransformInterpolator_ctor(void*);
 void* NiMalloc_uint64(size_t);
 
@@ -97,14 +69,6 @@ struct NiBlendTransformInterpolator
     }
     ~NiBlendTransformInterpolator() {}
 
-    static void* operator new[](size_t aSize)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, aSize, 0, 0);
-    }
 };
 
 struct NiMultiTargetTransformController

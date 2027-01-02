@@ -359,9 +359,6 @@ public:
 	hkBool m_delayed;
 	float m_clutchDelayCountdown;
 };
-struct hknpBodyIdBaseDiscriminant
-{
-};
 template<> struct hkBitFieldStorage<hkArray<unsigned int,hkContainerHeapAllocator> >
 {
 	hkArray<unsigned int,hkContainerHeapAllocator> m_words;
@@ -1347,13 +1344,7 @@ extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToC
 class hknpVehicleInstance;
 class hknpVehicleDriverInput {
 public:
-    struct FilteredDriverInputOutput {
-        float m_acceleratorPedalInput;
-        float m_brakePedalInput;
-        float m_steeringWheelInput;
-        hkBool m_handbrakeOn;
-        hkBool m_tryingToReverse;
-    };
+    struct FilteredDriverInputOutput;
 };
 
 class hknpVehicleSteering {

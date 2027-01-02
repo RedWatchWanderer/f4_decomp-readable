@@ -108,15 +108,34 @@ Fence* Scaleform_Render_Fence_ctor(Fence* apThis)
 
 // @f4 0x142326680  Scaleform/render/Render_Sync.h:158
 // src: PDB 1.10.155 name Scaleform::Render::FenceFrame::FenceFrame; description (ours): initializes the selected object fields to their observed default values.
+namespace Scaleform
+{
+namespace Render
+{
+struct FenceFrame
+{
+    char pad0[0x10];
+    uint64_t RSContext; // +0x10
+    uint8_t WrappedAround; // +0x18
+    char pad19[0x7];
+    uint64_t Fences_Data_Data; // +0x20
+    unsigned __int64 Fences_Data_Size; // +0x28
+    uint64_t Fences_Data_Policy; // +0x30
+    uint64_t FrameEndFence; // +0x38
+};
+}
+}
+
 uint8_t* Scaleform_Render_FenceFrame_ctor(uint8_t* fields) {
+    Scaleform::Render::FenceFrame* pThis = reinterpret_cast<Scaleform::Render::FenceFrame*>(fields);
     *reinterpret_cast<uint64_t*>(fields + 0) = 0;
     *reinterpret_cast<uint64_t*>(fields + 8) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 16) = 0;
-    fields[24] = 0;
-    *reinterpret_cast<uint64_t*>(fields + 32) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 40) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 48) = 0;
-    *reinterpret_cast<uint64_t*>(fields + 56) = 0;
+    pThis->RSContext = 0;
+    pThis->WrappedAround = 0;
+    pThis->Fences_Data_Data = 0;
+    pThis->Fences_Data_Size = 0;
+    pThis->Fences_Data_Policy = 0;
+    pThis->FrameEndFence = 0;
     return fields;
 }
 
@@ -1010,8 +1029,7 @@ uint64_t Scaleform_Render_FenceFrame_dtor(uint64_t);
 void Scaleform_ListAllocBase_Free(uint64_t self, uint64_t element)
 {
     Scaleform_Render_FenceFrame_dtor(element);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x18);
-    *reinterpret_cast<uint64_t*>(element) = value2;
+    *reinterpret_cast<uint64_t*>(element) = *reinterpret_cast<const uint64_t*>(self + 0x18);
     *reinterpret_cast<uint64_t*>(self + 0x18) = element;
 }
 
@@ -1381,12 +1399,10 @@ uint64_t Scaleform_ConstructorMov_DestructArray_Fence(uint64_t, uint64_t);
 
 void Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(ArrayDataBase* self, uint64_t pheapAddr, uint64_t newSize)
 {
-    const uint64_t value1 = self->Size;
-    if (!(newSize >= value1)) {
+    if (!(newSize >= self->Size)) {
         const uint64_t value2 = reinterpret_cast<uint64_t>(self->Data);
-        const uint64_t callResult1 = Scaleform_ConstructorMov_DestructArray_Fence(value2 + (newSize * 8), (value1 - newSize));
-        const uint64_t value4 = self->Policy.Capacity;
-        if (!(newSize >= (value4 >> 1))) {
+        const uint64_t callResult1 = Scaleform_ConstructorMov_DestructArray_Fence(value2 + (newSize * 8), (self->Size - newSize));
+        if (!(newSize >= (self->Policy.Capacity >> 1))) {
             Scaleform_ArrayDataBase_Reserve_Fence(self, pheapAddr, newSize);
             self->Size = newSize;
             return;
@@ -1394,8 +1410,7 @@ void Scaleform_ArrayDataBase_ResizeNoConstruct_Fence(ArrayDataBase* self, uint64
         self->Size = newSize;
         return;
     }
-    const uint64_t value2 = self->Policy.Capacity;
-    if (!(newSize <= value2)) {
+    if (!(newSize <= self->Policy.Capacity)) {
         const uint64_t callResult1 = Scaleform_ArrayDataBase_Reserve_Fence(self, pheapAddr, ((newSize >> 2) + newSize));
         self->Size = newSize;
         return;
@@ -1588,9 +1603,8 @@ void* Scaleform_ListAllocBase_allocate_FenceFrame(Scaleform_ListAllocBase* apArg
         ++apArg1->NumElementsInPage;
         return value2;
     }
-    void* value4 = apArg1->pHeapOrPtr;
     int tmp = 2;
-    Object4* result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(value4, 0x1fc8, &tmp);
+    Object4* result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(apArg1->pHeapOrPtr, 0x1fc8, &tmp);
     result->m1fc0 = 0;
     if (apArg1->LastPage != 0)
     {

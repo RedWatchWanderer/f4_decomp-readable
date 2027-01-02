@@ -17,6 +17,7 @@
 #include "BSScrapArray.h"
 #include <atomic>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include "shared/OwnedRef.h"
@@ -51,6 +52,7 @@
 #include "BSTArray.inl"
 #include "BSFixedString.h"
 #include "BSTScatterTable.h"
+#include "shared/bscoremath.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -334,11 +336,7 @@ void VatsEffectControl::KillSDM()
                     if (count0 == 0)
                     {
                         VatsEffectTarget_dtor(object);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                        {
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+                        MemoryManager::Instance().Deallocate(object, false);
                     }
                 }
                 ++entry;
@@ -691,29 +689,13 @@ void VatsEffectControl_FindAvailableParts(uint64_t auiParts_out, uint64_t apObje
 
 // @f4 0x1401e87b0  shared/misc/VatsEffectControl.cpp:828
 namespace ns_VatsEffectControl_SetCustomCamera {
-struct NiCamera
-{
-    virtual void Unk00();
-    virtual void DeleteThis();
+struct NiCamera : public NiRefObject {};
 
-    long m_uiRefCount;
-};
-
-extern NiCamera* spCustomCamera;
+extern NiPointer<NiCamera> spCustomCamera;
 
 void VatsEffectControl_SetCustomCamera(NiCamera* apCamera)
 {
-    NiCamera* previous = spCustomCamera;
-    if (previous == apCamera)
-        return;
-
-    if (apCamera != 0)
-        _InterlockedIncrement(&apCamera->m_uiRefCount);
-
     spCustomCamera = apCamera;
-
-    if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-        previous->DeleteThis();
 }
 }   // namespace ns_VatsEffectControl_SetCustomCamera
 
@@ -1625,8 +1607,7 @@ int VatsEffectControl_lambda_a800e53e_operator_call(Object* object, BSGeometry* 
             if (psegmentData->bIgnoreSegments == 0)
                 value = psegmentData->uiNumSegments;
             uint32_t* current = object->uimaxSegmentCount;
-            if (*current > value)
-                value = *current;
+            value = BSMAX(*current, value);
             *current = value;
         }
     }
@@ -1652,14 +1633,14 @@ uint32_t GetMaxSubSegmentCount_NiAVObject(void* apObject, uint32_t auiSegmentInd
         uint32_t* unk08;
     };
 
-    uint32_t result = 0;
+    uint32_t uimaxSubSegmentCount = 0;
     if (apObject)
     {
         Request request;
         request.unk00 = &auiSegmentIndex;
-        request.unk08 = &result;
+        request.unk08 = &uimaxSubSegmentCount;
         BSVisit_TraverseScenegraphGeometries_lambda_9371c7c0((Object*)apObject, &request);
-        return result;
+        return uimaxSubSegmentCount;
     }
     return 0;
 }
@@ -1717,7 +1698,7 @@ uint32_t VatsEffectControl_lambda_9371c7c0_operator_call(const ShapeKeyVisitor* 
             {
                 const uint32_t entry = BSGeometrySegmentData_GetSubSegmentCount(table, index);
                 uint32_t* largest = visitor->uimaxSubSegmentCount;
-                *largest = *largest > entry ? *largest : entry;
+                *largest = BSMAX(*largest, entry);
             }
         }
     }
@@ -2010,11 +1991,10 @@ unsigned int VatsEffectControl_lambda_5eba1d33_operator_call(Object* apThis, BSG
 {
 	if (apGeometry)
 	{
-	unsigned __int64 r0 = apGeometry->GetSegmentData();
-	unsigned __int64 v0 = r0;
-	if (v0)
+	unsigned __int64 psegData = apGeometry->GetSegmentData();
+	if (psegData)
 	{
-	BSTArray_Add_BSGeometrySegmentData(apThis->targetSegmentData, v0);
+	BSTArray_Add_BSGeometrySegmentData(apThis->targetSegmentData, psegData);
 	}
 	}
 	return BSVisit::Continue;
@@ -2039,12 +2019,12 @@ uint64_t VatsEffectControl_lambda_b31e7909_operator_call(lambda_b31e7909* self,G
   if (self->arTarget->bPartiallyLit) {
     BSGeometrySegmentFlagData_ApplyTo((uint64_t)(&arSegmentState->SavedSegmentState), (uint64_t)(arSegmentState->spGeometrySegment.m_pObject));
   }
-  BSGeometrySegmentData* value1 = arSegmentState->spGeometrySegment.m_pObject;
-  if (value1->bIgnoreSegments && (value1->uiTotalNumPrimitives > 0)) {
+  BSGeometrySegmentData* geometrySegment = arSegmentState->spGeometrySegment.m_pObject;
+  if (geometrySegment->bIgnoreSegments && (geometrySegment->uiTotalNumPrimitives > 0)) {
     value2 = 1;
   }
   else {
-    value2 = value1->uiNumDraws;
+    value2 = geometrySegment->uiNumDraws;
   }
   *(int *)self->uidrawCount += value2;
   return BSContainer::Continue;
@@ -2530,23 +2510,23 @@ int Find_uint_ArrayEqualFunctor(const Arr* arArray, const uint32_t* arValue, uin
 unsigned int Find_unsigned_int_BSTArrayHeapAllocator_unsigned_int(layout::BSTArray_unsigned_int* arArray,int *arValue)
 {
   int64_t index2;
-  uint32_t value1 = 0xffffffff;
+  uint32_t result = 0xffffffff;
   uint32_t index = 0;
 
   if (arArray->iSize != 0) {
     index2 = 0;
     do {
-      if (value1 != 0xffffffff) {
-        return value1;
+      if (result != 0xffffffff) {
+        return result;
       }
       if (*(int *)(index2 + reinterpret_cast<int64_t>(arArray->pBuffer)) == *arValue) {
-        value1 = index;
+        result = index;
       }
       ++index;
       index2 += 4;
     } while (index < arArray->iSize);
   }
-  return value1;
+  return result;
 }
 
 // @f4 0x1401eb460  bscore/bstarrayalg.h:197
@@ -2871,13 +2851,7 @@ struct StringTable
     BSTScatterTableEntry_unsigned_int_BSFixedString* entries;
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSFixedString_dtor(FixedString* string);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 typedef void (*EntryCleanup)(TableValue* value, FixedString* key);
 
@@ -2904,9 +2878,7 @@ void BSTScatterTableBase_KillTable_uint_BSFixedString(StringTable* table, EntryC
         if (abFreeMemory)
         {
             BSTScatterTableEntry_unsigned_int_BSFixedString* entries = table->entries;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, entries, false);
+            ourFree(entries);
             table->capacity = 0;
             table->entries = 0;
         }
@@ -3491,11 +3463,6 @@ extern "C" char BSTScatterTableKernel_deadbeef_uint_BSFixedString[];
 extern "C" void* BSFixedString_ctor(void* result);
 extern "C" void BSGeometrySegmentFlagData_operator_assign(void* self, const void* other);
 
-struct BSFixedString
-{
-    uint8_t m_auPad00[0x40];
-};
-
 struct BSGeometrySegmentFlagData
 {
     uint8_t m_auPad00[0x0c];
@@ -3638,8 +3605,7 @@ void BSTArray_dtor_GeometrySegmentState(BSTArray_VatsEffectTarget_GeometrySegmen
         VatsEffectTarget_GeometrySegmentState* value11 = apArg1->pBuffer;
         if (apArg1->iSize != 0)
         {
-            int value2 = apArg1->iSize;
-            unsigned __int64 cur = (unsigned int)value2;
+            unsigned __int64 cur = (unsigned int)apArg1->iSize;
             VatsEffectTarget_GeometrySegmentState* cur2 = apArg1->pBuffer;
             void* cur3 = (&apArg1->pBuffer->m10);
             do
@@ -3648,11 +3614,11 @@ void BSTArray_dtor_GeometrySegmentState(BSTArray_VatsEffectTarget_GeometrySegmen
                 BSTScatterTableBase_dtor_uint_BSFixedString(cur3);
                 if (cur2->spGeometrySegment != 0)
                 {
-                    NiRefObject* __restrict value9 = cur2->spGeometrySegment;
+                    NiRefObject* __restrict oldGeometrySegment = cur2->spGeometrySegment;
                     long count0 = _InterlockedDecrement((long*)&cur2->spGeometrySegment->m_uiRefCount);
                     if (!count0)
                     {
-                        value9->DeleteThis();
+                        oldGeometrySegment->DeleteThis();
                     }
                 }
                 cur2 = (VatsEffectTarget_GeometrySegmentState*)((uint8_t*)cur2 + 0x40);
@@ -3780,12 +3746,8 @@ namespace ns_BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_d
 struct OwnedObject;
 
 // Allocator instance used for the block and the lock word that guards it.
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void VatsEffectTarget_dtor(OwnedObject*);
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-void MemoryManager_Deallocate(uint64_t*,void*,int);
 
 // Drops the count of the held block; the last owner runs its finaliser and
 // hands the block to the default allocator.
@@ -3800,29 +3762,13 @@ void BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_dtor(RefC
 
     VatsEffectTarget_dtor((OwnedObject*)object);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_BSTSmartPointer_VatsEffectTarget_BSTSmartPointerIntrusiveRefCount_dtor
 
 // @f4 0x1401ec530  gamebryo/corelibs/nimain/nismartpointer.h:119
-namespace ns_NiPointer_BSGeometrySegmentData_dtor {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
+template NiPointer<BSGeometrySegmentData>::~NiPointer();
 
-void NiPointer_BSGeometrySegmentData_dtor(NiRefObject** apObject)
-{
-	NiRefObject* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-		pObject->DeleteThis();
-}
-}   // namespace ns_NiPointer_BSGeometrySegmentData_dtor
 
 // @f4 0x1401ec550
 namespace ns_BSGeometrySegmentFlagData_dtor {
@@ -3850,44 +3796,26 @@ uint64_t VatsEffectTarget_GeometrySegmentState_dtor(uint64_t self)
 {
     BSFixedString_dtor((self + 0x38));
     const uint64_t callResult2 = BSTScatterTableBase_dtor_uint_BSFixedString(self + 0x10);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self);
-    if (value3 == 0) {
+    const uint64_t oldGeometrySegment = *reinterpret_cast<const uint64_t*>(self);
+    if (oldGeometrySegment == 0) {
         return callResult2;
     }
-    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(value3 + 0x8)->fetch_sub(1) - 1;
+    const uint32_t atomicValue4 = reinterpret_cast<std::atomic<uint32_t>*>(oldGeometrySegment + 0x8)->fetch_sub(1) - 1;
     if (atomicValue4 != 0) {
         return callResult2;
     }
-    return reinterpret_cast<NiRefObject*>(value3)->DeleteThis();
+    return reinterpret_cast<NiRefObject*>(oldGeometrySegment)->DeleteThis();
 }
 }   // namespace ns_VatsEffectTarget_GeometrySegmentState_dtor
 
 // @f4 0x1401ec5c0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSGeometrySegmentData_operator_assign_VatsEffectControl(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<BSGeometrySegmentData>&
+    NiPointer<BSGeometrySegmentData>::operator=(const NiPointer<BSGeometrySegmentData>&);
+
 
 // @f4 0x1401ec790
 namespace ns_BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_32 {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTArrayBase_IAllocatorFunctor_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_32(PolymorphicObject* object, uint32_t flags)
@@ -3896,12 +3824,7 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_3
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -3910,10 +3833,6 @@ void* BSTArrayAllocatorFunctor_scalar_deleting_dtor_BSTSmallArrayHeapAllocator_3
 
 // @f4 0x1401ec7e0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_VatsEffectControl {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_VatsEffectControl(void* apArg1, int apArg2)
@@ -3922,11 +3841,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_VatsEffectControl(void* apArg1, 
     BSFixedString_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3939,10 +3854,6 @@ namespace ns_BSTSmartPointer_scalar_deleting_dtor_VatsEffectTarget {
 
 extern "C" {
 void VatsEffectTarget_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* tracker, void* state);
-void MemoryManager_Deallocate(void* tracker, void* ptr, void* tag);
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 }
 
 extern "C" long _InterlockedDecrement(volatile long* value);
@@ -3962,17 +3873,11 @@ BSTSmartPointer_VatsEffectTarget* BSTSmartPointer_VatsEffectTarget::BSTSmartPoin
     if (object) {
         if (_InterlockedDecrement(&object->uiRefCount) == 0) {
             VatsEffectTarget_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        MemoryManager::Instance().Deallocate(this, false);
     }
     return this;
 }
@@ -3981,11 +3886,6 @@ BSTSmartPointer_VatsEffectTarget* BSTSmartPointer_VatsEffectTarget::BSTSmartPoin
 // @f4 0x1401ec8f0
 #pragma push_macro("NI_REF_OBJECT_DECLARED")
 namespace ns_NiPointer_BSGeometrySegmentData_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef NI_REF_OBJECT_DECLARED
 #define NI_REF_OBJECT_DECLARED
 class NiRefObject {
@@ -4003,10 +3903,7 @@ NiRefObject** NiPointer_BSGeometrySegmentData_scalar_deleting_dtor(NiRefObject**
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4067,13 +3964,7 @@ void* VatsEffectTarget_GeometrySegmentState_scalar_deleting_dtor(GeometrySegment
 
 // @f4 0x1401ec9e0
 namespace ns_VatsEffectTarget_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void VatsEffectTarget_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* VatsEffectTarget_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -4081,9 +3972,7 @@ void* VatsEffectTarget_scalar_deleting_dtor(void* object, uint32_t flags)
     VatsEffectTarget_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -4211,11 +4100,9 @@ void BSTArray_Clear_GeometrySegmentState(BSTArray_VatsEffectTarget_GeometrySegme
         if (apArg1->iSize != 0)
         {
             void* value = apArg1->pBuffer;
-            int value2 = apArg1->iSize;
-            void* value3 = &apArg1->pBuffer->m10;
             VatsEffectTarget_GeometrySegmentState* cur = (VatsEffectTarget_GeometrySegmentState*)value;
-            void* cur2 = value3;
-            unsigned __int64 cur3 = (unsigned int)value2;
+            void* cur2 = &apArg1->pBuffer->m10;
+            unsigned __int64 cur3 = (unsigned int)apArg1->iSize;
             do
             {
                 BSFixedString_dtor((uint8_t*)cur2 + 0x28);
@@ -4223,10 +4110,9 @@ void BSTArray_Clear_GeometrySegmentState(BSTArray_VatsEffectTarget_GeometrySegme
                 NiRefObject* hoist0 = cur->spGeometrySegment;
                 if (hoist0 != 0)
                 {
-                    NiRefObject* value9 = hoist0;
                     long fc_t1 = _InterlockedDecrement ( ( long * ) & cur -> spGeometrySegment -> m_uiRefCount ) ;
                     if ( fc_t1 == 0 ) {
-                        value9->DeleteThis();
+                        hoist0->DeleteThis();
                     }
                 }
                 cur = (VatsEffectTarget_GeometrySegmentState*)((uint8_t*)cur + 0x40);
@@ -4247,24 +4133,6 @@ void BSTArray_Clear_GeometrySegmentState(BSTArray_VatsEffectTarget_GeometrySegme
 
 // @f4 0x1401ecda0  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_BSTSmartPointer_VatsEffectTarget {
-struct MemoryManager
-{
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned); // frees a block
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // An object with an intrusive reference count at 0x00.
 struct VatsEffectTarget
 {
@@ -4295,7 +4163,7 @@ void Array::BSTArray_Clear_BSTSmartPointer_VatsEffectTarget(bool abFreeMemory)
                 if (item && _InterlockedDecrement(&item->uiRefCount) == 0)
                 {
                     item->VatsEffectTarget_dtor();
-                    MemoryManager_Deallocate(&MemoryManager::GetSingleton(), item, false);
+                    operator delete(item);
                 }
                 ++items;
             } while (--remaining);
@@ -4416,10 +4284,6 @@ void BSTArray<VatsEffectTarget::GeometrySegmentState, BSTArrayHeapAllocator>::De
 
 // @f4 0x1401ed170  bscore/BSTArray.inl:1452
 namespace ns_BSTArray_DestructItems_BSTSmartPointer_VatsEffectTarget {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 // A reference-counted object whose class is not identified yet; the count is its first field.
 struct VatsEffectTarget {
     long uiRefCount;
@@ -4439,10 +4303,7 @@ void BSTArray_DestructItems_VatsEffectTarget(BSTArray* buffer, uint32_t aiStartI
         VatsEffectTarget* object = *entry;
         if (object && _InterlockedDecrement(&object->uiRefCount) == 0) {
             VatsEffectTarget_dtor(object);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(object, false);
+            operator delete(object);
         }
     }
 }
@@ -4491,7 +4352,6 @@ void VatsEffectTarget::HighlightPart(unsigned int auiPart, unsigned int auiSubSe
 	BSGeometrySegmentFlagData_SetAllSegmentBoneNames(&Parts, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
 	}
 	unsigned __int64 setSegmentBoneName = BSGeometrySegmentFlagData_SetSegmentBoneName(&Parts, (((unsigned char)(auiPart) << 8) | (unsigned char)(auiSubSegmentIndex)) << 8, BSGeometrySegmentFlagData_SegmentBoneDefaultC);
-	unsigned __int64 v0 = setSegmentBoneName;
 	bPartiallyLit = 1;
 }
 }   // namespace ns_VatsEffectTarget_HighlightPart_VatsEffectControl
@@ -4605,17 +4465,13 @@ template const unsigned int& BSTScatterTableEntry<unsigned int, BSFixedString, B
 // @f4 0x1401ed4b0  gamebryo/corelibs/nimain/BSGeometrySegmentData.h:291
 uint32_t BSGeometrySegmentData_QNumDraws(BSGeometrySegmentData* self)
 {
-    const uint8_t value1 = self->bIgnoreSegments;
-    if (value1 == 0) {
-        const uint32_t value2 = self->uiNumDraws;
-        return value2;
+    if (self->bIgnoreSegments == 0) {
+        return self->uiNumDraws;
     }
-    const uint32_t value2 = self->uiTotalNumPrimitives;
-    if (value2 > 0) {
+    if (self->uiTotalNumPrimitives > 0) {
         return 1;
     }
-    const uint32_t value3 = self->uiNumDraws;
-    return value3;
+    return self->uiNumDraws;
 }
 
 // @f4 0x1401ed4d0  shared/misc/VatsEffectControl.h:79
@@ -4652,51 +4508,24 @@ void VatsEffectTarget_QPartLit(unsigned __int64 auiArg0, unsigned char auiPart)
 
 // @f4 0x1401ed5f0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_VatsEffectTarget_Release {
-class MemoryManager;
-
 struct VatsEffectTarget {
     volatile long uiRefCount;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void VatsEffectTarget_dtor(VatsEffectTarget* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
 void ReleaseReferencedResourceStorage(VatsEffectTarget* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         VatsEffectTarget_dtor(apPtr);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_VatsEffectTarget_Release
 
 // @f4 0x1401ed660  bscore/BSTArray.inl:1040
 namespace ns_BSTArray_Remove_VatsEffectTarget {
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton();
-    void Deallocate(void* a_mem, bool a_alignment);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* a_mgr, uint32_t* a_state);
-
-inline MemoryManager* MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 class VatsEffectTarget;
 void VatsEffectTarget_dtor(VatsEffectTarget* a_target);
 
@@ -4710,7 +4539,7 @@ struct BSTSmartPointerIntrusiveRefCount {
     static void Release(T* a_ptr) {
         if (_InterlockedDecrement(&a_ptr->refCount) == 0) {
             VatsEffectTarget_dtor(a_ptr);
-            MemoryManager::GetSingleton()->Deallocate(a_ptr, false);
+            MemoryManager::Instance().Deallocate(a_ptr, false);
         }
     }
 };
@@ -5013,7 +4842,6 @@ unsigned __int64 BSGeometrySegmentFlagData_SetAllSegmentBoneNames(void*, void*);
 void VatsEffectTarget::UnhighlightAll()
 {
 	unsigned __int64 setAllSegmentBoneNames = BSGeometrySegmentFlagData_SetAllSegmentBoneNames(&Parts, BSGeometrySegmentFlagData_SegmentBoneDisabledC);
-	unsigned __int64 v0 = setAllSegmentBoneNames;
 	bPartiallyLit = 0;
 }
 }   // namespace ns_VatsEffectTarget_UnhighlightAll
@@ -5147,7 +4975,7 @@ struct NiRefObject;
 
 struct Object
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* m_pObject; // +0x0
 };
 
 struct NiRefObject
@@ -5172,15 +5000,14 @@ void atexit_VatsEffectControl_EffectOccluders()
         if (VatsEffectControl_EffectOccluders_iSize != 0)
         {
             void* value = VatsEffectControl_EffectOccluders;
-            int value2 = VatsEffectControl_EffectOccluders_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)VatsEffectControl_EffectOccluders_iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value5 = cur->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->DeleteThis();
@@ -5210,17 +5037,6 @@ namespace ns_atexit_VatsEffectControl_OcclusionQueryTargets {
 // placeholders; the pointer and the object are private stand-ins (the count at +0); MemoryManager::Deallocate is
 // bound by name.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct VatsEffectTarget
 {
     long uiRefCount;
@@ -5237,7 +5053,7 @@ public:
         if (object && _InterlockedDecrement(&object->uiRefCount) == 0)
         {
             VatsEffectTarget_dtor(object);
-            GetMemoryManager().Deallocate(object, false);
+            MemoryManager::Instance().Deallocate(object, false);
         }
     }
 

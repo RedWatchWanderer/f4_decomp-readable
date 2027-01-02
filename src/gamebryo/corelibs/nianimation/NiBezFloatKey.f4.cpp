@@ -1,29 +1,13 @@
 // Functions of gamebryo/corelibs/nianimation/NiBezFloatKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "shared/NiBinaryStream.h"
 
 // @f4 0x141c4ad00  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:176
 namespace ns_NiBezFloatKey_CreateFromStream {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t stSize, unsigned int uiAlignment, bool bAligned);
-protected:
-    static void UpdateInitState(char* pInstance, unsigned int* puiState);
-};
-
-
 class NiStream {
 public:
     virtual ~NiStream();
@@ -42,7 +26,6 @@ class NiAnimationKey {
 public:
     NiAnimationKey() : m_fTime(-1.0f) {}
     ~NiAnimationKey() {}
-    static void* operator new[](size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete[](void* pvMem);
     float m_fTime;
 };
@@ -77,21 +60,8 @@ NiAnimationKey* NiBezFloatKey::CreateFromStream(NiStream& stream, unsigned int u
 
 // @f4 0x141c4afd0  gamebryo/corelibs/nianimation/NiBezFloatKey.cpp:80
 // src: PDB 1.10.155 name NiBezFloatKey::CreateArray.
-extern "C" {
-    extern uint32_t MemoryManager_Instance_uiinitFence;
-    extern uint8_t MemoryManager_Instance_cbuffer[];
-    void MemoryManager_UpdateInitState(void* mm, uint32_t* flag);
-}
 
 struct Elem {
-    void* operator new[](size_t bytes)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(bytes, 0, false);
-    }
-
     void operator delete[](void*) {}
 
     uint32_t value;
@@ -113,10 +83,6 @@ namespace ns_NiBezFloatKey_Insert {
 class NiMemObject
 {
 public:
-    static void* operator new[](size_t stSize)
-    {
-        return MemoryManager::Instance().Allocate(stSize, 0, false);
-    }
     static void operator delete[](void* pvMem, size_t)
     {
         MemoryManager::Instance().Deallocate(pvMem, false);

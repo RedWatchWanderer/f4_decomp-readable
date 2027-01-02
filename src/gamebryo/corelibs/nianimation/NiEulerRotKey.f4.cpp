@@ -1,34 +1,12 @@
 // Functions of gamebryo/corelibs/nianimation/NiEulerRotKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/NiBinaryStream.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c4d610  gamebryo/corelibs/nianimation/NiEulerRotKey.cpp:276
 namespace ns_NiEulerRotKey_CreateFromStream {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t stSize, unsigned int uiAlignment, bool bAligned);
-protected:
-    static void UpdateInitState(char* pInstance, unsigned int* puiState);
-};
-
-
-class NiStream {
-public:
-    virtual ~NiStream();
-    char pad08[0x390];
-    NiBinaryStream* m_pkIstr;
-    NiBinaryStream* m_pkOstr;
-};
+class NiStream;
 
 template <class T>
 inline void NiStreamLoadBinary(NiStream& stream, T& value)
@@ -41,7 +19,6 @@ public:
     enum KeyType { NOINTERP, LINKEY, BEZKEY, TCBKEY, EULERKEY, STEPKEY, NUMKEYTYPES };
     NiAnimationKey() : m_fTime(-1.0f) {}
     ~NiAnimationKey() {}
-    static void* operator new[](size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete[](void* pvMem);
     float m_fTime;
 };
@@ -100,8 +77,6 @@ struct NiEulerRotKey;
 
 
 extern "C" {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern void NiQuaternion_ctor(void* quat, float x, float y, float z, float w);
 }
 
@@ -132,9 +107,7 @@ static_assert(sizeof(NiEulerRotKey) == 0x58, "key size");
 
 void* NiEulerRotKey::operator new[](size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 NiEulerRotKey::NiEulerRotKey()

@@ -454,10 +454,10 @@ struct Sub {
 
 // Source side: two blocks with a qword meta just before each.
 struct Src {
-    uint32_t f00;           // +0x00
-    uint32_t f04;           // +0x04
+    uint32_t m_status;           // +0x00
+    uint32_t m_code;           // +0x04
     char pad1[8];           // Q4 debt
-    uint64_t f10;           // +0x10 meta1
+    uint64_t m_serverMessage_m_length;           // +0x10 meta1
     Sub f18;       // +0x18 block1
     char pad2[0x1F0];       // Q4 debt (0x30..0x21F)
     uint64_t f220;          // +0x220 meta2
@@ -481,13 +481,13 @@ extern void bnet_impl_detail_FixedString_Append_char_512_0_uint64(Sub*, Sub*, ui
 
 void Cls::bnet_Callback_bnet_std_void_t_bnet_HttpResponseInfo_SetStatus(Src* p2)
 {
-    f20 = p2->f00;
-    uint32_t f042 = p2->f04;
+    f20 = p2->m_status;
+    uint32_t f042 = p2->m_code;
     Sub* d = &f28;
     *((int*)d - 1) = f042;
     d->f08 = 0;
     d->f10 = 0;
-    bnet_impl_detail_FixedString_Append_char_512_0_uint64(d, &p2->f18, p2->f10);
+    bnet_impl_detail_FixedString_Append_char_512_0_uint64(d, &p2->f18, p2->m_serverMessage_m_length);
     Sub* d2 = &f238;
     Sub* s2 = &p2->f228;
     d2->f08 = 0;
@@ -1691,9 +1691,8 @@ void bnet_Callback_SetData_UgcContent_25(ExchangeState* state, ExchangeOther* ot
 {
     state->flag10 = 1;
 
-    void* temp20 = (&other->deleter08)[0];
     void* __restrict old20 = (&state->value20)[0];
-    (&state->value20)[0] = temp20;
+    (&state->value20)[0] = (&other->deleter08)[0];
     (&other->deleter08)[0] = old20;
 
     void* __restrict old18;
@@ -2823,8 +2822,7 @@ struct Arg1
 void bnet_Callback_bool_bnet_HttpResponseInfo_SetData_bool(Object* apThis, Arg1* apArg1)
 {
 	apThis->u10 = 1;
-	unsigned char v0 = apArg1->u0;
-	apThis->u11 = v0;
+	apThis->u11 = apArg1->u0;
 }
 }   // namespace ns_bnet_Callback_bool_bnet_HttpResponseInfo_SetData_bool
 
@@ -4459,10 +4457,10 @@ struct Object
 
 struct Object2
 {
-    void* m0; // +0x0
-    void* m8; // +0x8
-    void* m10; // +0x10
-    void* m18; // +0x18
+    void* m_itemArray_m_ptr; // +0x0
+    void* m_itemArray_m_deleter; // +0x8
+    void* m_pageInfo_m_startRow; // +0x10
+    void* m_pageInfo_m_pageSize; // +0x18
 };
 
 
@@ -4470,20 +4468,20 @@ void Object::bnet_Callback_SetData_ListItemsResult(Object2* apArg2)
 {
     this->m10 = 1;
     void* value = (&this->m20)[0];
-    (&this->m20)[0] = apArg2->m8;
-    void* value2 = (&apArg2->m0)[0];
-    (&apArg2->m8)[0] = value;
+    (&this->m20)[0] = apArg2->m_itemArray_m_deleter;
+    void* value2 = (&apArg2->m_itemArray_m_ptr)[0];
+    (&apArg2->m_itemArray_m_deleter)[0] = value;
     void* value3 = this->m18;
     this->m18 = value2;
-    void* value4 = (&apArg2->m8)[0];
-    (&apArg2->m0)[0] = value3;
+    void* value4 = (&apArg2->m_itemArray_m_deleter)[0];
+    (&apArg2->m_itemArray_m_ptr)[0] = value3;
     if (0 != value4)
     {
         ((void* (*)(void*, Object2*, void*))value4)(value3, apArg2, value);
     }
-    apArg2->m0 = 0;
-    this->m28 = (&apArg2->m10)[0];
-    this->m30 = apArg2->m18;
+    apArg2->m_itemArray_m_ptr = 0;
+    this->m28 = (&apArg2->m_pageInfo_m_startRow)[0];
+    this->m30 = apArg2->m_pageInfo_m_pageSize;
 }
 }   // namespace ns_bnet_Callback_SetData_ListItemsResult
 
@@ -5600,9 +5598,8 @@ void bnet_Callback_SetData_CdpAuthenticationResult(ExchangeState* state, Exchang
 {
     state->flag10 = 1;
 
-    void* temp20 = (&other->deleter08)[0];
     void* __restrict old20 = (&state->value20)[0];
-    (&state->value20)[0] = temp20;
+    (&state->value20)[0] = (&other->deleter08)[0];
     (&other->deleter08)[0] = old20;
 
     void* __restrict old18;

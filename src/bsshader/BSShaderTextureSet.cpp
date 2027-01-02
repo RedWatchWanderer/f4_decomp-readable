@@ -55,11 +55,11 @@ void BSTextureSet_SaveBinary(void)
 }
 
 // @f4 0x1427bcd90  bsshader/BSShaderTextureSet.cpp:52
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void BSTextureSet_IsEqual(void)
+bool BSTextureSet_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 
 // @f4 0x1427bcda0  bsshader/BSShaderTextureSet.cpp:92
@@ -319,9 +319,7 @@ extern "C" void BSTextureDB_NameContext_ctor(void* self, void* obj);
 extern "C" void* BSResource_ID_ctor_char_BSResourceID(void* self, void* a);
 extern "C" void BSTextureDB_NameContext_dtor(void* self);
 
-struct BSTextureSet {
-    uint8_t unk00[0x148];
-};
+class BSTextureSet;
 
 struct ID {
     uint32_t uiFile;

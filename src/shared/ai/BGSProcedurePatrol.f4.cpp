@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSScrapArray.h"
 #include "shared/BGSTypedItem.h"
@@ -147,15 +148,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }
@@ -468,21 +469,21 @@ void BGSProcedurePatrol::ProcessHigh(BGSProcessContext &arContext) const {
           bool brepeatableC = GetParamBool(arContext, 2);
           float fRadiusPadding = fAIPatrolHysteresisWidth_uValue_str;
           BGSAIWorldLocationRefRadius tempDest(spref, rexecState->GetPatrolPointRadius() + fRadiusPadding, 180.0f);
-          bool bTravel = true;
+          bool bstartTravelToRef = true;
           if (spref && tempDest.IsRefAt(ractor)) {
             if (!rexecState->spBuildingNextPathQueue) {
               CreateQueueAndBuildPathToNextAndPathToFuture(arContext, brepeatableC);
-              bTravel = rexecState->IsBuildQueueEmpty();
+              bstartTravelToRef = rexecState->IsBuildQueueEmpty();
             } else if (UpdateBuildQueue(arContext, *spref, brepeatableC) && !rexecState->spNextPath) {
-              bTravel = false;
+              bstartTravelToRef = false;
             }
-            if (bTravel && !rexecState->spNextPath && ShouldPathThroughReference(arContext, *spref)) {
+            if (bstartTravelToRef && !rexecState->spNextPath && ShouldPathThroughReference(arContext, *spref)) {
               rexecState->pPatrolData->SetNextReferenceForPatrol(brepeatableC, true);
               BSPointerHandleManagerInterface<TESObjectREFR, HandleManager>::GetSmartPointer(
                   ppatrolData->GetCurrentReference(), spref);
             }
           }
-          if (bTravel) {
+          if (bstartTravelToRef) {
             if (rexecState->spNextPath) {
               StartUsingQueuedBuiltPath(arContext, brideHorse);
               ClearBuildQueueAndRequests(arContext);
@@ -618,15 +619,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -1623,16 +1622,6 @@ void BGSProcedurePatrol::AtRef(BGSProcessContext& arContext, bool abRideHorse) c
 namespace ns_BGSProcedurePatrol_StartUsingQueuedBuiltPath {
 class HandleManager;
 
-// Reference-counted base of the game's objects.
-class NiRefObject {
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-};
-
-
 // Base of the objects held by BSTSmartPointer.
 class BSIntrusiveRefCounted {
 public:
@@ -1730,13 +1719,7 @@ public:
     void SetTarget(Actor* apActor, BSPointerHandle<TESObjectREFR> ahTarget);
 };
 
-class BSPathingSolution : public BSIntrusiveRefCounted {};
 class PathingRequest : public BSPathingRequest {};
-
-class IMovementInterface {
-public:
-    virtual ~IMovementInterface();
-};
 
 class IMovementSetGoal : public IMovementInterface {
 public:
@@ -1962,9 +1945,6 @@ public:
     PatrolActorPackageData();
 };
 
-extern "C" void MemoryManager_UpdateInitState(char* buffer, unsigned int* fence);
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
 extern "C" __declspec(thread) unsigned int etMemContextS;
 
 class BGSProcedurePatrolExecState : public BGSTypedItem<BGSProcedurePatrolExecState, IProcedureTreeExecState> {
@@ -2006,9 +1986,7 @@ BGSProcedurePatrolExecState::BGSProcedurePatrolExecState()
     struct Saved { unsigned int value; } saved;
     saved.value = etMemContextS;
     etMemContextS = 0x70;
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* raw = reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(0x40, 0, false);
+    void* raw = operator new(0x40);
     PatrolActorPackageData* data = nullptr;
     if (raw)
         data = new (raw) PatrolActorPackageData();
@@ -2180,8 +2158,6 @@ public:
 class BSActorPathingMessageQueue {
 public:
     BSActorPathingMessageQueue() : uiRefCount(0) {}
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     void IncRef() { _InterlockedIncrement(&uiRefCount); }
     uint32_t DecRef() { return _InterlockedDecrement(&uiRefCount); }
@@ -2274,8 +2250,6 @@ public:
 class PatrolActorPackageData : public ActorPackageData {
 public:
     PatrolActorPackageData();
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     void* unresolved_08;
     void* unresolved_10;

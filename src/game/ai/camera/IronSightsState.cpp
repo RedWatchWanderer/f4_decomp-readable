@@ -74,16 +74,20 @@ void IronSightsState_Begin()
 }
 
 // @f4 0x141248650  game/ai/camera/IronSightsState.cpp:56
+struct NiQuaternion
+{
+    uint32_t m_fW; // +0x0
+    uint32_t m_fX; // +0x4
+    uint32_t m_fY; // +0x8
+    uint32_t m_fZ; // +0xC
+};
+
 struct NiMatrix33
 {
     float m[3][3];
 };
 
-struct Transform
-{
-    NiMatrix33 rotate;
-    NiPoint3 translate;
-};
+struct Transform;
 
 struct Node
 {
@@ -112,10 +116,11 @@ void IronSightsState_GetRotation(Node* node, NiMatrix33* arRotation)
     }
 
     uint32_t* dst = (uint32_t*)arRotation;
-    dst[0] = NiQuaternion_IDENTITY;
-    dst[1] = NiQuaternion_IDENTITY_m_fX;
-    dst[2] = NiQuaternion_IDENTITY_m_fY;
-    dst[3] = NiQuaternion_IDENTITY_m_fZ;
+    NiQuaternion* pNiQuaternion = reinterpret_cast<NiQuaternion*>(dst);
+    pNiQuaternion->m_fW = NiQuaternion_IDENTITY;
+    pNiQuaternion->m_fX = NiQuaternion_IDENTITY_m_fX;
+    pNiQuaternion->m_fY = NiQuaternion_IDENTITY_m_fY;
+    pNiQuaternion->m_fZ = NiQuaternion_IDENTITY_m_fZ;
 }
 
 // @f4 0x1412486a0  game/ai/camera/IronSightsState.cpp:67
@@ -129,22 +134,19 @@ extern float NiPoint3_ZERO_z;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void IronSightsState_GetTranslation(IronSightsState* self, NiPoint3* arTranslation)
 {
-    NiAVObject* value1 = self->pCameraObject;
-    if (value1 != 0) {
-        uint32_t value5 = *reinterpret_cast<uint32_t*>(&value1->m_kWorld.m_Translate.x);
+    NiAVObject* cameraObject = self->pCameraObject;
+    if (cameraObject != 0) {
+        uint32_t value5 = *reinterpret_cast<uint32_t*>(&cameraObject->m_kWorld.m_Translate.x);
         *reinterpret_cast<uint32_t*>(&arTranslation->x) = value5;
-        uint32_t value6 = *reinterpret_cast<uint32_t*>(&value1->m_kWorld.m_Translate.y);
+        uint32_t value6 = *reinterpret_cast<uint32_t*>(&cameraObject->m_kWorld.m_Translate.y);
         *reinterpret_cast<uint32_t*>(&arTranslation->y) = value6;
-        uint32_t value7 = *reinterpret_cast<uint32_t*>(&value1->m_kWorld.m_Translate.z);
+        uint32_t value7 = *reinterpret_cast<uint32_t*>(&cameraObject->m_kWorld.m_Translate.z);
         *reinterpret_cast<uint32_t*>(&arTranslation->z) = value7;
         return;
     }
-    float value2 = NiPoint3_ZERO;
-    arTranslation->x = value2;
-    float value3 = NiPoint3_ZERO_y;
-    arTranslation->y = value3;
-    float value4 = NiPoint3_ZERO_z;
-    arTranslation->z = value4;
+    arTranslation->x = NiPoint3_ZERO;
+    arTranslation->y = NiPoint3_ZERO_y;
+    arTranslation->z = NiPoint3_ZERO_z;
 }
 }   // namespace ns_IronSightsState_GetTranslation
 

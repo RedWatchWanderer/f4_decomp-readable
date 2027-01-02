@@ -572,7 +572,7 @@ namespace hkAlgorithm
 namespace ns_hkAlgorithm_quickSort_hkRadixSort_SortData32_Less {
 // src: PC_PDB_2019 0x141797a20
 
-struct TreeSortData;
+struct SortData32;
 
 namespace hkAlgorithm
 {
@@ -583,9 +583,9 @@ struct less
 }
 
 // The recursion step's instantiation is reached by its address.
-void hkAlgorithm_quickSortRecursive_hkRadixSort_SortData32_Less(TreeSortData* pArr, int lo, int hi, hkAlgorithm::less<TreeSortData> cmpLess);
+void hkAlgorithm_quickSortRecursive_hkRadixSort_SortData32_Less(SortData32* pArr, int lo, int hi, hkAlgorithm::less<SortData32> cmpLess);
 
-void hkAlgorithm_quickSort_hkRadixSort_SortData32_Less(TreeSortData* pArr, int iSize, hkAlgorithm::less<TreeSortData> cmpLess)
+void hkAlgorithm_quickSort_hkRadixSort_SortData32_Less(SortData32* pArr, int iSize, hkAlgorithm::less<SortData32> cmpLess)
 {
     if (iSize > 1)
     {
@@ -888,7 +888,7 @@ template <class A, class B, class Aabb>
 class hknpHybridAabbTree
 {
 public:
-    struct Node { char data[0x20]; };
+    struct Node;
 };
 
 template <class T, int N>

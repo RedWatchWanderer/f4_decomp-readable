@@ -495,14 +495,14 @@ extern "C" void Scaleform_Render_ArrayPaged_allocPage_Hairliner_SrcVertexType(vo
 struct Hairliner {
     uint8_t unk00[0x48];
     uint64_t unk48;
-    uint64_t unk50;
+    uint64_t SrcVertices_Size;
     uint64_t unk58;
     void** unk60;
 };
 
 extern "C" void Scaleform_Render_Hairliner_AddVertex(Hairliner* self, float x, float y)
 {
-    uint64_t rdi = self->unk50 >> 4;
+    uint64_t rdi = self->SrcVertices_Size >> 4;
     Hairliner* rbx = reinterpret_cast<Hairliner*>(reinterpret_cast<uint8_t*>(self) + 0x48);
     float pair[2];
     pair[0] = x;
@@ -794,18 +794,11 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform { namespace Render {
-class LinearHeap
-{
-};
+class LinearHeap;
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
 public:
@@ -850,12 +843,6 @@ namespace Scaleform { namespace Render {
 typedef float CoordType;
 }}
 namespace Scaleform {
-class RefCountImplCore
-{
-};
-class RefCountImpl : public RefCountImplCore
-{
-};
 template<class Base, int StatType>
 class RefCountBaseStatImpl : public Base
 {
@@ -1739,8 +1726,7 @@ struct Hairliner
 void Hairliner::SetToleranceParam(ToleranceParams* param)
 {
 	Epsilon = param->Epsilon;
-	unsigned int v0 = param->IntersectionEpsilon;
-	IntersectionEpsilon = v0;
+	IntersectionEpsilon = param->IntersectionEpsilon;
 }
 }   // namespace ns_Scaleform_Render_Hairliner_SetToleranceParam
 
@@ -2946,11 +2932,7 @@ const CoordType MinCoord = -1e30f;
 
 inline float fabsf(float v) { return (float)fabs(v); }
 
-class LinearHeap
-{
-public:
-    void* Alloc(UPInt size);
-};
+class LinearHeap;
 
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
@@ -3118,17 +3100,6 @@ private:
 
     typedef ArrayPaged<MonoChainType*, 4, 8>   ChainPtrArray;
     typedef ArrayPaged<SrcVertexType, 4, 16>   SrcVertexArray;
-
-    struct CmpScanbeams
-    {
-        const SrcVertexArray& Ver;
-        CmpScanbeams(const SrcVertexArray& v):Ver(v){}
-        bool operator() (unsigned a, unsigned b) const
-        {
-            return Ver[a].y < Ver[b].y;
-        }
-    private: void operator=(CmpScanbeams&);
-    };
 
     static bool Scaleform_Render_Hairliner_cmpMonoChains(const MonoChainType* a, const MonoChainType* b);
     static bool Scaleform_Render_Hairliner_cmpHorizontalEdges(const HorizontalEdgeType& a, const HorizontalEdgeType& b);
@@ -4908,17 +4879,6 @@ private:
     typedef ArrayPaged<MonoChainType*, 4, 8>   ChainPtrArray;
     typedef ArrayPaged<SrcVertexType, 4, 16>   SrcVertexArray;
 
-    struct CmpScanbeams
-    {
-        const SrcVertexArray& Ver;
-        CmpScanbeams(const SrcVertexArray& v):Ver(v){}
-        bool operator() (unsigned a, unsigned b) const
-        {
-            return Ver[a].y < Ver[b].y;
-        }
-    private: void operator=(CmpScanbeams&);
-    };
-
     static bool Scaleform_Render_Hairliner_cmpMonoChains(const MonoChainType* a, const MonoChainType* b);
     static bool Scaleform_Render_Hairliner_cmpHorizontalEdges(const HorizontalEdgeType& a, const HorizontalEdgeType& b);
 
@@ -5322,11 +5282,7 @@ const CoordType MinCoord = -1e30f;
 
 inline float fabsf(float v) { return (float)fabs(v); }
 
-class LinearHeap
-{
-public:
-    void* Alloc(UPInt size);
-};
+class LinearHeap;
 
 template<class T, unsigned PageSh, unsigned PtrPoolInc> class ArrayPaged
 {
@@ -5483,17 +5439,6 @@ private:
 
     typedef ArrayPaged<MonoChainType*, 4, 8>   ChainPtrArray;
     typedef ArrayPaged<SrcVertexType, 4, 16>   SrcVertexArray;
-
-    struct CmpScanbeams
-    {
-        const SrcVertexArray& Ver;
-        CmpScanbeams(const SrcVertexArray& v):Ver(v){}
-        bool operator() (unsigned a, unsigned b) const
-        {
-            return Ver[a].y < Ver[b].y;
-        }
-    private: void operator=(CmpScanbeams&);
-    };
 
     unsigned Scaleform_Render_Hairliner_addEventVertex_MonoChainType(const MonoChainType* mc, CoordType yb, bool enforce);
     unsigned Scaleform_Render_Hairliner_processHorizontalEdges(MonoChainType* mc, unsigned vertex, CoordType yb);

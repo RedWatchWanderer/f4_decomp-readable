@@ -608,8 +608,7 @@ unsigned char MissileProjectile_GetKillOnCollision(const MissileProjectile* apTh
 {
 	if (apThis->eImpactResult == IR_DESTROY)
 	{
-	unsigned __int64 v0 = apThis->uiFlags >> 0x26;
-	if (!((unsigned char)(v0) & 1) || apThis->ImpactsA_iSize >= 3)
+	if (!((unsigned char)(apThis->uiFlags >> 0x26) & 1) || apThis->ImpactsA_iSize >= 3)
 	{
 	return 1;
 	}
@@ -647,9 +646,9 @@ unsigned char MissileProjectile_GetAllowMovement(const MissileProjectile* apThis
 // @f4 0x140fc46c0  game/ai/combat/MissileProjectile.cpp:138
 uint64_t MissileProjectile_Handle3DLoaded(MissileProjectile* self)
 {
-    const uint64_t value1 = self->uiFlags;
-    self->uiFlags = ((value1 & 0xffffffffffffdfd4ULL) | 0x8040);
-    return ((value1 & 0xffffffffffffdfd4ULL) | 0x8040);
+    const uint64_t oldFlags = self->uiFlags;
+    self->uiFlags = ((oldFlags & 0xffffffffffffdfd4ULL) | 0x8040);
+    return ((oldFlags & 0xffffffffffffdfd4ULL) | 0x8040);
 }
 
 // @f4 0x140fc46f0  game/ai/combat/MissileProjectile.cpp:882
@@ -661,7 +660,7 @@ struct Object3;
 struct MissileProjectile
 {
     uint8_t pad0[0x270];
-    unsigned char m270;
+    unsigned char DismemberedLimbRotation;
     uint8_t pad271[0x2f];
     float DismemberedLimbOffset_x;
     float DismemberedLimbOffset_y;
@@ -693,7 +692,7 @@ extern "C" void BGSSaveGameBuffer_SaveDataEndian(void*, void*, unsigned int, uns
 void MissileProjectile_SaveGame(MissileProjectile* apArg1, BGSSaveFormBuffer* apSaveGameBuffer)
 {
     Projectile_SaveGame(apArg1, apSaveGameBuffer);
-    BGSSaveGameBuffer_SaveData_NiMatrix3(apSaveGameBuffer, &apArg1->m270, 0x30, 0);
+    BGSSaveGameBuffer_SaveData_NiMatrix3(apSaveGameBuffer, &apArg1->DismemberedLimbRotation, 0x30, 0);
     unsigned int newSize = apSaveGameBuffer->iBufferPosition + 0xc;
     float x = apArg1->DismemberedLimbOffset_x;
     float y = apArg1->DismemberedLimbOffset_y;
@@ -1610,10 +1609,6 @@ template void InstantiateVtable<MissileProjectile>();
 }   // namespace ns_MissileProjectile_vector_deleting_dtor_7
 
 // @f4 0x140fc6be0
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class MissileProjectile;
 
@@ -1625,10 +1620,7 @@ void* ScalarDeletingDestructor(MissileProjectile* object, unsigned int flags)
 {
     MissileProjectile_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

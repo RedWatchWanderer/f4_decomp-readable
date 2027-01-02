@@ -7,6 +7,7 @@
 #include "shared/BGSAimModel.h"
 #include "TESForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BGSBlockBashData.h"
 #include "types/BGSEquipSlot.h"
 #include "types/BGSImpactDataSet.h"
@@ -443,10 +444,6 @@ struct FindWeaponActor {
 extern DataHandler *BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern ActorBase *TESForm_GetFormByNumericID(unsigned);
 extern void TESDataHandler_ForEachFormOfType_lambda_f4cfbecd(DataHandler *, unsigned, FindWeaponActor &);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, size_t, bool);
 extern Actor *Actor_ctor(void *, unsigned);
 extern void TESForm_SetTemporary(Actor *);
 struct AnimationTag {
@@ -470,9 +467,7 @@ bool WeaponUtils_GetAnimationTimes(TESObjectWEAP *arWeapon, InstanceData *apInst
       TESDataHandler_ForEachFormOfType_lambda_f4cfbecd(BSTSingletonSDMBase_pinstanceS_TESDataHandler, NPC__ID, search);
     }
     if (pnpc) {
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-      void *memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x490, 16, true);
+      void *memory = MemoryManager::Instance().Allocate(0x490, 16, true);
       Actor *pactorRef = memory ? Actor_ctor(memory, 0) : 0;
       TESForm_SetTemporary(pactorRef);
       pactorRef->methods->setBase(pactorRef, pnpc);
@@ -522,12 +517,6 @@ namespace ns_SetRangedData_lambda_2a93d11d_float {
 // context set to 0x62), then stores the new value into the block at +0x1c.
 extern __declspec(thread) uint32_t etMemContextS;
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 struct ContextSave_SetRangedData_lambda_2a93d11d_float
 {
 	explicit ContextSave_SetRangedData_lambda_2a93d11d_float(uint32_t a_context) : old(etMemContextS) { etMemContextS = a_context; }
@@ -570,9 +559,7 @@ void Handler_SetRangedData_lambda_2a93d11d_float::SetRangedData_lambda_2a93d11d_
 {
 	if (aSetValue != aDefaultValue && !arData->pRangedData) {
 		ContextSave_SetRangedData_lambda_2a93d11d_float save(0x62);
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(TESObjectWEAP_RangedData), 0, false);
+		void* memory = operator new(sizeof(TESObjectWEAP_RangedData));
 		arData->pRangedData = new (memory) TESObjectWEAP_RangedData();
 		save.Restore();
 	}
@@ -587,12 +574,6 @@ namespace ns_SetRangedData_lambda_4275b6a0_float {
 // settings block at +0x98 (allocated on the game heap with the thread's memory
 // context set to 0x62), then stores the new value into the block's fFiringRumbleRightMotorStrength field.
 extern __declspec(thread) uint32_t etMemContextS;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_SetRangedData_lambda_4275b6a0_float
 {
@@ -636,9 +617,7 @@ void Handler_SetRangedData_lambda_4275b6a0_float::SetRangedData_lambda_4275b6a0_
 {
 	if (aSetValue != aDefaultValue && !arData->pRangedData) {
 		ContextSave_SetRangedData_lambda_4275b6a0_float save(0x62);
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(TESObjectWEAP_RangedData), 0, false);
+		void* memory = operator new(sizeof(TESObjectWEAP_RangedData));
 		arData->pRangedData = new (memory) TESObjectWEAP_RangedData();
 		save.Restore();
 	}
@@ -653,12 +632,6 @@ namespace ns_SetRangedData_lambda_434967b2_float {
 // settings block at +0x98 (allocated on the game heap with the thread's memory
 // context set to 0x62), then stores the new value into the block's fFiringRumbleLeftMotorStrength field.
 extern __declspec(thread) uint32_t etMemContextS;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_SetRangedData_lambda_434967b2_float
 {
@@ -702,9 +675,7 @@ void Handler_SetRangedData_lambda_434967b2_float::SetRangedData_lambda_434967b2_
 {
 	if (aSetValue != aDefaultValue && !arData->pRangedData) {
 		ContextSave_SetRangedData_lambda_434967b2_float save(0x62);
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(TESObjectWEAP_RangedData), 0, false);
+		void* memory = operator new(sizeof(TESObjectWEAP_RangedData));
 		arData->pRangedData = new (memory) TESObjectWEAP_RangedData();
 		save.Restore();
 	}
@@ -719,12 +690,6 @@ namespace ns_SetRangedData_lambda_8727fdf5_float {
 // settings block at +0x98 (allocated on the game heap with the thread's memory
 // context set to 0x62), then stores the new value into the block's fSightedTransitionSeconds field.
 extern __declspec(thread) uint32_t etMemContextS;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_SetRangedData_lambda_8727fdf5_float
 {
@@ -768,9 +733,7 @@ void Handler_SetRangedData_lambda_8727fdf5_float::SetRangedData_lambda_8727fdf5_
 {
 	if (aSetValue != aDefaultValue && !arData->pRangedData) {
 		ContextSave_SetRangedData_lambda_8727fdf5_float save(0x62);
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(TESObjectWEAP_RangedData), 0, false);
+		void* memory = operator new(sizeof(TESObjectWEAP_RangedData));
 		arData->pRangedData = new (memory) TESObjectWEAP_RangedData();
 		save.Restore();
 	}
@@ -785,12 +748,6 @@ namespace ns_SetRangedData_lambda_e6c73420_float {
 // settings block at +0x98 (allocated on the game heap with the thread's memory
 // context set to 0x62), then stores the new value into the block's fReloadSeconds field.
 extern __declspec(thread) uint32_t etMemContextS;
-
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_SetRangedData_lambda_e6c73420_float
 {
@@ -834,9 +791,7 @@ void Handler_SetRangedData_lambda_e6c73420_float::SetRangedData_lambda_e6c73420_
 {
 	if (aSetValue != aDefaultValue && !arData->pRangedData) {
 		ContextSave_SetRangedData_lambda_e6c73420_float save(0x62);
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(TESObjectWEAP_RangedData), 0, false);
+		void* memory = operator new(sizeof(TESObjectWEAP_RangedData));
 		arData->pRangedData = new (memory) TESObjectWEAP_RangedData();
 		save.Restore();
 	}
@@ -849,12 +804,7 @@ void Handler_SetRangedData_lambda_e6c73420_float::SetRangedData_lambda_e6c73420_
 namespace ns_SetRangedData_lambda_e82e9064_float {
 class HeapManager;
 
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;  // the thread's memory context
-
-void MemoryManager_UpdateInitState(HeapManager* heap, int* state);
-void* MemoryManager_Allocate(HeapManager* heap, size_t size, uint32_t alignment, bool aligned);
 
 // 0x30-byte block a target creates on demand and keeps at +0x98.
 struct ExtraData
@@ -863,7 +813,7 @@ struct ExtraData
     uint32_t unk08;  // 08
     float unk0C;     // 0C
     float unk10;     // 10
-    float unk14;     // 14
+    float fFiringRumbleDuration;     // 14
     float unk18;     // 18
     uint32_t unk1C;  // 1C
     float unk20;     // 20
@@ -877,7 +827,7 @@ struct ExtraData
         unk08 = 0;
         unk0C = 0.5f;
         unk10 = 1.0f;
-        unk14 = 0.33f;
+        fFiringRumbleDuration = 0.33f;
         unk18 = 0.0f;
         unk1C = 0;
         unk20 = 0.25f;
@@ -905,16 +855,13 @@ void Owner::SetRangedData_lambda_e82e9064_float(Target* arData, float aDefaultVa
     if (aSetValue != aDefaultValue && !arData->GetExtra()) {
         SavedContext saved = {etMemContextS};
         etMemContextS = 0x62;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        ExtraData* mem = static_cast<ExtraData*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ExtraData), 0, false));
+        ExtraData* mem = static_cast<ExtraData*>(operator new(sizeof(ExtraData)));
         arData->SetExtra(mem ? (mem->Init(), mem) : 0);
         etMemContextS = saved.value;
     }
     ExtraData* extra = arData->GetExtra();
     if (extra) {
-        extra->unk14 = aSetValue;
+        extra->fFiringRumbleDuration = aSetValue;
     }
 }
 }   // namespace ns_SetRangedData_lambda_e82e9064_float

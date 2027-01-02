@@ -1,18 +1,16 @@
 // Functions of game/ai/combat/CombatAIFormulas in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "types/CombatAIFormulas.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14123ba50  game/ai/combat/CombatAIFormulas.cpp:138
 // Maps value from [inMin, inMax] onto [outMin, outMax], clamping to the output range.
 // src: PDB 1.10.155 name CombatAIFormulas::Interpolate; description (ours): (a clamped linear range remap)
 float CombatAIFormulas_Interpolate(float afValue, float afInputRangeMin, float afInputRangeMax, float afOutputRangeMin, float afOutputRangeMax)
 {
-    float t = (afValue - afInputRangeMin) / (afInputRangeMax - afInputRangeMin);
-    if (t > 1.0f)
-        t = 1.0f;
-    else if (t < 0.0f)
-        t = 0.0f;
-    return (afOutputRangeMax - afOutputRangeMin) * t + afOutputRangeMin;
+    float finputRangeValue = (afValue - afInputRangeMin) / (afInputRangeMax - afInputRangeMin);
+    BSClamp(finputRangeValue, 0.0f, 1.0f);
+    return (afOutputRangeMax - afOutputRangeMin) * finputRangeValue + afOutputRangeMin;
 }
 
 // @f4 0x14123bad0  game/ai/combat/CombatAIFormulas.cpp:169

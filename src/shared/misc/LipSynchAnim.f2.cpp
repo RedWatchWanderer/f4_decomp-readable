@@ -3,6 +3,7 @@
 #include <math.h>
 #include "SEX.h"
 #include "types/LipSynchAnim.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1401d51f0  shared/misc/LipSynchAnim.cpp:326
 namespace ns_LipSynchUtility_UpdateOldModifier {
@@ -19,15 +20,15 @@ void LipSynchUtility::UpdateOldModifier(unsigned int auiModifier, float const* a
 {
     if (auiModifier >= 17 || !apData)
         return;
-    float* dst = pOldModifierTranslationTable[aeSex][auiModifier].values;
-    float* pend = dst + 54;
-    for (; dst != pend; ++dst, ++apData) {
+    float* pdest = pOldModifierTranslationTable[aeSex][auiModifier].values;
+    float* pend = pdest + 54;
+    for (; pdest != pend; ++pdest, ++apData) {
         float v = *apData;
         if (v < 1.0f)
             v = v < 0.0f ? 0.0f : v;
         else
             v = 1.0f;
-        *dst = v;
+        *pdest = v;
     }
 }
 }   // namespace ns_LipSynchUtility_UpdateOldModifier
@@ -74,11 +75,7 @@ bool LipSynchAnim::GetPhonemesForTime(float afTime, float* apDest, unsigned int 
     float fblend;
     if (uiframe >= iNumFrames) {
         fblend = 1.0f - (afTime - fTotalTime) * LIP_FADE_RATE;
-        if (fblend > 1.0f) {
-            fblend = 1.0f;
-        } else if (fblend < 0.0f) {
-            fblend = 0.0f;
-        }
+        BSClamp(fblend, 0.0f, 1.0f);
         uiframe = iNumFrames > 1 ? iNumFrames - 1 : 0;
         bOnLastFrame = true;
     } else {

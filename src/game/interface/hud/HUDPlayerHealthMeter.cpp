@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "shared/BSTArrayIterator.h"
 #include "shared/BSTValueEventSourceSingleton.h"
@@ -29,6 +29,7 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct CurrentRadsPercentOfLethal;
@@ -206,142 +207,7 @@ void HUDPlayerHealthMeter_UpdateDisplayObject(void* apArg1)
 // @f4 0x140a818f0  game/interface/hud/HUDPlayerHealthMeter.cpp:61
 namespace ns_HUDPlayerHealthMeter_SetColor {
 namespace Scaleform {
-namespace GFx {
-
-// A value passed between the game and its Scaleform movies.  src: modding community (Buffout 4 PDB)
-class Value {
-public:
-    enum ValueType {
-        VT_Undefined = 0,
-        VT_Null = 1,
-        VT_Boolean = 2,
-        VT_Int = 3,
-        VT_UInt = 4,
-        VT_Number = 5,
-        VT_String = 6,
-        VT_StringW = 7,
-        VT_Object = 8,
-        VT_Array = 9,
-        VT_DisplayObject = 10,
-        VT_Closure = 11,
-        VTC_ManagedBit = 0x40,
-        VTC_ConvertBit = 0x80,
-        VTC_TypeMask = VTC_ConvertBit | 0x0F
-    };
-
-    // The movie side of a managed value.  src: modding community (Buffout 4 PDB)
-    class ObjectInterface {
-    public:
-        // Scaleform::GFx::Value::ObjectInterface::SetMember  // src: modding community (Buffout 4 PDB)
-        bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* data, const char* name, const Value& value, bool isDisplayObject);
-        // Scaleform::GFx::Value::ObjectInterface::GetMember  // src: modding community (Buffout 4 PDB)
-        bool Scaleform_GFx_Value_ObjectInterface_GetMember(void* data, const char* name, Value* value, bool isDisplayObject);
-        // Scaleform::GFx::Value::ObjectInterface::Invoke  // src: modding community (Buffout 4 PDB)
-        bool Scaleform_GFx_Value_ObjectInterface_Invoke(void* data, Value* result, const char* name, const Value* args, uint64_t count,
-                           bool isDisplayObject);
-        // Scaleform::GFx::Value::ObjectInterface::GetElement  // src: modding community (Buffout 4 PDB)
-        bool Scaleform_GFx_Value_ObjectInterface_GetElement(void* data, uint32_t index, Value* value);
-        // Scaleform::GFx::Value::ObjectInterface::ObjectAddRef  // src: modding community (Buffout 4 PDB)
-        void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(Value* value, void* data);
-        // Scaleform::GFx::Value::ObjectInterface::ObjectRelease  // src: modding community (Buffout 4 PDB)
-        void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value* value, void* data);
-    };
-
-    union ValueUnion {
-        int32_t IValue;
-        uint32_t UIValue;
-        double NValue;
-        bool BValue;
-        const char* pString;
-        const char** pStringManaged;
-        void* pData;
-    };
-
-    Value() : pObjectInterface(0), Type(VT_Undefined) {}
-    Value(bool v) : pObjectInterface(0), Type(VT_Boolean) { mValue.BValue = v; }
-    Value(int32_t v) : pObjectInterface(0), Type(VT_Int) { mValue.IValue = v; }
-    Value(uint32_t v) : pObjectInterface(0), Type(VT_UInt) { mValue.UIValue = v; }
-    Value(double v) : pObjectInterface(0), Type(VT_Number) { mValue.NValue = v; }
-    Value(const char* v) : pObjectInterface(0), Type(VT_String) { mValue.pString = v; }
-
-    ~Value()
-    {
-        if (IsManagedValue()) {
-            ReleaseManagedValue();
-        }
-        Type = VT_Undefined;
-    }
-
-    bool IsManagedValue() const { return (Type & VTC_ManagedBit) != 0; }
-    bool IsArray() const { return (Type & VTC_TypeMask) == VT_Array; }
-    bool IsNull() const { return (Type & VTC_TypeMask) == VT_Null; }
-    bool IsObject() const
-    {
-        uint32_t type = Type & VTC_TypeMask;
-        return type == VT_Object || type == VT_Array || type == VT_DisplayObject || type == VT_Closure;
-    }
-    bool IsDisplayObject() const { return (Type & VTC_TypeMask) == VT_DisplayObject; }
-    bool GetBool() const { return mValue.BValue; }
-    const char* GetString() const { return IsManagedValue() ? *mValue.pStringManaged : mValue.pString; }
-
-    void SetUndefined()
-    {
-        if (IsManagedValue()) {
-            ReleaseManagedValue();
-        }
-        Type = VT_Undefined;
-    }
-
-    void SetNumber(double v)
-    {
-        if (IsManagedValue()) {
-            ReleaseManagedValue();
-        }
-        Type = VT_Number;
-        mValue.NValue = v;
-    }
-
-    void SetBoolean(bool v)
-    {
-        if (IsManagedValue()) {
-            ReleaseManagedValue();
-        }
-        Type = VT_Boolean;
-        mValue.BValue = v;
-    }
-
-    void AcquireManagedValue(const Value& src)
-    {
-        pObjectInterface = src.pObjectInterface;
-        pObjectInterface->Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(this, mValue.pData);
-    }
-    void ReleaseManagedValue()
-    {
-        pObjectInterface->Scaleform_GFx_Value_ObjectInterface_ObjectRelease(this, mValue.pData);
-        pObjectInterface = 0;
-    }
-
-    bool SetMember(const char* name, const Value& value)
-    {
-        return pObjectInterface->Scaleform_GFx_Value_ObjectInterface_SetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-    bool Invoke(const char* name, Value* result, const Value* args, uint64_t count)
-    {
-        return pObjectInterface->Scaleform_GFx_Value_ObjectInterface_Invoke(mValue.pData, result, name, args, count, IsDisplayObject());
-    }
-    bool GetElement(uint32_t index, Value* value) const { return pObjectInterface->Scaleform_GFx_Value_ObjectInterface_GetElement(mValue.pData, index, value); }
-    bool GetMember(const char* name, Value* value) const
-    {
-        return pObjectInterface->Scaleform_GFx_Value_ObjectInterface_GetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-
-    ObjectInterface* pObjectInterface;
-    ValueType Type;
-    ValueUnion mValue;
-    uint64_t DataAux;  // src: reasoned (copied at +0x18)
-};
-
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 // The HUD colors.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -1369,12 +1235,6 @@ void HUDPlayerHealthMeter_dtor(HUDPlayerHealthMeter* thisPtr)
 
 // @f4 0x140a82bb0
 namespace ns_BSTEventSink_CurrentRadsPercentOfLethal_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 struct CurrentRadsPercentOfLethal;
 
 // src: RTTI (BSTEventSink<CurrentRadsPercentOfLethal>, vtable slot 0 is its scalar deleting destructor)
@@ -1392,9 +1252,7 @@ void* BSTEventSink<CurrentRadsPercentOfLethal>::BSTEventSink_CurrentRadsPercentO
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1402,12 +1260,6 @@ void* BSTEventSink<CurrentRadsPercentOfLethal>::BSTEventSink_CurrentRadsPercentO
 
 // @f4 0x140a82c00
 namespace ns_BSTValueEventSink_CurrentRadsPercentOfLethal_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
 class BSTEventSink {
@@ -1455,10 +1307,7 @@ BSTValueEventSink<CurrentRadsPercentOfLethal>* BSTValueEventSink_CurrentRadsPerc
 {
     sink->BSTValueEventSink<CurrentRadsPercentOfLethal>::~BSTValueEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -1468,12 +1317,6 @@ BSTValueEventSink<CurrentRadsPercentOfLethal>* BSTValueEventSink_CurrentRadsPerc
 namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_CurrentRadsPercentOfLethal {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal;
@@ -1497,11 +1340,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
     BSTSingletonSDMBase_pinstanceS_EventSource_CurrentRadsPercentOfLethal = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1512,10 +1351,6 @@ namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_BSTValueRequestEven
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_BSTValueRequestEvent_CurrentRadsPercentOfLethal_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSTGlobalEventEventSourceBSTValueRequestEventCurrentRadsPercentOfLethal; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventCurrentRadsPercentOfLethal(void* object, uint32_t flags) {
@@ -1523,10 +1358,7 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventCurrentRadsPercentOfLet
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1534,22 +1366,14 @@ void* DeleteBSTGlobalEventEventSourceBSTValueRequestEventCurrentRadsPercentOfLet
 
 // @f4 0x140a82d70
 namespace ns_HUDPlayerHealthMeter_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDPlayerHealthMeter_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDPlayerHealthMeter_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDPlayerHealthMeter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1943,7 +1767,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal > >* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -1951,10 +1774,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRad
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal) {
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_CurrentRadsPercentOfLethal = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<BSTValueRequestEvent<CurrentRadsPercentOfLethal> >, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ProcessEvent_CurrentRadsPercentOfLethal

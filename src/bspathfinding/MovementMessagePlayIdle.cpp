@@ -2,7 +2,7 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -354,12 +354,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<MovementMessagePlayIdle, MovementMessage>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -367,10 +361,7 @@ IBSTCreator<MovementMessage>* BSTDerivedCreator_MovementMessagePlayIdle_ScalarDe
 {
     creator->IBSTCreator<MovementMessage>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -399,11 +390,7 @@ struct IMovementPlayIdleResult
     virtual int SelectIdleResultDecRef(int);
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MovementMessagePlayIdle_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, MovementMessagePlayIdle*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* MovementCorrection_dtor(void*);
 void* MovementMessage_dtor(MovementMessagePlayIdle*);
@@ -425,11 +412,7 @@ MovementMessagePlayIdle* MovementMessagePlayIdle_scalar_deleting_dtor(MovementMe
     MovementMessage_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -459,20 +442,13 @@ struct Result1
 	unsigned __int64 ua8;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* MovementMessagePlayIdle_vftable[];
-void MemoryManager_UpdateInitState(void*, void*);
 void MovementCorrection_ctor(void*);
 void BSFixedString_ctor(void*);
 
 Result1* BSTDerivedCreator_MovementMessagePlayIdle_MovementMessage_Create()
 {
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	Result1* r1 = static_cast<Result1*>(MemoryManager_Instance_cbuffer.Allocate(0xb8, 0, false));
+	Result1* r1 = static_cast<Result1*>(operator new(0xb8));
 	if (r1)
 	{
 	r1->u8 = 0;

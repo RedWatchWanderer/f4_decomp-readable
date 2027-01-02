@@ -37,6 +37,8 @@
 #include "enums/BS_TASK_STATE.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -287,10 +289,6 @@ ProcessQueue::ProcessQueue():pMemoryRoot(0),TaskA(0),LinkA(0),uiTableSize(0),uiT
 // @f4 0x141ca25e0  bsmain/IOManager.cpp:516
 namespace ns_IOManager_ProcessQueue_dtor {
 extern "C" void IOManager_ProcessQueue_RemoveAll(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct ProcessQueue {
     uint8_t unk00[0x1238];
@@ -302,10 +300,7 @@ extern "C" void IOManager_ProcessQueue_dtor(ProcessQueue* self)
     IOManager_ProcessQueue_RemoveAll(self);
     void* p = self->pMemoryRoot;
     if (p != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+        ourFree(p);
     }
 }
 }   // namespace ns_IOManager_ProcessQueue_dtor
@@ -449,17 +444,6 @@ enum BSTaskManagerWaitAction
     BSTM_WA_WAIT_TASK = 1,
     BSTM_WA_PAUSE_MANAGER = 2,
     BSTM_WA_RESUME_MANAGER = 3
-};
-
-// src: PDB 1.10.155 (struct IOManagerScheduleAccess, the size, 0x1)
-struct IOManagerScheduleAccess
-{
-    static IOTask* QParent(const IOTask* apNode);
-    static IOTask* QLeftChild(const IOTask* apNode);
-    static IOTask* QRightChild(const IOTask* apNode);
-
-    static const unsigned __int64 uiBlackBitMaskC;
-    static const unsigned __int64 uiMaxKeyValueC;
 };
 
 // src: PDB 1.10.155 (class template BSTIntrusiveRBTree<IOTask,unsigned __int64,IOManagerScheduleAccess>, the size, 0x1)
@@ -638,7 +622,6 @@ void IOManager::ProcessQueue::Pop(NiPointer<IOTask>& aspTask)
 // @f4 0x141ca2f60  bsmain/IOManager.cpp:778
 namespace ns_IOManager_dtor {
 class IOManager;
-class MemoryManager;
 void IOManager_dtor(uint8_t *self);
 class IOManager {
 public:
@@ -650,17 +633,8 @@ public:
 public:
     void Shutdown();
 };
-class MemoryManager {
-    friend void IOManager_dtor(uint8_t *self);
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
 extern uint8_t IOManager_vftable;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern int uiIOManagerShutdown;
 
 void BSTArrayBase_dtor(uint8_t *);
@@ -679,15 +653,12 @@ void IOManager_dtor(uint8_t *self)
     if (uiIOManagerShutdown == 0) {
         ((IOManager *)(self))->Shutdown();
     }
-    uint64_t *v1 = *(uint64_t * *)&((fields::IOManager *)self)->pThread;
-    if (v1 != nullptr) {
-        (*(void (**)(uint64_t *, uint64_t))*v1)(v1,1);
+    uint64_t *thread = *(uint64_t * *)&((fields::IOManager *)self)->pThread;
+    if (thread != nullptr) {
+        (*(void (**)(uint64_t *, uint64_t))*thread)(thread,1);
     }
     w_v2.v = *(uint8_t * *)&((fields::IOManager *)self)->pBucketCounts;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(w_v2.v), false);
+    operator delete[]((void *)(w_v2.v));
     DeleteCriticalSection(self + 0x1398);
     if (*(int64_t *)&((fields::IOManager *)self)->ResourceDBA_pBuffer != 0) {
         BSTArrayHeapAllocator_Deallocate(self + 0x1380);
@@ -698,10 +669,7 @@ void IOManager_dtor(uint8_t *self)
     ((IOManager::ProcessQueue *)(self + 0x100))->RemoveAll();
     w_v2.v = *(uint8_t * *)&((fields::IOManager *)self)->PostProcessQueue_pMemoryRoot;
     if (w_v2.v != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(w_v2.v), false);
+        ourFree((void *)(w_v2.v));
     }
     BSTEventSource_BSTaskManagerTaskCycleComleteEvent_dtor (self + 0x60);
     BSTEventSource_BSTaskManagerWaitAction_dtor(self + 8);
@@ -4245,12 +4213,8 @@ struct BSTaskThread
     void* TaskEvent; // +0x88
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSTaskThread_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" __declspec(dllimport) void* __stdcall CloseHandle(void*);
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSThread_dtor(void*);
 
 void* BSTaskThread_scalar_deleting_dtor(BSTaskThread* apArg1, int apArg2)
@@ -4260,11 +4224,7 @@ void* BSTaskThread_scalar_deleting_dtor(BSTaskThread* apArg1, int apArg2)
     BSThread_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -4272,20 +4232,11 @@ void* BSTaskThread_scalar_deleting_dtor(BSTaskThread* apArg1, int apArg2)
 
 // @f4 0x141ca62f0
 namespace ns_IOManager_DBEntry_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* IOManager_DBEntry_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4293,10 +4244,6 @@ void* IOManager_DBEntry_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 
 // @f4 0x141ca6340
 namespace ns_IOManager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void IOManager_dtor(void*, int);
 
 void* IOManager_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -4304,11 +4251,7 @@ void* IOManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     IOManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4317,14 +4260,10 @@ void* IOManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x141ca63a0
 namespace ns_IOManagerThread_scalar_deleting_dtor {
 extern const unsigned char BSTaskThread_vftable[];  // BSTaskThread vtable  // src: PDB 1.10.155
-extern unsigned char MemoryManager_Instance_cbuffer[];         // MemoryManager initialization buffer  // src: PDB 1.10.155
-extern unsigned MemoryManager_Instance_uiinitFence;                // MemoryManager initialization fence  // src: PDB 1.10.155
 
 extern "C" __declspec(dllimport) int CloseHandle(void* hObject);  // src: PDB 1.10.155
 
 void BSThread_dtor(void* thread);  // BSThread::~BSThread  // src: PDB 1.10.155
-void MemoryManager_Deallocate(void* cbuffer, void* memory, bool aligned);  // MemoryManager::Deallocate  // src: PDB 1.10.155
-void MemoryManager_UpdateInitState(void* cbuffer, unsigned* fence);  // MemoryManager::UpdateInitState  // src: PDB 1.10.155
 
 // src: PDB 1.10.155 (IOManagerThread : BSTaskThread; only the members this function touches).
 struct IOManagerThread
@@ -4342,9 +4281,7 @@ IOManagerThread* IOManagerThread_scalar_deleting_dtor(IOManagerThread* self, int
     BSThread_dtor(self);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, true);
+        MemoryManager::Instance().Deallocate(self, true);
     }
     return self;
 }
@@ -4352,13 +4289,6 @@ IOManagerThread* IOManagerThread_scalar_deleting_dtor(IOManagerThread* self, int
 
 // @f4 0x141ca6410
 namespace ns_IOSystemTask_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (IOSystemTask, vtable slot 0 is its scalar deleting destructor)
 class IOSystemTask
 {
@@ -4372,9 +4302,7 @@ void* IOSystemTask::IOSystemTask_scalar_deleting_dtor(unsigned int flags)
 {
 	this->IOSystemTask::~IOSystemTask();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -4384,20 +4312,13 @@ void* IOSystemTask::IOSystemTask_scalar_deleting_dtor(unsigned int flags)
 namespace ns_IOTask_scalar_deleting_dtor {
 extern volatile long IOTask_iTotalIOTaskCount;
 extern const void* const IOTask_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI IOTask; REASONED destroys the object and conditionally releases its storage.
 void* DeleteIOTask(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = IOTask_vftable;
     _InterlockedDecrement(&IOTask_iTotalIOTaskCount);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }

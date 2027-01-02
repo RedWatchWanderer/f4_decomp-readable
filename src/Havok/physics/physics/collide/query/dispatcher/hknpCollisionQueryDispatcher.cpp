@@ -253,31 +253,7 @@ struct hknpMotionId : public hkHandle<unsigned int,2147483647,hknpMotionIdBaseDi
 	explicit hknpMotionId(int value) : hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>(value) {}
 	hknpMotionId(const hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>& handle) : hkHandle<unsigned int,2147483647,hknpMotionIdBaseDiscriminant>(handle) {}
 };
-class hknpBody
-{
-public:
-	enum SpuFlagsEnum {};
-	hkTransformf m_transform;
-	hknpCollisionFlags m_flags;
-	unsigned int m_collisionFilterInfo;
-	const hknpShape* m_shape;
-	hkAabb16 m_aabb;
-	hknpBodyId m_id;
-	hknpBodyId m_nextAttachedBodyId;
-	hknpMotionId m_motionId;
-	unsigned int m_broadPhaseId;
-	hknpMaterialId m_materialId;
-	hknpBodyQualityId m_qualityId;
-	unsigned char m_timAngle;
-	unsigned short m_maxTimDistance;
-	unsigned short m_maxContactDistance;
-	unsigned int m_indexIntoActiveListOrDeactivatedIslandId;
-	hkHalf m_radiusOfComCenteredBoundingSphere;
-	hkFlags<hknpBody::SpuFlagsEnum,unsigned char> m_spuFlags;
-	unsigned char m_shapeSizeDiv16;
-	hkPackedUnitVector<4> m_motionToBodyRotation;
-	unsigned __int64 m_userData;
-};
+class hknpBody;
 struct hknpShapeKeyPath
 {
 	unsigned int m_key;
@@ -1192,11 +1168,6 @@ struct hknpCollisionQuery {
     hkUint8 m_pad19[7];                        // 0x19
 };
 
-struct hknpShapeKeyPath {
-    hkUint32 m_key;  // 0x00
-    hkInt32 m_size;  // 0x04
-};
-
 class hknpBody {
 public:
     hkTransformf m_transform;                 // 0x00
@@ -1242,7 +1213,7 @@ public:
 struct hknpShapeCastQuery : public hknpCollisionQuery {
     const hknpConvexShape* m_shape;           // 0x20
     hkUint8 m_pad28[0x18];                    // 0x28
-    hkVector4f m_ray;                         // 0x40
+    hkVector4f m_ray_m_direction;                         // 0x40
     hkUint8 m_pad50[0x10];                    // 0x50
     hkFloat32 m_maxExtraPenetration;          // 0x60
     hkFloat32 m_startFraction;                // 0x64
@@ -1682,7 +1653,7 @@ void hknpCastShapeFuncs_castShapeConvex_hknpCollisionQueryDispatcher(
             hitFound = true;
             break;
         }
-        curBToA.getTranslation() = query.m_ray;
+        curBToA.getTranslation() = query.m_ray_m_direction;
         hkSimdFloat32 proj = curBToA.getTranslation().dot<3>(hitNormal);
         if (proj >= zero) {
             break;
@@ -2163,12 +2134,6 @@ struct hknpQueryFilterData
     hkUint64 m_userData;
 };
 
-struct hknpShapeKeyPath
-{
-    hknpShapeKey m_key;
-    int m_size;
-};
-
 struct hknpShapeQueryInfo
 {
     const hknpBody* m_body;
@@ -2285,37 +2250,46 @@ void _dispatchClosestPointsQuery(const hknpCollisionQueryDispatcherBase::Dispatc
 }   // namespace ns_dispatchClosestPointsQuery_hknpCollisionQueryDispatcher
 
 // @f4 0x14157acc0  Havok/physics/physics/collide/query/dispatcher/hknpCollisionQueryDispatcher.inl:129
+struct hknpShapeCastQuery
+{
+    char pad0[0x10];
+    int64_t m_filterData_m_userData; // +0x10
+    char pad18[0x8];
+    int64_t m_shape; // +0x20
+};
+
 void dispatchShapeCastQuery_hknpCollisionQueryDispatcher(int64_t a1,int64_t *a2,int64_t *a3,uint64_t *a4, int64_t *a5,uint16_t *a6,uint64_t *a7,uint64_t a8, char a9,uint64_t a10,uint64_t a11)
 {
+    hknpShapeCastQuery* query = reinterpret_cast<hknpShapeCastQuery*>(a3);
     char v3;
     struct { uint16_t f0 [2]; uint32_t f1; uint64_t f2; uint64_t f3; uint64_t f4; uint64_t f5; uint32_t f6; int64_t *f7; } m_s98;
     struct { uint16_t f0 [2]; uint32_t f1; int64_t f2; uint64_t f3; uint64_t f4; uint64_t f5; uint32_t f6; int64_t f7; } m_s60;
 
-    int64_t *v2 = (int64_t *)*a3;
-    if (v2 != nullptr) {
+    int64_t *filter = (int64_t *)*a3;
+    if (filter != nullptr) {
         m_s60.f0[0] = (uint16_t)a3[1];
         m_s60.f1 = *(uint32_t *)((int64_t)a3 + 0xc);
-        m_s60.f2 = a3[2];
+        m_s60.f2 = query->m_filterData_m_userData;
         m_s60.f3 = *a4;
         m_s60.f4 = a4[1];
         m_s60.f5 = a4[2];
         m_s60.f6 = *(uint32_t *)(a4 + 3);
-        m_s60.f7 = a3[4];
+        m_s60.f7 = query->m_shape;
         m_s98.f0[0] = *a6;
-        m_s98.f1 = *(uint32_t *)(a6 + 2);
-        m_s98.f2 = *(uint64_t *)(a6 + 4);
+        m_s98.f1 = reinterpret_cast<uint32_t&>(reinterpret_cast<hknpQueryFilterData*>(a6)->m_collisionFilterInfo);
+        m_s98.f2 = reinterpret_cast<uint64_t&>(reinterpret_cast<hknpQueryFilterData*>(a6)->m_userData);
         m_s98.f3 = *a7;
         m_s98.f4 = a7[1];
         m_s98.f5 = a7[2];
         m_s98.f6 = *(uint32_t *)(a7 + 3);
         m_s98.f7 = a5;
-        v3 = ((hknpCollisionFilter *)v2)->isCollisionEnabled(2, a9 == '\0', (void *)m_s60.f0, (void *)m_s98.f0);
+        v3 = ((hknpCollisionFilter *)filter)->isCollisionEnabled(2, a9 == '\0', (void *)m_s60.f0, (void *)m_s98.f0);
         if (v3 == '\0') {
             return;
         }
     }
-    uint64_t v5 = (*(uint64_t (**)(int64_t *))(*(int64_t *)a3[4] + 0x20))((int64_t *)a3[4]);
+    uint64_t v5 = (*(uint64_t (**)(int64_t *))(*(int64_t *)query->m_shape + 0x20))((int64_t *)query->m_shape);
     int v1 = *(int *)(*a2 + (int64_t)(int)v5 * 4);
-    int v4 = ((hknpShape *)a5)->getType();
-    (*(void (**)(int64_t *, int64_t *, uint64_t *, int64_t *, uint16_t *, uint64_t *, uint64_t, char, uint64_t, uint64_t))(a1 + ((int64_t)*(int *)(*a2 + (int64_t)v4 * 4) + (int64_t)v1 * 0xb) * 8))(a2,a3,a4,a5,a6,a7,a8,a9,a10,a11);
+    int type = ((hknpShape *)a5)->getType();
+    (*(void (**)(int64_t *, int64_t *, uint64_t *, int64_t *, uint16_t *, uint64_t *, uint64_t, char, uint64_t, uint64_t))(a1 + ((int64_t)*(int *)(*a2 + (int64_t)type * 4) + (int64_t)v1 * 0xb) * 8))(a2,a3,a4,a5,a6,a7,a8,a9,a10,a11);
 }

@@ -5,6 +5,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "Actor.h"
 #include "ActorValue.h"
@@ -278,6 +279,12 @@ bool ImmunityEffect_lambda_aeed3b54_helper_func_cdecl(ManagedObject* const& aHan
 
 // @f4 0x140c5fc10  game/magic/ImmunityEffect.cpp:34
 namespace ns_ImmunityEffect_ctor {
+struct ImmunityEffect
+{
+    char pad0[0x98];
+    char* pWhichActorValue; // +0x98
+};
+
 void ValueModifierEffect_ctor(char*, Actor*, MagicItem*, EffectItem*);
 layout::EffectSetting* ActiveEffect_QEffectSetting(char*);
 extern char ImmunityEffect_vftable[];
@@ -287,13 +294,12 @@ char* ImmunityEffect_ctor(char* self, Actor* apCaster, MagicItem* apSpell, Effec
 {
     ValueModifierEffect_ctor(self, apCaster, apSpell, apEffect);
     *reinterpret_cast<char**>(self) = ImmunityEffect_vftable;
-    layout::EffectSetting* result2 = ActiveEffect_QEffectSetting(self);
-    TESForm* pform = result2->data.pAssociatedForm;
+    layout::EffectSetting* effectSetting = ActiveEffect_QEffectSetting(self);
+    TESForm* pform = effectSetting->data.pAssociatedForm;
     if (pform != 0) {
-        uint8_t value4 = pform->cFormType;
-        if (value4 == 0xC) {
+        if (pform->cFormType == 0xC) {
             char* value5 = *reinterpret_cast<char**>((reinterpret_cast<char*>(pform) + 0x20));
-            *reinterpret_cast<char**>((self + 0x98)) = value5;
+            reinterpret_cast<ImmunityEffect*>(self)->pWhichActorValue = value5;
         }
     }
     return self;
@@ -316,10 +322,7 @@ void* ScalarDeletingDestructor(ImmunityEffect* object, unsigned int flags)
 {
     ActiveEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

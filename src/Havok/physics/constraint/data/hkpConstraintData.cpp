@@ -66,15 +66,15 @@ void hkpConstraintData::hkpConstraintData_setMaximumAngularImpulse()
 
 // @f4 0x1419c82d0  Havok/physics/constraint/data/hkpConstraintData.cpp:197
 namespace ns_hkpConstraintData_setBreachImpulse {
-// hkpConstraintData::setBodyToNotify - notification hook with no work to do.
+// hkpConstraintData::setBreachImpulse - notification hook with no work to do.
 // src: PC_PDB_2019 0x1419c82d0
 
 class hkpConstraintData {
 public:
-    virtual void setBodyToNotify(int bodyIdx);
+    virtual void setBreachImpulse(int bodyIdx);
 };
 
-void hkpConstraintData::setBodyToNotify(int breachImpulse) {
+void hkpConstraintData::setBreachImpulse(int breachImpulse) {
 }
 }   // namespace ns_hkpConstraintData_setBreachImpulse
 
@@ -1097,12 +1097,12 @@ void hkpWheelFrictionConstraintAtom::addToConstraintInfo(hkpConstraintInfo& info
 namespace ns_hkp2dAngConstraintAtom_next {
 // src: PC_PDB_2019 0x1419c88b0
 struct hkpConstraintAtom;
-class hkpAngConstraintAtom {
+class hkp2dAngConstraintAtom {
 public:
     struct hkpConstraintAtom * next() const;
 };
 
-struct hkpConstraintAtom * hkpAngConstraintAtom::next() const
+struct hkpConstraintAtom * hkp2dAngConstraintAtom::next() const
 {
     return reinterpret_cast<struct hkpConstraintAtom *>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x10);
 }
@@ -1127,12 +1127,12 @@ struct hkpConstraintAtom * hkp3dAngConstraintAtom::next() const
 namespace ns_hkpAngConstraintAtom_next {
 // src: PC_PDB_2019 0x1419c88d0
 struct hkpConstraintAtom;
-class hkpAngLimitConstraintAtom {
+class hkpAngConstraintAtom {
 public:
     struct hkpConstraintAtom * next() const;
 };
 
-struct hkpConstraintAtom * hkpAngLimitConstraintAtom::next() const
+struct hkpConstraintAtom * hkpAngConstraintAtom::next() const
 {
     return reinterpret_cast<struct hkpConstraintAtom *>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x10);
 }
@@ -1157,12 +1157,12 @@ struct hkpConstraintAtom * hkpAngFrictionConstraintAtom::next() const
 namespace ns_hkpAngLimitConstraintAtom_next {
 // src: PC_PDB_2019 0x1419c88f0
 struct hkpConstraintAtom;
-class hkpBallSocketConstraintAtom {
+class hkpAngLimitConstraintAtom {
 public:
     struct hkpConstraintAtom * next() const;
 };
 
-struct hkpConstraintAtom * hkpBallSocketConstraintAtom::next() const
+struct hkpConstraintAtom * hkpAngLimitConstraintAtom::next() const
 {
     return reinterpret_cast<struct hkpConstraintAtom *>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x10);
 }
@@ -1274,12 +1274,12 @@ struct hkpConstraintAtom * hkpLinFrictionConstraintAtom::next() const
 namespace ns_hkpLinLimitConstraintAtom_next {
 // src: PC_PDB_2019 0x1419c8970
 struct hkpConstraintAtom;
-class hkpLinSoftConstraintAtom {
+class hkpLinLimitConstraintAtom {
 public:
     struct hkpConstraintAtom * next() const;
 };
 
-struct hkpConstraintAtom * hkpLinSoftConstraintAtom::next() const
+struct hkpConstraintAtom * hkpLinLimitConstraintAtom::next() const
 {
     return reinterpret_cast<struct hkpConstraintAtom *>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x10);
 }
@@ -1304,12 +1304,12 @@ struct hkpConstraintAtom * hkpLinMotorConstraintAtom::next() const
 namespace ns_hkpLinSoftConstraintAtom_next {
 // src: PC_PDB_2019 0x1419c8990
 struct hkpConstraintAtom;
-class hkpRackAndPinionConstraintAtom {
+class hkpLinSoftConstraintAtom {
 public:
     struct hkpConstraintAtom * next() const;
 };
 
-struct hkpConstraintAtom * hkpRackAndPinionConstraintAtom::next() const
+struct hkpConstraintAtom * hkpLinSoftConstraintAtom::next() const
 {
     return reinterpret_cast<struct hkpConstraintAtom *>(const_cast<char*>(reinterpret_cast<const char*>(this)) + 0x10);
 }

@@ -14,7 +14,7 @@
 #include "Setting.h"
 #include <string.h>
 #include <ctype.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "shared/AllocatorStub.h"
 #include "shared/BSTArrayIterator.h"
@@ -111,8 +111,7 @@ void SPECIALMenuEvent_Notify(char* apFullName, bool abCommitted)
     Local20 out1;
     out1.f0 = apFullName;
     out1.f8 = abCommitted;
-    char* result1 = SPECIALMenuEvent_QSource();
-    BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(result1, &out1);
+    BSTEventSource_SPECIALMenuEvent_NameChangedEvent_Notify(SPECIALMenuEvent_QSource(), &out1);
 }
 }   // namespace ns_SPECIALMenuEvent_Notify
 
@@ -728,7 +727,7 @@ void SPECIALMenu_VirtualKeyboardUserCancelled(void* apData)
 namespace ns_SPECIALMenu_UpdateMenu {
 struct Movie;
 struct Scaleform_GFx_Value;
-struct ObjectInterface { void* methods; Movie* movie; };
+struct ObjectInterface;
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface*, void*, const char*, const Scaleform_GFx_Value*, bool);
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface*, Scaleform_GFx_Value*, void*);
 bool Scaleform_GFx_Value_ObjectInterface_GetElement(ObjectInterface*, void*, uint32_t, Scaleform_GFx_Value*);
@@ -1220,17 +1219,11 @@ struct BSGFxShaderFXTarget {
 };
 
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* source, void* argument);
-void* MemoryManager_Allocate(void* heap, unsigned __int64 size, unsigned int alignment, bool flag);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 // Constructs a new object from a source and stores it in a smart-pointer slot, releasing the old one.
 void BSGFxObject_make_unique_ptr_char_14(BSGFxShaderFXTarget** arPointer, char* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = operator new(0xb0);
     BSGFxShaderFXTarget* created;
     if (memory) {
         if (arParam1)
@@ -1330,12 +1323,6 @@ void nsSPECIALMenu_ConfirmResetPointsCallback_operator_call(ConfirmResetPointsCa
 
 // @f4 0x140bbb020
 namespace ns_nsSPECIALMenu_ConfirmResetPointsCallback_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVIMessageBoxCallback@@)
 class IMessageBoxCallback : public BSIntrusiveRefCounted {
 public:
@@ -1356,10 +1343,7 @@ void* ScalarDeletingDestructor(nsSPECIALMenu::ConfirmResetPointsCallback* object
 {
     object->nsSPECIALMenu::ConfirmResetPointsCallback::~ConfirmResetPointsCallback();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

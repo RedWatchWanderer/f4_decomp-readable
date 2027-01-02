@@ -10,6 +10,7 @@
 #include "types/BSDistantTreeShader.h"
 #include "types/BSShaderProperty.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "NewOverloads.h"
 
 // @f4 0x142889380  bsshader/shaders/BSDistantTreeShader.cpp:48
 namespace ns_BSDistantTreeShader_ctor {
@@ -285,11 +286,6 @@ bool BSDistantTreeShader_lambda_3a27b8b2_helper_func_cdecl(void* apArg)
 
 // @f4 0x142889d10
 namespace ns_BSDistantTreeShader_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // BSDistantTreeShader (src: RTTI)
 struct BSDistantTreeShader {
     const void* const* vtable;
@@ -314,9 +310,7 @@ BSDistantTreeShader* BSDistantTreeShader_ScalarDeletingDestructor(BSDistantTreeS
     BSShader_DeleteShaders(object);
     BSShader_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }

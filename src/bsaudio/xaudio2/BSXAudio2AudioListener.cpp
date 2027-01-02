@@ -3,7 +3,7 @@
 #define NIPOINT3_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include <intrin.h>
 #include <emmintrin.h>
@@ -160,8 +160,7 @@ void BSXAudio2AudioListener_SetOrientation(Object* apThis, Arg1* arFront, Arg2* 
 	apThis->X3DListener_OrientFront_z = arFront->y;
 	apThis->X3DListener_OrientTop_x = arTop->x;
 	apThis->X3DListener_OrientTop_y = arTop->z;
-	unsigned int v0 = arTop->y;
-	apThis->X3DListener_OrientTop_z = v0;
+	apThis->X3DListener_OrientTop_z = arTop->y;
 }
 
 // @f4 0x141af5730  sdk/directx/include/d3dx9math.inl:303
@@ -191,10 +190,6 @@ struct Point3 { float x,y,z; Point3& D3DXVECTOR3_operator_div_assign(float divis
 Point3& Point3::D3DXVECTOR3_operator_div_assign(float divisor) { float fInv=1.0f/divisor; x*=fInv; y*=fInv; z*=fInv; return *this; }
 
 // @f4 0x141af57c0
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: RTTI (.?AVBSAudioListener@@)
 class BSAudioListener {
@@ -214,10 +209,7 @@ void* ScalarDeletingDestructor(BSXAudio2AudioListener* object, unsigned int flag
 {
     object->BSXAudio2AudioListener::~BSXAudio2AudioListener();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

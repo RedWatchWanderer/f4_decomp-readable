@@ -10,10 +10,7 @@
 #include <new>
 #include <string.h>
 #include <utility>
-
-inline unsigned int BSMAX(unsigned int aLeft, unsigned int aRight) { return aLeft > aRight ? aLeft : aRight; }
-inline unsigned int BSMIN(unsigned int aLeft, unsigned int aRight) { return aLeft < aRight ? aLeft : aRight; }
-inline size_t BSMIN(size_t aLeft, size_t aRight) { return aLeft < aRight ? aLeft : aRight; }
+#include "bscoremath.h"
 
 template <class T, int Size> class DynamicMemoryManagementPol
 {

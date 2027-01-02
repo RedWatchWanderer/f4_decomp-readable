@@ -6,7 +6,7 @@
 #include "f4_common.h"
 #include "Actor.h"
 #include "BSPointerHandle.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "BSTSingletonSDM.h"
 #include "BSReadWriteLock.h"
@@ -68,9 +68,6 @@ public:
 class Container {
 public:
   ~Container();
-  void operator delete(void *mem) {
-    MemoryManager::Instance().Deallocate(mem, false);
-  }
   volatile long refCount;
 };
 class IMovementPlayIdleResult {
@@ -168,7 +165,6 @@ public:
   char groupData[0x120];
   CombatGroup(unsigned);
   void LoadGame(BGSLoadGameBuffer *);
-  void *operator new(size_t n) { return MemoryManager::Instance().Allocate(n, 0, false); }
 };
 class CombatGroupArray {
 public:

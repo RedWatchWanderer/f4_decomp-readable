@@ -49,16 +49,11 @@ void DecalData_dtor()
 void DecalData_Copy(uint64_t self, uint64_t apCopy)
 {
     if (apCopy != 0) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(apCopy);
-        *reinterpret_cast<uint64_t*>(self) = value1;
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(apCopy + 0x8);
-        *reinterpret_cast<uint64_t*>(self + 0x8) = value3;
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(apCopy + 0x10);
-        *reinterpret_cast<uint64_t*>(self + 0x10) = value5;
-        const uint64_t value7 = *reinterpret_cast<const uint64_t*>(apCopy + 0x18);
-        *reinterpret_cast<uint64_t*>(self + 0x18) = value7;
-        const uint32_t value9 = *reinterpret_cast<const uint32_t*>(apCopy + 0x20);
-        *reinterpret_cast<uint32_t*>(self + 0x20) = value9;
+        *reinterpret_cast<uint64_t*>(self) = *reinterpret_cast<const uint64_t*>(apCopy);
+        *reinterpret_cast<uint64_t*>(self + 0x8) = *reinterpret_cast<const uint64_t*>(apCopy + 0x8);
+        *reinterpret_cast<uint64_t*>(self + 0x10) = *reinterpret_cast<const uint64_t*>(apCopy + 0x10);
+        *reinterpret_cast<uint64_t*>(self + 0x18) = *reinterpret_cast<const uint64_t*>(apCopy + 0x18);
+        *reinterpret_cast<uint32_t*>(self + 0x20) = *reinterpret_cast<const uint32_t*>(apCopy + 0x20);
     }
 }
 

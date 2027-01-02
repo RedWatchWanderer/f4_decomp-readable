@@ -6,20 +6,6 @@
 // The calling thread's current allocation context id.
 extern __declspec(thread) uint32_t etMemContextS;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState) throw();
-
-// The engine's heap, set up on first use.
-inline MemoryManager* GetMemoryManager() throw()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 class NiObject;
 void NiObject_ctor(NiObject* object) throw();
 
@@ -30,7 +16,7 @@ public:
     NiObject() throw() { NiObject_ctor(this); }
     virtual ~NiObject() throw();
 
-    void* operator new(size_t size) throw() { return GetMemoryManager()->Allocate(size, 0, false); }
+    void* operator new(size_t size) throw() { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     uint64_t unk08;
 };

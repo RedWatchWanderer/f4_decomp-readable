@@ -25,6 +25,7 @@
 #include "types/MovementAvoidBoxManager.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
 
 // @f4 0x14254b210  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:79
 namespace ns_MovementPathManagerAgentAvoidBox_ctor {
@@ -168,28 +169,10 @@ MovementPathManagerAgentAvoidBox::MovementPathManagerAgentAvoidBox()
 
 // @f4 0x14254b6d0  bspathfinding/MovementPathManagerAgentAvoidBox.cpp:882
 namespace ns_MovementPathManagerAgentAvoidBox_ClearPath {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pointer, bool aligned);
-};
-
 class BSPathingSolution {
 public:
     ~BSPathingSolution();
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     volatile long refCount;
 };

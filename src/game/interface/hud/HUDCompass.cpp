@@ -8,6 +8,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <type_traits>
 #include "shared/ArrayCount.h"
 #include "shared/BSTArrayIterator.h"
@@ -34,6 +35,7 @@
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
 #include "BSTObjectArena.h"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 template <class Event> class BSTValueRequestEvent;
@@ -2026,13 +2028,6 @@ void HUDCompassBase_dtor(HUDCompassBase* object)
 
 // @f4 0x140a1f140
 namespace ns_BSTEventSink_ShowingLongSubtitleEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
-
 // src: RTTI (BSTEventSink<ShowingLongSubtitleEvent>, vtable slot 0 is its scalar deleting destructor)
 template <class T>
 class BSTEventSink
@@ -2048,9 +2043,7 @@ void* BSTEventSink<ShowingLongSubtitleEvent>::BSTEventSink_ShowingLongSubtitleEv
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -2058,12 +2051,6 @@ void* BSTEventSink<ShowingLongSubtitleEvent>::BSTEventSink_ShowingLongSubtitleEv
 
 // @f4 0x140a1f190
 namespace ns_BSTValueEventSink_ShowingLongSubtitleEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (BSTEventSink<Event>): receives events of one type.
 template <class Event>
 class BSTEventSink {
@@ -2106,10 +2093,7 @@ BSTValueEventSink<ShowingLongSubtitleEvent>* BSTValueEventSink_ShowingLongSubtit
 {
     sink->BSTValueEventSink<ShowingLongSubtitleEvent>::~BSTValueEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(sink, false);
+        operator delete(sink);
     }
     return sink;
 }
@@ -2119,12 +2103,6 @@ BSTValueEventSink<ShowingLongSubtitleEvent>* BSTValueEventSink_ShowingLongSubtit
 namespace ns_BSTGlobalEvent_EventSource_scalar_deleting_dtor_ShowingLongSubtitleEvent {
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
-
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
 
 // The event source's singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLongSubtitleEvent;
@@ -2148,11 +2126,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_scalar_deleting_d
     BSTSingletonSDMBase_pinstanceS_BSTValueRequestEvent_ShowingLongSubtitleEvent = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2163,10 +2137,6 @@ namespace ns_BSTGlobalEvent_EventSource_ShowingLongSubtitleEvent_scalar_deleting
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_ShowingLongSubtitleEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfShowingLongSubtitleEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfShowingLongSubtitleEvent(void* object, uint32_t flags) {
@@ -2174,10 +2144,7 @@ void* DeleteEventSourceOfShowingLongSubtitleEvent(void* object, uint32_t flags) 
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2196,11 +2163,6 @@ struct std_unique_ptr_HUDCompassDirectionMarker {
     HUDCompassDirectionMarker* _Myptr;
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one owned object, written out).
 // Deletes the object, and returns the holder's memory to the engine heap when bit 0 of flags is set.
 std_unique_ptr_HUDCompassDirectionMarker* std_unique_ptr_scalar_deleting_dtor_HUDCompassDirectionMarker(std_unique_ptr_HUDCompassDirectionMarker* holder, uint32_t flags)
@@ -2209,10 +2171,7 @@ std_unique_ptr_HUDCompassDirectionMarker* std_unique_ptr_scalar_deleting_dtor_HU
         delete holder->_Myptr;
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -2231,11 +2190,6 @@ struct std_unique_ptr_HUDCompassMarker {
     HUDCompassMarker* _Myptr;
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one owned object, written out).
 // Deletes the object, and returns the holder's memory to the engine heap when bit 0 of flags is set.
 std_unique_ptr_HUDCompassMarker* std_unique_ptr_scalar_deleting_dtor_HUDCompassMarker(std_unique_ptr_HUDCompassMarker* holder, uint32_t flags)
@@ -2244,10 +2198,7 @@ std_unique_ptr_HUDCompassMarker* std_unique_ptr_scalar_deleting_dtor_HUDCompassM
         delete holder->_Myptr;
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -2255,22 +2206,14 @@ std_unique_ptr_HUDCompassMarker* std_unique_ptr_scalar_deleting_dtor_HUDCompassM
 
 // @f4 0x140a1f3e0
 namespace ns_HUDCompass_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDCompass_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDCompass_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDCompass_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2278,22 +2221,14 @@ void* HUDCompass_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140a1f440
 namespace ns_HUDCompassBase_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDCompassBase_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDCompassBase_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDCompassBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2301,22 +2236,15 @@ void* HUDCompassBase_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140a1f4a0
 struct Node;
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void HUDCompassBase_dtor(Node* node);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 Node* PowerArmorHUDCompass_scalar_deleting_dtor(Node* node, uint32_t deletionFlags)
 {
     HUDCompassBase_dtor(node);
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+        operator delete(node);
     }
     return node;
 }
@@ -3102,7 +3030,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ShowingLongSubtitleEvent >* BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -3110,10 +3037,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ShowingLongSubtitleEvent >::Pro
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->BSTEventSource_BSTGlobalEvent_KillSDMEvent_UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_ShowingLongSubtitleEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<ShowingLongSubtitleEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ShowingLongSubtitleEvent_ProcessEvent

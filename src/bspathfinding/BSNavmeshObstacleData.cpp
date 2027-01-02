@@ -6,6 +6,8 @@
 #include <new>
 #include "BSTArray_inst.h"
 #include "types/BSNavmeshCoverEdge.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1424fae00  bspathfinding/BSNavmeshObstacleData.cpp:41
 // src: PC_PDB_2019 0x1424fae00
@@ -130,18 +132,18 @@ void* BSNavmeshObstacleData_dtor(BSNavmeshObstacleData* apArg1)
     BSTArrayHeapAllocator_dtor(&apArg1->Navmeshes_pBuffer);
     if (apArg1->spCoverData != 0)
     {
-        BSNavmeshObstacleCoverData* value6 = apArg1->spCoverData;
+        BSNavmeshObstacleCoverData* oldCoverData = apArg1->spCoverData;
         if (_InterlockedDecrement((long*)&apArg1->spCoverData->m_uiRefCount) == 0)
         {
-            value6->DeleteThis();
+            oldCoverData->DeleteThis();
         }
     }
     if (apArg1->pColObj != 0)
     {
-        bhkNPCollisionObject* value8 = apArg1->pColObj;
+        bhkNPCollisionObject* oldColObj = apArg1->pColObj;
         if (_InterlockedDecrement((long*)&apArg1->pColObj->m_uiRefCount) == 0)
         {
-            value8->DeleteThis();
+            oldColObj->DeleteThis();
         }
     }
     apArg1->m0 = NiRefObject_vftable;
@@ -252,20 +254,9 @@ uint64_t* BSNavmeshObstacleCoverData::BSNavmeshObstacleCoverData_QCoverEdge(uint
 
 // @f4 0x1424fb380  bspathfinding/BSNavmeshObstacleData.h:66
 namespace ns_BSNavmeshObstacleData_operator_delete {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSNavmeshObstacleData_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 }   // namespace ns_BSNavmeshObstacleData_operator_delete
 
@@ -283,13 +274,9 @@ struct BSNavmeshObstacleCoverData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
 extern unsigned char BSNavmeshObstacleCoverData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*, int);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -308,21 +295,13 @@ void* BSNavmeshObstacleCoverData_scalar_deleting_dtor(BSNavmeshObstacleCoverData
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 }   // namespace ns_BSNavmeshObstacleCoverData_scalar_deleting_dtor
 
 // @f4 0x1424fb460
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSNavmeshObstacleData_dtor(void*, int);
 
 void* BSNavmeshObstacleData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -330,11 +309,7 @@ void* BSNavmeshObstacleData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSNavmeshObstacleData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

@@ -7,28 +7,10 @@
 #include "TESForm.h"
 #include "types/BGSPerk.h"
 #include "types/ScrapHeap.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140146630  shared/formcomponents/BGSPerkRankArray.cpp:250
-
-// MemoryManager::GetSingleton's storage and its initialization fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
 
 namespace BSContainer {
 enum ForEachResult {
@@ -41,8 +23,6 @@ enum ForEachResult {
 struct PerkRankData {
     PerkRankData() : pPerk(nullptr), cCurrentRank(1) {}
 
-    static void* operator new[](size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
-    static void operator delete[](void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
 
     BGSPerk* pPerk;
     int8_t cCurrentRank;

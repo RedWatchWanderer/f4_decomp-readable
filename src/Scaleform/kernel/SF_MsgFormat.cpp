@@ -293,25 +293,7 @@ class SysAllocPaged;
 struct HeapDesc;
 class LimitHandler;
 
-class MemoryHeap
-{
-public:
-    virtual ~MemoryHeap();
-    virtual void CreateArena(UPInt arena, SysAllocPaged* sysAlloc) = 0;
-    virtual void DestroyArena(UPInt arena) = 0;
-    virtual bool ArenaIsEmpty(UPInt arena) = 0;
-    virtual MemoryHeap* CreateHeap(const char* name, const HeapDesc& desc) = 0;
-    virtual void SetLimitHandler(LimitHandler* handler) = 0;
-    virtual void SetLimit(UPInt newLimit) = 0;
-    virtual void AddRef() = 0;
-    virtual void Release() = 0;
-    virtual void* Alloc(UPInt size, const AllocInfo* info = 0) = 0;
-    virtual void* Alloc(UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
-    virtual void* Realloc(void* oldPtr, UPInt newSize) = 0;
-    virtual void Free(void* ptr) = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info = 0) = 0;
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, UPInt align, const AllocInfo* info = 0) = 0;
-};
+class MemoryHeap;
 
 }
 
@@ -1229,7 +1211,7 @@ struct DoubleFormatter
     double Value; // +0x38
     void* Len; // +0x40
     uint8_t pad48[0x15b];
-    unsigned char m1a3; // +0x1a3
+    unsigned char Buff_347; // +0x1a3
 };
 
 struct Object2
@@ -1258,8 +1240,8 @@ DoubleFormatter* Scaleform_DoubleFormatter_ctor(DoubleFormatter* apArg1, double 
     (&apArg1->Value)[0] = v;
     apArg1->m0 = Scaleform_DoubleFormatter_vftable_Formatter;
     apArg1->m18 = Scaleform_DoubleFormatter_vftable_String;
-    apArg1->ValueStr = &apArg1->m1a3;
-    Object2* sub = (Object2*)&apArg1->m1a3;
+    apArg1->ValueStr = &apArg1->Buff_347;
+    Object2* sub = (Object2*)&apArg1->Buff_347;
     sub->m0 = 0;
     apArg1->m20 &= -0x1a;
     apArg1->m20 |= 6;
@@ -1357,11 +1339,7 @@ namespace Scaleform
     extern const void* Scaleform_LongFormatter_vftable_Formatter;   // LongFormatter
     extern const void* Scaleform_LongFormatter_vftable_String;   // String::InitStruct
 
-    class MsgFormat
-    {
-    public:
-        MsgFormat() {}
-    };
+    class MsgFormat;
 
     class Formatter
     {
@@ -1460,11 +1438,7 @@ namespace Scaleform
     extern const void* Scaleform_LongFormatter_vftable_Formatter;   // LongFormatter
     extern const void* Scaleform_LongFormatter_vftable_String;   // String::InitStruct
 
-    class MsgFormat
-    {
-    public:
-        MsgFormat() {}
-    };
+    class MsgFormat;
 
     class Formatter
     {
@@ -1645,7 +1619,7 @@ struct LongFormatter
     uint8_t pad35[0x3];
     void* Value; // +0x38
     uint8_t pad40[0x1c];
-    unsigned char m5c; // +0x5c
+    unsigned char Buff_28; // +0x5c
 };
 
 struct Object2
@@ -1676,8 +1650,8 @@ LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_ulong(LongFormatter* apArg
     apArg1->m0 = Scaleform_LongFormatter_vftable_Formatter;
     apArg1->m18 = Scaleform_LongFormatter_vftable_String;
     apArg1->Value = (void*)(unsigned __int64)(unsigned int)v;
-    apArg1->ValueStr = &apArg1->m5c;
-    Object2* sub = (Object2*)&apArg1->m5c;
+    apArg1->ValueStr = &apArg1->Buff_28;
+    Object2* sub = (Object2*)&apArg1->Buff_28;
     sub->m0 = 0;
     return apArg1;
 }
@@ -1706,7 +1680,7 @@ struct LongFormatter
     uint8_t pad35[0x3];
     void* Value; // +0x38
     uint8_t pad40[0x1c];
-    unsigned char m5c; // +0x5c
+    unsigned char Buff_28; // +0x5c
 };
 
 struct Object2
@@ -1737,8 +1711,8 @@ LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_int64(LongFormatter* apArg
     apArg1->Value = v;
     apArg1->m0 = Scaleform_LongFormatter_vftable_Formatter;
     apArg1->m18 = Scaleform_LongFormatter_vftable_String;
-    apArg1->ValueStr = &apArg1->m5c;
-    Object2* sub = (Object2*)&apArg1->m5c;
+    apArg1->ValueStr = &apArg1->Buff_28;
+    Object2* sub = (Object2*)&apArg1->Buff_28;
     sub->m0 = 0;
     return apArg1;
 }
@@ -1767,7 +1741,7 @@ struct LongFormatter
     uint8_t pad35[0x3];
     void* Value; // +0x38
     uint8_t pad40[0x1c];
-    unsigned char m5c; // +0x5c
+    unsigned char Buff_28; // +0x5c
 };
 
 struct Object2
@@ -1799,8 +1773,8 @@ LongFormatter* Scaleform_LongFormatter_ctor_MsgFormat_uint64(LongFormatter* apAr
     apArg1->m0 = Scaleform_LongFormatter_vftable_Formatter;
     apArg1->Value = v;
     apArg1->m18 = Scaleform_LongFormatter_vftable_String;
-    apArg1->ValueStr = &apArg1->m5c;
-    Object2* sub = (Object2*)&apArg1->m5c;
+    apArg1->ValueStr = &apArg1->Buff_28;
+    Object2* sub = (Object2*)&apArg1->Buff_28;
     sub->m0 = 0;
     return apArg1;
 }
@@ -1829,7 +1803,7 @@ struct LongFormatter
     uint8_t pad35[0x3];
     __int64 Value; // +0x38
     uint8_t pad40[0x1c];
-    unsigned char m5c; // +0x5c
+    unsigned char Buff_28; // +0x5c
 };
 
 struct Object2
@@ -1860,8 +1834,8 @@ LongFormatter* Scaleform_LongFormatter_ctor_int(LongFormatter* apArg1, int v)
     apArg1->m18 = Scaleform_LongFormatter_vftable_String;
     (&apArg1->m34)[0] = (apArg1->m34 & 0xfd) | 1;
     apArg1->Value = (__int64)v;
-    apArg1->ValueStr = &apArg1->m5c;
-    Object2* sub = (Object2*)&apArg1->m5c;
+    apArg1->ValueStr = &apArg1->Buff_28;
+    Object2* sub = (Object2*)&apArg1->Buff_28;
     sub->m0 = 0;
     return apArg1;
 }
@@ -1877,11 +1851,7 @@ namespace Scaleform
     extern const void* Scaleform_LongFormatter_vftable_Formatter;   // LongFormatter
     extern const void* Scaleform_LongFormatter_vftable_String;   // String::InitStruct
 
-    class MsgFormat
-    {
-    public:
-        MsgFormat() {}
-    };
+    class MsgFormat;
 
     class Formatter
     {
@@ -2060,11 +2030,7 @@ namespace Scaleform
     extern const void* Scaleform_LongFormatter_vftable_Formatter;   // LongFormatter
     extern const void* Scaleform_LongFormatter_vftable_String;   // String::InitStruct
 
-    class MsgFormat
-    {
-    public:
-        MsgFormat() {}
-    };
+    class MsgFormat;
 
     class Formatter
     {
@@ -2269,7 +2235,7 @@ struct LongFormatter
     char pad35[0x3];
     void* Value; // +0x38
     uint8_t pad40[0x1c];
-    unsigned char m5c; // +0x5c
+    unsigned char Buff_28; // +0x5c
 };
 
 struct Object2
@@ -2301,8 +2267,8 @@ LongFormatter* Scaleform_LongFormatter_ctor_uint64(LongFormatter* apArg1, void* 
     (&apArg1->m0)[0] = Scaleform_LongFormatter_vftable_Formatter;
     (&apArg1->Value)[0] = v;
     apArg1->m18 = Scaleform_LongFormatter_vftable_String;
-    (&apArg1->ValueStr)[0] = &apArg1->m5c;
-    Object2* sub = (Object2*)&apArg1->m5c;
+    (&apArg1->ValueStr)[0] = &apArg1->Buff_28;
+    Object2* sub = (Object2*)&apArg1->Buff_28;
     sub->m0 = 0;
     return apArg1;
 }
@@ -2688,15 +2654,29 @@ ResourceFormatter* Scaleform_ResourceFormatter_ctor(ResourceFormatter* result, M
 }   // namespace ns_Scaleform_ResourceFormatter_ctor
 
 // @f4 0x1421b5cb0  Scaleform/kernel/SF_MsgFormat.cpp:259
+namespace Scaleform
+{
+struct StrFormatter
+{
+    char pad0[0x8];
+    uint64_t pParentFmt; // +0x8
+    uint8_t IsConverted; // +0x10
+    char pad11[0x7];
+    uint64_t Value_pStr; // +0x18
+    unsigned __int64 Value_Size; // +0x20
+};
+}
+
 extern uint8_t Scaleform_StrFormatter_vftable[];
 
 uint64_t * Scaleform_StrFormatter_ctor_MsgFormat_String(uint64_t *self,uint64_t f,uint64_t *v)
 {
-  self[1] = f;
-  *(uint8_t *)(self + 2) = 0;
+  Scaleform::StrFormatter* pThis = reinterpret_cast<Scaleform::StrFormatter*>(self);
+  pThis->pParentFmt = f;
+  pThis->IsConverted = 0;
   *self = reinterpret_cast<uint64_t>(Scaleform_StrFormatter_vftable);
-  self[3] = (*v & 0xfffffffffffffffc) + 0xc;
-  self[4] = *(uint64_t *)(*v & 0xfffffffffffffffc) & 0x7fffffffffffffff;
+  pThis->Value_pStr = (*v & 0xfffffffffffffffc) + 0xc;
+  pThis->Value_Size = *(uint64_t *)(*v & 0xfffffffffffffffc) & 0x7fffffffffffffff;
   return self;
 }
 
@@ -2717,8 +2697,8 @@ struct StrFormatter
 
 struct Object2
 {
-    void* m0;
-    void* m8;
+    void* pStr;
+    void* Size;
 };
 
 extern void* Scaleform_StrFormatter_vftable;
@@ -2728,8 +2708,8 @@ StrFormatter* Scaleform_StrFormatter_ctor_MsgFormat_StringDataPtr(StrFormatter* 
     apArg1->pParentFmt = f;
     apArg1->IsConverted = 0;
     ((void**)apArg1)[0] = &Scaleform_StrFormatter_vftable;
-    apArg1->Value_pStr = v->m0;
-    apArg1->Value_Size = v->m8;
+    apArg1->Value_pStr = v->pStr;
+    apArg1->Value_Size = v->Size;
     return apArg1;
 }
 }   // namespace ns_Scaleform_StrFormatter_ctor_MsgFormat_StringDataPtr
@@ -2773,11 +2753,12 @@ extern uint8_t Scaleform_StrFormatter_vftable[];
 
 uint64_t * Scaleform_StrFormatter_ctor_String(uint64_t *self,uint64_t *v)
 {
-  self[1] = 0;
-  *(uint8_t *)(self + 2) = 0;
+  Scaleform::StrFormatter* pThis = reinterpret_cast<Scaleform::StrFormatter*>(self);
+  pThis->pParentFmt = 0;
+  pThis->IsConverted = 0;
   *self = reinterpret_cast<uint64_t>(Scaleform_StrFormatter_vftable);
-  self[3] = (*v & 0xfffffffffffffffc) + 0xc;
-  self[4] = *(uint64_t *)(*v & 0xfffffffffffffffc) & 0x7fffffffffffffff;
+  pThis->Value_pStr = (*v & 0xfffffffffffffffc) + 0xc;
+  pThis->Value_Size = *(uint64_t *)(*v & 0xfffffffffffffffc) & 0x7fffffffffffffff;
   return self;
 }
 
@@ -4075,9 +4056,7 @@ namespace Scaleform {
 class FormatterFactory
 {
 };
-class LocaleProvider : public FormatterFactory
-{
-};
+class LocaleProvider;
 class MsgFormat : String::InitStruct
 {
 public:
@@ -4207,6 +4186,16 @@ char* Scaleform_AppendCharLeft(char* buffer, char* end, uint32_t codepoint)
 
 // @f4 0x1421b6820  Scaleform/kernel/SF_MsgFormat.cpp:1380
 namespace ns_Scaleform_DoubleFormatter_AppendSignCharLeft {
+namespace Scaleform
+{
+struct Locale
+{
+    char pad0[0x20];
+    unsigned long PositiveSign; // +0x20
+    unsigned long NegativeSign; // +0x24
+};
+}
+
 struct DoubleFormatter;
 
 struct MsgFormat {
@@ -4214,7 +4203,7 @@ struct MsgFormat {
     uint64_t unk08;
     uint64_t unk10;
     uint64_t unk18;
-    uint64_t unk20;
+    uint64_t pLocaleProvider;
 };
 
 struct LocaleProvider {
@@ -4243,18 +4232,18 @@ void DoubleFormatter::AppendSignCharLeft(bool negative, bool show_sign)
     MsgFormat* source = pParentFmt;
     if (source != 0)
     {
-        LocaleProvider* inner = (LocaleProvider*)source->unk20;
+        LocaleProvider* inner = (LocaleProvider*)source->pLocaleProvider;
         if (inner != 0)
         {
             uint8_t* info = (uint8_t*)inner->GetLocale();
             if (negative)
             {
-                ValueStr = Scaleform_AppendCharLeft((char*)Buff, ValueStr, *(uint32_t*)(info + 0x24));
+                ValueStr = Scaleform_AppendCharLeft((char*)Buff, ValueStr, reinterpret_cast<Scaleform::Locale*>(info)->NegativeSign);
                 return;
             }
             if (show_sign)
             {
-                ValueStr = Scaleform_AppendCharLeft((char*)Buff, ValueStr, *(uint32_t*)(info + 0x20));
+                ValueStr = Scaleform_AppendCharLeft((char*)Buff, ValueStr, reinterpret_cast<Scaleform::Locale*>(info)->PositiveSign);
                 return;
             }
             return;
@@ -4297,8 +4286,8 @@ struct Value {
     uint32_t unk14;
     uint32_t unk18;
     uint32_t unk1c;
-    uint32_t unk20;
-    uint32_t unk24;
+    uint32_t PositiveSign;
+    uint32_t NegativeSign;
 };
 
 struct LongFormatter {
@@ -4325,12 +4314,12 @@ void LongFormatter::AppendSignCharLeft(bool negative)
             Value* value = (Value*)source->GetLocale();
             if (negative)
             {
-                ValueStr = Scaleform_AppendCharLeft(reinterpret_cast<char*>(Buff), ValueStr, value->unk24);
+                ValueStr = Scaleform_AppendCharLeft(reinterpret_cast<char*>(Buff), ValueStr, value->NegativeSign);
                 return;
             }
             if (flags & 0x80)
             {
-                ValueStr = Scaleform_AppendCharLeft(reinterpret_cast<char*>(Buff), ValueStr, value->unk20);
+                ValueStr = Scaleform_AppendCharLeft(reinterpret_cast<char*>(Buff), ValueStr, value->PositiveSign);
                 return;
             }
             return;
@@ -4850,6 +4839,15 @@ void StrFormatter::Scaleform_StrFormatter_Convert() { IsConverted = true; }
 // @f4 0x1421b7150  Scaleform/kernel/SF_MsgFormat.cpp:131
 namespace Scaleform
 {
+struct StringDataPtr
+{
+    __int64 pStr; // +0x0
+    unsigned __int64 Size; // +0x8
+};
+}
+
+namespace Scaleform
+{
     struct SwitchFormatter
     {
         char pad0[0x10];
@@ -4869,20 +4867,21 @@ void Scaleform_SwitchFormatter_Convert(__int64 obj)
     if (((Scaleform::SwitchFormatter*)obj)->IsConverted == 0) {
         value = obj + 24;
         ptr = obj + 40;
+        Scaleform::StringDataPtr* pStringDataPtr = reinterpret_cast<Scaleform::StringDataPtr*>(ptr);
         stringDataPtr = Scaleform_HashSetBase_findIndexAlt_StringDataPtr(obj + 32, value);
         if (stringDataPtr >= 0) {
             ptr2 = *(__int64*)(obj + 0x20) + ((stringDataPtr + (stringDataPtr << 2) + 4) << 3);
             if (ptr2 != 0) {
                 if (ptr == 0) goto done2;
-                *(__int64*)ptr = *(__int64*)(ptr2 + 8);
+                pStringDataPtr->pStr = *(__int64*)(ptr2 + 8);
                 value3 = *(__int64*)(ptr2 + 0x10);
                 goto done;
             }
         }
-        *(__int64*)ptr = *(__int64*)(obj + 0x38);
+        pStringDataPtr->pStr = *(__int64*)(obj + 0x38);
         value3 = *(__int64*)(obj + 0x40);
         done:
-        *(__int64*)(ptr + 8) = value3;
+        pStringDataPtr->Size = value3;
         done2:
         ((Scaleform::SwitchFormatter*)obj)->IsConverted = 1;
     }
@@ -4923,13 +4922,7 @@ public:
     virtual ~FmtResource() {};
 
 public:
-    struct TAttrs
-    {
-        TAttrs() : Num(0), Attrs(0) {}
-
-        unsigned Num;
-        UPInt*   Attrs;
-    };
+    struct TAttrs;
 
 public:
     virtual unsigned Reflect(const TAttrs*& attrs) const;
@@ -5572,10 +5565,10 @@ Scaleform_StringDataPtr* Scaleform_BoolFormatter_GetResult(Scaleform_BoolFormatt
 namespace ns_Scaleform_DoubleFormatter_GetResult {
 int64_t * Scaleform_DoubleFormatter_GetResult(int64_t *argument1,int64_t *argument2)
 {
-  int64_t value2 = ((Scaleform::DoubleFormatter *)argument1)->GetSize();
-  int64_t value1 = argument1[5];
-  argument2[1] = value2;
-  *argument2 = value1;
+  int64_t size = ((Scaleform::DoubleFormatter *)argument1)->GetSize();
+  int64_t valueStr = argument1[5];
+  argument2[1] = size;
+  *argument2 = valueStr;
   return argument2;
 }
 }   // namespace ns_Scaleform_DoubleFormatter_GetResult
@@ -5584,10 +5577,10 @@ int64_t * Scaleform_DoubleFormatter_GetResult(int64_t *argument1,int64_t *argume
 namespace ns_Scaleform_LongFormatter_GetResult {
 int64_t * Scaleform_LongFormatter_GetResult(int64_t *argument1,int64_t *argument2)
 {
-  int64_t value2 = ((Scaleform::LongFormatter *)argument1)->GetSize();
-  int64_t value1 = argument1[5];
-  argument2[1] = value2;
-  *argument2 = value1;
+  int64_t size = ((Scaleform::LongFormatter *)argument1)->GetSize();
+  int64_t valueStr = argument1[5];
+  argument2[1] = size;
+  *argument2 = valueStr;
   return argument2;
 }
 }   // namespace ns_Scaleform_LongFormatter_GetResult
@@ -6650,9 +6643,7 @@ class FmtResource
 public:
     virtual ~FmtResource() ;
 public:
-    struct TAttrs
-    {
-    };
+    struct TAttrs;
 public:
     virtual unsigned Reflect(const TAttrs*& attrs) const;
 };
@@ -7108,9 +7099,7 @@ class MsgFormat;
 class FmtResource
 {
 public:
-    struct TAttrs
-    {
-    };
+    struct TAttrs;
 public:
     virtual unsigned Reflect(const TAttrs*& attrs) const;
 };
@@ -7236,26 +7225,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -7905,26 +7875,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -8197,9 +8148,6 @@ namespace Scaleform {
 typedef unsigned long       UInt32;
 }
 namespace Scaleform {
-class FmtResource
-{
-};
 class NumericBase
 {
 protected:

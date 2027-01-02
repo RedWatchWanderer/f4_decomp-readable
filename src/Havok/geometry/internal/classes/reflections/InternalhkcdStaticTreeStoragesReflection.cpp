@@ -494,10 +494,7 @@ void* hkcdStaticTree_DynamicStorage_scalar_deleting_dtor_Codec3Axis4(hkcdStaticT
 namespace ns_hkcdStaticTree_DynamicStorage_scalar_deleting_dtor_Codec3Axis5 {
 // hkArray-style header: data pointer at +0, count at +8, capacity at +0xc.
 // The high bit of the capacity marks an inline (fixed-capacity) buffer.
-struct Codec3Axis5
-{
-	unsigned char m_data[5];
-};
+struct Codec3Axis5;
 
 // Allocator vtable exposed through the global allocator object.
 struct AllocVtable
@@ -765,8 +762,8 @@ DynamicStorage5* hkcdStaticTree_DynamicStorage5_scalar_deleting_dtor(DynamicStor
     apArg1->m_nodes_m_capacityAndFlags = 0x80000000;
     if ((apArg2 & 1) != 0)
     {
-        Object3* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(apArg1, 0x10);
+        Object3* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, 0x10);
     }
     return apArg1;
 }

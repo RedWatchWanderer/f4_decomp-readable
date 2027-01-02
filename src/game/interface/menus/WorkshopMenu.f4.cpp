@@ -11,6 +11,7 @@
 #include "BSTArray.h"
 #include "BSTEventSink.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <intrin.h>
 #include <memory>
@@ -350,9 +351,8 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
             m_pObject = apObject;
@@ -384,8 +384,6 @@ class WorkshopMenuGeometry
 public:
     WorkshopMenuGeometry();
     virtual ~WorkshopMenuGeometry();
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     BSAnimationGraphManager* pGeometry;             // 0x08
     SimpleAnimationGraphManagerLoadingTask* pOwner;                // 0x10
@@ -861,7 +859,6 @@ public:
 class BSInputEnableLayer {
 public:
     unsigned int DecRef();
-    void operator delete(void *apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 };
 class BSInputEnableManager {
 public:
@@ -1213,15 +1210,7 @@ class Movie;
 // A call from a movie into game code.  src: PC_PDB_2019 (class name and layout)
 class FunctionHandler {
 public:
-    struct Params {
-        Value* pRetVal;
-        Movie* pMovie;
-        Value* pThis;
-        Value* pArgsWithThisRef;
-        Value* pArgs;
-        unsigned int ArgCount;
-        void* pUserData;
-    };
+    struct Params;
 };
 
 }  // namespace GFx
@@ -2018,19 +2007,11 @@ void WorkshopMenu::ShowWorkshopMenu()
 // @f4 0x140befd70  game/interface/menus/WorkshopMenu.cpp:894
 namespace ns_WorkshopMenu_HideWorkshopMenu {
 class IPromptMenuRequest;
-class MemoryManager;
 class UIMessageQueue;
 enum UI_MESSAGE_TYPE {};
 class WorkshopMenu;
 namespace nsPromptMenu { void ShowMenu(IPromptMenuRequest *); }
 namespace InterfaceStrings { BSFixedString const & QWorkshopMenu(); }
-class MemoryManager {
-    friend class WorkshopMenu;
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 class UIMessageQueue {
 public:
     void AddMessage(BSFixedString const &, UI_MESSAGE_TYPE);
@@ -2040,8 +2021,6 @@ public:
     static void HideWorkshopMenu(bool aAllowReentry);
 };
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -2061,10 +2040,7 @@ void WorkshopMenu::HideWorkshopMenu(bool aAllowReentry)
 
     MemoryContextScope ctx0(0x42);
     if (aAllowReentry) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        this_00 = ((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(0x28, 0, false)));
+        this_00 = ((uint8_t *)(operator new(0x28)));
         v2 = nullptr;
         nsPromptMenu::ShowMenu((IPromptMenuRequest *)((this_00 != nullptr ? (uint8_t *)nsWorkshopMenu_WorkshopMenuPromptRequest_ctor(this_00) : v2)));
     }
@@ -2428,8 +2404,8 @@ public:
             m_pObject->DecRefCount();
     }
     NiPointer &operator=(T *pObject) {
-        T *pold = m_pObject;
-        if (pold != pObject) {
+        if (m_pObject != pObject) {
+            T *pold = m_pObject;
             if (pObject)
                 pObject->IncRefCount();
             m_pObject = pObject;
@@ -3290,7 +3266,7 @@ public:
         char* pOld = pString;
         if (pOld)
         {
-            MemoryManager::Instance().Deallocate(pOld, false);
+            operator delete[](pOld);
             pString = 0;
         }
     }
@@ -3897,8 +3873,8 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
         obj.SetMember("requiresWorker", brequiresWorker);
         const float fPowerRequired = QActorValue(*spref, &ActorValue::pPowerRequired);
         obj.SetMember("powerRequired", static_cast<unsigned int>(fPowerRequired));
-        const bool bPowerRequired = PowerUtils::ItemCanBePowered(*spref);
-        obj.SetMember("bpowerRequired", bPowerRequired);
+        const bool bpowerRequired = PowerUtils::ItemCanBePowered(*spref);
+        obj.SetMember("bpowerRequired", bpowerRequired);
         const float fPowerGenerated = QActorValue(*spref, &ActorValue::pPowerGenerated);
         obj.SetMember("powerGenerated", static_cast<unsigned int>(fPowerGenerated));
         const float fFood = QActorValue(*spref, &ActorValue::pFood);
@@ -3917,13 +3893,13 @@ void WorkshopMenu::UpdateRequirements(bool abStringingWire)
             obj.SetMember("happyCount", static_cast<unsigned int>(fHappiness));
         }
 
-        if (bAssigned || brequiresWorker || bPowerRequired
+        if (bAssigned || brequiresWorker || bpowerRequired
             || fPowerGenerated + fPowerRequired + fFood + fWater + fSafety + fHappiness > 0.0f)
         {
             MenuObj.SetMember("showIconCard", obj);
-            const bool bPowerWarning = !Workshop::QNewItemMode() && bPowerRequired && !Workshop::IsPowered(*spref);
+            const bool bPowerWarning = !Workshop::QNewItemMode() && bpowerRequired && !Workshop::IsPowered(*spref);
             const bool bWorkerWarning = !btempItem && !Workshop::QNewItemMode() && !HasAssignedWorker(*spref);
-            if (bPowerRequired)
+            if (bpowerRequired)
             {
                 pWorkshopMenuBase->RequiresIcon1->SetToHUDColor(bPowerWarning);
                 if (brequiresWorker)
@@ -4626,15 +4602,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }

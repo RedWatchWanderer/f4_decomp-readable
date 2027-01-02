@@ -12,6 +12,7 @@
 #include "types/BGSImpactDataSet.h"
 #include "types/TESEffectShader.h"
 #include "enums/OBJECT_TYPE.h"
+#include "NewOverloads.h"
 
 // @f4 0x14006b480  shared/magic/BGSDualCastData.cpp:48
 namespace ns_BGSDualCastDataDEF_LoadFrom {
@@ -337,9 +338,7 @@ bool BGSDualCastData::Load(TESFile* apFile)
 namespace ns_BGSDualCastData_InitItemImpl {
 struct TESFile;
 
-struct TESFile
-{
-};
+class TESFile;
 
 extern unsigned char TESForm_RTTI_Type_Descriptor[];
 extern unsigned char BGSProjectile_RTTI_Type_Descriptor[];
@@ -877,10 +876,6 @@ TESEffectShader* LookupEffectShader(void* context, const uint32_t* auiID)
 // @f4 0x14006c130
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_BGSDualCastData_133_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -902,10 +897,7 @@ ConcreteFormFactory<BGSDualCastData, 133>* ConcreteFormFactory_BGSDualCastData_1
 {
     object->ConcreteFormFactory<BGSDualCastData, 133>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -915,12 +907,8 @@ ConcreteFormFactory<BGSDualCastData, 133>* ConcreteFormFactory_BGSDualCastData_1
 // @f4 0x14006c1a0
 extern void IFormFactory_UnregisterFormFactory(unsigned char formType);  // IFormFactory::UnregisterFormFactory
 extern void IFormFactory_dtor(void *thisPtr);  // IFormFactory::~IFormFactory
-extern void MemoryManager_UpdateInitState(void *cbuffer, void *initFence);  // MemoryManager::UpdateInitState
-extern void MemoryManager_Deallocate(void *cbuffer, void *ptr, int zero);  // MemoryManager::Deallocate
 
 extern void *ConcreteFormFactory_BGSDualCastData_133_vftable;  // ConcreteFormFactory vtable
-extern void *MemoryManager_Instance_cbuffer;  // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;  // MemoryManager initFence
 
 // Deleting destructor for ConcreteObjectFormFactory<BGSDualCastData,133,95,2>
 // src: PDB 1.10.155
@@ -934,11 +922,7 @@ void *ConcreteObjectFormFactory_BGSDualCastData_133_95_2_scalar_deleting_dtor(vo
 
     if (shouldDeallocate & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, thisPtr, 0);
+        operator delete(thisPtr);
     }
 
     return thisPtr;
@@ -947,12 +931,8 @@ void *ConcreteObjectFormFactory_BGSDualCastData_133_95_2_scalar_deleting_dtor(vo
 // @f4 0x14006c210
 namespace ns_BGSDualCastData_scalar_deleting_dtor {
 extern "C" char BGSDualCastData_vftable[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" void TESForm_ClearData(void*);
 extern "C" void TESBoundObject_dtor(void*);
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void MemoryManager_Deallocate(void*, void*, void*);
 struct BGSDualCastData { void* vtbl; };
 BGSDualCastData* BGSDualCastData_scalar_deleting_dtor(BGSDualCastData* self, uint32_t flags)
 {
@@ -960,9 +940,7 @@ BGSDualCastData* BGSDualCastData_scalar_deleting_dtor(BGSDualCastData* self, uin
     TESForm_ClearData(self);
     TESBoundObject_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, nullptr);
+        operator delete(self);
     }
     return self;
 }

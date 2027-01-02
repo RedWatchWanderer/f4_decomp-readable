@@ -70,20 +70,6 @@ struct hknpBody {
 };
 
 // src: PC_PDB_2019 (class name)
-struct hknpMaterial {
-    uint64_t m_name_m_stringAndFlag;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t m_surfaceVelocity;
-    uint64_t unk38;
-    uint64_t m_userData;
-    uint64_t unk48;
-};
-
-// src: PC_PDB_2019 (class name)
 class hknpShape;
 
 // src: PC_PDB_2019 (class name)
@@ -318,28 +304,6 @@ struct hknpManifoldSolverInfo
 
 // src: PC_PDB_2019 hknpContactPointSolverProperties (hknpConvexConvexCollisionCache.inl:363-389);
 //      out-of-line copies 0x1416d4f00, 0x1416d4e10, 0x1416d51c0, 0x1416d52e0
-struct hknpContactPointSolverProperties
-{
-	__forceinline float* getImpulsesApplied()
-	{
-		return (float*)this;
-	}
-
-	__forceinline float* getDistanceOffsets(int numContactPoints)
-	{
-		return hkAddByteOffset((float*)this, getSizeOfBuffer(numContactPoints));
-	}
-
-	__forceinline float* getPrevFrameRhs(int numContactPoints)
-	{
-		return hkAddByteOffset((float*)this, 2 * getSizeOfBuffer(numContactPoints));
-	}
-
-	static __forceinline int getSizeOfBuffer(int numContactPoints)
-	{
-		return int(HK_NEXT_MULTIPLE_OF(4, numContactPoints) * sizeof(float));
-	}
-};
 
 struct hknpManifoldCollisionCache : public hknpGskCollisionCache
 {
@@ -697,13 +661,6 @@ namespace hkcdGsk {
 	struct Cache;
 }
 struct hknpManifoldCollisionCache;
-namespace hkcdGsk {
-	struct Cache
-	{
-		unsigned char m_vertexIds[4];
-		unsigned char m_dimAb;
-	};
-}
 struct hknpManifoldCollisionCache : public hknpGskCollisionCache
 {
 	void setNumContactPoints(int numContacts, bool keepImpulses);

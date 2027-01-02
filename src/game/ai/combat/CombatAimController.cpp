@@ -12,6 +12,7 @@
 #include <intrin.h>
 #include <float.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <new>
 #include "NiRefObject.h"
@@ -370,9 +371,9 @@ extern float AITimer_fTimer;
 
 void CombatAimController_Update(CombatAimController* apThis)
 {
-	float v0 = AITimer_fTimer;
+	float timer = AITimer_fTimer;
 	apThis->UpdateTimer_fTargetTime = 0;
-	apThis->UpdateTimer_fStartTime = v0;
+	apThis->UpdateTimer_fStartTime = timer;
 }
 }   // namespace ns_CombatAimController_Update
 
@@ -408,14 +409,14 @@ public:
       ptr->Release();
   }
   void Set(T *value) throw() {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      ptr = value;
-      if (old)
-        old->Release();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          ptr = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -915,20 +916,6 @@ void CombatAimController::Unregister()
 
 // @f4 0x140ff0af0  game/ai/combat/CombatAimController.cpp:108
 namespace ns_CombatAimController_Clone {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState) throw();
-
-// The engine's heap, set up on first use.
-inline MemoryManager* GetMemoryManager() throw()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 // How many counted objects exist.
 extern long NiRefObject_ms_uiObjects;
 
@@ -937,8 +924,6 @@ class NiRefObject {
 public:
     NiRefObject() throw() : m_uiRefCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
     virtual ~NiRefObject() throw();
-
-    void* operator new(size_t size) throw() { return GetMemoryManager()->Allocate(size, 0, false); }
 
     uint32_t m_uiRefCount;
 };
@@ -1288,12 +1273,8 @@ namespace ns_CombatTrackTargetAimController_Clone {
 class AimControllerOwner;
 class CombatTrackTargetAimController;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern volatile long NiRefObject_ms_uiObjects;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void CombatController_AddAimController(AimControllerOwner* owner, CombatTrackTargetAimController* controller);
 
 class NiRefObject {
@@ -1349,11 +1330,7 @@ private:
 // src: RTTI (owning class); reasoned name from copying the controller and registering the result.
 CombatTrackTargetAimController* CombatTrackTargetAimController::Clone()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(*this), 0, false);
+    void* storage = operator new(sizeof(*this));
     CombatTrackTargetAimController* clone = storage ? ::new (storage) CombatTrackTargetAimController(*this) : nullptr;
     if (clone->pCombatController) {
         CombatController_AddAimController(clone->pCombatController, clone);
@@ -1761,11 +1738,7 @@ struct CombatMeleeAimController;
 struct Object2;
 
 extern "C" void CombatController_AddAimController(void*, CombatMeleeAimController*);
-extern "C" void* MemoryManager_Allocate(void*, uint64_t, uint32_t, bool);
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
 
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
 extern "C" long NiRefObject_ms_uiObjects;
 extern "C" unsigned char NiRefObject_vftable[];
 extern "C" unsigned char CombatAimController_vftable[];
@@ -1815,10 +1788,7 @@ struct Object2
 
 CombatMeleeAimController* CombatMeleeAimController_Clone(Object2* apArg1)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    CombatMeleeAimController* clone = (CombatMeleeAimController*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x50, 0, false);
+    CombatMeleeAimController* clone = (CombatMeleeAimController*)operator new(0x50);
     CombatMeleeAimController* result;
 
     if (clone != 0)
@@ -2378,12 +2348,6 @@ bool CombatProjectileAimController::CalculateFireLocationOffset(const Actor *apA
 
 // @f4 0x140ff3180  game/ai/combat/CombatAimController.cpp:115
 namespace ns_CombatProjectileAimController_Clone {
-class MemoryManager;
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVCombatProjectileAimController@@, a CombatAimController); fields from this function
 class CombatController;
 struct CombatProjectileAimController {
@@ -2398,10 +2362,7 @@ void CombatController_AddAimController(void* owner, CombatProjectileAimControlle
 // the controller on the engine heap (0xD0 bytes) and registers it with its owner at +0x10 when it has one.
 CombatProjectileAimController* CombatProjectileAimController_Clone(CombatProjectileAimController* controller)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xd0, 0, false);
+    void* memory = operator new(0xd0);
     CombatProjectileAimController* paimController = memory ? CombatProjectileAimController_ctor_CombatAimController(memory, controller) : 0;
     if (paimController->pCombatController) {
         CombatController_AddAimController(paimController->pCombatController, paimController);
@@ -2551,71 +2512,47 @@ void CombatProjectileAimController_FinishLoadGame(__int64 self)
 {
     struct { __int64 q[8]; } spattacker;
     unsigned int v1007;
-    __int64 v1008;
-    unsigned int v1009;
     __int64 v1010;
     __int64 v1011;
     __int64 v1039;
-    HandleManager* v1040;
+    HandleManager* combatController;
     __int64 v1041;
     unsigned int count2;
     __int64 table2;
-    __int64 v1044;
     int v_lh0;
-    __int64 v1045;
     __int64 v1046;
     unsigned int v1047;
     __int64 v1048;
     __int64 v1049;
     __int64 v1050;
     __int64 v1051;
-    __int64 v1065;
-    __int64 v1078;
     unsigned int v1080;
-    __int64 v1081;
     __int64 v1082;
     __int64 v1087;
-    unsigned int v1096;
-    __int64 v1097;
-    __int64 v1098;
-    __int64 v1099;
     __int64 v1104;
-    __int64 v1116;
-    unsigned char v1128;
-    __int64 v1129;
-    __int64 v1130;
-    unsigned int v1131;
     __int64 objectByName;
-    __int64 v1145;
-    __int64 v1146;
     __int64 v1160;
-    unsigned int v1161;
-    __int64 v1163;
     unsigned char t1;
     __int64 t31;
     unsigned int t33;
     v1007 = (unsigned int)(*(int*)BSFixedString_QEmptyString_local_static_guard);
-    v1008 = self;
     t1 = (unsigned char)((unsigned char)(v1007) & (unsigned char)1);
     if (t1 == (unsigned char)0) {
-        v1009 = v1007 | (unsigned int)1;
         v1010 = (__int64)"";
         v1011 = (__int64)BSFixedString_QEmptyString_empty;
-        *(int*)BSFixedString_QEmptyString_local_static_guard = (int)(v1009);
+        *(int*)BSFixedString_QEmptyString_local_static_guard = (int)(v1007 | (unsigned int)1);
         BSFixedString_ctor_char(v1011, v1010);
         atexit((void(*)())(uintptr_t)atexit_BSFixedString_QEmptyString_empty);
     }
     v1039 = *(__int64*)BSFixedString_QEmptyString_empty;
-    if (*(__int64*)((char*)(v1008) + 200) != v1039) {
-        v1040 = *(HandleManager**)((char*)(v1008) + 16);
+    if (*(__int64*)((char*)(self) + 200) != v1039) {
+        combatController = *(HandleManager**)((char*)(self) + 16);
         v1041 = (unsigned int)0;
-        if (v1040 != (__int64)0) {
-            count2 = v1040->count;
-            table2 = (__int64)v1040->table;
-            v1044 = (__int64)BSUntypedPointerHandle_21_5_hNull;
+        if (combatController != (__int64)0) {
+            count2 = combatController->count;
+            table2 = (__int64)combatController->table;
             v_lh0 = (int)(count2);
-            v1045 = (__int64)&v_lh0;
-            v1046 = (table2 != (__int64)0) ? v1044 : v1045;
+            v1046 = (table2 != (__int64)0) ? (__int64)BSUntypedPointerHandle_21_5_hNull : (__int64)&v_lh0;
             *(__int64*)((char*)((__int64)&spattacker) + 16) = table2;
             v1047 = (unsigned int)(*(int*)((char*)(v1046)));
             *(int*)((char*)((__int64)&spattacker) + 24) = (int)(v1047);
@@ -2642,44 +2579,28 @@ void CombatProjectileAimController_FinishLoadGame(__int64 self)
         }
         if (v1049 != (__int64)0) {
             if (*(__int64*)((char*)(v1049) + 768) != (__int64)0) {
-                v1065 = v1049;
-                v1039 = (__int64)((Actor *)v1065)->Get3D();
+                v1039 = (__int64)((Actor *)v1049)->Get3D();
                 if (v1039 != (__int64)0) {
-                    v1078 = *(__int64*)FixedStrings_strProjectileNode;
-                    if (*(__int64*)((char*)(v1008) + 200) == v1078) {
-                        v1080 = (unsigned int)(*(unsigned char*)((char*)(v1008) + 48));
-                        v1081 = v1049;
+                    if (*(__int64*)((char*)(self) + 200) == *(__int64*)FixedStrings_strProjectileNode) {
+                        v1080 = (unsigned int)(*(unsigned char*)((char*)(self) + 48));
                         v1082 = *(__int64*)((char*)(v1049) + 768);
-                        v1087 = (__int64)(&((Actor *)v1081)->GetBiped());
-                        v1096 = v1080;
-                        v1097 = v1049;
-                        v1098 = v1087;
-                        v1099 = v1082;
-                        v1104 = AIProcess_GetWeaponBone(v1099, v1097, v1098, (int)(v1096));
+                        v1087 = (__int64)(&((Actor *)v1049)->GetBiped());
+                        v1104 = AIProcess_GetWeaponBone(v1082, v1049, v1087, (int)(v1080));
                         if (v1104 != (__int64)0) goto LocalL;
                     }
-                    v1116 = v1049;
-                    v1104 = (__int64)((Actor *)v1116)->Get3D();
+                    v1104 = (__int64)((Actor *)v1049)->Get3D();
                     LocalL:;
-                    v1128 = (unsigned char)1;
-                    v1129 = v1008 + (__int64)200;
-                    v1130 = v1104;
-                    v1131 = (unsigned int)(v1128);
-                    objectByName = (__int64)BSUtilities_GetObjectByName((void*)(v1130), (void*)(v1129), true, true);
-                    v1145 = v1008 + (__int64)184;
-                    v1146 = objectByName;
-                    v1039 = NiPointer_NiAVObject_operator_assign_BGSObjectInstanceExtra(v1145, v1146);
+                    objectByName = (__int64)BSUtilities_GetObjectByName((void*)(v1104), (void*)(self + (__int64)200), true, true);
+                    v1039 = NiPointer_NiAVObject_operator_assign_BGSObjectInstanceExtra(self + (__int64)184, objectByName);
                 }
             }
         }
         if (v1041 != (__int64)0) {
             v1160 = v1041 + (__int64)32;
-            v1161 = (unsigned int)(-1);
             t31 = (__int64)&*(int*)((char*)(v1160) + 8);
             v1039 = (__int64)(uint32_t)_InterlockedDecrement((long*)(t31));
             t33 = (unsigned int)(v1039) & 1023;
             if (t33 == (unsigned int)0) {
-                v1163 = *(__int64*)((char*)(v1160));
                 v1039 = ((NiRefObject*)(v1160))->DeleteThis();
             }
         }
@@ -2767,10 +2688,10 @@ void CombatProjectileAimController::CalculateAimOffset(Actor *apTarget, const Ni
       eadjacentLOSLocation = BSRandom_UnsignedInt() < 0x7fffffffu ? ACTOR_LOS_LOCATION_HEAD : ACTOR_LOS_LOCATION_FEET;
     NiPoint3 adjacentAttackOffset = CombatUtilities_GetTargetAttackOffset(apTarget, eadjacentLOSLocation);
     NiPoint3 vec = adjacentAttackOffset - arTargetAttackOffset;
-    float blend = BSRandom_Float(0.0f, fCombatAimProjectileVarianceLocationMult_uValue_str * fAimVariance);
-    float weight = 1.0f - blend;
-    AimOffset += vec * blend;
-    faimLocationVarianceMult = weight * faimLocationVarianceMult + blend * pCombatAimProjectileVarianceMultArray[eadjacentLOSLocation]->value;
+    float fattackOffsetMult = BSRandom_Float(0.0f, fCombatAimProjectileVarianceLocationMult_uValue_str * fAimVariance);
+    float weight = 1.0f - fattackOffsetMult;
+    AimOffset += vec * fattackOffsetMult;
+    faimLocationVarianceMult = weight * faimLocationVarianceMult + fattackOffsetMult * pCombatAimProjectileVarianceMultArray[eadjacentLOSLocation]->value;
   }
   float foffset = Actor_GetWidth(apTarget) * (faimLocationVarianceMult * fAimVariance) * 0.5f;
   AimOffset +=
@@ -3381,10 +3302,6 @@ struct Trace {
     unsigned status;
     NiPoint2 time;
 };
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
 extern void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator*);
 extern void BSTArrayBase_ctor(BSTArrayBase*);
 extern bool BSTArrayHeapAllocator_Allocate(BSTArrayHeapAllocator*, unsigned, unsigned);
@@ -3419,8 +3336,7 @@ static inline Trace* InitializeTrace(Trace* trace)
 }
 static inline Trace* NewTrace()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    Trace* trace = static_cast<Trace*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Trace), 0, false));
+    Trace* trace = static_cast<Trace*>(operator new(sizeof(Trace)));
     return trace ? InitializeTrace(trace) : 0;
 }
 static inline void ResizeSegments(Samples& samples, unsigned count)
@@ -3527,6 +3443,15 @@ int CombatAimController_lambda_c801f881_operator_call(Target** slot)
 }   // namespace ns_CombatAimController_lambda_c801f881_operator_call
 
 // @f4 0x140ff5f50  game/ai/combat/CombatAimController.cpp:388
+struct BGSWorldLocation
+{
+    uint32_t Point_x; // +0x0
+    uint32_t Point_y; // +0x4
+    uint32_t Point_z; // +0x8
+    char padC[0x4];
+    uint64_t pSpace; // +0x10
+};
+
 extern "C" void* TESObjectREFR_GetWorldLocation(void* self, void* out);
 
 struct Out {
@@ -3542,10 +3467,11 @@ extern "C" bool GetWorldLocation(void* apRef, Out* arWorldLoc)
     uint8_t buf[0x20];
     void* result = TESObjectREFR_GetWorldLocation(apRef, buf);
     uint8_t* src = reinterpret_cast<uint8_t*>(result);
-    arWorldLoc->Point_x = *reinterpret_cast<uint32_t*>(src);
-    arWorldLoc->Point_y = *reinterpret_cast<uint32_t*>(src + 4);
-    uint32_t v = *reinterpret_cast<uint32_t*>(src + 8);
-    uint64_t q = *reinterpret_cast<uint64_t*>(src + 0x10);
+    BGSWorldLocation* pBGSWorldLocation = reinterpret_cast<BGSWorldLocation*>(src);
+    arWorldLoc->Point_x = pBGSWorldLocation->Point_x;
+    arWorldLoc->Point_y = pBGSWorldLocation->Point_y;
+    uint32_t v = pBGSWorldLocation->Point_z;
+    uint64_t q = pBGSWorldLocation->pSpace;
     arWorldLoc->pSpace = q;
     arWorldLoc->Point_z = v;
     return true;
@@ -4251,6 +4177,18 @@ template BSTArray<BSTTuple<NiPoint3,NiPoint3>, BSTArrayHeapAllocator>::BSTArray(
 
 // @f4 0x140ff7510
 namespace ns_CombatProjectileAimController_ctor_CombatAimController {
+struct CombatProjectileAimController
+{
+    char pad0[0x24];
+    uint32_t hTarget; // +0x24
+    char pad28[0xC];
+    uint32_t Flags; // +0x34
+    uint64_t UpdateTimer; // +0x38
+    char pad40[0x78];
+    uint64_t spFireNode; // +0xB8
+    uint32_t fBlockedTimeStamp; // +0xC0
+};
+
 extern uint8_t NiRefObject_vftable[];
 extern uint8_t CombatAimController_vftable[];
 extern uint8_t CombatProjectileAimController_vftable[];
@@ -4260,55 +4198,58 @@ void BSFixedString_ctor_2(uint64_t, uint64_t);
 uint64_t * CombatProjectileAimController_ctor_CombatAimController(uint64_t *self,int64_t argument2)
 
 {
-  *(uint32_t *)(self + 1) = 0;
+  CombatProjectileAimController* pCombatProjectileAimController = reinterpret_cast<CombatProjectileAimController*>(argument2);
+  fields::CombatProjectileAimController* pThis = reinterpret_cast<fields::CombatProjectileAimController*>(self);
+  fields::CombatProjectileAimController* pOther = reinterpret_cast<fields::CombatProjectileAimController*>(argument2);
+  pThis->m_uiRefCount = 0;
   *self = (uint64_t)NiRefObject_vftable;
   _InterlockedIncrement((long *)(&NiRefObject_ms_uiObjects));
   *self = (uint64_t)CombatAimController_vftable;
-  self[2] = *(uint64_t *)(argument2 + 0x10);
-  *(uint32_t *)(self + 3) = *(uint32_t *)(argument2 + 0x18);
-  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->AimLocation_y = *(uint32_t *)(argument2 + 0x1c);
-  *(uint32_t *)(self + 4) = *(uint32_t *)(argument2 + 0x20);
-  ((fields::CombatProjectileAimController *)self)->hTarget_iBits = *(uint32_t *)(argument2 + 0x24);
+  reinterpret_cast<uint64_t&>(pThis->pCombatController) = reinterpret_cast<uint64_t&>(pOther->pCombatController);
+  reinterpret_cast<uint32_t&>(pThis->AimLocation_x) = reinterpret_cast<uint32_t&>(pOther->AimLocation_x);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->AimLocation_y = reinterpret_cast<uint32_t&>(pOther->AimLocation_y);
+  reinterpret_cast<uint32_t&>(pThis->AimLocation_z) = reinterpret_cast<uint32_t&>(pOther->AimLocation_z);
+  ((fields::CombatProjectileAimController *)self)->hTarget_iBits = pCombatProjectileAimController->hTarget;
   *(uint32_t *)(self + 5) = *(uint32_t *)(argument2 + 0x28);
   *(uint32_t *)&((fields::CombatProjectileAimController *)self)->eCurrentPriority = *(uint32_t *)(argument2 + 0x2c);
-  *(uint32_t *)(self + 6) = *(uint32_t *)(argument2 + 0x30);
-  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->Flags_Flags = *(uint32_t *)(argument2 + 0x34);
-  self[7] = *(uint64_t *)(argument2 + 0x38);
+  pThis->uiOwnerID = pOther->uiOwnerID;
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->Flags_Flags = pCombatProjectileAimController->Flags;
+  self[7] = pCombatProjectileAimController->UpdateTimer;
   *self = (uint64_t)CombatProjectileAimController_vftable;
-  self[8] = *(uint64_t *)(argument2 + 0x40);
-  *(uint32_t *)(self + 9) = *(uint32_t *)(argument2 + 0x48);
-  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->fProjectileRadius = *(uint32_t *)(argument2 + 0x4c);
-  *(uint32_t *)(self + 10) = *(uint32_t *)(argument2 + 0x50);
-  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->AnticipatedLocation_x = *(uint32_t *)(argument2 + 0x54);
-  *(uint32_t *)(self + 0xb) = *(uint32_t *)(argument2 + 0x58);
-  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->AnticipatedLocation_z = *(uint32_t *)(argument2 + 0x5c);
-  *(uint32_t *)(self + 0xc) = *(uint32_t *)(argument2 + 0x60);
-  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->AnticipatedRotation_y = *(uint32_t *)(argument2 + 100);
-  *(uint32_t *)(self + 0xd) = *(uint32_t *)(argument2 + 0x68);
+  reinterpret_cast<uint64_t&>(pThis->pProjectile) = reinterpret_cast<uint64_t&>(pOther->pProjectile);
+  reinterpret_cast<uint32_t&>(pThis->fProjectileSpeed) = reinterpret_cast<uint32_t&>(pOther->fProjectileSpeed);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->fProjectileRadius = reinterpret_cast<uint32_t&>(pOther->fProjectileRadius);
+  reinterpret_cast<uint32_t&>(pThis->fProjectileDelay) = reinterpret_cast<uint32_t&>(pOther->fProjectileDelay);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->AnticipatedLocation_x = reinterpret_cast<uint32_t&>(pOther->AnticipatedLocation_x);
+  reinterpret_cast<uint32_t&>(pThis->AnticipatedLocation_y) = reinterpret_cast<uint32_t&>(pOther->AnticipatedLocation_y);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->AnticipatedLocation_z = reinterpret_cast<uint32_t&>(pOther->AnticipatedLocation_z);
+  reinterpret_cast<uint32_t&>(pThis->AnticipatedRotation_x) = reinterpret_cast<uint32_t&>(pOther->AnticipatedRotation_x);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->AnticipatedRotation_y = reinterpret_cast<uint32_t&>(pOther->AnticipatedRotation_y);
+  reinterpret_cast<uint32_t&>(pThis->AnticipatedRotation_z) = reinterpret_cast<uint32_t&>(pOther->AnticipatedRotation_z);
   *(uint64_t *)((int64_t)self + 0x6c) = *(uint64_t *)(argument2 + 0x6c);
-  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->AnticipatedFireLocation_x = *(uint32_t *)(argument2 + 0x74);
-  *(uint32_t *)(self + 0xf) = *(uint32_t *)(argument2 + 0x78);
-  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->AnticipatedFireLocation_z = *(uint32_t *)(argument2 + 0x7c);
-  *(uint32_t *)(self + 0x10) = *(uint32_t *)(argument2 + 0x80);
-  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->TargetLocation_y = *(uint32_t *)(argument2 + 0x84);
-  *(uint32_t *)(self + 0x11) = *(uint32_t *)(argument2 + 0x88);
-  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->TargetLocationOffset_x = *(uint32_t *)(argument2 + 0x8c);
-  *(uint32_t *)(self + 0x12) = *(uint32_t *)(argument2 + 0x90);
-  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->TargetLocationOffset_z = *(uint32_t *)(argument2 + 0x94);
-  *(uint32_t *)(self + 0x13) = *(uint32_t *)(argument2 + 0x98);
-  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->AimOffset_y = *(uint32_t *)(argument2 + 0x9c);
-  *(uint32_t *)(self + 0x14) = *(uint32_t *)(argument2 + 0xa0);
-  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->fImpactTime = *(uint32_t *)(argument2 + 0xa4);
-  *(uint32_t *)(self + 0x15) = *(uint32_t *)(argument2 + 0xa8);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->AnticipatedFireLocation_x = reinterpret_cast<uint32_t&>(pOther->AnticipatedFireLocation_x);
+  reinterpret_cast<uint32_t&>(pThis->AnticipatedFireLocation_y) = reinterpret_cast<uint32_t&>(pOther->AnticipatedFireLocation_y);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->AnticipatedFireLocation_z = reinterpret_cast<uint32_t&>(pOther->AnticipatedFireLocation_z);
+  reinterpret_cast<uint32_t&>(pThis->TargetLocation_x) = reinterpret_cast<uint32_t&>(pOther->TargetLocation_x);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->TargetLocation_y = reinterpret_cast<uint32_t&>(pOther->TargetLocation_y);
+  reinterpret_cast<uint32_t&>(pThis->TargetLocation_z) = reinterpret_cast<uint32_t&>(pOther->TargetLocation_z);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->TargetLocationOffset_x = reinterpret_cast<uint32_t&>(pOther->TargetLocationOffset_x);
+  reinterpret_cast<uint32_t&>(pThis->TargetLocationOffset_y) = reinterpret_cast<uint32_t&>(pOther->TargetLocationOffset_y);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->TargetLocationOffset_z = reinterpret_cast<uint32_t&>(pOther->TargetLocationOffset_z);
+  reinterpret_cast<uint32_t&>(pThis->AimOffset_x) = reinterpret_cast<uint32_t&>(pOther->AimOffset_x);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->AimOffset_y = reinterpret_cast<uint32_t&>(pOther->AimOffset_y);
+  reinterpret_cast<uint32_t&>(pThis->AimOffset_z) = reinterpret_cast<uint32_t&>(pOther->AimOffset_z);
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->fImpactTime = reinterpret_cast<uint32_t&>(pOther->fImpactTime);
+  reinterpret_cast<uint32_t&>(pThis->fFireTime) = reinterpret_cast<uint32_t&>(pOther->fFireTime);
   *(uint64_t *)((int64_t)self + 0xac) = *(uint64_t *)(argument2 + 0xac);
-  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->fAimVariance = *(uint32_t *)(argument2 + 0xb4);
-  self[0x17] = *(uint64_t *)(argument2 + 0xb8);
-  int64_t value1 = *(int64_t *)(argument2 + 0xb8);
-  if (value1 != 0) {
-        _InterlockedIncrement((long *)((int *)(value1 + 8)));
+  *(uint32_t *)&((fields::CombatProjectileAimController *)self)->fAimVariance = reinterpret_cast<uint32_t&>(pOther->fAimVariance);
+  self[0x17] = pCombatProjectileAimController->spFireNode;
+  int64_t fireNode = *(int64_t *)(argument2 + 0xb8);
+  if (fireNode != 0) {
+        _InterlockedIncrement((long *)((int *)(fireNode + 8)));
   }
-  self[0x17] = value1;
-  *(uint32_t *)(self + 0x18) = *(uint32_t *)(argument2 + 0xc0);
+  self[0x17] = fireNode;
+  *(uint32_t *)(self + 0x18) = pCombatProjectileAimController->fBlockedTimeStamp;
   BSFixedString_ctor_2((uint64_t)(self + 0x19),(uint64_t)(argument2 + 200));
   return self;
 }
@@ -4447,10 +4388,11 @@ extern unsigned char CombatAimControllerBase_vftable[];
 
 uint64_t CombatProjectileAimController_dtor(uint64_t self)
 {
+    fields::CombatProjectileAimController* pThis = reinterpret_cast<fields::CombatProjectileAimController*>(self);
     BSFixedString_dtor((self + 0xc8));
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0xb8);
-    if (value2 == 0) {
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t fireNode = *reinterpret_cast<const uint64_t*>(self + 0xb8);
+    if (fireNode == 0) {
+        const uint64_t value3 =reinterpret_cast<const uint64_t&>(pThis->pCombatController);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimController_vftable);
         if (value3 == 0) {
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
@@ -4460,9 +4402,9 @@ uint64_t CombatProjectileAimController_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
         return CombatObjectBase_dtor(self);
     }
-    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(value2 + 0x8)->fetch_sub(1) - 1;
+    const uint32_t atomicValue3 = reinterpret_cast<std::atomic<uint32_t>*>(fireNode + 0x8)->fetch_sub(1) - 1;
     if (atomicValue3 != 0) {
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+        const uint64_t value4 = reinterpret_cast<const uint64_t&>(pThis->pCombatController);
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimController_vftable);
         if (value4 == 0) {
             *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
@@ -4472,15 +4414,14 @@ uint64_t CombatProjectileAimController_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
         return CombatObjectBase_dtor(self);
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(value2);
-    const uint64_t callResult2 = reinterpret_cast<NiRefObject*>(value2)->DeleteThis();
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t callResult2 = reinterpret_cast<NiRefObject*>(fireNode)->DeleteThis();
+    const uint64_t combatController =reinterpret_cast<const uint64_t&>(pThis->pCombatController);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimController_vftable);
-    if (value6 == 0) {
+    if (combatController == 0) {
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
         return CombatObjectBase_dtor(self);
     }
-    CombatController_RemoveAimController(value6, self);
+    CombatController_RemoveAimController(combatController, self);
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(CombatAimControllerBase_vftable);
     return CombatObjectBase_dtor(self);
 }
@@ -4642,11 +4583,6 @@ int BSContainer_ArrayElementDeleter_operator_call_CombatProjectileDebugData(void
 
 // @f4 0x140ff7db0
 namespace ns_AutoRegisterCombatObject_CombatAimController_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAimController;
 
 class CombatObjectBase;
@@ -4704,10 +4640,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatAimController>* ob
 {
     object->AutoRegisterCombatObject<CombatAimController>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4715,11 +4648,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatAimController>* ob
 
 // @f4 0x140ff7e00
 namespace ns_AutoRegisterCombatObject_CombatDisableAimController_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatDisableAimController;
 
 class CombatObjectBase;
@@ -4777,10 +4705,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatDisableAimControll
 {
     object->AutoRegisterCombatObject<CombatDisableAimController>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4788,11 +4713,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatDisableAimControll
 
 // @f4 0x140ff7e50
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatMatchTargetAimController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMatchTargetAimController;
 
 class CombatObjectBase;
@@ -4850,10 +4770,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMatchTargetAimCont
 {
     object->AutoRegisterCombatObject<CombatMatchTargetAimController>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4861,11 +4778,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMatchTargetAimCont
 
 // @f4 0x140ff7ea0
 namespace ns_AutoRegisterCombatObject_CombatMeleeAimController_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMeleeAimController;
 
 class CombatObjectBase;
@@ -4923,10 +4835,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMeleeAimController
 {
     object->AutoRegisterCombatObject<CombatMeleeAimController>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4934,11 +4843,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatMeleeAimController
 
 // @f4 0x140ff7ef0
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatProjectileAimController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatProjectileAimController;
@@ -4996,10 +4900,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatProjectileAimContr
 {
     object->AutoRegisterCombatObject<CombatProjectileAimController>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5007,11 +4908,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatProjectileAimContr
 
 // @f4 0x140ff7f40
 namespace ns_AutoRegisterCombatObject_CombatProjectileDebugData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatProjectileDebugData;
@@ -5069,10 +4965,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatProjectileDebugDat
 {
     object->AutoRegisterCombatObject<CombatProjectileDebugData>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5080,11 +4973,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatProjectileDebugDat
 
 // @f4 0x140ff7f90
 namespace ns_AutoRegisterCombatObject_scalar_deleting_dtor_CombatTrackTargetAimController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatTrackTargetAimController;
@@ -5142,10 +5030,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatTrackTargetAimCont
 {
     object->AutoRegisterCombatObject<CombatTrackTargetAimController>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5153,11 +5038,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatTrackTargetAimCont
 
 // @f4 0x140ff7fe0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatAimController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAimController;
 
 class CombatObjectBase;
@@ -5206,10 +5086,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatAimController, BSTCreat
 {
     object->AutoRegisterCreator<CombatAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5217,11 +5094,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatAimController, BSTCreat
 
 // @f4 0x140ff8030
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatDisableAimController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatDisableAimController;
 
 class CombatObjectBase;
@@ -5270,10 +5142,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatDisableAimController, B
 {
     object->AutoRegisterCreator<CombatDisableAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5281,11 +5150,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatDisableAimController, B
 
 // @f4 0x140ff8080
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMatchTargetAimController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMatchTargetAimController;
 
 class CombatObjectBase;
@@ -5334,10 +5198,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatMatchTargetAimControlle
 {
     object->AutoRegisterCreator<CombatMatchTargetAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5345,11 +5206,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatMatchTargetAimControlle
 
 // @f4 0x140ff80d0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatMeleeAimController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMeleeAimController;
 
 class CombatObjectBase;
@@ -5398,10 +5254,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatMeleeAimController, BST
 {
     object->AutoRegisterCreator<CombatMeleeAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5409,11 +5262,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatMeleeAimController, BST
 
 // @f4 0x140ff8120
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatProjectileAimController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatProjectileAimController;
@@ -5462,10 +5310,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatProjectileAimController
 {
     object->AutoRegisterCreator<CombatProjectileAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5473,11 +5318,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatProjectileAimController
 
 // @f4 0x140ff8170
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatProjectileDebugData {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatProjectileDebugData;
@@ -5526,10 +5366,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatProjectileDebugData, BS
 {
     object->AutoRegisterCreator<CombatProjectileDebugData, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5537,11 +5374,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatProjectileDebugData, BS
 
 // @f4 0x140ff81c0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatTrackTargetAimController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatTrackTargetAimController;
@@ -5590,10 +5422,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatTrackTargetAimControlle
 {
     object->AutoRegisterCreator<CombatTrackTargetAimController, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5601,11 +5430,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatTrackTargetAimControlle
 
 // @f4 0x140ff8210
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAimController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAimController;
 
 class CombatObjectBase;
@@ -5645,10 +5469,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatAimCo
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatAimController, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5658,12 +5479,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatAimCo
 // AutoRegisterFactory_scalar_deleting_dtor_CombatDisableAimController: deleting destructor of the auto-registered creator for CombatDisableAimController
 // objects. Unwinds to IBSTCreator<CombatObjectBase>, then returns the object to its pool when
 // bit 0 of a_flags asks for it.
-
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
 class CombatObjectBase;
 
@@ -5684,21 +5499,13 @@ CombatDisableAimControllerCreator* CombatDisableAimControllerCreator::AutoRegist
 {
     this->IBSTCreator<CombatObjectBase>::~IBSTCreator();
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
     return this;
 }
 
 // @f4 0x140ff82b0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMatchTargetAimController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMatchTargetAimController;
 
 class CombatObjectBase;
@@ -5738,10 +5545,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatMatch
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatMatchTargetAimController, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5749,11 +5553,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatMatch
 
 // @f4 0x140ff8300
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatMeleeAimController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMeleeAimController;
 
 class CombatObjectBase;
@@ -5793,10 +5592,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatMelee
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatMeleeAimController, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5804,11 +5600,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatMelee
 
 // @f4 0x140ff8350
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatProjectileAimController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatProjectileAimController;
@@ -5848,10 +5639,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatProje
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatProjectileAimController, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5859,11 +5647,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatProje
 
 // @f4 0x140ff83a0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatProjectileDebugData {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatProjectileDebugData;
@@ -5903,10 +5686,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatProje
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatProjectileDebugData, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5914,11 +5694,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatProje
 
 // @f4 0x140ff83f0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatTrackTargetAimController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatTrackTargetAimController;
@@ -5958,10 +5733,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatTrack
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatTrackTargetAimController, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5969,11 +5741,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatTrack
 
 // @f4 0x140ff8440
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatAimController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAimController;
 
 class CombatObjectBase;
@@ -6002,10 +5769,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatAimController, CombatObje
 {
     object->BSTDerivedCreator<CombatAimController, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6013,11 +5777,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatAimController, CombatObje
 
 // @f4 0x140ff8490
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatDisableAimController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatDisableAimController;
 
 class CombatObjectBase;
@@ -6046,10 +5805,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatDisableAimController, Com
 {
     object->BSTDerivedCreator<CombatDisableAimController, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6057,11 +5813,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatDisableAimController, Com
 
 // @f4 0x140ff84e0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMatchTargetAimController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMatchTargetAimController;
 
 class CombatObjectBase;
@@ -6090,10 +5841,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMatchTargetAimController,
 {
     object->BSTDerivedCreator<CombatMatchTargetAimController, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6101,11 +5849,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMatchTargetAimController,
 
 // @f4 0x140ff8530
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatMeleeAimController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatMeleeAimController;
 
 class CombatObjectBase;
@@ -6134,10 +5877,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMeleeAimController, Comba
 {
     object->BSTDerivedCreator<CombatMeleeAimController, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6145,11 +5885,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatMeleeAimController, Comba
 
 // @f4 0x140ff8580
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatProjectileAimController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatProjectileAimController;
@@ -6178,10 +5913,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatProjectileAimController, 
 {
     object->BSTDerivedCreator<CombatProjectileAimController, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6189,11 +5921,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatProjectileAimController, 
 
 // @f4 0x140ff85d0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatProjectileDebugData {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatProjectileDebugData;
@@ -6222,10 +5949,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatProjectileDebugData, Comb
 {
     object->BSTDerivedCreator<CombatProjectileDebugData, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6233,11 +5957,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatProjectileDebugData, Comb
 
 // @f4 0x140ff8620
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatTrackTargetAimController {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatObjectBase;
 
 class CombatTrackTargetAimController;
@@ -6266,10 +5985,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatTrackTargetAimController,
 {
     object->BSTDerivedCreator<CombatTrackTargetAimController, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6281,10 +5997,6 @@ extern "C" void* CombatAimController_vftable;
 extern "C" void* CombatAimControllerBase_vftable;
 extern "C" void CombatController_RemoveAimController(void* self, void* owner);
 extern "C" void CombatObjectBase_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 class CombatController;
 struct CombatAimController {
@@ -6303,10 +6015,7 @@ extern "C" CombatAimController* CombatAimController_scalar_deleting_dtor(CombatA
     self->vtable = &CombatAimControllerBase_vftable;
     CombatObjectBase_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6314,12 +6023,6 @@ extern "C" CombatAimController* CombatAimController_scalar_deleting_dtor(CombatA
 
 // @f4 0x140ff86f0
 namespace ns_CombatAimControllerBase_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void CombatObjectBase_dtor(void* object);
 
@@ -6336,9 +6039,7 @@ void* CombatAimControllerBase::CombatAimControllerBase_scalar_deleting_dtor(unsi
 {
 	this->CombatAimControllerBase::~CombatAimControllerBase();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -6358,16 +6059,12 @@ struct CombatDisableAimController
     int Flags; // +0x34
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char CombatAimControllerBase_vftable[];
 extern unsigned char CombatAimController_vftable[];
 extern unsigned char CombatDisableAimController_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* CombatController_RemoveAimController(void*, CombatDisableAimController*);
 void* CombatDisableAimController_SetAttackingDisabled(CombatDisableAimController*, int);
 void* CombatObjectBase_dtor(CombatDisableAimController*);
-void* MemoryManager_Deallocate(void*, CombatDisableAimController*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 CombatDisableAimController* CombatDisableAimController_scalar_deleting_dtor(CombatDisableAimController* apArg1, int apArg2)
 {
@@ -6376,21 +6073,17 @@ CombatDisableAimController* CombatDisableAimController_scalar_deleting_dtor(Comb
     {
         CombatDisableAimController_SetAttackingDisabled(apArg1, 0);
     }
-    void* value2 = apArg1->pCombatController;
+    void* combatController = apArg1->pCombatController;
     apArg1->m0 = CombatAimController_vftable;
-    if (value2 != 0)
+    if (combatController != 0)
     {
-        CombatController_RemoveAimController(value2, apArg1);
+        CombatController_RemoveAimController(combatController, apArg1);
     }
     apArg1->m0 = CombatAimControllerBase_vftable;
     CombatObjectBase_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -6398,20 +6091,10 @@ CombatDisableAimController* CombatDisableAimController_scalar_deleting_dtor(Comb
 
 // @f4 0x140ff87f0
 namespace ns_CombatMatchTargetAimController_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    operator delete(memory);
 }
 
 class CombatAimControllerBase;
@@ -6465,10 +6148,6 @@ extern "C" void* CombatAimController_vftable;
 extern "C" void* CombatAimControllerBase_vftable;
 extern "C" void CombatController_RemoveAimController(void* self, void* owner);
 extern "C" void CombatObjectBase_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 class CombatController;
 struct CombatAimController {
@@ -6487,10 +6166,7 @@ extern "C" CombatAimController* CombatMeleeAimController_scalar_deleting_dtor(Co
     self->vtable = &CombatAimControllerBase_vftable;
     CombatObjectBase_dtor(self);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -6500,10 +6176,6 @@ extern "C" CombatAimController* CombatMeleeAimController_scalar_deleting_dtor(Co
 namespace ns_CombatProjectileAimController_scalar_deleting_dtor {
 extern const void* const CombatAimController_vftable;   // CombatAimController vtable
 extern const void* const CombatAimControllerBase_vftable;   // CombatAimControllerBase vtable
-extern int MemoryManager_Instance_uiinitFence;                 // memory manager initialisation state
-extern uint8_t MemoryManager_Instance_cbuffer[];           // memory manager
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
 void BSFixedString_dtor(void* string);         // BSFixedString destructor
 
 struct NiAVObject {
@@ -6541,10 +6213,7 @@ CombatProjectileAimController* CombatProjectileAimController_ScalarDeletingDestr
     controller->vtable = &CombatAimControllerBase_vftable;
     CombatObjectBase_dtor(controller);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, controller, 0);
+        operator delete(controller);
     }
     return controller;
 }
@@ -6552,11 +6221,6 @@ CombatProjectileAimController* CombatProjectileAimController_ScalarDeletingDestr
 
 // @f4 0x140ff89a0
 namespace ns_CombatProjectileDebugData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatProjectileDebugData;
 
 void CombatProjectileDebugData_dtor(CombatProjectileDebugData* object);  // CombatProjectileDebugData's destructor
@@ -6567,10 +6231,7 @@ void* ScalarDeletingDestructor(CombatProjectileDebugData* object, unsigned int f
 {
     CombatProjectileDebugData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -6585,12 +6246,6 @@ namespace ns_CombatTrackTargetAimController_scalar_deleting_dtor {
 
 void CombatController_RemoveAimController(void* object, void* owner);
 void CombatObjectBase_dtor(void* object);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, unsigned int flags);
-
-// Heap state of the main memory manager: its type is set once before first use.
-extern int MemoryManager_Instance_uiinitFence;
-extern int MemoryManager_Instance_cbuffer;
 
 // Base of the aim controllers; the destructor releases the reference it holds on the owner.
 struct CombatAimControllerBase
@@ -6623,9 +6278,7 @@ void* CombatTrackTargetAimController::Destroy(unsigned int flags)
     this->CombatAimController::~CombatAimController();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
     return this;
 }
@@ -6731,27 +6384,7 @@ template void BSTArray<BSTTuple<NiPoint3,NiPoint3>, BSTArrayHeapAllocator>::Cons
 
 // @f4 0x140ff8bb0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatAimController_CombatObjectBase_Create {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -6838,34 +6471,13 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatAimController, CombatObjectBase>::Create()
 {
-    void* memory = GetMemoryManager().MemoryManager_Allocate(0x40, 0, false);  // sizeof(CombatAimController)
-    return memory ? new (memory) CombatAimController : 0;
+    return new CombatAimController;
 }
 }   // namespace ns_BSTDerivedCreator_CombatAimController_CombatObjectBase_Create
 
 // @f4 0x140ff8c30  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatDisableAimController_CombatObjectBase_Create {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -6952,8 +6564,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatDisableAimController, CombatObjectBase>::Create()
 {
-    void* memory = GetMemoryManager().MemoryManager_Allocate(0x40, 0, false);  // sizeof(CombatDisableAimController)
-    return memory ? new (memory) CombatDisableAimController : 0;
+    return new CombatDisableAimController;
 }
 }   // namespace ns_BSTDerivedCreator_CombatDisableAimController_CombatObjectBase_Create
 
@@ -6970,14 +6581,9 @@ struct BSTDerivedCreator_CombatMatchTargetAimController_CombatObjectBase_Create_
     uint32_t maxValue;
 };
 
-void* MemoryManager_Allocate(void* pool, size_t size, size_t alignment, int flags);
-void MemoryManager_UpdateInitState(void* pool, void* flag);
-
 extern void* NiRefObject_vftable[];
 extern void* CombatMatchTargetAimController_vftable[];
 extern long NiRefObject_ms_uiObjects;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 struct BSTDerivedCreator_CombatMatchTargetAimController_CombatObjectBase_Create_Builder {
     static BSTDerivedCreator_CombatMatchTargetAimController_CombatObjectBase_Create_Object* Construct(void* memory)
@@ -6998,10 +6604,7 @@ struct BSTDerivedCreator_CombatMatchTargetAimController_CombatObjectBase_Create_
 // Factory: allocates and constructs a target aim controller, or returns null when allocation fails.
 BSTDerivedCreator_CombatMatchTargetAimController_CombatObjectBase_Create_Object* BSTDerivedCreator_CombatMatchTargetAimController_CombatObjectBase_Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, 0);
+    void* memory = operator new(0x40);
     return memory ? BSTDerivedCreator_CombatMatchTargetAimController_CombatObjectBase_Create_Builder::Construct(memory) : 0;
 }
 }   // namespace ns_BSTDerivedCreator_CombatMatchTargetAimController_CombatObjectBase_Create
@@ -7013,13 +6616,8 @@ const float kNoDistance = -FLT_MAX;
 extern "C" {
 extern const unsigned char NiRefObject_vftable[];
 extern const unsigned char CombatMeleeAimController_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern unsigned NiRefObject_ms_uiObjects;
 }
-
-extern "C" void MemoryManager_UpdateInitState(void* heap, unsigned int* state);
-extern "C" void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int flags, bool aligned);
 
 struct AimPosition
 {
@@ -7052,9 +6650,7 @@ struct CombatAimObject
 
 void* CombatAimObject::operator new(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (unsigned int)size, 0, false);
+    return MemoryManager::Instance().Allocate((unsigned int)size, 0, false);
 }
 
 CombatAimObject::CombatAimObject()
@@ -7079,27 +6675,7 @@ CombatAimObject* BSTDerivedCreator_CombatMeleeAimController_CombatObjectBase_Cre
 
 // @f4 0x140ff8e50  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatTrackTargetAimController_CombatObjectBase_Create {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -7187,8 +6763,7 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatTrackTargetAimController, CombatObjectBase>::Create()
 {
-    void* memory = GetMemoryManager().MemoryManager_Allocate(0x48, 0, false);  // sizeof(CombatTrackTargetAimController)
-    return memory ? new (memory) CombatTrackTargetAimController : 0;
+    return new CombatTrackTargetAimController;
 }
 }   // namespace ns_BSTDerivedCreator_CombatTrackTargetAimController_CombatObjectBase_Create
 

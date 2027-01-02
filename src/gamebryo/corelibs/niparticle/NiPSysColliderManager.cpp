@@ -7,6 +7,7 @@
 #include "NiPoint3.h"
 #include <stddef.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "NiObject.h"
 #include "NiAVObject.h"
@@ -66,21 +67,19 @@ public:
 void NiPSysColliderManager_CopyMembers(layout::NiPSysColliderManager* self, layout::NiPSysColliderManager* pkDest, uint64_t kCloning)
 {
     NiPSysModifier_CopyMembers();
-    NiPSysCollider* value291 = self->m_spColliders.m_pObject;
-    if (value291 != 0) {
-        const uint64_t value381 = *reinterpret_cast<const uint64_t*>(value291);
-        const uint64_t callResult441 = reinterpret_cast<DispatchInterface141c6d1d0_2c*>(value291)->CreateClone(kCloning);
-        NiPSysCollider* value501 = pkDest->m_spColliders.m_pObject;
-        if (reinterpret_cast<uint64_t>(value501) != callResult441) {
+    NiPSysCollider* colliders = self->m_spColliders.m_pObject;
+    if (colliders != 0) {
+        const uint64_t callResult441 = reinterpret_cast<DispatchInterface141c6d1d0_2c*>(colliders)->CreateClone(kCloning);
+        NiPSysCollider* oldColliders = pkDest->m_spColliders.m_pObject;
+        if (reinterpret_cast<uint64_t>(oldColliders) != callResult441) {
             if (callResult441 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult441)->value);
             }
             pkDest->m_spColliders.m_pObject = reinterpret_cast<NiPSysCollider*>(callResult441);
-            if (value501 != 0) {
-                const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value501)->value));
+            if (oldColliders != 0) {
+                const uint32_t atomicValue771 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldColliders)->value));
                 if (atomicValue771 == 0) {
-                    const uint64_t value831 = *reinterpret_cast<const uint64_t*>(value501);
-                    reinterpret_cast<DispatchInterface141c6d1d0_56*>(value501)->DeleteThis();
+                    reinterpret_cast<DispatchInterface141c6d1d0_56*>(oldColliders)->DeleteThis();
                     return;
                 } else {
                     return;
@@ -467,11 +466,10 @@ public:
 void NiPSysColliderManager_ProcessClone(layout::NiPSysColliderManager* self, uint64_t kCloning)
 {
     NiPSysModifier_ProcessClone();
-    NiPSysCollider* value2 = self->m_spColliders.m_pObject;
-    if (value2 == 0) {
+    if (self->m_spColliders.m_pObject == 0) {
         return;
     }
-    reinterpret_cast<DispatchInterface141c6d6c0_24*>(value2)->ProcessClone(kCloning);
+    reinterpret_cast<DispatchInterface141c6d6c0_24*>(self->m_spColliders.m_pObject)->ProcessClone(kCloning);
 }
 
 // @f4 0x141c6d700  gamebryo/corelibs/niparticle/NiPSysColliderManager.cpp:31
@@ -531,39 +529,8 @@ void NiPSysColliderManager_dtor(NiPSysColliderManager* apThis)
 }   // namespace ns_NiPSysColliderManager_dtor
 
 // @f4 0x141c6d7b0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiPSysCollider>& NiPointer<NiPSysCollider>::operator=(NiPSysCollider*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiPSysCollider_operator_assign(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141c6d810
 namespace ns_NiPSysColliderManager_scalar_deleting_dtor {
@@ -587,12 +554,7 @@ struct NiPSysColliderManager {
     NiPSysColliderManager* ScalarDeletingDestructor(unsigned int flags);
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void NiPSysModifier_dtor(NiPSysColliderManager* self);
-void MemoryManager_UpdateInitState(void* heap, int* lock);
-void MemoryManager_Deallocate(void* heap, void* mem, bool aligned);
 
 // Releases the held collider, runs the base destructor and frees the object when asked to.
 // src: RTTI (NiPSysColliderManager) and its vtable slot 0: the flag-and-free shape of the deleting destructor.
@@ -605,9 +567,7 @@ NiPSysColliderManager* NiPSysColliderManager::ScalarDeletingDestructor(unsigned 
     }
     NiPSysModifier_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -673,38 +633,18 @@ void NiPSysCollider_SetManager(C* self, void* pkManager)
 
 // @f4 0x141c6d8e0  gamebryo/corelibs/niparticle/NiPSysCollider.inl:67
 namespace ns_NiPSysCollider_SetNext {
-struct RefCounted
-{
-    virtual void unknown000();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
+struct RefCounted : public NiRefObject {};
 
 struct NiPSysCollider
 {
     uint8_t unknown000[0x38];
-    RefCounted* m_spNext;
+    NiPointer<RefCounted> m_spNext;
     void SetNext(RefCounted* source);
 };
 
 void NiPSysCollider::SetNext(RefCounted* pkNext)
 {
-    RefCounted* previous = m_spNext;
-    if (previous != pkNext)
-    {
-        if (pkNext != NULL)
-        {
-            _InterlockedIncrement(&pkNext->m_uiRefCount);
-        }
-        m_spNext = pkNext;
-        if (previous != NULL)
-        {
-            if (_InterlockedDecrement(&previous->m_uiRefCount) == 0)
-            {
-                previous->DeleteThis();
-            }
-        }
-    }
+    m_spNext = pkNext;
 }
 }   // namespace ns_NiPSysCollider_SetNext
 

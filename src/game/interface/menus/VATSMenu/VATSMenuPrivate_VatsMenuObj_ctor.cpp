@@ -2,7 +2,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "Actor.h"
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiMatrix3.h"
 #include "Scaleform_GFx_Value.h"
 #include <new>
@@ -211,7 +211,6 @@ class VATSCommand {
 public:
     long uiRefCount;
     unsigned char commandState[300];
-    void *operator new(size_t bytes) { return MemoryManager::Instance().Allocate(bytes, 0, false); }
     VATSCommand();
 };
 struct CommandPtr {

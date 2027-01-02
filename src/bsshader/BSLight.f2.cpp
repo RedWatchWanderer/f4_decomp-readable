@@ -38,6 +38,7 @@
 #include "types/BSCompoundFrustum.h"
 #include "shared/NiTNewInterface.h"
 #include "types/BSLight.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14285acb0  bsshader/BSLight.cpp:146
 #pragma push_macro("NIPOINT3A_SPECIAL_MEMBERS")
@@ -99,10 +100,6 @@ struct NiLight : NiAVObject {
     char lightData[0x12c - 0x110];
     NiPoint3 color;
     float m_kSpec_r;
-};
-struct NiCamera : NiAVObject {
-    char projection[0x194 - 0x110];
-    float m_fLODAdjust;
 };
 struct NiPlane {
     NiPoint3 m_kNormal;
@@ -418,7 +415,7 @@ float BSLight::GetLuminanceAtPoint(const NiPoint3 &apPoint, NiLight *apIgnore) {
                 __declspec(align(16)) NiPoint3A kvect(apPoint - light->m_kWorld_m_Translate);
                 float cosine = _mm_cvtss_f32(Dot3(Normalize3(_mm_load_ps(&kvect.x)),
                                                   _mm_load_ps(light->m_kWorld_m_Rotate.m_pEntry[0].m_pt)));
-                float angle = cosine < 0.0f ? 0.0f : cosine;
+                float angle = BSMAX(0.0f, cosine);
                 float cone = ((1.0f - angle) / (1.0f - fSpotParam[1]) - 1.0f) * -1.0f;
                 float positive = cone > 0.0f ? cone : 0.0f;
                 float weight = positive < 1.0f ? positive : 1.0f;
@@ -600,15 +597,15 @@ void BSLight::SetFrustumFOV(float afXFOV, float afYFOV, NiCamera* apCamera, floa
     float fHalfXFOV = afXFOV * 0.5f;
     float fMaxAngle = DEG_TO_RAD_BSLight * 160.0f;
     float fMinAngle = DEG_TO_RAD_BSLight;
-    float fMinXFOV = fMaxAngle < fHalfXFOV ? fMaxAngle : fHalfXFOV;
-    fHalfXFOV = fMinAngle > fMinXFOV ? fMinAngle : fMinXFOV;
+    float fMinXFOV = BSMIN(fMaxAngle, fHalfXFOV);
+    fHalfXFOV = BSMAX(fMinAngle, fMinXFOV);
     float fTanX = tanf(fHalfXFOV);
     float ftanYFOV = fTanX;
     if (afYFOV > 0.0f || fabsf(afXFOV - afYFOV) > 0.001f)
     {
         float fHalfYFOV = afYFOV * 0.5f;
-        fMaxAngle = fMaxAngle < fHalfYFOV ? fMaxAngle : fHalfYFOV;
-        float fClampedYFOV = fMinAngle > fMaxAngle ? fMinAngle : fMaxAngle;
+        fMaxAngle = BSMIN(fMaxAngle, fHalfYFOV);
+        float fClampedYFOV = BSMAX(fMinAngle, fMaxAngle);
         ftanYFOV = tanf(fClampedYFOV);
     }
 
@@ -664,10 +661,6 @@ public:
   NiTransform world;
 };
 class NiLight : public NiSceneObject {};
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 class NiCamera : public NiSceneObject {
 public:
   char cameraData[0xb0];
@@ -676,8 +669,7 @@ public:
   NiCamera() throw();
   void SetViewFrustum(const NiFrustum &);
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),size,16,true);
+    return MemoryManager::Instance().Allocate(size,16,true);
   }
 };
 template<class T> struct NiPointer {
@@ -835,7 +827,7 @@ void BSLight::CreateConeGeometry() {
     float fHalf = fAngle * 2.0f * 0.5f;
     float fMax = DEG_TO_RAD_BSLight * 160.0f;
     float fMin = fMax < fHalf ? fMax : fHalf;
-    float fClamped = DEG_TO_RAD_BSLight > fMin ? DEG_TO_RAD_BSLight : fMin;
+    float fClamped = BSMAX(DEG_TO_RAD_BSLight, fMin);
     float fTan = tanf(fClamped);
     float ffar = spLight->kSpec.r;
     float fnearrad = sqrtf(fTan * fTan * 2.0f) * 1.22077f;

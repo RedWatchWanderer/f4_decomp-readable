@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "BSSpinLock.h"
 #include "shared/HashMap.h"
@@ -34,11 +34,11 @@ struct BGSMaterialType {
     uint8_t unk08[0x12];
     uint8_t cFormType;
     uint8_t unk1b[0x5];
-    uint64_t unk20;
+    uint64_t BreakableFXModel;
     uint8_t unk28[0x28];
     uint64_t pParentType;
     uint64_t pHavokImpactDataSet;
-    uint8_t unk60[0x8];
+    uint8_t MaterialName[0x8];
     uint32_t uiMaterialID;
     uint32_t MaterialColor_r;
     uint32_t MaterialColor_g;
@@ -51,10 +51,10 @@ extern "C" BGSMaterialType* BGSMaterialType_ctor(BGSMaterialType* self)
 {
     TESForm_ctor(self);
     self->vtable = &BGSMaterialType_vftable;
-    TESModel_ctor(&self->unk20);
+    TESModel_ctor(&self->BreakableFXModel);
     self->pParentType = 0;
     self->pHavokImpactDataSet = 0;
-    BSFixedString_ctor(&self->unk60);
+    BSFixedString_ctor(&self->MaterialName);
     self->uiMaterialID = 0;
     self->MaterialColor_r = NiColor_WHITE;
     self->MaterialColor_g = NiColor_WHITE_g;
@@ -224,32 +224,6 @@ public:
     const char* m_data;
 };
 
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    BSFixedString m_textureName;    // 08
-};
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();                           // slot 8
-    void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
-};
-
 // src: reasoned name (named member at 0x20, virtual setter at slot 8)
 class TESModel
 {
@@ -315,9 +289,9 @@ bool BGSMaterialType::Load(TESFile* apFile)
         case CHUNK_ANAM: {
             ScrapBuffer buffer;
             buffer.MemoryManager_AutoScrapBuffer_ctor_uint64(apFile->m_actualChunkSize, 8);
-            char* name = buffer.m_data;
-            apFile->GetChunkData(name);
-            BreakableFXModel.SetModel(name);
+            char* pmodel = buffer.m_data;
+            apFile->GetChunkData(pmodel);
+            BreakableFXModel.SetModel(pmodel);
             buffer.MemoryManager_AutoScrapBuffer_dtor();
             break;
         }
@@ -497,47 +471,54 @@ public:
     template <class Functor>
     bool SetAt(Entry* apEntries, uint32_t auiHash, const Key& arKey, const Value& arValue, Functor& arFunctor)
     {
-        if (!apEntries)
-            return false;
-        Entry* entry = &apEntries[auiHash & (this->m_capacity - 1)];
-        if (!entry->next) {
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
-            --this->m_freeCount;
-            return true;
-        }
-        Entry* iter = entry;
-        do {
-            if (iter->key == arKey) {
-                iter->value = arValue;
-                return true;
+        bool result = false;
+        if (apEntries) {
+            Entry* head = &apEntries[auiHash & (this->m_capacity - 1)];
+            if (!head->next) {
+                Entry* const next = this->m_sentinel;
+                head->key = arKey;
+                head->value = arValue;
+                head->next = next;
+                --this->m_freeCount;
+                result = true;
+            } else {
+                Entry* entry = head;
+                do {
+                    if (entry->key == arKey) {
+                        entry->value = arValue;
+                        result = true;
+                    } else {
+                        entry = entry->next;
+                    }
+                } while (!result && entry != this->m_sentinel);
+                if (!result) {
+                    entry = GetNewEntry(apEntries);
+                    if (entry) {
+                        Entry* home = &apEntries[this->CalcHash(head->key) & (this->m_capacity - 1)];
+                        if (head == home) {
+                            // the slot holds the head of this key's own chain: the new entry becomes its second
+                            Entry* const next = head->next;
+                            entry->key = arKey;
+                            entry->value = arValue;
+                            entry->next = next;
+                            head->next = entry;
+                        } else {
+                            // the slot holds an entry of another chain: that one moves to the free slot
+                            while (home->next != head)
+                                home = home->next;
+                            memcpy_s(entry, sizeof(Entry), head, sizeof(Entry));
+                            home->next = entry;
+                            Entry* const next = this->m_sentinel;
+                            head->key = arKey;
+                            head->value = arValue;
+                            head->next = next;
+                        }
+                        result = true;
+                    }
+                }
             }
-            iter = iter->next;
-        } while (iter != this->m_sentinel);
-        Entry* free = GetNewEntry(apEntries);
-        if (!free)
-            return false;
-        Entry* home = &apEntries[this->CalcHash(entry->key) & (this->m_capacity - 1)];
-        if (entry == home) {
-            Entry* next = entry->next;
-            free->key = arKey;
-            free->value = arValue;
-            free->next = next;
-            entry->next = free;
-        } else {
-            Entry* prev = home;
-            while (prev->next != entry)
-                prev = prev->next;
-            memcpy_s(free, sizeof(Entry), entry, sizeof(Entry));
-            prev->next = free;
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
         }
-        return true;
+        return result;
     }
 };
 
@@ -783,7 +764,7 @@ struct Object;
 struct Object
 {
     uint8_t pad0[0x60];
-    unsigned char m60; // +0x60
+    unsigned char MaterialName; // +0x60
 };
 
 extern int BSFixedString_QEmptyString_local_static_guard;
@@ -800,7 +781,7 @@ bool BGSMaterialType_GetMaterialName(void* auiMaterialCRC, void* arMaterialName)
     void* value4;
     if (result != 0)
     {
-        value4 = &result->m60;
+        value4 = &result->MaterialName;
     }
     else
     {
@@ -911,26 +892,6 @@ ConcreteFormFactory<BGSMaterialType, 102>::~ConcreteFormFactory()
 
 // @f4 0x1404b3e50
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSMaterialType_BSTScatterTableDefaultKVStorage {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<uint, BGSMaterialType*>: one slot of the hash table.
 struct BSTScatterTableEntry_unsigned_int_BGSMaterialType_ptr {
     uint32_t Key;
@@ -946,7 +907,7 @@ BSTScatterTableEntry_unsigned_int_BGSMaterialType_ptr* BSTScatterTableEntry_unsi
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -954,11 +915,6 @@ BSTScatterTableEntry_unsigned_int_BGSMaterialType_ptr* BSTScatterTableEntry_unsi
 
 // @f4 0x1404b3ea0
 namespace ns_ConcreteFormFactory_BGSMaterialType_102_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for BGSMaterialType (form type 0x66).
 struct BGSMaterialTypeFormFactory {
     const void* vtable;
@@ -975,9 +931,7 @@ BGSMaterialTypeFormFactory* BGSMaterialTypeFormFactory_DeletingDestructor(BGSMat
     IFormFactory_UnregisterFormFactory(0x66);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        operator delete(factory);
     }
     return factory;
 }
@@ -988,10 +942,6 @@ namespace ns_ConcreteObjectFormFactory_BGSMaterialType_102_75_6_scalar_deleting_
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_BGSMaterialType_102_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteObjectFormFactoryOfBGSMaterialType; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteObjectFormFactoryOfBGSMaterialType(void* object, uint32_t flags) {
@@ -999,23 +949,15 @@ void* DeleteConcreteObjectFormFactoryOfBGSMaterialType(void* object, uint32_t fl
     IFormFactory_UnregisterFormFactory(102);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSMaterialType_102_75_6_scalar_deleting_dtor
 
 // @f4 0x1404b3f80
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BGSMaterialType_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSMaterialType_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1023,9 +965,7 @@ void* BGSMaterialType_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSMaterialType_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1036,14 +976,9 @@ template BSTScatterTableEntry<unsigned int, BGSMaterialType*, BSTScatterTableDef
 
 // @f4 0x1404b4050  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSMaterialType_102_Create {
-class MemoryManager;
 class BGSMaterialType;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern BGSMaterialType* BGSMaterialType_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -1060,12 +995,9 @@ public:
 BGSMaterialType* ConcreteFormFactory<BGSMaterialType, static_cast<ENUM_FORM_ID>(102)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x80;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return BGSMaterialType_ctor(storage);
     }

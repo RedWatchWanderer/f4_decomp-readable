@@ -1,7 +1,7 @@
 // Functions of shared/los/BGSLOSData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include <atomic>
@@ -18,16 +18,10 @@ namespace ns_BGSLOSData_dtor {
 // src: reasoned name
 extern long NiRefObject_ms_uiObjects;
 
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* manager, int* state);
-
 // Returns the block to the engine heap.  src: reasoned name
 static inline void FreeBlock(void* block)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, false);
+    operator delete[](block);
 }
 
 // The engine's base class for reference-counted objects: the vtable at 0 and
@@ -163,18 +157,10 @@ struct BGSLOSData
     void SetLOSData(unsigned __int64 auiArg1, unsigned int auiArg2, unsigned short auiArg3);
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-
 void BGSLOSData::SetLOSData(unsigned __int64 apLOSData, unsigned int auiLOSDataSize, unsigned short ausIndexCount)
 {
 	unsigned __int64 u102 = pLOSData;
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u102, false);
+	operator delete[]((void*)u102);
 	pLOSData = apLOSData;
 	uiLOSDataSize = auiLOSDataSize;
 	usIndexCount = ausIndexCount;
@@ -184,34 +170,20 @@ void BGSLOSData::SetLOSData(unsigned __int64 apLOSData, unsigned int auiLOSDataS
 // @f4 0x1407fd930  shared/los/BGSLOSData.cpp:200
 namespace ns_BGSLOSData_SetQuadGridOffsetArray {
 class BGSLOSData;
-// MemoryManager::Instance globals (src: reasoned)
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-void __fastcall MemoryManager_UpdateInitState(char *a1, unsigned int *a2); // MemoryManager::UpdateInitState
-void __fastcall MemoryManager_Deallocate(unsigned char *a1, void *a2, int a3); // MemoryManager::Deallocate
 
 // BGSLOSData::SetQuadGridOffsetArray  // src: PDB 1.10.155
 // Sets the quad grid offset array, deallocating the previous one.
 void __fastcall BGSLOSData_SetQuadGridOffsetArray(BGSLOSData* a_this, unsigned short *apOffsetArray)
 {
     unsigned short *pQuadGridOffsetArray = *(unsigned short * *)&((fields::BGSLOSData *)a_this)->pQuadGridOffsetArray;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState((char *)MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pQuadGridOffsetArray, 0);
+    operator delete[](pQuadGridOffsetArray);
     *(unsigned short * *)&((fields::BGSLOSData *)a_this)->pQuadGridOffsetArray = apOffsetArray;
 }
 }   // namespace ns_BGSLOSData_SetQuadGridOffsetArray
 
 // @f4 0x1407fd9a0
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BGSLOSData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSLOSData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -219,9 +191,7 @@ void* BGSLOSData_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSLOSData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }

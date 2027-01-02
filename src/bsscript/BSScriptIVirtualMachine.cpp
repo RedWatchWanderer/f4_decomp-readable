@@ -8,7 +8,7 @@
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
 #include <stdlib.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1426fcec0  bsscript/BSScriptIVirtualMachine.cpp:19
 namespace ns_BSScript_ZeroFunctionArguments {
@@ -187,18 +187,11 @@ void BSScript_IVirtualMachine_dtor(void* self)
 
 // @f4 0x1426fd1b0
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSScript_ITypeLinkedCallback_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSScript_ITypeLinkedCallback_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -214,14 +207,6 @@ namespace ns_BSScript_IVMDebugInterface_scalar_deleting_dtor {
 // vftable of std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.  src: RTTI
 extern const void* const BSScript_IVMDebugInterface_vftable[];
 
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-// Initialise the heap singleton.
-void MemoryManager_UpdateInitState(void* heap, int* state);
-// Free a block: heap, block, aligned.
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
 // Stand-in for std::_Func_base<bool, const BSFixedString&, BSScript::TypeInfo&>.
 struct IVMDebugInterface {
     const void* const* vftable;
@@ -235,11 +220,7 @@ IVMDebugInterface* IVMDebugInterface::BSScript_IVMDebugInterface_scalar_deleting
     vftable = BSScript_IVMDebugInterface_vftable;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -248,18 +229,11 @@ IVMDebugInterface* IVMDebugInterface::BSScript_IVMDebugInterface_scalar_deleting
 // @f4 0x1426fd250
 namespace ns_BSScript_IVMSaveLoadInterface_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSScript_IVMSaveLoadInterface_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSScript_IVMSaveLoadInterface_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -274,18 +248,11 @@ void* BSScript_IVMSaveLoadInterface_scalar_deleting_dtor(void** self, uint32_t f
 // @f4 0x1426fd2a0
 namespace ns_BSScript_IVirtualMachine_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSScript_IVirtualMachine_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSScript_IVirtualMachine_scalar_deleting_dtor(void** self, uint32_t flags) {

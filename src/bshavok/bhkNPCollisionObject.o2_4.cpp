@@ -10,6 +10,8 @@
 #include "layout/NiTFlags_unsigned_short_bhkNPCollisionObjectBase.h"
 #include "layout/bhkNPCollisionObject.h"
 #include "shared/NiBinaryStream.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141d7e8b0  bshavok/bhkNPCollisionObject.cpp:156
 uint64_t NiCollisionObject_CopyMembers();
@@ -56,28 +58,24 @@ public:
 void bhkNPCollisionObject_CopyMembers(layout::bhkNPCollisionObject* self, layout::bhkNPCollisionObject* apDest, uint64_t arCloneData)
 {
     NiCollisionObject_CopyMembers();
-    const uint16_t value291 = self->m_uFlags.Flags;
-    apDest->m_uFlags.Flags = static_cast<uint16_t>(static_cast<uint32_t>(value291));
+    apDest->m_uFlags.Flags = static_cast<uint16_t>(static_cast<uint32_t>(self->m_uFlags.Flags));
     bhkPhysicsSystem* value371 = self->spSystem.m_pObject;
     if (value371 != 0) {
-        const uint64_t value461 = *reinterpret_cast<const uint64_t*>(value371);
         const uint64_t callResult521 = reinterpret_cast<DispatchInterface_34*>(value371)->CreateClone(arCloneData);
-        bhkPhysicsSystem* value581 = apDest->spSystem.m_pObject;
-        if (reinterpret_cast<uint64_t>(value581) != callResult521) {
+        bhkPhysicsSystem* oldSystem = apDest->spSystem.m_pObject;
+        if (reinterpret_cast<uint64_t>(oldSystem) != callResult521) {
             if (callResult521 != 0) {
                 _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(callResult521)->value);
             }
             apDest->spSystem.m_pObject = reinterpret_cast<bhkPhysicsSystem*>(callResult521);
-            if (value581 != 0) {
-                const uint32_t atomicValue851 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value581)->value));
+            if (oldSystem != 0) {
+                const uint32_t atomicValue851 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(oldSystem)->value));
                 if (atomicValue851 == 0) {
-                    const uint64_t value911 = *reinterpret_cast<const uint64_t*>(value581);
-                    reinterpret_cast<DispatchInterface_5e*>(value581)->DeleteThis();
+                    reinterpret_cast<DispatchInterface_5e*>(oldSystem)->DeleteThis();
                 }
             }
         }
-        const uint32_t value971 = self->uiSystemBodyIdx;
-        apDest->uiSystemBodyIdx = value971;
+        apDest->uiSystemBodyIdx = self->uiSystemBodyIdx;
     }
 }
 
@@ -145,11 +143,7 @@ struct FlagValue {
 };
 
 // Reference-counted object: vtable at 0, count at 8.
-struct RefObject {
-    virtual void First();
-    virtual void DeleteThis();
-    volatile long m_uiRefCount;  // 0x08
-};
+struct RefObject : public NiRefObject {};
 
 // First argument: owns a flags object at 0x10 and a reference at 0x20.
 struct FlagOwner {
@@ -157,7 +151,7 @@ struct FlagOwner {
     uint64_t reserved1;      // 0x08
     FlagValue* m_pkSceneObject;    // 0x10
     uint64_t reserved2;      // 0x18
-    RefObject* spSystem;       // 0x20
+    NiPointer<RefObject> spSystem;       // 0x20
 };
 
 // Second argument: has a 32-bit count at offset 8.
@@ -185,19 +179,7 @@ void bhkNPCollisionObject_LinkObject(FlagOwner* owner, Counted* counted) {
     }
     RefObject* newValue = NiStream_GetObjectFromLinkID(counted);
 
-    RefObject* oldValue = owner->spSystem;
-    if (oldValue != newValue) {
-        if (newValue) {
-            _InterlockedIncrement(&newValue->m_uiRefCount);
-        }
-        owner->spSystem = newValue;
-        if (oldValue) {
-            long remaining = _InterlockedDecrement(&oldValue->m_uiRefCount);
-            if (remaining == 0) {
-                oldValue->DeleteThis();
-            }
-        }
-    }
+    owner->spSystem = newValue;
 }
 
 // @f4 0x141d7ea60  bshavok/bhkNPCollisionObject.cpp:229
@@ -256,8 +238,7 @@ void bhkNPCollisionObject_SaveBinary(layout::bhkNPCollisionObject* self, NiStrea
 {
     NiCollisionObject_SaveBinary();
     arStream->m_pkOstr->Write(&self->m_uFlags, 2);
-    bhkPhysicsSystem* value7 = self->spSystem.m_pObject;
-    reinterpret_cast<DispatchInterface_42*>(arStream)->SaveLinkID(reinterpret_cast<uint64_t>(value7));
+    reinterpret_cast<DispatchInterface_42*>(arStream)->SaveLinkID(reinterpret_cast<uint64_t>(self->spSystem.m_pObject));
     arStream->m_pkOstr->Write(reinterpret_cast<const char*>(self) + 0x28, 4);
 }
 

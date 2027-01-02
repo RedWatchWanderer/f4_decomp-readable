@@ -563,13 +563,6 @@ hkSortedTree::~hkSortedTree()
 
 // @f4 0x14197e800
 namespace ns_hkgpCgoInternal_VertexInfo_dtor {
-struct Allocator {
-    virtual void f0() {}
-    virtual void f1() {}
-    virtual void f2() {}
-    virtual void f3() {}
-    virtual void Free(void* ptr, int size) {}
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -597,11 +590,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkgpCgoInternal_VertexInfo_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x40);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x40);
   }
 }
 }   // namespace ns_hkgpCgoInternal_VertexInfo_operator_delete

@@ -7,6 +7,7 @@
 #include "IMovementState.h"
 #include "types/BSPathingFaceTarget.h"
 #include "NiPoint3A.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140f3c3a0  game/ai/movement/MovementPlannerAgentDirectControl.cpp:195
 // MovementPlannerAgentDirectControl::CanIgnoreFaceTarget
@@ -54,11 +55,7 @@ bool MovementPlannerAgentDirectControl::CanIgnoreFaceTarget() const
             this->faceTarget.ComputeTargetAngle(*this->movementState(), targetAngle);
 
             float targetAndAngleDifference = targetAngle.z - this->faceTargetAngle;
-            if (targetAndAngleDifference > 3.1415927f) {
-                targetAndAngleDifference = fmodf(targetAndAngleDifference - -3.1415927f, 6.2831855f) - 3.1415927f;
-            } else if (targetAndAngleDifference < -3.1415927f) {
-                targetAndAngleDifference = fmodf(targetAndAngleDifference - -3.1415927f, 6.2831855f) + 3.1415927f;
-            }
+            BSWrap(targetAndAngleDifference, -3.1415927f, 3.1415927f);
             bcanIgnore = maxAngle > fabsf(targetAndAngleDifference);
         }
     }

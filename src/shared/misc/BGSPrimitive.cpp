@@ -6,6 +6,7 @@
 #include <string.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include "BSTArray.h"
@@ -21,6 +22,7 @@
 #include "types/BSMultiBoundSphere.h"
 #include "types/BSFadeNode.h"
 #include "layout/NiPointer_BSFadeNode.h"
+#include "NiPointer.h"
 
 // @f4 0x1401bbb90  shared/misc/BGSPrimitive.cpp:85
 namespace ns_BGSPrimitive_Copy {
@@ -54,20 +56,20 @@ void BGSPrimitive_Copy(const BGSPrimitive* apCopy)
 {
 	NiPoint3 rad;
 	Localm18 color;
-	float v0 = apCopy->Radii_x;
+	float radiiX = apCopy->Radii_x;
 	float f102 = apCopy->Radii_y;
 	color.u0 = NiColorA_BLACK;
 	unsigned int v2 = NiColorA_BLACK_g;
-	rad.x = v0;
+	rad.x = radiiX;
 	float f142 = apCopy->Radii_z;
 	rad.y = f102;
-	unsigned int v4 = apCopy->eType;
+	unsigned int copyType = apCopy->eType;
 	color.u4 = v2;
 	unsigned int v5 = NiColorA_BLACK_b;
 	rad.z = f142;
 	color.u8 = v5;
 	color.uc = NiColorA_BLACK_a;
-	BGSPrimitive_CreateAbstract(v4, &rad, &color);
+	BGSPrimitive_CreateAbstract(copyType, &rad, &color);
 }
 }   // namespace ns_BGSPrimitive_Copy
 
@@ -127,10 +129,6 @@ extern "C" void* BGSPrimitive_CreateAbstract(int eType, const NiPoint3& aRadii, 
 
 // @f4 0x1401bbd40  shared/misc/BGSPrimitive.cpp:134
 namespace ns_BGSPrimitive_CreatePlane {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, uint32_t* apState);
-
 // Thread's memory-context id.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -149,12 +147,6 @@ public:
     virtual ~BGSPrimitive();
     virtual void SetColor(const NiColorA& aColor);
 
-    static void* operator new(size_t auiSize)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(auiSize, 0, false);
-    }
     static void operator delete(void* apMemory);
 
     static BGSPrimitivePlane* CreatePlane(const NiPoint2& aSize, const NiColorA& aColor);
@@ -236,13 +228,13 @@ namespace ns_BGSPrimitivePlane_SetColor {
 
 extern NiColorA BGSPrimitive_Color;
 
-class BGSPrimitiveSphere
+class BGSPrimitivePlane
 {
 public:
     void BGSPrimitivePlane_SetColor(const NiColorA& color);
 };
 
-void BGSPrimitiveSphere::BGSPrimitivePlane_SetColor(const NiColorA& aColor)
+void BGSPrimitivePlane::BGSPrimitivePlane_SetColor(const NiColorA& aColor)
 {
     BGSPrimitive_Color = aColor;
 }
@@ -250,7 +242,6 @@ void BGSPrimitiveSphere::BGSPrimitivePlane_SetColor(const NiColorA& aColor)
 
 // @f4 0x1401bc420  shared/misc/BGSPrimitive.cpp:315
 namespace ns_BGSPrimitivePlane_MakeOcclusionPlane {
-struct MemoryManager;
 struct OcclusionPlane;
 struct SceneNode;
 struct OcclusionSettings;
@@ -272,13 +263,9 @@ struct PlaneDimensions
 };
 
 extern __declspec(thread) int32_t etMemContextS;
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern SceneNode NiPoint3_ZERO;
 extern OcclusionSettings NiMatrix3_IDENTITY;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 OcclusionPlane* BSOcclusionPlane_ctor_NiPoint3(void* storage, SceneNode* node, const PlaneDimensions* dimensions,
                               OcclusionSettings* settings);
 
@@ -299,11 +286,7 @@ OcclusionPlane* BGSPrimitivePlane_MakeOcclusionPlane(const BGSPrimitivePlane* de
 {
     AllocationContextScope scope;
     scope.Enter(0x1d);
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x130, 16, true);
+    void* storage = MemoryManager::Instance().Allocate(0x130, 16, true);
     OcclusionPlane* plane = static_cast<OcclusionPlane*>(storage);
     if (storage)
     {
@@ -320,13 +303,13 @@ namespace ns_BGSPrimitiveBox_SetColor {
 
 extern NiColorA BGSPrimitive_Color;
 
-class BGSPrimitiveSphere
+class BGSPrimitiveBox
 {
 public:
     void BGSPrimitiveBox_SetColor(const NiColorA& color);
 };
 
-void BGSPrimitiveSphere::BGSPrimitiveBox_SetColor(const NiColorA& aColor)
+void BGSPrimitiveBox::BGSPrimitiveBox_SetColor(const NiColorA& aColor)
 {
     BGSPrimitive_Color = aColor;
 }
@@ -342,25 +325,6 @@ struct AllocContext
 	void Restore() { etMemContextS = saved; }
 
 	int32_t saved;
-};
-
-extern char     MemoryManager_Instance_cbuffer[];  // MemoryManager instance
-extern uint32_t MemoryManager_Instance_uiinitFence;    // MemoryManager init state
-
-class MemoryManager
-{
-public:
-	static MemoryManager& GetSingleton() throw()
-	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-	}
-
-	void* Allocate(uint64_t a_size, uint32_t a_alignment, bool a_aligned) throw();
-
-protected:
-	static void UpdateInitState(char* a_instance, uint32_t* a_state) throw();
 };
 
 #if defined(__clang__) && defined(_WIN32)
@@ -390,7 +354,7 @@ BSOcclusionBox* BGSPrimitiveBox::MakeOcclusionBox(const NiPoint3& akAngle) const
 	AllocContext context(29);
 	NiMatrix3 mat;
 	mat.FromEulerAnglesXYZ(akAngle.x, akAngle.y, akAngle.z);
-	void* mem = MemoryManager::GetSingleton().Allocate(0x220, 0x10, true);
+	void* mem = MemoryManager::Instance().Allocate(0x220, 0x10, true);
 	BSOcclusionBox* box = mem ? new (mem) BSOcclusionBox(NiPoint3_ZERO, Radii, mat) : 0;
 	context.Restore();
 	return box;
@@ -646,74 +610,30 @@ extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t align
 
 void* BSOcclusionShape_operator_new(uint64_t blocksize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, blocksize, 16, true);
+    return MemoryManager::Instance().Allocate(blocksize, 16, true);
 }
 
 // @f4 0x1401bcfe0  bsmain/BSOcclusionShape.h:54
 namespace ns_BSOcclusionShape_operator_delete {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSOcclusionShape_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 }   // namespace ns_BSOcclusionShape_operator_delete
 
 // @f4 0x1401bd020  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+namespace ns_NiPointer_BSPortalSharedNode_operator_assign {
+// Only the counted base of the class matters here.
+class BSPortalSharedNode : public NiRefObject {};
+}   // namespace ns_NiPointer_BSPortalSharedNode_operator_assign
+template NiPointer<ns_NiPointer_BSPortalSharedNode_operator_assign::BSPortalSharedNode>&
+    NiPointer<ns_NiPointer_BSPortalSharedNode_operator_assign::BSPortalSharedNode>::operator=(
+        ns_NiPointer_BSPortalSharedNode_operator_assign::BSPortalSharedNode*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSPortalSharedNode_operator_assign(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1401bd090
 namespace ns_BGSPrimitive_scalar_deleting_dtor {
 extern const unsigned char BGSPrimitive_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(unsigned char* cbuffer, unsigned* initFence);
-void MemoryManager_Deallocate(unsigned char* cbuffer, void* block, bool aligned);
 
 // BSFadeNode reference-counted base from the PDB type layout. // src: PDB 1.10.155
 struct BSFadeNode
@@ -743,9 +663,7 @@ BGSPrimitive* BGSPrimitive_scalar_deleting_dtor(BGSPrimitive* thisObj, int flags
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, thisObj, false);
+        operator delete(thisObj);
     }
 
     return thisObj;
@@ -754,11 +672,6 @@ BGSPrimitive* BGSPrimitive_scalar_deleting_dtor(BGSPrimitive* thisObj, int flags
 
 // @f4 0x1401bd100
 namespace ns_BGSPrimitiveBox_scalar_deleting_dtor {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
 extern const void* const BGSPrimitive_vftable[];
 
 struct BSFadeNode
@@ -786,9 +699,7 @@ BGSPrimitiveBox* BGSPrimitiveBox_scalar_deleting_dtor(BGSPrimitiveBox* primitive
 
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, primitive, false);
+        operator delete(primitive);
     }
     return primitive;
 }
@@ -797,10 +708,6 @@ BGSPrimitiveBox* BGSPrimitiveBox_scalar_deleting_dtor(BGSPrimitiveBox* primitive
 // @f4 0x1401bd170
 namespace ns_BGSPrimitiveEllipsoid_scalar_deleting_dtor {
 extern "C" void* BGSPrimitive_vftable;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSFadeNode {
     void** vtable;
@@ -825,10 +732,7 @@ extern "C" BGSPrimitive* BGSPrimitiveEllipsoid_scalar_deleting_dtor(BGSPrimitive
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -837,10 +741,6 @@ extern "C" BGSPrimitive* BGSPrimitiveEllipsoid_scalar_deleting_dtor(BGSPrimitive
 // @f4 0x1401bd1e0
 namespace ns_BGSPrimitiveLine_scalar_deleting_dtor {
 extern "C" void* BGSPrimitive_vftable;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSFadeNode {
     void** vtable;
@@ -865,10 +765,7 @@ extern "C" BGSPrimitive* BGSPrimitiveLine_scalar_deleting_dtor(BGSPrimitive* sel
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -877,10 +774,6 @@ extern "C" BGSPrimitive* BGSPrimitiveLine_scalar_deleting_dtor(BGSPrimitive* sel
 // @f4 0x1401bd250
 namespace ns_BGSPrimitivePlane_scalar_deleting_dtor {
 extern "C" void* BGSPrimitive_vftable;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSFadeNode {
     void** vtable;
@@ -905,10 +798,7 @@ extern "C" BGSPrimitive* BGSPrimitivePlane_scalar_deleting_dtor(BGSPrimitive* se
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -917,10 +807,6 @@ extern "C" BGSPrimitive* BGSPrimitivePlane_scalar_deleting_dtor(BGSPrimitive* se
 // @f4 0x1401bd2c0
 namespace ns_BGSPrimitiveSphere_scalar_deleting_dtor {
 extern "C" void* BGSPrimitive_vftable;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct BSFadeNode {
     void** vtable;
@@ -945,10 +831,7 @@ extern "C" BGSPrimitive* BGSPrimitiveSphere_scalar_deleting_dtor(BGSPrimitive* s
         }
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -958,10 +841,6 @@ extern "C" BGSPrimitive* BGSPrimitiveSphere_scalar_deleting_dtor(BGSPrimitive* s
 namespace ns_BSMultiBoundSphere_scalar_deleting_dtor {
 extern char NiRefObject_vftable;
 extern long NiRefObject_ms_uiObjects;
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
 class BSMultiBoundSphere {
@@ -976,10 +855,7 @@ BSMultiBoundSphere* BSMultiBoundSphere::BSMultiBoundSphere_scalar_deleting_dtor(
     vtbl = &NiRefObject_vftable;
     _InterlockedDecrement(&NiRefObject_ms_uiObjects);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
     return this;
 }
@@ -987,12 +863,7 @@ BSMultiBoundSphere* BSMultiBoundSphere::BSMultiBoundSphere_scalar_deleting_dtor(
 
 // @f4 0x1401bd390
 namespace ns_BSPortal_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern volatile long NiRefObject_ms_uiObjects;   // live NiRefObject count
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 // src: RTTI (vtable ??_7NiRefObject@@6B@)
 class NiRefObject
@@ -1003,9 +874,7 @@ public:
 
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, true);
+        MemoryManager::Instance().Deallocate(memory, true);
     }
 
     volatile long refCount;   // 0x08

@@ -16,6 +16,7 @@
 #include "NiObject.h"
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include "NiPoint3.h"
 #include "BSHandleRefObject.h"
@@ -161,26 +162,6 @@ void BSFaceGenManager::GetFaceGenModel(const char* apNIFFilename, const char* ap
 // @f4 0x140678e40  shared/facegen/BSFaceGenManager.cpp:364
 namespace ns_BSFaceGenManager_RefreshMeshFromBaseMorphExtraData {
 
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap();
-    static MemoryManager& GetSingleton();
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
-
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class CompactingStore
 {
 public:
@@ -257,10 +238,10 @@ void BSFaceGenManager::RefreshMeshFromBaseMorphExtraData(BSTriShape* apGeom)
         if (pdynamicGeom->GetVertexDesc() & eyeDataFlags) {
             const unsigned int vertexCount = apGeom->VertexCount;
             float* eyeData = static_cast<float*>(
-                MemoryManager::GetSingleton().GetThreadScrapHeap()->Allocate(vertexCount * sizeof(float), 8));
+                MemoryManager::Instance().GetThreadScrapHeap()->Allocate(vertexCount * sizeof(float), 8));
             memset(eyeData, 0, apGeom->VertexCount * sizeof(float));
             pdynamicGeom->UpdateDynamicPositionsEyeData(psrc, eyeData, false);
-            MemoryManager::GetSingleton().GetThreadScrapHeap()->Deallocate(eyeData);
+            MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(eyeData);
         } else {
             pdynamicGeom->UpdateDynamicPositions(psrc, false);
         }
@@ -532,9 +513,6 @@ class QueuedHandles : public QueuedFile {
 
 public:
   QueuedHandles(IO_TASK_PRIORITY, QueuedFile *);
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 } // namespace BSTextureDB
 template <class T> class BSAutoQueuedResourceCollection {
@@ -1366,15 +1344,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }

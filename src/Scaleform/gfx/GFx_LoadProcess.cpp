@@ -266,7 +266,7 @@ struct ResourceDataNode
 
 class DataAllocator
 {
-    struct Block { Block* pNext; };
+    struct Block;
 
     unsigned char* pCurrent;
     unsigned __int64 BytesLeft;
@@ -342,7 +342,7 @@ struct ImageFileInfo
     unsigned short TargetWidth; // +0x28
     unsigned short TargetHeight; // +0x2a
     int Use; // +0x2c
-    unsigned char m30; // +0x30
+    unsigned char ExportName; // +0x30
 };
 
 struct Scaleform_GFx_ImageFileInfo
@@ -361,7 +361,7 @@ void* Scaleform_GFx_ImageFileInfo_ctor_GFx_LoadProcess(ImageFileInfo* apArg1, Sc
 {
     Scaleform_GFx_ResourceFileInfo_ctor(apArg1, other);
     apArg1->m0 = Scaleform_GFx_ImageFileInfo_vftable;
-    Scaleform_String_ctor_SF_String_2(&apArg1->m30);
+    Scaleform_String_ctor_SF_String_2(&apArg1->ExportName);
     apArg1->TargetWidth = other->TargetWidth;
     apArg1->TargetHeight = other->TargetHeight;
     apArg1->Use = other->Use;
@@ -546,7 +546,7 @@ struct MemoryHeap
     virtual void vf11();
     virtual void vf12();
     virtual void vf13();
-    virtual void* vf14(void*, int, void*);
+    virtual void* AllocAutoHeap(void*, int, void*);
 };
 
 struct Scaleform_GFx_ImageResource
@@ -596,7 +596,7 @@ RefCountVImpl* Scaleform_Render_SubImage_ctor(void*, void*, void*);
 SubImageResource::SubImageResource(Scaleform_GFx_ImageResource* pbase, Object6* baseid, Scaleform_Render_Rect_unsigned_long* rect)
 {
     int tmp = 3;
-    void* result = Scaleform_Memory_pGlobalHeap->vf14(pbase->pImage, 0x40, &tmp);
+    void* result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(pbase->pImage, 0x40, &tmp);
     RefCountVImpl* value4;
     if (result != 0)
     {
@@ -972,7 +972,7 @@ void Scaleform_GFx_LoadProcess_dtor(LoadProcess* self)
 namespace ns_Scaleform_GFx_LoadStates_dtor {
 struct Object2
 {
-    void* m0;
+    void* pObject;
 };
 
 struct MemoryHeap
@@ -1033,9 +1033,9 @@ void Scaleform_GFx_LoadStates_dtor(LoadStates* apArg1)
     Object2* cur = (Object2*)value3;
     for (unsigned __int64 cur2 = value2; (cur2) != 0; --cur2)
     {
-        if (cur->m0 != 0)
+        if (cur->pObject != 0)
         {
-            Scaleform_GFx_Resource_Release(cur->m0);
+            Scaleform_GFx_Resource_Release(cur->pObject);
         }
         cur = (Object2*)((uint8_t*)cur - 0x8);
     }
@@ -2637,20 +2637,7 @@ struct LoadStates
     uint64_t pAS2Support;
 };
 
-struct SWFProcessInfo
-{
-    uint64_t unk00;
-    uint64_t unk08;
-    uint64_t unk10;
-    uint64_t unk18;
-    uint64_t unk20;
-    uint64_t unk28;
-    uint64_t unk30;
-    uint64_t unk38;
-    uint64_t unk40;
-    uint64_t unk48;
-    uint8_t unk50[0x280];
-};
+struct SWFProcessInfo;
 
 struct LoadTaskData
 {
@@ -3015,12 +3002,6 @@ public:
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };
 
-class RefCountNTSImpl
-{
-public:
-    void Release() const;
-};
-
 template <class C>
 class Ptr
 {
@@ -3110,18 +3091,6 @@ struct AllocatorLH
         for (UPInt i = 0; i < count; ++i, --p)
             p->~T();
     }
-};
-
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-    UPInt GetMinCapacity() const { return 0; }
-    UPInt GetGranularity() const { return 4; }
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-    bool NeverShrinking() const { return 0; }
-
-    UPInt Capacity;
 };
 
 template <int MinCapacity = 0, int Granularity = 4, int NeverShrink = 0>
@@ -3515,7 +3484,7 @@ struct WrapperImageSource
     virtual void unk40();
     virtual void unk48();
     virtual void unk50();
-    virtual bool unk58();
+    virtual bool IsDecodeOnlyImageCompatible();
     void* unk08Data;
     ChildObject* pDelegate;
 };
@@ -3526,7 +3495,7 @@ ChildObject* Scaleform_Render_ImageSource_CreateCompatibleImage(Scaleform::Rende
 
 ChildObject* Scaleform_Render_WrapperImageSource_CreateCompatibleImage(Scaleform::Render::WrapperImageSource* object, void* arg)
 {
-    if (object->unk58())
+    if (object->IsDecodeOnlyImageCompatible())
     {
         object->pDelegate->AddRef();
         return object->pDelegate;
@@ -3616,7 +3585,7 @@ namespace ns_Scaleform_GFx_ImageResourceCreator_CreateImageResourceData {
 extern "C" int atexit(void (*func)());
 
 namespace Scaleform {
-namespace Render { class ImageBase {}; class ImageSource : public ImageBase {}; }
+namespace Render { class ImageBase {}; class ImageSource; }
 namespace GFx {
 
 class ResourceData
@@ -4097,18 +4066,32 @@ bool Scaleform_GFx_LogBase_Scaleform_GFx_LoadProcess_IsVerboseActionErrors()
 }
 
 // @f4 0x142203a10  Scaleform/gfx/GFx_LoadProcess.h:530
+namespace Scaleform
+{
+namespace GFx
+{
+struct LoadProcess
+{
+    char pad0[0x30];
+    int64_t pBindProcess; // +0x30
+    uint64_t pLoadData; // +0x38
+};
+}
+}
+
 extern void Scaleform_GFx_MovieDataDef_LoadTaskData_OnMovieDataDefRelease(uint64_t);
 extern void Scaleform_GFx_MovieDefImpl_BindTaskData_SetBindState(uint64_t, uint64_t);
 
 void Scaleform_GFx_LoadProcess_OnAbandon(int64_t self,char started)
 {
+  Scaleform::GFx::LoadProcess* pThis = reinterpret_cast<Scaleform::GFx::LoadProcess*>(self);
   int64_t value1;
 
   if (started != '\0') {
-    Scaleform_GFx_MovieDataDef_LoadTaskData_OnMovieDataDefRelease(*(uint64_t *)(self + 0x38));
+    Scaleform_GFx_MovieDataDef_LoadTaskData_OnMovieDataDefRelease(pThis->pLoadData);
   }
-  if (((*(int64_t *)(self + 0x30) != 0) && (started == '\0')) &&
-     (value1 = *(int64_t *)(*(int64_t *)(self + 0x30) + 0x38), value1 != 0)) {
+  if (((pThis->pBindProcess != 0) && (started == '\0')) &&
+     (value1 = *(int64_t *)(pThis->pBindProcess + 0x38), value1 != 0)) {
     Scaleform_GFx_MovieDefImpl_BindTaskData_SetBindState((uint64_t)(value1), (uint64_t)(3));
   }
 }
@@ -4204,12 +4187,7 @@ namespace ns_Scaleform_GFx_LoadProcess_ReadRgbaTag {
 
 namespace Scaleform { namespace Render {
 
-// A packed 32-bit color: either raw or as byte channels.
-class Color
-{
-public:
-    unsigned long Raw;      // 0x00
-};
+class Color;
 
 }} // Scaleform::Render
 
@@ -4285,26 +4263,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 

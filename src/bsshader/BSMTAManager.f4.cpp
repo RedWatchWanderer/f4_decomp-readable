@@ -3,31 +3,10 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "Setting.h"
+#include "NewOverloads.h"
 
 // @f4 0x142860790  bsshader/BSMTAManager.cpp:599
 namespace ns_BSMTAManager_KillSDM {
-
-// The engine heap.
-class MemoryManager
-{
-public:
-    static MemoryManager& Instance();
-
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 template <class T, class Allocator>
 class BSTArray : public Allocator, public BSTArrayBase
@@ -50,7 +29,6 @@ class JobList
 public:
     ~JobList();
 
-    static void operator delete(void* p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 }
 

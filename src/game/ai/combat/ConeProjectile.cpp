@@ -677,30 +677,24 @@ extern "C" int Projectile_AddImpact(void*, Object*);
 
 unsigned int ConeProjectile_AddImpact(__int64 self, __int64 arCData)
 {
-    unsigned int v1003;
-    __int64 v1004;
+    unsigned int collisionBodyId;
     unsigned int v1005;
-    __int64 v1006;
-    __int64 v1007;
-    __int64 v1008;
+    __int64 collidee;
     unsigned int uiimpactIndex;
     FlagsA* flags1;
     Flags16* flags2;
 
-    v1003 = (unsigned int)(*(int*)((char*)(arCData) + 44));
-    v1004 = arCData;
+    collisionBodyId = (unsigned int)(*(int*)((char*)(arCData) + 44));
     v1005 = (unsigned int)(*(int*)((char*)(arCData) + 40));
-    v1006 = self;
-    v1007 = self;
-    v1008 = *(__int64*)((char*)(v1004) + 32);
-    if (Projectile_IsValidImpact((void*)v1008, (int)v1005, (void*)v1007, (int)v1003) != 0)
+    collidee = *(__int64*)((char*)(arCData) + 32);
+    if (Projectile_IsValidImpact((void*)collidee, (int)v1005, (void*)self, (int)collisionBodyId) != 0)
     {
-        uiimpactIndex = (unsigned int)Projectile_AddImpact((void*)v1006, (Object*)v1004);
-        if (uiimpactIndex == (unsigned int)-1 || *(int*)(v1006 + 288) == 0) return uiimpactIndex;
-        flags1 = (FlagsA*)(v1006 + 608);
-        flags2 = (Flags16*)(v1006 + 608);
+        uiimpactIndex = (unsigned int)Projectile_AddImpact((void*)self, (Object*)arCData);
+        if (uiimpactIndex == (unsigned int)-1 || *(int*)(self + 288) == 0) return uiimpactIndex;
+        flags1 = (FlagsA*)(self + 608);
+        flags2 = (Flags16*)(self + 608);
         if ((flags1->value & 1) == 0 || ((unsigned char)(flags2->value >> 1) & 1) != 0) return uiimpactIndex;
-        *(int*)(v1006 + 624) = 0;
+        *(int*)(self + 624) = 0;
         return uiimpactIndex;
     }
     uiimpactIndex = (unsigned int)-1;
@@ -854,8 +848,8 @@ public:
     __forceinline hknpAllHitsCollector() { reset(); }
     ~hknpAllHitsCollector() throw() { reset(); }
     void reset() {
-        m_hits.clear();
         m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+        m_hits.clear();
     }
     void addHit(const hknpCollisionResult &);
     bool hasHit() const;
@@ -1272,11 +1266,6 @@ ConeProjectile::~ConeProjectile()
 
 // @f4 0x140fa9970
 namespace ns_ConeProjectile_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ConeProjectile;
 
 void ConeProjectile_dtor(ConeProjectile* object);  // ConeProjectile's destructor
@@ -1287,10 +1276,7 @@ void* ScalarDeletingDestructor(ConeProjectile* object, unsigned int flags)
 {
     ConeProjectile_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

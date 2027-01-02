@@ -6,32 +6,10 @@
 #include "types/BGSStoryEventManager.h"
 #include "types/BGSStoryManagerNodeBase.h"
 #include "types/BGSStoryManagerTreeForm.h"
-#include "types/MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1407ee5b0  shared/radiant story/BGSStoryManager.cpp:50
 namespace ns_BGSStoryManager_ctor {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-    // src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // src: PC_PDB_2019 (bound name)
-    void Deallocate(void* block, bool aligned);
-protected:
-    // src: PC_PDB_2019 (bound name)
-    static void UpdateInitState(char* instance, unsigned int* state);
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
 // Sets the thread's memory context for its lifetime.  src: reasoned
@@ -76,8 +54,6 @@ class BGSStoryManagerQuestFinder {
 public:
     // src: PC_PDB_2019 (bound name)
     BGSStoryManagerQuestFinder();
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
     char unk00[0xc0];
 };
 
@@ -106,20 +82,11 @@ BGSStoryManager::BGSStoryManager() : pRoot(0), pVisitor(0), iNextQueryID(1), pLo
 namespace ns_BGSStoryManager_AddLogEntry {
 class BGSStoryEvent { public: unsigned uiID, uiIndex; };
 class BGSRegisteredStoryEvent;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern bool bEnableStoryManagerLogging_uValue_str;
 extern int iStoryManagerLoggingEvent_uValue_str;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 class BSLog {
   char logStorage[0x58];
 public:
-  static void *operator new(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-  }
   BSLog(const char *, const char *, bool, unsigned, unsigned);
   bool WriteEntry(const char *, bool);
 };

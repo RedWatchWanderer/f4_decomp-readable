@@ -6,7 +6,7 @@
 #include <cfloat>
 #include "NiPoint3.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/NiQuaternion.h"
 #include "types/NiBSplineData.h"
 #include "types/NiBSplineBasisData.h"
@@ -15,10 +15,6 @@
 
 // @f4 0x141c37cb0  gamebryo/corelibs/nianimation/NiBSplineCompTransformInterpolator.cpp:185
 namespace ns_NiBSplineCompTransformInterpolator_CreateClone {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-
 enum MEM_CONTEXT : int
 {
     kAnimationController = 0x74
@@ -46,15 +42,7 @@ private:
 class NiObject : public NiRefObject
 {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 class NiCloningProcess;
@@ -113,15 +101,6 @@ NiObject* NiBSplineCompTransformInterpolator::CreateClone(NiCloningProcess& kClo
 
 // @f4 0x141c37f50  gamebryo/corelibs/nianimation/NiBSplineCompTransformInterpolator.cpp:203
 namespace ns_NiBSplineCompTransformInterpolator_CreateObject {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    void* Allocate(size_t size,unsigned int alignment,bool aligned);
-    static MemoryManager& GetInstance(){if(MemoryManager_Instance_uiinitFence!=2)UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer),&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer;}
-protected:static void UpdateInitState(char*,unsigned int*);
-};
 class ScopedMemoryContext {
     unsigned int saved;
 public:
@@ -130,7 +109,6 @@ public:
 };
 class NiObject:public NiRefObject {
 public:
-    static void* operator new(size_t size){return MemoryManager::GetInstance().Allocate(size,0,false);}
 };
 class NiInterpolator:public NiObject {public:float m_fLastTime;};
 class NiBSplineInterpolator:public NiInterpolator {

@@ -142,11 +142,11 @@ void NiMeshParticleSystem_SaveBinary(void)
 }
 
 // @f4 0x141c613b0  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:245
-void NiParticleSystem_IsEqual();
+bool NiParticleSystem_IsEqual();
 
-void NiMeshParticleSystem_IsEqual(void)
+bool NiMeshParticleSystem_IsEqual(void)
 {
-    NiParticleSystem_IsEqual();
+    return NiParticleSystem_IsEqual();
 }
 
 // @f4 0x141c61480  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:37
@@ -319,14 +319,13 @@ uint64_t NiParticleSystem_UpdateSelectedDownwardPass(uint64_t, uint64_t, uint64_
 
 void NiMeshParticleSystem_UpdateSelectedDownwardPass(uint64_t self, NiUpdateData* UpdateData, uint64_t uFlags)
 {
-    const uint32_t value1 = UpdateData->Flags;
-    if ((static_cast<uint8_t>((value1 >> 1)) & 1) != 0) {
-        UpdateData->Flags = (value1 | (1u << 16));
+    const uint32_t oldUpdateDataFlags = UpdateData->Flags;
+    if ((static_cast<uint8_t>((oldUpdateDataFlags >> 1)) & 1) != 0) {
+        UpdateData->Flags = (oldUpdateDataFlags | (1u << 16));
         return;
     }
-    NiParticleSystem_UpdateSelectedDownwardPass(self, reinterpret_cast<uint64_t>(UpdateData), uFlags, value1);
-    const uint32_t value3 = *reinterpret_cast<uint32_t*>(&UpdateData->fTime);
-    *reinterpret_cast<uint32_t*>(self + 0x1a0) = value3;
+    NiParticleSystem_UpdateSelectedDownwardPass(self, reinterpret_cast<uint64_t>(UpdateData), uFlags, oldUpdateDataFlags);
+    *reinterpret_cast<uint32_t*>(self + 0x1a0) = *reinterpret_cast<uint32_t*>(&UpdateData->fTime);
 }
 
 // @f4 0x141c616f0  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:128
@@ -446,18 +445,24 @@ void NiMeshParticleSystem_OnVisible(NiMeshParticleSystem* apThis)
 
 // @f4 0x141c61760  gamebryo/corelibs/niparticle/NiMeshParticleSystem.cpp:153
 namespace ns_NiMeshParticleSystem_SetSelectiveUpdateFlags {
+struct NiMeshParticleSystem
+{
+    char pad0[0x160];
+    uint64_t m_spModelData; // +0x160
+};
+
 uint64_t NiParticleSystem_SetSelectiveUpdateFlags(uint64_t, uint64_t, uint8_t);
 typedef uint64_t (*MemberCallback_3a)(uint64_t, uint64_t, uint8_t, uint64_t);
 
 void NiMeshParticleSystem_SetSelectiveUpdateFlags(uint64_t self, uint64_t bSelectiveUpdate, uint64_t arg3, uint64_t bRigid)
 {
     NiParticleSystem_SetSelectiveUpdateFlags(self, bSelectiveUpdate, 1);
-    const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self + 0x160);
-    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(value321 + 0xb0);
+    const uint64_t modelData =reinterpret_cast<NiMeshParticleSystem*>(self)->m_spModelData;
+    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(modelData + 0xb0);
     const uint64_t value521 = *reinterpret_cast<const uint64_t*>(value391);
     (*reinterpret_cast<const MemberCallback_3a*>(value521 + 0x178))(value391, bSelectiveUpdate, 1, bRigid);
     *reinterpret_cast<uint8_t*>(bRigid) = 0;
-    const uint64_t value671 = *reinterpret_cast<const uint64_t*>(value321 + 0xb0);
+    const uint64_t value671 = *reinterpret_cast<const uint64_t*>(modelData + 0xb0);
     *reinterpret_cast<uint64_t*>(value671 + 0x108) = (*reinterpret_cast<const uint64_t*>(value671 + 0x108) & 0xffffffffffffffefULL);
 }
 }   // namespace ns_NiMeshParticleSystem_SetSelectiveUpdateFlags
@@ -629,15 +634,12 @@ uint64_t BSGeometry_UpdateWorldBound();
 void NiMeshParticleSystem_UpdateWorldBound(uint64_t self)
 {
     BSGeometry_UpdateWorldBound();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x160);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + 0xb0);
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value3 + 0xb0);
+    const uint64_t modelData = *reinterpret_cast<const uint64_t*>(self + 0x160);
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(modelData + 0xb0);
     const float value5 = *reinterpret_cast<const float*>(value3 + 0xbc);
-    *reinterpret_cast<uint32_t*>(self + 0xb0) = value4;
-    const uint32_t value7 = *reinterpret_cast<const uint32_t*>(value3 + 0xb4);
-    *reinterpret_cast<uint32_t*>(self + 0xb4) = value7;
-    const uint32_t value9 = *reinterpret_cast<const uint32_t*>(value3 + 0xb8);
-    *reinterpret_cast<uint32_t*>(self + 0xb8) = value9;
+    *reinterpret_cast<uint32_t*>(self + 0xb0) = *reinterpret_cast<const uint32_t*>(value3 + 0xb0);
+    *reinterpret_cast<uint32_t*>(self + 0xb4) = *reinterpret_cast<const uint32_t*>(value3 + 0xb4);
+    *reinterpret_cast<uint32_t*>(self + 0xb8) = *reinterpret_cast<const uint32_t*>(value3 + 0xb8);
     *reinterpret_cast<float*>(self + 0xbc) = value5;
 }
 

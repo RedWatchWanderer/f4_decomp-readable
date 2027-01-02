@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "Setting.h"
 #include <string.h>
+#include "NewOverloads.h"
 
 // @f4 0x14286dc90  bsshader/shaders/BSDFTiledLighting.cpp:74
 class BSIStream;
@@ -11,28 +12,10 @@ namespace SettingHandlerMap {
 void SettingUpdated(const Setting &);
 }
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-protected:
-  static void UpdateInitState(char *, unsigned *);
-
-public:
-  void *Allocate(unsigned __int64, unsigned, bool);
-  static MemoryManager *GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-  }
-};
-
 class BSComputeShader {
 public:
   BSComputeShader(const char *);
   unsigned int LoadTechniquesFromStream(BSIStream *);
-  static void *operator new(unsigned __int64 size) {
-    return MemoryManager::GetSingleton()->Allocate(size, 0, false);
-  }
   static void operator delete(void *) {}
   char data[0x50];
 };

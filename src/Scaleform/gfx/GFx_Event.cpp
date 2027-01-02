@@ -321,14 +321,14 @@ struct KeyboardState
 {
     uint8_t pad0[0x18];
     unsigned char m18; // +0x18
-    void GetQueueEntry();
+    bool GetQueueEntry();
 };
 
-void Scaleform_GFx_KeyboardState_KeyQueue_Get(void*);
+bool Scaleform_GFx_KeyboardState_KeyQueue_Get(void*);
 
-void KeyboardState::GetQueueEntry()
+bool KeyboardState::GetQueueEntry()
 {
-    Scaleform_GFx_KeyboardState_KeyQueue_Get(&m18);
+    return Scaleform_GFx_KeyboardState_KeyQueue_Get(&m18);
 }
 }   // namespace ns_Scaleform_GFx_KeyboardState_GetQueueEntry
 
@@ -733,15 +733,7 @@ class InteractiveObject;
 class KeyboardState : public RefCountBase
 {
 public:
-    class IListener
-    {
-    public:
-        virtual ~IListener();
-
-        virtual void OnKeyDown(InteractiveObject* movie, const EventId& eventId, int keyMask) = 0;
-        virtual void OnKeyUp(InteractiveObject* movie, const EventId& eventId, int keyMask) = 0;
-        virtual void Update(const EventId& eventId) = 0;
-    };
+    class IListener;
 
     // Ring buffer of the key strokes that the movie has not consumed yet.
     struct KeyQueue
@@ -1005,9 +997,7 @@ namespace ns_Scaleform_GFx_KeyboardState_UpdateListeners {
 
 namespace Scaleform { namespace GFx {
 
-class EventId
-{
-};
+class EventId;
 
 class ListenerNode
 {

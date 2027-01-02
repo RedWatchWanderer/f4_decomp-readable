@@ -8,6 +8,7 @@
 #include <sstream>
 #include <stdlib.h>
 #include "types/BSMsgDialogSystemUtility.h"
+#include "NewOverloads.h"
 
 // @f4 0x14292d7e0  bssystemutilities/BSMsgDialogSystemUtility.cpp:25
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -45,13 +46,6 @@ BSMsgDialogSystemUtility* BSMsgDialogSystemUtility_ctor(BSMsgDialogSystemUtility
 
 // @f4 0x14292d820
 namespace ns_BSMsgDialogSystemUtility_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (BSMsgDialogSystemUtility, vtable slot 0 is its scalar deleting destructor)
 class BSMsgDialogSystemUtility
 {
@@ -65,9 +59,7 @@ void* BSMsgDialogSystemUtility::BSMsgDialogSystemUtility_scalar_deleting_dtor(un
 {
 	this->BSMsgDialogSystemUtility::~BSMsgDialogSystemUtility();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }

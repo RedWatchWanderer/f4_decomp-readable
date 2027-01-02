@@ -16,6 +16,7 @@
 #include "types/ApplyColorUpdateEvent.h"
 #include "Scaleform_GFx_Value.h"
 #include "BSFixedString.h"
+#include "NewOverloads.h"
 
 // @f4 0x140a8a090  game/interface/hud/HUDQuickContainer.cpp:40
 #pragma push_macro("SF_INLINE")
@@ -1244,27 +1245,6 @@ namespace ns_BSGFxObject_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x140a8d4c0
 // Game/Interface/HUD/HUDQuickContainer.cpp: BSGFxObject::`scalar deleting destructor'
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-// The global memory manager and its initialization state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 namespace Scaleform
 {
 namespace GFx
@@ -1329,7 +1309,7 @@ void* BSGFxObject_scalar_deleting_dtor(BSGFxObject* pObject, unsigned int uiFlag
 {
     pObject->~BSGFxObject();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(pObject, false);
+        operator delete(pObject);
     return pObject;
 }
 }   // namespace ns_BSGFxObject_scalar_deleting_dtor

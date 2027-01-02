@@ -34,6 +34,7 @@
 #include "types/PositionPlayerEvent.h"
 #include "BSTSingletonSDM.h"
 #include "NiPoint3.h"
+#include "NewOverloads.h"
 
 // @f4 0x1413b9130  game/script/bindings/BGSDebugBindings.cpp:51
 namespace ns_GameScript_st_Debug_CenterOnCell {
@@ -177,21 +178,6 @@ namespace ns_GameScript_st_Debug_DumpAliasData {
 // GameScript::`anonymous namespace'::st_Debug_DumpAliasData (Game/Script/Bindings/BGSDebugBindings.cpp): the native
 // behind Debug.DumpAliasData: writes the quest's header line and every alias to the AliasDump log (opened on first use).
 
-// src: PC_PDB_2019 (MemoryManager, only what operator new uses)
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apState);
-
-    friend class BSLog;
-};
-
-extern unsigned int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern MemoryManager MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
 // src: PC_PDB_2019 (BSLog, reduced)
 class BSLog
 {
@@ -199,12 +185,6 @@ public:
     BSLog(const char* apName, const char* apPath, bool abTimestamp, unsigned int auiFlags, unsigned int auiBufferSize);
     bool WriteEntry(const char* apText, bool abFlush);
 
-    static void* operator new(size_t auiSize)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(auiSize, 0, false);
-    }
     static void operator delete(void* apBlock);
 
     char m_pad00[0x58];
@@ -1378,18 +1358,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
-            if (apObject)
-            {
-                apObject->IncRefCount();
-            }
+        if (m_pObject != apObject) {
             T* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
             m_pObject = apObject;
             if (pOld)
-            {
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -1418,27 +1393,23 @@ public:
     // references it is handed; at this size it stays out of line, as in the game.
     static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& arHandle, NiPointer<T>& arSmartPointer)
     {
-        uint32_t uiHandle = arHandle.iBits;
-        if (uiHandle != 0)
+        const unsigned int bits = arHandle.iBits;
+        if (bits)
         {
-            uint32_t uiIndex = uiHandle & 0x1FFFFF;
-            uint32_t uiAge = uiHandle & 0x3E00000;
-            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiIndex];
-            BSHandleRefObject* pObj = rEntry.pObject;
-            arSmartPointer = pObj ? static_cast<T*>(pObj) : 0;
-            uint32_t uiEntryFlags = rEntry.uiFlags;
-            if ((uiEntryFlags & 0x04000000) && (uiEntryFlags & 0x3E00000) == uiAge)
+            const unsigned int index = bits & 0x1fffff;
+            const unsigned int age = bits & 0x3e00000;
+            HandleEntry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+            arSmartPointer = static_cast<T*>(rEntry.pObject);
+            if (!(rEntry.uiFlags & 0x4000000) || (rEntry.uiFlags & 0x3e00000) != age || (static_cast<unsigned int>(arSmartPointer.m_pObject->m_uiRefCount) >> 11) != index)
             {
-                if ((arSmartPointer.m_pObject->m_uiRefCount >> 11) == uiIndex)
-                {
-                    return arSmartPointer != 0;
-                }
+                arHandle.iBits = 0;
+                arSmartPointer = 0;
             }
-            arHandle.iBits = 0;
-            arSmartPointer = 0;
-            return arSmartPointer != 0;
         }
-        arSmartPointer = 0;
+        else
+        {
+            arSmartPointer = 0;
+        }
         return arSmartPointer != 0;
     }
 };
@@ -2915,15 +2886,13 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
-            if (apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
+            if (apObject)
                 apObject->IncRefCount();
-            }
             m_pObject = apObject;
-            if (pOld) {
+            if (pOld)
                 pOld->DecRefCount();
-            }
         }
         return *this;
     }
@@ -3011,7 +2980,7 @@ public:
     virtual void BelongsInGroup();
     virtual void CreateGroupData();
     virtual void GetFormEditorIDLength();
-    virtual const char* GetFullName() const; // 0x1d0
+    virtual const char* GetFormEditorID() const; // 0x1d0
 
     unsigned int GetFormID() const { return iFormID; }
 
@@ -3186,7 +3155,7 @@ BSContainer::ForEachResult AliasDumpFunctor::operator()(const BGSBaseAlias* apAl
         {
             NiPointer<TESObjectREFR> hobj = LookupRefByHandle(rkParent->GetAliasedRef(apAlias->uiAliasID));
             if (hobj)
-                FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "REF '%s' -> '%s' (%08X)", (const char*)apAlias->AliasName, hobj->GetFullName(), hobj->GetFormID());
+                FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "REF '%s' -> '%s' (%08X)", (const char*)apAlias->AliasName, hobj->GetFormEditorID(), hobj->GetFormID());
             else
                 FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "REF '%s' -> NONE", (const char*)apAlias->AliasName);
         }
@@ -3194,7 +3163,7 @@ BSContainer::ForEachResult AliasDumpFunctor::operator()(const BGSBaseAlias* apAl
         {
             BGSLocation* ploc = rkParent->GetAliasedLoc(apAlias->uiAliasID);
             if (ploc)
-                FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "LOC '%s' -> '%s' (%08X)", (const char*)apAlias->AliasName, ploc->GetFullName(), ploc->GetFormID());
+                FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "LOC '%s' -> '%s' (%08X)", (const char*)apAlias->AliasName, ploc->GetFormEditorID(), ploc->GetFormID());
             else
                 FormatTextBuffer(saliasBuffer, sizeof(saliasBuffer), "LOC '%s' -> NONE", (const char*)apAlias->AliasName);
         }

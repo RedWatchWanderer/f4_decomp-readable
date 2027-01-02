@@ -32,6 +32,8 @@
 #include "enums/BSContainer.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "NewOverloads.h"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 class CompanionMenuEnabled;
@@ -85,6 +87,12 @@ bool CompanionListener_lambda_4b841932_operator_call(void* context, Entry** aHan
 
 // @f4 0x1409ff8f0  game/interface/CompanionListener.cpp:35
 namespace ns_CompanionListener_UpdatePickRef {
+struct CompanionListener
+{
+    char pad0[0x20];
+    uint8_t _IsEnabled_OptionalValue_AlignedBuffer; // +0x20
+};
+
 enum COMMAND_TYPE {};
 class PlayerCharacter;
 namespace UIUtils { char const * GetHUDTextForCommandOnTarget(COMMAND_TYPE, TESObjectREFR *); }
@@ -123,7 +131,7 @@ void CompanionListener_UpdatePickRef(uint8_t *self,uint8_t *a1)
     char v6;
     COMMAND_TYPE ecommandType;
     uint8_t *v10;
-    uint8_t *v11;
+    uint8_t *instanceData;
     char *v12;
     bool home_18;
     uint64_t home_20;
@@ -136,18 +144,18 @@ void CompanionListener_UpdatePickRef(uint8_t *self,uint8_t *a1)
     BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive((uint8_t *)&CompanionListener_CurrCompanion, (uint8_t *)spcompanion);
     uint8_t *v4 = spcompanion[0];
     uint8_t *tESForm = (uint8_t *)GetAsActor_TESForm(spcompanion[0]);
-    uint64_t v3 = CompanionDisableMenuAllDO_SC_pForm;
+    uint64_t form = CompanionDisableMenuAllDO_SC_pForm;
     uint8_t *v9 = ((uint8_t *)(pPlayer->GetActorDoingPlayerCommand()));
     if ((((tESForm != nullptr) && (bit_26(*(uint32_t *)(tESForm + 0x2d0)))) && (tESForm == v9)) && ((v5 = pPlayer->ObjectCloseEnoughToPickUp((TESObjectREFR const *)(v4)), v5 && ((*(uint32_t *)(tESForm + 0x130) & 0x1e0000) != 0xe0000)) && (v10 = ViewCasterBase_QActivatePickRef(BSTSingletonSDMBase_pinstanceS_ViewCaster,(uint8_t *)(&home_20)), *(int *)v10 == CompanionListener_CurrCompanion))) {
-        v11 = ((uint8_t *)(((ExtraDataList *)(*(uint8_t **)(tESForm + 0x100)))->GetInstanceData()));
-        v6 = (*(char (**)(uint8_t *, uint64_t, uint8_t *))(*(int64_t *)(tESForm + 0x50) + 8))(tESForm + 0x50,v3,v11);
+        instanceData = ((uint8_t *)(((ExtraDataList *)(*(uint8_t **)(tESForm + 0x100)))->GetInstanceData()));
+        v6 = (*(char (**)(uint8_t *, uint64_t, uint8_t *))(*(int64_t *)(tESForm + 0x50) + 8))(tESForm + 0x50,form,instanceData);
         home_18 = true;
         if (v6 == '\0') goto LAB;
     }
     home_18 = false;
 LAB:
     BSTValueEventSource_CompanionMenuEnabled_SetValueIfDifferent(self + 0x18,&home_18);
-    if (self[0x20] != (uint8_t)0x0) {
+    if (reinterpret_cast<CompanionListener*>(self)->_IsEnabled_OptionalValue_AlignedBuffer != (uint8_t)0x0) {
         ecommandType = (pPlayer->EvaluateForCommandType((Actor *)(v9), (TESObjectREFR *)(v4)));
         v12 = ((char *)(UIUtils::GetHUDTextForCommandOnTarget((COMMAND_TYPE)(ecommandType), (TESObjectREFR *)(v4))));
         *(char * *)&((fields::CompanionListener *)self)->pCommandText = v12;
@@ -762,12 +770,6 @@ namespace ns_BSTGlobalEvent_EventSource_CompanionMenuEnabled_scalar_deleting_dto
 // vftable of BSTEventSink<BSTGlobalEvent::KillSDMEvent>.  src: RTTI
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
 // The event source's singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled;
 
@@ -790,11 +792,7 @@ LocalEventSource* LocalEventSource::BSTGlobalEvent_EventSource_CompanionMenuEnab
     BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1012,7 +1010,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<CompanionMenuEnabled >* BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -1020,10 +1017,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<CompanionMenuEnabled >::Process
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled) {
-        BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EventSource_CompanionMenuEnabled = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<CompanionMenuEnabled>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_CompanionMenuEnabled_ProcessEvent

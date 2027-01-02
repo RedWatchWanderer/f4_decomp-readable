@@ -40,9 +40,7 @@ void Umbra_KDTraversal_Umbra_PointTraverse_1_init(Object* apThis, void*, void*, 
 	apThis->u0 = apArg3->u0;
 	apThis->u4 = apArg3->u4;
 	apThis->u8 = apArg3->u8;
-	unsigned int v0 = apArg3->u8;
 	unsigned __int64 k102 = Umbra_KDTraverseStack_Umbra_NoUserData_init(&apThis->k10);
-	unsigned __int64 v1 = k102;
 	apThis->u688 = 1;
 }
 }   // namespace ns_Umbra_KDTraversal_Umbra_PointTraverse_1_init
@@ -238,10 +236,8 @@ uint64_t Umbra_KDTraverseStack_unsigned_int_init(uint64_t);
 
 uint64_t Umbra_KDTraversal_MultiPointTraverse_init(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arg4);
-    *reinterpret_cast<uint64_t*>((arg1 + 16) - 0x10) = value1;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(arg4 + 0x8);
-    *reinterpret_cast<uint64_t*>((arg1 + 16) - 0x8) = value3;
+    *reinterpret_cast<uint64_t*>((arg1 + 16) - 0x10) = *reinterpret_cast<const uint64_t*>(arg4);
+    *reinterpret_cast<uint64_t*>((arg1 + 16) - 0x8) = *reinterpret_cast<const uint64_t*>(arg4 + 0x8);
     const uint64_t callResult1 = Umbra_KDTraverseStack_unsigned_int_init((arg1 + 16));
     *reinterpret_cast<uint8_t*>(arg1 + 0x688) = 1;
     return callResult1;

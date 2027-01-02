@@ -3,7 +3,7 @@
 #define NIPOINT3OPS_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "NiPoint2.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 #include "BSTArray.h"
 #include <intrin.h>
@@ -11,16 +11,6 @@
 #include "shared/HandleManager.h"
 #include "shared/NiTMapItem.h"
 #include "BSFixedString.h"
-
-inline void* operator new(size_t auiSize)
-{
-    return MemoryManager::Instance().Allocate(auiSize, 0, false);
-}
-
-inline void operator delete(void* pMemory)
-{
-    MemoryManager::Instance().Deallocate(pMemory, false);
-}
 
 template <int IndexBits, int AgeBits>
 class BSUntypedPointerHandle

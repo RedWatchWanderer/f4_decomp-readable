@@ -96,10 +96,6 @@ hclAntiPinchConstraintSet::hclAntiPinchConstraintSet()
 
 // @f4 0x141df4000  Havok/cloth/cloth/constraint/hclConstraintSet.h:133
 namespace ns_hclConstraintSet_ctor_hkFinishLoadedObjectFlag {
-struct hkStringPtr
-{
-	char m_stringAndFlag[0x8];
-};
 
 struct hclConstraintSet
 {

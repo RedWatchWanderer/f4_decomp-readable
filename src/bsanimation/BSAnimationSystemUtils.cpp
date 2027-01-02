@@ -20,6 +20,8 @@
 #include "shared/SubgraphIdentifier.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "BSTObjectArena.h"
+#include "NewOverloads.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x1414aeae0  bsanimation/BSAnimationSystemUtils.cpp:105
 namespace ns_AnimationSystemUtils_BSAnimationInitSDM {
@@ -41,16 +43,12 @@ void AnimationSystemUtils_BSAnimationInitSDM()
 namespace ns_AnimationSystemUtils_BSAnimationKillSDM {
 class AnimationFileListener {
 public:
-    virtual void Destroy(bool releaseStorage);
+    virtual ~AnimationFileListener();
 };
-extern AnimationFileListener* BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void AnimationSystemUtils_BSAnimationKillSDM() {
-    if (BSTSingletonSDMBase_pinstanceS_AnimationFileListener) {
-        BSTSingletonSDMBase_pinstanceS_AnimationFileListener->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_AnimationFileListener = nullptr;
-    }
+    BSTSingletonSDM<AnimationFileListener, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 }
 }   // namespace ns_AnimationSystemUtils_BSAnimationKillSDM
 
@@ -402,14 +400,10 @@ struct AnimationFileListener
     unsigned char StanceSubgraphsWithFileA[0x38]; // +0x80
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSTEventSink_BSResource_Archive2_RegisteredEvent_vftable[];
 extern unsigned char AnimationFileListener_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_AnimationFileListener;
 void* BSTObjectArena_SubgraphIdentifier_BSTObjectArenaHeapAlloc_32_dtor(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSResource_RegisterArchive2RegisteredEvent(AnimationFileListener*, int);
 
 void* AnimationFileListener_scalar_deleting_dtor(AnimationFileListener* apArg1, int apArg2)
@@ -423,11 +417,7 @@ void* AnimationFileListener_scalar_deleting_dtor(AnimationFileListener* apArg1, 
     BSTSingletonSDMBase_pinstanceS_AnimationFileListener = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -731,13 +721,13 @@ BSEventNotifyControl AnimationFileListener::ProcessEvent(const BSResource::Archi
     if (!bcheckArchive)
         return Continue;
 
-    for (const char* pEntry = arEvt.Reader.QCurrentString();
+    for (const char* pstring = arEvt.Reader.QCurrentString();
          arEvt.Reader.QCurrentStringLength() != 0;
-         pEntry = arEvt.Reader.QCurrentString())
+         pstring = arEvt.Reader.QCurrentString())
     {
         FilePathStrings paths;
 
-        if (FilePathUtilities_SplitExt(pEntry, paths.file, paths.ext))
+        if (FilePathUtilities_SplitExt(pstring, paths.file, paths.ext))
         {
             const char* pExt = paths.ext.pString ? paths.ext.pString : "";
             if (operator==(BShkbHkxDBUtils_QTXTExtension(), pExt))

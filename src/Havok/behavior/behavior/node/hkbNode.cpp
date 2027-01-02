@@ -338,8 +338,8 @@ void* hkAllocateChunk_void(uint32_t numberOfObjects)
 {
   int64_t
 
-  value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     return (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(numberOfObjects);
+  memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     return (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(numberOfObjects);
 }
 }   // namespace ns_hkAllocateChunk_void
 
@@ -381,12 +381,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hkbNode_BoundVariablesCollector_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkbBindableCollector_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }

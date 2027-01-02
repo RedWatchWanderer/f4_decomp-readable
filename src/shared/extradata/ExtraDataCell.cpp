@@ -12,6 +12,7 @@
 #include "types/CellHfCollision.h"
 #include "types/SeenData.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "NewOverloads.h"
 
 // @f4 0x14007f070  shared/extradata/ExtraDataCell.cpp:23
 namespace ns_ExtraCell3D_ctor {
@@ -181,19 +182,19 @@ ExtraCellMusicType* ExtraCellMusicType_ctor(ExtraCellMusicType* self, BGSMusicTy
 // @f4 0x14007f290  shared/extradata/ExtraDataCell.cpp:128
 namespace ns_ExtraCellMusicType_CompareImpl {
 
-class BGSGodRays;
+class BGSMusicType;
 
-class ExtraCellGodRays : public BSExtraData
+class ExtraCellMusicType : public BSExtraData
 {
 public:
     bool ExtraCellMusicType_CompareImpl(const BSExtraData& other) const;
 private:
-    BGSGodRays* godRays;
+    BGSMusicType* pType;
 };
 
-bool ExtraCellGodRays::ExtraCellMusicType_CompareImpl(const BSExtraData& arCompare) const
+bool ExtraCellMusicType::ExtraCellMusicType_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
+    return static_cast<const ExtraCellMusicType&>(arCompare).pType != pType;
 }
 }   // namespace ns_ExtraCellMusicType_CompareImpl
 
@@ -225,19 +226,19 @@ ExtraCellAcousticSpace* ExtraCellAcousticSpace_ctor(ExtraCellAcousticSpace* self
 // @f4 0x14007f2e0  shared/extradata/ExtraDataCell.cpp:141
 namespace ns_ExtraCellAcousticSpace_CompareImpl {
 
-class BGSGodRays;
+class BGSAcousticSpace;
 
-class ExtraCellGodRays : public BSExtraData
+class ExtraCellAcousticSpace : public BSExtraData
 {
 public:
     bool ExtraCellAcousticSpace_CompareImpl(const BSExtraData& other) const;
 private:
-    BGSGodRays* godRays;
+    BGSAcousticSpace* pSpace;
 };
 
-bool ExtraCellGodRays::ExtraCellAcousticSpace_CompareImpl(const BSExtraData& arCompare) const
+bool ExtraCellAcousticSpace::ExtraCellAcousticSpace_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
+    return static_cast<const ExtraCellAcousticSpace&>(arCompare).pSpace != pSpace;
 }
 }   // namespace ns_ExtraCellAcousticSpace_CompareImpl
 
@@ -269,19 +270,19 @@ ExtraCellSkyRegion* ExtraCellSkyRegion_ctor(ExtraCellSkyRegion* self, TESRegion*
 // @f4 0x14007f330  shared/extradata/ExtraDataCell.cpp:157
 namespace ns_ExtraCellSkyRegion_CompareImpl {
 
-class BGSGodRays;
+class TESRegion;
 
-class ExtraCellGodRays : public BSExtraData
+class ExtraCellSkyRegion : public BSExtraData
 {
 public:
     bool ExtraCellSkyRegion_CompareImpl(const BSExtraData& other) const;
 private:
-    BGSGodRays* godRays;
+    TESRegion* pSkyRegion;
 };
 
-bool ExtraCellGodRays::ExtraCellSkyRegion_CompareImpl(const BSExtraData& arCompare) const
+bool ExtraCellSkyRegion::ExtraCellSkyRegion_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
+    return static_cast<const ExtraCellSkyRegion&>(arCompare).pSkyRegion != pSkyRegion;
 }
 }   // namespace ns_ExtraCellSkyRegion_CompareImpl
 
@@ -313,19 +314,19 @@ ExtraCellImageSpace* ExtraCellImageSpace_ctor(ExtraCellImageSpace* self, TESImag
 // @f4 0x14007f380  shared/extradata/ExtraDataCell.cpp:172
 namespace ns_ExtraCellImageSpace_CompareImpl {
 
-class BGSGodRays;
+class TESImageSpace;
 
-class ExtraCellGodRays : public BSExtraData
+class ExtraCellImageSpace : public BSExtraData
 {
 public:
     bool ExtraCellImageSpace_CompareImpl(const BSExtraData& other) const;
 private:
-    BGSGodRays* godRays;
+    TESImageSpace* pImageSpace;
 };
 
-bool ExtraCellGodRays::ExtraCellImageSpace_CompareImpl(const BSExtraData& arCompare) const
+bool ExtraCellImageSpace::ExtraCellImageSpace_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
+    return static_cast<const ExtraCellImageSpace&>(arCompare).pImageSpace != pImageSpace;
 }
 }   // namespace ns_ExtraCellImageSpace_CompareImpl
 
@@ -353,19 +354,19 @@ ExtraCellWaterType* ExtraCellWaterType_ctor(ExtraCellWaterType* self) {
 // @f4 0x14007f3d0  shared/extradata/ExtraDataCell.cpp:187
 namespace ns_ExtraCellWaterType_CompareImpl {
 
-class BGSGodRays;
+class TESWaterForm;
 
-class ExtraCellGodRays : public BSExtraData
+class ExtraCellWaterType : public BSExtraData
 {
 public:
     bool ExtraCellWaterType_CompareImpl(const BSExtraData& other) const;
 private:
-    BGSGodRays* godRays;
+    TESWaterForm* pWater;
 };
 
-bool ExtraCellGodRays::ExtraCellWaterType_CompareImpl(const BSExtraData& arCompare) const
+bool ExtraCellWaterType::ExtraCellWaterType_CompareImpl(const BSExtraData& arCompare) const
 {
-    return static_cast<const ExtraCellGodRays&>(arCompare).godRays != godRays;
+    return static_cast<const ExtraCellWaterType&>(arCompare).pWater != pWater;
 }
 }   // namespace ns_ExtraCellWaterType_CompareImpl
 
@@ -541,44 +542,12 @@ NiPointer_bhkWorld* NiPointer_bhkWorld_ctor_ExtraDataCell(NiPointer_bhkWorld* se
 void* NiPointer_bhkWorld_ctor_ExtraDataCell_2(void** self) { *self = NULL; return self; }
 
 // @f4 0x14007f560  gamebryo/corelibs/nimain/nismartpointer.h:119
-namespace ns_NiPointer_CellHfCollision_dtor {
-struct CellHfCollision {
-    virtual void slot0();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
+template NiPointer<CellHfCollision>::~NiPointer();
 
-struct NiPointer_CellHfCollision {
-    CellHfCollision* m_pObject;
-};
-
-void NiPointer_CellHfCollision_dtor(NiPointer_CellHfCollision* self)
-{
-    CellHfCollision* p = self->m_pObject;
-    if (p && _InterlockedDecrement(&p->m_uiRefCount) == 0)
-        p->DeleteThis();
-}
-}   // namespace ns_NiPointer_CellHfCollision_dtor
 
 // @f4 0x14007f580  gamebryo/corelibs/nimain/nismartpointer.h:119
-namespace ns_NiPointer_bhkWorld_dtor {
-struct bhkWorld {
-    virtual void slot0();
-    virtual void DeleteThis();
-    long m_uiRefCount;
-};
+template NiPointer<bhkWorld>::~NiPointer();
 
-struct NiPointer_bhkWorld {
-    bhkWorld* m_pObject;
-};
-
-void NiPointer_bhkWorld_dtor(NiPointer_bhkWorld* self)
-{
-    bhkWorld* p = self->m_pObject;
-    if (p && _InterlockedDecrement(&p->m_uiRefCount) == 0)
-        p->DeleteThis();
-}
-}   // namespace ns_NiPointer_bhkWorld_dtor
 
 // @f4 0x14007f5a0
 namespace ns_ExtraCellAcousticSpace_dtor {
@@ -751,87 +720,17 @@ void ConstructBSExtraData(BSExtraData* object)
 }   // namespace ns_ExtraRegionList_dtor
 
 // @f4 0x14007f640  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_CellHfCollision_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<CellHfCollision>& NiPointer<CellHfCollision>::operator=(CellHfCollision*);
 
-struct NiPointer_CellHfCollision {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_CellHfCollision* NiPointer_CellHfCollision_operator_assign(NiPointer_CellHfCollision* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_CellHfCollision_operator_assign
 
 // @f4 0x14007f680  gamebryo/corelibs/nimain/nismartpointer.h:155
-namespace ns_NiPointer_bhkWorld_operator_assign {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<bhkWorld>& NiPointer<bhkWorld>::operator=(bhkWorld*);
 
-struct NiPointer_bhkWorld {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_bhkWorld* NiPointer_bhkWorld_operator_assign(NiPointer_bhkWorld* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
-}   // namespace ns_NiPointer_bhkWorld_operator_assign
 
 // @f4 0x14007f6c0
 namespace ns_ExtraCell3D_scalar_deleting_dtor {
 extern "C" char ExtraCell3D_vftable[];
 extern "C" char BSExtraData_vftable[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void MemoryManager_Deallocate(void*, void*, void*);
 struct NiNode { void** vtable; volatile long m_uiRefCount; };
 struct ExtraCell3D { void* vtbl; char pad[0x10]; NiNode* spCellNode; };
 ExtraCell3D* ExtraCell3D_scalar_deleting_dtor(ExtraCell3D* self, uint32_t flags)
@@ -842,9 +741,7 @@ ExtraCell3D* ExtraCell3D_scalar_deleting_dtor(ExtraCell3D* self, uint32_t flags)
         ((void (*)(NiNode*))p->vtable[1])(p);
     self->vtbl = BSExtraData_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, nullptr);
+        operator delete(self);
     }
     return self;
 }
@@ -853,11 +750,6 @@ ExtraCell3D* ExtraCell3D_scalar_deleting_dtor(ExtraCell3D* self, uint32_t flags)
 // @f4 0x14007f740
 #pragma push_macro("BSExtraData_DESTRUCTOR_DECLARED")
 namespace ns_ExtraCellAcousticSpace_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef BSExtraData_DESTRUCTOR_DECLARED
 #define BSExtraData_DESTRUCTOR_DECLARED
 class BSExtraData {
@@ -870,10 +762,7 @@ BSExtraData* ExtraCellAcousticSpace_scalar_deleting_dtor(BSExtraData* object, un
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -883,11 +772,6 @@ BSExtraData* ExtraCellAcousticSpace_scalar_deleting_dtor(BSExtraData* object, un
 // @f4 0x14007f790
 #pragma push_macro("BSExtraData_DESTRUCTOR_DECLARED")
 namespace ns_ExtraCellGodRays_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef BSExtraData_DESTRUCTOR_DECLARED
 #define BSExtraData_DESTRUCTOR_DECLARED
 class BSExtraData {
@@ -900,10 +784,7 @@ BSExtraData* ExtraCellGodRays_scalar_deleting_dtor(BSExtraData* object, unsigned
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -913,11 +794,6 @@ BSExtraData* ExtraCellGodRays_scalar_deleting_dtor(BSExtraData* object, unsigned
 // @f4 0x14007f7e0
 #pragma push_macro("BSExtraData_DESTRUCTOR_DECLARED")
 namespace ns_ExtraCellImageSpace_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef BSExtraData_DESTRUCTOR_DECLARED
 #define BSExtraData_DESTRUCTOR_DECLARED
 class BSExtraData {
@@ -930,10 +806,7 @@ BSExtraData* ExtraCellImageSpace_scalar_deleting_dtor(BSExtraData* object, unsig
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -943,11 +816,6 @@ BSExtraData* ExtraCellImageSpace_scalar_deleting_dtor(BSExtraData* object, unsig
 // @f4 0x14007f830
 #pragma push_macro("BSExtraData_DESTRUCTOR_DECLARED")
 namespace ns_ExtraCellMusicType_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef BSExtraData_DESTRUCTOR_DECLARED
 #define BSExtraData_DESTRUCTOR_DECLARED
 class BSExtraData {
@@ -960,10 +828,7 @@ BSExtraData* ExtraCellMusicType_scalar_deleting_dtor(BSExtraData* object, unsign
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -973,11 +838,6 @@ BSExtraData* ExtraCellMusicType_scalar_deleting_dtor(BSExtraData* object, unsign
 // @f4 0x14007f880
 #pragma push_macro("BSExtraData_DESTRUCTOR_DECLARED")
 namespace ns_ExtraCellSkyRegion_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef BSExtraData_DESTRUCTOR_DECLARED
 #define BSExtraData_DESTRUCTOR_DECLARED
 class BSExtraData {
@@ -990,10 +850,7 @@ BSExtraData* ExtraCellSkyRegion_scalar_deleting_dtor(BSExtraData* object, unsign
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1003,11 +860,6 @@ BSExtraData* ExtraCellSkyRegion_scalar_deleting_dtor(BSExtraData* object, unsign
 // @f4 0x14007f8d0
 #pragma push_macro("BSExtraData_DESTRUCTOR_DECLARED")
 namespace ns_ExtraCellWaterType_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef BSExtraData_DESTRUCTOR_DECLARED
 #define BSExtraData_DESTRUCTOR_DECLARED
 class BSExtraData {
@@ -1020,10 +872,7 @@ BSExtraData* ExtraCellWaterType_scalar_deleting_dtor(BSExtraData* object, unsign
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1033,11 +882,6 @@ BSExtraData* ExtraCellWaterType_scalar_deleting_dtor(BSExtraData* object, unsign
 // @f4 0x14007f920
 #pragma push_macro("BSExtraData_DESTRUCTOR_DECLARED")
 namespace ns_ExtraDetachTime_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef BSExtraData_DESTRUCTOR_DECLARED
 #define BSExtraData_DESTRUCTOR_DECLARED
 class BSExtraData {
@@ -1050,10 +894,7 @@ BSExtraData* ExtraDetachTime_scalar_deleting_dtor(BSExtraData* object, unsigned 
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1067,20 +908,13 @@ public:
     void* ExtraHavok_scalar_deleting_dtor(unsigned int flags);
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void ExtraHavok_dtor(void* object);
 
 void* ExtraHavok::ExtraHavok_scalar_deleting_dtor(unsigned int flags)
 {
     ExtraHavok_dtor(this);
     if (flags & 1u) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1089,11 +923,6 @@ void* ExtraHavok::ExtraHavok_scalar_deleting_dtor(unsigned int flags)
 // @f4 0x14007f9d0
 #pragma push_macro("BSExtraData_DESTRUCTOR_DECLARED")
 namespace ns_ExtraNorthRotation_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef BSExtraData_DESTRUCTOR_DECLARED
 #define BSExtraData_DESTRUCTOR_DECLARED
 class BSExtraData {
@@ -1106,10 +935,7 @@ BSExtraData* ExtraNorthRotation_scalar_deleting_dtor(BSExtraData* object, unsign
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1119,11 +945,6 @@ BSExtraData* ExtraNorthRotation_scalar_deleting_dtor(BSExtraData* object, unsign
 // @f4 0x14007fa20
 #pragma push_macro("BSExtraData_DESTRUCTOR_DECLARED")
 namespace ns_ExtraProcessMiddleLow_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef BSExtraData_DESTRUCTOR_DECLARED
 #define BSExtraData_DESTRUCTOR_DECLARED
 class BSExtraData {
@@ -1136,10 +957,7 @@ BSExtraData* ExtraProcessMiddleLow_scalar_deleting_dtor(BSExtraData* object, uns
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1149,11 +967,6 @@ BSExtraData* ExtraProcessMiddleLow_scalar_deleting_dtor(BSExtraData* object, uns
 // @f4 0x14007fa70
 #pragma push_macro("BSExtraData_DESTRUCTOR_DECLARED")
 namespace ns_ExtraRegionList_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef BSExtraData_DESTRUCTOR_DECLARED
 #define BSExtraData_DESTRUCTOR_DECLARED
 class BSExtraData {
@@ -1166,10 +979,7 @@ BSExtraData* ExtraRegionList_scalar_deleting_dtor(BSExtraData* object, unsigned 
 {
     object->BSExtraData::~BSExtraData();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1180,10 +990,6 @@ BSExtraData* ExtraRegionList_scalar_deleting_dtor(BSExtraData* object, unsigned 
 extern "C" {
     extern void* ExtraSeenData_vftable;
     extern void* BSExtraData_vftable;
-    extern int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer;
-    void MemoryManager_UpdateInitState(void* a, void* b);
-    void MemoryManager_Deallocate(void* a, void* b, int c);
 }
 
 struct Obj { void* vtbl; char pad[0x10]; void* pSeenData; };
@@ -1196,9 +1002,7 @@ Obj* ExtraSeenData_scalar_deleting_dtor(Obj* self, uint32_t b)
     }
     self->vtbl = &BSExtraData_vftable;
     if (b & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        operator delete(self);
     }
     return self;
 }

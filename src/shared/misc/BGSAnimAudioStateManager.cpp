@@ -1,5 +1,8 @@
 // Functions of shared/misc/BGSAnimAudioStateManager in the original source (src: PDB 1.10.155).
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <emmintrin.h>
 #include <intrin.h>
@@ -7,6 +10,7 @@
 #include <stddef.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -40,6 +44,9 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "enums/BSContainer.h"
 #include "layout/BSPointerHandle_TESObjectREFR.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
+#include "TESForm.h"
 
 // @f4 0x14016c090  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSAnimAudioStateManager_lambda_3917b636_operator_call {
@@ -731,15 +738,15 @@ typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 
 int BGSAnimAudioStateManager_lambda_e7548c45_operator_call(lambda_e7548c45* self,int64_t *arEquippedItem)
 {
-  const lambda_d652fd56* value1;
+  const lambda_d652fd56* functor;
   uint64_t value2;
 
   arEquippedItem = (int64_t *)*arEquippedItem;
-  if (*(char *)((int64_t)arEquippedItem + 0x1a) == *(char *)self->aeFormType) {
-    value1 = self->arFunctor->arFunctor;
-    value2 = ((Callback2R)(*(uint64_t *)(*arEquippedItem + 0x2e8)))((uint64_t)(arEquippedItem), (uint64_t)(value1->arTag));
-    *(uint64_t *)value1->psound = value2;
-    return *(int64_t *)value1->psound == 0;
+  if (reinterpret_cast<char&>(reinterpret_cast<TESForm*>(arEquippedItem)->cFormType) == *(char *)self->aeFormType) {
+    functor = self->arFunctor->arFunctor;
+    value2 = ((Callback2R)(*(uint64_t *)(*arEquippedItem + 0x2e8)))((uint64_t)(arEquippedItem), (uint64_t)(functor->arTag));
+    *(uint64_t *)functor->psound = value2;
+    return *(int64_t *)functor->psound == 0;
   }
   return true;
 }
@@ -811,16 +818,9 @@ bool RmTable::ConditionalRemoveAt(RmEntry* apTable, uint32_t auiHashValue, const
 
 // @f4 0x14016dba0  bscore/BSTScatterTable.h:606
 namespace ns_BSTScatterTableKernel_ConditionalRemoveAt_AnimSoundEntry {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 inline void HeapFree(void* a_ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(a_ptr, false);
+    MemoryManager::Instance().Deallocate(a_ptr, false);
 }
 
 // Reference-counted object holding a name; freed through the memory manager when the last reference goes.
@@ -1244,26 +1244,7 @@ int AIProcess::ForEachEquippedWeapon(void* arFunctor)
 
 // @f4 0x14016e2b0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_AnimSoundEntry {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -1581,10 +1562,6 @@ void BSTScatterTableBase<RefAnimSoundsTraits>::KillTable<RefAnimSoundsFunctor>(R
 // @f4 0x14016e550  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_AnimSoundEntry {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct RefCounted {
     volatile long refCount;
@@ -1601,8 +1578,8 @@ struct Cls {
 
 struct Entry {
     uint8_t unk00[8];
-    void* unk08;
-    void* unk10;
+    void* Value;
+    void* pNext;
 };
 
 extern "C" void BSTScatterTableBase_KillTable_AnimSoundEntry(Cls* self, void (*aFunctor)(void*, void*), uint8_t abFreeMemory)
@@ -1610,17 +1587,14 @@ extern "C" void BSTScatterTableBase_KillTable_AnimSoundEntry(Cls* self, void (*a
     Entry* pentry = static_cast<Entry*>(self->pTable);
     if (pentry != nullptr) {
         for (uint32_t uisize = self->uiSize; uisize-- != 0;) {
-            if (pentry->unk10 != nullptr) {
-                aFunctor(pentry, &pentry->unk08);
-                RefCounted* rbx = static_cast<RefCounted*>(pentry->unk08);
-                pentry->unk10 = nullptr;
+            if (pentry->pNext != nullptr) {
+                aFunctor(pentry, &pentry->Value);
+                RefCounted* rbx = static_cast<RefCounted*>(pentry->Value);
+                pentry->pNext = nullptr;
                 if (rbx != nullptr) {
                     if (_InterlockedDecrement(&rbx->refCount) == 0) {
                         BSFixedString_dtor(reinterpret_cast<uint8_t*>(rbx) + 0x10);
-                        if (MemoryManager_Instance_uiinitFence != 2) {
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+                        operator delete(rbx);
                     }
                 }
                 BSFixedString_dtor(pentry);
@@ -1629,10 +1603,7 @@ extern "C" void BSTScatterTableBase_KillTable_AnimSoundEntry(Cls* self, void (*a
         }
         if (abFreeMemory != 0) {
             void* block = self->pTable;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+            ourFree(block);
             self->uiSize = 0;
             self->pTable = nullptr;
         }
@@ -1681,13 +1652,10 @@ struct ReferencedFormTable {
     long refCount;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern char BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry;
 
 void RefAnimSounds_StopAllSounds(ReferencedFormTable* table);
 void BSTScatterTableBase_KillTable_AnimSoundEntry(FormTable* table, const void* endOfChain, bool releaseStorage);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // src: reasoned name from clearing occupied slots and optionally freeing their storage.
 void ClearFormTable(FormTable* table, const void* aFunctor, bool abFreeMemory)
@@ -1705,10 +1673,7 @@ void ClearFormTable(FormTable* table, const void* aFunctor, bool abFreeMemory)
                     slot.next = nullptr;
                     if (referencedTable && _InterlockedDecrement(&referencedTable->refCount) == 0) {
                         BSTScatterTableBase_KillTable_AnimSoundEntry(&referencedTable->table, &BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry, true);
-                        if (MemoryManager_Instance_uiinitFence != 2) {
-                            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        }
-                        MemoryManager_Instance_cbuffer.Deallocate(referencedTable, false);
+                        MemoryManager::Instance().Deallocate(referencedTable, false);
                     }
                 }
                 ++pentry;
@@ -1717,10 +1682,7 @@ void ClearFormTable(FormTable* table, const void* aFunctor, bool abFreeMemory)
 
         if (abFreeMemory) {
             FormTableEntry* entries = table->entries;
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(entries, false);
+            ourFree(entries);
             table->capacity = 0;
             table->entries = nullptr;
         }
@@ -1838,9 +1800,6 @@ struct AnimSoundEntry {
 };
 
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(MemoryManager* mm, uint32_t* state);
 void BSFixedString_dtor(uint64_t* m);
 }
 
@@ -1857,10 +1816,7 @@ struct SmartPtr {
             pPtr = p;
             if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
                 BSFixedString_dtor(&old->NodeName);
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Instance_cbuffer.Deallocate(old, false);
+                MemoryManager::Instance().Deallocate(old, false);
             }
         }
         return *this;
@@ -2089,11 +2045,7 @@ LocalAnimSoundEntry::LocalAnimSoundEntry(const BGSSoundDescriptorForm* apSound, 
 // @f4 0x14016f320  shared/misc/handletypes.h:126
 namespace ns_HandleDetail_AsKeyStorage_dtor_RefAnimSounds {
 extern "C" void BSTScatterTableBase_KillTable_AnimSoundEntry(void* self, void* a, bool b);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry_address;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct Cls {
     uint8_t unk00[8];
@@ -2112,10 +2064,7 @@ extern "C" void HandleDetail_AsKeyStorage_dtor_RefAnimSounds(Cls* self)
     if (node != nullptr) {
         if (_InterlockedDecrement(&node->refCount30) == 0) {
             BSTScatterTableBase_KillTable_AnimSoundEntry(node->unk08, &BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry_address, true);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+            MemoryManager::Instance().Deallocate(node, false);
         }
     }
 }
@@ -2124,11 +2073,7 @@ extern "C" void HandleDetail_AsKeyStorage_dtor_RefAnimSounds(Cls* self)
 // @f4 0x14016f480  shared/misc/handletypes.h:144
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_RefAnimSounds {
 extern "C" void BSTScatterTableBase_KillTable_AnimSoundEntry(void* self, void* a, bool b);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry_address;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 struct Cls {
     uint8_t unk00[8];
@@ -2147,10 +2092,7 @@ extern "C" void BSTScatterTableDefaultKVStorage_dtor_RefAnimSounds(Cls* self)
     if (node != nullptr) {
         if (_InterlockedDecrement(&node->refCount30) == 0) {
             BSTScatterTableBase_KillTable_AnimSoundEntry(node->unk08, &BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry_address, true);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+            MemoryManager::Instance().Deallocate(node, false);
         }
     }
 }
@@ -2159,18 +2101,11 @@ extern "C" void BSTScatterTableDefaultKVStorage_dtor_RefAnimSounds(Cls* self)
 // @f4 0x14016f4f0
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_AnimSoundEntry {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 void BSFixedString_dtor(void* ptr);
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void BSTScatterTableDefaultKVStorage_dtor_AnimSoundEntry(void** self) {
@@ -2185,7 +2120,6 @@ void BSTScatterTableDefaultKVStorage_dtor_AnimSoundEntry(void** self) {
 
 // @f4 0x14016f560  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_RefAnimSounds {
-struct MemoryManager;
 struct BucketEntry;
 struct BucketValue;
 
@@ -2213,13 +2147,8 @@ struct TableHandle
     BucketEntry* pNext;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry(BucketEntry* entry, BucketValue* value);
 void BSTScatterTableBase_KillTable_AnimSoundEntry(BucketTable* table, void (*destroy)(BucketEntry*, BucketValue*), bool freeEntries);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 void BSTScatterTableEntry_dtor_RefAnimSounds(TableHandle* handle)
 {
@@ -2229,9 +2158,7 @@ void BSTScatterTableEntry_dtor_RefAnimSounds(TableHandle* handle)
     if (shared && _InterlockedDecrement(&shared->references) == 0)
     {
         BSTScatterTableBase_KillTable_AnimSoundEntry(&shared->table, BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry, true);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, shared, false);
+        return MemoryManager::Instance().Deallocate(shared, false);
     }
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_RefAnimSounds
@@ -2239,10 +2166,6 @@ void BSTScatterTableEntry_dtor_RefAnimSounds(TableHandle* handle)
 // @f4 0x14016f5d0  bscore/BSTScatterTable.h:73
 namespace ns_BSTScatterTableEntry_dtor_AnimSoundEntry {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct Cls {
     uint8_t unk00[8];
@@ -2261,10 +2184,7 @@ extern "C" void BSTScatterTableEntry_dtor_AnimSoundEntry(Cls* self)
     if (rbx != nullptr) {
         if (_InterlockedDecrement(&rbx->refCount) == 0) {
             BSFixedString_dtor(reinterpret_cast<uint8_t*>(rbx) + 0x10);
-            if (MemoryManager_Instance_uiinitFence != 2U) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rbx, false);
+            MemoryManager::Instance().Deallocate(rbx, false);
         }
     }
     BSFixedString_dtor(self);
@@ -2288,10 +2208,6 @@ void BSTScatterTableKernel_dtor_AnimSoundEntry()
 // @f4 0x14016f680  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_dtor {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct RefCounted {
     volatile long uiRefCount;
@@ -2306,10 +2222,7 @@ extern "C" void BSTSmartPointer_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_
     if (obj != nullptr) {
         if (_InterlockedDecrement(&obj->uiRefCount) == 0) {
             BSFixedString_dtor(reinterpret_cast<uint8_t*>(obj) + 0x10);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, obj, false);
+            MemoryManager::Instance().Deallocate(obj, false);
         }
     }
 }
@@ -2318,11 +2231,7 @@ extern "C" void BSTSmartPointer_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_
 // @f4 0x14016f6e0  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_RefAnimSounds_BSTSmartPointerIntrusiveRefCount_dtor {
 extern "C" void BSTScatterTableBase_KillTable_AnimSoundEntry(void* self, void* param, uint8_t flag);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry_address;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct RefCounted {
     uint64_t unk00;
@@ -2345,10 +2254,7 @@ extern "C" void BSTSmartPointer_RefAnimSounds_BSTSmartPointerIntrusiveRefCount_d
         return;
     }
     BSTScatterTableBase_KillTable_AnimSoundEntry(reinterpret_cast<uint8_t*>(obj) + 8, &BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry_address, 1);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, obj, false);
+    MemoryManager::Instance().Deallocate(obj, false);
 }
 }   // namespace ns_BSTSmartPointer_RefAnimSounds_BSTSmartPointerIntrusiveRefCount_dtor
 
@@ -2385,13 +2291,8 @@ extern "C" void* BSTScatterTableEntry_operator_assign_AnimSoundEntry(void* self,
 // @f4 0x14016f830  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct RefCounted {
-    volatile long uiRefCount;
+struct RefCounted : public BSIntrusiveRefCounted {
     uint32_t hSound_iSoundID;
     uint64_t unk08;
     uint64_t NodeName;
@@ -2402,17 +2303,11 @@ extern "C" RefCounted** BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartP
     RefCounted* incoming = *aRhs;
     RefCounted* ptmp = *self;
     if (incoming != ptmp) {
-        if (incoming != nullptr) {
-            _InterlockedIncrement(&incoming->uiRefCount);
-        }
-        *self = incoming;
+        *self = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(incoming);
         if (ptmp != nullptr) {
-            if (_InterlockedDecrement(&ptmp->uiRefCount) == 0) {
+            if (ptmp->DecRef() == 0) {
                 BSFixedString_dtor(reinterpret_cast<uint8_t*>(ptmp) + 0x10);
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptmp, false);
+                MemoryManager::Instance().Deallocate(ptmp, false);
             }
         }
     }
@@ -2423,13 +2318,8 @@ extern "C" RefCounted** BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartP
 // @f4 0x14016f8b0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager_2 {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
-struct RefCounted {
-    volatile long refCount;
+struct RefCounted : public BSIntrusiveRefCounted {
     uint32_t unk04;
     uint64_t unk08;
     uint64_t unk10;
@@ -2439,17 +2329,11 @@ extern "C" RefCounted* BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPo
 {
     RefCounted* ptmp = *self;
     if (apRhs != ptmp) {
-        if (apRhs != nullptr) {
-            _InterlockedIncrement(&apRhs->refCount);
-        }
-        *self = apRhs;
+        *self = BSTSmartPointerIntrusiveRefCount<RefCounted>::Acquire(apRhs);
         if (ptmp != nullptr) {
-            if (_InterlockedDecrement(&ptmp->refCount) == 0) {
+            if (ptmp->DecRef() == 0) {
                 BSFixedString_dtor(reinterpret_cast<uint8_t*>(ptmp) + 0x10);
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptmp, false);
+                MemoryManager::Instance().Deallocate(ptmp, false);
             }
         }
     }
@@ -2460,10 +2344,6 @@ extern "C" RefCounted* BSTSmartPointer_operator_assign_AnimSoundEntry_BSTSmartPo
 // @f4 0x14016f920  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_RefAnimSounds_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager {
 extern "C" void BSTScatterTableBase_KillTable_AnimSoundEntry(void* self, void* a, bool b);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry_address;
 
 struct RefCounted {
@@ -2487,10 +2367,7 @@ extern "C" Cls* BSTSmartPointer_operator_assign_RefAnimSounds_BSTSmartPointerInt
         if (ptmp != nullptr) {
             if (_InterlockedDecrement(&reinterpret_cast<RefCounted*>(ptmp)->refCount) == 0) {
                 BSTScatterTableBase_KillTable_AnimSoundEntry(reinterpret_cast<uint8_t*>(ptmp) + 8, &BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry_address, true);
-                if (MemoryManager_Instance_uiinitFence != 2U) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptmp, false);
+                MemoryManager::Instance().Deallocate(ptmp, false);
             }
         }
     }
@@ -2501,10 +2378,6 @@ extern "C" Cls* BSTSmartPointer_operator_assign_RefAnimSounds_BSTSmartPointerInt
 // @f4 0x14016f9a0  bssystem/BSTSmartPointer.h:175
 namespace ns_BSTSmartPointer_operator_assign_RefAnimSounds_BSTSmartPointerIntrusiveRefCount_BGSAnimAudioStateManager_2 {
 extern "C" void BSTScatterTableBase_KillTable_AnimSoundEntry(void* self, void* a, bool b);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry_address;
 
 struct RefCounted {
@@ -2527,10 +2400,7 @@ extern "C" Cls* BSTSmartPointer_operator_assign_RefAnimSounds_BSTSmartPointerInt
         if (ptmp != nullptr) {
             if (_InterlockedDecrement(&ptmp->uiRefCount) == 0) {
                 BSTScatterTableBase_KillTable_AnimSoundEntry(reinterpret_cast<uint8_t*>(ptmp) + 8, &BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry_address, true);
-                if (MemoryManager_Instance_uiinitFence != 2U) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptmp, false);
+                MemoryManager::Instance().Deallocate(ptmp, false);
             }
         }
     }
@@ -2562,13 +2432,7 @@ bool BSTScatterTableKernel_AlwaysMatchExtractValueFunctor_operator_call_AnimSoun
 
 // @f4 0x14016fba0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_RefAnimSounds {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSTScatterTableEntry_dtor_RefAnimSounds(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSTScatterTableEntry_scalar_deleting_dtor_RefAnimSounds(void* object, uint32_t flags)
@@ -2576,9 +2440,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_RefAnimSounds(void* object, uint
     BSTScatterTableEntry_dtor_RefAnimSounds(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -2586,13 +2448,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_RefAnimSounds(void* object, uint
 
 // @f4 0x14016fc00
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_AnimSoundEntry {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BSTScatterTableEntry_dtor_AnimSoundEntry(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSTScatterTableEntry_scalar_deleting_dtor_AnimSoundEntry(void* object, uint32_t flags)
@@ -2600,9 +2456,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_AnimSoundEntry(void* object, uin
     BSTScatterTableEntry_dtor_AnimSoundEntry(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -2610,10 +2464,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_AnimSoundEntry(void* object, uin
 
 // @f4 0x14016fc60
 namespace ns_AnimSoundEntry_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*);
 
 void* AnimSoundEntry_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2621,11 +2471,7 @@ void* AnimSoundEntry_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor((char*)apArg1 + 0x10);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2635,10 +2481,6 @@ void* AnimSoundEntry_scalar_deleting_dtor(void* apArg1, int apArg2)
 namespace ns_RefAnimSounds_scalar_deleting_dtor {
 extern "C" {
 void BSTScatterTableBase_KillTable_AnimSoundEntry(void* p, const void* q, uint8_t flag);
-void MemoryManager_UpdateInitState(void* a, void* b);
-void MemoryManager_Deallocate(void* a, void* b, uint64_t c);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint32_t MemoryManager_Instance_cbuffer;
 extern const uint8_t BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry_address[];
 }
 
@@ -2646,10 +2488,7 @@ void* RefAnimSounds_scalar_deleting_dtor(void* self, uint32_t flags)
 {
     BSTScatterTableBase_KillTable_AnimSoundEntry(static_cast<uint8_t*>(self) + 8, BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry_address, 1);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        operator delete(self);
     }
     return self;
 }
@@ -2657,26 +2496,6 @@ void* RefAnimSounds_scalar_deleting_dtor(void* self, uint32_t flags)
 
 // @f4 0x14016fd50  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_RefAnimSounds {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<BSPointerHandle<TESObjectREFR,BSUntypedPointerHandle<21,5>>, BSTSmartPointer<`anonymous_namespace'::RefAnimSounds,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_RefAnimSoundsBSTSmartPointerIntrusiveRefCountEntry {
     uint32_t key;
@@ -2693,32 +2512,12 @@ struct BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnony
 // Allocates the entry block for count entries.
 void* BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_RefAnimSoundsBSTSmartPointerIntrusiveRefCountEntryAllocator::BSTScatterTableHeapAllocator_Allocate_RefAnimSounds(uint32_t auiCount)
 {
-    return GetMemoryManager().Allocate(auiCount * sizeof(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_RefAnimSoundsBSTSmartPointerIntrusiveRefCountEntry), 0, false);
+    return ourMalloc(auiCount * sizeof(BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_RefAnimSoundsBSTSmartPointerIntrusiveRefCountEntry));
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_RefAnimSounds
 
 // @f4 0x14016fda0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_AnimSoundEntry {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<BSFixedString, BSTSmartPointer<`anonymous_namespace'::AnimSoundEntry,BSTSmartPointerIntrusiveRefCount>>: one slot of the hash table.
 struct BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPointerIntrusiveRefCountEntry {
     void* key;
@@ -2735,45 +2534,23 @@ struct BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPoi
 // Allocates the entry block for count entries.
 void* BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPointerIntrusiveRefCountEntryAllocator::BSTScatterTableHeapAllocator_Allocate_AnimSoundEntry(uint32_t auiCount)
 {
-    return GetMemoryManager().Allocate(auiCount * sizeof(BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPointerIntrusiveRefCountEntry), 0, false);
+    return ourMalloc(auiCount * sizeof(BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPointerIntrusiveRefCountEntry));
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_AnimSoundEntry
 
 // @f4 0x14016ff50  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_RefAnimSounds {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_RefAnimSounds(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_RefAnimSounds
 
 // @f4 0x14016ff90  bscore/BSTScatterTable.h:1666
 namespace ns_BSTScatterTableHeapAllocator_Deallocate_AnimSoundEntry {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSTScatterTableHeapAllocator_Deallocate_AnimSoundEntry(void*, void* apBlock)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apBlock, false);
+    ourFree(apBlock);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Deallocate_AnimSoundEntry
 
@@ -2981,9 +2758,9 @@ BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_na
 {
     BSPointerHandleTESObjectREFRBSUntypedPointerHandle215BSTSmartPointerAnonymous_namespace_RefAnimSoundsBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -3019,9 +2796,9 @@ BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPointerInt
 {
     BSFixedStringBSTSmartPointerAnonymous_namespace_AnimSoundEntryBSTSmartPointerIntrusiveRefCountEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }
@@ -3054,11 +2831,6 @@ void BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry()
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_RefAnimSounds {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSCRC32_GenerateCRC_2(uint32_t* hash, uint32_t key, uint32_t seed);
 extern bool BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_3(unsigned char* table, void* entries, uint32_t hash, const void* item);
 
@@ -3078,10 +2850,7 @@ void BSTScatterTableBase_Rehash_RefAnimSounds(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(ourMalloc(sizeof(Slot) * uinewsize));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -3101,10 +2870,7 @@ void BSTScatterTableBase_Rehash_RefAnimSounds(unsigned char* table)
                 BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_3(table, entries, hash, slot->item);
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_RefAnimSounds
@@ -3115,11 +2881,6 @@ void BSTScatterTableBase_Rehash_RefAnimSounds(unsigned char* table)
 #pragma push_macro("F4_SCATTER_GROW_SLOT_DEFINED")
 #pragma push_macro("SCATTER_TABLE_COUNTS_DECLARED")
 namespace ns_BSTScatterTableBase_Rehash_AnimSoundEntry {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void BSCRC32_GenerateCRC_uint64(uint32_t* hash, uint64_t key, uint32_t seed);
 extern bool BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_4(unsigned char* table, void* entries, uint32_t hash, const void* item);
 
@@ -3139,10 +2900,7 @@ void BSTScatterTableBase_Rehash_AnimSoundEntry(unsigned char* table)
     Slot* poldTable = entries;
     uint32_t oldCapacity = counts.capacity;
     uint32_t uinewsize = oldCapacity ? oldCapacity * 2 : 8;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Slot* allocated = static_cast<Slot*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(Slot) * uinewsize, 0, false));
+    Slot* allocated = static_cast<Slot*>(ourMalloc(sizeof(Slot) * uinewsize));
     counts.capacity = uinewsize;
     counts.freeCount = uinewsize;
     entries = allocated;
@@ -3162,10 +2920,7 @@ void BSTScatterTableBase_Rehash_AnimSoundEntry(unsigned char* table)
                 BSTScatterTableKernel_SetAt_BGSAnimAudioStateManager_4(table, entries, hash, slot->item);
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, poldTable, false);
+        ourFree(poldTable);
     }
 }
 }   // namespace ns_BSTScatterTableBase_Rehash_AnimSoundEntry
@@ -3182,24 +2937,14 @@ struct AnimSoundEntry
     BSFixedString NodeName;
 };
 
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
 void BSFixedString_dtor(BSFixedString* payload);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 void BSTSmartPointerIntrusiveRefCount_AnimSoundEntry_Release(AnimSoundEntry* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0)
     {
         BSFixedString_dtor(&apPtr->NodeName);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
+        MemoryManager::Instance().Deallocate(apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_AnimSoundEntry_Release
@@ -3207,11 +2952,7 @@ void BSTSmartPointerIntrusiveRefCount_AnimSoundEntry_Release(AnimSoundEntry* apP
 // @f4 0x1401707d0  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_RefAnimSounds_Release {
 extern "C" void BSTScatterTableBase_KillTable_AnimSoundEntry(void* self, void* a, bool flag);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry_address;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 struct RefAnimSounds {
     uint8_t unk00[8];
@@ -3226,10 +2967,7 @@ extern "C" void BSTSmartPointerIntrusiveRefCount_RefAnimSounds_Release(RefAnimSo
     }
     if (_InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSTScatterTableBase_KillTable_AnimSoundEntry(&apPtr->unk08, &BSTScatterTableKernel_NoOpFunctor_AnimSoundEntry_address, true);
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
+        MemoryManager::Instance().Deallocate(apPtr, false);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_RefAnimSounds_Release

@@ -13,6 +13,7 @@
 #include "Actor.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESObjectREFR.h"
 #include "BSSpinLock.h"
 #include "BSPointerHandle.h"
@@ -166,12 +167,7 @@ enum UI_MESSAGE_TYPE {
     kMessage_Reshow = 2,
     kMessage_Hide = 3,
 };
-// The queue of messages to the menus.  src: PC_PDB_2019 (class name)
-class UIMessageQueue {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
-};
+class UIMessageQueue;
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -1276,7 +1272,6 @@ public:
   void AddTargetObject(const NiPointer<NiAVObject> &);
   long IncRef() { return _InterlockedIncrement(&refCount); }
   long DecRef() { return _InterlockedDecrement(&refCount); }
-  static void *operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
   static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 template <class T, template <class> class Policy> class BSTSmartPointer {
@@ -1565,11 +1560,7 @@ public:
   ActorValueOwner values;
 };
 class UIMessageQueue;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern __declspec(thread) unsigned etMemContextS;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 extern Actor *pPlayer;
 extern const ActorValueInfo &Actor_GetActionCostActorValue(const Actor *);
 struct VATS {
@@ -1601,11 +1592,8 @@ struct MemoryContext {
 // src: PC_PDB_2019 0x140bde050
 void VatsMenuObj::RefreshActionPointMeter() {
   MemoryContext context;
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
   void *storage =
-      MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),
-                    sizeof(HUDActionPointData), 0, false);
+      operator new(sizeof(HUDActionPointData));
   HUDActionPointData *phudData = storage ? new (storage) HUDActionPointData : 0;
   HUDActionPointData *message = phudData;
   Actor *player = pPlayer;
@@ -2060,10 +2048,12 @@ public:
     ~NiPointer() { if (m_pObject) m_pObject->DecRefCount(); }
     NiPointer& operator=(T* apObject) {
         if (m_pObject != apObject) {
-            if (apObject) apObject->IncRefCount();
             T* pOld = m_pObject;
+            if (apObject)
+                apObject->IncRefCount();
             m_pObject = apObject;
-            if (pOld) pOld->DecRefCount();
+            if (pOld)
+                pOld->DecRefCount();
         }
         return *this;
     }
@@ -2158,31 +2148,6 @@ void ProcessLists::ForHighProcessArray(lambda_ad3e34fb834fad1a6d9eb334b1bca9fe& 
 
 // @f4 0x140be29c0  bsmenu/components/BSGFxObject.h:85
 namespace ns_BSGFxObject_make_unique_ptr_VATSMenuPrivate {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // MemoryManager::Deallocate  // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 namespace Scaleform {
 namespace GFx {
 
@@ -2276,9 +2241,6 @@ GFxValue* GetChildElement(GFxValue* parent, GFxValue& child, const char* name);
 // size src: reasoned (BSTSmallArrayHeapAllocator<0x118> holds five)
 class BSGFxObject : public GFxValue {
 public:
-    // The game's heap for its movie objects.  src: reasoned (the allocation in make_unique_ptr)
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
 
     // Makes a T from the argument and gives it to the pointer.  src: PC_PDB_2019 (bound name)
     template <class T, class A>
@@ -2304,10 +2266,7 @@ public:
 // movie object at +8)
 class BSGFxDisplayObject : public BSGFxObject {
 public:
-    // How a display object is created inside its parent.  src: PC_PDB_2019 (struct name); size src: reasoned
-    struct DisplayObjectInit {
-        uint8_t pad00[0x110];
-    };
+    struct DisplayObjectInit;
 
     // BSGFxDisplayObject::BSGFxDisplayObject  src: PC_PDB_2019 (bound name)
     BSGFxDisplayObject(const Scaleform::GFx::Value& value);
@@ -2671,15 +2630,6 @@ public:
 };
 
 // The HUD modes a HUD part shows in.  src: PC_PDB_2019 (struct name)
-
-// One part of the HUD.  src: PC_PDB_2019 (class name); size src: reasoned (the first member of each part at +0xF8)
-class HUDComponentBase : public BSGFxShaderFXTarget {
-public:
-    // HUDComponentBase::HUDComponentBase  // src: PC_PDB_2019 0x140a22a70
-    HUDComponentBase(const Scaleform::GFx::Value& value, const char* name, const HUDModeInitParams& params);
-
-    uint8_t padB0[0x48];
-};
 
 // Changes a display object's display info and writes it back when it goes out of scope.  src: PC_PDB_2019 (class
 // name); size src: reasoned (the frame)
@@ -4599,22 +4549,6 @@ public:
     T* operator->() const { return pPtr; }
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t size, unsigned alignment, bool alignmentRequired);
-    void Deallocate(void* mem, bool alignmentRequired);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned* state);
-};
-
 class VatsEffectTarget {
 public:
     VatsEffectTarget(NiAVObject* object);
@@ -4624,10 +4558,10 @@ public:
     unsigned IncRef() { return _InterlockedIncrement((long*)&refCount); }
     unsigned DecRef() { return _InterlockedDecrement((long*)&refCount); }
     static void* operator new(size_t size) {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     static void operator delete(void* mem) {
-        MemoryManager::GetSingleton().Deallocate(mem, false);
+        MemoryManager::Instance().Deallocate(mem, false);
     }
     unsigned refCount;
     char pad[0xa8 - 4];

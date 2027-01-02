@@ -57,11 +57,4 @@ extern "C" { extern __declspec(align(16)) const int hkVector4fComparison_maskToC
 #define hkSse_D_signMask hkMath_hkSse_D_signMask
 #include "hkPlanarPrelude.h"
 
-namespace HavokError { struct hkFileLine { const char* f; int l; }; }
-namespace hkaQuantizedAnimationBuilder { struct Range { hkUint8 d[16]; }; }
-namespace hkRadixSort { struct SortData32 { hkUint32 a, b; }; }
-namespace hkTaskScheduler { struct TaskInfo { hkUint8 d[24]; }; }
-struct hkMassElement { hkUint8 d[80]; };
-namespace hknpShapeScalingUtil { struct ShapePair { hkUint8 d[16]; }; }
-
 void (hk4xVector2f::*g_ref)(const hkVector4f&, const hkVector4f&, const hkVector4f&, const hkVector4f&, const hkVector4f&, const hkVector4f&) = &hk4xVector2f::set;

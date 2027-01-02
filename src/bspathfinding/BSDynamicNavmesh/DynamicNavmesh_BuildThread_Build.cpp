@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "TESForm.h"
 #include <intrin.h>
@@ -16,12 +16,6 @@
 #include "shared/BSEventFlag.h"
 #include "types/BSNavmeshCoverEdge.h"
 #include "types/BSNavmeshClosedDoorInfo.h"
-
-// src: PC_PDB_2019 0x1400030d0 (the game's global new over the memory manager, and its parameter)
-inline void* operator new(unsigned __int64 aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 // src: PDB 1.10.155 (base, IncRef and DecRef)
 struct BSIntrusiveRefCounted

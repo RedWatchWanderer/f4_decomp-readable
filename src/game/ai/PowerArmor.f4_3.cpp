@@ -9,7 +9,7 @@
 #include "BSTArray.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSHandleRefObject.h"
 #include "NiPoint3.h"
 #include <intrin.h>
@@ -180,11 +180,10 @@ public:
     }
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -201,7 +200,7 @@ public:
 // One slot of the handle manager's table: the handle's age and in-use bits, and the object it stands for.
 struct HandleEntry
 {
-    bool IsInUse() const { return (uiBits >> 26) & 1; }
+    unsigned int IsInUse() const { return uiBits & 0x4000000; }
     unsigned int QAge() const { return uiBits & 0x3e00000; }
 
     unsigned int uiBits;
@@ -318,8 +317,7 @@ struct BSTSmartPointerIntrusiveRefCount<ExtraDataList> {
     }
     static void Release(ExtraDataList* p) {
         if (_InterlockedDecrement(&p->uiRefCount) == 0) {
-            p->~ExtraDataList();
-            MemoryManager::Instance().Deallocate(p, false);
+            delete p;
         }
     }
 };

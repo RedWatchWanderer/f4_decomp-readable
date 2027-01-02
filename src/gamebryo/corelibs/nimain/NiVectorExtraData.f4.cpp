@@ -2,36 +2,17 @@
 #include "f4_common.h"
 #include <new>
 #include "NiObject.h"
+#include "NewOverloads.h"
 
 // @f4 0x141bd7db0  gamebryo/corelibs/nimain/NiVectorExtraData.cpp:57
 // src: checked FO4 clone template; target RTTI identifies NiVectorExtraData. Field defaults, base constructor/copy bindings and TLS category recovered independently.
-extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 struct NiCloningProcess;struct Ctor_NiExtraData_ctor{virtual ~Ctor_NiExtraData_ctor();void* field8;void* field10;Ctor_NiExtraData_ctor();void NiExtraData_CopyMembers(Ctor_NiExtraData_ctor*,NiCloningProcess*);};struct NiVectorExtraData:Ctor_NiExtraData_ctor{float x,y,z,w;NiVectorExtraData(){x=y=z=w=0.f;}virtual ~NiVectorExtraData();NiVectorExtraData* CreateClone(NiCloningProcess&);};
-NiVectorExtraData* NiVectorExtraData::CreateClone(NiCloningProcess& clone){Tag tag(0x3c);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void* memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(NiVectorExtraData),0,false);NiVectorExtraData* result=memory?new(memory)NiVectorExtraData:0;NiExtraData_CopyMembers(result,&clone);result->x=x;result->y=y;result->z=z;result->w=w;return result;}
+NiVectorExtraData* NiVectorExtraData::CreateClone(NiCloningProcess& clone){Tag tag(0x3c);void* memory=operator new(sizeof(NiVectorExtraData));NiVectorExtraData* result=memory?new(memory)NiVectorExtraData:0;NiExtraData_CopyMembers(result,&clone);result->x=x;result->y=y;result->z=z;result->w=w;return result;}
 
 // @f4 0x141bd80a0  gamebryo/corelibs/nimain/NiVectorExtraData.cpp:75
 namespace ns_NiVectorExtraData_CreateObject {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: PC_PDB_2019 0x141b0efd0
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -67,10 +48,6 @@ public:
 NiObject* NiVectorExtraData::CreateObject()
 {
     MemoryContextScope context(0x3C);
-    void* memory = GetMemoryManager().MemoryManager_Allocate(sizeof(NiVectorExtraData), 0, false);
-    if (memory) {
-        return new (memory) NiVectorExtraData;
-    }
-    return 0;
+    return new NiVectorExtraData;
 }
 }   // namespace ns_NiVectorExtraData_CreateObject

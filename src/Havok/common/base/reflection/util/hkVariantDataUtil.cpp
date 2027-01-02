@@ -392,6 +392,12 @@ void hkVariantDataUtil::newInstance(const hkClass& cls, void* data)
 
 // @f4 0x1419329f0  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:305
 namespace ns_hkVariantDataUtil_deleteInstance {
+struct hkTypeInfo
+{
+    char pad0[0x10];
+    int64_t m_finishLoadedObjectFunction; // +0x10
+};
+
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t hkClass_getName(uint64_t);
 extern void hkTypeInfo_cleanupLoadedObject(uint64_t, uint64_t);
@@ -401,7 +407,7 @@ void hkVariantDataUtil_deleteInstance(int64_t *infoReg,uint64_t cls,uint64_t dat
   int64_t value2 = *infoReg;
   uint64_t name = hkClass_getName(cls);
   value2 = ((Callback2R)(*(uint64_t *)(value2 + 0x40)))((uint64_t)(infoReg), name);
-  if ((value2 != 0) && (*(int64_t *)(value2 + 0x10) != 0)) {
+  if ((value2 != 0) && (reinterpret_cast<hkTypeInfo*>(value2)->m_finishLoadedObjectFunction != 0)) {
     hkTypeInfo_cleanupLoadedObject((uint64_t)(value2), data);
   }
 }
@@ -451,6 +457,12 @@ void hkVariantDataUtil::finishObject(const hkTypeInfoRegistry* infoReg, const hk
 
 // @f4 0x141932ab0  Havok/common/base/reflection/util/hkVariantDataUtil.cpp:292
 namespace ns_hkVariantDataUtil_finishObjectWithoutTracker {
+struct hkTypeInfo
+{
+    char pad0[0x10];
+    int64_t m_finishLoadedObjectFunction; // +0x10
+};
+
 typedef uint64_t (*Callback2R)(uint64_t, uint64_t);
 extern uint64_t hkClass_getName(uint64_t);
 extern void hkTypeInfo_finishLoadedObjectWithoutTracker(uint64_t, uint64_t, uint64_t);
@@ -460,7 +472,7 @@ void hkVariantDataUtil_finishObjectWithoutTracker(int64_t *infoReg,uint64_t cls,
   int64_t value2 = *infoReg;
   uint64_t name = hkClass_getName(cls);
   value2 = ((Callback2R)(*(uint64_t *)(value2 + 0x40)))((uint64_t)(infoReg), name);
-  if ((value2 != 0) && (*(int64_t *)(value2 + 0x10) != 0)) {
+  if ((value2 != 0) && (reinterpret_cast<hkTypeInfo*>(value2)->m_finishLoadedObjectFunction != 0)) {
     hkTypeInfo_finishLoadedObjectWithoutTracker((uint64_t)(value2), data, (uint64_t)(1));
   }
 }

@@ -28,6 +28,7 @@
 #include "BSReadWriteLock.h"
 #include "shared/BSAutoLockReadLockPolicy.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "fields/hknpWorld.h"
 #include "types/InitActionI.h"
 #include "types/ExtraInitActions.h"
@@ -597,8 +598,7 @@ uint32_t BGSConveyorBelt_lambda_1365669b_operator_call(uint64_t self, uint64_t a
     if (pworld == 0) {
         return 0;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
-    BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(value2, pworld, apColObj, 0);
+    BGSConveyorBelt_ConveyorBelt_SetSurfaceVelocity(*reinterpret_cast<const uint64_t*>(self), pworld, apColObj, 0);
     return 0;
 }
 
@@ -1193,10 +1193,9 @@ extern __declspec(thread) uint8_t bhkAutoWorldMark_UseEmptyMarks;
 
 uint64_t bhkAutoWorldMark_ctor_hknpBSWorld(bhkAutoWorldMark* self, uint64_t apWorld, uint64_t aeMark)
 {
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<char*>(self)) = apWorld;
+    reinterpret_cast<uint64_t&>(self->pWorld) = apWorld;
     self->eMark = static_cast<uint32_t>(aeMark);
-    const uint8_t value411 = bhkAutoWorldMark_UseEmptyMarks;
-    if (value411 == 0) {
+    if (bhkAutoWorldMark_UseEmptyMarks == 0) {
         if (apWorld != 0) {
             if (static_cast<uint32_t>(aeMark) == 0) {
                 hknpBSWorld_markForRead(apWorld);
@@ -1332,17 +1331,9 @@ void bhkAutoWorldMark_dtor(bhkAutoWorldMark* self)
 
 // @f4 0x140058710  shared/havok/BGSConveyorBelt.cpp:53
 namespace ns_BGSConveyorBelt_ConveyorBelt_operator_new {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
-
 void* BGSConveyorBelt_ConveyorBelt_operator_new(uint64_t blocksize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, blocksize, 16, true);
+    return MemoryManager::Instance().Allocate(blocksize, 16, true);
 }
 }   // namespace ns_BGSConveyorBelt_ConveyorBelt_operator_new
 
@@ -1355,13 +1346,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -1378,19 +1362,10 @@ void hknpLinearSurfaceVelocity_operator_new(unsigned long long nbytes)
 
 // @f4 0x140058790  shared/havok/BGSConveyorBelt.cpp:53
 namespace ns_BGSConveyorBelt_ConveyorBelt_operator_delete {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 // src: uses the global memory manager's deallocator with the aligned flag set.
 void FreeAlignedAllocation(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 }   // namespace ns_BGSConveyorBelt_ConveyorBelt_operator_delete
 
@@ -1437,11 +1412,6 @@ void hkRefPtr_hknpLinearSurfaceVelocity_operator_assign(hkRefPtr_hknpLinearSurfa
 // @f4 0x1400588f0
 #pragma push_macro("IBST_CREATOR_DECLARED")
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BGSConveyorBelt {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef IBST_CREATOR_DECLARED
 #define IBST_CREATOR_DECLARED
 template<class Product>
@@ -1455,10 +1425,7 @@ IBSTCreator<InitActionI>* AutoRegisterCreator_scalar_deleting_dtor_BGSConveyorBe
 {
     object->IBSTCreator<InitActionI>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1480,22 +1447,12 @@ struct ConveyorBeltActionRegistrar : IBSTCreator<InitActionI>
     ConveyorBeltActionRegistrar* AutoRegisterFactory_scalar_deleting_dtor_BGSConveyorBelt(uint32_t deletionFlags);
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
 ConveyorBeltActionRegistrar* ConveyorBeltActionRegistrar::AutoRegisterFactory_scalar_deleting_dtor_BGSConveyorBelt(uint32_t deletionFlags)
 {
     IBSTCreator<InitActionI>::~IBSTCreator();
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1504,11 +1461,6 @@ ConveyorBeltActionRegistrar* ConveyorBeltActionRegistrar::AutoRegisterFactory_sc
 // @f4 0x140058990
 #pragma push_macro("IBST_CREATOR_DECLARED")
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BGSConveyorBelt {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef IBST_CREATOR_DECLARED
 #define IBST_CREATOR_DECLARED
 template<class Product>
@@ -1522,10 +1474,7 @@ IBSTCreator<InitActionI>* BSTDerivedCreator_scalar_deleting_dtor_BGSConveyorBelt
 {
     object->IBSTCreator<InitActionI>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1535,11 +1484,6 @@ IBSTCreator<InitActionI>* BSTDerivedCreator_scalar_deleting_dtor_BGSConveyorBelt
 // @f4 0x1400589e0
 #pragma push_macro("IBST_CREATOR_DECLARED")
 namespace ns_IBSTCreator_InitActionI_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef IBST_CREATOR_DECLARED
 #define IBST_CREATOR_DECLARED
 template<class Product>
@@ -1553,10 +1497,7 @@ IBSTCreator<InitActionI>* IBSTCreator_InitActionI_scalar_deleting_dtor(IBSTCreat
 {
     object->IBSTCreator<InitActionI>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1564,22 +1505,14 @@ IBSTCreator<InitActionI>* IBSTCreator_InitActionI_scalar_deleting_dtor(IBSTCreat
 #pragma pop_macro("IBST_CREATOR_DECLARED")
 
 // @f4 0x140058a30
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSConveyorBelt_ConveyorBelt_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSConveyorBelt_ConveyorBelt_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSConveyorBelt_ConveyorBelt_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -1588,12 +1521,6 @@ void* BGSConveyorBelt_ConveyorBelt_scalar_deleting_dtor(void* apArg1, int apArg2
 namespace ns_InitActionI_scalar_deleting_dtor {
 // InitActionI_scalar_deleting_dtor: InitActionI, virtual function slot 0 (the deleting destructor). Deletes the
 // owned action, then returns the object to its pool when bit 0 of a_flags asks for it.
-
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
 class OwnedAction
 {
@@ -1618,10 +1545,7 @@ InitActionI* InitActionI::InitActionI_scalar_deleting_dtor(unsigned int a_flags)
 {
     this->InitActionI::~InitActionI();
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
     return this;
 }
@@ -1725,9 +1649,9 @@ BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* BSTScatterTableK
 {
     BSTScatterTableEntry_unsigned_int_IBSTCreator_InitActionI__ptr* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = uiSize - 1;
+        uint32_t uimask = uiSize - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <stddef.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "shared/TESPackageData.h"
 #include "TESForm.h"
@@ -35,14 +35,10 @@ struct PackageLocation
     virtual void* vf0(int);
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TESPackageData_RTTI_Type_Descriptor[];
 extern unsigned char TESAmbushPackageData_RTTI_Type_Descriptor[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* PackageLocation_ctor(void*);
 void* PackageLocation_Copy(void*, void*, int);
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 Object3* RTDynamicCast(void*, int, void*, void*, int);
 
 void TESAmbushPackageData_Copy(TESAmbushPackageData* apArg1, void* apCopy)
@@ -59,16 +55,11 @@ void TESAmbushPackageData_Copy(TESAmbushPackageData* apArg1, void* apCopy)
         void* value8 = 0;
         if (pcopy->pAmbushLocation != 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            void* result4 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x20, 0, 0);
+            void* memory = operator new(0 + 0x20);
             void* value6 = 0;
-            if (result4 != 0)
+            if (memory != 0)
             {
-                void* result5 = PackageLocation_ctor(result4);
-                value6 = result5;
+                value6 = PackageLocation_ctor(memory);
             }
             apArg1->pAmbushLocation = (PackageLocation*)value6;
             PackageLocation_Copy(value6, pcopy->pAmbushLocation, 0);
@@ -197,10 +188,6 @@ class BGSLoadFormBuffer;
 extern "C" void BGSLoadGameBuffer_LoadDataEndian(void* source, void* destination, uint32_t size, uint32_t count);
 extern "C" void* PackageLocation_ctor(void* object);
 extern "C" void PackageLocation_LoadGame(void* object, void* source);
-extern "C" void MemoryManager_UpdateInitState(void* manager, void* state);
-
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer[];
 
 // The object receiving the new element.  src: reasoned name
 class PackageLocation;
@@ -219,10 +206,7 @@ void TESAmbushPackageData_LoadGame(TESAmbushPackageData* self, BGSLoadFormBuffer
     if (!bhasLocation)
         return;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* object = ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(0x20, 0, false);
+    void* object = operator new(0x20);
     if (object)
         object = PackageLocation_ctor(object);
 
@@ -234,18 +218,10 @@ void TESAmbushPackageData_LoadGame(TESAmbushPackageData* self, BGSLoadFormBuffer
 // @f4 0x14071fd00
 namespace ns_TESAmbushPackageData_scalar_deleting_dtor {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    operator delete(memory);
 }
 
 
@@ -280,18 +256,10 @@ TESAmbushPackageData* TESAmbushPackageData::TESAmbushPackageData_scalar_deleting
 // @f4 0x14071fd80
 namespace ns_TESPackageData_scalar_deleting_dtor {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    operator delete(memory);
 }
 
 // Base of package data blocks.

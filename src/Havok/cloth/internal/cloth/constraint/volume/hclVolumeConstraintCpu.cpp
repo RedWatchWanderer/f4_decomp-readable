@@ -66,7 +66,7 @@ struct Object3;
 struct Object
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -100,20 +100,20 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int);
 Object3* hclVolumeConstraint_createInstanceData()
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    Object3* result2 = result->m58->blockAlloc(0x80);
-    if (result2 != 0)
+    Object3* memory = result->m_heap->blockAlloc(0x80);
+    if (memory != 0)
     {
-        result2->m8 = 0xffff0001;
-        result2->m0 = hclVolumeConstraintInstanceData_vftable;
+        memory->m8 = 0xffff0001;
+        memory->m0 = hclVolumeConstraintInstanceData_vftable;
     }
-    result2->m10 = g_vectorfConstants_29_m128_f32_0;
-    result2->m20 = g_vectorfConstants_30_m128_f32_0;
-    result2->m30 = g_vectorfConstants_31_m128_f32_0;
-    result2->m40 = _mm_setzero_ps();
-    result2->m50 = g_vectorfConstants_29_m128_f32_0;
-    result2->m60 = g_vectorfConstants_30_m128_f32_0;
-    result2->m70 = g_vectorfConstants_31_m128_f32_0;
-    return result2;
+    memory->m10 = g_vectorfConstants_29_m128_f32_0;
+    memory->m20 = g_vectorfConstants_30_m128_f32_0;
+    memory->m30 = g_vectorfConstants_31_m128_f32_0;
+    memory->m40 = _mm_setzero_ps();
+    memory->m50 = g_vectorfConstants_29_m128_f32_0;
+    memory->m60 = g_vectorfConstants_30_m128_f32_0;
+    memory->m70 = g_vectorfConstants_31_m128_f32_0;
+    return memory;
 }
 }   // namespace ns_hclVolumeConstraint_createInstanceData
 

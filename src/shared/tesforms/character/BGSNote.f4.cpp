@@ -11,6 +11,7 @@
 #include "shared/FormFactoryBase.h"
 #include "shared/TESMagicTargetForm.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BGSModelMaterialSwap.h"
 #include "types/BGSDestructibleObjectForm.h"
 #include "types/BGSKeywordForm.h"
@@ -20,6 +21,8 @@
 #include "types/BGSPropertySheet.h"
 #include "enums/NOTE_TYPE.h"
 #include "BSFixedString.h"
+#include "types/TESFullName.h"
+#include "types/TESTexture.h"
 
 // @f4 0x14056e330  shared/tesforms/character/BGSNote.cpp:68
 namespace ns_BGSNote_ctor {
@@ -42,24 +45,9 @@ public:
     virtual ~TESBoundObject();
     uint8_t pad20[0x48];
 };
-// A form with bounds and animations.  src: PC_PDB_2019 (class name)
-class TESBoundAnimObject : public TESBoundObject {
-public:
-    // src: PC_PDB_2019 (bound name)
-    TESBoundAnimObject();
-    virtual ~TESBoundAnimObject();
-};
-// A form's name.  src: PC_PDB_2019 (class name and field name)
-class TESFullName : public BaseFormComponent {
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString fullName;   // +08
-};
 // A form that can be destroyed.  src: PC_PDB_2019 (class name)
-class DestructibleObjectData;
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
 // A form's terminal.  src: PC_PDB_2019 (class name)
-class BGSTerminal;
 
 // A form's weight.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
 class TESWeightForm : public BaseFormComponent {
@@ -263,20 +251,6 @@ class TESModel
 public:
     virtual void Unk00();
     uint64_t unk08[5];
-};
-
-class TESFullName
-{
-public:
-    virtual void Unk00();
-    uint64_t strFullName;
-};
-
-class TESTexture
-{
-public:
-    virtual void Unk00();
-    uint64_t TextureName;
 };
 
 class BGSNote : public TESBoundObject, public NoteWeightForm, public TESModel, public TESFullName, public TESTexture
@@ -528,10 +502,6 @@ ConcreteFormFactory<T, FORM_TYPE>::~ConcreteFormFactory()
 }
 
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 // Vtable slot 0 (the scalar deleting destructor): destroys the factory and, when bit 0 of the flags is set,
 // returns its memory to the heap.
 template <class T, uint32_t FORM_TYPE>
@@ -539,10 +509,7 @@ void* ConcreteFormFactory<T, FORM_TYPE>::DeletingDestructor(uint32_t a_flags)
 {
     this->ConcreteFormFactory<T, FORM_TYPE>::~ConcreteFormFactory();
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }

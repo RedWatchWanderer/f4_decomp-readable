@@ -568,7 +568,7 @@ extern void hkMemoryRouter_alignedFree(uint64_t, uint64_t);
 
 void hkAlignedDeallocate_hknpConstraint(uint64_t ptr)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  hkMemoryRouter_alignedFree(*(uint64_t *)(value1 + 0x58), ptr);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+  hkMemoryRouter_alignedFree(*(uint64_t *)(memoryRouter + 0x58), ptr);
 }
 }   // namespace ns_hkAlignedDeallocate_hknpConstraint

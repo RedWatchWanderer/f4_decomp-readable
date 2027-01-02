@@ -48,9 +48,9 @@ struct hkbProjectAssetManager
     uint8_t padc[0x4];
     unsigned char m10;
     uint8_t pad11[0x17];
-    unsigned char m28;
+    unsigned char m_behaviorGraphs;
     uint8_t pad29[0x17];
-    unsigned char m40;
+    unsigned char m_characterInfos;
     uint8_t pad41[0x17];
     void* m_animationBindingSetInfos_m_map_m_elem;
     int m_animationBindingSetInfos_m_map_m_numElems;
@@ -61,7 +61,7 @@ struct hkbProjectAssetManager
     int m_animationAssetsToLoadCountMap_m_map_m_numElems;
     unsigned int m_animationAssetsToLoadCountMap_m_map_m_hashMod;
     uint8_t pad88[0x8];
-    unsigned char m90;
+    unsigned char m_projectDependencies;
     uint8_t pad91[0x17];
     void* m_scriptLoader;
 };
@@ -71,8 +71,8 @@ void* hkbProjectAssetManager_ctor(hkbProjectAssetManager* apArg1, hkbAssetLoader
     apArg1->m0 = hkbProjectAssetManager_vftable;
     apArg1->m_memSizeAndRefCount = 0xffff0001;
     hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(&apArg1->m10, hkStringMapOperations());
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(&apArg1->m28, hkStringMapOperations());
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(&apArg1->m40, hkStringMapOperations());
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(&apArg1->m_behaviorGraphs, hkStringMapOperations());
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(&apArg1->m_characterInfos, hkStringMapOperations());
     apArg1->m_animationBindingSetInfos_m_map_m_hashMod = 0xffffffff;
     apArg1->m_animationBindingSetInfos_m_map_m_elem = 0;
     apArg1->m_animationBindingSetInfos_m_map_m_numElems = 0;
@@ -81,7 +81,7 @@ void* hkbProjectAssetManager_ctor(hkbProjectAssetManager* apArg1, hkbAssetLoader
     apArg1->m_animationAssetsToLoadCountMap_m_map_m_elem = 0;
     apArg1->m_animationAssetsToLoadCountMap_m_map_m_numElems = 0;
     apArg1->m_animationAssetsToLoadCountMap_m_map_m_hashMod = 0xffffffff;
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(&apArg1->m90, hkStringMapOperations());
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_ctor(&apArg1->m_projectDependencies, hkStringMapOperations());
     apArg1->m_scriptLoader = 0;
     hkbProjectAssetManager_init(apArg1, assetLoader, physicsInterface, assetManagementMode);
     return apArg1;
@@ -115,9 +115,9 @@ struct hkbBehaviorGraph {
 
 struct hkbWorld {
     uint8_t unk00[0x40];
-    uint8_t field40[0x28];
-    uint8_t field68[0x28];
-    uint8_t field90[0x28];
+    uint8_t m_eventLinker[0x28];
+    uint8_t m_variableLinker[0x28];
+    uint8_t m_attributeLinker[0x28];
     uint8_t fieldb8[8];
 };
 
@@ -135,7 +135,7 @@ void hkbProjectAssetManager_linkBehavior(hkbProjectAssetManager* a, void* behavi
 
     if (obj->m_isLinked == 0)
     {
-        hkbBehaviorLinkingUtils_linkBehavior(obj, &world->field90, &world->field68, &world->field40, &world->fieldb8);
+        hkbBehaviorLinkingUtils_linkBehavior(obj, &world->m_attributeLinker, &world->m_variableLinker, &world->m_eventLinker, &world->fieldb8);
         int nextId = 0;
         hkbBehaviorGraph_computeUniqueNodeIds(obj, &nextId);
     }
@@ -376,7 +376,7 @@ struct hkStorageStringMap : hkCachedHashMap<hkStringMapOperations, hkContainerHe
 };
 
 
-struct hkbCharacterData {};
+class hkbCharacterData;
 
 class hkbProjectStringData;
 struct hkbProjectData
@@ -835,7 +835,7 @@ public:
 class hkbScriptAssetLoader : public hkReferencedObject {
 public:
   virtual void loadScripts();
-  virtual void clear();
+  virtual void clearEntries();
 };
 class hkbCharacter;
 class hkbProjectAssetManager : public hkReferencedObject {
@@ -898,7 +898,7 @@ void hkbProjectAssetManager::clearAssets() {
        m_projectDependencies.valid(it); it = m_projectDependencies.getNext(it))
     delete reinterpret_cast<ProjectDependencies *>(
         m_projectDependencies.getValue(it));
-  m_scriptLoader->clear();
+  m_scriptLoader->clearEntries();
 }
 }   // namespace ns_hkbProjectAssetManager_clearAssets
 
@@ -1044,13 +1044,12 @@ void hkbProjectAssetManager::init(hkbAssetLoader* assetLoader, hkbPhysicsInterfa
     }
     this->m_behaviorAssetLoader_m_pntr = assetLoader;
     hkbProjectAssetManager_setPhysicsInterface(this, physicsInterface);
-    Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    void* result3 = result2->m58->blockAlloc(0x30);
+    Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    void* memory = memoryRouter->m58->blockAlloc(0x30);
     void* value6;
-    if (result3 != 0)
+    if (memory != 0)
     {
-        void* result4 = hkbScriptAssetLoader_ctor(result3);
-        value6 = result4;
+        value6 = hkbScriptAssetLoader_ctor(memory);
     }
     else
     {
@@ -1438,9 +1437,7 @@ struct hkContainerHeapAllocator
 class hkbProjectAssetManager
 {
 public:
-    struct ProjectDependencies
-    {
-    };
+    struct ProjectDependencies;
 };
 
 template<class T, class Alloc>
@@ -1522,9 +1519,7 @@ struct hkContainerHeapAllocator
 class hkbProjectAssetManager
 {
 public:
-    struct ProjectDependencies
-    {
-    };
+    struct ProjectDependencies;
 };
 
 template<class T, class Alloc>
@@ -1793,8 +1788,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbProjectAssetManager_AnimationBindingSetInfo_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x18);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x18);
 }
 }   // namespace ns_hkbProjectAssetManager_AnimationBindingSetInfo_operator_new
 
@@ -1805,8 +1800,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbProjectAssetManager_CharacterInfo_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x18);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x18);
 }
 }   // namespace ns_hkbProjectAssetManager_CharacterInfo_operator_new
 
@@ -1840,13 +1835,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -1869,13 +1857,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

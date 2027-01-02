@@ -1,11 +1,12 @@
 // Functions of gamebryo/corelibs/nimain/BSResourceNiBinaryStream in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <stdint.h>
 #include <string.h>
 #include "enums/BSResource.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141b93740  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:62
 namespace ns_BSResourceNiBinaryStream_ctor_char {
@@ -282,7 +283,7 @@ extern "C" uint32_t BSResourceNiBinaryStream_GetLine(Cls* self, char* apDest, ui
                 void** vtbl = self->vtbl;
                 --uirem;
                 uint64_t n = reinterpret_cast<uint64_t(*)(Cls*, char*, uint32_t)>(vtbl[5])(self, &ch, 1);
-                *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(self) + 8) += n;
+                reinterpret_cast<BSResourceNiBinaryStream*>(self)->m_uiAbsoluteCurrentPos += n;
                 if (n == 0) {
                     break;
                 }
@@ -301,13 +302,22 @@ extern "C" uint32_t BSResourceNiBinaryStream_GetLine(Cls* self, char* apDest, ui
 
 // @f4 0x141b93ce0  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:429
 namespace ns_BSResourceNiBinaryStream_GetSize {
+namespace BSResource
+{
+struct Stream
+{
+    char pad0[0x8];
+    unsigned int uiTotalSize; // +0x8
+};
+}
+
 struct BSResourceNiBinaryStream {
     char m_pad_0x0[0x10];
     char* spStream;
     int GetSize();
 };
 
-int BSResourceNiBinaryStream::GetSize() { return spStream ? *(int*)(spStream + 0x8) : 0; }
+int BSResourceNiBinaryStream::GetSize() { return spStream ? reinterpret_cast<BSResource::Stream*>(spStream)->uiTotalSize : 0; }
 }   // namespace ns_BSResourceNiBinaryStream_GetSize
 
 // @f4 0x141b93d00  gamebryo/corelibs/nimain/BSResourceNiBinaryStream.cpp:220
@@ -402,9 +412,7 @@ struct Stream {
     unsigned char uiFlags;
 };
 
-struct BufferType {
-    ErrorCode writeAt(const void* apBuffer, unsigned __int64 uiStreamPos, unsigned __int64 auiBytes, unsigned __int64& uiwrite);
-};
+struct BufferType;
 
 struct BSResourceNiBinaryStream {
     unsigned char base[0x10];
@@ -537,10 +545,6 @@ extern "C" void BSResourceNiBinaryStream_BufferType_dtor(BufferType* self)
 }   // namespace ns_BSResourceNiBinaryStream_BufferType_dtor
 
 // @f4 0x141b93f20
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class BSResourceNiBinaryStream;
 
@@ -552,22 +556,13 @@ void* ScalarDeletingDestructor(BSResourceNiBinaryStream* object, unsigned int fl
 {
     BSResourceNiBinaryStream_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
 
 // @f4 0x141b93f80
 namespace ns_BSResourceNiBinaryStream_BufferType_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 class Stream
 {
 public:
@@ -601,13 +596,6 @@ public:
                     rStream->DoWrite(pBuffer, end - begin, &result);
             }
         }
-    }
-
-    static void operator delete(void* memory)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
     }
 
     void* BSResourceNiBinaryStream_BufferType_scalar_deleting_dtor(uint32_t deleteFlags);
@@ -1143,7 +1131,7 @@ BSResource::ErrorCode BSResource::StreamBuffer<BSResourceNiBinaryStreamPrivate::
                         uiPosInStream += buffered.size;
                         uiEndPosInStream = uiPosInStream;
                     }
-                    uiread = uiavail < auiBytes ? uiavail : auiBytes;
+                    uiread = BSMIN(uiavail, auiBytes);
                 }
             } while (result == kNone);
         }
@@ -1225,7 +1213,7 @@ ErrorCode StreamBuffer<BSResourceNiBinaryStreamPrivate::SBTraits>::WriteAt(
             if (!uiremain)
                 break;
             if (available) {
-                uiwrite = available < uiremain ? available : uiremain;
+                uiwrite = BSMIN(available, uiremain);
                 memcpy_s(dest, static_cast<uint32_t>(available), psrc, uiwrite);
                 position += uiwrite;
                 psrc += uiwrite;

@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <stdint.h>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <type_traits>
 #include <utility>
 #include "BSTArray.h"
@@ -91,24 +91,6 @@ void Owner::BGSSaveLoadFormIDMap_dtor()
 
 // @f4 0x140cdafe0  game/savegame/BGSSaveLoadFormIDMap.cpp:36
 namespace ns_BGSSaveLoadFormIDMap_Clear {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* initState);
-};
-
 template <class Key> struct BSTScatterTableDefaultHashPolicy;
 
 template <class Key, class Value, class Storage> struct BSTScatterTableEntry {
@@ -148,7 +130,7 @@ public:
             }
             if (release) {
                 Entry* releasedEntries = entries;
-                MemoryManager::GetSingleton().Deallocate(releasedEntries, false);
+                ourFree(releasedEntries);
                 capacity = 0;
                 entries = nullptr;
             }
@@ -244,47 +226,72 @@ public:
   };
   template <class Previous>
   bool SetAt(Entry *table, unsigned hash, const Key &key, const Value &value,
-             Previous &previous) {
-    if (!table)
-      return false;
-    Entry *bucket = table + (hash & (uiSize - 1));
-    if (!bucket->next) {
-      bucket->key = key;
-      bucket->value = value;
-      bucket->next = pTerminator;
-      --uiFree;
-      return true;
-    }
-    Entry *it = bucket;
-    do {
-      if (it->key == key) {
-        previous(it->value);
-        it->value = value;
-        return true;
+               Previous &previous)
+  {
+      bool result = false;
+      if (table)
+      {
+          Entry* head = table + (hash & (uiSize - 1));
+          if (!head->next)
+          {
+              Entry* const next = pTerminator;
+              head->key = key;
+              head->value = value;
+              head->next = next;
+              --uiFree;
+              result = true;
+          }
+          else
+          {
+              Entry* entry = head;
+              do
+              {
+                  if (entry->key == key)
+                  {
+                      previous(entry->value);
+                      entry->value = value;
+                      result = true;
+                  }
+                  else
+                  {
+                      entry = entry->next;
+                  }
+              } while (!result && entry != pTerminator);
+              if (!result)
+              {
+                  entry = static_cast<Entry *>(BSTScatterTableKernel_GetNewEntry_BGSAnimationSubGraphDataSingleton(this, table));
+                  if (entry)
+                  {
+                      unsigned residentHash;
+                      BSCRC32_GenerateCRC_2(residentHash, head->key, 0);
+                      Entry* home = table + (residentHash & (uiSize - 1));
+                      if (head == home)
+                      {
+                          // the slot holds the head of this key's own chain: the new entry becomes its second
+                          Entry* const next = head->next;
+                          entry->key = key;
+                          entry->value = value;
+                          entry->next = next;
+                          head->next = entry;
+                      }
+                      else
+                      {
+                          // the slot holds an entry of another chain: that one moves to the free slot
+                          while (home->next != head)
+                              home = home->next;
+                          memcpy_s(entry, sizeof(Entry), head, sizeof(Entry));
+                          home->next = entry;
+                          Entry* const next = pTerminator;
+                          head->key = key;
+                          head->value = value;
+                          head->next = next;
+                      }
+                      result = true;
+                  }
+              }
+          }
       }
-      it = it->next;
-    } while (it != pTerminator);
-    Entry *free = static_cast<Entry *>(BSTScatterTableKernel_GetNewEntry_BGSAnimationSubGraphDataSingleton(this, table));
-    if (!free)
-      return false;
-    unsigned residentHash;
-    BSCRC32_GenerateCRC_2(residentHash, bucket->key, 0);
-    Entry *parent = table + (residentHash & (uiSize - 1));
-    if (parent == bucket) {
-      free->key = key;
-      free->value = value;
-      free->next = bucket->next;
-      bucket->next = free;
-    } else {
-      while (parent->next != bucket)
-        parent = parent->next;
-      memcpy_s(free, sizeof(Entry), bucket, sizeof(Entry));
-      parent->next = free;
-      bucket->key = key;
-      bucket->value = value;
-      bucket->next = pTerminator;
-    }
-    return true;
+      return result;
   }
   const Entry *GetAt(const Entry *table, unsigned hash, const Key &key) const {
     const Entry *found = 0;

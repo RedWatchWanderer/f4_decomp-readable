@@ -1257,12 +1257,7 @@ struct ForwardIteratorTag
 {
 };
 
-// An element of the array (only its address is used here).
-struct Element
-{
-	void* m_first;
-	void* m_second;
-};
+struct Element;
 
 // An iterator over the elements.
 struct ElementIterator
@@ -1593,10 +1588,7 @@ void std_vector_clear_UniquePtr(Object* apArg1)
 
 // @f4 0x1425ed250
 namespace ns_std_vector_erase_Job {
-struct Entry {
-    void* object;
-    void (*release)(void*);
-};
+struct Entry;
 
 struct IteratorTag {};
 

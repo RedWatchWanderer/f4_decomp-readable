@@ -10,6 +10,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "hkPlanarPrelude.h"
 #include <string.h>
 #include <new>
@@ -1090,17 +1091,9 @@ void AddSubBehaviorGraphSingletonDataToQueue(NiPointer<BSSubBehaviorGraphSinglet
 // @f4 0x141712170  bscore/BSTScatterTable.h:962
 namespace ns_BSTScatterTableBase_KillTable_hkbAnimationBindingWithTriggers {
 extern void BSFixedString_dtor(void* str);
-extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* initState);
-extern void MemoryManager_Deallocate(void* mgr, void* ptr, bool aligned);
-
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 __forceinline void BSFree(void* p) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, p, false);
+    ourFree(p);
 }
 
 struct BSFixedString {
@@ -1822,14 +1815,12 @@ public:
 };
 void CleanupQueue_CleanupNow_BSSubBehaviorGraphSingletonDataQueuePolicy(uint64_t self,int64_t *aItem)
 {
-    int *v1;
 
     MemoryContextScope ctx0(0x73);
     uint64_t *v3 = (uint64_t *)*aItem;
     if (v3 != nullptr) {
         _InterlockedIncrement((long *)&*(int *)(v3 + 6));
-        v1 = (int *)(v3 + 6);
-        if (_InterlockedDecrement((long *)&*v1) == 0) {
+        if (_InterlockedDecrement((long *)&*(int *)(v3 + 6)) == 0) {
             (**(vfunc_t **)*v3)(v3,1);
         }
     }
@@ -2268,24 +2259,6 @@ void BSSubBehaviorGraphSingletonData::OnLoadFinished()
 
 // @f4 0x1417166e0  bssystem/IDeferredDeleter.h:294
 namespace ns_QueueWithOverflow_NiPointer_BSSubBehaviorGraphSingletonData_64_Pop {
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apMem, uint32_t* apState);
-public:
-    void Deallocate(void* apMem, bool abAligned);
-    static __forceinline MemoryManager* GetSingleton();
-};
-
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-__forceinline MemoryManager* MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 namespace BSTLocklessQueue {
 
 template <class T, uint32_t SIZE, uint32_t UNKNOWN>
@@ -2498,24 +2471,6 @@ bool CleanupQueue_140d33590::CleanupQueue_PumpQueue_BSSubBehaviorGraphSingletonD
 
 // @f4 0x141716fa0  bsanimation/BSSubBehaviorGraphSingleton.cpp:96
 namespace ns_BSSubBehaviorGraphSingletonData_RequestAdditionalFiles {
-class MemoryManager {
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-public:
-    static MemoryManager& GetSingleton();
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 enum IO_TASK_PRIORITY {
     IO_TASK_PRIORITY_CRITICAL,
     IO_TASK_PRIORITY_VERY_HIGH,
@@ -2602,7 +2557,7 @@ public:
 template <class T>
 inline const BSTSmartPointer<T>& BSAutoQueuedResourceCollection<T>::operator->() {
     if (!spCollection) {
-        void* pMemory = MemoryManager::GetSingleton().Allocate(sizeof(T), 0, false);
+        void* pMemory = operator new(sizeof(T));
         spCollection = pMemory ? new (pMemory) T(ePriority, pParent) : 0;
     }
     return spCollection;

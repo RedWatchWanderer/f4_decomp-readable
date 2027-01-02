@@ -4,16 +4,13 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiAVObject.h"
 #include "types/NiCloningProcess.h"
 #include "NiPoint3.h"
 
 // @f4 0x141c6a660  gamebryo/corelibs/niparticle/NiPSysBombModifier.cpp:148
 namespace ns_NiPSysBombModifier_CreateClone {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-
 enum MEM_CONTEXT : int
 {
     kPSysModifier = 0x3e
@@ -41,15 +38,7 @@ private:
 class NiObject : public NiRefObject
 {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 
@@ -124,26 +113,6 @@ namespace ns_NiPSysBombModifier_CreateObject {
 // The calling thread's current allocation context id.
 extern __declspec(thread) uint32_t etMemContextS;
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-// The engine's heap; it lives in a static buffer and is set up on first use.
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned* initFence);
-};
-
 // Switches the thread's allocation context for as long as it lives.
 struct AllocationContextScope {
     AllocationContextScope(uint32_t auiContext) : m_uiSaved(etMemContextS) { etMemContextS = auiContext; }
@@ -161,7 +130,7 @@ class __declspec(novtable) NiObject {
 public:
     virtual ~NiObject();
 
-    void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
+    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 
     unsigned m_uiRefCount;
 };

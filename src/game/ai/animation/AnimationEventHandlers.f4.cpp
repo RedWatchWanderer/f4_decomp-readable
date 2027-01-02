@@ -9,7 +9,7 @@
 #include "TESForm.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <float.h>
 #include "Setting.h"
@@ -845,7 +845,6 @@ public:
     BSTerrainEffect();
     virtual bool SetupTerrainEffect(const char*, RefHandle, unsigned);
     void SetFollowNode(NiAVObject*);
-    static void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
     unsigned char terrainData[0x88 - sizeof(BSTempEffect)];
     NiPointer<NiNode> spModel;
     unsigned char modelData[0x28];
@@ -954,11 +953,10 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -1835,9 +1833,7 @@ public:
     hknpBSWorld* GetWorld();
 };
 
-class bhkCharacterController : public bhkNPCollisionObject
-{
-};
+class bhkCharacterController;
 
 class hknpBSWorld
 {
@@ -1929,12 +1925,6 @@ struct GetRagdollPhysicsWorldFunctor
     bhkWorld* pWorld;
     bhkWorld* pRagdollWorld;
     bool bHasRagdoll;
-};
-
-struct ResetRagdollFunctor
-{
-    ResetRagdollFunctor() : bUnk00(false) {}
-    bool bUnk00;
 };
 
 struct HasRagdollFunctor
@@ -2372,6 +2362,10 @@ bool MountDismountEndHandler::executeHandler(Actor& arActor, const BSFixedString
 }   // namespace ns_MountDismountEndHandler_executeHandler
 
 // @f4 0x140f6eaf0  game/ai/animation/AnimationEventHandlers.cpp:3445
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 namespace ns_ReevaluateGraphStateHandler_executeHandler {
 class BSStringPool;
 
@@ -2405,6 +2399,9 @@ public:
     };
 
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
 protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apSource, BGSAction* apAction, TESObjectREFR* apTarget,
@@ -2429,6 +2426,8 @@ public:
     {
     }
     virtual ~BGSActionData() {}
+    virtual BGSActionData* CreateCopy() const;
+    virtual bool DoIt();
 
     uint32_t uiFlags;        // 38
     TESIdleForm* pSequence;         // 40
@@ -2444,6 +2443,10 @@ public:
     {
     }
     virtual ~TESActionData() {}
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 
     uint32_t uiSequenceIndex;       // 50
@@ -2918,12 +2921,6 @@ class bhkCharacterStateChangeEvent;
 class MovementMessageUpdateRequestImmediate;
 namespace PerkValueEvents { class PerkValueChangedEvent; class PerkEntryUpdatedEvent; }
 class ActorCPMEvent;
-
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();
-};
 
 template <class T, class Owner>
 class NiTFlags

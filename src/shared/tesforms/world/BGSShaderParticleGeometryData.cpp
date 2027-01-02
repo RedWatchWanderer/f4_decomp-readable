@@ -6,7 +6,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <atomic>
 #include "BSTArray.h"
@@ -26,6 +26,8 @@
 #include "layout/BSParticleShaderCubeEmitter.h"
 #include "BSTArray.inl"
 #include "BSFixedString.h"
+#include "NiPointer.h"
+#include "types/BSGeometry.h"
 
 // @f4 0x14038e7e0  shared/tesforms/world/BGSShaderParticleGeometryData.cpp:31
 namespace ns_BGSShaderParticleGeometryData_ctor {
@@ -310,32 +312,6 @@ public:
     const char* pData;
 };
 
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    BSFixedString m_textureName;    // 08
-};
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();                           // slot 8
-    void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
-};
-
 // src: symbol map (BSTArray<SETTING_VALUE>::SetSize)
 struct BSTArray_SETTING_VALUE
 {
@@ -482,14 +458,9 @@ struct BSStringT_char_1 {
     unsigned short sMaxLen;  // +0x0A
 };
 
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
 extern "C" bool BSTArrayHeapAllocator_Allocate(void* pArray, uint32_t count, uint32_t itemSize);
 extern "C" bool BSTArrayHeapAllocator_Reallocate(void* pArray, uint32_t minCount, uint32_t frontCount, uint32_t shiftCount, uint32_t backCount, uint32_t itemSize);
 extern "C" void BSStringT_char_1_DynamicMemoryManagementPol_SPrintF(void* dst, const char* format, int value);
-extern "C" void MemoryManager_UpdateInitState(void* cbuffer, void* initFence);
-extern "C" void MemoryManager_Deallocate(void* cbuffer, void* ptr, int zero);
 
 void BGSShaderParticleGeometryData::InitializeData()
 {
@@ -528,9 +499,7 @@ void BGSShaderParticleGeometryData::InitializeData()
             char* pString = strtmp.pString;
             if (pString != nullptr)
             {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pString, 0);
+                operator delete[](pString);
                 strtmp.pString = nullptr;
             }
         }
@@ -591,8 +560,7 @@ extern float NiPoint3_ZERO_z;
 
 void BGSShaderParticleGeometryData_GetWindVector(float afWindMagnitude, float afWindAngle, NiPoint3* arWindVectorOut)
 {
-    const float value61 = NiPoint3_ZERO;
-    arWindVectorOut->x = value61;
+    arWindVectorOut->x = NiPoint3_ZERO;
     const float value291 = NiPoint3_ZERO_y;
     arWindVectorOut->y = value291;
     const float value551 = NiPoint3_ZERO_z;
@@ -600,9 +568,9 @@ void BGSShaderParticleGeometryData_GetWindVector(float afWindMagnitude, float af
     const float callResult691 = cosf_2(afWindAngle, afWindAngle, value551, value291);
     arWindVectorOut->x = (callResult691 * afWindMagnitude);
     const float callResult851 = sinf_2(afWindAngle);
-    const float value991 = arWindVectorOut->z;
+    const float windVectorOutZ = arWindVectorOut->z;
     arWindVectorOut->y = (callResult851 * afWindMagnitude);
-    arWindVectorOut->z = (afWindMagnitude * value991);
+    arWindVectorOut->z = (afWindMagnitude * windVectorOutZ);
 }
 }   // namespace ns_BGSShaderParticleGeometryData_GetWindVector
 
@@ -817,9 +785,9 @@ struct BSShaderTextureSet;
 struct BSShaderData
 {
     uint8_t pad0[0x58];
-    unsigned char m58; // +0x58
+    unsigned char rootMaterialPath; // +0x58
     uint8_t pad59[0x17];
-    unsigned char m70; // +0x70
+    unsigned char materialPath; // +0x70
     uint8_t pad71[0x57];
     void* pLightingFloatControllerA_pBuffer; // +0xc8
     uint8_t padd0[0x8];
@@ -903,53 +871,18 @@ void BSShaderData_dtor(BSShaderData* apThis)
     }
     BSTArrayBase_dtor(&apThis->pLightingFloatControllerA_iSize);
     BSTArrayHeapAllocator_dtor(&apThis->pLightingFloatControllerA_pBuffer);
-    BSFixedString_dtor(&apThis->m70);
-    BSFixedString_dtor(&apThis->m58);
+    BSFixedString_dtor(&apThis->materialPath);
+    BSFixedString_dtor(&apThis->rootMaterialPath);
 }
 }   // namespace ns_BSShaderData_dtor
 
 // @f4 0x140390340  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct BSGeometry {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSGeometry>& NiPointer<BSGeometry>::operator=(BSGeometry*);
 
-struct RefCell42a {
-    BSGeometry* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSGeometry_operator_assign_BGSShaderParticleGeometryData(RefCell42a* self, BSGeometry* apObject)
-{
-    BSGeometry* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1403903d0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -971,10 +904,7 @@ ConcreteFormFactory<BGSShaderParticleGeometryData, 59>* ConcreteFormFactory_scal
 {
     object->ConcreteFormFactory<BGSShaderParticleGeometryData, 59>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -984,10 +914,6 @@ ConcreteFormFactory<BGSShaderParticleGeometryData, 59>* ConcreteFormFactory_scal
 // @f4 0x140390440
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_scalar_deleting_dtor_BGSShaderParticleGeometryData {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1009,10 +935,7 @@ ConcreteFormFactory<BGSShaderParticleGeometryData, 59>* ConcreteObjectFormFactor
 {
     object->ConcreteFormFactory<BGSShaderParticleGeometryData, 59>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1021,13 +944,7 @@ ConcreteFormFactory<BGSShaderParticleGeometryData, 59>* ConcreteObjectFormFactor
 
 // @f4 0x1403904b0
 namespace ns_BGSShaderParticleGeometryData_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSShaderParticleGeometryData_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSShaderParticleGeometryData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1035,9 +952,7 @@ void* BGSShaderParticleGeometryData_scalar_deleting_dtor(void* object, uint32_t 
     BGSShaderParticleGeometryData_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1045,12 +960,7 @@ void* BGSShaderParticleGeometryData_scalar_deleting_dtor(void* object, uint32_t 
 
 // @f4 0x140390510
 namespace ns_BSParticleShaderCubeEmitter_scalar_deleting_dtor {
-struct MemoryManager;
 class BSParticleShaderCubeEmitter;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSParticleShaderEmitter_dtor(BSParticleShaderCubeEmitter* emitter);
 
 class BSParticleShaderCubeEmitter
@@ -1064,22 +974,15 @@ BSParticleShaderCubeEmitter* BSParticleShaderCubeEmitter::BSParticleShaderCubeEm
     BSParticleShaderEmitter_dtor(this);
     if (destructionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
 }   // namespace ns_BSParticleShaderCubeEmitter_scalar_deleting_dtor
 
 // @f4 0x140390570
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BSParticleShaderEmitter_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSParticleShaderEmitter_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1087,9 +990,7 @@ void* BSParticleShaderEmitter_scalar_deleting_dtor(void* object, uint32_t flags)
     BSParticleShaderEmitter_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1097,38 +998,23 @@ void* BSParticleShaderEmitter_scalar_deleting_dtor(void* object, uint32_t flags)
 // @f4 0x1403905d0
 namespace ns_BSParticleShaderRainEmitter_scalar_deleting_dtor {
 struct BSParticleShaderRainEmitter;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BSParticleShaderEmitter_dtor(BSParticleShaderRainEmitter* emitter);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 BSParticleShaderRainEmitter* BSParticleShaderRainEmitter_scalar_deleting_dtor(BSParticleShaderRainEmitter* emitter, uint32_t deleteFlags)
 {
     BSParticleShaderEmitter_dtor(emitter);
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, emitter, false);
+        operator delete(emitter);
     }
     return emitter;
 }
 }   // namespace ns_BSParticleShaderRainEmitter_scalar_deleting_dtor
 
 // @f4 0x140390630
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BSParticleShaderEmitter_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BSParticleShaderSnowEmitter_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1136,9 +1022,7 @@ void* BSParticleShaderSnowEmitter_scalar_deleting_dtor(void* object, uint32_t fl
     BSParticleShaderEmitter_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1168,12 +1052,6 @@ template void BSTArray<SETTING_VALUE, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x1403907d0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSShaderParticleGeometryData_59_Create {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
 public:
@@ -1208,12 +1086,6 @@ public:
     TESForm() throw();
     virtual ~TESForm();
 
-    static void* operator new(size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-    }
     static void operator delete(void* memory);
 
     char pad08[0x1A - 0x8];
@@ -1509,10 +1381,19 @@ void BSParticleShaderCubeEmitter_SetEnvCubeSize(layout::BSParticleShaderCubeEmit
 // @f4 0x140390aa0  bsshader/shaders/BSParticleShaderEmitter.h:257
 namespace ns_BSParticleShaderCubeEmitter_SetFrameVelocityVector {
 // src: REASONED copies the observed fields in order.
+struct BSParticleShaderCubeEmitter
+{
+    char pad0[0xF34];
+    uint32_t kFrameVelocityVector_x; // +0xF34
+    uint32_t kFrameVelocityVector_y; // +0xF38
+    uint32_t kFrameVelocityVector_z; // +0xF3C
+};
+
 void CopyDword0ToF34And4ToF38And8ToF3C(uint32_t* dest, const uint32_t* aVect) {
-    dest[973] = aVect[0];
-    dest[974] = aVect[1];
-    dest[975] = aVect[2];
+    BSParticleShaderCubeEmitter* pThis = reinterpret_cast<BSParticleShaderCubeEmitter*>(dest);
+    pThis->kFrameVelocityVector_x = aVect[0];
+    pThis->kFrameVelocityVector_y = aVect[1];
+    pThis->kFrameVelocityVector_z = aVect[2];
 }
 }   // namespace ns_BSParticleShaderCubeEmitter_SetFrameVelocityVector
 

@@ -17,7 +17,7 @@
 #include <intrin.h>
 #include <stdlib.h>
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSFixedStringIBSTCreatorIProcedureEntry.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/DispatchObject.h"
@@ -1623,12 +1623,6 @@ void BSScript_Internal_CachedErrorMessageImpl_lambda_c7936a9e_dtor(char* self)
 
 // @f4 0x14270c450
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_PerThreadErrorCounts {
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* pool, int* initFlag);
-void MemoryManager_Deallocate(MemoryManager* pool, void* block, int flags);
-
 struct BSTScatterTableEntry {
     void* unk00;
     void* unk08;
@@ -1642,9 +1636,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::ScalarDelete(unsigned int flags)
 {
     this->~BSTScatterTableEntry();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
     return this;
 }
@@ -1652,12 +1644,6 @@ BSTScatterTableEntry* BSTScatterTableEntry::ScalarDelete(unsigned int flags)
 
 // @f4 0x14270c4a0
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_96ccd348 {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_96ccd348 {
     const void* const* vtable;
@@ -1676,10 +1662,7 @@ CachedErrorMessageImpl_96ccd348* CachedErrorMessageImpl_96ccd348::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     vtable = BSScript_ICachedErrorMessage_vftable; // inlined ICachedErrorMessage destructor
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1687,12 +1670,6 @@ CachedErrorMessageImpl_96ccd348* CachedErrorMessageImpl_96ccd348::ScalarDeleting
 
 // @f4 0x14270c510
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_c7936a9e {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_c7936a9e {
     const void* const* vtable;
@@ -1711,10 +1688,7 @@ CachedErrorMessageImpl_c7936a9e* CachedErrorMessageImpl_c7936a9e::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     vtable = BSScript_ICachedErrorMessage_vftable; // inlined ICachedErrorMessage destructor
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1734,11 +1708,7 @@ struct ErrorLogger
     unsigned char m78; // +0x78
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSScript_ErrorLogger_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 void* BSTEventSource_BSScript_LogEvent_dtor(void*);
 void* BSTScatterTableBase_dtor_PerThreadErrorCounts(void*, int);
@@ -1751,11 +1721,7 @@ void* BSScript_ErrorLogger_scalar_deleting_dtor(ErrorLogger* apArg1, int apArg2)
     BSTEventSource_BSScript_LogEvent_dtor(&apArg1->m8);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1763,18 +1729,11 @@ void* BSScript_ErrorLogger_scalar_deleting_dtor(ErrorLogger* apArg1, int apArg2)
 
 // @f4 0x14270c600
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSScript_ICachedErrorMessage_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSScript_ICachedErrorMessage_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1797,22 +1756,12 @@ template unsigned int BSTArray<BSTEventSink<BSScript::LogEvent>*, BSTArrayHeapAl
 
 // @f4 0x14270c6f0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_PerThreadErrorCounts {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_PerThreadErrorCounts(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 24;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_PerThreadErrorCounts
 

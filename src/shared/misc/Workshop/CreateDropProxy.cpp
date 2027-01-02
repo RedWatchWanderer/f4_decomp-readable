@@ -348,8 +348,8 @@ public:
     hknpClosestHitCollector() { reset(); }
     virtual void reset()
     {
-        m_hit.clear();
         hknpCollisionQueryCollector::reset();
+        m_hit.clear();
         m_hasHit = false;
     }
     virtual void addHit(const hknpCollisionResult& hit);

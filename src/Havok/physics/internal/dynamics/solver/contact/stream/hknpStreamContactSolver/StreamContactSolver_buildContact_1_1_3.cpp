@@ -147,12 +147,7 @@ class hknpModifier
         FUNCTION_POST_CONTACT_JACOBIAN_SETUP = 2
     };
 
-    struct ManifoldCreatedCallbackInput
-    {
-        hknpManifoldCollisionCache* m_collisionCache;             // 0x0
-        hknpManifoldCollisionCache* m_collisionCacheInMainMemory; // 0x8
-        hknpManifold* m_manifold;                                 // 0x10
-    };
+    struct ManifoldCreatedCallbackInput;
 
     virtual ~hknpModifier();
     virtual int getEnabledFunctions() = 0;
@@ -259,15 +254,7 @@ namespace hknpStreamContactSolverTypes
         const hknpSimulationThreadContext* m_tc; // 0xc0
     };
 
-    struct BuildState
-    {
-        bool m_enable;           // 0x00
-        int m_numSamples;        // 0x04
-        float m_sumImpulses;     // 0x08
-        hkVector4f m_applNormal; // 0x10
-        hkVector4f m_applPoint;  // 0x20
-        hkVector4f m_M2;         // 0x30
-    };
+    struct BuildState;
 
     struct ConstraintState
     {

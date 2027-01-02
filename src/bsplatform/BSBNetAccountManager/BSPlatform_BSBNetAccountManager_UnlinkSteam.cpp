@@ -1,6 +1,8 @@
 #define _VARIADIC_MAX 10
 #include "f4_common.h"
 #include <functional>
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x1425b4490
 
@@ -33,26 +35,11 @@ namespace BSPlatform
 	};
 }
 
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(char* apMemoryManager, int* apInitFence);
-void* MemoryManager_Allocate(char* apMemoryManager, unsigned long long auiSize, int aiAlignment, bool abAligned);
 bool BSPlatform_BSBNetAccountManager_IsLoggedIn(BSPlatform::BSBNetAccountManager const* apThis, bool abCheckService);
 unsigned long long BSPlatform_BSBNetAccountManager_UnlinkSteamAsync(BSPlatform::BSBNetAccountManager* apThis, char const* apPassword,
 	std::function<void(BSPlatform::BNetResult, unsigned long long)> aCallback);
 BSPlatform::BNetResult BSPlatform_BSBethesdaPlatform_FlushRequest(BSPlatform::BSBethesdaPlatform* apThis, unsigned long long auiRequestId);
 
-inline void* operator new(size_t auiSize)
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-	void* pMemory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, auiSize, 0, false);
-	if (!pMemory)
-		std::_Xbad_alloc();
-	return pMemory;
-}
 
 BSPlatform::BNetResult BSPlatform::BSBNetAccountManager::UnlinkSteam(char const* apPassword)
 {

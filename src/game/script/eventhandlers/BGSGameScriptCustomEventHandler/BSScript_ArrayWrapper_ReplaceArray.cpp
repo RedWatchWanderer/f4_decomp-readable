@@ -4,7 +4,7 @@
 #include "BSTArray_inst.h"
 #include "BSScrapArray.h"
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 
 template <class T0, template <class> class T1> class BSTSmartPointer;
@@ -62,7 +62,6 @@ private:
 class Array {
 public:
     ~Array();   // shared symbol map
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }   // src: reasoned (the game frees through the memory manager)
     Variable& operator[](uint32_t auiIndex) { return static_cast<Variable*>(elements.QBuffer())[auiIndex]; }   // src: reasoned
 
     uint32_t refCount;                                   // src: reasoned

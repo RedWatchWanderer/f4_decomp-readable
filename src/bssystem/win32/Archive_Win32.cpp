@@ -54,9 +54,9 @@ unsigned int Archive_InvalidateOlderFilesByPath(Object* archive, const char* apB
 
     BSHash directoryHash(hashPath, 2);
     uint64_t uidirectoryIndex;
-    bool hasDirectory = false;
+    bool bdirectoryFound = false;
     if (Archive_FindDirectory(archive, directoryHash, uidirectoryIndex, 0))
-        hasDirectory = true;
+        bdirectoryFound = true;
 
     do {
         if ((findData.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) && findData.cFileName[0] != '.')
@@ -66,7 +66,7 @@ unsigned int Archive_InvalidateOlderFilesByPath(Object* archive, const char* apB
             strcat_s(ppath, 260, "\\");
             inumInvalidated += Archive_InvalidateOlderFilesByPath(archive, apBasePath, ppath, apArchiveTime);
         }
-        else if (hasDirectory && CompareFileTime(&findData.ftLastWriteTime, apArchiveTime) > 0)
+        else if (bdirectoryFound && CompareFileTime(&findData.ftLastWriteTime, apArchiveTime) > 0)
         {
             BSHash filenameHash(findData.cFileName, 0);
             if (Archive_InvalidateFile_uint64(archive, uidirectoryIndex, filenameHash, 0))

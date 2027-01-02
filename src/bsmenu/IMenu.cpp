@@ -492,15 +492,16 @@ bool IMenu::PassesRenderConditionText(MENU_RENDER_CONTEXT aeReason, const BSFixe
 
 // @f4 0x14210f450  bsmenu/IMenu.cpp:189
 namespace ns_IMenu_DisplayMenu {
+struct BSScaleformManager
+{
+    char pad0[0x18];
+    void* pRenderer; // +0x18
+};
+
 class IMenu;
 struct Settings {
     uint8_t pad0[0x248];
     uint8_t flag;
-};
-
-struct Manager {
-    uint8_t pad0[0x18];
-    void* inner;
 };
 
 extern "C" {
@@ -562,7 +563,7 @@ extern "C" void IMenu_DisplayMenu(IMenu* self, bool abRenderMenu)
     if (obj) {
         Handle* src = reinterpret_cast<Scaleform::GFx::Movie*>(obj)->GetDisplayHandle();
         Handle h(*src);
-        BSScaleformRenderer_DisplayMovie(*(void**)(BSTSingletonSDMBase_pinstanceS_BSScaleformManager + 0x18), &h, abRenderMenu && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->flag != 0);
+        BSScaleformRenderer_DisplayMovie(reinterpret_cast<BSScaleformManager*>(BSTSingletonSDMBase_pinstanceS_BSScaleformManager)->pRenderer, &h, abRenderMenu && BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->flag != 0);
         _InterlockedExchange((long*)((uint8_t*)self + 0x5c), 0);
         Scaleform_Render_ContextImpl_RTHandle_dtor(&h);
     }
@@ -800,8 +801,8 @@ void IMenu_ReleaseMenu(uint64_t self)
     const uint32_t value4 = *reinterpret_cast<const uint32_t*>(self + 0x28);
     if ((static_cast<uint8_t>((value4 >> 6)) & 1) != 0) {
         const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x30);
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(self + 0x20);
-        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(value6, self + 0x20, value5);
+        const uint64_t oldObjectInterface = *reinterpret_cast<const uint64_t*>(self + 0x20);
+        Scaleform_GFx_Value_ObjectInterface_ObjectRelease(oldObjectInterface, self + 0x20, value5);
         *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
         *reinterpret_cast<uint32_t*>(self + 0x28) = 0;
         return;

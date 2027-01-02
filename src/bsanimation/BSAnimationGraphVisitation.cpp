@@ -242,24 +242,13 @@ hkLocalArray<hkbNodeChildInfo>::hkLocalArray(int capacity)
 
 // @f4 0x1416a5b40  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_dtor {
-extern "C" extern const void* hkContainerHeapAllocator_s_alloc[];
-
-struct hkArray_hkbNodeChildInfo {
-    void* m_data;
-    int32_t m_size;
-    int32_t m_capacityAndFlags;
+struct hkbNodeChildInfo
+{
+    char unknown[0x18];
 };
-
-void hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_dtor(hkArray_hkbNodeChildInfo* self) {
-    self->m_size = 0;
-    if (self->m_capacityAndFlags >= 0) {
-        hkMemoryAllocator* alloc = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
-        alloc->bufFree(self->m_data, (self->m_capacityAndFlags & 0x3fffffff) * 24);
-    }
-    self->m_data = 0;
-    self->m_capacityAndFlags = 0x80000000;
-}
 }   // namespace ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_dtor
+template hkArray<ns_hkArray_hkbNodeChildInfo_hkContainerHeapAllocator_dtor::hkbNodeChildInfo, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x1416a5bb0  Havok/common/base/container/localarray/hklocalarray.h:54
 namespace ns_hkLocalArray_hkbNodeChildInfo_dtor {

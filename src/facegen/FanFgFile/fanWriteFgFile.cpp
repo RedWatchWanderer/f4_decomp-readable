@@ -1,27 +1,5 @@
 #include "f4_common.h"
-
-extern char MemoryManager_Instance_cbuffer[];      // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-class MemoryManager {
-public:
-    void Deallocate(void* apMemory, bool abAligned);
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
-// The engine's global operator delete (header inline, routes every free through the MemoryManager).
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::GetSingleton().Deallocate(apMemory, false);
-}
+#include "NewOverloads.h"
 
 #include <string>
 #include <vector>

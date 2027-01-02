@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <intrin.h>
 #include "shared/BSTArrayIterator.h"
@@ -172,7 +173,6 @@ void Movie_dtor(Movie* apThis)
 {
 	apThis->pVtable = Movie_vftable;
 	unsigned __int64 stop = Movie_Stop();
-	unsigned __int64 v0 = stop;
 	unsigned __int64 instance = BSAudioManager_QInstance();
 	BSAudioManager_MasterVolumeChangedSinkRegistrar(instance, 0, apThis);
 	apThis->pVtable = BSTEventSink_BSAudioUtil_MasterVolumeChangedEvent_vftable;
@@ -181,6 +181,12 @@ void Movie_dtor(Movie* apThis)
 
 // @f4 0x1424837d0  bsmovie/MoviePlayer.cpp:100
 namespace ns_Movie_Play {
+struct Movie
+{
+    char pad0[0x18];
+    unsigned int uiFrameCount; // +0x18
+};
+
 struct PlaybackSettings { char pad00[0x18]; unsigned char Options; };   // the members used here
 
 struct MoviePlayer
@@ -224,7 +230,7 @@ bool SessionProcessor::RunWithSessions(PlaybackSettings* arSettings)
     void* input = *reinterpret_cast<void**>(state + 8);
     unsigned int size = *reinterpret_cast<unsigned int*>(
         static_cast<char*>(input) + 8);
-    bool complete = *reinterpret_cast<unsigned int*>(state + 0x18) >= size;
+    bool complete = reinterpret_cast<Movie*>(state)->uiFrameCount >= size;
     Movie_Stop(processor);
     if (static_cast<char>(arSettings->Options) & 0x10)
         pMoviePlayer->UnmuteAudio();
@@ -677,11 +683,11 @@ public:
 
 void MoviePlayer_ClearPreloaded(uint64_t self)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x28);
-    if (value1 == 0) {
+    const uint64_t oldThreadLoadedMovie = *reinterpret_cast<const uint64_t*>(self + 0x28);
+    if (oldThreadLoadedMovie == 0) {
         return;
     }
-    delete reinterpret_cast<DispatchInterface_1a*>(value1);
+    delete reinterpret_cast<DispatchInterface_1a*>(oldThreadLoadedMovie);
     *reinterpret_cast<uint64_t*>(self + 0x28) = 0;
     *reinterpret_cast<uint8_t*>(self + 0x30) = 0;
 }
@@ -852,13 +858,9 @@ float MoviePlayer::CalculateYOffset(float afScale, unsigned int afHeight, bool a
 
 // @f4 0x1424846d0  bsmovie/MoviePlayer.cpp:584
 namespace ns_MoviePlayer_MovieLoadingThread {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern const unsigned char Movie_vftable[];
 extern void* pMoviePlayer;
 
-extern void MemoryManager_UpdateInitState(void* buffer, void* flag);
-extern void* MemoryManager_Allocate(void* pool, unsigned size, unsigned alignment, bool aligned);
 extern void Movie_OpenBink(void* movie, void* settings);
 
 union SettingValue
@@ -929,10 +931,7 @@ struct MoviePlayer
 // src: PC_PDB_2019 0x1424846d0
 unsigned long MoviePlayer::MovieLoadingThread(void* apFileName)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    Movie* pmovie = (Movie*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x38, 0, false);
+    Movie* pmovie = (Movie*)operator new(0x38);
     if (pmovie)
         pmovie->Movie::Movie();
     else
@@ -966,10 +965,6 @@ namespace ns_MoviePlayer_MovieLoadingThreadWithSettings {
 // Loading-thread entry point: creates a Movie, opens the Bink file described by the settings, hands the movie to the
 // player and runs (then clears) the load callback.
 
-extern unsigned int MemoryManager_Instance_uiinitFence;      // MemoryManager::uiinitFence
-extern MemoryManager MemoryManager_Instance_cbuffer;     // MemoryManager singleton
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitFence);   // MemoryManager::UpdateInitState
-
 // src: PC_PDB_2019 (Movie, reduced; field names reasoned from the constructor defaults)
 class BINK;
 class BINKTEXTURESET;
@@ -992,12 +987,6 @@ public:
     }
     virtual ~Movie();
 
-    static void* operator new(size_t auiSize)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(auiSize, 0, false);
-    }
     static void operator delete(void* apMemory);
 
     bool OpenBink(const PlaybackSettings& arSettings);
@@ -1167,14 +1156,10 @@ extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
 
 extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 void BinkFree(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+    ourFree(ptr);
 }
 
 // @f4 0x142484a40  bscore/BSTGlobalEvent.h:86
@@ -1211,11 +1196,6 @@ void BSTGlobalEvent_Notify_BinkMovieStoppedPlayingEvent(void* arEvent)
 
 // @f4 0x142484b20
 namespace ns_BSTEventSink_BSAudioUtil_MasterVolumeChangedEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSAudioUtil {
     struct MasterVolumeChangedEvent;
 }
@@ -1235,10 +1215,7 @@ void* ScalarDeletingDestructor(BSTEventSink<BSAudioUtil::MasterVolumeChangedEven
 {
     object->BSTEventSink<BSAudioUtil::MasterVolumeChangedEvent>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1253,30 +1230,21 @@ struct Movie
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSTEventSink_BSAudioUtil_MasterVolumeChangedEvent_vftable[];
 extern unsigned char Movie_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BSAudioManager_QInstance();
 void* BSAudioManager_MasterVolumeChangedSinkRegistrar(void*, int, void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* Movie_Stop(Movie*, int);
 
 void* Movie_scalar_deleting_dtor(Movie* apArg1, int apArg2)
 {
     apArg1->m0 = Movie_vftable;
     Movie_Stop(apArg1, apArg2);
-    void* result2 = BSAudioManager_QInstance();
-    BSAudioManager_MasterVolumeChangedSinkRegistrar(result2, 0, apArg1);
+    BSAudioManager_MasterVolumeChangedSinkRegistrar(BSAudioManager_QInstance(), 0, apArg1);
     apArg1->m0 = BSTEventSink_BSAudioUtil_MasterVolumeChangedEvent_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1293,12 +1261,8 @@ struct MoviePlayer
     void* OpenBinkSema; // +0x48
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MoviePlayer_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern "C" __declspec(dllimport) void* __stdcall CloseHandle(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* MoviePlayer_scalar_deleting_dtor(MoviePlayer* apArg1, int apArg2)
 {
@@ -1306,11 +1270,7 @@ void* MoviePlayer_scalar_deleting_dtor(MoviePlayer* apArg1, int apArg2)
     CloseHandle(apArg1->OpenBinkSema);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

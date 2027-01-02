@@ -11,30 +11,7 @@
 #include "types/NiFogProperty.h"
 #include "types/TESRegion.h"
 #include "types/BSParticleSystemManager.h"
-
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
-inline void operator delete(void* p)
-{
-    MemoryManager::GetSingleton().Deallocate(p, false);
-}
+#include "NewOverloads.h"
 
 
 

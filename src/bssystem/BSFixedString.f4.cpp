@@ -1,6 +1,6 @@
 // Functions of bssystem/BSFixedString in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Setting.h"
 #include <string.h>
 
@@ -32,7 +32,7 @@ BSStringPool::Entry* BSStringPool::Entry::Allocate(unsigned int auiStringLength,
 {
     MemoryContextScope kContext(6);
     const unsigned __int64 uiSize = auiLenInBytesWithNull + sizeof(Entry);
-    Entry* pEntry = static_cast<Entry*>(MemoryManager::Instance().Allocate(uiSize, 0, false));
+    Entry* pEntry = static_cast<Entry*>(ourMalloc(uiSize));
     memset(pEntry, 0, uiSize);
     pEntry->uiLengthOrPtr = auiStringLength;
     return pEntry;

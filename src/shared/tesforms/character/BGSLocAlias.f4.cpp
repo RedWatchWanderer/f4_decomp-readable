@@ -8,6 +8,7 @@
 #include "types/BGSLocation.h"
 #include "types/TESConditionItem.h"
 #include "BSFixedString.h"
+#include "NewOverloads.h"
 
 // @f4 0x14056a950  shared/tesforms/character/BGSLocAlias.cpp:97
 namespace ns_BGSLocAlias_dtor {
@@ -17,32 +18,10 @@ namespace BSCRC32 {
 void GenerateCRC(uint32_t& arCRC, uint64_t aData, uint32_t aSeed);
 }
 
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
 class TESCondition
 {
 public:
     ~TESCondition();
-
-    static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
 
     TESConditionItem* pHead;
 };

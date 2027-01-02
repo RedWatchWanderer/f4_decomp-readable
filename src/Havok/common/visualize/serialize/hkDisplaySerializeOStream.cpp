@@ -465,7 +465,7 @@ struct hkAabb;
 struct hkAabb
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char m_max; // +0x10
 };
 
 void hkDisplaySerializeOStream_writeQuadVector4(void*, void*);
@@ -473,7 +473,7 @@ void hkDisplaySerializeOStream_writeQuadVector4(void*, void*);
 void hkDisplaySerializeOStream_writeAabb(void* apArg1, hkAabb* aabb)
 {
     hkDisplaySerializeOStream_writeQuadVector4(apArg1, aabb);
-    hkDisplaySerializeOStream_writeQuadVector4(apArg1, &aabb->m10);
+    hkDisplaySerializeOStream_writeQuadVector4(apArg1, &aabb->m_max);
 }
 }   // namespace ns_hkDisplaySerializeOStream_writeAabb
 
@@ -534,10 +534,6 @@ public:
     hkGeometry* m_geometry;
     hkTransformf m_transform;
     hkDisplayGeometryType m_type;
-};
-
-class hkDisplayMesh : public hkDisplayGeometry
-{
 };
 
 class hkDisplaySplineGeometry : public hkDisplayGeometry

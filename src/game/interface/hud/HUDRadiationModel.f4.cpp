@@ -2,7 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "Setting.h"
@@ -42,12 +42,6 @@ enum BSEventNotifyControl : int
     Continue = 0,
     Stop = 1
 };
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 struct BSIntrusiveRefCounted
 {
@@ -449,12 +443,6 @@ namespace ns_HUDRadiationModel_AcquireActiveRadiationEffects {
 // are gaps named by their offset)
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 namespace BSContainer
 {
@@ -1290,12 +1278,6 @@ namespace ns_HUDRadiationModel_lambda_5cc831d3_operator_call {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
-
 namespace BSContainer
 {
     enum ForEachResult : int
@@ -1529,50 +1511,6 @@ private:
     uint8_t unknown0c[0x78];
     unsigned int uiFlags;   // 84
 };
-
-class ActiveEffectList
-{
-public:
-    template <class TCallback>
-    void ForEach(TCallback& arFunctor)
-    {
-        ++ucIterating;
-        DataA.ForEach(arFunctor);
-        --ucIterating;
-    }
-
-private:
-    BSTArray<BSTSmartPointer<ActiveEffect, BSTSmartPointerIntrusiveRefCount>, BSTArrayHeapAllocator> DataA;   // 0
-    unsigned char ucIterating;                                                                               // 18
-};
-
-class MagicTarget
-{
-public:
-    struct AddTargetData;
-
-    virtual ~MagicTarget();
-    virtual bool AddTarget(AddTargetData& arData);
-    virtual TESObjectREFR* GetTargetStatsObject();
-    virtual bool MagicTargetIsActor();
-    virtual bool IsInvulnerable() const;
-    virtual void InvalidateCommandedActorEffect(ActiveEffect*);
-    virtual bool CanAddActiveEffect() const = 0;
-    virtual ActiveEffectList* GetActiveEffectList() = 0;
-
-    template <class TCallback>
-    void ForEachActiveEffect(TCallback& arFunc)
-    {
-        ActiveEffectList* pList = GetActiveEffectList();
-        if (pList)
-            pList->ForEach(arFunc);
-    }
-
-private:
-    uint8_t unknown08[0x10];
-};
-
-
 
 class PlayerCharacter : public Actor
 {

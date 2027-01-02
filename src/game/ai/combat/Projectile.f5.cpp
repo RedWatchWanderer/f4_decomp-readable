@@ -15,7 +15,7 @@
 #include "BSPointerHandle.h"
 #include "TESForm.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTEventSink.h"
 #include "IKeywordFormBase.h"
 #include "ActorValueOwner.h"
@@ -499,12 +499,6 @@ bool Projectile::SetOriginAndDirection(ProjectileLaunchData &arLaunchData) {
 // @f4 0x140fcb850  game/ai/combat/Projectile.cpp:1599
 namespace ns_Projectile_Init3D {
 
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
-
 // src: PC_PDB_2019 0x140fcb850 (function name)
 // src: PDB 1.10.155 (class, struct, member, method, enumeration and template argument names of the stand-in types,
 // and the layouts of the stand-in types whose members are named; untouched ranges are gaps named by their offset)
@@ -970,17 +964,6 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-class __declspec(align(16)) NiPoint4
-{
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-
-
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
 {
@@ -1035,8 +1018,6 @@ class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 
-struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
-
 struct OBJ_REFR
 {
     NiPoint3A Angle;                    // +00 guess
@@ -1078,12 +1059,6 @@ public:
 };
 
 
-
-class IPostAnimationChannelUpdateFunctor
-{
-public:
-    virtual ~IPostAnimationChannelUpdateFunctor();
-};
 
 class BSMovementDataChangedEvent;
 class BSTransformDeltaEvent;
@@ -1263,15 +1238,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   operator T *() const { return m_pObject; }
   T *operator->() const { return m_pObject; }
@@ -1971,11 +1946,11 @@ Explosion *Projectile::CheckExplosion(float afDelta) {
                 BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(desired, resolved);
                 NiPointer<TESObjectREFR> spcollidee(resolved);
                 if (spcollidee.p) {
-                    Actor *collidee = AsActor(spcollidee.p);
-                    if (collidee) {
-                        AIProcess *proc = collidee->pCurrentProcess;
+                    Actor *ptarget = AsActor(spcollidee.p);
+                    if (ptarget) {
+                        AIProcess *proc = ptarget->pCurrentProcess;
                         if (proc)
-                            AIProcess_SetActorsDetectionEvent(proc, collidee, this->data.Location, BGSExplosion_GetSoundLevelValue(pExplosion), this);
+                            AIProcess_SetActorsDetectionEvent(proc, ptarget, this->data.Location, BGSExplosion_GetSoundLevelValue(pExplosion), this);
                     }
                 }
             }

@@ -24,11 +24,11 @@ struct XAudio2CompatibleFormat {
 
 namespace RiffFile {
 struct RiffMetaData {
-    XAudio2CompatibleFormat* pFormat;   // +0x00
+    XAudio2CompatibleFormat* rFormatData;   // +0x00
     char pad08[0x1C];
-    unsigned int uiSamples;             // +0x24
+    unsigned int uiDataSize;             // +0x24
     char pad28[4];
-    unsigned int uiDataSize;            // +0x2c
+    unsigned int uiDPDSPackets;            // +0x2c
     char pad30[8];
     unsigned int uiFlags;               // +0x38: 1 valid, 2 RIFF header parsed, 4 format parsed
 };
@@ -58,19 +58,19 @@ void RiffFile::ScanRiff(void* apRawBuffer, unsigned int auiBufferSize, unsigned 
         while (bOk) {
             if (uicurrIndex + sizeof(RiffChunkHeader) >= auiBufferSize)
                 break;
-            RiffChunkHeader* pHeader = (RiffChunkHeader*)((unsigned char*)apRawBuffer + uicurrIndex);
+            RiffChunkHeader* pcurHdr = (RiffChunkHeader*)((unsigned char*)apRawBuffer + uicurrIndex);
             uicurrIndex += sizeof(RiffChunkHeader);
-            bOk = ParseChunk_RiffChunkHeader_uchar(*pHeader, (unsigned char*)apRawBuffer + uicurrIndex, auiBufferSize - uicurrIndex, uicurrIndex + auiFileOffset, arResults);
-            uicurrIndex += pHeader->dwDataSize;
+            bOk = ParseChunk_RiffChunkHeader_uchar(*pcurHdr, (unsigned char*)apRawBuffer + uicurrIndex, auiBufferSize - uicurrIndex, uicurrIndex + auiFileOffset, arResults);
+            uicurrIndex += pcurHdr->dwDataSize;
         }
     }
     aruiBytesParsed = uicurrIndex;
     bool bFormatParsed = ((arResults.uiFlags >> 2) & 1) != 0;
     int bValid = 0;   // Q14: int, not bool: the original tests the full 32-bit register after seta
-    if (bOk && bFormatParsed && arResults.uiSamples > 0) {
+    if (bOk && bFormatParsed && arResults.uiDataSize > 0) {
         bValid = 1;
-        if (0x161 == arResults.pFormat->wFormatTag)   // WMA audio needs a data chunk
-            bValid = arResults.uiDataSize > 0;
+        if (0x161 == arResults.rFormatData->wFormatTag)   // WMA audio needs a data chunk
+            bValid = arResults.uiDPDSPackets > 0;
     }
     if (bValid)
         arResults.uiFlags |= 1;
@@ -305,12 +305,12 @@ bool ParseChunk(RiffChunkHeader& arChunkHdr, uint8_t* apBuffer, uint32_t auiBufS
             Unknown_Array<uint32_t>& rCuePoints = arResults.CuePointsA;
             rCuePoints.SetAllocSize(uiCount);
             uint32_t uiPrevious = 0;
-            bool bAscending = true;
+            bool bcontinue = true;
             const Unknown_CuePoint* pPoint = pCues->Points;
-            for (uint32_t ui = 0; bAscending && ui < pCues->dwCuePoints; ++ui, ++pPoint) {
+            for (uint32_t ui = 0; bcontinue && ui < pCues->dwCuePoints; ++ui, ++pPoint) {
                 uint32_t uiOffset = pPoint->dwSampleOffset;
-                bAscending = uiOffset > uiPrevious;
-                if (bAscending) {
+                bcontinue = uiOffset > uiPrevious;
+                if (bcontinue) {
                     Unknown_Functor functor;
                     functor.vtable = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                     functor.allocator = &rCuePoints.allocator;

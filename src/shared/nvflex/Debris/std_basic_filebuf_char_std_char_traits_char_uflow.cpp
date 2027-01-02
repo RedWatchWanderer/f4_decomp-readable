@@ -1,9 +1,4 @@
-#include "MemoryManager.h"
-
-inline void operator delete(void* memory)
-{
-    MemoryManager::Instance().Deallocate(memory, false);
-}
+#include "NewOverloads.h"
 
 #include <streambuf>
 namespace std {

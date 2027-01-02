@@ -23,6 +23,8 @@
 #include "enums/SCENE_ACTION_TYPE.h"
 #include "BSTArray.inl"
 #include "BSTScatterTable.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1402c8390  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSSceneActionStartScene_lambda_3917b636_operator_call {
@@ -477,10 +479,6 @@ uint32_t BSCRC32_CRC_BGSScene_BSIntToType_BGSSceneActionStartScene(uint64_t* aDa
 
 // @f4 0x1402c9190  bscore/bstarrayalg.h:137
 namespace ns_ClearArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator {
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-
 struct TESQuest; // src: PDB 1.10.155
 
 
@@ -491,8 +489,6 @@ struct StartSceneActionArray : BSTArrayHeapAllocator, BSTArrayBase
 };
 
 extern "C" void TESCondition_dtor(void* pCondition);    // TESCondition::~TESCondition // src: PDB 1.10.155
-extern "C" void MemoryManager_UpdateInitState(void*, void*);        // MemoryManager::UpdateInitState
-extern "C" void MemoryManager_Deallocate(void*, void*, bool);  // MemoryManager::Deallocate
 
 // ClearArray<STARTSCENEACTIONDATA, BSTArrayHeapAllocator> // src: PDB 1.10.155
 // Frees every entry of the action's start-scene array.
@@ -518,11 +514,7 @@ void ClearArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator(StartSceneActionArray
         if (pEntry != nullptr)
         {
             TESCondition_dtor(&pEntry->SceneConditions);
-            if (MemoryManager_Instance_uiinitFence != 2u)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pEntry, false);
+            MemoryManager::Instance().Deallocate(pEntry, false);
         }
     }
 
@@ -539,26 +531,7 @@ void ClearArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator(StartSceneActionArray
 
 // @f4 0x1402c9290  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_STARTSCENEACTIONDATA {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -605,8 +578,6 @@ public:
 // The data of a scene action that starts a scene.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 struct STARTSCENEACTIONDATA {
     ~STARTSCENEACTIONDATA() { conditions.TESCondition_dtor(); }
-
-    static void operator delete(void* memory) { GetMemoryManager().Deallocate(memory, false); }
 
     uint8_t pad00[0x18];
     TESCondition conditions;  // src: reasoned (+0x18)
@@ -700,19 +671,12 @@ template BSTArray<STARTSCENEACTIONDATA*, BSTArrayHeapAllocator>::~BSTArray();
 // @f4 0x1402c9560  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_STARTSCENEACTIONDATA_operator_call {
 extern "C" void TESCondition_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 
 extern "C" int BSContainer_ArrayElementDeleter_STARTSCENEACTIONDATA_operator_call(void* self, void* apThing)
 {
     if (apThing != nullptr) {
         TESCondition_dtor(reinterpret_cast<uint8_t*>(apThing) + 0x18);
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apThing, false);
+        operator delete(apThing);
     }
     return BSContainer::Continue;
 }
@@ -747,13 +711,9 @@ struct BGSSceneActionStartScene
     int ScenesA_iSize; // +0x30
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BGSSceneAction_vftable[];
 extern unsigned char BGSSceneActionStartScene_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* ClearArray_STARTSCENEACTIONDATA_BSTArrayHeapAllocator(void*, unsigned char);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
@@ -772,11 +732,7 @@ void* BGSSceneActionStartScene_scalar_deleting_dtor(BGSSceneActionStartScene* ap
     apArg1->m0 = BGSSceneAction_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -785,20 +741,13 @@ void* BGSSceneActionStartScene_scalar_deleting_dtor(BGSSceneActionStartScene* ap
 // @f4 0x1402c9690
 namespace ns_STARTSCENEACTIONDATA_scalar_deleting_dtor {
 extern "C" void TESCondition_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 extern "C" void* STARTSCENEACTIONDATA_scalar_deleting_dtor(void* self, uint32_t flags)
 {
     void* obj = self;
     TESCondition_dtor(static_cast<uint8_t*>(self) + 0x18);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, obj, false);
+        operator delete(obj);
     }
     return obj;
 }

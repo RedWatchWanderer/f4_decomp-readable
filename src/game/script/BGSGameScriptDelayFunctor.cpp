@@ -1,12 +1,16 @@
 // Functions of game/script/BGSGameScriptDelayFunctor in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <new>
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include "shared/RefObject.h"
 #include "shared/BSStorage.h"
 #include "BSIntrusiveRefCounted.h"
+#include "BSTSmartPointer.h"
 
 // @f4 0x1412d45e0  game/script/BGSGameScriptDelayFunctor.cpp:34
 namespace ns_GameScript_DelayFunctor_dtor {
@@ -307,35 +311,17 @@ void GameScript_DelayFunctorFactory_UnregisterFactory(int aeType)
 }
 
 // @f4 0x1412d49d0  bssystem/BSTSmartPointer.h:175
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* pPtr;
-
-    RefPtr* BSTSmartPointer_operator_assign_BGSGameScriptDelayFunctor(RefObject* other);
+struct DelayFunctor : public BSIntrusiveRefCounted
+{
+    virtual ~DelayFunctor();
 };
 
-// Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_BGSGameScriptDelayFunctor(RefObject* other)
-{
-    RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+template const BSTSmartPointer<DelayFunctor, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<DelayFunctor, BSTSmartPointerIntrusiveRefCount>::operator=(DelayFunctor*);
+
 
 // @f4 0x1412d4a40
 namespace ns_GameScript_DelayFunctor_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVDelayFunctor@GameScript@@)
 namespace GameScript {
     class DelayFunctor : public BSIntrusiveRefCounted {
@@ -350,10 +336,7 @@ void* ScalarDeletingDestructor(GameScript::DelayFunctor* object, unsigned int fl
 {
     object->GameScript::DelayFunctor::~DelayFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -361,11 +344,6 @@ void* ScalarDeletingDestructor(GameScript::DelayFunctor* object, unsigned int fl
 
 // @f4 0x1412d4a90
 namespace ns_GameScript_DelayFunctorFactory_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVDelayFunctorFactory@GameScript@@)
 namespace GameScript {
     class DelayFunctorFactory {
@@ -380,10 +358,7 @@ void* ScalarDeletingDestructor(GameScript::DelayFunctorFactory* object, unsigned
 {
     object->GameScript::DelayFunctorFactory::~DelayFunctorFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -398,8 +373,7 @@ extern uint8_t GameScript_bDelayFunctorFactoriesInitialized;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void GameScript_InitializeFactories()
 {
-    uint8_t value1 = GameScript_bDelayFunctorFactoriesInitialized;
-    if (value1 == 0) {
+    if (GameScript_bDelayFunctorFactoriesInitialized == 0) {
         memset_2(GameScript_pDelayFunctorFactoriesA, 0, 0xF8);
         GameScript_bDelayFunctorFactoriesInitialized = 1;
     }

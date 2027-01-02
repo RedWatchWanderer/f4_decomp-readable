@@ -198,7 +198,7 @@ int Obj::hknpTriangleShape_calcSize()
 namespace ns_hknpTriangleShape_buildMassProperties {
 class hknpShape:public hkReferencedObject {
 public:
- struct MassConfig { unsigned int m_quality; float m_inertiaFactor,m_massOrNegativeDensity; };
+ struct MassConfig;
  unsigned int m_flags; float m_convexRadius; unsigned __int64 m_userData,m_properties,field28;
  virtual void buildMassProperties(const MassConfig&,hkDiagonalizedMassProperties&) const;
 };

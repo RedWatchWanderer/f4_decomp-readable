@@ -1,26 +1,10 @@
 // Functions of gamebryo/corelibs/nianimation/NiTCBRotKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "shared/NiBinaryStream.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c54100  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:199
 namespace ns_NiTCBRotKey_CreateFromStream {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t stSize, unsigned int uiAlignment, bool bAligned);
-protected:
-    static void UpdateInitState(char* pInstance, unsigned int* puiState);
-};
-
-
 class NiStream {
 public:
     virtual ~NiStream();
@@ -40,7 +24,6 @@ public:
     enum KeyType { NOINTERP, LINKEY, BEZKEY, TCBKEY, EULERKEY, STEPKEY, NUMKEYTYPES };
     NiAnimationKey() : m_fTime(-1.0f) {}
     ~NiAnimationKey() {}
-    static void* operator new[](size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete[](void* pvMem);
     float m_fTime;
 };
@@ -90,19 +73,8 @@ NiAnimationKey* NiTCBRotKey::CreateFromStream(NiStream& stream, unsigned int uiN
 namespace ns_NiTCBRotKey_CreateArray {
 // src: PC_PDB_2019 0x141c544b0
 
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(char* manager, uint32_t* initFence);
-void* MemoryManager_Allocate(char* manager, size_t size, uint32_t alignment, bool aligned);
-
 class NiMemObject {
 public:
-    static void* operator new[](size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-    }
 };
 
 class NiQuaternion {
@@ -144,25 +116,6 @@ NiAnimationKey* NiTCBRotKey::CreateArray(unsigned int uiNumKeys)
 
 // @f4 0x141c545e0  gamebryo/corelibs/nianimation/NiTCBRotKey.cpp:151
 namespace ns_NiTCBRotKey_Insert {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(size_t bytes, unsigned int alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
-};
-
 class NiQuaternion {
 public:
     NiQuaternion() {}
@@ -181,14 +134,6 @@ public:
 
     NiAnimationKey() : m_fTime(-1.0f) {}
     ~NiAnimationKey() {}
-
-    static void* operator new[](size_t bytes) {
-        return MemoryManager::GetSingleton().Allocate(bytes, 0, false);
-    }
-
-    static void operator delete[](void* memory) {
-        MemoryManager::GetSingleton().Deallocate(memory, false);
-    }
 
     static bool OkayToInsert(float time, const NiAnimationKey* keys, unsigned int count,
         unsigned int& index, unsigned char keySize);

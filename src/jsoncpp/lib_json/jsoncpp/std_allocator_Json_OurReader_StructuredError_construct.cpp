@@ -101,6 +101,7 @@ class ValueConstIterator;
 } // namespace Json
 #endif // JSON_FORWARDS_H_INCLUDED
 #endif // if !defined(JSON_IS_AMALGAMATION)
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include <string>
 #include <vector>
 #include <exception>
@@ -332,12 +333,7 @@ private:
   void initBasic(ValueType type, bool allocated = false);
   Value& resolveReference(const char* key);
   Value& resolveReference(const char* key, const char* end);
-  struct CommentInfo {
-    CommentInfo();
-    ~CommentInfo();
-    void setComment(const char* text, size_t len);
-    char* comment_;
-  };
+  struct CommentInfo;
   union ValueHolder {
     LargestInt int_;
     LargestUInt uint_;
@@ -822,6 +818,7 @@ JSON_API std::ostream& operator<<(std::ostream&, const Value& root);
 #include <sstream>
 #include <memory>
 #include <set>
+#include "NewOverloads.h"
 namespace Json {
 class OurFeatures {
 public:

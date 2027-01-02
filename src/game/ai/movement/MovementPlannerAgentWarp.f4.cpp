@@ -10,7 +10,7 @@
 #include "Setting.h"
 #include <intrin.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTFactoryManager.h"
 #include "shared/BSTScatterTable.h"
 #include "shared/IMovementPlannerAgent.h"
@@ -19,6 +19,16 @@
 #include "types/BSActorPathingMessage.h"
 #include "types/MovementAgent.h"
 #include "types/MovementPlannerAgentWarp.h"
+#include "IAnimationGraphManagerHolder.h"
+#include "TESFileContainer.h"
+#include "shared/BSPathingActorAttributes.h"
+#include "shared/BSPathingSearchParameters.h"
+#include "types/BSPathingGoal.h"
+#include "types/BSPathingRestrictions.h"
+#include "types/BSPathingStart.h"
+#include "OBJ_REFR.h"
+#include "types/BSPathingRequest.h"
+#include "types/BSPathingSolution.h"
 
 // @f4 0x140f3d7e0  game/ai/movement/MovementPlannerAgentWarp.cpp:507
 namespace ns_MovementPlannerAgentWarp_OnPathFailed {
@@ -29,10 +39,6 @@ extern SettingT<INISettingCollection> fMinFailureDistanceSC; // fMinFailureDista
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase {};
 
-struct BSIntrusiveRefCounted {
-    long uiRefCount;
-};
-
 struct BSTSmartPointerIntrusiveRefCount;
 template <class T, class RefManager = BSTSmartPointerIntrusiveRefCount>
 class BSTSmartPointer {
@@ -41,12 +47,12 @@ public:
     BSTSmartPointer(const BSTSmartPointer& aOther) : pPtr(aOther.pPtr)
     {
         if (pPtr)
-            _InterlockedIncrement(&pPtr->uiRefCount);
+            _InterlockedIncrement((long*)&pPtr->uiRefCount);
     }
     ~BSTSmartPointer()
     {
         T* pObject = pPtr;
-        if (pObject && _InterlockedDecrement(&pObject->uiRefCount) == 0)
+        if (pObject && _InterlockedDecrement((long*)&pObject->uiRefCount) == 0)
             delete pObject;
     }
     T* operator->() const { return pPtr; }
@@ -54,8 +60,6 @@ public:
     T* pPtr;
 };
 
-class BSNavmeshInfo;
-class BSPathingCell;
 class BSPathingLocation {
 public:
     BSPathingLocation();
@@ -72,57 +76,8 @@ public:
     unsigned char uiClientData;
 };
 
-class BSPathingStart : public BSPathingLocation {
-public:
-    unsigned int uiUnknown30; // meaning unknown
-};
-
-class BSPathingGoal {
-public:
-    NiPoint3 ptUnknown00;      // meaning unknown
-    float fUnknown0C;          // meaning unknown
-    BSPathingLocation Unknown10; // meaning unknown
-    unsigned int uiUnknown40, uiUnknown44, uiUnknown48; // meaning unknown
-};
-
-class BSPathingAvoidNodeArray;
-class BSPathingRestrictions {
-public:
-    BSPathingAvoidNodeArray* pUnknown00; // meaning unknown
-    unsigned int uiUnknown08, uiUnknown0C, uiUnknown10, uiUnknown14; // meaning unknown
-};
-
-class BSPathingSearchParameters {
-public:
-    unsigned int uiUnknown00, uiUnknown04;     // meaning unknown
-    unsigned short uiUnknown08, uiUnknown0A;   // meaning unknown
-};
 
 class BSPathingLockData;
-class BSPathingActorAttributes {
-public:
-    float fUnknown00; // meaning unknown
-    unsigned int uiUnknown04, uiUnknown08; // meaning unknown
-    BSPathingLockData* pUnknown10;          // meaning unknown
-    unsigned int uiUnknown18;  // meaning unknown; bit 10 allows warping (guess)
-    unsigned char uiUnknown1C; // meaning unknown
-};
-
-class BSPathingRequest : public BSIntrusiveRefCounted {
-public:
-    virtual ~BSPathingRequest();
-
-    BSPathingStart Start;
-    BSPathingGoal Goal;
-    BSPathingRestrictions Restrictions;
-    BSPathingSearchParameters SearchParameters;
-    BSPathingActorAttributes ActorAttributes;
-};
-
-class BSPathingSolution : public BSIntrusiveRefCounted {
-public:
-    ~BSPathingSolution();
-};
 
 class BSActorPathingMessageQueue;
 
@@ -134,8 +89,6 @@ public:
 };
 
 // Actor, only as far as its ActorState base.
-class TESFileArray;
-struct TESFileContainer { const TESFileArray* pSourceFiles; };
 
 class TESForm {
 public:
@@ -154,13 +107,6 @@ public:
     virtual ~BSTEventSink();
 };
 
-class IAnimationGraphManagerHolder {
-public:
-    virtual ~IAnimationGraphManagerHolder();
-};
-
-
-
 template <class Event>
 class BSTEventSource {
 public:
@@ -176,11 +122,6 @@ namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
 class LOADED_REF_DATA;
 class BGSInventoryList;
-class ExtraDataList;
-
-struct OBJ_REFR {
-    unsigned long long uiUnknown00, uiUnknown08, uiUnknown10, uiUnknown18, uiUnknown20, uiUnknown28; // meaning unknown
-};
 
 class TESObjectREFR : public TESForm,
                       public BSHandleRefObject,
@@ -220,19 +161,6 @@ public:
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState {};
 
 // The movement planner classes.
-class MovementAgent {
-public:
-    virtual ~MovementAgent();
-    unsigned int uiRefCount;       // meaning unknown
-    IMovementState* pMovementState; // inferred from the default movement state
-};
-
-class MovementPlannerAgent : public MovementAgent, public IMovementPlannerAgent {};
-
-class IMovementInterface {
-public:
-    virtual ~IMovementInterface();
-};
 
 class IMovementSetWarp : public IMovementInterface {
 public:
@@ -246,7 +174,6 @@ public:
     virtual void ResetStateToIdle() = 0;
 };
 
-class IMovementControllerRegisterInterface;
 
 class MovementPlannerAgentWarp : public MovementPlannerAgent, public IMovementSetWarp {
 public:
@@ -283,7 +210,7 @@ void MovementPlannerAgentWarp::OnPathFailed(const BSTSmartPointer<BSPathingReque
 {
     BSAutoLock<BSSpinLock> lock(Lock);
     if (pActor && bWarpOnConsecutiveFailuresSC.uValue.b && !DisableWarping) {
-        bool bWarpAllowed = (aspRequest->ActorAttributes.uiUnknown18 >> 10) & 1; // name guessed
+        bool bWarpAllowed = (aspRequest->ActorAttributes.uiData >> 10) & 1; // name guessed
         if (!bWarpAllowed) {
             ResetStateToIdle();
             return;
@@ -340,18 +267,6 @@ struct InitializedSpinLock : BSSpinLock
         lockCount = 0;
     }
 };
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState (protected static in the game)
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The part of a BSTSmallArray allocator shared by every buffer size.  src: PDB (class name, Deallocate)
 class BSTSmallArrayHeapAllocatorCore
@@ -439,8 +354,6 @@ public:
 class BSActorPathingMessageQueue : public BSIntrusiveRefCounted
 {
 public:
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
 
     BSTArray<BSActorPathingMessage, BSTSmallArrayHeapAllocator<24> > kMessages;   // +0x08
     InitializedSpinLock kLock;                                                    // +0x30

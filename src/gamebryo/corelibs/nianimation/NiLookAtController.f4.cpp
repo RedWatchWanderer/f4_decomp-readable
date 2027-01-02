@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiLookAtController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "NiRefObject.h"
 #include "NiPointer.h"
@@ -10,18 +10,6 @@
 
 // @f4 0x141c3d1d0  gamebryo/corelibs/nianimation/NiLookAtController.cpp:125
 namespace ns_NiLookAtController_CreateClone {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState (protected static in the game)
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // Sets the thread's memory context for the allocations made while it is in scope.
 class MemoryContextScope
 {
@@ -43,8 +31,6 @@ public:
         if (_InterlockedDecrement(&m_uiRefCount) == 0)
             DeleteThis();
     }
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
     long m_uiRefCount;
 };
 

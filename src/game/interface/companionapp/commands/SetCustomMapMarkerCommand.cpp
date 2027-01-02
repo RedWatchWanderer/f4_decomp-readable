@@ -1,6 +1,6 @@
 // Functions of game/interface/companionapp/commands/SetCustomMapMarkerCommand in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <intrin.h>
@@ -225,22 +225,14 @@ bool SetCustomMapMarkerCommand_lambda_0a994bb0_helper_func_cdecl(ManagedObject* 
 }   // namespace ns_SetCustomMapMarkerCommand_lambda_0a994bb0_helper_func_cdecl
 
 // @f4 0x1409fa420
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PipboyCommand_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* SetCustomMapMarkerCommand_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     PipboyCommand_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

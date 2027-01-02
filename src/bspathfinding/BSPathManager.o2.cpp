@@ -26,6 +26,7 @@
 #include "shared/TableEntry.h"
 #include "shared/ScatterTable.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "types/PathingTaskData.h"
 #include "shared/BSEventFlag.h"
@@ -53,10 +54,6 @@ struct PathManagerMessage
 
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* PathingTaskData_dtor(void*);
 
 void* PathManagerMessage_ctor(PathManagerMessage* apArg1)
@@ -71,11 +68,7 @@ void* PathManagerMessage_ctor(PathManagerMessage* apArg1)
         if (_InterlockedDecrement((long*)&value->uiRefCount) == 0)
         {
             PathingTaskData_dtor(value);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+            MemoryManager::Instance().Deallocate(value, false);
         }
         value5 = value;
     }
@@ -700,28 +693,18 @@ template void BSTDefaultScatterTable<BSPathingRequest*, BSTSmartPointer<PathingT
 
 // @f4 0x1424abb20  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release {
-class MemoryManager;
-
 struct PathingTaskData {
     volatile long uiRefCount;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void PathingTaskData_dtor(PathingTaskData* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
 void ReleaseReferencedResourceStorage(PathingTaskData* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         PathingTaskData_dtor(apPtr);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_PathingTaskData_Release
@@ -855,10 +838,8 @@ unsigned __int64 BSPrecisionTimer_GetTimer();
 void BSPathManager::SetUpdateTime(float afTime)
 {
 	unsigned __int64 timer = BSPrecisionTimer_GetTimer();
-	unsigned __int64 v0 = timer;
-	UpdateTimer_iStartTime = v0;
+	UpdateTimer_iStartTime = timer;
 	unsigned __int64 v1 = (__int64)(BSPrecisionTimer_fFrequencyMS * afTime);
-	float v2 = BSPrecisionTimer_fFrequencyMS * afTime;
 	UpdateTimer_iTargetTime = v1;
 }
 
@@ -964,11 +945,11 @@ bool BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPop(BSTCommonStatic
         }
         if (pmessage->m_pObject != 0)
         {
-            NiRefObject* value9 = pmessage->m_pObject;
+            NiRefObject* oldMessage = pmessage->m_pObject;
             long count0 = _InterlockedDecrement((long*)&pmessage->m_pObject->m_uiRefCount);
             if (count0 == 0)
             {
-                value9->DeleteThis();
+                oldMessage->DeleteThis();
             }
         }
         BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Add((uint8_t*)apArg1->pLLQueue + 0x1a00, pmessage);
@@ -989,11 +970,11 @@ struct BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256 {
 
 extern "C" bool BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256_TryPush(BSTCommonStaticMessageQueue_NiPointer_NiAVObject_256* self, layout::NiPointer_NiAVObject* aMessage)
 {
-    layout::NiPointer_NiAVObject* rax = BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next(reinterpret_cast<uint8_t*>(self->pLLQueue) + 0x1a00);
-    layout::NiPointer_NiAVObject* rdx = rax;
-    bool bresult = (rax != nullptr);
+    layout::NiPointer_NiAVObject* pmessage = BSTLocklessQueue_PtrMultiProdCons_NiPointer_NiAVObject_512_0_Next(reinterpret_cast<uint8_t*>(self->pLLQueue) + 0x1a00);
+    layout::NiPointer_NiAVObject* rdx = pmessage;
+    bool bresult = (pmessage != nullptr);
     if (bresult) {
-        if (rax != nullptr) {
+        if (pmessage != nullptr) {
             void* val = aMessage->m_pObject;
             rdx->m_pObject = reinterpret_cast<NiAVObject*>(val);
             void* val2 = aMessage->m_pObject;

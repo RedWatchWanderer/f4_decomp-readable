@@ -180,33 +180,46 @@ void NiTransformController::Update(NiUpdateData& UpdateData)
 }   // namespace ns_NiTransformController_Update
 
 // @f4 0x141c26cf0  gamebryo/corelibs/nianimation/NiTransformInterpolator.inl:175
+struct NiQuatTransform
+{
+    char pad0[0x4];
+    float m_kTranslate_y; // +0x4
+    float m_kTranslate_z; // +0x8
+    float m_kRotate_m_fW; // +0xC
+    float m_kRotate_m_fX; // +0x10
+    float m_kRotate_m_fY; // +0x14
+    float m_kRotate_m_fZ; // +0x18
+    float m_fScale; // +0x1C
+};
+
 extern void NiTransformData_ReplaceRotAnim(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void NiTransformData_ReplacePosAnim(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void NiTransformData_ReplaceScaleAnim(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void NiTransformInterpolator_SetPoseValue(int64_t self,float *kPoseValue)
 {
+  NiQuatTransform* pNiQuatTransform = reinterpret_cast<NiQuatTransform*>(kPoseValue);
   float value2;
 
   float value1 = -FLT_MAX;
-  if (-FLT_MAX != kPoseValue[4]) {
-    ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kRotate_m_fW = kPoseValue[3];
-    ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kRotate_m_fX = kPoseValue[4];
-    ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kRotate_m_fY = kPoseValue[5];
-    ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kRotate_m_fZ = kPoseValue[6];
+  if (-FLT_MAX != pNiQuatTransform->m_kRotate_m_fX) {
+    ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kRotate_m_fW = pNiQuatTransform->m_kRotate_m_fW;
+    ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kRotate_m_fX = pNiQuatTransform->m_kRotate_m_fX;
+    ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kRotate_m_fY = pNiQuatTransform->m_kRotate_m_fY;
+    ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kRotate_m_fZ = pNiQuatTransform->m_kRotate_m_fZ;
     if (*(int64_t *)&((fields::NiTransformInterpolator *)self)->m_spData_m_pObject != 0) {
       NiTransformData_ReplaceRotAnim((uint64_t)(*(int64_t *)&((fields::NiTransformInterpolator *)self)->m_spData_m_pObject), (uint64_t)(0), (uint64_t)(0), (uint64_t)(0));
     }
   }
-  if (kPoseValue[7] != value1) {
-    ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_fScale = kPoseValue[7];
+  if (pNiQuatTransform->m_fScale != value1) {
+    ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_fScale = pNiQuatTransform->m_fScale;
     if (*(int64_t *)&((fields::NiTransformInterpolator *)self)->m_spData_m_pObject != 0) {
       NiTransformData_ReplaceScaleAnim((uint64_t)(*(int64_t *)&((fields::NiTransformInterpolator *)self)->m_spData_m_pObject), (uint64_t)(0), (uint64_t)(0), (uint64_t)(0));
     }
   }
   if (*kPoseValue != value1) {
-    value1 = kPoseValue[1];
-    value2 = kPoseValue[2];
+    value1 = pNiQuatTransform->m_kTranslate_y;
+    value2 = pNiQuatTransform->m_kTranslate_z;
     ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kTranslate_x = *kPoseValue;
     ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kTranslate_y = value1;
     ((fields::NiTransformInterpolator *)self)->m_kTransformValue_m_kTranslate_z = value2;

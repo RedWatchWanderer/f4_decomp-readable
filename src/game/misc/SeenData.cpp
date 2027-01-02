@@ -11,7 +11,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140d56b70  game/misc/SeenData.cpp:40
 namespace ns_SeenData_ctor {
@@ -356,12 +356,8 @@ struct Object2
     virtual ~Object2();
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char SeenData_vftable[];
 extern unsigned char IntSeenData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* IntSeenData_scalar_deleting_dtor(IntSeenData* apArg1, int apArg2)
 {
@@ -373,11 +369,7 @@ void* IntSeenData_scalar_deleting_dtor(IntSeenData* apArg1, int apArg2)
     apArg1->m0 = SeenData_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -385,13 +377,6 @@ void* IntSeenData_scalar_deleting_dtor(IntSeenData* apArg1, int apArg2)
 
 // @f4 0x140d57470
 namespace ns_SeenData_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (SeenData, vtable slot 0 is its scalar deleting destructor)
 class SeenData
 {
@@ -405,9 +390,7 @@ void* SeenData::SeenData_scalar_deleting_dtor(unsigned int flags)
 {
 	this->SeenData::~SeenData();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }

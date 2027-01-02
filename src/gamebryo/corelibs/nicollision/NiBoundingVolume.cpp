@@ -35,11 +35,11 @@ extern LoadFunction NiBoundingVolume_ms_apfnLoaders[6]; // one loader per stored
 NiObject* NiStream::NiBoundingVolume_CreateFromStream()
 {
     NiBinaryStream* in = m_pkIstr;
-    int32_t kind;
-    in->Read(&kind, 4);
-    if (static_cast<uint32_t>(kind) <= 5)
+    int32_t iType;
+    in->Read(&iType, 4);
+    if (static_cast<uint32_t>(iType) <= 5)
     {
-        LoadFunction fnCF = NiBoundingVolume_ms_apfnLoaders[kind];
+        LoadFunction fnCF = NiBoundingVolume_ms_apfnLoaders[iType];
         return fnCF(this);
     }
     return NULL;
@@ -191,7 +191,7 @@ public:
     virtual ~NiBoundingVolume();
     virtual void SaveBinary() = 0;
     virtual void Slot2() = 0;
-    virtual int GetType() const = 0;
+    virtual int Type() const = 0;
     static bool FindTriIntersect(float time, const NiBoundingVolume& volume, const NiPoint3& velocity, const NiPoint3& first, const NiPoint3& second, const NiPoint3& third, const NiPoint3& triangleVelocity, float& hitTime, NiPoint3& point, bool calcNormals, NiPoint3& normal, NiPoint3& triangleNormal);
 };
 
@@ -199,7 +199,7 @@ typedef bool (*TriIntersection)(float time, const NiBoundingVolume& volume, cons
 extern TriIntersection* NiBoundingVolume_ms_pfnTriFindFuncTable;
 
 bool NiBoundingVolume::FindTriIntersect(float fTime, const NiBoundingVolume& kBV0, const NiPoint3& kVel0, const NiPoint3& kVert0, const NiPoint3& kVert1, const NiPoint3& kVert2, const NiPoint3& kVel1, float& fIntrTime, NiPoint3& kIntrPt, bool bCalcNormals, NiPoint3& kNormal0, NiPoint3& kNormal1) {
-    TriIntersection intersect = NiBoundingVolume_ms_pfnTriFindFuncTable[kBV0.GetType()];
+    TriIntersection intersect = NiBoundingVolume_ms_pfnTriFindFuncTable[kBV0.Type()];
     return intersect(fTime, kBV0, kVel0, kVert0, kVert1, kVert2, kVel1, fIntrTime, kIntrPt, bCalcNormals, kNormal0, kNormal1);
 }
 }   // namespace ns_NiBoundingVolume_FindTriIntersect

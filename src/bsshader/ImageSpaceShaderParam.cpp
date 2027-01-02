@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "NiPointer.h"
 #include "types/ImageSpaceShaderParam.h"
@@ -128,31 +129,19 @@ struct ImageSpaceShaderParam
     void ClearConstantGroup();
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void*, void*);
-
 void ImageSpaceShaderParam::ClearConstantGroup()
 {
 	unsigned __int64 u302 = pfVertexConstantGroup;
 	if (u302)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u302, false);
+	operator delete[]((void*)u302);
 	pfVertexConstantGroup = 0;
 	iVSize = 0;
 	}
 	unsigned __int64 u402 = pfPixelConstantGroup;
 	if (u402)
 	{
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u402, false);
+	operator delete[]((void*)u402);
 	pfPixelConstantGroup = 0;
 	iPSize = 0;
 	}
@@ -354,14 +343,7 @@ template NiTPrimitiveArray<BSGraphics::TextureFilterMode>::NiTPrimitiveArray(uin
 namespace ns_NiPointer_NiTexture_vector_deleting_dtor {
 // src: PC_PDB_2019 0x14282c700
 
-extern "C" char MemoryManager_Instance_cbuffer[];        // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence
-
-struct NiTexture
-{
-    void** vtbl;
-    volatile long m_uiRefCount;
-};
+class NiTexture;
 
 struct NiPointer
 {
@@ -378,9 +360,7 @@ public:
 
     static void FreeBlock(void* block)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(block, false);
+        ::MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -414,9 +394,6 @@ void* NiPointer_NiTexture_vector_deleting_dtor(NiPointer* self, unsigned int fla
 
 // @f4 0x14282c7f0
 namespace ns_NiTArray_scalar_deleting_dtor_NiTexture {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_vftable;
 
 struct NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture {
@@ -425,8 +402,6 @@ struct NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture {
 };
 
 void NiTNewInterface_NiPointer_NiTexture_Deallocate(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTArray_scalar_deleting_dtor_NiTexture(NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture* self, uint32_t flags)
@@ -436,12 +411,7 @@ void* NiTArray_scalar_deleting_dtor_NiTexture(NiTArray_NiPointer_NiTexture_NiTNe
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        operator delete(self);
     }
 
     return self;
@@ -450,16 +420,11 @@ void* NiTArray_scalar_deleting_dtor_NiTexture(NiTArray_NiPointer_NiTexture_NiTNe
 
 // @f4 0x14282c860
 namespace ns_NiTArray_scalar_deleting_dtor_BSGraphics {
-struct MemoryManager;
 enum TextureFilterMode : uint32_t;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const void* const NiTArray_vftable_BSGraphics[];
 
 void NiFree_NiMemoryDefines(TextureFilterMode* entries);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* buffer, bool aligned);
 
 struct NiTArray
 {
@@ -475,9 +440,7 @@ NiTArray* NiTArray::NiTArray_scalar_deleting_dtor_BSGraphics(uint32_t flags)
     NiFree_NiMemoryDefines(m_pBase);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -485,9 +448,6 @@ NiTArray* NiTArray::NiTArray_scalar_deleting_dtor_BSGraphics(uint32_t flags)
 
 // @f4 0x14282c8d0
 namespace ns_NiTObjectArray_NiPointer_NiTexture_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_NiPointer_NiTexture_NiTNewInterface_NiPointer_NiTexture_vftable;
 
 struct NiTObjectArray_NiPointer_NiTexture {
@@ -496,8 +456,6 @@ struct NiTObjectArray_NiPointer_NiTexture {
 };
 
 void NiTNewInterface_NiPointer_NiTexture_Deallocate(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTObjectArray_NiPointer_NiTexture_scalar_deleting_dtor(NiTObjectArray_NiPointer_NiTexture* self, uint32_t flags)
@@ -507,12 +465,7 @@ void* NiTObjectArray_NiPointer_NiTexture_scalar_deleting_dtor(NiTObjectArray_NiP
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        operator delete(self);
     }
 
     return self;
@@ -521,9 +474,6 @@ void* NiTObjectArray_NiPointer_NiTexture_scalar_deleting_dtor(NiTObjectArray_NiP
 
 // @f4 0x14282c940
 namespace ns_NiTPrimitiveArray_BSGraphics_TextureFilterMode_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_BSGraphics;
 
 struct NiTPrimitiveArray_BSGraphics_TextureFilterMode {
@@ -532,8 +482,6 @@ struct NiTPrimitiveArray_BSGraphics_TextureFilterMode {
 };
 
 void NiFree_NiMemoryDefines(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTPrimitiveArray_BSGraphics_TextureFilterMode_scalar_deleting_dtor(NiTPrimitiveArray_BSGraphics_TextureFilterMode* self, uint32_t flags)
@@ -543,12 +491,7 @@ void* NiTPrimitiveArray_BSGraphics_TextureFilterMode_scalar_deleting_dtor(NiTPri
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        operator delete(self);
     }
 
     return self;
@@ -557,12 +500,6 @@ void* NiTPrimitiveArray_BSGraphics_TextureFilterMode_scalar_deleting_dtor(NiTPri
 
 // @f4 0x14282c9b0
 namespace ns_ImageSpaceEffectParam_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (ImageSpaceEffectParam, vtable slot 0 is its scalar deleting destructor)
 class ImageSpaceEffectParam
 {
@@ -576,9 +513,7 @@ void* ImageSpaceEffectParam::ImageSpaceEffectParam_scalar_deleting_dtor(unsigned
 {
 	this->ImageSpaceEffectParam::~ImageSpaceEffectParam();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -586,9 +521,6 @@ void* ImageSpaceEffectParam::ImageSpaceEffectParam_scalar_deleting_dtor(unsigned
 
 // @f4 0x14282ca00
 namespace ns_ImageSpaceShaderParam_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 void NiFree(void* memory) throw();
 
 class NiTexture;
@@ -639,12 +571,6 @@ private:
 // src: RTTI
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
 public:
-    static void operator delete(void* memory) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(memory, false);
-    }
 
     virtual ~ImageSpaceShaderParam() throw() {
         ImageSpaceShaderParam_ClearConstantGroup();
@@ -681,11 +607,6 @@ struct ArrayHeader {
     int field_04;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, bool flag);
-
 // Releases every reference held in a counted array of objects and frees the array block.
 void NiTNewInterface_NiPointer_NiTexture_Deallocate(NiRefObject** items)
 {
@@ -701,9 +622,7 @@ void NiTNewInterface_NiPointer_NiTexture_Deallocate(NiRefObject** items)
                     object->DeleteThis();
             }
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, header, false);
+        operator delete[](header);
     }
 }
 }   // namespace ns_NiTNewInterface_NiPointer_NiTexture_Deallocate

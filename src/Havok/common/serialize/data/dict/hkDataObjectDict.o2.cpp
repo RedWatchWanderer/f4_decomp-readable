@@ -1098,7 +1098,7 @@ struct _hkDataObject_MemberHandle
 
 struct hkDataObjectDictMemberData
 {
-    void* field00;
+    void* m_memberName;
     uint64_t field08;
 };
 
@@ -1107,8 +1107,8 @@ struct LocalHkDataObjectDict
     uint64_t field00;
     uint64_t field08;
     uint64_t field10;
-    hkDataObjectDictMemberData* field18;
-    int field20;
+    hkDataObjectDictMemberData* m_memberData_m_data;
+    int m_memberData_m_size;
     uint32_t field24;
     uint32_t field28;
 };
@@ -1128,14 +1128,14 @@ unsigned int hkDataObjectDict::isSet(_hkDataObject_MemberHandle const* handle)
         return 1;
 
     uint64_t index = 0;
-    int64_t count = (obj->field20);
+    int64_t count = (obj->m_memberData_m_size);
     if (count > 0)
     {
         void* key = memberHandle->field00;
-        hkDataObjectDictMemberData* members = obj->field18;
+        hkDataObjectDictMemberData* members = obj->m_memberData_m_data;
         do
         {
-            if (members->field00 == key)
+            if (members->m_memberName == key)
                 return 1;
             ++index;
             members = reinterpret_cast<hkDataObjectDictMemberData*>(reinterpret_cast<int8_t*>(members) + 0x10);
@@ -2015,12 +2015,7 @@ namespace ns_hkDataObjectDict_removeMember {
 class hkTypeManager
 {
 public:
-    struct Type
-    {
-        int m_subType;   // 0x0
-        hkTypeManager::Type* m_parent;   // 0x8
-        __declspec(align(8)) unsigned char m_extra[0x8];   // 0x10
-    };
+    struct Type;
 };
 
 namespace
@@ -2416,13 +2411,6 @@ template hkResult hkArray<ns_hkArray_hkDataClass_Cinfo_Member_hkContainerHeapAll
 
 // @f4 0x1417d65f0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1824
 namespace ns_ArrayOfTuplesImplementation_reserve {
-class hkDataArrayImpl {
-public:
-    virtual void Slot00();
-    virtual void getType();
-    virtual void clear();
-    virtual void* reserve(int offset);
-};
 
 struct ArrayOfTuplesImplementation {
     char unk00[0x18];
@@ -2788,11 +2776,7 @@ class hkDataClassImpl : public hkDataRefCounted
 public:
 };
 
-class hkDataObjectImpl : public hkDataRefCounted
-{
-public:
-    typedef hkDataObject_MemberHandle MemberHandle;
-};
+class hkDataObjectImpl;
 
 class hkDataWorld : public hkReferencedObject
 {
@@ -2852,16 +2836,7 @@ inline void Union::clear(hkDataObject::Type typeIn, hkBool32 destroyStructs)
     Union_clearArray(typeIn, this, 1, destroyStructs);
 }
 
-class hkDataArrayImpl : public hkDataRefCounted
-{
-public:
-    typedef hkDataObject_Type Type;
-
-    virtual Type getType() const = 0;
-    virtual void clear() = 0;
-    virtual void reserve(int n) = 0;
-    virtual void setSize(int size) = 0;
-};
+class hkDataArrayImpl;
 
 class hkDataClassDict : public hkDataClassImpl
 {
@@ -3103,9 +3078,9 @@ struct hkMemoryAllocator
 struct Object4
 {
     uint8_t pad0[0x8];
-    void* m8;
-    int m10;
-    int m14;
+    void* m_items_m_data;
+    int m_items_m_size;
+    int m_items_m_capacityAndFlags;
 };
 
 struct Object5
@@ -3128,12 +3103,11 @@ extern "C" __declspec(dllimport) Object5* __stdcall TlsGetValue(int);
 void hkDataClassDict::selfDestruct()
 {
     int value2 = m_memberInfo_m_capacityAndFlags;
-    hkMemoryAllocator* value3 = m_world->m_allocator;
-    int value4 = 0;
-    m_memberInfo_m_size = value4;
+    hkMemoryAllocator* allocator = m_world->m_allocator;
+    m_memberInfo_m_size = 0;
     if (value2 >= 0)
     {
-        value3->bufFree(m_memberInfo_m_data, (value2 & 0x3fffffff) * 0x20);
+        allocator->bufFree(m_memberInfo_m_data, (value2 & 0x3fffffff) * 0x20);
     }
     m_memberInfo_m_data = 0;
     m_memberInfo_m_capacityAndFlags = 0x80000000;
@@ -3145,16 +3119,16 @@ void hkDataClassDict::selfDestruct()
         do
         {
             sub = (Object4*)(*(void**)((uint8_t*)m_enums_m_data + cur));
-            int value9 = sub->m14;
-            sub->m10 = 0;
-            if (value9 >= 0)
+            int capacityAndFlags = sub->m_items_m_capacityAndFlags;
+            sub->m_items_m_size = 0;
+            if (capacityAndFlags >= 0)
             {
-                value3->bufFree(sub->m8, (value9 & 0x3fffffff) * 0x10);
+                allocator->bufFree(sub->m_items_m_data, (capacityAndFlags & 0x3fffffff) * 0x10);
             }
-            sub->m8 = 0;
-            sub->m14 = 0x80000000;
-            Object5* result3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-            result3->m58->blockFree(sub, 0x18);
+            sub->m_items_m_data = 0;
+            sub->m_items_m_capacityAndFlags = 0x80000000;
+            Object5* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+            memoryRouter->m58->blockFree(sub, 0x18);
             cur += 8;
             ++index;
         } while (index < m_enums_m_size);
@@ -3163,7 +3137,7 @@ void hkDataClassDict::selfDestruct()
     m_enums_m_size = 0;
     if (value14 >= 0)
     {
-        value3->bufFree(m_enums_m_data, (value14 & 0x3fffffff) * 8);
+        allocator->bufFree(m_enums_m_data, (value14 & 0x3fffffff) * 8);
     }
     m_enums_m_data = 0;
     m_enums_m_capacityAndFlags = 0x80000000;
@@ -4218,11 +4192,7 @@ void hkDataArrayImpl::setAll(int const* p, int n)
 
 // @f4 0x1417d7370  Havok/common/serialize/data/hkDataObjectImpl.h:153
 namespace ns_hkDataArrayImpl_setAll_uint {
-// src: PC_PDB_2019 (hkBool), 1 byte
-class hkBool {
-public:
-    uint8_t m_bValue;
-};
+class hkBool;
 
 // src: PC_PDB_2019 (hkDataArrayImpl), 16 bytes
 class hkDataArrayImpl {
@@ -4269,11 +4239,7 @@ void hkDataArrayImpl::setAll(const __int64* apValues, int n)
 
 // @f4 0x1417d73a0  Havok/common/serialize/data/hkDataObjectImpl.h:157
 namespace ns_hkDataArrayImpl_setAll_hkHalf {
-// src: PC_PDB_2019 (hkHalf), 2 bytes
-class hkHalf {
-public:
-    uint16_t m_uiValue;
-};
+class hkHalf;
 
 // src: PC_PDB_2019 (hkDataArrayImpl), 16 bytes
 class hkDataArrayImpl {
@@ -4569,12 +4535,12 @@ public:
 // src: PC_PDB_2019 (hkDataArrayImpl), 16 bytes
 class hkDataArrayImpl {
 public:
-    virtual void setHalf(int index, hkHalf val);
+    virtual void setArray(int index, hkHalf val);
 };
 
 // The base data array stores nothing.
 // src: PC_PDB_2019 0x1417d7670
-void hkDataArrayImpl::setHalf(int index, hkHalf val)
+void hkDataArrayImpl::setArray(int index, hkHalf val)
 {
 }
 }   // namespace ns_hkDataArrayImpl_setArray
@@ -4812,14 +4778,13 @@ public:
 
 void VariableIntArrayImplementation_setInt(uint64_t self, uint64_t index, uint64_t val)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(self + 0x18);
-    if (value1 == 0) {
+    const uint32_t arrayType = *reinterpret_cast<const uint32_t*>(self + 0x18);
+    if (arrayType == 0) {
         const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x20);
         *reinterpret_cast<uint32_t*>(value2 + (static_cast<uint64_t>(static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(index)))) * 4)) = static_cast<uint32_t>(val);
         *reinterpret_cast<uint8_t*>(self + 0x40) = 1;
         return;
     }
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
     reinterpret_cast<DispatchInterface_2a*>(self)->setInt64(index, static_cast<int64_t>(static_cast<int32_t>(static_cast<uint32_t>(val))));
     *reinterpret_cast<uint8_t*>(self + 0x40) = 1;
 }
@@ -4896,7 +4861,7 @@ struct hkDataClassDict
 
 struct Object2
 {
-    void* m0;
+    void* m_name;
 };
 
 void hkDataClassDict::setMemberDefault(void* name, void* valuePtr)
@@ -4907,15 +4872,14 @@ void hkDataClassDict::setMemberDefault(void* name, void* valuePtr)
     Object2* cur3;
     int value = m_memberInfo_m_size - 1;
     __int64 value2 = (__int64)value;
-    void* value3 = (uint8_t*)m_memberInfo_m_data + (value2 << 5);
     if (value >= 0)
     {
         cur = value;
         cur2 = value2;
-        cur3 = (Object2*)value3;
+        cur3 = (Object2*)((uint8_t*)m_memberInfo_m_data + (value2 << 5));
         do
         {
-            if (cur3->m0 == name)
+            if (cur3->m_name == name)
             {
                 value7 = cur;
                 goto L_35;
@@ -4927,8 +4891,7 @@ void hkDataClassDict::setMemberDefault(void* name, void* valuePtr)
     }
     value7 = -1;
 L_35: ;
-    void* value8 = m_memberInfo_m_data;
-    (*(void**)((uint8_t*)value8 + ((__int64)value7 << 5) + 0x18)) = valuePtr;
+    (*(void**)((uint8_t*)m_memberInfo_m_data + ((__int64)value7 << 5) + 0x18)) = valuePtr;
 }
 }   // namespace ns_hkDataClassDict_setMemberDefault
 
@@ -5130,32 +5093,6 @@ void RealArrayView_setReal(RealArrayView* array, int i, float val)
 
 // @f4 0x1417d79f0  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1737
 namespace ns_ArrayOfTuplesImplementation_View_setReal {
-// src: reasoned; the object the view forwards to
-class hkDataArrayImpl {
-public:
-    virtual void Slot00();
-    virtual void getType();
-    virtual void clear();
-    virtual void reserve();
-    virtual void setSize();
-    virtual void getSize();
-    virtual void getClass();
-    virtual void getWorld();
-    virtual void asStridedBasicArray();
-    virtual void getUnderlyingIntegerSize();
-    virtual void swizzleObjectMember();
-    virtual void asVec();
-    virtual void setVec();
-    virtual void asString();
-    virtual void setString();
-    virtual void asReal();
-    virtual void setReal(int index, float value);
-};
-
-struct ArrayOfTuplesImplementation {
-    char unk00[0x18];
-    hkDataArrayImpl* m_impl;  // 18
-};
 
 struct View {
     void* unk00;          // 00
@@ -5514,14 +5451,6 @@ void ArrayArrayImplementation::setSize(int n)
 
 // @f4 0x1417d7d70  Havok/common/serialize/data/dict/hkDataObjectDict.cpp:1828
 namespace ns_ArrayOfTuplesImplementation_setSize {
-class hkDataArrayImpl {
-public:
-    virtual void Slot00();
-    virtual void getType();
-    virtual void clear();
-    virtual void reserve();
-    virtual void* setSize(int offset);
-};
 
 struct ArrayOfTuplesImplementation {
     char unk00[0x18];
@@ -6073,15 +6002,6 @@ namespace ns_hkDataWorldDict_ObjectTracker_trackClass {
 // src: PC_PDB_2019 0x1417d8360
 
 class hkDataWorldDict;
-
-class hkDataClassImpl {
-public:
-    virtual ~hkDataClassImpl();
-    virtual hkDataWorldDict* getWorld() const;
-    virtual const char* getName() const;
-    virtual int getVersion() const;
-    virtual hkDataClassImpl* getParent() const;
-};
 
 class hkDataClassDict : public hkDataClassImpl {
 };

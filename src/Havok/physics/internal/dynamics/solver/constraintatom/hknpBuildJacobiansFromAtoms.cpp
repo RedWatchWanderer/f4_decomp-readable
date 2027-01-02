@@ -199,10 +199,6 @@ struct hkpConstraintQueryOut {
   hkPadSpu<hkpJacobianSchema *> m_jacobianSchemas;
 };
 
-struct hkpConstraintAtom {
-  hkUint16 m_type;
-};
-
 struct hkpStiffSpringConstraintAtom : hkpConstraintAtom {
   float m_length, m_maxLength;
 };
@@ -353,7 +349,7 @@ struct hkTransformf
     __m128 m_translation;
 };
 
-class hkpLinConstraintAtom
+class NpJacobianBuilder
 {
 public:
     static void buildJacobianFromLinAtom(const hkpConstraintQueryIn* atom, const void* in,
@@ -363,7 +359,7 @@ public:
 extern "C" void hk1dLinearBilateralConstraintBuildJacobian(void* bp, const void* in, void* out);
 
 // src: PC_PDB_2019 0x1419d80a0
-void hkpLinConstraintAtom::buildJacobianFromLinAtom(const hkpConstraintQueryIn* atom, const void* in,
+void NpJacobianBuilder::buildJacobianFromLinAtom(const hkpConstraintQueryIn* atom, const void* in,
     const hkTransformf* baseA, const hkTransformf* baseB, void* out)
 {
     __m128 bp[3];
@@ -543,8 +539,8 @@ namespace ns_NpJacobianBuilder_buildJacobianFrom2dAngAtom {
 extern const unsigned char modulo3Table[]; // perp-zero-axis table
 
 struct hkp2dAngConstraintAtom { unsigned char m_info[4]; };
-struct hkpConstraintQueryIn { unsigned char m_info[1]; };
-struct hkpConstraintQueryOut { unsigned char m_info[1]; };
+class hkpConstraintQueryIn;
+class hkpConstraintQueryOut;
 
 struct hkp1dAngularBilateralConstraintInfo {
     hkVector4f m_zeroErrorAxisAinW;
@@ -646,10 +642,7 @@ void NpJacobianBuilder_buildJacobianFromAngAtom(const hkpAngConstraintAtom& atom
 namespace ns_NpJacobianBuilder_buildJacobianFrom3dAngularAtom {
 #define HK_DISABLE_MATH_CONSTRUCTORS
 
-struct hkp3dAngConstraintAtom
-{
-    hkUint16 m_type;                         // 0x00
-};
+struct hkp3dAngConstraintAtom;
 
 struct hknpSolverVelocityInfo
 {

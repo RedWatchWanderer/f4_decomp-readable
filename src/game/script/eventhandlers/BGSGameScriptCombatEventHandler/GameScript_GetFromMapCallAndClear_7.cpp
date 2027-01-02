@@ -1,5 +1,5 @@
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/BSIntToType.h"
 #include "TESObjectREFR.h"
@@ -11,12 +11,6 @@
 namespace BSCRC32
 {
     void GenerateCRC(unsigned int& uiCRC, unsigned __int64 uiData, unsigned int uiSeed);
-}
-
-// the game's delete (kept copy 0x140003110): the block goes back to the memory manager
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
 }
 
 

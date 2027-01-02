@@ -29,7 +29,7 @@ CombatNavmeshSearch::STATE CombatNavmeshSearchTunnel<GoalType, SearchType>::Sear
             if (uiindex == 0 && nodeArray.GetFirst().Location != tunnelLocation)
             {
                 nodeArray.Insert(0, CombatNavmeshSearchNode(nodeArray.GetFirst()));
-                linkArray.Insert(0, BSFastNavmeshEdgeHandle(static_cast<BSNavmesh*>(nodeArray.GetFirst().pNavmesh), 0xffff, 0xffff));
+                linkArray.Insert(0, BSFastNavmeshEdgeHandle(static_cast<BSNavmesh*>(nodeArray.GetFirst().pNavMesh), 0xffff, 0xffff));
                 waypointArray.Add(nodeArray.GetFirst());
                 uiindex = 1;
             }

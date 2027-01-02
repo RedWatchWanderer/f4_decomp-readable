@@ -39,6 +39,7 @@
 #include "types/EquippedItemData.h"
 #include "types/MovementMessageUpdateRequestImmediate.h"
 #include "types/ActorMover.h"
+#include "NewOverloads.h"
 
 // @f4 0x140d77690  game/ai/Actor.cpp:27814
 namespace ns_Actor_SetPosition {
@@ -1140,26 +1141,6 @@ bool Actor::ChangeProcessLevel(bool& abDeleteMeOut, bool abImmediate, bool abNee
 
 // @f4 0x140d8c470  game/ai/Actor.cpp:26553
 namespace ns_Actor_ChangeProcessLevel_PROCESS_TYPE {
-// MemoryManager::GetSingleton's storage and its initialization fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(uint64_t size, uint32_t alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-};
-
 enum PROCESS_TYPE {
     PROCESS_TYPE_NONE = -1,
     PROCESS_TYPE_HIGH = 0,
@@ -1273,8 +1254,6 @@ public:
 
 class AIProcess {
 public:
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* memory) { MemoryManager::GetSingleton().Deallocate(memory, false); }
 
     AIProcess();
     ~AIProcess();

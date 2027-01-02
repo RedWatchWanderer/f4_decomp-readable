@@ -97,6 +97,15 @@ void hkbBehaviorGraph::hkbBehaviorGraph_dtor(){
 }   // namespace ns_hkbBehaviorGraph_dtor
 
 // @f4 0x14173e6f0  Havok/behavior/behavior/behaviorgraph/hkbBehaviorGraph.cpp:3376
+struct hkbContext
+{
+    char pad0[0x8];
+    int64_t m_rootBehavior; // +0x8
+    int64_t m_behavior; // +0x10
+    char pad18[0x20];
+    int64_t m_syncVariableSetup; // +0x38
+};
+
 extern void hkbBehaviorGraph_requestUpdateActiveNodesInternal(uint64_t, uint64_t, uint64_t, uint64_t);
 extern void hkbSyncVariableSetup_setRootBehavior(uint64_t, uint64_t);
 extern void hkbSyncVariableSetup_setCurrentBehavior(uint64_t, uint64_t);
@@ -104,25 +113,25 @@ extern void hkbSyncVariableSetup_setCharacterSetup(uint64_t, uint64_t);
 
 void hkbBehaviorGraph_requestUpdateActiveNodes(int64_t self,int64_t *context,uint64_t nodeClone,char ifThisIsTrue)
 {
-  int64_t value1;
+  hkbContext* pHkbContext = reinterpret_cast<hkbContext*>(context);  int64_t oldSyncVariableSetup;
   int64_t value2;
   uint8_t buffer58 [80];
 
   if (ifThisIsTrue != '\0') {
-    value1 = context[7];
-    if (value1 == 0) {
+    oldSyncVariableSetup = pHkbContext->m_syncVariableSetup;
+    if (oldSyncVariableSetup == 0) {
       hkbSyncVariableSetup_setCharacterSetup((uint64_t)(buffer58), *(uint64_t *)(*context + 0x78));
-      value2 = context[1];
+      value2 = pHkbContext->m_rootBehavior;
       if (value2 == 0) {
         value2 = *(int64_t *)(*context + 0x80);
       }
       hkbSyncVariableSetup_setRootBehavior((uint64_t)(buffer58), (uint64_t)(value2));
-      hkbSyncVariableSetup_setCurrentBehavior((uint64_t)(buffer58), (uint64_t)(context[2]));
-      context[7] = (int64_t)buffer58;
+      hkbSyncVariableSetup_setCurrentBehavior((uint64_t)(buffer58), (uint64_t)(pHkbContext->m_behavior));
+      pHkbContext->m_syncVariableSetup = (int64_t)buffer58;
     }
     hkbBehaviorGraph_requestUpdateActiveNodesInternal((uint64_t)(self), (uint64_t)(context), nodeClone, (uint64_t)(0));
     *(uint8_t *)&((fields::hkbBehaviorGraph *)self)->m_updateActiveNodes_m_bool = 1;
-    context[7] = value1;
+    pHkbContext->m_syncVariableSetup = oldSyncVariableSetup;
   }
 }
 
@@ -776,7 +785,7 @@ struct hkbNodeInternalStateInfo
     void* m0; // +0x0
     uint8_t pad8[0x8];
     hkbReferencedGeneratorSyncInfo* m_syncInfo; // +0x10
-    unsigned char m18; // +0x18
+    unsigned char m_name; // +0x18
     uint8_t pad19[0x7];
     hkReferencedObject* m_internalState; // +0x20
 };
@@ -810,7 +819,7 @@ void* hkbNodeInternalStateInfo_dtor(hkbNodeInternalStateInfo* apArg1)
         HkRemoveReference(apArg1->m_internalState);
     }
     apArg1->m_internalState = 0;
-    hkStringPtr_dtor(&apArg1->m18);
+    hkStringPtr_dtor(&apArg1->m_name);
     if (apArg1->m_syncInfo != 0)
     {
         HkRemoveReference(apArg1->m_syncInfo);
@@ -839,14 +848,6 @@ public:
     unsigned long m_slotID;
 };
 
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
-};
-
 class hkMemoryAllocator
 {
 public:
@@ -873,28 +874,6 @@ protected:
     Allocator* m_solver;
     void* m_userData;
     hkUint32 m_refObjLocalStore;
-};
-
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
 };
 
 void* hkArrayBase_hkbNodeInfo_operator_new()
@@ -944,21 +923,6 @@ protected:
 };
 
 
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
-
 void* hkPointerMap_hkbNode_hkbNode_hkContainerHeapAllocator_operator_new()
 {
     return hkMemoryRouter::getInstance().heap().blockAlloc(0x10);
@@ -981,14 +945,6 @@ class hkThreadLocalData
 public:
     T getData() const { return (T)(hkUlong)TlsGetValue(m_slotID); }
     unsigned long m_slotID;
-};
-
-class hkBool
-{
-public:
-    hkBool() {}
-    hkBool(bool b) { m_bool = static_cast<char>(b); }
-    char m_bool;
 };
 
 class hkMemoryAllocator
@@ -1019,28 +975,6 @@ protected:
     hkUint32 m_refObjLocalStore;
 };
 
-class hkBaseObject
-{
-public:
-    virtual ~hkBaseObject() {}
-    virtual void __first_virtual_table_function__() {}
-};
-
-class hkReferencedObject : public hkBaseObject
-{
-public:
-    void operator delete(void* p, hk_size_t nbytes)
-    {
-        hkReferencedObject* b = static_cast<hkReferencedObject*>(p);
-        hkMemoryRouter::getInstance().heap().blockFree(p, (b->getMemorySizeAndFlags() == 0xffff) ? static_cast<int>(nbytes) : b->getMemorySizeAndFlags());
-    }
-    virtual ~hkReferencedObject() {}
-    int getMemorySizeAndFlags() const { return (m_memSizeAndRefCount >> 16) & 0xFFFF; }
-    virtual const void* getClassType() const;
-    virtual void calcContentStatistics(void* collector, const void* cls) const;
-    hkUint32 m_memSizeAndRefCount;
-};
-
 void* hkPointerMap_operator_new_hkbStateListener()
 {
     return hkMemoryRouter::getInstance().heap().blockAlloc(0x10);
@@ -1054,8 +988,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkPseudoRandomGenerator_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(8);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(8);
 }
 }   // namespace ns_hkPseudoRandomGenerator_operator_new
 
@@ -1068,13 +1002,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -1099,13 +1026,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -1126,8 +1046,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbNodeInfo_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x40);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x40);
 }
 }   // namespace ns_hkbNodeInfo_operator_new
 
@@ -1140,13 +1060,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -1171,13 +1084,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -1200,13 +1106,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -1601,11 +1500,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkPseudoRandomGenerator_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 8);
   }
 }
 }   // namespace ns_hkPseudoRandomGenerator_operator_delete
@@ -1617,11 +1516,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkRefVariant_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 8);
   }
 }
 }   // namespace ns_hkRefVariant_operator_delete
@@ -2032,13 +1931,13 @@ extern void hkMapBase_clearAndDeallocate_uint64(uint64_t, uint64_t);
 
 int64_t hkPointerMap_scalar_deleting_dtor_hkbStateMachine(int64_t argument1,uint32_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   hkMapBase_clearAndDeallocate_uint64((uint64_t)(argument1), (uint64_t)(hkContainerHeapAllocator_s_alloc));
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -2054,13 +1953,13 @@ extern void hkMapBase_clearAndDeallocate_uint64(uint64_t, uint64_t);
 
 int64_t hkPointerMap_int_short_hkContainerHeapAllocator_scalar_deleting_dtor(int64_t argument1,uint32_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   hkMapBase_clearAndDeallocate_uint64((uint64_t)(argument1), (uint64_t)(hkContainerHeapAllocator_s_alloc));
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -2076,13 +1975,13 @@ extern void hkMapBase_clearAndDeallocate_uint64(uint64_t, uint64_t);
 
 int64_t hkPointerMap_scalar_deleting_dtor_hkbNode(int64_t argument1,uint32_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   hkMapBase_clearAndDeallocate_uint64((uint64_t)(argument1), (uint64_t)(hkContainerHeapAllocator_s_alloc));
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -2098,13 +1997,13 @@ extern void hkMapBase_clearAndDeallocate_uint64(uint64_t, uint64_t);
 
 int64_t hkPointerMap_scalar_deleting_dtor_hkbStateListener(int64_t argument1,uint32_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   hkMapBase_clearAndDeallocate_uint64((uint64_t)(argument1), (uint64_t)(hkContainerHeapAllocator_s_alloc));
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -2643,11 +2542,7 @@ void hkArrayBase_short_insertAt_hkbBehaviorGraph_2(hkArrayBase<short>* object, h
 
 // @f4 0x141746bc0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_short_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
+class hkMemoryAllocator;
 
 class hkArrayUtil
 {
@@ -2694,11 +2589,7 @@ template void hkArrayBase<short>::_pushBack(hkMemoryAllocator& alloc, short cons
 
 // @f4 0x141746c10  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbNodeInfo_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
+class hkMemoryAllocator;
 
 class hkArrayUtil
 {
@@ -2746,11 +2637,7 @@ template void hkArrayBase<hkbNodeInfo*>::_pushBack(hkMemoryAllocator& alloc, hkb
 
 // @f4 0x141746c60  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbBehaviorGraph_GlobalTransitionData_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
+class hkMemoryAllocator;
 
 class hkArrayUtil
 {
@@ -2844,11 +2731,7 @@ template void hkArrayBase<hkbGeneratorOutput*>::_pushBack(hkMemoryAllocator& all
 
 // @f4 0x141746d00  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkbNode_pushBack {
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
+class hkMemoryAllocator;
 
 class hkArrayUtil
 {
@@ -2943,11 +2826,7 @@ template void hkArrayBase<hkbStateListener*>::_pushBack(hkMemoryAllocator& alloc
 // @f4 0x141746da0  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkRefPtr_hkbNodeInternalStateInfo_pushBack {
 // src: PC_PDB_2019 0x141746da0
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
+class hkMemoryAllocator;
 
 class hkReferencedObject
 {
@@ -3048,11 +2927,7 @@ namespace hkMemUtil
     void memMove(void* dst, const void* src, int nbytes);
 }
 
-class hkMemoryAllocator
-{
-public:
-    virtual ~hkMemoryAllocator();
-};
+class hkMemoryAllocator;
 
 class hkArrayUtil
 {
@@ -3297,10 +3172,6 @@ public:
 };
 
 class hkContainerHeapAllocator : public hkMemoryAllocator
-{
-};
-
-class hkContainerTempAllocator : public hkMemoryAllocator
 {
 };
 
@@ -4086,7 +3957,7 @@ struct IBehaviorGraphSymbolSwapSingleton;
 struct Object
 {
     uint8_t pad0[0x58];
-    hkMemoryAllocator* m58; // +0x58
+    hkMemoryAllocator* m_heap; // +0x58
 };
 
 struct hkMemoryAllocator
@@ -4115,12 +3986,11 @@ extern "C" __declspec(dllimport) Object* __stdcall TlsGetValue(int, void*);
 void* hkbBehaviorGraph_cloneNode(hkbBehaviorGraph* apArg1, void* rootBehavior)
 {
     Object* result = TlsGetValue(hkMemoryRouter_s_memoryRouter, rootBehavior);
-    void* result2 = result->m58->blockAlloc(0x1b0);
+    void* memory = result->m_heap->blockAlloc(0x1b0);
     void* value5;
-    if (result2 != 0)
+    if (memory != 0)
     {
-        void* result3 = hkbBehaviorGraph_ctor(result2, apArg1);
-        value5 = result3;
+        value5 = hkbBehaviorGraph_ctor(memory, apArg1);
     }
     else
     {
@@ -4237,20 +4107,19 @@ void hkbBehaviorGraph::updateSync(const hkbContext& context)
     if (this->m_syncInfo == 0)
     {
         void* value3 = result->m78;
-        Object5* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        void* result3 = result2->m58->blockAlloc(0xa8);
-        void* value7 = result3;
-        if (result3 != 0)
+        Object5* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        void* memory = memoryRouter->m58->blockAlloc(0xa8);
+        void* value7 = memory;
+        if (memory != 0)
         {
-            void* result4 = hkbGeneratorSyncInfo_ctor(result3);
-            value7 = result4;
+            value7 = hkbGeneratorSyncInfo_ctor(memory);
         }
         this->m_syncInfo = (hkbGeneratorSyncInfo*)value7;
         value8 = value3;
     }
-    hkbGeneratorSyncInfo* value9 = this->m_syncInfo;
+    hkbGeneratorSyncInfo* syncInfo = this->m_syncInfo;
     hkString_memCpy(this->m_syncInfo, value8, 0xa8);
-    value9->m_isMirrored = 0;
+    syncInfo->m_isMirrored = 0;
 }
 }   // namespace ns_hkbBehaviorGraph_updateSync
 

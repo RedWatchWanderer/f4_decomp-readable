@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include "shared/PoolEntry.h"
 #include "shared/PoolOwner.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/FixedString.h"
 #include "types/ThumbstickDirectionHandler.h"
 #include "types/BSFixedStringCS.h"
@@ -65,16 +65,16 @@ extern volatile float fThumbstickRepeatShort_uValue_str;
 extern volatile float fThumbstickRepeatLong_uValue_str;
 struct BSGamepadDevice {
     uint8_t pad0[0x70];
-    float f70, LTDirectionHandler_fLongRepeatRate, LTDirectionHandler_fShortRepeatRate;
+    float LTDirectionHandler, LTDirectionHandler_fLongRepeatRate, LTDirectionHandler_fShortRepeatRate;
     uint8_t pad7c[0x10];
-    float f8c, RTDirectionHandler_fLongRepeatRate, RTDirectionHandler_fShortRepeatRate;
+    float RTDirectionHandler, RTDirectionHandler_fLongRepeatRate, RTDirectionHandler_fShortRepeatRate;
     void RestoreDirectionRepeatRates(bool b);
 };
 
 void BSGamepadDevice::RestoreDirectionRepeatRates(bool b)
 {
-    float* p = &this->f70;
-    if (!b) p = &this->f8c;
+    float* p = &this->LTDirectionHandler;
+    if (!b) p = &this->RTDirectionHandler;
     float y = fThumbstickRepeatLong_uValue_str;
     float x = fThumbstickRepeatShort_uValue_str;
     p[2] = x;
@@ -186,18 +186,8 @@ void BSInputDevice_dtor(void** apThis)
 
 // @f4 0x141b2ec70
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSInputDevice {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSInputDevice(void** self, uint32_t flags) {
@@ -211,10 +201,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSInputDevice(void** self, uint3
 
 // @f4 0x141b2ecc0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSGamepadDevice {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedStringCS_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSGamepadDevice(void* apArg1, int apArg2)
@@ -223,11 +209,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSGamepadDevice(void* apArg1, in
     BSFixedStringCS_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -236,16 +218,12 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSGamepadDevice(void* apArg1, in
 // @f4 0x141b2ed20
 namespace ns_BSGamepadDevice_scalar_deleting_dtor {
 extern const unsigned char BSInputDevice_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 struct BSGamepadDevice;  // src: PDB 1.10.155
 
 void BSInputDevice_ClearButtonMap(BSGamepadDevice* self);  // BSInputDevice::ClearButtonMap  // src: PDB 1.10.155
 void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* table);            // ~BSTScatterTableBase<BSFixedStringCS,unsigned int>  // src: PDB 1.10.155
 void BSTScatterTableBase_dtor_BSInputDevice(void* table);            // ~BSTScatterTableBase<unsigned int,InputButton*>  // src: PDB 1.10.155
-void MemoryManager_Deallocate(unsigned char* cbuffer, void* block, bool aligned);  // MemoryManager::Deallocate  // src: PDB 1.10.155
-void MemoryManager_UpdateInitState(unsigned char* cbuffer, unsigned* fence);            // MemoryManager::UpdateInitState  // src: PDB 1.10.155
 
 // Opaque storage for one of the scatter tables embedded in the device. // src: PDB 1.10.155
 struct BSTScatterTableStorage
@@ -273,9 +251,7 @@ BSGamepadDevice* BSGamepadDevice_scalar_deleting_dtor(BSGamepadDevice* self, int
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
 
     return self;
@@ -286,13 +262,9 @@ BSGamepadDevice* BSGamepadDevice_scalar_deleting_dtor(BSGamepadDevice* self, int
 namespace ns_BSInputDevice_scalar_deleting_dtor {
 extern "C" {
     extern const void* BSInputDevice_vftable[];
-    extern uint32_t MemoryManager_Instance_uiinitFence;
-    extern uint8_t MemoryManager_Instance_cbuffer[];
     void BSInputDevice_ClearButtonMap(void* p);
     void BSTScatterTableBase_dtor_BSFixedStringCS_uint(void* p);
     void BSTScatterTableBase_dtor_BSInputDevice(void* p);
-    void MemoryManager_UpdateInitState(void* a, void* b);
-    void MemoryManager_Deallocate(void* a, void* b, int c);
 }
 
 struct BSInputDevice {
@@ -308,21 +280,13 @@ BSInputDevice* BSInputDevice_scalar_deleting_dtor(BSInputDevice* self, uint32_t 
     BSTScatterTableBase_dtor_BSFixedStringCS_uint(&self->m48);
     BSTScatterTableBase_dtor_BSInputDevice(&self->m18);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, 0);
+        operator delete(self);
     }
     return self;
 }
 }   // namespace ns_BSInputDevice_scalar_deleting_dtor
 
 // @f4 0x141b2ee20  bscore/BSTScatterTable.h:1666
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 namespace ns_BSTScatterTableHeapAllocator_141b2ee20 { struct InputButton; }   // BSInputDevice::InputButton
 template void BSTScatterTableHeapAllocator<BSTScatterTableEntry<unsigned int, ns_BSTScatterTableHeapAllocator_141b2ee20::InputButton*, BSTScatterTableDefaultKVStorage>>::Deallocate(BSTScatterTableEntry<unsigned int, ns_BSTScatterTableHeapAllocator_141b2ee20::InputButton*, BSTScatterTableDefaultKVStorage>*) const;
 

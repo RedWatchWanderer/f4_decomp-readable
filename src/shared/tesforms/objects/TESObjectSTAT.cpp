@@ -23,6 +23,7 @@
 #include "enums/OBJECT_TYPE.h"
 #include "types/BSLeafAnimNode.h"
 #include "layout/NiPointer_NiAVObject.h"
+#include "NewOverloads.h"
 
 // @f4 0x140346230  shared/tesforms/objects/TESObjectSTAT.cpp:197
 namespace ns_TESObjectSTATData_LoadFrom {
@@ -350,32 +351,6 @@ public:
     float m_colorRemappingIndex;        // 38 MODC
 };
 
-
-class TESTexture
-{
-public:
-    virtual ~TESTexture();
-    void TESTexture_LoadTextureChunk(TESFile* file);                            // loads a texture path
-
-    BSFixedString m_textureName;    // 08
-};
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void fn05();
-    virtual void fn06();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName();                           // slot 8
-    void TESFullName_LoadFullNameChunk(TESFile* file);                            // loads FULL
-
-    uint8_t pad08[0x10 - 0x08];
-};
 
 // src: symbol map (BGSLocalizedString)
 struct BGSLocalizedString
@@ -830,10 +805,6 @@ template void InstantiateVtable<TESObjectSTAT>();
 // @f4 0x140346d90
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESObjectSTAT_36_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -855,10 +826,7 @@ ConcreteFormFactory<TESObjectSTAT, 36>* ConcreteFormFactory_TESObjectSTAT_36_sca
 {
     object->ConcreteFormFactory<TESObjectSTAT, 36>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -870,10 +838,6 @@ namespace ns_ConcreteObjectFormFactory_TESObjectSTAT_36_8_3_scalar_deleting_dtor
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_TESObjectSTAT_36_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteObjectFormFactoryOfTESObjectSTAT; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteObjectFormFactoryOfTESObjectSTAT(void* object, uint32_t flags) {
@@ -881,10 +845,7 @@ void* DeleteConcreteObjectFormFactoryOfTESObjectSTAT(void* object, uint32_t flag
     IFormFactory_UnregisterFormFactory(36);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -919,12 +880,6 @@ namespace ns_ConcreteFormFactory_TESObjectSTAT_36_Create {
 // Create: ConcreteFormFactory<TESObjectSTAT, 0x24>, virtual function slot 1. Allocates
 // a 0xe8-byte TESObjectSTAT from the pool and constructs it; null when the pool is exhausted.
 
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void* MemoryManager_Allocate(InstancePool* a_pool, unsigned __int64 a_size, unsigned int a_alignment, bool a_aligned);
-
 class TESObjectSTAT
 {
 public:
@@ -945,10 +900,7 @@ public:
 template <class T, int FORM_TYPE>
 T* ConcreteFormFactory<T, FORM_TYPE>::Create()
 {
-    if (MemoryManager_Instance_uiinitFence.state != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(T), 0, false);
+    void* memory = operator new(sizeof(T));
     return memory ? TESObjectSTAT_ctor(memory) : 0;
 }
 

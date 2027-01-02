@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nisystem/NiInitOptions in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "shared/DispatchObject.h"
@@ -22,17 +22,6 @@ struct NiStandardAllocator : public NiAllocator {
     virtual void Deallocate(void* pvMem);
 };
 
-struct MemoryManager {
-protected:
-    static void UpdateInitState(char* apName, unsigned int* apState);
-    friend struct NiInitOptions;
-public:
-    void* Allocate(unsigned long long aSize, unsigned int aAlign, bool abAlignedAlloc);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 struct NiInitOptions {
     NiAllocator* m_pkAllocator;
     bool m_bAllocatedInternally;
@@ -42,10 +31,7 @@ struct NiInitOptions {
 
 NiInitOptions::NiInitOptions()
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* pMem = MemoryManager_Instance_cbuffer.Allocate(8, 0, false);
+    void* pMem = operator new(8);
     m_pkAllocator = new (pMem) NiStandardAllocator();
     m_bAllocatedInternally = true;
 }
@@ -129,10 +115,6 @@ void NiAllocator::NiStandardAllocator_dtor()
 }   // namespace ns_NiStandardAllocator_dtor
 
 // @f4 0x141b3f9b0
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: RTTI (.?AVNiAllocator@@)
 class NiAllocator {
@@ -152,10 +134,7 @@ void* ScalarDeletingDestructor(NiStandardAllocator* object, unsigned int flags)
 {
     object->NiStandardAllocator::~NiStandardAllocator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -113,7 +113,7 @@ public:
     static void* __stdcall Realloc(void *p, UPInt newSize)         ;
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -121,9 +121,6 @@ class RefCountImplCore
 {
 protected:
     int    RefCount;
-};
-class RefCountNTSImplCore
-{
 };
 class RefCountImpl : public RefCountImplCore
 {

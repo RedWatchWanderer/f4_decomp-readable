@@ -134,11 +134,11 @@ void* hkaParameterizedAnimationReferenceFrame_dtor(hkaParameterizedAnimationRefe
     }
     apArg1->m_parameterValues_m_data = 0;
     (&apArg1->m_parameterValues_m_capacityAndFlags)[0] = 0x80000000;
-    int value3 = apArg1->m_referenceFrameSamples_m_capacityAndFlags;
+    int capacityAndFlags = apArg1->m_referenceFrameSamples_m_capacityAndFlags;
     apArg1->m_referenceFrameSamples_m_size = 0;
-    if (value3 >= 0)
+    if (capacityAndFlags >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_referenceFrameSamples_m_data, (value3 & 0x3fffffff) * 0x10);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_referenceFrameSamples_m_data, (capacityAndFlags & 0x3fffffff) * 0x10);
     }
     apArg1->m_referenceFrameSamples_m_data = 0;
     (&apArg1->m_referenceFrameSamples_m_capacityAndFlags)[0] = 0x80000000;

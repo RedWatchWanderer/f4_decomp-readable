@@ -6,6 +6,7 @@
 #include "BaseFormComponent.h"
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSTEventSink.h"
@@ -40,31 +41,24 @@
 #include "types/BSUIMessageData.h"
 #include "Scaleform_GFx_Value.h"
 #include "enums/UI_MESSAGE_TYPE.h"
+#include "TESObjectREFR.h"
+#include "types/BSInputEnableManager.h"
+#include "types/BSInputEventReceiver.h"
+#include "types/BSInputEventSingleUser.h"
+#include "types/InputEvent.h"
+#include "types/InventoryItemDisplayData.h"
+#include "types/PlayerCamera.h"
+#include "types/PlayerControls.h"
 
 // @f4 0x14126f6c0  game/interface/menus/FavoritesMenu.cpp:91
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 namespace ns_FavoritesManager_ShouldHandleEvent {
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
-
 // src: PC_PDB_2019 0x14126f6c0 (function name and its parameter)
 // src: PDB 1.10.155 (class, struct, enumeration, member, method and layout names of the stand-in
 // types; untouched ranges are gaps named by their offset)
 
-class ButtonEvent;
-class InputEvent;
-struct QuickContainerStateEvent;
 
 namespace BSStringPool
 {
@@ -162,13 +156,6 @@ public:
 };
 
 
-// src: PDB 1.10.155 (class, the first base; the size, 0x110)
-class TESObjectREFR : public TESForm
-{
-public:
-    uint8_t unknown020[0xf0];
-};
-
 // src: PDB 1.10.155 (class, bases)
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
@@ -191,15 +178,6 @@ public:
 template <class T, class Handle = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public Handle
 {
-};
-
-// src: PDB 1.10.155 (class InventoryItemDisplayData: the first member; the size, 0x18)
-class InventoryItemDisplayData
-{
-public:
-    BSFixedStringCS ItemName;
-
-    uint8_t unknown008[0x10];
 };
 
 // src: PDB 1.10.155 (class template BSTArray over the kit's allocator and base: the destructor)
@@ -391,67 +369,11 @@ public:
 };
 
 // src: PC_PDB_2019 0x141b20d70 (OtherEventEnabled); src: PDB 1.10.155 (class)
-class BSInputEnableManager
-{
-public:
-    bool OtherEventEnabled(unsigned int auiOtherEventFlags) const;
-};
 
 // src: PC_PDB_2019 0x140f42a90 (QAllowChangePOV); src: PDB 1.10.155 (class)
-class PlayerControls
-{
-public:
-    bool QAllowChangePOV() const;
-};
 
 // src: PC_PDB_2019 0x14124e7f0 (QCameraEquals); src: PDB 1.10.155 (class, QCameraEquals; its
 // private access and this function's call imply the friend line below)
-class PlayerCamera
-{
-private:
-    bool QCameraEquals(unsigned int auiState) const;
-
-    friend class FavoritesManager;
-};
-
-// src: PDB 1.10.155 (class InputEvent: virtual slots 0 to 2)
-class InputEvent
-{
-public:
-    virtual ~InputEvent();
-    virtual bool HasIDCode() const;
-    virtual const BSFixedString& QUserEvent() const;
-
-    uint8_t unknown008[0x20];
-};
-
-// src: PDB 1.10.155 (class BSInputEventReceiver: virtual slot 0; the size, 0x10)
-class BSInputEventReceiver
-{
-public:
-    virtual void PerformInputProcessing(const InputEvent* apEvent) = 0;
-
-    unsigned int uiCurrInputTimeCount;  // 08
-    uint8_t unknown00c[0x4];
-};
-
-// src: PDB 1.10.155 (class BSInputEventUser: virtual slots 0 to 2; the member at 0x08; the size,
-// 0x10)
-class BSInputEventUser
-{
-public:
-    virtual ~BSInputEventUser();
-    virtual bool ShouldHandleEvent(const InputEvent* apEvent);
-    virtual void HandleEvent(const ButtonEvent* apEvent);
-
-    bool InputEventHandlingEnabled;     // 08
-    uint8_t unknown009[0x7];
-};
-
-// src: PDB 1.10.155 (class BSInputEventSingleUser: bases)
-class BSInputEventSingleUser : public BSInputEventReceiver, public BSInputEventUser
-{
-};
 
 // src: PDB 1.10.155 (class FavoritesManager: base and the members at their offsets; the
 // intermediate bases and untouched members are one gap)
@@ -876,18 +798,6 @@ namespace ns_FavoritesManager_Revert {
 // src: PC_PDB_2019 0x141270f30 (function name and its parameter)
 // src: PDB 1.10.155 (class, struct, member, method and layout names of the stand-in types; untouched ranges are gaps named by their offset)
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 class TESBoundObject;
 
@@ -1476,19 +1386,10 @@ void FavoritesManager::FinishLoadGame(BGSLoadGameBuffer*)
 namespace ns_FavoritesManager_PreloadFavoritesGeometry {
 enum IO_TASK_PRIORITY { IO_TASK_PRIORITY_DEFAULT = 3 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool);
 class QueuedFile {
 public:
   QueuedFile(IO_TASK_PRIORITY, QueuedFile *, bool);
   virtual ~QueuedFile();
-  static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
-  }
   void QueueMe();
 
   char queueState[0x28];
@@ -1768,12 +1669,7 @@ enum UI_MESSAGE_TYPE {
     kMessage_Reshow = 2,
     kMessage_Hide = 3,
 };
-// The queue of messages to the menus.  src: PC_PDB_2019 (class name)
-class UIMessageQueue {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
-};
+class UIMessageQueue;
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -1904,13 +1800,9 @@ namespace ns_FavoritesMenu_dtor {
 extern "C" {
 extern const unsigned char FavoritesMenu_vftable_SWFToCodeFunctionHandler[];
 extern const unsigned char FavoritesMenu_vftable_BSInputEventUser[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern unsigned __int64 spInputLayer;
 
 int BSInputEnableLayer_DecRef(void* apLayer);  // BSInputEnableLayer::DecRef
-void MemoryManager_UpdateInitState(void* apBuffer, unsigned* apInitState);  // MemoryManager::UpdateInitState
-void MemoryManager_Deallocate(void* apBuffer, void* apMemory, bool aDeallocate);  // MemoryManager::Deallocate
 void GameMenuBase_dtor(void* apThis);  // GameMenuBase::~GameMenuBase
 }
 
@@ -1942,9 +1834,7 @@ void FavoritesMenu_dtor(FavoritesMenu* apThis)
         spInputLayer = 0;
         if (BSInputEnableLayer_DecRef((void*)layer) == 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (void*)layer, false);
+            operator delete((void*)layer);
         }
     }
 
@@ -1970,24 +1860,14 @@ public:
     static void GlobalDeallocate(void* apMemory);
 };
 
-// The engine heap and its initialization state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 inline void* MemoryManager::GlobalAllocate(size_t auiSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(auiSize, 0, false);
+    return ::MemoryManager::Instance().Allocate(auiSize, 0, false);
 }
 
 inline void MemoryManager::GlobalDeallocate(void* apMemory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Instance_cbuffer.Deallocate(apMemory, false);
+    ::MemoryManager::Instance().Deallocate(apMemory, false);
 }
 
 // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator> and BSTArrayBase::IAllocatorFunctor vtables.  src: RTTI
@@ -2021,14 +1901,6 @@ public:
 namespace Scaleform {
 namespace GFx {
 class Movie;
-
-// The base of the Flash callback handlers.  src: PC_PDB_2019 Scaleform::GFx::FunctionHandler
-class FunctionHandler {
-public:
-    virtual ~FunctionHandler();
-
-    void* pRefCountImpl;
-};
 
 // A user-interface value.  src: PC_PDB_2019 Scaleform::GFx::Value; f4decomp_symbols.json (ObjectInterface members)
 class Value {
@@ -2101,11 +1973,6 @@ public:
 class ButtonHintBar;
 
 
-// src: PC_PDB_2019 BSGFxObject (bases)
-class BSGFxObject : public Scaleform::GFx::Value, public UsesBSGFXFunctionHandler {
-};
-
-
 // src: PC_PDB_2019 BSTEventSink<ApplyColorUpdateEvent>
 class Unknown_ColorSink {
 public:
@@ -2152,19 +2019,6 @@ enum UI_MESSAGE_TYPE {
 enum UI_MESSAGE_RESULTS {
     UIMR_HANDLED = 0
 };
-
-// A message to a menu.  src: PC_PDB_2019 UIMessage (layout)
-class UIMessage {
-public:
-    virtual ~UIMessage();
-    virtual void Unk08();
-    virtual IUIMessageData* QData();
-
-    const char* Menu;
-    UI_MESSAGE_TYPE eType;
-};
-
-
 
 // The data of a user event message: the event's ID.
 class Unknown_EventData : public IUIMessageData {
@@ -2419,11 +2273,7 @@ public:
     const T* QBuffer() const { return static_cast<const T*>(TAllocator::QBuffer()); }
 };
 
-// src: PDB 1.10.155 (class PipboyObject)
-struct PipboyObject
-{
-    uint8_t unknown000[0x98];
-};
+class PipboyObject;
 
 // src: PDB 1.10.155 (class PipboyInventoryData: SortedItems at +0x150; the size, 0x198)
 class PipboyInventoryData
@@ -2522,11 +2372,7 @@ namespace Scaleform {
 namespace GFx {
 class Movie;
 class Value;
-class ObjectInterface {
-public:
-  virtual ~ObjectInterface();
-  Movie *pMovieRoot;
-};
+class ObjectInterface;
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface *self, Value *value, void *data);
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface *self, void *data, const char *name,
                    const Value &value, bool isDisplayObject);

@@ -1,7 +1,7 @@
 // Functions of shared/tesforms/character/BGSScenePhase in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <memory>
 #include <string.h>
@@ -126,10 +126,7 @@ BGSScenePhase::BGSScenePhase()
 
 // @f4 0x14059ed90  shared/tesforms/character/BGSScenePhase.cpp:115
 namespace ns_BGSScenePhase_dtor {
-struct BGSScenePhase {
-    uint8_t pad0[0x8];
-    uintptr_t vtable;
-};
+class BGSScenePhase;
 
 void TESCondition_dtor(BGSScenePhase* obj);
 
@@ -1111,18 +1108,9 @@ extern "C" void ScenePhaseResultsCallBack_operator_call(Obj* self)
 }   // namespace ns_ScenePhaseResultsCallBack_operator_call
 
 // @f4 0x1405a0320
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSScenePhase(void** self, uint32_t flags) {
@@ -1138,10 +1126,6 @@ namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_scalar_deleting_dto
 void REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(void* object);
 extern const void* const REFREventCallbacks_ConcreteEventCallbackFactory_vftable_ScenePhaseResultsCallBack[];
 void REFREventCallbacks_IEventCallbackFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteEventCallbackFactoryOfScenePhaseResultsCallBack; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteEventCallbackFactoryOfScenePhaseResultsCallBack(void* object, uint32_t flags) {
@@ -1149,10 +1133,7 @@ void* DeleteConcreteEventCallbackFactoryOfScenePhaseResultsCallBack(void* object
     REFREventCallbacks_IEventCallbackFactory_UnregisterFactory(object);
     REFREventCallbacks_IEventCallbackFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1160,13 +1141,7 @@ void* DeleteConcreteEventCallbackFactoryOfScenePhaseResultsCallBack(void* object
 
 // @f4 0x1405a03e0
 namespace ns_ScenePhaseResultsCallBack_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void REFREventCallbacks_IEventCallback_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* ScenePhaseResultsCallBack_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1174,9 +1149,7 @@ void* ScenePhaseResultsCallBack_scalar_deleting_dtor(void* object, uint32_t flag
     REFREventCallbacks_IEventCallback_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1188,18 +1161,6 @@ template BSTScatterTableEntry<BGSScenePhase const*, SCENE_QUESTSTAGEDATA, BSTSca
 
 // @f4 0x1405a04c0  shared/tesforms/world/TESObjectREFR_Events.h:100
 namespace ns_REFREventCallbacks_ConcreteEventCallbackFactory_Create_ScenePhaseResultsCallBack {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState (protected static in the game)
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct BSTSmartPointerIntrusiveRefCount
 {
     template <class T> static void Acquire(T* apObject) { _InterlockedIncrement(&apObject->iRefCount); }
@@ -1250,8 +1211,6 @@ class IEventCallback : public BSIntrusiveRefCounted
 {
 public:
     virtual ~IEventCallback();
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
 };
 
 class IEventCallbackFactory

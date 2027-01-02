@@ -515,7 +515,7 @@ bool Umbra_Array_int_pushBack(Array<int> *cells, const int &value) {
         }
         if (cells->data)
           cells->allocator->deallocate(
-              cells->data - 1);
+              reinterpret_cast<AllocationHeader *>(cells->data) - 1);
       }
       cells->data = data;
     }

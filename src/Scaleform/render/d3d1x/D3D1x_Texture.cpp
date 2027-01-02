@@ -355,9 +355,9 @@ void* Scaleform_Render_D3D1x_Texture_ctor(Texture* apArg1, void* __restrict pman
     (&sub->m8)[0] = ptexture;
     apArg1->pTextures->m10 = 0;
     auto t1 = apArg1->pTextures;
-    int value3 = size->Height;
+    int height = size->Height;
     apArg1->pTextures->m0 = size->Width;
-    (t1)->m4 = value3;
+    (t1)->m4 = height;
     (&apArg1->pTextures->m18)[0] = 0;
     return apArg1;
 }
@@ -673,7 +673,7 @@ struct TextureManagerLocks
     uint8_t pad0[0x10];
     void* pManager;
     uint8_t pad18[0x28];
-    unsigned char m40;
+    unsigned char TextureMutex;
 };
 
 struct MemoryHeap
@@ -713,20 +713,20 @@ void TextureManager::Scaleform_Render_D3D1x_TextureManager_dtor()
     m0 = Scaleform_Render_D3D1x_TextureManager_vftable_RefCountBase;
     m10 = Scaleform_Render_D3D1x_TextureManager_vftable_ImageUpdateSync;
     TextureManagerLocks* value = pLocks;
-    Scaleform_Mutex_DoLock(&value->m40);
+    Scaleform_Mutex_DoLock(&value->TextureMutex);
     Scaleform_Render_D3D1x_TextureManager_Reset(this);
     pLocks->pManager = 0;
-    Scaleform_Mutex_Unlock(&value->m40);
+    Scaleform_Mutex_Unlock(&value->TextureMutex);
     Scaleform_Memory_pGlobalHeap->Free(D3DTexViewKillList_Data_Data);
     Scaleform_Memory_pGlobalHeap->Free(D3DTextureKillList_Data_Data);
     mc0 = Scaleform_Render_MappedTextureBase_vftable;
     Scaleform_Render_ImageData_freePlanes(&md8);
     if (MappedTexture0_Data_pPalette != 0)
     {
-        void* value8 = MappedTexture0_Data_pPalette;
+        void* oldPalette = MappedTexture0_Data_pPalette;
         if (_InterlockedDecrement((long*)&MappedTexture0_Data_pPalette->RefCount) == 0)
         {
-            Scaleform_Memory_pGlobalHeap->Free(value8);
+            Scaleform_Memory_pGlobalHeap->Free(oldPalette);
         }
     }
     Scaleform_Render_TextureManager_dtor(this);
@@ -1256,18 +1256,43 @@ void Texture::ApplyTexture(unsigned int stageIndex, const ImageFillMode& fm)
 
 // @f4 0x142143460  Scaleform/render/d3d1x/D3D1x_Texture.cpp:726
 namespace ns_Scaleform_Render_D3D1x_TextureManager_BeginScene {
+namespace Scaleform
+{
+namespace Render
+{
+namespace D3D1x
+{
+struct TextureManager
+{
+    char pad0[0xB8];
+    ID3D11DeviceContext * pDeviceContext; // +0xB8
+    char padC0[0x128];
+    uint64_t CurrentSamplers_0; // +0x1E8
+    uint64_t CurrentSamplers_1; // +0x1F0
+    uint64_t CurrentSamplers_2; // +0x1F8
+    uint64_t CurrentSamplers_3; // +0x200
+    uint64_t CurrentTextures_0; // +0x208
+    uint64_t CurrentTextures_1; // +0x210
+    uint64_t CurrentTextures_2; // +0x218
+    uint64_t CurrentTextures_3; // +0x220
+};
+}
+}
+}
+
 void Scaleform_Render_D3D1x_TextureManager_BeginScene(int64_t self)
 {
+  Scaleform::Render::D3D1x::TextureManager* pThis = reinterpret_cast<Scaleform::Render::D3D1x::TextureManager*>(self);
   uint64_t states[8];
 
-  *(uint64_t *)(self + 0x1e8) = 0;
-  *(uint64_t *)(self + 0x1f0) = 0;
-  *(uint64_t *)(self + 0x1f8) = 0;
-  *(uint64_t *)(self + 0x200) = 0;
-  *(uint64_t *)(self + 0x208) = 0;
-  *(uint64_t *)(self + 0x210) = 0;
-  *(uint64_t *)(self + 0x218) = 0;
-  *(uint64_t *)(self + 0x220) = 0;
+  pThis->CurrentSamplers_0 = 0;
+  pThis->CurrentSamplers_1 = 0;
+  pThis->CurrentSamplers_2 = 0;
+  pThis->CurrentSamplers_3 = 0;
+  pThis->CurrentTextures_0 = 0;
+  pThis->CurrentTextures_1 = 0;
+  pThis->CurrentTextures_2 = 0;
+  pThis->CurrentTextures_3 = 0;
   states[4] = 0;
   states[5] = 0;
   states[6] = 0;
@@ -1276,8 +1301,8 @@ void Scaleform_Render_D3D1x_TextureManager_BeginScene(int64_t self)
   states[1] = 0;
   states[2] = 0;
   states[3] = 0;
-  (*(ID3D11DeviceContext **)(self + 0xb8))->PSSetSamplers(0, 4, (ID3D11SamplerState *const *)states);
-  (*(ID3D11DeviceContext **)(self + 0xb8))->PSSetShaderResources(0, 4, (ID3D11ShaderResourceView *const *)&states[4]);
+  (pThis->pDeviceContext)->PSSetSamplers(0, 4, (ID3D11SamplerState *const *)states);
+  (pThis->pDeviceContext)->PSSetShaderResources(0, 4, (ID3D11ShaderResourceView *const *)&states[4]);
 }
 }   // namespace ns_Scaleform_Render_D3D1x_TextureManager_BeginScene
 
@@ -1329,12 +1354,6 @@ public:
     static void* AllocInHeap(MemoryHeap* heap, UPInt size, const AllocInfo& info) { return heap->Alloc(size, &info); }
     static void* Realloc(void* p, UPInt newSize) { return Scaleform_Memory_pGlobalHeap->Realloc(p, newSize); }
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
-};
-
-class RefCountNTSImpl
-{
-public:
-    void Release() const;
 };
 
 template <class C>
@@ -1426,18 +1445,6 @@ struct AllocatorLH
         for (UPInt i = 0; i < count; ++i, --p)
             p->~T();
     }
-};
-
-struct ArrayDefaultPolicy
-{
-    ArrayDefaultPolicy() : Capacity(0) {}
-    UPInt GetMinCapacity() const { return 0; }
-    UPInt GetGranularity() const { return 4; }
-    UPInt GetCapacity() const { return Capacity; }
-    void SetCapacity(UPInt capacity) { Capacity = capacity; }
-    bool NeverShrinking() const { return 0; }
-
-    UPInt Capacity;
 };
 
 template <int MinCapacity = 0, int Granularity = 4, int NeverShrink = 0>
@@ -1853,7 +1860,7 @@ protected:
 
 namespace D3D1x {
 
-struct TextureFormat : public Render::TextureFormat {};
+struct TextureFormat;
 
 class Texture : public Render::Texture
 {
@@ -2056,8 +2063,8 @@ int Scaleform_Render_Texture_GetPlaneCount(int64_t *self)
   if ((*(uint8_t *)((int64_t)self + 0x3e) & 2) == 0) {
     value3 = (uint32_t)*(uint8_t *)((int64_t)self + 0x3c);
   }
-  uint32_t value1 = (uint32_t)(((Scaleform::Render::Texture *)self)->GetFormat());
-  int formatPlaneCount = (int)Scaleform_Render_ImageData_GetFormatPlaneCount((uint64_t)(value1));
+  uint32_t format = (uint32_t)(((Scaleform::Render::Texture *)self)->GetFormat());
+  int formatPlaneCount = (int)Scaleform_Render_ImageData_GetFormatPlaneCount((uint64_t)(format));
   return formatPlaneCount * value3;
 }
 }   // namespace ns_Scaleform_Render_Texture_GetPlaneCount
@@ -2068,8 +2075,8 @@ extern void Scaleform_Render_ImageData_GetFormatPlaneCount(uint64_t);
 
 void Scaleform_Render_TextureFormat_GetPlaneCount(int64_t *self)
 {
-  uint32_t value1 = (uint32_t)(((Scaleform::Render::TextureFormat *)self)->GetImageFormat());
-  Scaleform_Render_ImageData_GetFormatPlaneCount((uint64_t)(value1));
+  uint32_t imageFormat = (uint32_t)(((Scaleform::Render::TextureFormat *)self)->GetImageFormat());
+  Scaleform_Render_ImageData_GetFormatPlaneCount((uint64_t)(imageFormat));
 }
 }   // namespace ns_Scaleform_Render_TextureFormat_GetPlaneCount
 
@@ -2123,13 +2130,13 @@ void* Scaleform_Render_D3D1x_TextureFormat_GetScanlineUncopyFn(TextureFormat* ap
 
 // @f4 0x142143be0  Scaleform/render/Render_Image.h:1852
 namespace ns_Scaleform_Render_TextureFormat_GetScanlineUncopyFn {
-// BGSActionData virtual slot 2: returns zero.
-class BGSActionData {
+// Returns zero.
+class TextureFormat {
 public:
     virtual int Scaleform_Render_TextureFormat_GetScanlineUncopyFn();
 };
 
-int BGSActionData::Scaleform_Render_TextureFormat_GetScanlineUncopyFn() {
+int TextureFormat::Scaleform_Render_TextureFormat_GetScanlineUncopyFn() {
     return 0;
 }
 }   // namespace ns_Scaleform_Render_TextureFormat_GetScanlineUncopyFn
@@ -2212,15 +2219,11 @@ namespace ns_Scaleform_Render_D3D1x_Texture_GetTextureFormat {
 namespace Scaleform {
 namespace Render {
 
-struct TextureFormat {
-    int Format;
-};
+struct TextureFormat;
 
 namespace D3D1x {
 
-struct TextureFormat : public Scaleform::Render::TextureFormat {
-    int D3DFormat;
-};
+struct TextureFormat;
 
 class Texture {
 public:
@@ -2660,26 +2663,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 
@@ -2874,11 +2858,6 @@ namespace Scaleform
 
 // @f4 0x142144980  Scaleform/render/d3d1x/D3D1x_Texture.cpp:350
 namespace ns_Scaleform_Render_D3D1x_Texture_ReleaseHWTextures {
-struct IUnknown {
-    virtual long QueryInterface(const void*, void**) = 0;
-    virtual unsigned long AddRef() = 0;
-    virtual unsigned long Release() = 0;
-};
 struct ID3D11Resource : IUnknown {};
 struct ID3D11View : IUnknown {};
 extern void Scaleform_ArrayDataBase_Reserve_ID3D11Resource(void*, const void*, size_t);
@@ -3186,26 +3165,7 @@ struct AllocInfo
     unsigned StatId;
 };
 
-// Only the slots this function calls are named.
-class MemoryHeap
-{
-public:
-    virtual void Virtual00();
-    virtual void Virtual01();
-    virtual void Virtual02();
-    virtual void Virtual03();
-    virtual void Virtual04();
-    virtual void Virtual05();
-    virtual void Virtual06();
-    virtual void Virtual07();
-    virtual void Virtual08();
-    virtual void Virtual09();
-    virtual void* Alloc(UPInt size, const AllocInfo* info);
-    virtual void* Realloc(void* oldPtr, UPInt newSize);
-    virtual void Free(void* ptr);
-    virtual void Virtual13();
-    virtual void* AllocAutoHeap(const void* thisPtr, UPInt size, const AllocInfo* info);
-};
+class MemoryHeap;
 
 }
 

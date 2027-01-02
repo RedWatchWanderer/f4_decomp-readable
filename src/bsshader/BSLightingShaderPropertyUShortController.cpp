@@ -1,6 +1,7 @@
 // Functions of bsshader/BSLightingShaderPropertyUShortController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <xmmintrin.h>
 #include <new>
@@ -20,7 +21,6 @@ extern int MemoryManager_Instance_uiinitFence;
 extern char MemoryManager_Instance_cbuffer[];
 extern void MemoryManager_UpdateInitState(void* pool, int* initFlag) throw();
 extern void* MemoryManager_Allocate(void* pool, size_t size, uint32_t alignment, bool aligned) throw();
-extern void MemoryManager_Deallocate(void* pool, void* block, int flags) throw();
 extern const void* const BSLightingShaderPropertyUShortController_vftable[];
 
 // Sets the thread's current memory context for the lifetime of the scope.
@@ -45,9 +45,7 @@ public: // members
     }
     static void operator delete(void* block)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, 0);
+        MemoryManager::Instance().Deallocate(block, false);
     }
     BSLightingShaderPropertyUShortController()
     {
@@ -210,11 +208,11 @@ void BSLightingShaderPropertyUShortController::BSLightingShaderPropertyUShortCon
 }   // namespace ns_BSLightingShaderPropertyUShortController_SaveBinary
 
 // @f4 0x1428c5100  bsshader/BSLightingShaderPropertyUShortController.cpp:90
-void NiFloatInterpController_IsEqual();
+bool NiFloatInterpController_IsEqual();
 
-void BSLightingShaderPropertyUShortController_IsEqual(void)
+bool BSLightingShaderPropertyUShortController_IsEqual(void)
 {
-    NiFloatInterpController_IsEqual();
+    return NiFloatInterpController_IsEqual();
 }
 
 // @f4 0x1428c5110  bsshader/BSLightingShaderPropertyUShortController.cpp:24
@@ -463,14 +461,10 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 void NiTimeController_dtor(void* ptr);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSLightingShaderPropertyUShortController_scalar_deleting_dtor(void** self, uint32_t flags) {

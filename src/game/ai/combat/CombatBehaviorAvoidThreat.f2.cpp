@@ -42,6 +42,7 @@
 #include "types/CombatBehaviorTreeNode.h"
 #include "types/BSNavmesh.h"
 #include "enums/BSContainer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1410e0360  game/ai/combat/CombatBehaviorAvoidThreat.cpp:198
 namespace ns_CombatBehaviorContextAvoidThreat_CheckShouldDodge {

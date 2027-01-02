@@ -6,7 +6,7 @@
 #include <new>
 #include "NiPoint3.h"
 
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Actor.h"
 #include "NiPointer.h"
 #include "AITimer.h"
@@ -146,7 +146,7 @@ public:
 };
 
 template <class T> inline void *AllocateObject() {
-  return MemoryManager::Instance().Allocate(sizeof(T), 0, false);
+  return operator new(sizeof(T));
 }
 
 class CombatTargetLocationSearch : public NiRefObject {

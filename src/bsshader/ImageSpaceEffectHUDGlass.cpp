@@ -15,6 +15,8 @@
 #include "types/BSDynamicTriShape.h"
 #include "enums/BSGraphics.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428d65d0  bsshader/ImageSpaceEffectHUDGlass.cpp:354
 // Does nothing (an empty override or callback).
@@ -26,23 +28,15 @@ void ImageSpaceEffectHUDGlass_KillSDM()
 namespace ns_ImageSpaceEffectHUDGlass_ctor {
 struct ImageSpaceTexture;
 struct BSDynamicTriShape;
-struct MemoryManager;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t BSGraphics_gRenderer; // the renderer
 extern ImageSpaceTexture Blur1Tex; // Blur1Tex
 extern ImageSpaceTexture Blur2Tex; // Blur2Tex
 extern void* ImageSpaceEffectHUDGlass_vftable[]; // ImageSpaceEffectHUDGlass vtable
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
-
 inline void* AllocateAligned(size_t size, uint32_t alignment)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, alignment, true);
+    return MemoryManager::Instance().Allocate(size, alignment, true);
 }
 
 // NiTArray<ImageSpaceTexture*>: the element setter is inline.
@@ -74,7 +68,7 @@ struct ImageSpaceEffectHUDGlass
     uint8_t effectData[0x38];
     NiTPrimitiveArray_ImageSpaceTexture_ptr pTextures;
     uint8_t effectState[0x50];
-    bool bIsActive;
+    bool bUseDynamicResolution;
     uint8_t unkA9[7];
     bool bClearMode;
     uint32_t uiCurrentGeoemtry;
@@ -122,7 +116,7 @@ ImageSpaceEffectHUDGlass* ImageSpaceEffectHUDGlass_ctor(ImageSpaceEffectHUDGlass
         BSGeometry_SetRendererData(effect->pClearGeometry[index], BSGraphics_Renderer_CreateDynamicTriShape(&BSGraphics_gRenderer, vertexDesc, 0x400));
     }
 
-    effect->bIsActive = false;
+    effect->bUseDynamicResolution = false;
     effect->bClearMode = false;
     effect->uiCurrentGeoemtry = 0;
     return effect;
@@ -183,14 +177,6 @@ void ImageSpaceEffectHUDGlass_dtor(ImageSpaceEffectHUDGlass* apArg1)
 
 // @f4 0x1428d68c0  bsshader/ImageSpaceEffectHUDGlass.cpp:121
 namespace ns_ImageSpaceEffectHUDGlass_SetupHelper {
-// MemoryManager instance storage  // src: PDB 1.10.155
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
-// MemoryManager::UpdateInitState  // src: PDB 1.10.155
-extern void MemoryManager_UpdateInitState(unsigned char* buffer, unsigned* fence);
-// MemoryManager::Allocate  // src: PDB 1.10.155
-extern void* MemoryManager_Allocate(unsigned char* buffer, __int64 size, unsigned int flags, bool clear);
 // ImageSpaceShaderParam constructor  // src: PDB 1.10.155
 extern void* ImageSpaceShaderParam_ctor(void* block);
 // ImageSpaceShaderParam::SetBlurClearMode  // src: PDB 1.10.155
@@ -273,10 +259,7 @@ ImageSpaceShaderParam* ImageSpaceEffectHUDGlass::SetupHelper(
     unsigned int auiInputTarget1,
     unsigned int auiInputTarget2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2u)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* block = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x90, 0, false);
+    void* block = operator new(0x90);
     void*** pTextureBases = nullptr;
     ImageSpaceShaderParam* pparam;
     if (block != nullptr)
@@ -326,7 +309,7 @@ struct ImageSpaceEffectHUDGlass;
 struct ImageSpaceEffectHUDGlass
 {
     uint8_t pad0[0x40];
-    unsigned char m40; // +0x40
+    unsigned char pTextures; // +0x40
 };
 
 extern unsigned char fDownSample1024[];
@@ -338,7 +321,7 @@ void* ImageSpaceEffectHUDGlass_SetupHelper(void*, void*, int, int, int, int, int
 void ImageSpaceEffectHUDGlass_Setup(ImageSpaceEffectHUDGlass* apArg1, void* apManager)
 {
     ImageSpaceEffect_SetEffectCount(apArg1, 8);
-    NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&apArg1->m40, 4);
+    NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(&apArg1->pTextures, 4);
     ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0, 0x9d, 0, 1, -1);
     void* pdownparam = ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0 + 1, 0 + 0x66, 2, 0, -1);
     ImageSpaceEffectHUDGlass_SetupHelper(apArg1, apManager, 0 + 2, 0x9e, 3, 2, -1);
@@ -1080,10 +1063,6 @@ bool ImageSpaceEffectHUDGlass_lambda_feff27c9_helper_func_cdecl(void* apArg)
 
 // @f4 0x1428d7900
 namespace ns_ImageSpaceEffectHUDGlass_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void ImageSpaceEffectHUDGlass_dtor(void*, int);
 
 void* ImageSpaceEffectHUDGlass_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1091,11 +1070,7 @@ void* ImageSpaceEffectHUDGlass_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectHUDGlass_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

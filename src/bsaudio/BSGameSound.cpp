@@ -1,10 +1,13 @@
 // Functions of bsaudio/BSGameSound in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define BSTARRAY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include <float.h>
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <intrin.h>
 #include "BSTArray.h"
@@ -16,6 +19,8 @@
 #include "shared/BSISoundCategory.h"
 #include "types/BSGameSound.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
 
 // @f4 0x141aeeaf0  bsaudio/BSGameSound.cpp:257
 namespace ns_BSGameSound_OpenResult {
@@ -87,7 +92,7 @@ public:
     virtual bool UsesCustomReverb() const = 0;
     virtual float DoGetReverbSendLevel() const = 0;
     virtual unsigned int GetOutputChannels() const = 0;
-    virtual uint16_t GetStaticAttenuation() const = 0;
+    virtual uint16_t DoGetStaticAttenuation() const = 0;
 };
 
 class BSGameSound;
@@ -151,7 +156,7 @@ short BSGameSound::CalcEffectiveVolumeMillibels() const {
     }
 
     int millibels = BSAudioUtil::AmplitudeToMillibels(feffectiveVolume);
-    const uint16_t uimodelAttenuation = !pOutputModel ? static_cast<uint16_t>(0) : pOutputModel->GetStaticAttenuation();
+    const uint16_t uimodelAttenuation = !pOutputModel ? static_cast<uint16_t>(0) : pOutputModel->DoGetStaticAttenuation();
     millibels -= usSystemAttenuation + usFaderAttenuation + usStaticAttenuation + uimodelAttenuation + uscategoryAtten;
     if (Is3DSound() || Is2DRadiusSound())
         millibels -= usDistanceAttenuation;
@@ -163,18 +168,6 @@ short BSGameSound::CalcEffectiveVolumeMillibels() const {
 
 // @f4 0x141aeeec0  bsaudio/BSGameSound.cpp:367
 namespace ns_BSGameSound_UpdateFrequencyModifier {
-
-struct Source {
-  virtual void v0();
-  virtual void v1();
-  virtual void v2();
-  virtual void v3();
-  virtual void v4();
-  virtual void v5();
-  virtual void v6();
-  virtual void v7();
-  virtual float GetLimit();      // 0x20 slot below
-};
 
 struct Actor {
   virtual void v0();
@@ -243,13 +236,13 @@ int BSGameSound_CalcEnvFastSeekSample(int value, int value2, int value3, int val
     __int64 bSTArrayHeapAllocator;
     __int64 value9;
     unsigned int uiprevCue = value3;
-    unsigned int value6 = *(int*)(obj + 0x10);
+    unsigned int size = *(int*)(obj + 0x10);
     unsigned int value7 = value;
     unsigned int result = value4;
-    if (value6 != 0) {
+    if (size != 0) {
         bSTArrayHeapAllocator = FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator(obj, (__int64)&value);
         if ((unsigned int)bSTArrayHeapAllocator == -1) {
-            value9 = value6 - 1;
+            value9 = size - 1;
         } else {
             if ((unsigned int)bSTArrayHeapAllocator == 0) goto done;
             value9 = (unsigned int)bSTArrayHeapAllocator - 1;
@@ -717,17 +710,14 @@ public:
 void BSGameSound_Pause(BSGameSound* self, uint64_t abFromCategory)
 {
     if (static_cast<uint8_t>(abFromCategory) != 0) {
-        const uint32_t value1 = self->uiStateFlags;
-        if ((static_cast<uint8_t>((value1 >> 7)) & 1) == 0) {
+        if ((static_cast<uint8_t>((self->uiStateFlags >> 7)) & 1) == 0) {
             return;
         }
-        const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self);
         reinterpret_cast<DispatchInterface_1e*>(self)->PauseImpl();
         return;
     }
     self->uiStateFlags = (self->uiStateFlags | 0x80000);
-    const uint32_t value2 = self->uiStateFlags;
-    if ((static_cast<uint8_t>((value2 >> 7)) & 1) == 0) {
+    if ((static_cast<uint8_t>((self->uiStateFlags >> 7)) & 1) == 0) {
         return;
     }
     reinterpret_cast<DispatchInterface_1e*>(self)->PauseImpl();
@@ -774,32 +764,26 @@ void BSGameSound_UnPause(BSGameSound* self, uint64_t abFromCategory)
     if (static_cast<uint8_t>(abFromCategory) == 0) {
         self->uiStateFlags = (self->uiStateFlags & 0xfff7ffffu);
     }
-    const uint32_t value231 = self->uiStateFlags;
-    if ((static_cast<uint8_t>((value231 >> 9)) & 1) != 0) {
+    const uint32_t stateFlags = self->uiStateFlags;
+    if ((static_cast<uint8_t>((stateFlags >> 9)) & 1) != 0) {
         if (static_cast<uint8_t>(abFromCategory) == 0) {
             const uint64_t value501 = reinterpret_cast<uint64_t>(self->pCategory);
             if (value501 == 0) {
-                const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
                 reinterpret_cast<DispatchInterface_50*>(self)->PlayImpl();
             } else {
-                const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value501);
                 const uint64_t callResult621 = reinterpret_cast<DispatchInterface_3e*>(value501)->CategoryPaused();
                 if (static_cast<uint8_t>(callResult621) == 0) {
-                    const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
                     reinterpret_cast<DispatchInterface_50*>(self)->PlayImpl();
                 }
             }
         } else {
-            if ((static_cast<uint8_t>((value231 >> 0x13)) & 1) == 0) {
+            if ((static_cast<uint8_t>((stateFlags >> 0x13)) & 1) == 0) {
                 const uint64_t value501 = reinterpret_cast<uint64_t>(self->pCategory);
                 if (value501 == 0) {
-                    const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
                     reinterpret_cast<DispatchInterface_50*>(self)->PlayImpl();
                 } else {
-                    const uint64_t value591 = *reinterpret_cast<const uint64_t*>(value501);
                     const uint64_t callResult621 = reinterpret_cast<DispatchInterface_3e*>(value501)->CategoryPaused();
                     if (static_cast<uint8_t>(callResult621) == 0) {
-                        const uint64_t value691 = *reinterpret_cast<const uint64_t*>(self);
                         reinterpret_cast<DispatchInterface_50*>(self)->PlayImpl();
                     }
                 }
@@ -1569,44 +1553,24 @@ int32_t BSTArray_unsigned_int::FindFirstGreaterThanSorted_unsigned_int_BSTArrayH
 }   // namespace ns_FindFirstGreaterThanSorted_unsigned_int_BSTArrayHeapAllocator
 
 // @f4 0x141aefc20  bssystem/BSTSmartPointer.h:175
-// A counted pointer.  src: modding community (BSTSmartPointer)
-struct RefPtr {
-    RefObject* pPtr;
-
-    RefPtr* BSTSmartPointer_operator_assign_BSGameSound(RefObject* other);
+struct BSAudioDataSrcBase : public BSIntrusiveRefCounted
+{
+    virtual ~BSAudioDataSrcBase();
 };
 
-// Takes a reference to the new object and releases the old one.
-RefPtr* RefPtr::BSTSmartPointer_operator_assign_BSGameSound(RefObject* other)
-{
-    RefObject* ptmp = pPtr;
-    if (other != ptmp) {
-        if (other)
-            _InterlockedIncrement(&other->refCount);
-        pPtr = other;
-        if (ptmp && _InterlockedDecrement(&ptmp->refCount) == 0)
-            delete ptmp;
-    }
-    return this;
-}
+template const BSTSmartPointer<BSAudioDataSrcBase, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<BSAudioDataSrcBase, BSTSmartPointerIntrusiveRefCount>::operator=(BSAudioDataSrcBase*);
+
 
 // @f4 0x141aefc60
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSGameSound_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSGameSound_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSGameSound_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1669,17 +1633,17 @@ namespace ns_BSISoundOutputModel_GetHasSpeakerBias {
 class BSISoundOutputModel
 {
 public:
-    unsigned short GetStaticAttenuation() const;
+    unsigned short GetHasSpeakerBias() const;
 
 private:
-    // src: reasoned from the virtual dispatch in GetStaticAttenuation
+    // src: reasoned from the virtual dispatch in GetHasSpeakerBias
     virtual void Slot0() = 0;
     virtual void DoGetUsesHRTF() = 0;
     virtual unsigned short DoGetStaticAttenuation() const = 0;
 };
 
 // src: PC_PDB_2019 0x141aefd00
-unsigned short BSISoundOutputModel::GetStaticAttenuation() const
+unsigned short BSISoundOutputModel::GetHasSpeakerBias() const
 {
     return DoGetStaticAttenuation();
 }
@@ -1858,18 +1822,19 @@ void BSTSmartPointerIntrusiveRefCount_BSAudioDataSrcBase_Release(BSAudioDataSrcB
 // @f4 0x141aefde0  bsaudio/BSGameSound.h:366
 // src: PDB 1.10.155 name BSGameSound::SaveBackupPosition; description (ours): copies the observed fields in order.
 void BSGameSound_SaveBackupPosition(uint32_t* dest, const uint32_t* arPosition) {
-    dest[15] = arPosition[0];
-    dest[16] = arPosition[1];
-    dest[17] = arPosition[2];
+    BSGameSound* pThis = reinterpret_cast<BSGameSound*>(dest);
+    reinterpret_cast<uint32_t&>(pThis->BackupPosition.x) = arPosition[0];
+    reinterpret_cast<uint32_t&>(pThis->BackupPosition.y) = arPosition[1];
+    reinterpret_cast<uint32_t&>(pThis->BackupPosition.z) = arPosition[2];
 }
 
 // @f4 0x141aefe00  bsaudio/BSGameSound.h:193
 // src: PDB 1.10.155 name BSGameSound::SetInaudible; description (ours): sets or clears one field bit according to the requested state.
 void BSGameSound_SetInaudible(uint32_t* fields, bool abIn) {
     if (abIn) {
-        fields[38] |= 0x2000;
+        reinterpret_cast<BSGameSound*>(fields)->uiStateFlags |= 0x2000;
     } else {
-        fields[38] &= ~0x2000;
+        reinterpret_cast<BSGameSound*>(fields)->uiStateFlags &= ~0x2000;
     }
 }
 
@@ -1877,9 +1842,9 @@ void BSGameSound_SetInaudible(uint32_t* fields, bool abIn) {
 // src: PDB 1.10.155 name BSGameSound::SetOpened; description (ours): sets or clears one field bit according to the requested state.
 void BSGameSound_SetOpened(uint32_t* fields, bool abIn) {
     if (abIn) {
-        fields[38] |= 0x4;
+        reinterpret_cast<BSGameSound*>(fields)->uiStateFlags |= 0x4;
     } else {
-        fields[38] &= ~0x4;
+        reinterpret_cast<BSGameSound*>(fields)->uiStateFlags &= ~0x4;
     }
 }
 
@@ -1887,8 +1852,8 @@ void BSGameSound_SetOpened(uint32_t* fields, bool abIn) {
 // src: PDB 1.10.155 name BSGameSound::SetValid; description (ours): sets or clears one field bit according to the requested state.
 void BSGameSound_SetValid(uint32_t* fields, bool abIn) {
     if (abIn) {
-        fields[38] |= 0x8;
+        reinterpret_cast<BSGameSound*>(fields)->uiStateFlags |= 0x8;
     } else {
-        fields[38] &= ~0x8;
+        reinterpret_cast<BSGameSound*>(fields)->uiStateFlags &= ~0x8;
     }
 }

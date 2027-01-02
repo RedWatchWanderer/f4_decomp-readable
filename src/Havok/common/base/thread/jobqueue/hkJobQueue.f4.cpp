@@ -195,11 +195,7 @@ class hkJobQueue
 			NO_JOB_CREATED
 		};
 
-		struct JobQueueEntryInput
-		{
-			hkPadSpu<hkUint32>	m_jobPriority;
-			JobQueueEntry		m_job;
-		};
+		struct JobQueueEntryInput;
 
 		typedef JobCreationStatus (__cdecl *FinishJobFunc)( hkJobQueue& queue, DynamicData* data, const JobQueueEntry& jobIn, JobQueueEntryInput& newJobCreatedOut );
 
@@ -614,11 +610,7 @@ public:
         NO_JOB_CREATED
     };
 
-    struct JobQueueEntryInput
-    {
-        hkPadSpu<hkUint32> m_jobPriority;
-        JobQueueEntry m_job;
-    };
+    struct JobQueueEntryInput;
     typedef JobCreationStatus (__cdecl *FinishJobFunc)(hkJobQueue& queue, DynamicData* data, const JobQueueEntry& jobIn, JobQueueEntryInput& newJobCreatedOut);
 
     enum JobStatus
@@ -985,28 +977,6 @@ struct hkJob
 	hkEnum<hkJobSpuType, hkUint8> m_jobSpuType;
 	hkUint16 m_size;
 	hkInt16 m_threadAffinity;
-};
-
-struct hkJobQueueHwSetup
-{
-	enum CellRules
-	{
-		PPU_CAN_TAKE_SPU_TASKS,
-		PPU_CANNOT_TAKE_SPU_TASKS
-	};
-	CellRules m_cellRules;
-
-	hkBool m_noSpu;
-
-	enum SpuSchedulePolicy
-	{
-		SEMAPHORE_WAIT_OR_SWITCH_ELF,
-		RULE_BASED_QUIT_OR_TIMEOUT
-	};
-	SpuSchedulePolicy m_spuSchedulePolicy;
-
-	int m_numCpuThreads;
-	hkArray< hkArray<int> > m_threadIdsSharingCaches;
 };
 
 // Havok 2014.1 hkConfigThread.h

@@ -5,7 +5,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include <windows.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <new>
 #include "shared/BSTScatterTableDefaultKVStorage.h"
@@ -178,25 +178,6 @@ BGSSaveLoadManager::BGSSaveLoadManager()
 
 // @f4 0x140cec800  game/savegame/BGSSaveLoadManager.cpp:929
 namespace ns_BGSSaveLoadManager_dtor {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -349,11 +330,6 @@ extern char IDUpdater[];
 
 class BGSSaveLoadFileEntry;
 
-inline void BSFree(void* pMemory)
-{
-    MemoryManager::GetSingleton().Deallocate(pMemory, false);
-}
-
 template <class T, class Allocator>
 void ClearArray(BSTArray<T*, Allocator>& rArray, bool bDelete);
 
@@ -412,6 +388,6 @@ BGSSaveLoadManager::~BGSSaveLoadManager()
     ClearArray<BGSSaveLoadFileEntry, BSTArrayHeapAllocator>(SaveGameListA, true);
     bIsSaveListBuilt = false;
     iSaveGameCount = 0;
-    BSFree(pMostRecentSaveGame);
+    operator delete[](pMostRecentSaveGame);
 }
 }   // namespace ns_BGSSaveLoadManager_dtor

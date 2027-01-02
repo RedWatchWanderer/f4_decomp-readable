@@ -1,12 +1,8 @@
 #include "f4_common.h"
 #include "Setting.h"
-
-extern int32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
+#include "NewOverloads.h"
 
 extern "C" __declspec(dllimport) int __stdcall _stricmp(const char*, const char*);
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
 
 struct MemoryContextScope
 {
@@ -41,9 +37,7 @@ void SettingCollectionList<Setting>::Add(Setting* apSetting)
     {
         if (list->m_item != 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x10, 0, 0);
+            void* memory = operator new(0x10);
             BSSimpleList<Setting*>* newNode;
             if (memory != 0)
             {

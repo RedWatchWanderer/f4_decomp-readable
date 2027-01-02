@@ -10,6 +10,7 @@
 #include "BSSpinLock.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <xmmintrin.h>
 #include "BSScrapArray.h"
 #include "Setting.h"
@@ -408,7 +409,7 @@ public:
 		IN_USE_BIT = 1 << (INDEX_BITS + AGE_BITS)
 	};
 
-	bool IsInUse() const { return (iBits & IN_USE_BIT) != 0; }
+	unsigned int IsInUse() const { return iBits & IN_USE_BIT; }
 	uint32_t QAge() const { return iBits & AGE_MASK; }
 
 	uint32_t iBits;
@@ -1195,10 +1196,6 @@ void CombatBehaviorFleeToAlly::Enter()
 namespace ns_CombatBehaviorFleeToCover_Enter {
 #define BSTARRAY_SPECIAL_MEMBERS
 
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-
 extern SettingT<GameSettingCollection> fCombatFleeCoverDistanceMin;
 extern SettingT<GameSettingCollection> fCombatFleeCoverDistanceMax;
 extern SettingT<GameSettingCollection> fCombatFleeCoverSearchRadius;
@@ -1206,12 +1203,6 @@ extern SettingT<GameSettingCollection> fCombatFleeCoverSearchDistance;
 extern SettingT<GameSettingCollection> fCombatHidePlayerTeammateDistanceMax;
 
 struct EngineHeap {
-    static void* operator new(size_t auiSize)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(auiSize, 0, false);
-    }
     static void operator delete(void*) {}
 };
 
@@ -1717,22 +1708,7 @@ struct CombatBehaviorStack
 	};
 };
 
-class CombatController
-{
-public:
-	uint8_t pad00[0x68];
-	BSPointerHandle<Actor> hAttacker;
-	BSPointerHandle<Actor> hTarget;
-	uint8_t pad70[0x178 - 0x70];
-	Actor* spCachedAttacker;
-	Actor* spCachedTarget;
-
-	ActorPtrOrHandle<Actor> GetAttacker() const
-	{
-		BSPointerHandle<Actor> h(hAttacker);
-		return ActorPtrOrHandle<Actor>(spCachedAttacker, spCachedAttacker ? BSUntypedPointerHandle_21_5_hNull : h.hUntyped);
-	}
-};
+class CombatController;
 
 struct CombatBehaviorTree
 {
@@ -1768,19 +1744,6 @@ public:
 	}
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-// MemoryManager::UpdateInitState(char*, unsigned int*), protected static in the game.
-void MemoryManager_UpdateInitState(char* apBuffer, unsigned int* apFence);
-
-inline MemoryManager& GetMemoryManager()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 extern float AITimer_fTimer;
 
 class AITimer
@@ -1795,7 +1758,7 @@ public:
 class CombatObject : public RefCounted
 {
 public:
-	__forceinline void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
+	__forceinline void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
 };
 
 class CombatCoverLocation : public RefCounted
@@ -3118,7 +3081,7 @@ public:
 		IN_USE_BIT = 1 << (INDEX_BITS + AGE_BITS)
 	};
 
-	bool IsInUse() const { return (iBits & IN_USE_BIT) != 0; }
+	unsigned int IsInUse() const { return iBits & IN_USE_BIT; }
 	uint32_t QAge() const { return iBits & AGE_MASK; }
 
 	uint32_t iBits;
@@ -3488,11 +3451,6 @@ public:
 	const char* m_data;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
 int FormatTextBuffer(char* a_buffer, size_t a_size, const char* a_format, ...);
 
 // src: RTTI (??_7?$CombatBehaviorTreeConditionalNode@V?$CombatBehaviorExpression@V?$CombatBehaviorFunc1@P6A_NM@ZV?$CombatBe
@@ -3558,10 +3516,8 @@ TreeNodeResult CombatBehaviorTree_AddRandomSequenceNode_CombatBehaviorFunc1(cons
 	condition.m_function = RandomBoolChance;
 	condition.m_argument = *arChance;
 
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 	SettingFunctionRandomConditionalNode* node =
-		static_cast<SettingFunctionRandomConditionalNode*>(MemoryManager_Instance_cbuffer.Allocate(sizeof(SettingFunctionRandomConditionalNode), 0, false));
+		static_cast<SettingFunctionRandomConditionalNode*>(operator new(sizeof(SettingFunctionRandomConditionalNode)));
 	if (node)
 	{
 		CombatBehaviorTreeNode_ctor(node);
@@ -3604,12 +3560,6 @@ public:
     char* pBuffer;
     uint32_t uiBufferSize;
     uint32_t uiSize;
-};
-
-// One running behavior tree.  src: RTTI
-class CombatBehaviorThread {
-public:
-    CombatBehaviorStack stack;
 };
 
 // The blackboard values a context keeps on the behavior stack.  src: modding community (Buffout 4 PDB, name); layout
@@ -4018,12 +3968,6 @@ CombatPathingSearchArea::CombatPathingSearchArea(const SearchCells& arShape) {
 
 // @f4 0x141147e90  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyFlee {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, size_t flags);
-
 struct BSPathingSolution {
     int uiRefCount;
     void Release() {
@@ -4039,10 +3983,7 @@ void BSPathingSolution_dtor(BSPathingSolution* object);
 inline void BSPathingSolution::Destroy()
 {
     BSPathingSolution_dtor(this);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+    MemoryManager::Instance().Deallocate(this, false);
 }
 
 struct BSTSmartPointer_BSPathingSolution {
@@ -4298,8 +4239,6 @@ public:
     volatile long uiRefCount;
 };
 
-class CombatObject : public CombatRefBase {};
-class CombatSharedObject : public CombatRefBase {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
 class CombatObjectT {

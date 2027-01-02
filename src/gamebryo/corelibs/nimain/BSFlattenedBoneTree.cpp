@@ -11,6 +11,7 @@
 #include "NiPoint4.h"
 #include "NiTransform.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "BSSimpleList.h"
@@ -400,10 +401,6 @@ void BSFlattenedBoneTree::RemoveBone(unsigned int aBoneIndex)
 namespace ns_BSFlattenedBoneTree_dtor {
 inline long AtomicDecrement(volatile long* v) { long count = _InterlockedDecrement(v); return count; }
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 struct NiRefObject {
     virtual ~NiRefObject() throw();
     virtual void DeleteThis();
@@ -468,9 +465,7 @@ BSFlattenedBoneTree::~BSFlattenedBoneTree() throw()
             FlattenedBone* array = pBoneA;
             if (array)
             {
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Instance_cbuffer.Deallocate(array, true);
+                ourMemalignFree(array);
             }
         }
     }
@@ -708,9 +703,7 @@ public:
     virtual NiAVObject* GetObjectByName(const BSFixedString& arName);
 };
 
-// FlattenedBone: a bone entry (not used in this function)
-class FlattenedBone {
-};
+class FlattenedBone;
 
 // BSFlattenedBoneTree: the bone tree
 class BSFlattenedBoneTree : public NiNode {
@@ -1613,23 +1606,23 @@ int BSFlattenedBoneTree_lambda_0a73bcf7_operator_call(TraversalVisitor* visitor,
 int BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BSFlattenedBoneTree_lambda_0a73bcf7_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BSFlattenedBoneTree_lambda_0a73bcf7_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_0a73bcf7(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x141ba2d90  bsmain/bsnodevisitation.h:431
@@ -1641,23 +1634,23 @@ int BSFlattenedBoneTree_lambda_697500f7_operator_call(TraversalVisitor* visitor,
 int BSVisit_TraverseScenegraphAVObjects_lambda_697500f7(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BSFlattenedBoneTree_lambda_697500f7_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BSFlattenedBoneTree_lambda_697500f7_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_697500f7(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_697500f7(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 
 // @f4 0x141ba2e60  bscore/BSScrapArray.inl:35
@@ -1883,10 +1876,6 @@ int BSTHashMapBase_CopyKV_operator_call_int(void* apArg1)
 }
 
 // @f4 0x141ba3230
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFlattenedBoneTree_dtor(void*, int);
 
 void* BSFlattenedBoneTree_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1894,11 +1883,7 @@ void* BSFlattenedBoneTree_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFlattenedBoneTree_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -1923,10 +1908,6 @@ struct NiNode
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*, int);
 
 void* BSFlattenedBoneTree_FlattenedBone_scalar_deleting_dtor(FlattenedBone* apArg1, int apArg2)
@@ -1934,19 +1915,15 @@ void* BSFlattenedBoneTree_FlattenedBone_scalar_deleting_dtor(FlattenedBone* apAr
     BSFixedString_dtor(&apArg1->Name, apArg2);
     if (apArg1->spGBNode != 0)
     {
-        NiNode* value2 = apArg1->spGBNode;
+        NiNode* oldGbNode = apArg1->spGBNode;
         if (_InterlockedDecrement((long*)&apArg1->spGBNode->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldGbNode->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2052,22 +2029,22 @@ bool CanBeCollapsed(const NiNode& arNode)
 
 // @f4 0x141ba3410  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_ChildBoneAccum_BSScrapArrayAllocator_Clear {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_ChildBoneAccum_BSScrapArrayAllocator_Clear(bool enable);
 };
 
-void NiCamera::BSTArray_ChildBoneAccum_BSScrapArrayAllocator_Clear(bool abFreeMemory)
+void BSTArray::BSTArray_ChildBoneAccum_BSScrapArrayAllocator_Clear(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }
@@ -2145,8 +2122,8 @@ bool NiObject::NiObject_IsFinalKindOf_BSFlattenedBoneTree(const TypeInfo* pkRTTI
 
 // @f4 0x141ba3530  gamebryo/corelibs/nimain/NiObject.h:152
 namespace ns_NiObject_IsFinalKindOf_BSFlattenedBoneTree_2 {
-struct TypeInfo; struct NiObject { virtual void slot0(); virtual void DeleteThis(); virtual const TypeInfo* GetType() const; };
-bool NiObject_IsFinalKindOf_BSFlattenedBoneTree_2(const TypeInfo* pkRTTI,const NiObject* pkObject) { if(!pkObject) return false; return pkObject->GetType()==pkRTTI; }
+struct TypeInfo; struct NiObject { virtual void slot0(); virtual void DeleteThis(); virtual const TypeInfo* GetRTTI() const; };
+bool NiObject_IsFinalKindOf_BSFlattenedBoneTree_2(const TypeInfo* pkRTTI,const NiObject* pkObject) { if(!pkObject) return false; return pkObject->GetRTTI()==pkRTTI; }
 }   // namespace ns_NiObject_IsFinalKindOf_BSFlattenedBoneTree_2
 
 // @f4 0x141ba35d0  bscore/bsthashmap.h:228

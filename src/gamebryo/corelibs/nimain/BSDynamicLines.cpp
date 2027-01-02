@@ -52,13 +52,13 @@ void BSDynamicLines::CopyMembers(BSDynamicLines * pkDest, NiCloningProcess & kCl
     BSGeometry_SetRendererData(a1,*(uint64_t *)(self + 0x148));
     *(uint16_t *)(a1 + 0x160) = *(uint16_t *)(self + 0x160);
     *(uint16_t *)(a1 + 0x162) = *(uint16_t *)(self + 0x162);
-    uint32_t v1 = *(uint32_t *)(self + 0x170);
-    if (v1 != *(uint32_t *)(a1 + 0x170)) {
+    uint32_t dynamicDataSize = *(uint32_t *)(self + 0x170);
+    if (dynamicDataSize != *(uint32_t *)(a1 + 0x170)) {
         NiFree((void *)(*(uint8_t **)(a1 + 0x180)));
-        v2 = ((uint8_t *)(NiMalloc((uint64_t)v1)));
+        v2 = ((uint8_t *)(NiMalloc((uint64_t)dynamicDataSize)));
         *(uint8_t **)(a1 + 0x180) = v2;
     }
-    *(uint32_t *)(a1 + 0x170) = v1;
+    *(uint32_t *)(a1 + 0x170) = dynamicDataSize;
 
     memcpy_s(*(uint8_t **)(a1 + 0x180),(uint64_t)*(uint32_t *)(self + 0x170),*(uint8_t **)(self + 0x180), (uint64_t)*(uint32_t *)(self + 0x170));
 }
@@ -95,8 +95,8 @@ class BSDynamicLines : public BSGeometry
 public:
     virtual void LoadBinary(NiStream& kStream); // src: PC_PDB_2019 0x1429769f0
     uint8_t pad8[0x158];
-    uint16_t usVertexCount; // src: PDB 1.10.155
     uint16_t usLineCount; // src: PDB 1.10.155
+    uint16_t usVertexCount; // src: PDB 1.10.155
     uint8_t pad164[0xc];
     union
     {
@@ -145,8 +145,8 @@ void BSDynamicLines::LoadBinary(NiStream& kStream)
 
     IRendererResourceManager* manager = IRendererResourceManager_pInstance;
     void** vtable = manager->vtable;
-    uint32_t vertexCount = usVertexCount * 2;
-    uint32_t lineCount = usLineCount;
+    uint32_t vertexCount = usLineCount * 2;
+    uint32_t lineCount = usVertexCount;
     uint64_t desc = BSGeometry::GetVertexDesc();
     void* result = ((CreateLineShapeFn)vtable[20])(IRendererResourceManager_pInstance, kStream, desc, lineCount, vertexCount);
     BSGeometry_SetRendererData(this, result);
@@ -463,7 +463,7 @@ virtual void IncRefLines();
 virtual void DecRefLines();
 virtual void IncRefDynamicLines();
 virtual void DecRefDynamicLines(void*);};extern IRendererResourceManager* IRendererResourceManager_pInstance;extern void NiFree(void*);
-struct MemoryManager {void MemoryManager_UpdateInitState(int*);void Deallocate(void*,bool);};extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;extern const unsigned char BSDynamicLines_vftable[];
+extern const unsigned char BSDynamicLines_vftable[];
 // src: RTTI BSDynamicLines. Explicit ABI storage view; component headers remain unknown.
 class NiTimeController;
 class NiExtraDataContainer;
@@ -518,7 +518,7 @@ void* field168;
 void* field170;
 void* field178;
 void* pDynamicData;void BSGeometry_SetRendererData(void*);void BSLines_dtor();BSDynamicLines* BSDynamicLines_scalar_deleting_dtor(unsigned);};
-BSDynamicLines* BSDynamicLines::BSDynamicLines_scalar_deleting_dtor(unsigned flags){vtable=BSDynamicLines_vftable;if(pDynamicData)NiFree(pDynamicData);if(pRendererData){IRendererResourceManager_pInstance->DecRefDynamicLines(pRendererData);BSGeometry_SetRendererData(0);}BSLines_dtor();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,true);}return this;}
+BSDynamicLines* BSDynamicLines::BSDynamicLines_scalar_deleting_dtor(unsigned flags){vtable=BSDynamicLines_vftable;if(pDynamicData)NiFree(pDynamicData);if(pRendererData){IRendererResourceManager_pInstance->DecRefDynamicLines(pRendererData);BSGeometry_SetRendererData(0);}BSLines_dtor();if(flags&1){MemoryManager::Instance().Deallocate(this,true);}return this;}
 }   // namespace ns_BSDynamicLines_scalar_deleting_dtor
 
 // @f4 0x142977140  gamebryo/corelibs/nimain/BSDynamicLines.h:30

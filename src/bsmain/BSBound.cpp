@@ -7,6 +7,9 @@
 #include "Setting.h"
 #include "types/NiStream.h"
 #include "NiPoint3.h"
+#include "types/BSBound.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141cd76e0  bsmain/BSBound.cpp:39
 namespace ns_BSBound_CreateClone {
@@ -124,12 +127,8 @@ void BSBound_SaveBinary(uint64_t self, uint64_t arStream)
 
 // @f4 0x141cd7880  bsmain/BSBound.cpp:127
 namespace ns_BSBound_CreateObject {
-extern int MemoryManager_Instance_uiinitFence;
 extern int BSFixedString_QEmptyString_local_static_guard;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char BSFixedString_QEmptyString_empty[];
-void* MemoryManager_Allocate(void*, int, int, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_ctor_char(void*, void*);
 void* NiExtraData_SetName(void*, void*);
 void* BSBound_ctor(void*);
@@ -138,20 +137,15 @@ void atexit_BSFixedString_QEmptyString_empty();
 
 void* BSBound_CreateObject()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
+    void* memory = operator new(0 + 0x30);
+    void* pb;
+    if (memory != 0)
     {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result2 = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0 + 0x30, 0, 0);
-    void* value5;
-    if (result2 != 0)
-    {
-        void* result3 = BSBound_ctor(result2);
-        value5 = result3;
+        pb = BSBound_ctor(memory);
     }
     else
     {
-        value5 = 0;
+        pb = 0;
     }
     if ((BSFixedString_QEmptyString_local_static_guard & 1) == 0)
     {
@@ -159,8 +153,8 @@ void* BSBound_CreateObject()
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    NiExtraData_SetName(value5, BSFixedString_QEmptyString_empty);
-    return value5;
+    NiExtraData_SetName(pb, BSFixedString_QEmptyString_empty);
+    return pb;
 }
 }   // namespace ns_BSBound_CreateObject
 
@@ -279,10 +273,6 @@ BSBound* BSBound_ctor(BSBound* self)
 
 // @f4 0x141cd7a40
 namespace ns_BSBound_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiExtraData_dtor(void*, int);
 
 void* BSBound_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -290,11 +280,7 @@ void* BSBound_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiExtraData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -356,9 +342,10 @@ extern "C" void BSBound_SetCenter(TargetStruct* dest, SourceStruct* arCenter)
 // @f4 0x141cd7b00  bsmain/BSBound.h:69
 // src: PDB 1.10.155 name BSBound::SetExtents; description (ours): copies the observed fields in order.
 void BSBound_SetExtents(uint32_t* dest, const uint32_t* arExtents) {
-    dest[9] = arExtents[0];
-    dest[10] = arExtents[1];
-    dest[11] = arExtents[2];
+    BSBound* pThis = reinterpret_cast<BSBound*>(dest);
+    reinterpret_cast<uint32_t&>(pThis->Extents.x) = arExtents[0];
+    reinterpret_cast<uint32_t&>(pThis->Extents.y) = arExtents[1];
+    reinterpret_cast<uint32_t&>(pThis->Extents.z) = arExtents[2];
 }
 
 // @f4 0x142af4d80  bsmain/BSBound.cpp:29

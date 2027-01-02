@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include <xmmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include "shared/DispatchObject.h"
@@ -14,8 +14,8 @@ struct Arg1;
 struct Object
 {
 	char pad00[0x50];
-	unsigned char u50;
-	unsigned char u51;
+	unsigned char m_bObserveNoSortHint;
+	unsigned char m_bSortByClosestPoint;
 };
 
 struct Arg1
@@ -30,8 +30,8 @@ void NiBackToFrontAccumulator_CopyMembers();
 void NiAlphaAccumulator_CopyMembers(Object* apThis, Arg1* apArg1)
 {
 	NiBackToFrontAccumulator_CopyMembers();
-	apArg1->m_bObserveNoSortHint = apThis->u50;
-	unsigned char u512 = apThis->u51;
+	apArg1->m_bObserveNoSortHint = apThis->m_bObserveNoSortHint;
+	unsigned char u512 = apThis->m_bSortByClosestPoint;
 	apArg1->m_bSortByClosestPoint = u512;
 }
 
@@ -89,12 +89,8 @@ struct NiAlphaAccumulator {
 };
 
 extern __declspec(thread) int32_t etMemContextS;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const AlphaAccumulatorDispatch NiAlphaAccumulator_vftable;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 void NiBackToFrontAccumulator_ctor(NiAlphaAccumulator* accumulator);
 
 struct AllocationContext {
@@ -127,10 +123,8 @@ NiAlphaAccumulator* NiAlphaAccumulator_CreateObject()
 {
     AllocationContext allocation;
     allocation.Enter(0x3b);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiAlphaAccumulator), 0, false);
+    void* memory = operator new(sizeof(NiAlphaAccumulator));
     NiAlphaAccumulator* result = memory ? CreateAccumulator(memory) : 0;
     allocation.Leave();
     return result;
@@ -202,12 +196,6 @@ void CreateNS_NiAlphaAccumulator_Create(void)
 
 // @f4 0x141bcfa50
 namespace ns_NiAlphaAccumulator_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void NiBackToFrontAccumulator_dtor(void* object);
 
@@ -224,9 +212,7 @@ void* NiAlphaAccumulator::NiAlphaAccumulator_scalar_deleting_dtor(unsigned int f
 {
 	this->NiAlphaAccumulator::~NiAlphaAccumulator();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }

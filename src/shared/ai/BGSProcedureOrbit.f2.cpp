@@ -187,31 +187,31 @@ void BGSProcedureOrbit::ProcessHigh(BGSProcessContext &arContext) const
     state->request.clear();
   }
   if ((actor->state & 0x1c000) == 0x8000) {
-    bool needsPath = true;
+    bool bsubmitNewRequest = true;
     if (state->request.ptr) {
       RequestPtr<MovementControllerNPC> controller(actor->QMovementControllerNPC());
       if (controller) {
-        IMovementQueryPathingState *pathing =
+        IMovementQueryPathingState *pqueryPathingState =
             controller.ptr->GetInterface(&IMovementQueryPathingState_TypeString);
-        if (pathing) {
+        if (pqueryPathingState) {
           RequestPtr<BSPathingRequest> current;
-          pathing->GetCurrentRequest(current);
+          pqueryPathingState->GetCurrentRequest(current);
           if (current.ptr && state->request.ptr == current.ptr) {
-            needsPath = false;
-            if (pathing->GoalReached(current) == 1) {
-              needsPath = true;
+            bsubmitNewRequest = false;
+            if (pqueryPathingState->GoalReached(current) == 1) {
+              bsubmitNewRequest = true;
               arContext.SetNodeSucceeded();
             } else
-              needsPath = pathing->GoalFailed(current) == 1;
+              bsubmitNewRequest = pqueryPathingState->GoalFailed(current) == 1;
           }
         }
       }
     }
-    if (!needsPath)
+    if (!bsubmitNewRequest)
       return;
     ScopedMemoryTag tag;
-    IAIWorldLocation *location = state->location;
-    if (location) {
+    IAIWorldLocation *ploc = state->location;
+    if (ploc) {
       BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter->LogPathing();
       IPackageData *maxData = Parameters.GetParam(2, arContext.Data());
       IPackageData *minData = Parameters.GetParam(1, arContext.Data());
@@ -222,7 +222,7 @@ void BGSProcedureOrbit::ProcessHigh(BGSProcessContext &arContext) const
         hi = lo;
         lo = t;
       }
-      NiPoint3 centerPos(location->GetLocation());
+      NiPoint3 centerPos(ploc->GetLocation());
       float fgoalRadius = BSRandom::Float(lo, hi);
       IPackageData *height = Parameters.GetParam(3, arContext.Data());
       centerPos.z += height ? height->GetValue() : 1000.0f;
@@ -234,8 +234,8 @@ void BGSProcedureOrbit::ProcessHigh(BGSProcessContext &arContext) const
                            : PathingRequestFlyOrbit::Negative;
       RequestPtr<PathingRequestFlyOrbit> sprequest(new (operator_new(
           sizeof(PathingRequestFlyOrbit))) PathingRequestFlyOrbit(fgoalRadius, dir));
-      actor->BuildRequest(sprequest, centerPos, location->GetCell(),
-                           location->GetWorldSpace(), fgoalRadius, 0, false);
+      actor->BuildRequest(sprequest, centerPos, ploc->GetCell(),
+                           ploc->GetWorldSpace(), fgoalRadius, 0, false);
       sprequest.ptr->actor = actor->TESObjectREFR_GetHandle();
       if (actor->SetPathfindingGoal(sprequest))
         state->request.set(sprequest.ptr);

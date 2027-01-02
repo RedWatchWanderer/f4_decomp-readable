@@ -22,6 +22,7 @@
 #include "types/NiVisibleArray.h"
 #include "types/BSCullingProcess.h"
 #include "types/BSMultiBoundShape.h"
+#include "MemoryManager.h"
 
 // @f4 0x140694f80  shared/speedtree/BSTreeManager.cpp:114
 namespace ns_BSTreeManager_dtor {
@@ -65,16 +66,6 @@ enum ENUM_LOD_MULT {
     LOD_MULT_SKY_CELL = 10,
     LOD_MULT_TOTAL = 11
 };
-
-class BSFadeNode {
-public:
-    void SetLODMultType(ENUM_LOD_MULT eLODFadeMult);  // src: PC_PDB_2019
-
-    char _pad0[0x110];
-    unsigned __int64 uiUserData;  // src: PDB 1.10.155 (inherited from NiAVObject)
-    char _pad118[0xA8];
-};
-
 
 // The leaf-animation parameters reached through the user-data pointer.
 struct LeafAnimParameters {
@@ -144,30 +135,6 @@ void BSTreeManager::AddTree(BSLeafAnimNode* apTreeNode)
 
 // @f4 0x1406957c0  shared/speedtree/BSTreeManager.cpp:552
 namespace ns_BSTreeManager_RemoveTree {
-// The engine heap.  src: PC_PDB_2019 (class name)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: PC_PDB_2019 (class name)
 
 // src: PC_PDB_2019 (class name)
@@ -186,7 +153,7 @@ extern NiRTTI BSTreeNode_ms_RTTI;
 class BaseTreeData
 {
 public:
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     // src: PC_PDB_2019 0x140347bf0
     ~BaseTreeData();
@@ -408,13 +375,6 @@ struct Unknown_ContextScope {
 class NiVisibleArray;
 class BSMultiBoundShape;
 
-
-// A transform.  src: PC_PDB_2019 NiTransform
-struct NiTransform {
-    NiMatrix3 m_Rotate;
-    NiPoint3 m_Translate;
-    float m_fScale;
-};
 
 // A scene graph object with a transform.  src: PC_PDB_2019 NiAVObject
 class NiAVObject {

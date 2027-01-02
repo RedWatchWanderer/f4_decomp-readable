@@ -34,6 +34,7 @@
 #include "types/CombatDelegateBase.h"
 #include "types/CombatEventSource.h"
 #include "enums/BSContainer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1410f7a60  game/ai/combat/CombatBehaviorCloseMovement.cpp:187
 namespace ns_CombatBehaviorContextCloseMovement_CheckShouldFallbackToRanged {

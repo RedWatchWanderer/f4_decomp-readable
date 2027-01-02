@@ -3,27 +3,17 @@
 #include <string.h>
 #include "shared/BSBitReader.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
 
 extern const void* const BSScript_Internal_CachedErrorMessageImpl_lambda_e24d17b2_vftable[];
 extern const void* const std_Func_impl_vftable_lambda_4651b87c[];
 extern const void* const std_Func_impl_vftable_lambda_c295031e[];
 extern const void* const std_Func_impl_vftable_lambda_a448cbea[];
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 class ScrapHeap;
 void BSFixedString_ctor(BSFixedString*);
 void BSFixedString_dtor(BSFixedString*);
-ScrapHeap* MemoryManager_GetThreadScrapHeap(char*);
-void MemoryManager_UpdateInitState(char*, uint32_t*);
 void* ScrapHeap_Allocate(ScrapHeap*, uint64_t, uint64_t);
-
-inline ScrapHeap* GetThreadScrapHeap()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-}
 
 #pragma pack(push, 4)
 struct Argument {
@@ -146,7 +136,7 @@ struct GetElementImpl : FuncImplBase {
 struct GetElementFunction {
     explicit GetElementFunction(GetElementFn aFn)
     {
-        GetElementImpl* p = new (ScrapHeap_Allocate(GetThreadScrapHeap(), sizeof(GetElementImpl), 8)) GetElementImpl(aFn);
+        GetElementImpl* p = new (ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), sizeof(GetElementImpl), 8)) GetElementImpl(aFn);
         Functor__Impl = reinterpret_cast<FuncImpl*>(p);
     }
     ~GetElementFunction()

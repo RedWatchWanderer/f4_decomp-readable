@@ -1,6 +1,6 @@
 // Functions of game/ai/animation/BSDirectAtModifierInterface in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <emmintrin.h>
 #include "NiPoint3.h"
@@ -282,10 +282,6 @@ namespace ns_BSDirectAtModifierInterface_scalar_deleting_dtor {
 extern void* BSTSingletonSDMBase_pinstanceS_BSDirectAtModifierInterface;
 extern const void* const BSDirectAtModifierInterface_vftable[];
 void BSIDirectAtModifierSingleton_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSDirectAtModifierInterface; REASONED; destroys the object and conditionally releases its storage.
 void* DeleteBSDirectAtModifierInterface(void* object, uint32_t flags) {
@@ -293,10 +289,7 @@ void* DeleteBSDirectAtModifierInterface(void* object, uint32_t flags) {
     BSTSingletonSDMBase_pinstanceS_BSDirectAtModifierInterface = nullptr;
     BSIDirectAtModifierSingleton_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }

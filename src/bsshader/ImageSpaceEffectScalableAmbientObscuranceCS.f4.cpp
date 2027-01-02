@@ -24,9 +24,7 @@ template <class T> struct NiTPrimitiveArray {
 };
 class ImageSpaceEffect {
 public:
-  struct EffectInput {
-    int index, mode;
-  };
+  class EffectInput;
   virtual ~ImageSpaceEffect();
   virtual void Render(BSTriShape *, ImageSpaceEffectParam *);
   struct EffectDesc {

@@ -6,6 +6,7 @@
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
@@ -1108,10 +1109,10 @@ void TESObjectREFRSync_REFRSyncController_dtor(REFRSyncController* apArg1)
     }
     if (apArg1->spSourceObject != 0)
     {
-        NiAVObject* value3 = apArg1->spSourceObject;
+        NiAVObject* oldSourceObject = apArg1->spSourceObject;
         if (_InterlockedDecrement((long*)&apArg1->spSourceObject->m_uiRefCount) == 0)
         {
-            value3->DeleteThis();
+            oldSourceObject->DeleteThis();
         }
     }
     NiTimeController_dtor(apArg1);
@@ -1147,11 +1148,7 @@ struct NiAVObject
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char TESObjectREFRSync_REFRSyncController_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* NiTimeController_dtor(void*);
 
 void* TESObjectREFRSync_REFRSyncController_scalar_deleting_dtor(REFRSyncController* apArg1, int apArg2)
@@ -1168,20 +1165,16 @@ void* TESObjectREFRSync_REFRSyncController_scalar_deleting_dtor(REFRSyncControll
     }
     if (apArg1->spSourceObject != 0)
     {
-        NiAVObject* value3 = apArg1->spSourceObject;
+        NiAVObject* oldSourceObject = apArg1->spSourceObject;
         if (_InterlockedDecrement((long*)&apArg1->spSourceObject->m_uiRefCount) == 0)
         {
-            value3->DeleteThis();
+            oldSourceObject->DeleteThis();
         }
     }
     NiTimeController_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

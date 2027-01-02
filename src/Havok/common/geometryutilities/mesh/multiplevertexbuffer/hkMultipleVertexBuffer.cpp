@@ -96,9 +96,9 @@ hkMultipleVertexBuffer::hkMultipleVertexBuffer(hkVertexFormat* format, int numVe
     int value6 = format->m_numElements;
     if (((int)(sub->mc & 0x3fffffff)) < format->m_numElements)
     {
-        int value4 = format->m_numElements;
+        int numElements = format->m_numElements;
         hkArrayUtil_reserve(&tmp, hkContainerHeapAllocator_s_alloc, sub, (format->m_numElements < ((int)((sub->mc & 0x3fffffff) + (sub->mc & 0x3fffffff))) ? (sub->mc & 0x3fffffff) + (sub->mc & 0x3fffffff) : format->m_numElements), 7);
-        value6 = value4;
+        value6 = numElements;
     }
     sub->m8 = value6;
 }
@@ -133,13 +133,7 @@ public:
         int m_lockFlags;            // 0x0c
     };
 
-    struct LockedVertices
-    {
-        char m_buffers[768];
-        int m_numBuffers;
-        int m_numVertices;
-        bool m_isInterleaved;
-    };
+    struct LockedVertices;
 
     virtual void clone();
     virtual void isSharable();
@@ -240,14 +234,7 @@ class hkMeshVertexBuffer : public hkReferencedObject
 {
 	public:
 		struct LockedVertices;
-		struct LockInput
-		{
-			int m_startVertex;
-			int m_numVertices;
-			hkBool m_noWait;
-			hkBool m_contiguousAccess;
-			int m_lockFlags;
-		};
+		struct LockInput;
 		struct PartialLockInput
 		{
 			int m_numLockFlags;
@@ -403,10 +390,7 @@ namespace ns_hkMultipleVertexBuffer_setElementVectorArray {
 
 struct hkMeshVertexBuffer
 {
-    struct LockedVertices
-    {
-        int unk00;
-    };
+    struct LockedVertices;
 };
 
 struct hkMeshVertexBufferUtil
@@ -436,10 +420,7 @@ class hkMultipleVertexBuffer;
 class hkMeshVertexBuffer
 {
 public:
-    struct LockedVertices
-    {
-        uint8_t m_unk000[0x310];  // 784 bytes
-    };
+    struct LockedVertices;
 };
 
 class hkMeshVertexBufferUtil
@@ -734,11 +715,7 @@ public:
     int m_numVertices;
 };
 
-class hkMemoryMeshVertexBuffer
-{
-public:
-    virtual ~hkMemoryMeshVertexBuffer();
-};
+class hkMemoryMeshVertexBuffer;
 
 class hkMultipleVertexBufferLockedElement
 {
@@ -1223,8 +1200,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkMeshVertexBuffer_LockedVertices_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x310);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x310);
 }
 }   // namespace ns_hkMeshVertexBuffer_LockedVertices_operator_new
 
@@ -1237,13 +1214,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

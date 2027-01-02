@@ -11,6 +11,7 @@
 #include <math.h>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <float.h>
 #include <new>
@@ -1021,7 +1022,7 @@ bool Pathing::GetPathingCell(const PathingCellInfo& arCellInfo, BSTSmartPointer<
         }
         else
         {
-            void* pMemory = MemoryManager::Instance().Allocate(0x18, 0, false);
+            void* pMemory = operator new(0x18);
             if (pMemory != nullptr)
             {
                 PathingCell* pNewCell = new (pMemory) PathingCell(static_cast<const Position*>(&arCellInfo));
@@ -1069,7 +1070,7 @@ public:
     }
 };
 
-class TESBoundObject : public TESForm {};
+class TESBoundObject;
 struct OBJ_REFR {
     NiPoint3A angle;
     NiPoint3A location;

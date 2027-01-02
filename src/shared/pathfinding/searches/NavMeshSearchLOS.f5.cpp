@@ -17,6 +17,7 @@
 #include "shared/BSTObjectArenaHeapAlloc.h"
 #include "enums/EDGE_EXTRA_INFO_TYPE.h"
 #include "enums/CREATE_ASTARNODE_RESULT.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14078aed0  shared/pathfinding/searches/NavMeshSearchLOS.cpp:170
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -35,7 +36,7 @@ struct BSFastNavmeshEdgeHandle;
 class BSNavmesh : public BSIntrusiveRefCounted {
 public:
   virtual ~BSNavmesh();
-  virtual unsigned GetID() const;
+  virtual unsigned QNavmeshID() const;
   bool GetMatchingEdge(unsigned short ausTriangleIndex, int aiEdgeIndex,
                        BSNavmesh *&arpReturnNavMesh,
                        unsigned short &arOtherTriangleIndex,
@@ -213,7 +214,7 @@ extern bool BSPathingLockDataUtils_CanActorOpenClosedDoorsOnNavmeshTriangle(BSNa
                           float &arfOutCost);
 static inline unsigned __int64 nodeKey(BSNavmesh *mesh,
                                        unsigned short triangle) {
-  return (mesh->GetID() << 16) | static_cast<unsigned __int64>(triangle);
+  return (mesh->QNavmeshID() << 16) | static_cast<unsigned __int64>(triangle);
 }
 template <class Data, class Link, int N>
 class AStarSearch : public AStarSearchBase {
@@ -286,7 +287,7 @@ bool NavMeshSearchLOS::GetNodeConnections(const Node *apNode,
       continue;
     if (potherMesh != apNode->NodeData.pNavMesh) {
       BSPathingLOSMap *map = spLOSMap;
-      if (!map->IsNavMeshInMap(potherMesh->GetID()))
+      if (!map->IsNavMeshInMap(potherMesh->QNavmeshID()))
         continue;
     }
     if (potherMesh->Triangle(usotherTri).ucTraversalFlags & 8) {
@@ -325,7 +326,7 @@ bool NavMeshSearchLOS::GetNodeConnections(const Node *apNode,
       deltaToGoal.Unitize();
       deltaToNode.Unitize();
       fcost *= 1.0f - deltaToNode.Dot(deltaToGoal);
-      fcost = fcost > 0.0f ? fcost : 0.0f;
+      fcost = BSMAX(fcost, 0.0f);
     }
     fcost = (apNode->fCost + fcost) * (1.0f + avoidance);
     Node *pnode;

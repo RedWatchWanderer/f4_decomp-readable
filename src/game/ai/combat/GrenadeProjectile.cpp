@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include "BSHandleRefObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include "hkPlanarPrelude.h"
 #include "NiPoint3.h"
@@ -87,8 +88,6 @@ struct GrenadeProjectile
 	unsigned __int64 pDecalGroup;
 };
 
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern void* GrenadeProjectile_vftable_TESForm[];
 extern void* GrenadeProjectile_vftable_BSHandleRefObject[];
 extern void* GrenadeProjectile_vftable_BSActiveGraphIfInactiveEvent[];
@@ -99,7 +98,6 @@ extern void* GrenadeProjectile_vftable_IKeywordFormBase[];
 extern void* GrenadeProjectile_vftable_ActorValueOwner[];
 void BGSDecalGroup_RemoveAllDecals(unsigned __int64);
 void BGSDecalGroup_dtor(unsigned __int64);
-void MemoryManager_UpdateInitState(void*, void*);
 void Projectile_dtor(GrenadeProjectile*);
 
 void GrenadeProjectile_dtor(GrenadeProjectile* apThis)
@@ -121,11 +119,7 @@ void GrenadeProjectile_dtor(GrenadeProjectile* apThis)
 	if (u2703)
 	{
 	BGSDecalGroup_dtor(u2703);
-	if (MemoryManager_Instance_uiinitFence != 2)
-	{
-	MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	}
-	MemoryManager_Instance_cbuffer.Deallocate((void*)u2703, false);
+	operator delete((void*)u2703);
 	}
 	Projectile_dtor(apThis);
 }
@@ -2337,11 +2331,6 @@ template void InstantiateVtable<GrenadeProjectile>();
 
 // @f4 0x140fba830
 namespace ns_GrenadeProjectile_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class GrenadeProjectile;
 
 void GrenadeProjectile_dtor(GrenadeProjectile* object);  // GrenadeProjectile's destructor
@@ -2352,10 +2341,7 @@ void* ScalarDeletingDestructor(GrenadeProjectile* object, unsigned int flags)
 {
     GrenadeProjectile_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

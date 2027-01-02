@@ -12,6 +12,9 @@
 #include "shared/NiColor.h"
 #include "NiExtraData.h"
 #include "types/NiRTTI.h"
+#include "types/NiColorExtraData.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141bd0e80  gamebryo/corelibs/nimain/NiColorExtraData.cpp:54
 struct Object;
@@ -199,10 +202,11 @@ NiColorExtraData::NiColorExtraData(NiColor kColor)
 // @f4 0x141bd1150  gamebryo/corelibs/nimain/NiColorExtraData.cpp:35
 // src: PDB 1.10.155 name NiColorExtraData::SetValue; description (ours): copies the observed fields in order.
 void NiColorExtraData_SetValue(uint32_t* dest, const uint32_t* kColorA) {
-    dest[6] = kColorA[0];
-    dest[7] = kColorA[1];
-    dest[8] = kColorA[2];
-    dest[9] = kColorA[3];
+    NiColorExtraData* pThis = reinterpret_cast<NiColorExtraData*>(dest);
+    reinterpret_cast<uint32_t&>(pThis->m_kColorA.r) = kColorA[0];
+    reinterpret_cast<uint32_t&>(pThis->m_kColorA.g) = kColorA[1];
+    reinterpret_cast<uint32_t&>(pThis->m_kColorA.b) = kColorA[2];
+    reinterpret_cast<uint32_t&>(pThis->m_kColorA.a) = kColorA[3];
 }
 
 // @f4 0x141bd1170  gamebryo/corelibs/nimain/NiColorExtraData.cpp:40
@@ -256,26 +260,15 @@ uint64_t NiColorExtraData_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(NiColorExtraData_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint64_t*>(self + 0x20) = static_cast<uint64_t>(0);
-    const uint32_t value5 = NiColorA_BLACK;
-    *reinterpret_cast<uint32_t*>(self + 0x18) = value5;
-    const uint32_t value7 = NiColorA_BLACK_g;
-    *reinterpret_cast<uint32_t*>(self + 0x1c) = value7;
-    const uint32_t value9 = NiColorA_BLACK_b;
-    *reinterpret_cast<uint32_t*>(self + 0x20) = value9;
-    const uint32_t value11 = NiColorA_BLACK_a;
-    *reinterpret_cast<uint32_t*>(self + 0x24) = value11;
+    *reinterpret_cast<uint32_t*>(self + 0x18) = NiColorA_BLACK;
+    *reinterpret_cast<uint32_t*>(self + 0x1c) = NiColorA_BLACK_g;
+    *reinterpret_cast<uint32_t*>(self + 0x20) = NiColorA_BLACK_b;
+    *reinterpret_cast<uint32_t*>(self + 0x24) = NiColorA_BLACK_a;
     return self;
 }
 
 // @f4 0x141bd1200
 namespace ns_NiColorExtraData_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void NiExtraData_dtor(void* object);
 
@@ -292,9 +285,7 @@ void* NiColorExtraData::NiColorExtraData_scalar_deleting_dtor(unsigned int flags
 {
 	this->NiColorExtraData::~NiColorExtraData();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }

@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer.h"
 #include "NiAVObject.h"
 #include "types/NiCamera.h"
@@ -17,10 +18,6 @@
 
 // @f4 0x1428da760  bsshader/BSShadowParabolicLight.cpp:29
 namespace ns_BSShadowParabolicLight_ctor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
 extern unsigned int BSGraphics_RenderTargetManager_QShadowMapArrayDepthStencil(void *self);
 namespace BSGraphics { class RenderTargetManager; }
 extern BSGraphics::RenderTargetManager BSGraphics_gRenderTargetManager;
@@ -37,11 +34,6 @@ struct MemoryContext {
 
 class NiMemObject {
 public:
-  static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-  }
 };
 
 class NiRefObject : public NiMemObject {
@@ -84,9 +76,7 @@ class NiCamera : public NiRefObject {
 public:
   NiCamera();
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 16, true);
+    return MemoryManager::Instance().Allocate(size, 16, true);
   }
   void SetViewFrustum(const NiFrustum &kFrustum);
   char pad[0x184 - 0x10];

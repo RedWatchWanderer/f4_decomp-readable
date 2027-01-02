@@ -1,7 +1,7 @@
 // Functions of bsmain/BSMultiBound in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "NiPointer.h"
@@ -44,7 +44,6 @@ public:
     virtual NiObject* CreateClone(NiCloningProcess& arCloneData);    // slot 26 (+0xd0)
 
     void CopyMembers(NiObject* apDest, NiCloningProcess& arCloneData); // 0x141b949a0
-    void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
 };
 
 
@@ -74,10 +73,6 @@ NiObject* BSMultiBound::CreateClone(NiCloningProcess& arCloneData)
 
 // @f4 0x141caa7e0  bsmain/BSMultiBound.cpp:158
 namespace ns_BSMultiBound_CreateObject {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state) throw();
-
 class MultiBoundBase_NiObject_ctor {
 public:
     MultiBoundBase_NiObject_ctor() throw();
@@ -115,11 +110,6 @@ public:
 
 BSMultiBound* BSMultiBound_CreateObject()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Instance_cbuffer.Allocate(0x20, 0, false);
-    if (memory)
-        return new (memory) BSMultiBound;
-    return 0;
+    return new BSMultiBound;
 }
 }   // namespace ns_BSMultiBound_CreateObject

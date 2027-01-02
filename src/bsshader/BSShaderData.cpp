@@ -8,7 +8,7 @@
 #include <math.h>
 #include "BSFixedString.h"
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ConstructedObject.h"
 #include "shared/HandleOwner.h"
 #include "shared/NiColor.h"
@@ -487,74 +487,29 @@ public:
 
 void SetupTexturesLightingShader(BSShaderData* self, uint64_t apShaderProp)
 {
-    const uint64_t value101 = *reinterpret_cast<const uint64_t*>(reinterpret_cast<char*>(self) + 0x1d0);
-    const uint64_t value171 = *reinterpret_cast<const uint64_t*>(apShaderProp + 0x58);
+    const uint64_t textureSet =reinterpret_cast<const uint64_t&>(self->spTextureSet);
+    const uint64_t value171 =reinterpret_cast<const uint64_t&>(reinterpret_cast<BSLightingShaderProperty*>(apShaderProp)->pMaterial);
     const uint64_t value241 = *reinterpret_cast<const uint64_t*>(value171 + 0x78);
-    if (value241 != value101) {
-        if (value101 != 0) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value101)->value);
+    if (value241 != textureSet) {
+        if (textureSet != 0) {
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(textureSet)->value);
         }
-        *reinterpret_cast<uint64_t*>(value171 + 0x78) = value101;
+        *reinterpret_cast<uint64_t*>(value171 + 0x78) = textureSet;
         if (value241 != 0) {
             const uint32_t atomicValue541 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value241)->value));
             if (atomicValue541 == 0) {
-                const uint64_t value601 = *reinterpret_cast<const uint64_t*>(value241);
                 reinterpret_cast<NiRefObject*>(value241)->DeleteThis(apShaderProp, value171);
             }
         }
     }
-    const uint64_t value661 = *reinterpret_cast<const uint64_t*>(apShaderProp + 0x58);
-    const uint32_t value701 = self->eClampMode;
-    *reinterpret_cast<uint32_t*>(value661 + 0x70) = value701;
+    const uint64_t value661 =reinterpret_cast<const uint64_t&>(reinterpret_cast<BSLightingShaderProperty*>(apShaderProp)->pMaterial);
+    const uint32_t clampMode = self->eClampMode;
+    *reinterpret_cast<uint32_t*>(value661 + 0x70) = clampMode;
 }
 }   // namespace ns_BSShaderData_SetupTexturesLightingShader
 
 // @f4 0x1427bef50  bsshader/BSShaderData.cpp:543
 namespace ns_BSShaderData_SetupTexturesTallGrassShader {
-struct BSShaderTextureSet {
-    virtual void Unknown00();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void Unknown03();
-    virtual void Unknown04();
-    virtual void IsSwitchNode();
-    virtual void IsFadeNode();
-    virtual void IsMultiBoundNode();
-    virtual void IsGeometry();
-    virtual void IsTriStrips();
-    virtual void IsTriShape();
-    virtual void IsDynamicTriShape();
-    virtual void IsSegmentedTriShape();
-    virtual void IsSubIndexTriShape();
-    virtual void IsNiGeometry();
-    virtual void IsNiTriBasedGeom();
-    virtual void IsNiTriShape();
-    virtual void IsParticlesGeom();
-    virtual void IsParticleSystem();
-    virtual void IsLinesGeom();
-    virtual void IsLight();
-    virtual void IsBhkNiCollisionObject();
-    virtual void IsBhkBlendCollisionObject();
-    virtual void IsBhkRigidBody();
-    virtual void IsBhkLimitedHingeConstraint();
-    virtual void IsbhkNPCollisionObject();
-    virtual void CreateClone();
-    virtual void LoadBinary();
-    virtual void LinkObject();
-    virtual void RegisterStreamables();
-    virtual void SaveBinary();
-    virtual void IsEqual();
-    virtual void ProcessClone();
-    virtual void PostLinkObject();
-    virtual void StreamCanSkip();
-    virtual void GetStreamableRTTI();
-    virtual void GetBlockAllocationSize();
-    virtual void GetGroup();
-    virtual void SetGroup();
-    virtual void IsNiControllerManager();
-    virtual void GetTextureFilenameFS();
-    virtual const char* GetTextureFilename(uint32_t flags);
-};
 
 struct BSShaderData {
     uint8_t base[0x1d0];
@@ -929,13 +884,9 @@ struct BSShaderData {
 };
 static_assert(sizeof(BSShaderData) == 480, "shader data size");
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern const char *BSShaderDataUtils_DefaultRootMaterialName;
 extern const NiColor NiColor_BLACK;
 
-void MemoryManager_UpdateInitState(void *, int *);
-void *MemoryManager_Allocate(void *, size_t, uint32_t, bool);
 BSShaderTextureSet *BSShaderTextureSet_ctor(void *);
 void BSFixedString_ctor(BSFixedString *);
 BSFixedString *BSFixedString_ctor_char(BSFixedString *, const char *);
@@ -1007,9 +958,7 @@ void BSShaderData_LoadBinary(BSShaderData *shaderData, ScrapStreamer &arStreamer
   uint32_t version = 0;
   BSFixedString_ctor(&texName);
   if (!shaderData->spTextureSet) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void *storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSShaderTextureSet), 0, false);
+    void *storage = operator new(sizeof(BSShaderTextureSet));
     BSShaderTextureSet *textures = storage ? BSShaderTextureSet_ctor(storage) : nullptr;
     BSShaderTextureSet *oldTextures = shaderData->spTextureSet;
     if (oldTextures != textures) {
@@ -1701,9 +1650,6 @@ struct BSShaderData {
     bool LoadFromJSON(Value* properties, int32_t materialType);
 };
 
-struct MemoryManager;
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" int32_t MemoryManager_Instance_uiinitFence;
 extern "C" const NiColor NiColor_BLACK;
 const float degreesToRadians = 0.01745329252f;
 extern "C" const char* TILE_U_JSON_NAME;
@@ -1820,8 +1766,6 @@ extern "C" const char* TESSELLATION_DOMINANTUV_JSON_NAME;
 extern "C" const char* TESSELLATION_NORMALS_JSON_NAME;
 extern "C" const char* GRAYSCALE_TO_PALETTE_SCALE_JSON_NAME;
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 BSShaderTextureSet* BSShaderTextureSet_ctor(void* storage);
 void LoadJSONTexture(const char* property, int32_t index, Value* properties, BSTextureSet* textures);
 void ParseColor(const char* text, NiColor* color);
@@ -1900,9 +1844,7 @@ bool BSShaderData::LoadFromJSON(Value* root, int32_t aeShaderType)
     Json_Value_ctor_ValueType(&val, Json::nullValue);
 
     if (!spTextureSet) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BSShaderTextureSet), 0, false);
+        void* storage = operator new(sizeof(BSShaderTextureSet));
         BSTextureSet* textureSet = storage ? BSShaderTextureSet_ctor(storage) : nullptr;
         BSTextureSet* previous = spTextureSet;
         if (previous != textureSet) {
@@ -2159,7 +2101,7 @@ extern "C" void BSShaderData_dtor(void* self);
 
 struct BSGeometry {
     uint8_t unk00[0x138];
-    void* unk138;
+    void* spProperties_1;
 };
 
 struct Vtbl {
@@ -2172,7 +2114,7 @@ extern "C" void BSShaderData_LoadAndApplyMaterialData(BSGeometry* apTarget)
     if (apTarget == nullptr) {
         return;
     }
-    void* psprop = apTarget->unk138;
+    void* psprop = apTarget->spProperties_1;
     if (psprop == nullptr) {
         return;
     }
@@ -2211,12 +2153,12 @@ void BSShaderData::ApplyMaterialData(BSGeometry * apTarget, bool abSwap)
     int64_t *v2;
     uint32_t v3;
     int v4;
-    uint8_t *v5;
+    uint8_t *geometry;
     uint8_t *v6;
     uint8_t *this_00;
     uint8_t *this_01;
 
-    if (((a1 != nullptr) && (v1 = *(uint8_t **)(a1 + 0x138), v1 != nullptr)) && (v3 = ((BSFixedString *)(v1 + 0x10))->QLength(), v3 != 0)) {
+    if (((a1 != nullptr) && (v1 = reinterpret_cast<uint8_t *&>(reinterpret_cast<BSGeometry*>(a1)->spProperties[1]), v1 != nullptr)) && (v3 = ((BSFixedString *)(v1 + 0x10))->QLength(), v3 != 0)) {
         v4 = ((BSShaderProperty *)v1)->QShader();
         this_00 = nullptr;
         if (v4 == 8) {
@@ -2233,8 +2175,8 @@ void BSShaderData::ApplyMaterialData(BSGeometry * apTarget, bool abSwap)
                 ((BSShaderData *)(self))->SetupDataLightingShader((BSLightingShaderProperty *)(this_00));
                 ((BSShaderData *)(self))->SetupTexturesLightingShader((BSLightingShaderProperty *)(this_00));
                 ((BSLightingShaderProperty *)(this_00))->LoadTextureSet(0);
-                v5 = (uint8_t *)((BSGeometry *)a1)->IsGeometry();
-                ((BSLightingShaderProperty *)(this_00))->MakeValidForRendering((BSGeometry *)(v5));
+                geometry = (uint8_t *)((BSGeometry *)a1)->IsGeometry();
+                ((BSLightingShaderProperty *)(this_00))->MakeValidForRendering((BSGeometry *)(geometry));
                 v2 = *(int64_t **)(this_00 + 0x58);
                 if ((v2 != nullptr) && (v4 = ((BSShaderMaterial *)v2)->GetFeature(), v4 == 1)) {
                     if (self[0xa3] != (uint8_t)0x0) {
@@ -2251,7 +2193,7 @@ void BSShaderData::ApplyMaterialData(BSGeometry * apTarget, bool abSwap)
                 ((BSEffectShaderProperty *)(this_01))->LoadTextures(true);
                 ((BSShaderProperty *)(this_01))->SetFlag(0x1d, (*(uint64_t *)(this_01 + 0x30) & 0x4000000000000000) > 0);
             }
-            v6 = *(uint8_t **)(a1 + 0x130);
+            v6 = reinterpret_cast<uint8_t *&>(reinterpret_cast<BSGeometry*>(a1)->spProperties[0]);
             if ((((self[0x78] != (uint8_t)0x0) && (abSwap)) && (this_00 != nullptr)) && (self[0x91] == (uint8_t)0x0)) {
                 self[0x78] = (uint8_t)0x0;
             }
@@ -2422,10 +2364,6 @@ struct BSShaderData {
     void BSShaderData_CopyTemplateData(const BSShaderData& arRhs);
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool aligned);
 NiRefObject* BSShaderTextureSet_ctor(void* storage);
 void BSShaderTextureSet_CopyTextureFileNames(NiRefObject* target, const NiRefObject* source);
 void BSFixedString_operator_assign(BSFixedString* target, const BSFixedString* source);
@@ -2545,9 +2483,7 @@ void BSShaderData::BSShaderData_CopyTemplateData(const BSShaderData& arRhs)
 
     if (arRhs.textureSet) {
         if (!target->textureSet) {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x60, 0, false);
+            void* memory = operator new(0x60);
             target->textureSet = memory ? BSShaderTextureSet_ctor(memory) : 0;
         }
         BSShaderTextureSet_CopyTextureFileNames(target->textureSet, arRhs.textureSet);
@@ -4418,21 +4354,21 @@ int BSShaderData_LoadAndApplyMaterialData(Leaf* leaf);
 
 int TraverseScenegraphGeometries(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (Leaf* pgeom = apAVObject->IsGeometry()) {
             BSShaderData_LoadAndApplyMaterialData(pgeom);
         } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
                 NiAVObject* child = pnode->m_kChildren_m_pBase[i];
-                result = TraverseScenegraphGeometries(child, visitor);
+                econtrol = TraverseScenegraphGeometries(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_7c49c534
 
@@ -4621,10 +4557,6 @@ namespace BSStreamer
 
 // @f4 0x1427c9f70
 namespace ns_BSLightingShaderMaterial_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSLightingShaderMaterialBase_dtor(void*, int);
 
 void* BSLightingShaderMaterial_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -4632,11 +4564,7 @@ void* BSLightingShaderMaterial_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSLightingShaderMaterialBase_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4710,15 +4638,11 @@ void BSLightingShaderProperty::BSLightingShaderProperty_SetBackLightPower(float 
 namespace ns_BSEffectShaderProperty_SetBaseColor_NiColorA {
 void BSEffectShaderProperty_SetBaseColor_NiColorA(BSEffectShaderProperty* self, uint64_t aBaseColor)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aBaseColor);
     const uint64_t value2 = reinterpret_cast<uint64_t>(self->pMaterial);
-    *reinterpret_cast<uint32_t*>(value2 + 0x48) = value1;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x4);
-    *reinterpret_cast<uint32_t*>(value2 + 0x4c) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x8);
-    *reinterpret_cast<uint32_t*>(value2 + 0x50) = value6;
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(aBaseColor + 0xc);
-    *reinterpret_cast<uint32_t*>(value2 + 0x54) = value8;
+    *reinterpret_cast<uint32_t*>(value2 + 0x48) = *reinterpret_cast<const uint32_t*>(aBaseColor);
+    *reinterpret_cast<uint32_t*>(value2 + 0x4c) = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x4);
+    *reinterpret_cast<uint32_t*>(value2 + 0x50) = *reinterpret_cast<const uint32_t*>(aBaseColor + 0x8);
+    *reinterpret_cast<uint32_t*>(value2 + 0x54) = *reinterpret_cast<const uint32_t*>(aBaseColor + 0xc);
 }
 }   // namespace ns_BSEffectShaderProperty_SetBaseColor_NiColorA
 
@@ -4910,17 +4834,13 @@ void BSEffectShaderProperty::SetEnvmapTextureFilename() { BSFixedString_operator
 }   // namespace ns_BSEffectShaderProperty_SetEnvmapTextureFilename
 
 // @f4 0x1427ca0c0  bsshader/shaders/BSEffectShaderProperty.h:159
-void BSEffectShaderProperty_SetFalloffData(uint64_t self, uint64_t aFalloffData)
+void BSEffectShaderProperty_SetFalloffData(BSEffectShaderProperty* self, uint64_t aFalloffData)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(aFalloffData);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(self + 0x58);
-    *reinterpret_cast<uint32_t*>(value2 + 0x38) = value1;
-    const uint32_t value4 = *reinterpret_cast<const uint32_t*>(aFalloffData + 0x4);
-    *reinterpret_cast<uint32_t*>(value2 + 0x3c) = value4;
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(aFalloffData + 0x8);
-    *reinterpret_cast<uint32_t*>(value2 + 0x40) = value6;
-    const uint32_t value8 = *reinterpret_cast<const uint32_t*>(aFalloffData + 0xc);
-    *reinterpret_cast<uint32_t*>(value2 + 0x44) = value8;
+    const uint64_t value2 =reinterpret_cast<const uint64_t&>(self->pMaterial);
+    *reinterpret_cast<uint32_t*>(value2 + 0x38) = *reinterpret_cast<const uint32_t*>(aFalloffData);
+    *reinterpret_cast<uint32_t*>(value2 + 0x3c) = *reinterpret_cast<const uint32_t*>(aFalloffData + 0x4);
+    *reinterpret_cast<uint32_t*>(value2 + 0x40) = *reinterpret_cast<const uint32_t*>(aFalloffData + 0x8);
+    *reinterpret_cast<uint32_t*>(value2 + 0x44) = *reinterpret_cast<const uint32_t*>(aFalloffData + 0xc);
 }
 
 // @f4 0x1427ca0e0  bsshader/shaders/BSLightingShaderProperty.h:437
@@ -5350,15 +5270,10 @@ void BSGrassShaderProperty::SetTextureFile()
 
 // @f4 0x1427ca230  bsshader/shaders/BSLightingShaderProperty.h:330
 namespace ns_BSLightingShaderProperty_SetTextureSet {
-class BSTextureSet {
-public:
-    virtual void Unk00();
-    virtual void DeleteThis();  // slot 1
-    volatile long m_uiRefCount;     // 08
-};
+class BSTextureSet : public NiRefObject {};
 struct Data {
     char pad00[0x78];
-    BSTextureSet* object;  // 78
+    NiPointer<BSTextureSet> object;  // 78
 };
 struct BSLightingShaderProperty {
     char pad00[0x58];
@@ -5370,16 +5285,7 @@ struct BSLightingShaderProperty {
 void BSLightingShaderProperty::SetTextureSet(BSTextureSet* apTextureSet)
 {
     Data* data = pMaterial;
-    BSTextureSet* old = data->object;
-    if (old != apTextureSet) {
-        if (apTextureSet) {
-            _InterlockedIncrement(&apTextureSet->m_uiRefCount);
-        }
-        data->object = apTextureSet;
-        if (old && _InterlockedDecrement(&old->m_uiRefCount) == 0) {
-            old->DeleteThis();
-        }
-    }
+    data->object = apTextureSet;
 }
 }   // namespace ns_BSLightingShaderProperty_SetTextureSet
 

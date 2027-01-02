@@ -7,7 +7,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include <stdlib.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "layout/BSTSmartPointer_StructTypeInfo.h"
 #include "types/BSScript_IComplexType.h"
 
@@ -72,14 +72,22 @@ namespace BSScript
 
 // @f4 0x1426fcb80  bsscript/BSScriptTypeInfo.cpp:31
 namespace ns_BSScript_TypeInfo_ctor_ObjectTypeInfo {
+namespace BSScript
+{
+struct TypeInfo
+{
+    uint64_t pComplexTypeInfo; // +0x0
+};
+}
+
 uint64_t BSScript_TypeInfo_ctor_ObjectTypeInfo(uint64_t self, uint64_t apObjTypeInfo, uint64_t abIsArray)
 {
     if (apObjTypeInfo != 0) {
         if (static_cast<uint8_t>(abIsArray) != 0) {
-            *reinterpret_cast<uint64_t*>(self) = (apObjTypeInfo | 1);
+            reinterpret_cast<BSScript::TypeInfo*>(self)->pComplexTypeInfo = (apObjTypeInfo | 1);
             return self;
         }
-        *reinterpret_cast<uint64_t*>(self) = apObjTypeInfo;
+        reinterpret_cast<BSScript::TypeInfo*>(self)->pComplexTypeInfo = apObjTypeInfo;
         return self;
     }
     *reinterpret_cast<uint32_t*>(self) = (static_cast<uint8_t>(abIsArray) != 0) ? 11 : 1;
@@ -343,18 +351,11 @@ void* std_move_BSScript_IComplexType(void* object)
 // @f4 0x1426fcdf0
 namespace ns_BSScript_IComplexType_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSScript_IComplexType_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSScript_IComplexType_scalar_deleting_dtor(void** self, uint32_t flags) {

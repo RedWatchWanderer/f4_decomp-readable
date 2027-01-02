@@ -3,7 +3,7 @@
 #include "f4_common.h"
 #include "NiRefObject.h"
 #include "BSHandleRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <float.h>
 #include <intrin.h>
@@ -14,9 +14,7 @@
 
 // The engine's global allocation and deallocation, written inline over the memory manager.
 // src: PC_PDB_2019 0x1400030d0
-inline void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
 // src: PC_PDB_2019 0x140003110
-inline void operator delete(void* pointer) { MemoryManager::Instance().Deallocate(pointer, false); }
 
 class HandleManager;
 class BSPathingAvoidNode;
@@ -58,7 +56,7 @@ public:
 		IN_USE_BIT = 1 << (IndexBits + AgeBits)
 	};
 
-	bool IsInUse() const { return (iBits & IN_USE_BIT) != 0; }
+	unsigned int IsInUse() const { return iBits & IN_USE_BIT; }
 	unsigned int QAge() const { return iBits & AGE_MASK; }
 
 	unsigned int iBits;

@@ -2,15 +2,12 @@
 #include "f4_common.h"
 #include <string.h>
 #include "NiPoint3.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/NiAnimationKey.h"
 
 // @f4 0x141c51d30  gamebryo/corelibs/nianimation/NiStepRotKey.cpp:52
 namespace ns_NiStepRotKey_CreateArray {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int*) throw();
 void NiQuaternion_ctor(void* self, float a, float b, float c, float d) throw();
 
 struct Inner
@@ -26,12 +23,6 @@ struct Entry
     Entry() throw() : value(-1.0f) {}
     ~Entry() throw() {}
 
-    static void* operator new[](size_t size) throw()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
-    }
 };
 
 Entry* NiStepRotKey_CreateArray(uint32_t uiNumKeys) throw()
@@ -44,32 +35,14 @@ Entry* NiStepRotKey_CreateArray(uint32_t uiNumKeys) throw()
 namespace ns_NiStepRotKey_Insert {
 class NiAnimationKey;
 
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
 extern bool NiAnimationKey_OkayToInsert(float fTime, class NiAnimationKey const *pkKeys,
                           unsigned int uiNumKeys, unsigned int &uiInsertAt,
                           unsigned char ucSize);
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
-                           unsigned int auiAlignment, bool abAlignmentRequired);
-extern void MemoryManager_Deallocate(MemoryManager *self, void *apMem,
-                          bool abAlignmentRequired);
-inline MemoryManager *KeyMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
 class NiAnimationKey {
 public:
   float m_fTime;
   NiAnimationKey() : m_fTime(-1.0f) {}
   ~NiAnimationKey() {}
-  static void *operator new[](size_t size) throw() {
-    return MemoryManager_Allocate(KeyMemoryManager(), size, 0, false);
-  }
-  static void operator delete[](void *block) {
-    MemoryManager_Deallocate(KeyMemoryManager(), block, false);
-  }
 };
 class NiQuaternion {
 public:

@@ -42,7 +42,7 @@ public:
   unsigned short GetGroup() const { return static_cast<unsigned short>(uiFilter >> 16); }
 };
 
-typedef hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> hknpBodyId;
+struct hknpBodyId : hkHandle<unsigned, 0x7fffffff, struct hknpBodyIdBaseDiscriminant> {};
 typedef hkHandle<unsigned short, 0xffff, struct hknpMaterialIdDiscriminant> hknpMaterialId;
 class hknpCollisionFilter;
 struct hknpCollisionQuery {

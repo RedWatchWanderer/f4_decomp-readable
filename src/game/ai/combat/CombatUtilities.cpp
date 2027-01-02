@@ -111,6 +111,7 @@
 #include "layout/EquippedItem.h"
 #include "shared/BSTTuple.h"
 #include "BSTArray.inl"
+#include "shared/bscoremath.h"
 
 // @f4 0x1410ae0e0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_CombatUtilities_lambda_3917b636_operator_call {
@@ -1585,7 +1586,7 @@ public:
 	virtual void SetRunsInLow();
 	virtual void SetObjectReference();
 	virtual void MoveHavok();
-	virtual NiPoint3 GetVelocity() const;
+	virtual NiPoint3 GetLinearVelocity() const;
 	virtual void ApplyMovementDelta();
 	virtual void SetActionComplete();
 	virtual void SetMovementComplete();
@@ -1641,7 +1642,7 @@ extern float CombatUtilities_fWorldGravity;
 // src: reasoned from PC_PDB_2019 0x1410afe60, CombatUtilities CalculateProjectileTrajectory
 void CombatUtilities_CalculateProjectileTrajectory_Projectile(const Projectile& arProjectile, float afTime, NiPoint3& arTrajectoryLocation)
 {
-	NiPoint3 projectileVelocity = arProjectile.GetVelocity();
+	NiPoint3 projectileVelocity = arProjectile.GetLinearVelocity();
 	float fGravity = arProjectile.GetGravity();
 
 	float fZ = projectileVelocity.z * afTime + arProjectile.position.z;
@@ -2069,7 +2070,7 @@ struct Type;
 struct Type
 {
 	char pad00[0x290];
-	unsigned __int64 u290;
+	unsigned __int64 iLayerFlagA_30;
 };
 
 extern Type* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
@@ -2077,7 +2078,7 @@ extern Type* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
 unsigned __int64 CombatUtilities_GetMovementCollisionLayers()
 {
 
-	return BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->u290 & 0xfffffffffe2faecf;
+	return BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->iLayerFlagA_30 & 0xfffffffffe2faecf;
 }
 }   // namespace ns_CombatUtilities_GetMovementCollisionLayers
 
@@ -2088,7 +2089,7 @@ struct Type;
 struct Type
 {
 	char pad00[0x290];
-	unsigned __int64 u290;
+	unsigned __int64 iLayerFlagA_30;
 };
 
 extern Type* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
@@ -2096,7 +2097,7 @@ void CalculateLOSInternal(unsigned __int64, unsigned __int64, unsigned __int64, 
 
 void CombatUtilities_CalculateMovementLOS(unsigned __int64 arActor, unsigned __int64 arStartLocation, unsigned __int64 arEndLocation, unsigned __int64 apHitLocation, unsigned __int64 apRefHit, unsigned __int64 apDistanceFraction)
 {
-	CalculateLOSInternal(arActor, arStartLocation, arEndLocation, BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->u290 & 0xfffffffffe2faecf, apHitLocation, apRefHit, apDistanceFraction);
+	CalculateLOSInternal(arActor, arStartLocation, arEndLocation, BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->iLayerFlagA_30 & 0xfffffffffe2faecf, apHitLocation, apRefHit, apDistanceFraction);
 }
 }   // namespace ns_CombatUtilities_CalculateMovementLOS
 
@@ -2216,7 +2217,7 @@ struct Type;
 struct Type
 {
 	char pad00[0x290];
-	unsigned __int64 u290;
+	unsigned __int64 iLayerFlagA_30;
 };
 
 extern Type* BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter;
@@ -2224,7 +2225,7 @@ void CalculateLOSInternal(unsigned int, unsigned __int64, unsigned __int64, unsi
 
 void CombatUtilities_CalculateObstacleLOS(unsigned __int64 arStartLocation, unsigned __int64 arEndLocation, unsigned __int64 apHitLocation, unsigned __int64 apRefHit, unsigned __int64 apDistanceFraction)
 {
-	CalculateLOSInternal(0, arStartLocation, arEndLocation, BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->u290 & 0xffffffffbe2faecf, apHitLocation, apRefHit, apDistanceFraction);
+	CalculateLOSInternal(0, arStartLocation, arEndLocation, BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->iLayerFlagA_30 & 0xffffffffbe2faecf, apHitLocation, apRefHit, apDistanceFraction);
 }
 }   // namespace ns_CombatUtilities_CalculateObstacleLOS
 
@@ -3123,15 +3124,15 @@ extern const float fCombatPathingHeightOffsetMult_uValue_str;
 float CombatUtilities_CalculatePathingHeightOffset(const NiPoint3& arLocation1, const NiPoint3& arLocation2, float afLocationHeight1, float afLocationHeight2) {
     float aZ = arLocation1.z;
     float bZ = arLocation2.z;
-    float gap;
+    float fheightOffset;
     if (!(aZ + afLocationHeight1 >= bZ)) {
-        gap = bZ - aZ - afLocationHeight1;
+        fheightOffset = bZ - aZ - afLocationHeight1;
     } else if (!(bZ + afLocationHeight2 >= aZ)) {
-        gap = aZ - bZ - afLocationHeight2;
+        fheightOffset = aZ - bZ - afLocationHeight2;
     } else {
-        gap = 0.0f;
+        fheightOffset = 0.0f;
     }
-    return fCombatPathingHeightOffsetMult_uValue_str * gap;
+    return fCombatPathingHeightOffsetMult_uValue_str * fheightOffset;
 }
 }   // namespace ns_CombatUtilities_CalculatePathingHeightOffset
 
@@ -3472,11 +3473,11 @@ float CombatUtilities::CalculateBoundDistanceSquared(const TESObjectREFR& arRef,
 #pragma pop_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
 
 // @f4 0x1410b72a0  game/ai/combat/CombatUtilities.cpp:2738
-void CombatUtilities_IsActorMovingAway_NiPoint3(unsigned __int64, unsigned __int64);
+bool CombatUtilities_IsActorMovingAway_NiPoint3(unsigned __int64, unsigned __int64);
 
-void CombatUtilities_IsActorMovingAway(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+bool CombatUtilities_IsActorMovingAway(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
-	CombatUtilities_IsActorMovingAway_NiPoint3(auiArg0, auiArg1 + 0xd0);
+	return CombatUtilities_IsActorMovingAway_NiPoint3(auiArg0, auiArg1 + 0xd0);
 }
 
 // @f4 0x1410b72c0  game/ai/combat/CombatUtilities.cpp:2712
@@ -3502,90 +3503,6 @@ namespace MagicSystem { enum CastingSource; }
 // Virtual slot names come from the symbol map (TESForm and TESObjectREFR vtables);
 // slots it does not name are UnknownVirtual<offset>. Parameter names are guesses.
 class TESFileArray;
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    virtual void UnknownVirtual008();
-    virtual void UnknownVirtual010();
-    virtual void UnknownVirtual018();
-    virtual void UnknownVirtual020();
-    virtual void UnknownVirtual028();
-    virtual void CopyComponent(BaseFormComponent* component);
-    virtual void InitializeData();
-    virtual void ClearData();
-    virtual bool Load(TESFile* file);
-    virtual void UnknownVirtual050();
-    virtual bool LoadEdit(TESFile* file);
-    virtual TESForm* CreateDuplicateForm(bool createEditorID, BSTHashMap<TESForm*, TESForm*, BSTDefaultScatterTable>* map);
-    virtual bool AddChange(int flags);
-    virtual void UnknownVirtual070();
-    virtual void UnknownVirtual078();
-    virtual bool CheckSaveGame(BGSSaveFormBuffer* buf) const;
-    virtual void SaveGame(BGSSaveFormBuffer* buf);
-    virtual void LoadGame(BGSLoadFormBuffer* buf);
-    virtual void InitLoadGame(BGSLoadFormBuffer* buf);
-    virtual void FinishLoadGame(BGSLoadFormBuffer* buf);
-    virtual void Revert(BGSLoadFormBuffer* buf);
-    virtual void InitItemImpl();
-    virtual void UnknownVirtual0B8();
-    virtual void UnknownVirtual0C0();
-    virtual void UnknownVirtual0C8();
-    virtual void GetFormDetailedString(char* buffer, unsigned int size) const;
-    virtual void UnknownVirtual0D8();
-    virtual void UnknownVirtual0E0();
-    virtual void UnknownVirtual0E8();
-    virtual void UnknownVirtual0F0();
-    virtual void UnknownVirtual0F8();
-    virtual void UnknownVirtual100();
-    virtual void UnknownVirtual108();
-    virtual bool GetObstacle() const;
-    virtual void UnknownVirtual118();
-    virtual void UnknownVirtual120();
-    virtual void UnknownVirtual128();
-    virtual void UnknownVirtual130();
-    virtual void UnknownVirtual138();
-    virtual void SetDelete(bool deleted);
-    virtual void SetAltered(bool altered);
-    virtual void UnknownVirtual150();
-    virtual void UnknownVirtual158();
-    virtual void UnknownVirtual160();
-    virtual void UnknownVirtual168();
-    virtual void UnknownVirtual170();
-    virtual void UnknownVirtual178();
-    virtual void UnknownVirtual180();
-    virtual void UnknownVirtual188();
-    virtual void UnknownVirtual190();
-    virtual void UnknownVirtual198();
-    virtual void UnknownVirtual1A0();
-    virtual const char* GetTextForParsedSubTag(const BSFixedString& tag) const;
-    virtual void Copy(TESForm* src);
-    virtual bool BelongsInGroup(FORM* group, bool a, bool b);
-    virtual void UnknownVirtual1C0();
-    virtual void UnknownVirtual1C8();
-    virtual void UnknownVirtual1D0();
-    virtual void UnknownVirtual1D8();
-    virtual void UnknownVirtual1E0();
-    virtual void UnknownVirtual1E8();
-    virtual void UnknownVirtual1F0();
-    virtual void UnknownVirtual1F8();
-    virtual void UnknownVirtual200();
-    virtual void SetFormID(unsigned int formID, bool updateFile);
-    virtual void UnknownVirtual210();
-    virtual void UnknownVirtual218();
-    virtual void UnknownVirtual220();
-    virtual void UnknownVirtual228();
-    virtual void UnknownVirtual230();
-    virtual void UnknownVirtual238();
-    virtual void UnknownVirtual240();
-    virtual void UnknownVirtual248();
-
-    TESFileArray* SourceFiles;  // +08 a TESFileContainer, not used here
-    uint32_t iFormFlags;
-    uint32_t iFormID;
-    uint16_t sInGameFormFlags;
-    uint8_t cFormType;
-};
 
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
@@ -3599,150 +3516,6 @@ class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
 class TESObjectCELL;
-struct OBJ_REFR
-{
-    NiPoint3A Angle;                    // +00 guess
-    NiPoint3A Location;                 // +10 guess
-};
-
-class TESObjectREFR : public TESForm,
-                      public BSHandleRefObject,
-                      public BSTEventSink<BSActiveGraphIfInactiveEvent>,
-                      public BSTEventSink<BSAnimationGraphEvent>,
-                      public BSTEventSink<BGSInventoryListEvent::Event>,
-                      public IAnimationGraphManagerHolder,
-                      public IKeywordFormBase,
-                      public ActorValueOwner,
-                      public BSTEventSource<ActorValueEvents::ActorValueChangedEvent>
-{
-public:
-    struct RemoveItemData;
-
-    virtual void Predestroy();
-    virtual void UnknownVirtual258();
-    virtual BGSLocation* GetEditorLocation() const;
-    virtual bool GetEditorLocation(NiPoint3& position, NiPoint3& rotation, TESForm*& location, TESForm* defaultLocation);
-    virtual void UnknownVirtual270();
-    virtual void UnknownVirtual278();
-    virtual void Update3DPosition(bool warp);
-    virtual void UpdateSoundCallBack(bool endSound);
-    virtual void UnknownVirtual290();
-    virtual void UnknownVirtual298();
-    virtual void UnknownVirtual2A0();
-    virtual void UnknownVirtual2A8();
-    virtual void UnknownVirtual2B0();
-    virtual void UnknownVirtual2B8();
-    virtual void UnknownVirtual2C0();
-    virtual void UnknownVirtual2C8();
-    virtual void UnknownVirtual2D0();
-    virtual void UnknownVirtual2D8();
-    virtual void UnknownVirtual2E0();
-    virtual void UnknownVirtual2E8();
-    virtual bool UpdateInDialogue(DialogueResponse* response, bool unused);
-    virtual void UnknownVirtual2F8();
-    virtual void UnknownVirtual300();
-    virtual void StopCurrentDialogue(bool force);
-    virtual void FadeCurrentDialogue();
-    virtual void UnknownVirtual318();
-    virtual void UnknownVirtual320();
-    virtual void SetActorCause(ActorCause* cause);
-    virtual void UnknownVirtual330();
-    virtual void UnknownVirtual338();
-    virtual float GetActorHeightOrRefBound() const;
-    virtual void UnknownVirtual348();
-    virtual void UnknownVirtual350();
-    virtual void SetStartingPosition(const NiPoint3& position);
-    virtual void UpdateRefLight(float delta);
-    virtual BSPointerHandle<TESObjectREFR, BSUntypedPointerHandle<21, 5> > RemoveItem(RemoveItemData& data);
-    virtual void UnknownVirtual370();
-    virtual void UnknownVirtual378();
-    virtual void UnknownVirtual380();
-    virtual void UnknownVirtual388();
-    virtual void UnknownVirtual390();
-    virtual void UnknownVirtual398();
-    virtual void UnknownVirtual3A0();
-    virtual void RemoveAllObjectsWorn();
-    virtual void PostRemoveWornObject(const BGSObjectInstance& object, const BGSEquipSlot* slot);
-    virtual void UnknownVirtual3B8();
-    virtual void UnknownVirtual3C0();
-    virtual void UnknownVirtual3C8();
-    virtual void AddObjecttoContainer(TESBoundObject* object, BSTSmartPointer<ExtraDataList, BSTSmartPointerIntrusiveRefCount> extra, int count, TESObjectREFR* oldContainer, ITEM_REMOVE_REASON reason);
-    virtual NiPoint3 GetLookingAtLocation() const;
-    virtual MagicCaster* GetMagicCaster(MagicSystem::CastingSource source);
-    virtual MagicTarget* GetMagicTarget();
-    virtual void UnknownVirtual3F0();
-    virtual void UnknownVirtual3F8();
-    virtual void UnknownVirtual400();
-    virtual void UnknownVirtual408();
-    virtual void UnknownVirtual410();
-    virtual void UnknownVirtual418();
-    virtual bool DetachHavok(NiAVObject* object3D);
-    virtual void InitHavok();
-    virtual NiAVObject* Load3D(bool backgroundLoading);
-    virtual void Release3DRelatedData();
-    virtual void Set3D(NiAVObject* object3D, bool queue3DTasks);
-    virtual void UnknownVirtual448();
-    virtual void UnknownVirtual450();
-    virtual NiAVObject* Get3D(bool firstPerson) const;
-    virtual NiAVObject* Get3D() const;
-    virtual void UnknownVirtual468();
-    virtual void UnknownVirtual470();
-    virtual void UnknownVirtual478();
-    virtual TESModel* GetTESModel() const;
-    virtual void UnknownVirtual488();
-    virtual void GetPhysicsTransform(NiTransform& transform) const;
-    virtual NiPoint3 GetBoundMin() const;
-    virtual NiPoint3 GetBoundMax() const;
-    virtual void UnknownVirtual4A8();
-    virtual void UnknownVirtual4B0();
-    virtual bool GetBehaviorRootData(bool firstPerson, BSScrapArray<BGSBehaviorRootData>& data) const;
-    virtual void UnknownVirtual4C0();
-protected:
-    virtual bool InitNonNPCAnimation(NiNode& node);
-    virtual bool CheckAndFixSkinAndBoneOrder(NiNode& node);
-public:
-    virtual void UnknownVirtual4D8();
-    virtual void UnknownVirtual4E0();
-    virtual void UnknownVirtual4E8();
-    virtual void UnknownVirtual4F0();
-    virtual void UpdateAnimation(float delta);
-    virtual void UnknownVirtual500();
-    virtual void UnknownVirtual508();
-    virtual void UnknownVirtual510();
-    virtual const BSTSmartPointer<BipedAnim, BSTSmartPointerIntrusiveRefCount>& GetCurrentBiped() const;
-    virtual void UnknownVirtual520();
-    virtual void AttachWeapon(const BGSObjectInstanceT<TESObjectWEAP>& weapon, BGSEquipIndex index);
-    virtual void UnknownVirtual530();
-    virtual void CreateInventoryList(const TESContainer* container);
-    virtual void UnknownVirtual540();
-    virtual void UnknownVirtual548();
-    virtual void SetObjectReference(TESBoundObject* object);
-    virtual void MoveHavok(bool forceRec);
-    virtual void GetLinearVelocity(NiPoint3& velocity) const;
-    virtual void ApplyMovementDelta(float delta, const NiPoint3A& translation, const NiPoint3& rotation);
-    virtual void UnknownVirtual570();
-    virtual void UnknownVirtual578();
-    virtual void Disable();
-    virtual void ResetInventory(bool leveledOnly);
-    virtual NiAVObject* GetCurrent3D() const;
-    virtual void UnknownVirtual598();
-    virtual void UnknownVirtual5A0();
-    virtual void UnknownVirtual5A8();
-    virtual void UnknownVirtual5B0();
-    virtual void UnknownVirtual5B8();
-    virtual void UnknownVirtual5C0();
-    virtual void UnknownVirtual5C8();
-    virtual void UnknownVirtual5D0();
-    virtual void UnknownVirtual5D8();
-    virtual void UnknownVirtual5E0();
-    virtual void SaveGameTest();
-    virtual void UnknownVirtual5F0();
-    virtual void SetParentCell(TESObjectCELL* cell);
-    virtual bool IsDead(bool notEssential) const;
-
-    TESObjectCELL* pParentCell;
-    OBJ_REFR data;
-};
 
 class CombatUtilities
 {
@@ -3778,11 +3551,11 @@ bool CombatUtilities::IsActorMovingAway(Actor* apActor, const NiPoint3& arLocati
 }   // namespace ns_CombatUtilities_IsActorMovingAway_NiPoint3
 
 // @f4 0x1410b73a0  game/ai/combat/CombatUtilities.cpp:2775
-void CombatUtilities_IsActorMovingToward_NiPoint3(unsigned __int64, unsigned __int64);
+bool CombatUtilities_IsActorMovingToward_NiPoint3(unsigned __int64, unsigned __int64);
 
-void CombatUtilities_IsActorMovingToward(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
+bool CombatUtilities_IsActorMovingToward(unsigned __int64 auiArg0, unsigned __int64 auiArg1)
 {
-	CombatUtilities_IsActorMovingToward_NiPoint3(auiArg0, auiArg1 + 0xd0);
+	return CombatUtilities_IsActorMovingToward_NiPoint3(auiArg0, auiArg1 + 0xd0);
 }
 
 // @f4 0x1410b73c0  game/ai/combat/CombatUtilities.cpp:2748
@@ -4064,11 +3837,6 @@ public:
 class BSActiveGraphIfInactiveEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
-struct OBJ_REFR
-{
-    NiPoint3A Angle;                    // +00 guess
-    NiPoint3A Location;                 // +10 guess
-};
 
 extern const DirectX::XMVECTORI32 DirectX_g_XMInfinity; // DirectX::g_XMInfinity
 
@@ -4542,15 +4310,13 @@ bool CombatUtilities::IsOffensiveItem(const BGSObjectInstance& arItem)
 uint8_t CombatUtilities_IsSecondaryItem(layout::BGSObjectInstance* arItem)
 {
     uint8_t result;
-    TESForm* value1 = arItem->pObject;
-    const uint8_t value31 = value1->cFormType;
-    if (value31 == 0x2b) {
-        TBO_InstanceData* value91 = arItem->spInstanceData.pPtr;
-        if (value91 != 0) {
-            const uint32_t value181 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(value91) + 0x110);
+    if (arItem->pObject->cFormType == 0x2b) {
+        TBO_InstanceData* instanceData = arItem->spInstanceData.pPtr;
+        if (instanceData != 0) {
+            const uint32_t value181 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(instanceData) + 0x110);
             result = (static_cast<uint8_t>((value181 >> 0x17)) & 1);
         } else {
-            const uint32_t value301 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(value1) + 0x2a8);
+            const uint32_t value301 = *reinterpret_cast<const uint32_t*>(reinterpret_cast<uint64_t>(arItem->pObject) + 0x2a8);
             result = (static_cast<uint8_t>((value301 >> 0x17)) & 1);
         }
     } else {
@@ -5004,12 +4770,12 @@ void* CombatUtilities_GetAimAnglesFromVector(const NiPoint3* point, void* first,
 // Converts a copy of the point into the given space and passes it on.
 void CombatUtilities_GetAimAnglesFromVector_2(const NiPoint3& arVector, Space* arActorRotation, void* arfHorizontalAngle, void* arfVerticalAngle)
 {
-    NiPoint3 local;
-    local.x = arVector.x;
-    local.y = arVector.y;
-    local.z = arVector.z;
-    ActorUtils_ApplyActorRotationInverse(arActorRotation, &local);
-    CombatUtilities_GetAimAnglesFromVector(&local, arfHorizontalAngle, arfVerticalAngle);
+    NiPoint3 vector;
+    vector.x = arVector.x;
+    vector.y = arVector.y;
+    vector.z = arVector.z;
+    ActorUtils_ApplyActorRotationInverse(arActorRotation, &vector);
+    CombatUtilities_GetAimAnglesFromVector(&vector, arfHorizontalAngle, arfVerticalAngle);
 }
 
 // @f4 0x1410b8c70  game/ai/combat/CombatPathingRequest.h:70
@@ -5164,13 +4930,12 @@ float CombatNavmeshUtilities_CalculateStraightPathDistanceSquared(BSPathingLocat
     const uint64_t callResult1 = CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_CombatUtilities();
     if (static_cast<uint8_t>(callResult1) == 0) {
         const float value2 = arStartLocation->Location.x;
-        const float value3 = arStartLocation->Location.y;
+        const float locationY = arStartLocation->Location.y;
         const float value4 = arIntersection->Location.y;
         const float value5 = arIntersection->Location.x;
-        return (((value3 - value4) * (value3 - value4)) + ((value2 - value5) * (value2 - value5)));
+        return (((locationY - value4) * (locationY - value4)) + ((value2 - value5) * (value2 - value5)));
     }
-    const float value2 = FLT_MAX;
-    return value2;
+    return FLT_MAX;
 }
 }   // namespace ns_CombatNavmeshUtilities_CalculateStraightPathDistanceSquared
 
@@ -5250,7 +5015,7 @@ int AvoidLambda::CombatUtilities_lambda_5d91e673_operator_call(const AvoidNode& 
                                  NiPoint3_ZERO, NiPoint3_ZERO_y, NiPoint3_ZERO_z);
             if (CombatMathUtilities::CalculateIntersection(*movingSphere, s.shape, fintersectionMult)) {
 
-float cur = *fminIntersectionMult; if (fintersectionMult <= cur) cur = fintersectionMult; *fminIntersectionMult = cur;
+float cur = *fminIntersectionMult; cur = BSMIN(cur, fintersectionMult); *fminIntersectionMult = cur;
                 *bresult = (*afMinDistance >= 0.0f && fintersectionMult * *fdistance >= *afMinDistance) ? 1 : 0;
             }
         }
@@ -5438,12 +5203,6 @@ bool CombatUtilities_lambda_855d791c_operator_call(void* owner, const BGSObjectI
 
 // @f4 0x1410ba2d0  game/ai/combat/CombatUtilities.cpp:3285
 namespace ns_CombatUtilities_lambda_855d791c_helper_func_cdecl {
-struct Flags
-{
-	uint32_t low : 23;
-	uint32_t bit23 : 1;
-	uint32_t high : 8;
-};
 
 struct Base
 {
@@ -6001,7 +5760,7 @@ int MaxRangeFunctor::operator()(const BGSObjectInstance& arEquippedItem) const
     {
         float fitemRange = CombatUtilities::CalculateItemAccurateRange(*arRangeFunctor->arAttacker, *arRangeFunctor->apTarget, arEquippedItem, 0);
         float cur = *frange;
-        *frange = cur > fitemRange ? cur : fitemRange;
+        *frange = BSMAX(cur, fitemRange);
     }
     return 1;
 }
@@ -6048,8 +5807,7 @@ int Visitor::CombatUtilities_lambda_287b762c_operator_call(Form** form)
         CombatUtilities_CalculateItemRanges(in->first, form, &r, 0);
         float v = r.fMaxRange;
         float cur = *frange;
-        if (!(cur > v))
-            cur = v;
+        cur = BSMAX(cur, v);
         *frange = cur;
     }
     return BSContainer::Continue;
@@ -6195,7 +5953,7 @@ int ItemRangeClosure::CombatUtilities_lambda_3a5c52fb_operator_call( const Equip
 		CombatActorRef* pOwner = *pSelf->arRangeFunctor;
 		float fRange = GetItemMaxRange( pOwner->pActor, rpItem->Item );
 		float& rfMax = *pSelf->frange;
-		rfMax = rfMax > fRange ? rfMax : fRange;
+		rfMax = BSMAX(rfMax, fRange);
 	}
 	return BSContainer::Continue;
 }
@@ -6426,7 +6184,8 @@ public:
 
 typedef struct {
     bool operator()(const BSFastNavmeshEdgeHandle& a, const BSFastNavmeshEdgeHandle& b) const {
-        return a == b;
+        // only the triangles are compared, not the edges
+        return a.BSFastNavmeshTriHandle::operator==(b);
     }
 } Functor;
 
@@ -7052,13 +6811,6 @@ FloatResult CombatUtilities_CheckDistance_Actor_TESObjectREFR(void* const* arArg
 // @f4 0x1410bc660  game/ai/combat/CombatUtilities.cpp:1894
 namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckNavmeshLineOfSightFilter_BSFastNavmeshEdgeLocation {
 
-struct BSNavmeshTriangle {
-    uint64_t unk00, unk08;
-    uint32_t TriangleFlags;
-    uint8_t ucTraversalFlags;
-    uint8_t unk15, unk16, unk17;
-};
-
 class BSNavmesh {
 public:
     bool ComputeTriangleZForLocation(unsigned short usTriangle, const NiPoint3& arLocation, float& arZ) const;
@@ -7143,11 +6895,9 @@ namespace CombatNavmeshUtilities {
         if (pNavmesh->Triangles_pBuffer[arIntersectionEdgeLocation.usTriangle].ucTraversalFlags & 4) {
             float fWater = tes->GetWaterHeight(arIntersectionEdgeLocation.Location);
             float fZ = arEndLocation.z;
-            if (fZ >= fWater)
-                fZ = fWater;
+            fZ = BSMIN(fZ, fWater);
             float fHeight = arIntersectionEdgeLocation.Location.z;
-            if (!(fHeight > fZ))
-                fHeight = fZ;
+            fHeight = BSMAX(fHeight, fZ);
             arIntersectionEdgeLocation.Location.z = fHeight;
         } else if (!bresult) {
             pNavmesh->ComputeTriangleZForLocation(arIntersectionEdgeLocation.usTriangle, arIntersectionEdgeLocation.Location, arIntersectionEdgeLocation.Location.z);
@@ -7159,13 +6909,6 @@ namespace CombatNavmeshUtilities {
 
 // @f4 0x1410bc810  game/ai/combat/CombatUtilities.cpp:1894
 namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckPathingLineOfSightFilter_BSFastNavmeshEdgeLocation {
-
-struct BSNavmeshTriangle {
-    uint64_t unk00, unk08;
-    uint32_t TriangleFlags;
-    uint8_t ucTraversalFlags;
-    uint8_t unk15, unk16, unk17;
-};
 
 class BSNavmesh {
 public:
@@ -7251,11 +6994,9 @@ namespace CombatNavmeshUtilities {
         if (pNavmesh->Triangles_pBuffer[arIntersectionEdgeLocation.usTriangle].ucTraversalFlags & 4) {
             float fWater = tes->GetWaterHeight(arIntersectionEdgeLocation.Location);
             float fZ = arEndLocation.z;
-            if (fZ >= fWater)
-                fZ = fWater;
+            fZ = BSMIN(fZ, fWater);
             float fHeight = arIntersectionEdgeLocation.Location.z;
-            if (!(fHeight > fZ))
-                fHeight = fZ;
+            fHeight = BSMAX(fHeight, fZ);
             arIntersectionEdgeLocation.Location.z = fHeight;
         } else if (!bresult) {
             pNavmesh->ComputeTriangleZForLocation(arIntersectionEdgeLocation.usTriangle, arIntersectionEdgeLocation.Location, arIntersectionEdgeLocation.Location.z);
@@ -7311,13 +7052,6 @@ bool CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSight
 
 // @f4 0x1410bc9c0  game/ai/combat/CombatUtilities.cpp:1894
 namespace ns_CombatNavmeshUtilities_CheckNavmeshLineOfSight_CheckStraightPathLineOfSightFilter_BSFastNavmeshEdgeLocation {
-
-struct BSNavmeshTriangle {
-    uint64_t unk00, unk08;
-    uint32_t TriangleFlags;
-    uint8_t ucTraversalFlags;
-    uint8_t unk15, unk16, unk17;
-};
 
 class BSNavmesh {
 public:
@@ -7403,11 +7137,9 @@ namespace CombatNavmeshUtilities {
         if (pNavmesh->Triangles_pBuffer[arIntersectionEdgeLocation.usTriangle].ucTraversalFlags & 4) {
             float fWater = tes->GetWaterHeight(arIntersectionEdgeLocation.Location);
             float fZ = arEndLocation.z;
-            if (fZ >= fWater)
-                fZ = fWater;
+            fZ = BSMIN(fZ, fWater);
             float fHeight = arIntersectionEdgeLocation.Location.z;
-            if (!(fHeight > fZ))
-                fHeight = fZ;
+            fHeight = BSMAX(fHeight, fZ);
             arIntersectionEdgeLocation.Location.z = fHeight;
         } else if (!bresult) {
             pNavmesh->ComputeTriangleZForLocation(arIntersectionEdgeLocation.usTriangle, arIntersectionEdgeLocation.Location, arIntersectionEdgeLocation.Location.z);
@@ -8976,7 +8708,7 @@ struct CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor_Struct {
     uint64_t unk00;
     uint64_t unk08;
     uint32_t unk10;
-    uint8_t unk14;
+    uint8_t bCanFloat;
     uint32_t unk_field_1;
     uint8_t unk_field_2;
 };
@@ -8986,7 +8718,7 @@ extern "C" CombatNavmeshUtilities_CheckStraightPathLineOfSightFilter_ctor_Struct
     self->unk00 = 0;
     self->unk08 = 0;
     self->unk10 = 0x10000;
-    self->unk14 = 0;
+    self->bCanFloat = 0;
     void* pass = (arg->cFormType == 0x41) ? reinterpret_cast<uint8_t*>(arg) : nullptr;
     CombatPathingSearchPolicyStandard_Setup_Actor(self, pass);
     return self;
@@ -9518,22 +9250,22 @@ template void BSTArray<BSTTuple<BSFastNavmeshEdgeHandle,float>, BSScrapArrayAllo
 
 // @f4 0x1410bea40  bscore/BSTArray.inl:1188
 namespace ns_BSTArray_Clear_LineSegment {
-class NiAVObject {
+class BSScrapArrayAllocator {
 public:
     uint8_t pad0[0x8];
-    void* unk08;
+    void* pBuffer;
 };
 
-void BSScrapArrayAllocator_Deallocate(NiAVObject* object);
+void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator* self);
 
-class NiCamera : public NiAVObject {
+class BSTArray : public BSScrapArrayAllocator {
 public:
     void BSTArray_Clear_LineSegment(bool enable);
 };
 
-void NiCamera::BSTArray_Clear_LineSegment(bool abFreeMemory)
+void BSTArray::BSTArray_Clear_LineSegment(bool abFreeMemory)
 {
-    if (unk08) {
+    if (pBuffer) {
         if (abFreeMemory) {
             BSScrapArrayAllocator_Deallocate(this);
         }

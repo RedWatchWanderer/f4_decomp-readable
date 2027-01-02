@@ -5,6 +5,7 @@
 #include <functional>
 #include <utility>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <chrono>
 #include <new>
 #include <memory>
@@ -43,15 +44,11 @@ namespace ns_BSPlatform_BSCreationClubManager_GetCreationAsync {
 
 extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable_BSCreation[];
 }
 extern bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void* acctMgr, bool flag);
 extern void BSPlatform_BSCreationClubManager_OnGetCreation();
-extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
 extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
 extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
@@ -134,8 +131,7 @@ struct BSAsyncRequestBase {
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
     __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
+        return MemoryManager::Instance().Allocate(sz, 0, false);
     }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_BSCreation; return std::move(arCb); }
@@ -179,6 +175,24 @@ uint64_t BSCreationClubManager::GetCreationAsync(const char* apContentId, Fn_t a
 #pragma pop_macro("_VARIADIC_MAX")
 
 // @f4 0x1425c43d0  bsplatform/BSCreationClubManager.cpp:235
+namespace BSPlatform
+{
+struct BSCreationClubManager
+{
+    char pad0[0x8];
+    __int64 pAccountManager; // +0x8
+};
+}
+
+namespace BSPlatform
+{
+struct BSBethesdaPlatform
+{
+    char pad0[0xA];
+    unsigned char bInitialized; // +0xA
+};
+}
+
 bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void*, bool);
 __int64 BSPlatform_BSCreationClubManager_PurchaseCreationAsync(__int64, __int64, std::function<void(BSPlatform::BNetResult, unsigned __int64)> aCallback);
 void BSPlatform_BSBethesdaPlatform_FlushRequest(__int64, __int64);
@@ -188,9 +202,9 @@ int BSPlatform_BSCreationClubManager_PurchaseCreation(__int64 self, __int64 arCr
 {
     BSPlatform::BNetResult eresult = BSPlatform::BNET_UNKNOWN_ERROR;
     __int64 parent = *(__int64*)self;
-    if (parent != 0 && *(unsigned char*)(parent + 0xa) != 0)
+    if (parent != 0 && reinterpret_cast<BSPlatform::BSBethesdaPlatform*>(parent)->bInitialized != 0)
     {
-        __int64 acct = *(__int64*)(self + 8);
+        __int64 acct = reinterpret_cast<BSPlatform::BSCreationClubManager*>(self)->pAccountManager;
         if (acct != 0 && BSPlatform_BSBNetAccountManager_IsLoggedIn((const void*)acct, true))
         {
             unsigned __int64 uirequestId = BSPlatform_BSCreationClubManager_PurchaseCreationAsync(self, arCreation,
@@ -449,10 +463,6 @@ uint64_t BSCreationClubManager::PurchaseCreationAsync(const BSCreation& arCreati
 namespace ns_BSPlatform_BSCreationClubManager_GetWalletBalanceAsync {
 // src: PC_PDB_2019 0x1425c4820
 #define _VARIADIC_MAX 10
-
-namespace bnet_std {
-struct void_t {};
-}
 
 namespace bnet {
 
@@ -1276,15 +1286,11 @@ namespace ns_BSPlatform_BSCreationClubManager_GetFeaturedCreationsListAsync {
 
 extern "C" __declspec(dllimport) int64_t __stdcall _Xtime_get_ticks();
 
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
 extern uint8_t BSPlatform_BSAsyncRequestBase_vftable[];
 extern uint8_t BSPlatform_BSAsyncRequest_vftable_BSTArray_BSCreation[];
 
 void BSPlatform_BSCreationClubManager_OnGetFeaturedCreationsList();
 bool BSPlatform_BSBNetAccountManager_IsLoggedIn(const void*, bool);
-void MemoryManager_UpdateInitState(void*, void*);
-void* MemoryManager_Allocate(void*, int, int, int);
 void bnet_AsyncOperationProxy_ctor(void*, void*);
 void BSFixedString_ctor(void*);
 bool BSPlatform_BSBethesdaPlatform_AddRequest(void*, uint64_t, void*);
@@ -1367,8 +1373,7 @@ struct BSAsyncRequestBase {
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
     __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, (int)sz, 0, 0);
+        return MemoryManager::Instance().Allocate((int)sz, 0, false);
     }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_BSTArray_BSCreation; return std::move(arCb); }
@@ -1413,24 +1418,16 @@ uint64_t BSCreationClubManager::GetFeaturedCreationsListAsync(Fn_t aCallback) {
 
 // @f4 0x1425c6430  bsplatform/BSCreationClubManager.cpp:1181
 namespace ns_BSPlatform_BSCreationClubManager_GetCategoriesList {
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* std_Func_impl_vftable_lambda_ac270bf7;
-
-void MemoryManager_UpdateInitState(char* apBuffer, uint32_t* apInitState);
 
 static inline void* AllocateGameMemory(uint64_t auiSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->Allocate(auiSize, 0, false);
+    return operator new(auiSize);
 }
 
 static inline void DeallocateGameMemory(void* apMemory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->Deallocate(apMemory, false);
+    MemoryManager::Instance().Deallocate(apMemory, false);
 }
 
 template <class T>
@@ -1633,14 +1630,10 @@ namespace ns_BSPlatform_BSCreationClubManager_GetCategoriesListAsync {
 
 extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable_BSStringT[];
 }
 extern void BSPlatform_BSCreationClubManager_OnGetCategoriesList();
-extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
 extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
 extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
@@ -1729,10 +1722,6 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
-    __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
-    }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_BSStringT; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
@@ -1750,13 +1739,13 @@ extern BSPlatform::AsyncOp bnet_Ugc_ListCreationClubCategories(const BSPlatform:
 namespace BSPlatform {
 
 struct AccountMgr { uint8_t pad00[0x10]; void* pSession; void* GetSession() const { return pSession; } };
-struct BSModsManager {
+struct BSCreationClubManager {
     Platform* pParent;
     AccountMgr* pAccountManager;
     uint64_t GetCategoriesListAsync(Fn_t aCallback);
 };
 
-uint64_t BSModsManager::GetCategoriesListAsync(Fn_t aCallback) {
+uint64_t BSCreationClubManager::GetCategoriesListAsync(Fn_t aCallback) {
     uint64_t uiReqId = (uint64_t)-1;
     if (pParent && pParent->bInitialized) {
         AsyncOp asyncProxy = bnet_Ugc_ListCreationClubCategories(CallbackBind_t(this, (void(*)())BSPlatform_BSCreationClubManager_OnGetCategoriesList));
@@ -1776,29 +1765,12 @@ uint64_t BSModsManager::GetCategoriesListAsync(Fn_t aCallback) {
 
 // @f4 0x1425c6800  bsplatform/BSCreationClubManager.cpp:1312
 namespace ns_BSPlatform_BSCreationClubManager_GetCategoriesListCached {
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-
-class MemoryManager
-{
-public:
-    void Deallocate(void* apMem, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* auiInitState);
-    friend class DynamicMemoryManagementPol;
-};
-
 class DynamicMemoryManagementPol
 {
 public:
     void Free(void* apMem)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Deallocate(apMem, false);
+        MemoryManager::Instance().Deallocate(apMem, false);
     }
 };
 
@@ -1902,10 +1874,6 @@ BNetResult BSCreationClubManager::GetCategoriesListCached(BSTArray<BSStringT<cha
 namespace ns_BSPlatform_BSCreationClubManager_GetVccsCatalogItemEntitlementListAsync {
 // src: PC_PDB_2019 0x1425c7040
 #define _VARIADIC_MAX 10
-
-namespace bnet_std {
-struct void_t {};
-}
 
 namespace bnet {
 
@@ -2066,15 +2034,7 @@ public:
   static void SubmitRequestForLogging(uint64_t auiId, const char* apName);
 };
 
-class BSBNetAccountManager {
-public:
-  bool IsLoggedIn(bool abRefresh) const;
-  void* GetAccount() const { return pAccount; }
-
-  void* pUnk00;    // 0x00
-  void* pUnk08;    // 0x08
-  void* pAccount;  // 0x10
-};
+class BSBNetAccountManager;
 
 class BSCreationClubManager {
 public:
@@ -2247,9 +2207,9 @@ int BSPlatform_BSCreationClubManager_UpdateCreation(__int64 self, __int64 arCrea
 {
     BSPlatform::BNetResult eresult = BSPlatform::BNET_UNKNOWN_ERROR;
     __int64 parent = *(__int64*)self;
-    if (parent != 0 && *(unsigned char*)(parent + 0xa) != 0)
+    if (parent != 0 && reinterpret_cast<BSPlatform::BSBethesdaPlatform*>(parent)->bInitialized != 0)
     {
-        __int64 acct = *(__int64*)(self + 8);
+        __int64 acct = reinterpret_cast<BSPlatform::BSCreationClubManager*>(self)->pAccountManager;
         if (acct != 0 && BSPlatform_BSBNetAccountManager_IsLoggedIn((const void*)acct, true))
         {
             unsigned __int64 uirequestId = BSPlatform_BSCreationClubManager_UpdateCreationAsync(self, arCreation,
@@ -2275,9 +2235,9 @@ int BSPlatform_BSCreationClubManager_DeleteCreation(__int64 self, __int64 apCont
 {
     BSPlatform::BNetResult eresult = BSPlatform::BNET_UNKNOWN_ERROR;
     __int64 parent = *(__int64*)self;
-    if (parent != 0 && *(unsigned char*)(parent + 0xa) != 0)
+    if (parent != 0 && reinterpret_cast<BSPlatform::BSBethesdaPlatform*>(parent)->bInitialized != 0)
     {
-        __int64 acct = *(__int64*)(self + 8);
+        __int64 acct = reinterpret_cast<BSPlatform::BSCreationClubManager*>(self)->pAccountManager;
         if (acct != 0 && BSPlatform_BSBNetAccountManager_IsLoggedIn((const void*)acct, true))
         {
             unsigned __int64 uirequestId = BSPlatform_BSCreationClubManager_DeleteCreationAsync(self, apContentId,
@@ -2300,8 +2260,6 @@ namespace ns_BSPlatform_BSCreationClubManager_DeleteCreationAsync {
 
 extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* bnet_CallbackBind_vftable_bnet_std_BSCreationClubManager[];
 extern void* bnet_BaseCallback_vftable[];
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
@@ -2313,15 +2271,6 @@ extern void bnet_AsyncOperationProxy_ctor(void* destination, void* source);
 namespace BSPlatform {
 struct DeleteCreationRequest;
 }
-
-class MemoryManager {
-public:
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-protected:
-    friend struct BSPlatform::DeleteCreationRequest;
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
 
 namespace bnet_std {
 struct void_t;
@@ -2462,9 +2411,7 @@ struct DeleteCreationRequest : public BSAsyncRequestBase {
     DeleteCreationCompletion callback;
 
     __forceinline void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
     void operator delete(void* memory);
 
@@ -2508,17 +2455,11 @@ uint64_t BSCreationClubManager::DeleteCreationAsync(const char* apContentId, Del
 
 // @f4 0x1425c8350  bsplatform/BSCreationClubManager.cpp:1992
 namespace ns_BSPlatform_BSCreationClubManager_GetAuthoredCreationsList {
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void* std_Func_impl_vftable_lambda_d0a2a575;
-
-void MemoryManager_UpdateInitState(char* apBuffer, uint32_t* apInitState);
 
 static inline void* AllocateGameMemory(uint64_t auiSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->Allocate(auiSize, 0, false);
+    return operator new(auiSize);
 }
 
 template <class T, class Allocator = BSTArrayHeapAllocator>

@@ -47,6 +47,10 @@
 #include "types/CombatPathingGoalPolicyCovered.h"
 #include "enums/BSContainer.h"
 #include "types/CombatPath.h"
+#include "shared/bscoremath.h"
+#include "types/BSFastNavmeshTriLocation.h"
+#include "types/BSNavmesh.h"
+#include "types/CombatNavmeshSearchNode.h"
 
 // @f4 0x1408ac420  game/ai/combat/CombatCoveredPath.cpp:208
 #pragma push_macro("NIPOINT3OPS_SPECIAL_MEMBERS")
@@ -495,6 +499,7 @@ float CombatPathingSearchPolicyCovered::CalculateCost(
 
 // @f4 0x1408b9630  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyTunnel {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -830,6 +835,7 @@ bool CombatNavmeshSearchT<
 
 // @f4 0x1408b9c20  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingSearchPolicyCovered {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -1030,9 +1036,6 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>);
 };
-class CombatPathingGoalPolicyCovered {
-  char policy[16];
-};
 class CombatPathingSearchPolicyStandard {
 public:
   CombatNavmeshSearch *search;
@@ -1181,6 +1184,7 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyCovered,
 
 // @f4 0x1408ba200  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyCovered_CombatPathingSearchPolicyStandard {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -1363,9 +1367,6 @@ public:
                                            float, unsigned short, unsigned char,
                                            CombatFlagsT<char>) throw();
 };
-class CombatPathingGoalPolicyCovered {
-  char policy[16];
-};
 class CombatPathingSearchPolicyStandard {
 public:
   CombatNavmeshSearch *search;
@@ -1509,6 +1510,7 @@ bool CombatNavmeshSearchT<CombatPathingGoalPolicyCovered,
 
 // @f4 0x1408ba7e0  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyTunnel {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -1846,6 +1848,7 @@ bool CombatNavmeshSearchT<
 
 // @f4 0x1408badd0  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyStandard_CombatPathingSearchPolicyStandard {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;

@@ -141,19 +141,17 @@ extern void Scaleform_GFx_DisplayList_Clear(uint64_t, uint64_t);
 
 void Scaleform_GFx_DisplayObjContainer_dtor(uint64_t *self)
 {
-  int *value1;
-  int64_t value2;
+  int64_t rootNode;
   uint64_t *value3;
 
   *self = reinterpret_cast<uint64_t>(Scaleform_GFx_DisplayObjContainer_vftable_RefCountBaseWeakSupport);
   self[3] = reinterpret_cast<uint64_t>(Scaleform_GFx_DisplayObjContainer_vftable_LogBase);
   if (self[0x21] != 0) {
-    value1 = (int *)(self[0x21] + 0x18);
-    --*value1;
-    value2 = self[0x21];
-    if (*(int *)(value2 + 0x18) == 0) {
-      *(uint64_t *)(*(int64_t *)(value2 + 8) + 0x10) = *(uint64_t *)(value2 + 0x10);
-      *(uint64_t *)(*(int64_t *)(value2 + 0x10) + 8) = *(uint64_t *)(value2 + 8);
+    --*(int *)(self[0x21] + 0x18);
+    rootNode = self[0x21];
+    if (*(int *)(rootNode + 0x18) == 0) {
+      *(uint64_t *)(*(int64_t *)(rootNode + 8) + 0x10) = *(uint64_t *)(rootNode + 0x10);
+      *(uint64_t *)(*(int64_t *)(rootNode + 0x10) + 8) = *(uint64_t *)(rootNode + 8);
       value3 = (uint64_t *)self[0x21];
       if (value3 != nullptr) {
         delete (Scaleform::GFx::MovieDefRootNode *)value3;
@@ -593,12 +591,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -618,9 +611,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -707,11 +697,6 @@ class ResourceId
 {
 };
 }}
-namespace Scaleform { namespace Render { namespace Text {
-class WordWrapHelper
-{
-};
-}}}
 namespace Scaleform {
 namespace GFx {
 class MovieDefImpl;
@@ -748,9 +733,7 @@ class TreeNode : public Context::Entry
 namespace Scaleform {
 namespace GFx {
 class DisplayObjContainer;
-class ASMovieRootBase : public RefCountBase<ASMovieRootBase, StatMV_Other_Mem>
-{
-};
+class ASMovieRootBase;
 }}
 namespace Scaleform {
 namespace GFx {
@@ -758,15 +741,9 @@ class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, Stat
                           public LogBase<DisplayObjectBase>
 {
 public:
-    struct GeomDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
-    struct IndirectTransformDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
-    struct PerspectiveDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
+    struct GeomDataType;
+    struct IndirectTransformDataType;
+    struct PerspectiveDataType;
 protected:
     enum FlagMasks
     {
@@ -826,9 +803,7 @@ protected:
         DisplayObject*              pMaskCharacter;
         DisplayObject*              pMaskOwner;
     };
-    struct ScrollRectInfo : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
+    struct ScrollRectInfo;
     ScrollRectInfo*                 pScrollRect;
     UInt16                          Flags;
 };
@@ -920,10 +895,7 @@ namespace Scaleform { namespace GFx {
 
 struct InteractiveObject
 {
-    struct FillTabableParams
-    {
-        uint8_t unknown000[1];
-    };
+    struct FillTabableParams;
 
     virtual void unknown000();
     virtual void unknown008();
@@ -1145,7 +1117,7 @@ struct Intermediate
     void* unk20;
     void* unk28;
     void* unk30;
-    void* unk38;
+    void* pFontManager;
     void* unk40;
     void* unk48;
     void* unk50;
@@ -1154,18 +1126,6 @@ struct Intermediate
     void* unk68;
     void* unk70;
     void* unk78;
-};
-
-struct Result
-{
-    void* unk00;
-    void* unk08;
-    void* unk10;
-    void* unk18;
-    void* unk20;
-    void* unk28;
-    void* unk30;
-    void* unk38;
 };
 
 struct Dispatch
@@ -1843,7 +1803,7 @@ void* Scaleform_GFx_DisplayObjContainer_GetFontManager(Holder* holder)
         Intermediate* intermediate = (Intermediate*)holder->pASRoot;
         Holder* next = (Holder*)intermediate->unk10;
         Intermediate* target = (Intermediate*)next->unk78;
-        return target->unk38;
+        return target->pFontManager;
     }
 
     Dispatch* object = (Dispatch*)dispatch;
@@ -2416,12 +2376,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2441,9 +2396,6 @@ public:
      virtual ~RefCountNTSImplCore();
 };
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 class RefCountNTSImpl : public RefCountNTSImplCore
@@ -2584,9 +2536,7 @@ enum FocusMovedType
 };
 }}
 namespace Scaleform {
-class Log : public RefCountBase<Log, Stat_Default_Mem>
-{
-};
+class Log;
 }
 namespace Scaleform {
 namespace GFx {
@@ -2650,12 +2600,6 @@ public:
     };
 };
 }}
-namespace Scaleform {
-namespace GFx {
-class State :  public RefCountBase<State, Stat_Default_Mem>
-{
-};
-}}
 namespace Scaleform { namespace GFx {
 template<class Derived>
 class LogBase
@@ -2684,15 +2628,11 @@ namespace Scaleform { namespace Render {
 class TreeNode : public Context::Entry
 {
 };
-class TreeContainer : public TreeNode
-{
-};
+class TreeContainer;
 }}
 namespace Scaleform {
 namespace GFx {
-class ASMovieRootBase : public RefCountBase<ASMovieRootBase, StatMV_Other_Mem>
-{
-};
+class ASMovieRootBase;
 }}
 namespace Scaleform {
 namespace GFx {
@@ -2705,15 +2645,9 @@ class DisplayObjectBase : public RefCountBaseWeakSupport<DisplayObjectBase, Stat
 public:
     typedef Matrix2F                    Matrix;
     typedef Render::BlendMode           BlendType;
-    struct GeomDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
-    struct IndirectTransformDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
-    struct PerspectiveDataType : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
+    struct GeomDataType;
+    struct IndirectTransformDataType;
+    struct PerspectiveDataType;
 protected:
     enum FlagMasks
     {
@@ -2799,9 +2733,7 @@ public:
     virtual RectF           GetBounds(const Matrix &t) const     ;
     virtual RectF           GetRectBounds(const Matrix &t) const ;
     virtual bool            PointTestLocal(const Render::PointF &pt, UInt8 hitTestMask = 0) const;
-    struct TopMostDescr
-    {
-    };
+    struct TopMostDescr;
     enum TopMostResult
     {
         TopMost_Found           = 1,
@@ -2861,9 +2793,7 @@ protected:
         DisplayObject*              pMaskCharacter;
         DisplayObject*              pMaskOwner;
     };
-    struct ScrollRectInfo : public NewOverrideBase<StatMV_MovieClip_Mem>
-    {
-    };
+    struct ScrollRectInfo;
     ScrollRectInfo*                 pScrollRect;
     UInt16                          Flags;
     virtual ASString        CreateNewInstanceName() const;
@@ -3351,7 +3281,7 @@ struct DisplayObjContainer;
 struct DisplayObjContainer
 {
     uint8_t pad0[0xd8];
-    unsigned char md8; // +0xd8
+    unsigned char mDisplayList; // +0xd8
 };
 
 void* Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase(void*);
@@ -3359,10 +3289,10 @@ void Scaleform_GFx_DisplayList_RemoveEntryAtIndex(void*, void*, void*);
 
 void Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_DisplayObjectBase(DisplayObjContainer* apArg1)
 {
-    void* result = Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase(&apArg1->md8);
+    void* result = Scaleform_GFx_DisplayList_FindDisplayIndex_DisplayObjectBase(&apArg1->mDisplayList);
     if ((__int64)result >= 0)
     {
-        Scaleform_GFx_DisplayList_RemoveEntryAtIndex(&apArg1->md8, apArg1, result);
+        Scaleform_GFx_DisplayList_RemoveEntryAtIndex(&apArg1->mDisplayList, apArg1, result);
     }
 }
 }   // namespace ns_Scaleform_GFx_DisplayObjContainer_RemoveDisplayObject_DisplayObjectBase
@@ -3878,7 +3808,7 @@ public:
     virtual void unk48();
     virtual void unk50();
     virtual void unk58();
-    virtual void unk60();
+    virtual void UpdateViewAndPerspective();
 };
 
 struct Scaleform_GFx_DisplayObjContainer
@@ -3900,7 +3830,7 @@ void Scaleform_GFx_DisplayObjContainer_UpdateViewAndPerspective(Scaleform_GFx_Di
         {
             Item* item = *(Item**)((uint8_t*)self->mDisplayList_DisplayObjectArray_Data_Data + offset);
             if (item != 0)
-                item->unk60();
+                item->UpdateViewAndPerspective();
             offset += 0x10;
             --count;
         } while (count != 0);

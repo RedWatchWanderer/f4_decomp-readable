@@ -45,6 +45,10 @@
 class TESImageSpaceModifier;
 
 // @f4 0x1404f1270  shared/tesforms/gameplay/TESScriptFunctions.cpp:1948
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 namespace ns_Script_DamageActorValueFunction {
 extern __declspec(thread) bool Script_m_bSystemOutput;
 
@@ -663,6 +667,9 @@ public:
     };
 
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
 protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apRef, BGSAction* apAction, TESObjectREFR* apTarget, Data aData);
@@ -693,6 +700,7 @@ public:
     {
     }
     virtual ~BGSActionData() {}
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 
     TESIdleForm* pUnk40;
@@ -708,6 +716,10 @@ public:
         : BGSActionData(aePriority, apRef, apAction, apTarget, aData, aTag)
     {
     }
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 };
 

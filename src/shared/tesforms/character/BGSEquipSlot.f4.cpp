@@ -4,6 +4,7 @@
 #include <cstdint>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "Setting.h"
 #include "shared/FormFactoryBase.h"
@@ -43,24 +44,24 @@ struct Array {
     BSTArrayBase base;            // 0x10
 };
 
-// The outfit whose array is released.  src: pack owner (BGSOutfit, vtable slot 8)
-struct BGSOutfit {
+// The equip slot whose array is released.  src: pack owner (BGSOutfit, vtable slot 8)
+struct BGSEquipSlot {
     uint8_t pad000[0x20];  // 0x00
-    Array array;           // 0x20
+    Array ParentSlotA;           // 0x20
 };
 
 // Swaps the thread marker and releases the outfit's array block.
-// src: reasoned name (BGSOutfit vtable slot 8)
-// BGSEquipSlot::ClearData in the 2019 PC symbols; placeholder name kept (this parameter type BGSOutfit* is not a stand-in)
-void BGSEquipSlot_ClearData(BGSOutfit* self)
+// src: PDB 1.10.155 (the name)
+// src: PDB 1.10.155 (the name)
+void BGSEquipSlot_ClearData(BGSEquipSlot* self)
 {
     ScopedThreadValue guard(0x62);
 
-    Array* array = &self->array;
-    if (array->alloc.data)
+    Array* ParentSlotA = &self->ParentSlotA;
+    if (ParentSlotA->alloc.data)
     {
-        array->alloc.Deallocate();
-        array->base.size = 0;
+        ParentSlotA->alloc.Deallocate();
+        ParentSlotA->base.size = 0;
     }
 }
 }   // namespace ns_BGSEquipSlot_ClearData
@@ -197,21 +198,12 @@ public:
 
 
 class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 // The engine's memory manager.  src: f4decomp_symbols.json
 class MemoryManager {
 public:
     // A scrap-heap block freed when it goes out of scope.  src: f4decomp_symbols.json (MemoryManager::AutoScrapBuffer)
     static MemoryManager& Instance();
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
 
     ScrapHeap* GetThreadScrapHeap();
 
@@ -398,13 +390,13 @@ bool BGSEquipSlot::Load(TESFile* apFile)
             case CHUNK_PNAM: {
                 uint32_t uicount = apFile->m_actualChunkSize / sizeof(uint32_t);
                 if (uicount) {
-                    uint32_t* buffer = static_cast<uint32_t*>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uicount * sizeof(uint32_t), 8));
+                    uint32_t* buffer = static_cast<uint32_t*>(::MemoryManager::Instance().GetThreadScrapHeap()->Allocate(uicount * sizeof(uint32_t), 8));
                     apFile->GetChunkData(buffer, uicount * sizeof(uint32_t));
                     ParentSlotA.BSTArray_BGSEquipSlot_BSTArrayHeapAllocator_SetSize(uicount);
                     for (uint32_t i = 0; i < uicount; ++i) {
                         ParentSlotA[i] = reinterpret_cast<BGSEquipSlot*>(static_cast<uintptr_t>(buffer[i]));
                     }
-                    MemoryManager::GetSingleton().GetThreadScrapHeap()->Deallocate(buffer);
+                    ::MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(buffer);
                 }
                 break;
             }
@@ -615,10 +607,6 @@ ConcreteFormFactory<T, FORM_TYPE>::~ConcreteFormFactory()
     IFormFactory_UnregisterFormFactory(FORM_TYPE);
 }
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 // Vtable slot 0 (the scalar deleting destructor): destroys the factory and, when bit 0 of the flags is set,
 // returns its memory to the heap.
 template <class T, uint32_t FORM_TYPE>
@@ -626,10 +614,7 @@ void* ConcreteFormFactory<T, FORM_TYPE>::DeletingDestructor(uint32_t a_flags)
 {
     this->ConcreteFormFactory<T, FORM_TYPE>::~ConcreteFormFactory();
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -639,11 +624,6 @@ template void* ConcreteFormFactory<BGSEquipSlot, 124>::DeletingDestructor(uint32
 
 // @f4 0x140565db0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSEquipSlot_124_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
 class TESForm;
 extern void TESForm_ctor(TESForm*);
 class TESFileArray;
@@ -695,9 +675,7 @@ public:
 template<>
 // src: PC_PDB_2019 0x140565db0
 TESForm* ConcreteFormFactory<BGSEquipSlot, 124>::Create() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(BGSEquipSlot), 0, false);
+    void* storage = operator new(sizeof(BGSEquipSlot));
     return new (storage) BGSEquipSlot;
 }
 }   // namespace ns_ConcreteFormFactory_BGSEquipSlot_124_Create

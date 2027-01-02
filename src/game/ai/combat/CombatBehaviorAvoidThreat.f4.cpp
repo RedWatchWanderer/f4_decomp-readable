@@ -16,6 +16,7 @@
 #include "AITimeStamp.h"
 #include <type_traits>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include <float.h>
@@ -633,15 +634,15 @@ public:
 // src: PC_PDB_2019 0x1410e06d0
 bool CombatBehaviorContextAvoidThreat::CheckShouldUseCover() const
 {
-    bool bResult = false;
+    bool bresult = false;
     if (spThreat->GetClassType() == CombatThreatProjectile::ClassType() ||
         (spThreat->GetClassType() == CombatThreatExplosion::ClassType() &&
          ((unsigned char)(spThreat->Flags >> 2) & 1)))   // Q14: the flag read as a byte, bit 2
     {
         CombatHandlePtr<Actor> spattacker = CombatBehaviorAccessors::GetAttacker();
-        bResult = CombatCoverActorUtilities::GetCoverType(*spattacker) == COVER_LOW;
+        bresult = CombatCoverActorUtilities::GetCoverType(*spattacker) == COVER_LOW;
     }
-    return bResult;
+    return bresult;
 }
 }   // namespace ns_CombatBehaviorContextAvoidThreat_CheckShouldUseCover
 
@@ -1562,12 +1563,6 @@ void* CombatBehaviorTree_AddConditionalSelectorNode_CombatBehaviorContextAvoidTh
 
 // @f4 0x1410eb770  bspathfinding/BSPathfind.h:563
 namespace ns_AutoRegisterPathBuilderFactory_BuildPath_CombatPathingGoalPolicyAvoidThreat {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, size_t flags);
-
 struct BSPathingSolution {
     int uiRefCount;
     void Release() {
@@ -1583,10 +1578,7 @@ void BSPathingSolution_dtor(BSPathingSolution* object);
 inline void BSPathingSolution::Destroy()
 {
     BSPathingSolution_dtor(this);
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+    MemoryManager::Instance().Deallocate(this, false);
 }
 
 struct BSTSmartPointer_BSPathingSolution {
@@ -1798,7 +1790,6 @@ public:
     volatile long uiRefCount;
 };
 
-class CombatObject : public NiRefObject {};
 class CombatThreat : public NiRefObject {};
 
 class CombatThreatMap {
@@ -1807,7 +1798,6 @@ public:
 };
 
 extern CombatThreatMap* BSTSingletonSDMBase_pinstanceS_CombatThreatMap;
-class CombatSharedObject : public NiRefObject {};
 
 template <class ObjT, class MgrT, class SaveT, class LoadT>
 class CombatObjectT {

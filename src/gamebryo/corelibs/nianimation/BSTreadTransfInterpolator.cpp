@@ -5,6 +5,7 @@
 #include <stddef.h>
 #include <math.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "shared/Pointer.h"
 #include "fields/BSTreadTransfInterpolator.h"
@@ -158,11 +159,11 @@ void BSTreadTransfInterpolator::SaveBinary(NiStream& arStream)
 }   // namespace ns_BSTreadTransfInterpolator_SaveBinary
 
 // @f4 0x141c49d80  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:128
-void NiKeyBasedInterpolator_IsEqual();
+bool NiKeyBasedInterpolator_IsEqual();
 
-void BSTreadTransfInterpolator_IsEqual(void)
+bool BSTreadTransfInterpolator_IsEqual(void)
 {
-    NiKeyBasedInterpolator_IsEqual();
+    return NiKeyBasedInterpolator_IsEqual();
 }
 
 // @f4 0x141c4a170  gamebryo/corelibs/nianimation/BSTreadTransfInterpolator.cpp:31
@@ -199,12 +200,13 @@ uint64_t *
 BSTreadTransfInterpolator_ctor_uint(uint64_t *self,uint32_t auiNumLinks,uint64_t apLinks,int64_t apLerpData)
 
 {
+  fields::BSTreadTransfInterpolator* pThis = reinterpret_cast<fields::BSTreadTransfInterpolator*>(self);
   NiKeyBasedInterpolator_ctor();
   *self = (uint64_t)BSTreadTransfInterpolator_vftable;
-  self[3] = apLinks;
+  reinterpret_cast<uint64_t&>(pThis->Links) = apLinks;
   *(uint64_t *)((int64_t)self + 0x24) = 0;
   ((fields::BSTreadTransfInterpolator *)self)->uiLastLerpIdx = 0;
-  *(uint32_t *)(self + 4) = auiNumLinks;
+  pThis->uiNumLinks = auiNumLinks;
   self[6] = apLerpData;
   if (apLerpData != 0) {
         _InterlockedIncrement((long *)((int *)(apLerpData + 8)));
@@ -658,7 +660,6 @@ BSTreadTransfInterpolator::LinkInfo::LinkInfo()
 // @f4 0x141c4a660
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSTreadTransfInterpolator_dtor(void*, int);
 
@@ -667,11 +668,7 @@ void* BSTreadTransfInterpolator_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSTreadTransfInterpolator_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

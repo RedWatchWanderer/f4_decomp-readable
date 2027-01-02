@@ -1,6 +1,6 @@
 // Functions of bsgraphics/BSGraphicsRenderer_Common in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include <new>
@@ -194,10 +194,7 @@ BSGraphics::TextureStreamData* BSGraphics::Renderer::CreateTextureStreamData(
 {
     ScopedMemoryContext tempMemContext19(0x18);
     TextureStreamData* pdata = static_cast<TextureStreamData*>(
-        MemoryManager::Instance().Allocate(
-            sizeof(TextureStreamData) + static_cast<uint64_t>(auiChunkCount) * (sizeof(BSTextureStreamer::ChunkDesc) + sizeof(unsigned int)),
-            0,
-            false));
+        ourMalloc(sizeof(TextureStreamData) + static_cast<uint64_t>(auiChunkCount) * (sizeof(BSTextureStreamer::ChunkDesc) + sizeof(unsigned int))));
     pdata->uiRefCount = 1;
     pdata->ucDataFileIndex = static_cast<unsigned char>(auiDataFileIndex);
     pdata->ucChunkCount = static_cast<unsigned char>(auiChunkCount);
@@ -216,18 +213,11 @@ BSGraphics::TextureStreamData* BSGraphics::Renderer::CreateTextureStreamData(
 }   // namespace ns_BSGraphics_Renderer_CreateTextureStreamData
 
 // @f4 0x141d359f0  bsgraphics/BSGraphicsRenderer_Common.cpp:61
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, uint8_t flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 extern "C" void BSGraphics_Renderer_DecRef_TextureStreamData(void* self, volatile long* apData)
 {
     if (_InterlockedDecrement(apData) == 0) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, const_cast<long*>(apData), 0);
+        ourFree(const_cast<long*>(apData));
     }
 }
 

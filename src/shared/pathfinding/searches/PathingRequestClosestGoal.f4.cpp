@@ -12,6 +12,7 @@
 #include "shared/BSPathingLockData.h"
 #include "shared/BSPathingActorAttributes.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray_inst.h"
 #include "BSPathingLocation.h"
 #include "shared/IBSTCreator.h"
@@ -619,11 +620,6 @@ uint32_t BSTArray<BSPathingLocation, BSTArrayHeapAllocator>::Add(const BSPathing
 
 // @f4 0x1407907b0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_PathingRequestClosestGoal_BSPathingRequest_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, unsigned*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
 class BSPathingAvoidNodeArray;
 
 
@@ -680,12 +676,6 @@ public:
 
 class PathingRequestClosestGoal : public PathingRequest {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-    }
 
     virtual ~PathingRequestClosestGoal();
     PathingRequestClosestGoal()

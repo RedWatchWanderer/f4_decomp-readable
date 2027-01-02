@@ -163,38 +163,7 @@ namespace BSScript
 
     namespace ByteCode
     {
-        class Argument
-        {
-        public:
-            enum Type
-            {
-                kNone = 0,
-                kIdentifier = 1,
-                kString = 2,
-                kInt = 3,
-                kFloat = 4,
-                kBool = 5,
-                kLocalVar = 6,
-                kMemberVar = 7,
-                kStackSelf = 8
-            };
-
-            Argument()
-            {
-                *reinterpret_cast<unsigned __int64*>(this) = 0;
-                memset(cValBuffer, 0, sizeof(cValBuffer));
-            }
-            ~Argument()
-            {
-                if (kType == kIdentifier || kType == kString || kType == kStackSelf)
-                    reinterpret_cast<BSFixedString*>(cValBuffer)->~BSFixedString();
-            }
-
-            static bool ReadBitStream(Argument& arArgument, BSBitReader& arReader, unsigned int auiLocalBits, unsigned int auiMemberBits);
-
-            Type kType;            // +0x00
-            char cValBuffer[8];    // +0x04
-        };
+        class Argument;
     }
 
     namespace Internal

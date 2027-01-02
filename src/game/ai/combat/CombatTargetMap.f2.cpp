@@ -22,6 +22,7 @@
 #include "shared/CombatTargetLocationAngle.h"
 #include "Actor.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/CombatPathingGoalPolicy.h"
 #include "BSScrapArray.h"
 #include "shared/CombatPathingSearchPolicyStandard.h"
@@ -29,6 +30,7 @@
 #include "types/CombatPathingGoalPolicyFindTargetLocation.h"
 #include "enums/BSContainer.h"
 #include "types/CombatNavmeshSearch.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141092190  game/ai/combat/CombatTargetMap.cpp:94
 namespace ns_CombatTargetLocation_CheckPoint {
@@ -512,16 +514,11 @@ public:
   CombatTargetLocation *ReserveTarget(ActorHandle, const CombatTargetLocationAngle &,
                                       const NiPoint3 &);
 };
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern void BSTArrayBase_ctor(BSTArrayBase *);
 extern void BSTArrayBase_dtor(BSTArrayBase *);
 extern bool BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap(void *self, void *arDestArray);
 extern void CombatTargetReservationUtilities_ClearReservation_BSScrapArray(void *arArray, unsigned int auiIndex);
 extern bool BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap_2(void *self, void *arDestArray);
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment,
-                           bool abAlignmentRequired);
 extern void CombatTargetReservation_ReserveArc(CombatTargetReservation *self,
                           class CombatTargetLocation *apTargetLocation, unsigned int auiArc);
 extern void BSScrapArrayAllocator_Deallocate(BSScrapArrayAllocator *self);
@@ -567,13 +564,7 @@ CombatTargetReservation::ReserveTarget(ActorHandle ahActor,
     const CombatTargetArc &arc = *next;
     if (!arc.pTargetLocation && arc.contains(arAngle)) {
       BSTArray_CopyTo_CombatTargetArc_BSScrapArrayAllocator_CombatTargetMap_2(&tempArray, &ArcArray);
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-      void *memory = MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer),
-                                   sizeof(CombatTargetLocation), 0, false);
-      location = memory ? new (memory)
-                              CombatTargetLocation(ahActor, uiTargetID, arAngle, arLocationOffset)
-                        : 0;
+      location = new CombatTargetLocation(ahActor, uiTargetID, arAngle, arLocationOffset);
       CombatTargetReservation_ReserveArc(this, location, i);
       break;
     }
@@ -1183,7 +1174,7 @@ void CombatPathingGoalPolicyFindTargetLocation::Setup(
         search = spTargetLocationSearch;
         float fradius =
             search->fDistance - prequest->ActorAttributes_fRadius + fCombatTargetLocationAvoidNodeRadiusOffset_uValue_str;
-        fradius = fradius > 10.0f ? fradius : 10.0f;
+        fradius = BSMAX(fradius, 10.0f);
         BSPathingAvoidNode node;
         node.Point1 = search->TargetLocation;
         node.fRadius = fradius;
@@ -1451,6 +1442,7 @@ float CombatTargetLocationSearch::CalculateActorWidth(Actor* apActor, float afDi
 
 // @f4 0x14109ee10  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyTunnel {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;
@@ -1790,6 +1782,7 @@ bool CombatNavmeshSearchT<
 
 // @f4 0x14109f400  game/ai/combat/CombatPathBuilder.inl:394
 namespace ns_CombatNavmeshSearchT_GetNodeConnections_CombatPathingGoalPolicyFindTargetLocation_CombatPathingSearchPolicyStandard {
+class BSNavmesh;
 class NiPoint3 {
 public:
   float x, y, z;

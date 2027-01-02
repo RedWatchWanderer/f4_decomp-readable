@@ -2409,7 +2409,7 @@ namespace ns_Scaleform_GFx_MouseState_IsMouseInsideEntityLast {
 class MouseState
 {
 public:
-    bool IsMouseMoved() const;
+    bool IsMouseInsideEntityLast() const;
 
     unsigned char m_unk000[0x4c];  // 0x00
 
@@ -2418,7 +2418,7 @@ public:
     unsigned char m_rest : 5;         // 0x4c
 };
 
-bool MouseState::IsMouseMoved() const
+bool MouseState::IsMouseInsideEntityLast() const
 {
     return m_mouseMoved;
 }
@@ -3051,12 +3051,12 @@ uint32_t MovieImpl::IsNoInvisibleAdvanceFlagSet()
 // @f4 0x1420b43d0  Scaleform/gfx/as3/as3_tracer.cpp:9136
 uint8_t Scaleform_GFx_AS3_Tracer_IsNotNullableType(int64_t self,int64_t tr)
 {
-  int64_t value1 = *(int64_t *)(*(int64_t *)(*(int64_t *)(self + 0x20) + 0x28) + 0x28);
-  uint64_t value2 = *(uint64_t *)(value1 + 0x200);
+  int64_t vmRef = *(int64_t *)(*(int64_t *)(*(int64_t *)(self + 0x20) + 0x28) + 0x28);
+  uint64_t value2 = *(uint64_t *)(vmRef + 0x200);
   if ((((tr == *(int64_t *)(value2 + 200)) ||
-       (value2 = *(uint64_t *)(value1 + 0x208), tr == *(int64_t *)(value2 + 200))) ||
-      (value2 = *(uint64_t *)(value1 + 0x1f8), tr == *(int64_t *)(value2 + 200))) ||
-     (value2 = *(uint64_t *)(value1 + 0x1f0), tr == *(int64_t *)(value2 + 200))) {
+       (value2 = *(uint64_t *)(vmRef + 0x208), tr == *(int64_t *)(value2 + 200))) ||
+      (value2 = *(uint64_t *)(vmRef + 0x1f8), tr == *(int64_t *)(value2 + 200))) ||
+     (value2 = *(uint64_t *)(vmRef + 0x1f0), tr == *(int64_t *)(value2 + 200))) {
     return (1);
   }
   return (uint8_t)(value2 & 0xffffffffffffff00);
@@ -3065,14 +3065,14 @@ uint8_t Scaleform_GFx_AS3_Tracer_IsNotNullableType(int64_t self,int64_t tr)
 // @f4 0x1420b4430  Scaleform/gfx/as3/as3_tracer.cpp:9128
 uint8_t Scaleform_GFx_AS3_Tracer_IsNotObjectType(int64_t self,int64_t tr)
 {
-  int64_t value1 = *(int64_t *)(*(int64_t *)(*(int64_t *)(self + 0x20) + 0x28) + 0x28);
-  uint64_t value2 = *(uint64_t *)(value1 + 0x200);
+  int64_t vmRef = *(int64_t *)(*(int64_t *)(*(int64_t *)(self + 0x20) + 0x28) + 0x28);
+  uint64_t value2 = *(uint64_t *)(vmRef + 0x200);
   if ((((tr == *(int64_t *)(value2 + 200)) ||
-       (value2 = *(uint64_t *)(value1 + 0x208), tr == *(int64_t *)(value2 + 200))) ||
-      (value2 = *(uint64_t *)(value1 + 0x1f8), tr == *(int64_t *)(value2 + 200))) ||
-     ((value2 = *(uint64_t *)(value1 + 0x1f0), tr == *(int64_t *)(value2 + 200) ||
-       (tr == *(int64_t *)(value1 + 0x270))) ||
-      (value2 = *(uint64_t *)(value1 + 0x210), tr == *(int64_t *)(value2 + 200)))) {
+       (value2 = *(uint64_t *)(vmRef + 0x208), tr == *(int64_t *)(value2 + 200))) ||
+      (value2 = *(uint64_t *)(vmRef + 0x1f8), tr == *(int64_t *)(value2 + 200))) ||
+     ((value2 = *(uint64_t *)(vmRef + 0x1f0), tr == *(int64_t *)(value2 + 200) ||
+       (tr == *(int64_t *)(vmRef + 0x270))) ||
+      (value2 = *(uint64_t *)(vmRef + 0x210), tr == *(int64_t *)(value2 + 200)))) {
     return (1);
   }
   return (uint8_t)(value2 & 0xffffffffffffff00);
@@ -3081,13 +3081,13 @@ uint8_t Scaleform_GFx_AS3_Tracer_IsNotObjectType(int64_t self,int64_t tr)
 // @f4 0x1420b44a0  Scaleform/gfx/as3/as3_tracer.cpp:9112
 uint8_t Scaleform_GFx_AS3_Tracer_IsNotRefCountedType(int64_t self,int64_t tr)
 {
-  int64_t value1 = *(int64_t *)(*(int64_t *)(*(int64_t *)(self + 0x20) + 0x28) + 0x28);
-  uint64_t value2 = *(uint64_t *)(value1 + 0x1f0);
-  if ((((tr == *(int64_t *)(value2 + 200)) || (tr == *(int64_t *)(value1 + 0x270))) ||
-      (tr == *(int64_t *)(value1 + 0x268))) ||
-     ((value2 = *(uint64_t *)(value1 + 0x200), tr == *(int64_t *)(value2 + 200) ||
-       (value2 = *(uint64_t *)(value1 + 0x208), tr == *(int64_t *)(value2 + 200))) ||
-      (value2 = *(uint64_t *)(value1 + 0x1f8), tr == *(int64_t *)(value2 + 200)))) {
+  int64_t vmRef = *(int64_t *)(*(int64_t *)(*(int64_t *)(self + 0x20) + 0x28) + 0x28);
+  uint64_t value2 = *(uint64_t *)(vmRef + 0x1f0);
+  if ((((tr == *(int64_t *)(value2 + 200)) || (tr == *(int64_t *)(vmRef + 0x270))) ||
+      (tr == *(int64_t *)(vmRef + 0x268))) ||
+     ((value2 = *(uint64_t *)(vmRef + 0x200), tr == *(int64_t *)(value2 + 200) ||
+       (value2 = *(uint64_t *)(vmRef + 0x208), tr == *(int64_t *)(value2 + 200))) ||
+      (value2 = *(uint64_t *)(vmRef + 0x1f8), tr == *(int64_t *)(value2 + 200)))) {
     return (1);
   }
   return (uint8_t)(value2 & 0xffffffffffffff00);
@@ -3758,10 +3758,30 @@ bool VM::IsNumericType(Traits* tr)
 }   // namespace ns_Scaleform_GFx_AS3_VM_IsNumericType_AS3_All
 
 // @f4 0x1420b47d0  Scaleform/gfx/as3/as3_vm.cpp:5073
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct VM
+{
+    char pad0[0x1F0];
+    int64_t TraitsBoolean; // +0x1F0
+    int64_t TraitsNumber; // +0x1F8
+    int64_t TraitsInt; // +0x200
+    int64_t TraitsUint; // +0x208
+    int64_t TraitsString; // +0x210
+};
+}
+}
+}
+
 uint8_t Scaleform_GFx_AS3_VM_IsNumericType_ClassTraits(int64_t self,int64_t tr)
 {
-  if (((tr == *(int64_t *)(self + 0x200)) || (tr == *(int64_t *)(self + 0x208)))
-     || (tr == *(int64_t *)(self + 0x1f8))) {
+  Scaleform::GFx::AS3::VM* pThis = reinterpret_cast<Scaleform::GFx::AS3::VM*>(self);
+  if (((tr == pThis->TraitsInt) || (tr == pThis->TraitsUint))
+     || (tr == pThis->TraitsNumber)) {
     return 1;
   }
   return 0;
@@ -4277,10 +4297,7 @@ public:
 };
 
 namespace ClassTraits {
-class Traits {
-public:
-    bool IsOfType(const Traits&) const;
-};
+class Traits;
 }
 
 class VMAppDomain;
@@ -4355,10 +4372,7 @@ public:
     ClassTraits::Traits* pTraits; // src: PDB 1.10.155
 };
 
-class Traits {
-public:
-    Class& GetClass();
-};
+class Traits;
 
 class Value {
 public:
@@ -4639,16 +4653,16 @@ bool Scaleform_GFx_AS3_Value_IsPrimitive_KindType(Scaleform::GFx::AS3::Value::Ki
 }   // namespace ns_Scaleform_GFx_AS3_Value_IsPrimitive_KindType
 
 // @f4 0x1420b4f90  Scaleform/gfx/as3/as3_tracer.cpp:9106
-uint8_t Scaleform_GFx_AS3_Tracer_IsPrimitiveType(int64_t self,int64_t tr)
+uint8_t Scaleform_GFx_AS3_Tracer_IsPrimitiveType(Scaleform::GFx::AS3::Tracer* self,int64_t tr)
 {
-  int64_t value1 = *(int64_t *)(*(int64_t *)(*(int64_t *)(self + 0x20) + 0x28) + 0x28);
-  uint64_t value2 = *(uint64_t *)(value1 + 0x1f0);
-  if ((((tr == *(int64_t *)(value2 + 200)) || (tr == *(int64_t *)(value1 + 0x270))) ||
-      (tr == *(int64_t *)(value1 + 0x268))) ||
-     ((value2 = *(uint64_t *)(value1 + 0x200), tr == *(int64_t *)(value2 + 200) ||
-       (value2 = *(uint64_t *)(value1 + 0x208), tr == *(int64_t *)(value2 + 200))) ||
-      ((value2 = *(uint64_t *)(value1 + 0x1f8), tr == *(int64_t *)(value2 + 200) ||
-       (value2 = *(uint64_t *)(value1 + 0x210), tr == *(int64_t *)(value2 + 200)))))) {
+  int64_t vmRef = *(int64_t *)(*(int64_t *)(reinterpret_cast<int64_t&>(self->CF) + 0x28) + 0x28);
+  uint64_t value2 = *(uint64_t *)(vmRef + 0x1f0);
+  if ((((tr == *(int64_t *)(value2 + 200)) || (tr == *(int64_t *)(vmRef + 0x270))) ||
+      (tr == *(int64_t *)(vmRef + 0x268))) ||
+     ((value2 = *(uint64_t *)(vmRef + 0x200), tr == *(int64_t *)(value2 + 200) ||
+       (value2 = *(uint64_t *)(vmRef + 0x208), tr == *(int64_t *)(value2 + 200))) ||
+      ((value2 = *(uint64_t *)(vmRef + 0x1f8), tr == *(int64_t *)(value2 + 200) ||
+       (value2 = *(uint64_t *)(vmRef + 0x210), tr == *(int64_t *)(value2 + 200)))))) {
     return (1);
   }
   return (uint8_t)(value2 & 0xffffffffffffff00);
@@ -4656,10 +4670,30 @@ uint8_t Scaleform_GFx_AS3_Tracer_IsPrimitiveType(int64_t self,int64_t tr)
 
 // @f4 0x1420b5010  Scaleform/gfx/as3/as3_vm.cpp:5120
 namespace ns_Scaleform_GFx_AS3_VM_IsPrimitiveType_AS3_All {
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct VM
+{
+    char pad0[0x1F0];
+    int64_t TraitsBoolean; // +0x1F0
+    int64_t TraitsNumber; // +0x1F8
+    int64_t TraitsInt; // +0x200
+    int64_t TraitsUint; // +0x208
+    int64_t TraitsString; // +0x210
+};
+}
+}
+}
+
 typedef uint64_t code_t(...);
 
 uint8_t Scaleform_GFx_AS3_VM_IsPrimitiveType_AS3_All(int64_t self,int64_t tr)
 {
+  Scaleform::GFx::AS3::VM* pThis = reinterpret_cast<Scaleform::GFx::AS3::VM*>(self);
   uint8_t u1;
   uint8_t field = *(uint8_t *)(tr + 0x70);
   uint8_t shifted = (uint8_t)(field >> 5);
@@ -4667,13 +4701,13 @@ uint8_t Scaleform_GFx_AS3_VM_IsPrimitiveType_AS3_All(int64_t self,int64_t tr)
 
   if ((inverted & 1) != 0) {
     u1 = 0;
-    if (((tr == *(int64_t *)(*(int64_t *)(self + 0x1f0) + 200)) || (tr == *(int64_t *)(*(int64_t *)(self + 0x210) + 200))) || (tr == *(int64_t *)(*(int64_t *)(self + 0x200) + 200) || (tr == *(int64_t *)(*(int64_t *)(self + 0x208) + 200) || (tr == *(int64_t *)(*(int64_t *)(self + 0x1f8) + 200))))) {
+    if (((tr == *(int64_t *)(pThis->TraitsBoolean + 200)) || (tr == *(int64_t *)(pThis->TraitsString + 200))) || (tr == *(int64_t *)(pThis->TraitsInt + 200) || (tr == *(int64_t *)(pThis->TraitsUint + 200) || (tr == *(int64_t *)(pThis->TraitsNumber + 200))))) {
       u1 = 1;
     }
     return u1;
   }
   u1 = 0;
-  if ((((tr == *(int64_t *)(self + 0x1f0)) || (tr == *(int64_t *)(self + 0x210))) || (tr == *(int64_t *)(self + 0x200))) || (tr == *(int64_t *)(self + 0x208) || (tr == *(int64_t *)(self + 0x1f8)))) {
+  if ((((tr == pThis->TraitsBoolean) || (tr == pThis->TraitsString)) || (tr == pThis->TraitsInt)) || (tr == pThis->TraitsUint || (tr == pThis->TraitsNumber))) {
     u1 = 1;
   }
   return u1;
@@ -4706,15 +4740,16 @@ bool VM::IsPrimitiveType(void* tr)
 // @f4 0x1420b50f0  Scaleform/gfx/as3/as3_vm.cpp:5090
 uint8_t Scaleform_GFx_AS3_VM_IsPrimitiveType_InstanceTraits(int64_t self, uint64_t tr)
 {
+  Scaleform::GFx::AS3::VM* pThis = reinterpret_cast<Scaleform::GFx::AS3::VM*>(self);
   bool result = false;
 
-  if (tr == *(uint64_t *)(*(int64_t *)(self + 0x1f0) + 0xc8)) {
+  if (tr == *(uint64_t *)(pThis->TraitsBoolean + 0xc8)) {
     result = true;
-  } else if (tr == *(uint64_t *)(*(int64_t *)(self + 0x210) + 0xc8)) {
+  } else if (tr == *(uint64_t *)(pThis->TraitsString + 0xc8)) {
     result = true;
-  } else if (tr == *(uint64_t *)(*(int64_t *)(self + 0x200) + 0xc8) ||
-             tr == *(uint64_t *)(*(int64_t *)(self + 0x208) + 0xc8) ||
-             tr == *(uint64_t *)(*(int64_t *)(self + 0x1f8) + 0xc8)) {
+  } else if (tr == *(uint64_t *)(pThis->TraitsInt + 0xc8) ||
+             tr == *(uint64_t *)(pThis->TraitsUint + 0xc8) ||
+             tr == *(uint64_t *)(pThis->TraitsNumber + 0xc8)) {
     result = true;
   }
 
@@ -7523,14 +7558,7 @@ int64_t Scaleform_GFx_AS3_SocketBuffer_LSeek(int64_t *self)
 namespace ns_Scaleform_GFx_AS3_LessThan {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
-class Value
-{
-public:
-    unsigned long Flags;
-    char unk04[4];
-    void* Bonus;
-    void* value;
-};
+class Value;
 
 class CheckResult
 {
@@ -7560,14 +7588,7 @@ CheckResult LessThan(bool& result, const Value& l, const Value& r)
 namespace ns_Scaleform_GFx_AS3_LessThanOrEqual {
 namespace Scaleform { namespace GFx { namespace AS3 {
 
-class Value
-{
-public:
-    unsigned long Flags;
-    char unk04[4];
-    void* Bonus;
-    void* value;
-};
+class Value;
 
 class CheckResult
 {
@@ -8355,12 +8376,11 @@ void* Scaleform_GFx_AS3_VM_MakeArray(Scaleform_GFx_AS3_VM* apArg1, Scaleform_Pic
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Array* value = apArg1->TraitsArray;
     int tmp = 0x151;
-    void* value2 = value->ITraits;
+    void* iTraits = value->ITraits;
     void* result = value->ITraits->pVM->MHeap->Alloc(value->ITraits->MemSize, &tmp);
     if (result != 0)
     {
-        void* result2 = Scaleform_GFx_AS3_Instances_fl_Array_ctor(result, value2);
-        apArg2->pV = result2;
+        apArg2->pV = Scaleform_GFx_AS3_Instances_fl_Array_ctor(result, iTraits);
         return apArg2;
     }
     apArg2->pV = 0;
@@ -8476,13 +8496,13 @@ private:
 
 namespace GFx
 {
-class ASString {};
+class ASString;
 
 namespace AS3
 {
-class VM {};
-class NamespaceInstanceFactory {};
-class Value {};
+class VM;
+class NamespaceInstanceFactory;
+class Value;
 
 namespace Abc
 {
@@ -8792,12 +8812,12 @@ void* Scaleform_GFx_AS3_VM_MakeInternedNamespace_ASString(Scaleform_GFx_AS3_VM* 
     void* value5 = apArg1->TraitsNamespace->ITraits;
     if ((S9_AS3_All & 1) == 0)
     {
-        void* value3 = apArg1->TraitsNamespace->ITraits;
+        void* iTraits = apArg1->TraitsNamespace->ITraits;
         S9_AS3_All |= 1;
         v_AS3_All = 0;
         v_Bonus_pWeakProxy_AS3_All = 0;
         atexit_atonexit(atexit_Scaleform_GFx_AS3_Value_GetUndefined_v, apArg2, kind, uri);
-        value5 = value3;
+        value5 = iTraits;
     }
     Scaleform_GFx_AS3_InstanceTraits_fl_Namespace_MakeInternedInstance(value5, apArg2, kind, uri, &v_AS3_All);
     return apArg2;
@@ -9311,11 +9331,11 @@ void* Scaleform_GFx_AS3_VM_MakeObject(Scaleform_GFx_AS3_VM* apArg1, Scaleform_Pi
 {
     Scaleform_GFx_AS3_ClassTraits_fl_Object* value = apArg1->TraitsObject;
     int tmp = 0x151;
-    void* value2 = value->ITraits;
+    void* iTraits = value->ITraits;
     void* result = value->ITraits->pVM->MHeap->vf10(value->ITraits->MemSize, &tmp);
     if (result != 0)
     {
-        void* result2 = Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(result, value2);
+        void* result2 = Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(result, iTraits);
         apArg2->pV = result2;
         return apArg2;
     }
@@ -9402,11 +9422,11 @@ void* Scaleform_GFx_AS3_Class_MakePrototype(Scaleform_GFx_AS3_Class* apArg1, Sca
     int tmp = 0x151;
     Object3_1420b7920* step1 = value->pVM;
     Scaleform_GFx_AS3_ClassTraits_fl_Object* step2 = step1->TraitsObject;
-    Scaleform_GFx_AS3_InstanceTraits_Traits* value2 = step2->ITraits;
-    void* result = value2->pVM->MHeap->unk50(value2->MemSize, &tmp);
+    Scaleform_GFx_AS3_InstanceTraits_Traits* iTraits = step2->ITraits;
+    void* result = iTraits->pVM->MHeap->unk50(iTraits->MemSize, &tmp);
     if (result != 0)
     {
-        void* result2 = Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(result, (Context_1420b7150*)value2);
+        void* result2 = Scaleform_GFx_AS3_Instances_fl_Object_ctor_InstanceTraits(result, (Context_1420b7150*)iTraits);
         apArg2->pV = result2;
         return apArg2;
     }
@@ -10917,10 +10937,10 @@ struct ValueStack {
     char pad00[0x18];
     Scaleform_GFx_AS3_ValueStack_Page* pReserved; // +0x18
 
-    Scaleform_GFx_AS3_ValueStack_Page* AllocPage(unsigned short reqSize);
+    Scaleform_GFx_AS3_ValueStack_Page* NewPage(unsigned short reqSize);
 };
 
-Scaleform_GFx_AS3_ValueStack_Page* ValueStack::AllocPage(unsigned short pageSize) {
+Scaleform_GFx_AS3_ValueStack_Page* ValueStack::NewPage(unsigned short pageSize) {
     Scaleform_GFx_AS3_ValueStack_Page* p = pReserved;
     while (p) {
         if (p->PageSize >= pageSize) {
@@ -11950,10 +11970,7 @@ struct WeakProxy {
   unsigned RefCount;
   void release();
 };
-struct ASStringNode {
-  char links[24];
-  unsigned count;
-};
+struct ASStringNode;
 extern void Scaleform_GFx_AS3_RefCountBaseGC_328_ReleaseInternal(void *);
 struct GCObject {
   void release() {
@@ -13032,21 +13049,6 @@ enum FocusMovedType
     GFx_FocusMovedByKeyboard = 2
 };
 
-// src: PDB 1.10.155 (struct, members PrevKeyCode, KeyCode, KeyboardIndex, KeysState, ManualFocus,
-// InclFocusEnabled and Initialized); the members before them are one gap
-struct ProcessFocusKeyInfo
-{
-    unsigned char unknown000[0x30];
-    unsigned long PrevKeyCode;
-    unsigned long KeyCode;
-    unsigned char KeyboardIndex;
-    unsigned char KeysState;
-    bool ManualFocus;
-    bool InclFocusEnabled;
-    bool Initialized;
-    unsigned char unknown03d[3];
-};
-
 // src: PDB 1.10.155 (class, enumerators IdCode, members Id, WcharCode, KeyCode, TouchID, RollOverCnt,
 // ControllerIndex, KeysState and MouseWheelDelta, the constructors and the assignment)
 class EventId
@@ -13575,12 +13577,6 @@ class Object : public AS3::Object
 {
 };
 
-// src: PDB 1.10.155 (class, base); the members are one gap
-class Namespace : public AS3::GASRefCountBase
-{
-public:
-    unsigned char unknown028[0x40];
-};
 }
 
 namespace fl_display
@@ -13964,51 +13960,102 @@ void Scaleform_GFx_AS3_AvmDisplayObj_OnEventLoad(layout::AS3_AvmDisplayObj* self
 }
 
 // @f4 0x1420bab20  Scaleform/gfx/as3/as3_avmdisplayobjcontainer.h:60
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct AvmDisplayObjContainer
+{
+    char pad0[0x8];
+    uint64_t pAS3CollectiblePtr; // +0x8
+    uint64_t pAS3RawPtr; // +0x10
+};
+}
+}
+}
+
 extern void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_AvmDisplayObjContainer_OnEventLoad(int64_t self)
 {
-  uint64_t value1 = *(uint64_t *)(self + 0x10);
+  Scaleform::GFx::AS3::AvmDisplayObjContainer* pThis = reinterpret_cast<Scaleform::GFx::AS3::AvmDisplayObjContainer*>(self);
+  uint64_t value1 = pThis->pAS3RawPtr;
   if (value1 == 0) {
-    value1 = *(uint64_t *)(self + 8);
+    value1 = pThis->pAS3CollectiblePtr;
   }
   if ((value1 & 1) != 0) {
     --value1;
   }
   Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject((uint64_t)(self + 8), value1);
-  *(uint64_t *)(self + 0x10) = 0;
+  pThis->pAS3RawPtr = 0;
 }
 
 // @f4 0x1420bab70  Scaleform/gfx/as3/as3_avminteractiveobj.cpp:41
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct AvmInteractiveObj
+{
+    char pad0[0x8];
+    uint64_t pAS3CollectiblePtr; // +0x8
+    uint64_t pAS3RawPtr; // +0x10
+};
+}
+}
+}
+
 extern void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_AvmInteractiveObj_OnEventLoad(int64_t self)
 {
-  uint64_t value1 = *(uint64_t *)(self + 0x10);
+  Scaleform::GFx::AS3::AvmInteractiveObj* pThis = reinterpret_cast<Scaleform::GFx::AS3::AvmInteractiveObj*>(self);
+  uint64_t value1 = pThis->pAS3RawPtr;
   if (value1 == 0) {
-    value1 = *(uint64_t *)(self + 8);
+    value1 = pThis->pAS3CollectiblePtr;
   }
   if ((value1 & 1) != 0) {
     --value1;
   }
   Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject((uint64_t)(self + 8), value1);
-  *(uint64_t *)(self + 0x10) = 0;
+  pThis->pAS3RawPtr = 0;
 }
 
 // @f4 0x1420babc0  Scaleform/gfx/as3/as3_avmsprite.cpp:98
+namespace Scaleform
+{
+namespace GFx
+{
+namespace AS3
+{
+struct AvmSprite
+{
+    char pad0[0x8];
+    uint64_t pAS3CollectiblePtr; // +0x8
+    uint64_t pAS3RawPtr; // +0x10
+};
+}
+}
+}
+
 extern void Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject(uint64_t, uint64_t);
 
 void Scaleform_GFx_AS3_AvmSprite_OnEventLoad(int64_t self)
 {
-  uint64_t value1 = *(uint64_t *)(self + 0x10);
+  Scaleform::GFx::AS3::AvmSprite* pThis = reinterpret_cast<Scaleform::GFx::AS3::AvmSprite*>(self);
+  uint64_t value1 = pThis->pAS3RawPtr;
   if (value1 == 0) {
-    value1 = *(uint64_t *)(self + 8);
+    value1 = pThis->pAS3CollectiblePtr;
   }
   if ((value1 & 1) != 0) {
     --value1;
   }
   Scaleform_GFx_AS3_SPtr_SetPtr_DisplayObject((uint64_t)(self + 8), value1);
-  *(uint64_t *)(self + 0x10) = 0;
+  pThis->pAS3RawPtr = 0;
 }
 
 // @f4 0x1420bac20  Scaleform/gfx/as3/as3_avmstage.cpp:442
@@ -14925,10 +14972,8 @@ void Scaleform_GFx_AS3_Stage_OnInsertionAsLevel(Stage* apArg1, int level)
         Object3* result = Scaleform_Memory_pGlobalHeap->AllocAutoHeap(apArg1, 0xe0, &tmp);
         if (result != 0)
         {
-            void* value2 = apArg1->pASRoot;
-            void* value3 = apArg1->pDefImpl;
             tmp2 = 0;
-            Scaleform_GFx_InteractiveObject_ctor(result, value3, value2, 0, &tmp2);
+            Scaleform_GFx_InteractiveObject_ctor(result, apArg1->pDefImpl, apArg1->pASRoot, 0, &tmp2);
             result->m0 = Scaleform_GFx_AS3_FrameCounter_vftable_RefCountBaseWeakSupport;
             result->m18 = Scaleform_GFx_AS3_FrameCounter_vftable_LogBase;
             (&result->md8)[0] = 0;

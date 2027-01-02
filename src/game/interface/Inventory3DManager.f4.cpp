@@ -21,6 +21,7 @@
 #include <stddef.h>
 #include <float.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <functional>
 #include <new>
 #include "NiRefObject.h"
@@ -380,7 +381,6 @@ public:
     unsigned char eMultType,cMeshLODFadingLevel,ucCurrentMeshLODLevel,ucPreviousMeshLODLevel;
 };
 class TESFileArray;
-class TESFileContainer { public: const TESFileArray* pArray; };
 class TESBoundObject;
 class BGSCreatedObjectManager { public: class BSTCreatedObjectSmartPointerPolicy; };
 template<class T,class Policy> class BSTSmartPointer { public: T* pPtr;T* operator->() const { return pPtr; } };
@@ -1507,8 +1507,7 @@ void nsInventory3DManager::NewInventoryMenuItemLoadTask::DoRequestHandles()
         TESBoundObject* pOrigBound = pBound; // Q14: the replaced bound object
         if (pOrigBound->cFormType == WEAP_ID)
         {
-            void* pMemory = MemoryManager::Instance().Allocate(sizeof(TESObjectSTAT), 0, false);
-            TESObjectSTAT* pnewStat = pMemory ? new (pMemory) TESObjectSTAT : 0;
+            TESObjectSTAT* pnewStat = new TESObjectSTAT;
             pnewStat->SetTemporary();
             pnewStat->SetFormID(0x5c, true);
             pnewStat->PreviewTransform_pTransform = pOrigBound->GetPreviewTransform()->pTransformData;
@@ -3098,20 +3097,6 @@ struct NiUpdateData {
   NiUpdateData() : fTime(0), pCamera(0), b(0), FadeNodeDepth(0) {}
 };
 
-class ScrapHeap;
-class MemoryManager {
-public:
-  static void UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-  ScrapHeap *GetThreadScrapHeap();
-};
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-inline MemoryManager &GetMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
-
 struct BSTScatterTableEntry_NiPointer_NiAVObject_NiNode_ptr {
   NiAVObject *Key;
   NiNode *Value;
@@ -3158,7 +3143,7 @@ void CalcWorldBound(NiAVObject *apObject, NiBound &arBound) {
     objsToIgnore.table.uiSize = 0;
     objsToIgnore.table.uiFree = 0;
     objsToIgnore.table.uiLastFree = 0;
-    objsToIgnore.table.pThreadScrapHeap = GetMemoryManager().GetThreadScrapHeap();
+    objsToIgnore.table.pThreadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
     objsToIgnore.table.pTable = 0;
     Closure fn = {objsToIgnore};
     BSVisit_TraverseScenegraphAVObjects_lambda_e8e2c18f(apObject, fn);

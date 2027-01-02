@@ -28,6 +28,7 @@
 #include <float.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "hkPlanarPrelude.h"
 #include "havok_base.h"
 #include "NiPoint3A.h"
@@ -419,7 +420,7 @@ public:
     virtual void ShouldBackgroundClone();
     virtual void IsReadyForAttach();
     virtual void Vf139();
-    virtual NiAVObject* GetCurrent3D() const;
+    virtual NiAVObject* Get3D() const;
     uint8_t pad08[0xc];
     uint32_t formID;
     uint8_t pad18[0x8];
@@ -488,7 +489,7 @@ void Projectile::ImpactData::FinishLoadGame(BGSLoadFormBuffer* __formal)
             short scurrentWorldObjectCount = 0;
             NiPointer<bhkNPCollisionObject> spcolObjFound;
             TraverseLambda kFn = { this, &scurrentWorldObjectCount, &spcolObjFound };
-            BSVisit_TraverseScenegraphNPCollision_lambda_198dabe5(spcollidee->GetCurrent3D(), kFn);
+            BSVisit_TraverseScenegraphNPCollision_lambda_198dabe5(spcollidee->Get3D(), kFn);
             if (sTargetWorldObjectCount != scurrentWorldObjectCount)
             {
             {
@@ -1957,8 +1958,7 @@ public:
     virtual void DeleteThis();
     void IncRefCount() { _InterlockedIncrement(reinterpret_cast<long*>(&refCount)); }
     void DecRefCount() {
-        unsigned newRefCount = _InterlockedDecrement(reinterpret_cast<long*>(&refCount));
-        if ((newRefCount & 0x3ff) == 0)
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&refCount)) & 0x3ff) == 0)
             DeleteThis();
     }
     unsigned refCount;
@@ -2135,8 +2135,8 @@ struct SmartPtr {
     __forceinline SmartPtr(unsigned ahHandle) : m_pObject(0) { ResolveHandle(&ahHandle, *this); }
     ~SmartPtr() { if (m_pObject) m_pObject->DecRefCount(); }
     void Set(TESObjectREFR* value) {
-        TESObjectREFR* old = m_pObject;
-        if (old != value) {
+        if (m_pObject != value) {
+            TESObjectREFR* old = m_pObject;
             if (value)
                 value->IncRefCount();
             m_pObject = value;
@@ -3322,10 +3322,6 @@ class BSMagicShaderParticles
 public:
     ~BSMagicShaderParticles();
 
-    static void operator delete(void* memory)
-    {
-        MemoryManager::Instance().Deallocate(memory, false);
-    }
 };
 
 class BGSExplosion;
@@ -3468,8 +3464,8 @@ public:
 
   ~hknpAllHitsCollector() { reset(); }
   void reset() {
-    m_hits.clear();
     m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
+    m_hits.clear();
   }
 };
 
@@ -3903,8 +3899,8 @@ public:
   __forceinline hknpAllHitsCollector() { reset(); }
   ~hknpAllHitsCollector() { reset(); }
   void reset() {
-    m_hits.clear();
     m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
+    m_hits.clear();
   }
 };
 
@@ -5338,11 +5334,11 @@ public:
 
     virtual void reset()
     {
-        m_hits.clear();
         m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+        m_hits.clear();
     }
     virtual void addHit(const hknpCollisionResult& hit);
-    virtual bool hasHit() const { return m_hits.getSize() != 0; }
+    virtual bool hasHit() const { return m_hits.getSize() ? true : false; }
     virtual int getNumHits() const { return m_hits.getSize(); }
     virtual const hknpCollisionResult* getHits() const { return m_hits.begin(); }
 
@@ -6480,8 +6476,8 @@ public:
   __forceinline hknpAllHitsCollector() { reset(); }
   ~hknpAllHitsCollector() { reset(); }
   void reset() {
-    m_hits.clear();
     m_earlyOutThreshold = g_vectorfConstants_34_m128_f32_0;
+    m_hits.clear();
   }
 };
 class NiAVObject;
@@ -7001,17 +6997,6 @@ class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
 
-class __declspec(align(16)) NiPoint4
-{
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-
-
 template <int INDEX_BITS, int AGE_BITS>
 class BSUntypedPointerHandle
 {
@@ -7069,8 +7054,6 @@ class BSActiveGraphIfInactiveEvent;
 class BSAnimationGraphEvent;
 namespace BGSInventoryListEvent { class Event; }
 namespace ActorValueEvents { class ActorValueChangedEvent; }
-
-struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
 class TESBoundObject : public TESForm {};
 
@@ -7478,11 +7461,7 @@ public:
     NiTFlags<uint64_t, NiAVObject> m_uFlags;
 };
 
-class NiTimeController
-{
-public:
-    static void StartAnimations(NiObjectNET* apObj);
-};
+class NiTimeController;
 
 template <class T>
 class NiPointer
@@ -8472,7 +8451,7 @@ private:
 public:
     virtual void Unk000();
     uint8_t unk008[0xb0];
-    TESObjectCELL* pLoadedData;
+    TESObjectCELL* pParentCell;
     uint8_t unkc0[0x20];
     TESBoundObject_140fd7850* pObjectReference;
     uint8_t unke8[0x38];
@@ -8497,7 +8476,7 @@ void Projectile::RequestArt()
         return;
     if (!pObjectReference)
         return;
-    if (!pLoadedData)
+    if (!pParentCell)
         return;
     if (Bit_140fd7850(uiFlags, 25))
     {

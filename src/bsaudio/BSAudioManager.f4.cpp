@@ -10,6 +10,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray_inst.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "BSTArray.h"
@@ -187,7 +188,7 @@ bool BSAudioManager::SyncedPlaybackManager::HandleSeek(BSGameSound &arSound,
           info.pPtr = held.pPtr;
         }
       } else {
-        void *storage = MemoryManager::Instance().Allocate(sizeof(SyncedSeekInfo), 0, false);
+        void *storage = operator new(sizeof(SyncedSeekInfo));
         if (storage)
           value = SyncedSeekInfo_ctor(storage, count - 1);
         if (value) {
@@ -228,7 +229,7 @@ bool BSAudioManager::SyncedPlaybackManager::HandleSeek(BSGameSound &arSound,
     if (held.pPtr && !held.pPtr->DecRef()) {
       held.pPtr = info.pPtr;
       held.pPtr->~SyncedSeekInfo();
-      MemoryManager::Instance().Deallocate(held.pPtr, false);
+      operator delete(held.pPtr);
     }
     return true;
   }
@@ -247,17 +248,6 @@ struct MemoryContextScope {
     int32_t saved;
 };
 
-class MemoryManager {
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-protected:
-    static void UpdateInitState(char* mgr, unsigned int* state);
-public:
-    friend class BSAudioManager;
-};
-
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
 void BSAudioAPIInitializer_InitSDM();
 
 extern BSNullImplAudio NullAudioPlatform;
@@ -266,11 +256,6 @@ class BSAudioManager {
 public:
     BSAudioManager() throw();
     static void InitSDM();
-    static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
-    }
     char pad[568];
 };
 extern BSAudioManager* tManagerInstanceS;
@@ -326,16 +311,6 @@ namespace BSAudioAPIInitializer {
 void KillSDM();
 }
 
-class MemoryManager {
-public:
-    void Deallocate(void* apMem, bool abAligned);
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-    friend class BSAudioManager;
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern BSAudio* tPlatformInstanceS;
 extern BSAudio NullAudioPlatform;
 
@@ -367,13 +342,7 @@ void BSAudioManager::KillSDM()
     BSAudioAPIInitializer::KillSDM();
 
     BSAudioManager* pManager = tManagerInstanceS;
-    if (pManager) {
-        pManager->~BSAudioManager();
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer)->Deallocate(pManager, false);
-    }
+    delete pManager;
     tManagerInstanceS = 0;
 }
 }   // namespace ns_BSAudioManager_KillSDM
@@ -822,7 +791,7 @@ void BSAudioManager::KillAll(bool abWait, unsigned __int64 auiTimeout) {
     }
     pMessages[iMessageListIndex]->AddTail(msg);
   }
-  unsigned __int64 uiStart = GetTickCount64();
+  unsigned __int64 uistartTime = GetTickCount64();
   if (abWait) {
     while (!SoundMap.empty() || !CategoryFadeMap.empty() ||
            (pMessages[0] && !pMessages[0]->IsEmpty()) ||
@@ -833,7 +802,7 @@ void BSAudioManager::KillAll(bool abWait, unsigned __int64 auiTimeout) {
       } else {
         Sleep(1);
       }
-      if (GetTickCount64() - uiStart >= auiTimeout)
+      if (GetTickCount64() - uistartTime >= auiTimeout)
         break;
     }
   }
@@ -1772,13 +1741,6 @@ public:
   }
 };
 
-class BSAudioDataSrcBase {
-public:
-  virtual ~BSAudioDataSrcBase();
-  virtual unsigned GetStorageSize() const;
-  virtual unsigned GetDurationMS() const;
-  unsigned uiRefCount, uiFlags;
-};
 class BSGameSound {
 public:
   virtual void OutputModelChangedImpl();
@@ -2184,7 +2146,6 @@ struct SoundKeys : BSTArray<unsigned, BSTArrayHeapAllocator> {
 struct SyncedSeekInfo {
     long uiRefCount;
     SoundKeys WaitingSoundsA;
-    static void operator delete(void *p) { MemoryManager::Instance().Deallocate(p, false); }
 };
 template <class T> struct ExtractValue {
     T &value;
@@ -3075,23 +3036,6 @@ public:
 
     MEM_CONTEXT eOldContext;
 };
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void Deallocate(void* pBlock, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
 
 namespace BSResource { struct ID; }
 
@@ -3216,7 +3160,7 @@ void BSAudioManager::ClearCache()
         node->pNext->pPrev = node->pPrev;
         node->pPrev = 0;
         node->pNext = 0;
-        MemoryManager::GetSingleton().Deallocate(node, false);
+        MemoryManager::Instance().Deallocate(node, false);
         iter = BSTListIterator<BSGameSound*>(next);
         tPlatformInstanceS->ReleaseGameSound(psoundToDelete);
     }
@@ -3333,10 +3277,6 @@ public:
 // src: PC_PDB_2019 (class and member names; reasoned size)
 class BSMultisound {
 public:
-    static void* operator new(size_t aSize)
-    {
-        return MemoryManager::Instance().Allocate(aSize, 0, false);
-    }
 
     BSMultisound(const BSScrapArray<BSISoundDescriptor::Resolution>& arResolutions, float afUnk, unsigned int auiFlags);
     unsigned int QMasterID() const;
@@ -3556,10 +3496,7 @@ namespace ns_BSAudioManager_UpdateMultisounds {
 template <class T, class Alloc, unsigned N>
 class BSTObjectArena : private Alloc {
 public:
-  struct Page {
-    T entries[N];
-    Page *next;
-  };
+  struct Page;
   Page *pHead;
   Page **ppTail;
   Page *pCurr;
@@ -4497,7 +4434,7 @@ public:
         return false;
     }
 
-    Entry* GetNewEntry();
+    Entry* GetNewEntry(Entry* table);
 
     template <class F>
     bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
@@ -4514,42 +4451,44 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
 {
+    bool result = false;
     if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
+        Entry* head = GetEntry(table, hash);
+        if (head->IsEmpty()) {
+            head->Construct(key, value, sentinel);
             --freeCount;
-            return true;
-        }
-
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
+            result = true;
+        } else {
+            Entry* entry = head;
+            do {
+                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
+                    functor(entry->GetValue());
+                    entry->GetValue() = value;
+                    result = true;
+                } else {
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
+            if (!result) {
+                entry = GetNewEntry(table);
+                if (entry) {
+                    Entry* home = GetEntry(table, Traits::Hasher::Hash(head->GetKey()));
+                    if (head == home) {
+                        entry->Construct(key, value, head->GetNext());
+                        head->SetNext(entry);
+                    } else {
+                        while (home->GetNext() != head)
+                            home = home->GetNext();
+                        entry->Relocate(*head);
+                        home->SetNext(entry);
+                        head->Construct(key, value, sentinel);
+                    }
+                    result = true;
+                }
             }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry();
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
         }
-        return false;
     }
-    return false;
+    return result;
 }
 
 template <class Traits>
@@ -4651,7 +4590,6 @@ namespace
     class SyncedSeekInfo : public BSIntrusiveRefCounted
     {
     public:
-        static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
 
         BSTArray<uint32_t, BSTArrayHeapAllocator> SeekA;   // name guessed
     };
@@ -4674,7 +4612,7 @@ struct BSTScatterTableHeapAllocator
 {
     void Deallocate(Entry* memory) const
     {
-        MemoryManager::Instance().Deallocate(memory, false);
+        ourFree(memory);
     }
 };
 

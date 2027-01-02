@@ -72,8 +72,7 @@ void png_set_shift(uint64_t arg1, uint64_t arg2)
 {
     if (arg1 != 0) {
         *reinterpret_cast<uint32_t*>(arg1 + 0x15c) = (*reinterpret_cast<const uint32_t*>(arg1 + 0x15c) | 8);
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arg2);
-        *reinterpret_cast<uint32_t*>(arg1 + 0x2f5) = value2;
+        *reinterpret_cast<uint32_t*>(arg1 + 0x2f5) = *reinterpret_cast<const uint32_t*>(arg2);
         const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arg2 + 0x4);
         *reinterpret_cast<uint8_t*>(arg1 + 0x2f9) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
     }

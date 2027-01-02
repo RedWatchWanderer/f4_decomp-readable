@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <xmmintrin.h>
 #include "types/BSGeometrySegmentData.h"
+#include "MemoryManager.h"
 
 // @f4 0x141bc5080  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:101
 struct BSSegmentedTriShape;
@@ -84,11 +85,11 @@ extern "C" void BSSegmentedTriShape_SaveBinary(Cls* self, void* arg)
 }
 
 // @f4 0x141bc5160  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:93
-void NiTriShape_IsEqual();
+bool NiTriShape_IsEqual();
 
-void BSSegmentedTriShape_IsEqual(void)
+bool BSSegmentedTriShape_IsEqual(void)
 {
-    NiTriShape_IsEqual();
+    return NiTriShape_IsEqual();
 }
 
 // @f4 0x141bc5170  gamebryo/corelibs/nimain/BSSegmentedTriShape.cpp:68
@@ -208,11 +209,7 @@ struct BSSegmentedTriShape
     unsigned char m150; // +0x150
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char BSSegmentedTriShape_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSGeometrySegmentData_dtor(void*, int);
 void* NiTriShape_dtor(void*);
 
@@ -223,11 +220,7 @@ void* BSSegmentedTriShape_scalar_deleting_dtor(BSSegmentedTriShape* apArg1, int 
     NiTriShape_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

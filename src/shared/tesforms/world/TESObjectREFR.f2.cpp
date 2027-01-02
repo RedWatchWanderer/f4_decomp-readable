@@ -82,6 +82,8 @@
 #include "enums/TOPIC_INFO_RESULT_SCRIPT.h"
 #include "enums/COMMAND_TYPE.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "MemoryManager.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1403eebb0  shared/tesforms/world/TESObjectREFR.cpp:14376
 namespace ns_TESObjectREFR_UpdateSoundCallBack {
@@ -273,7 +275,7 @@ void TESObjectREFR::UpdateSoundCallBack(bool abEndSceneAction) {
         psayextra->fVoiceTimer = 4.0f;
       else {
         float adjustedTime = fGameplayVoiceFilePadding.uValue.f + soundDurationSecs;
-        psayextra->fVoiceTimer = adjustedTime > 4.0f ? adjustedTime : 4.0f;
+        psayextra->fVoiceTimer = BSMAX(adjustedTime, 4.0f);
       }
       psayextra->fVoiceLengthTotal = psayextra->fVoiceTimer;
     }
@@ -1156,15 +1158,15 @@ void TESObjectREFR::SetScale(float afNewscale)
     {
         float fScale = afNewscale * 100.0f;
         int iScale = (int)fScale;
-        uint16_t usScale = (uint16_t)iScale + (fScale - (float)iScale >= 0.5f);
-        if (usScale > 1000)
-            usScale = 1000;
-        else if (usScale < 1)
-            usScale = 1;
-        bool changeScale = usScale != usRefScale;
+        uint16_t usnewScale = (uint16_t)iScale + (fScale - (float)iScale >= 0.5f);
+        if (usnewScale > 1000)
+            usnewScale = 1000;
+        else if (usnewScale < 1)
+            usnewScale = 1;
+        bool changeScale = usnewScale != usRefScale;
         if (changeScale)
             methods->AddChange(this, 0x10);
-        usRefScale = usScale;
+        usRefScale = usnewScale;
         float fNewScale = TESObjectREFR_GetScale(this);
         NiAVObject* p3D;
         if (this == pPlayer)
@@ -1504,10 +1506,7 @@ class BGSInventoryList;
 
 class BGSInventoryList {
 public:
-    class InventoryWeightFunctor {
-    public:
-        virtual void Visit(const void* item) = 0;
-    };
+    class InventoryWeightFunctor;
 
     float GetWeight(InventoryWeightFunctor& functor) const;
 
@@ -1565,12 +1564,12 @@ float TESObjectREFR::GetWeightInContainer()
     if (pInventoryList)
     {
         bool needsUpdate = BGSInventoryList_CACHED_WEIGHT_DIRTY == pInventoryList->fCachedWeight;
-        CalcContainerWeight functor;
-        functor.w0 = functor.w1 = functor.w2 = functor.w3 = 0;
-        functor.pRef = this;
-        functor.vptr = &CalcContainerWeight_vftable;
-        functor.pExtra = nullptr;
-        float fweight = pInventoryList->GetWeight(*(BGSInventoryList::InventoryWeightFunctor*)&functor);
+        CalcContainerWeight calcContainerWeight;
+        calcContainerWeight.w0 = calcContainerWeight.w1 = calcContainerWeight.w2 = calcContainerWeight.w3 = 0;
+        calcContainerWeight.pRef = this;
+        calcContainerWeight.vptr = &CalcContainerWeight_vftable;
+        calcContainerWeight.pExtra = nullptr;
+        float fweight = pInventoryList->GetWeight(*(BGSInventoryList::InventoryWeightFunctor*)&calcContainerWeight);
         Actor* pactor = cFormType == 0x41 ? (Actor*)this : nullptr;
         if (pactor)
         {
@@ -3263,18 +3262,12 @@ public:
   NiRow center;
   NiPoint3 halfExtents;
 };
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char *, unsigned *) throw();
-extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool) throw();
 class BSMultiBoundOBB : public BSMultiBoundAABB {
 public:
   NiMatrix3 rotation;
   BSMultiBoundOBB() throw();
   static __forceinline void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 16, true);
+    return MemoryManager::Instance().Allocate(size, 16, true);
   }
   static void operator delete(void *) throw();
 };

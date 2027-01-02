@@ -6,7 +6,7 @@
 #include <intrin.h>
 #include <new>
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/RefBase.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
@@ -352,11 +352,6 @@ ConcreteFormFactory<BGSLensFlare, 155>::~ConcreteFormFactory()
 
 // @f4 0x1402efeb0
 namespace ns_ConcreteFormFactory_BGSLensFlare_155_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for BGSLensFlare (form type 0x9b).
 struct BGSLensFlareFormFactory {
     const void* vtable;
@@ -373,9 +368,7 @@ BGSLensFlareFormFactory* BGSLensFlareFormFactory_DeletingDestructor(BGSLensFlare
     IFormFactory_UnregisterFormFactory(0x9b);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        operator delete(factory);
     }
     return factory;
 }
@@ -384,10 +377,6 @@ BGSLensFlareFormFactory* BGSLensFlareFormFactory_DeletingDestructor(BGSLensFlare
 // @f4 0x1402eff20
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSLensFlare_155_123_6_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -409,10 +398,7 @@ ConcreteFormFactory<BGSLensFlare, 155>* ConcreteObjectFormFactory_BGSLensFlare_1
 {
     object->ConcreteFormFactory<BGSLensFlare, 155>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -422,11 +408,6 @@ ConcreteFormFactory<BGSLensFlare, 155>* ConcreteObjectFormFactory_BGSLensFlare_1
 // @f4 0x1402eff90
 #pragma push_macro("NI_REF_OBJECT_DECLARED")
 namespace ns_NiPointer_BSLensFlareSpriteRenderData_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef NI_REF_OBJECT_DECLARED
 #define NI_REF_OBJECT_DECLARED
 class NiRefObject {
@@ -444,10 +425,7 @@ NiRefObject** NiPointer_BSLensFlareSpriteRenderData_scalar_deleting_dtor(NiRefOb
         referenced->DeleteThis();
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -455,13 +433,8 @@ NiRefObject** NiPointer_BSLensFlareSpriteRenderData_scalar_deleting_dtor(NiRefOb
 #pragma pop_macro("NI_REF_OBJECT_DECLARED")
 
 // @f4 0x1402f0000
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BGSLensFlare_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSLensFlare_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -469,9 +442,7 @@ void* BGSLensFlare_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSLensFlare_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -484,15 +455,10 @@ template void BSTArray<NiPointer<BSLensFlareSpriteRenderData>, BSTArrayHeapAlloc
 
 // @f4 0x1402f0130  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSLensFlare_155_Create {
-// MemoryManager globals  // src: PDB 1.10.155
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned MemoryManager_Instance_uiinitFence;
 // BGSLensFlare's vftable  // src: PDB 1.10.155
 extern "C" const unsigned char BGSLensFlare_vftable[];
 
 extern "C" void TESForm_ctor(void* self);                                                        // TESForm::TESForm
-extern "C" void* MemoryManager_Allocate(void* buffer, unsigned __int64 size, unsigned int align, bool zeroed);  // MemoryManager::Allocate
-extern "C" void MemoryManager_UpdateInitState(void* buffer, unsigned int* fence);                                 // MemoryManager::UpdateInitState
 extern "C" void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);                                  // BSTArrayHeapAllocator::BSTArrayHeapAllocator
 extern "C" void BSTArrayBase_ctor(BSTArrayBase* arrayBase);                                           // BSTArrayBase::BSTArrayBase
 
@@ -553,12 +519,7 @@ struct BGSLensFlare : TESForm, BSLensFlareRenderData {
 // ConcreteFormFactory<BGSLensFlare,155>::Create  // src: PC_PDB_2019 0x1402f0130
 TESForm* ConcreteFormFactory_BGSLensFlare_155_Create(void*)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-
-    BGSLensFlare* pForm = (BGSLensFlare*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(BGSLensFlare), 0, false);
+    BGSLensFlare* pForm = (BGSLensFlare*)operator new(sizeof(BGSLensFlare));
     return pForm != nullptr ? new (pForm) BGSLensFlare : nullptr;
 }
 }   // namespace ns_ConcreteFormFactory_BGSLensFlare_155_Create

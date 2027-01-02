@@ -227,14 +227,14 @@ void NiPathController::GetLoc(float fTime, unsigned &uiI1, unsigned &uiI2, float
         return;
     }
     unsigned uiNumPathKeys;
-    unsigned char stride;
+    unsigned char ucSize;
     const NiPosKey *pkPathKeys;
     if (m_spPathData) {
-        pkPathKeys = m_spPathData->GetAnim(uiNumPathKeys, stride);
+        pkPathKeys = m_spPathData->GetAnim(uiNumPathKeys, ucSize);
     } else {
         uiNumPathKeys = 0;
         pkPathKeys = 0;
-        stride = 0;
+        ucSize = 0;
     }
     if (fTime <= pkPathKeys->m_fTime) {
         uiI1 = 0;
@@ -242,7 +242,7 @@ void NiPathController::GetLoc(float fTime, unsigned &uiI1, unsigned &uiI2, float
         fNormTime = 0.0f;
         return;
     }
-    if (fTime >= pkPathKeys->GetKeyAt(uiNumPathKeys - 1, stride)->m_fTime) {
+    if (fTime >= pkPathKeys->GetKeyAt(uiNumPathKeys - 1, ucSize)->m_fTime) {
         uiI1 = uiNumPathKeys - 2;
         uiI2 = uiNumPathKeys - 1;
         fNormTime = 1.0f;
@@ -250,28 +250,28 @@ void NiPathController::GetLoc(float fTime, unsigned &uiI1, unsigned &uiI2, float
     }
     unsigned ui2 = 0;
     bool bFirstLoop = true;
-    unsigned idx = m_uiLastPathIdx;
-    while (idx < uiNumPathKeys - 1) {
-        float start = pkPathKeys->GetKeyAt(idx, stride)->m_fTime;
+    unsigned ui1 = m_uiLastPathIdx;
+    while (ui1 < uiNumPathKeys - 1) {
+        float start = pkPathKeys->GetKeyAt(ui1, ucSize)->m_fTime;
         if (fTime == start) {
-            m_uiLastPathIdx = idx;
-            ui2 = idx + 1;
+            m_uiLastPathIdx = ui1;
+            ui2 = ui1 + 1;
             break;
-        } else if (fTime > start && fTime < pkPathKeys->GetKeyAt(idx + 1, stride)->m_fTime) {
-            m_uiLastPathIdx = idx;
-            ui2 = idx + 1;
+        } else if (fTime > start && fTime < pkPathKeys->GetKeyAt(ui1 + 1, ucSize)->m_fTime) {
+            m_uiLastPathIdx = ui1;
+            ui2 = ui1 + 1;
             break;
         }
-        if (idx == uiNumPathKeys - 2 && bFirstLoop) {
-            idx = 0;
+        if (ui1 == uiNumPathKeys - 2 && bFirstLoop) {
+            ui1 = 0;
             bFirstLoop = false;
         } else {
-            ++idx;
+            ++ui1;
         }
     }
-    fNormTime = (fTime - pkPathKeys->GetKeyAt(idx, stride)->m_fTime) /
-        (pkPathKeys->GetKeyAt(ui2, stride)->m_fTime - pkPathKeys->GetKeyAt(idx, stride)->m_fTime);
-    uiI1 = idx;
+    fNormTime = (fTime - pkPathKeys->GetKeyAt(ui1, ucSize)->m_fTime) /
+        (pkPathKeys->GetKeyAt(ui2, ucSize)->m_fTime - pkPathKeys->GetKeyAt(ui1, ucSize)->m_fTime);
+    uiI1 = ui1;
     uiI2 = ui2;
 }
 }   // namespace ns_NiPathController_GetLoc

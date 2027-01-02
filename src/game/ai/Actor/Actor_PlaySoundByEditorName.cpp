@@ -4,17 +4,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "shared/BSISoundDescriptor.h"
 #include "types/BSAudioManager.h"
-
-
-// Sound handle: id and state bytes as written by the constructor path in this function.
-class BSSoundHandle {
-public:
-    uint32_t iSoundID;
-    bool bAssumeSuccess;
-    bool eState;
-    bool Play();
-    void SetObjectToFollow(NiAVObject* apObject);
-};
+#include "BSSoundHandle.h"
 
 
 namespace BGSAudio {

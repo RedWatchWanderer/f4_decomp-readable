@@ -6,6 +6,7 @@
 #include <stdint.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "NiRefObject.h"
 #include "BSTArray_inst.h"
@@ -43,6 +44,7 @@
 #include "BSTScatterTable.h"
 #include "BSTScrapHashMap.h"
 #include "BSTHashMap.h"
+#include "NiPointer.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -212,15 +214,10 @@ Record::~Record()
 // @f4 0x1410bf710  game/ai/combat/CombatBehaviorController.cpp:38
 namespace ns_CombatBehaviorController_Start {
 class CombatBehaviorTreeNode;
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);
 
 static inline void* HeapAlloc(uint64_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return operator new(size);
 }
 
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -462,22 +459,12 @@ void CombatBehaviorController_UpdateThread(CombatBehaviorController* apArg1, Com
 // @f4 0x1410bfa50  game/ai/combat/CombatBehaviorController.cpp:90
 namespace ns_CombatBehaviorController_Abort {
 class CombatBehaviorController;
-class MemoryManager;
 class CombatBehaviorController {
 public:
     void Abort();
     void RemoveThread(CombatBehaviorThread *);
 };
-class MemoryManager {
-    friend class CombatBehaviorController;
-public:
-    void Deallocate(void *, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
 uint32_t BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_Add(uint8_t *, uint8_t * *);
@@ -487,8 +474,8 @@ void CombatBehaviorThread_dtor(uint8_t *);
 void CombatBehaviorController::Abort()
 {
     uint8_t *self = (uint8_t *)this;
-    uint8_t *v1;
-    uint64_t v2;
+    uint8_t *newCurrentThread;
+    uint64_t oldCurrentThread;
     bool v3;
 
     if (*(int64_t *)(self + 0x60) != 0) {
@@ -496,29 +483,26 @@ void CombatBehaviorController::Abort()
             BSTArray_CombatBehaviorThread_BSTArrayHeapAllocator_Add(self + 0x48,(uint8_t **)(self + 0x60));
             ((CombatBehaviorThread *)(*(uint8_t **)(self + 0x60)))->Abort();
             while (*(int *)(self + 0x58) != 0) {
-                v1 = *(uint8_t **)(*(int64_t *)(self + 0x48) + (uint64_t)(*(int *)(self + 0x58) - 1U) * 8);
+                newCurrentThread = *(uint8_t **)(*(int64_t *)(self + 0x48) + (uint64_t)(*(int *)(self + 0x58) - 1U) * 8);
                 *(uint32_t *)(self + 0x58) = *(int *)(self + 0x58) - 1U;
-                v3 = ((CombatBehaviorThread *)(v1))->StartUpdate();
+                v3 = ((CombatBehaviorThread *)(newCurrentThread))->StartUpdate();
                 if (v3) {
-                    v2 = CombatBehaviorController_pCurrentThread;
-                    CombatBehaviorController_pCurrentThread = (uint64_t)(v1);
+                    oldCurrentThread = CombatBehaviorController_pCurrentThread;
+                    CombatBehaviorController_pCurrentThread = (uint64_t)(newCurrentThread);
                     do {
-                        v3 = ((CombatBehaviorThread *)(v1))->Update();
+                        v3 = ((CombatBehaviorThread *)(newCurrentThread))->Update();
                     } while (!v3);
-                    if (*(int64_t *)(v1 + 0x138) == 0) {
-                        ((CombatBehaviorController *)(self))->RemoveThread((CombatBehaviorThread *)(v1));
+                    if (*(int64_t *)(newCurrentThread + 0x138) == 0) {
+                        ((CombatBehaviorController *)(self))->RemoveThread((CombatBehaviorThread *)(newCurrentThread));
                     }
-                    CombatBehaviorController_pCurrentThread = v2;
+                    CombatBehaviorController_pCurrentThread = oldCurrentThread;
                 }
             }
         }
-        v1 = *(uint8_t **)(self + 0x60);
-        if (v1 != nullptr) {
-            CombatBehaviorThread_dtor(v1);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-            }
-            ((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Deallocate((void *)(v1), false);
+        newCurrentThread = *(uint8_t **)(self + 0x60);
+        if (newCurrentThread != nullptr) {
+            CombatBehaviorThread_dtor(newCurrentThread);
+            operator delete((void *)(newCurrentThread));
         }
         *(uint64_t *)(self + 0x60) = 0;
     }
@@ -537,10 +521,6 @@ public:
 
 struct ScrapPtrArray : BSScrapArrayAllocator {
     BSTArrayBase entries;
-};
-
-struct Item {
-    char pad[1];
 };
 
 struct CombatBehaviorController {
@@ -1507,10 +1487,8 @@ extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
 uint64_t CombatBehaviorController_GetCurrentCombatController()
 {
-    const uint64_t value241 = CombatBehaviorController_pCurrentThread;
-    const uint64_t value281 = *reinterpret_cast<const uint64_t*>(value241 + 0x158);
-    const uint64_t value351 = *reinterpret_cast<const uint64_t*>(value281 + 0x68);
-    return value351;
+    const uint64_t value281 = *reinterpret_cast<const uint64_t*>(CombatBehaviorController_pCurrentThread + 0x158);
+    return *reinterpret_cast<const uint64_t*>(value281 + 0x68);
 }
 }   // namespace ns_CombatBehaviorController_GetCurrentCombatController
 
@@ -1787,7 +1765,7 @@ public:
         return found;
     }
 
-    Entry* GetNewEntry();
+    Entry* GetNewEntry(Entry* table);
 
     template <class F>
     bool SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor);
@@ -1804,42 +1782,44 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
 {
+    bool result = false;
     if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
+        Entry* head = GetEntry(table, hash);
+        if (head->IsEmpty()) {
+            head->Construct(key, value, sentinel);
             --freeCount;
-            return true;
-        }
-
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
+            result = true;
+        } else {
+            Entry* entry = head;
+            do {
+                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
+                    functor(entry->GetValue());
+                    entry->GetValue() = value;
+                    result = true;
+                } else {
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
+            if (!result) {
+                entry = GetNewEntry(table);
+                if (entry) {
+                    Entry* home = GetEntry(table, Traits::Hasher::Hash(head->GetKey()));
+                    if (head == home) {
+                        entry->Construct(key, value, head->GetNext());
+                        head->SetNext(entry);
+                    } else {
+                        while (home->GetNext() != head)
+                            home = home->GetNext();
+                        entry->Relocate(*head);
+                        home->SetNext(entry);
+                        head->Construct(key, value, sentinel);
+                    }
+                    result = true;
+                }
             }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry();
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
         }
-        return false;
     }
-    return false;
+    return result;
 }
 
 template <class Traits>
@@ -2387,54 +2367,19 @@ class CombatBehaviorResource;
 template BSTDefaultScatterTable<BSFixedString, CombatBehaviorResource*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x1410c2170  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+namespace ns_NiPointer_CombatBehaviorResource_operator_assign {
+// Only the counted base of the class matters here.
+class CombatBehaviorResource : public NiRefObject {};
+}   // namespace ns_NiPointer_CombatBehaviorResource_operator_assign
+template NiPointer<ns_NiPointer_CombatBehaviorResource_operator_assign::CombatBehaviorResource>&
+    NiPointer<ns_NiPointer_CombatBehaviorResource_operator_assign::CombatBehaviorResource>::operator=(
+        ns_NiPointer_CombatBehaviorResource_operator_assign::CombatBehaviorResource*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_CombatBehaviorResource_operator_assign(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1410c2250
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorThread {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorThread(void** self, uint32_t flags) {
@@ -2449,7 +2394,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorThread(void** self
 // @f4 0x1410c22a0
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
@@ -2459,11 +2403,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_CombatBehaviorResource(void* apA
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2867,8 +2807,7 @@ extern __declspec(thread) uint64_t CombatBehaviorController_pCurrentThread;
 
 bool CombatBehaviorController_QUpdating()
 {
-    const uint64_t value261 = CombatBehaviorController_pCurrentThread;
-    return value261 != static_cast<uint64_t>(0);
+    return CombatBehaviorController_pCurrentThread != static_cast<uint64_t>(0);
 }
 
 // @f4 0x1410c2d10  bscore/BSTScatterTable.h:1616

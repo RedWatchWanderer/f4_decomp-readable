@@ -17,7 +17,7 @@
 #include "shared/FactoryBase.h"
 #include "shared/MovementAgent.h"
 #include "BSPathingLocation.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/IMovementControllerRegisterInterface.h"
 #include "types/IMovementQueryTweener.h"
 
@@ -198,7 +198,7 @@ extern uint8_t atexit_MovementStateTweener_QClassAgentType_typeString_address;
 void BSFixedString_ctor_char(Object* self, const char* text);
 void atexit_atonexit(void* target);
 
-void MovementStateFollowPath_RegisterWithController(MovementStateTweener* __restrict event, IMovementControllerRegisterInterface& arRegisterInterface)
+void MovementStateTweener_RegisterWithController(MovementStateTweener* __restrict event, IMovementControllerRegisterInterface& arRegisterInterface)
 {
     event->pRegisterInterface = &arRegisterInterface;
     void* outParam = &event->outParam;
@@ -922,12 +922,6 @@ void* IBSTCreator<MovementAgent>::BSTDerivedCreator_scalar_deleting_dtor_Movemen
 
 // @f4 0x14254e560
 namespace ns_MovementStateTransformOverride_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -944,19 +938,13 @@ void* IMovementState::MovementStateTransformOverride_scalar_deleting_dtor(unsign
 {
 	this->IMovementState::~IMovementState();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
 }   // namespace ns_MovementStateTransformOverride_scalar_deleting_dtor
 
 // @f4 0x14254e5c0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void MovementStateTweener_dtor(void*, int);
 
 void* MovementStateTweener_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -964,23 +952,13 @@ void* MovementStateTweener_scalar_deleting_dtor(void* apArg1, int apArg2)
     MovementStateTweener_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 
 // @f4 0x14254e620  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementStateTweener_MovementAgent_Create {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 // src: RTTI vtable ??_7MovementStateTweener@@6B@
 extern const void* const MovementStateTweener_vftable_MovementAgent[];
 // src: RTTI vtable ??_7MovementStateTweener@@6BMovementStateTransformOverride@@@
@@ -1000,9 +978,7 @@ void MovementAgent_ctor(MovementStateTweener* object);
 // src: RTTI (allocates and constructs a MovementStateTweener)
 MovementStateTweener* CreateMovementStateTweener()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MovementStateTweener* object = static_cast<MovementStateTweener*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MovementStateTweener), 0, false));
+    MovementStateTweener* object = static_cast<MovementStateTweener*>(operator new(sizeof(MovementStateTweener)));
     if (object) {
         MovementAgent_ctor(object);
         object->pRegisterInterface = 0;

@@ -658,7 +658,7 @@ struct FontGlyphPacker
     int Packer_Width; // +0x48
     int Packer_Height; // +0x4c
     uint8_t pad50[0xd8];
-    unsigned char m128; // +0x128
+    unsigned char Ras; // +0x128
     uint8_t pad129[0x2cf];
     void* GlyphGeometryHash; // +0x3f8
     unsigned char ThreadedLoading; // +0x400
@@ -702,16 +702,16 @@ FontGlyphPacker* Scaleform_GFx_FontGlyphPacker_ctor(FontGlyphPacker* apArg1, voi
     (&apArg1->pLog)[0] = plog;
     apArg1->pFontHeap = fontHeap;
     Scaleform_Render_RectPacker_ctor(&apArg1->Packer_Width);
-    Scaleform_Render_Rasterizer_ctor(&apArg1->m128, Scaleform_Memory_pGlobalHeap);
+    Scaleform_Render_Rasterizer_ctor(&apArg1->Ras, Scaleform_Memory_pGlobalHeap);
     apArg1->GlyphGeometryHash = 0;
-    FontPackParams* value5 = (&apArg1->pFontPackParams)[0];
+    FontPackParams* fontPackParams = (&apArg1->pFontPackParams)[0];
     apArg1->ThreadedLoading = threadedLoading;
-    if (0 != value5)
+    if (0 != fontPackParams)
     {
-        apArg1->PackTextureConfig_NominalSize = value5->PackTextureConfig_NominalSize;
-        apArg1->PackTextureConfig_PadPixels = value5->PackTextureConfig_PadPixels;
-        apArg1->PackTextureConfig_TextureWidth = value5->PackTextureConfig_TextureWidth;
-        apArg1->PackTextureConfig_TextureHeight = value5->PackTextureConfig_TextureHeight;
+        apArg1->PackTextureConfig_NominalSize = fontPackParams->PackTextureConfig_NominalSize;
+        apArg1->PackTextureConfig_PadPixels = fontPackParams->PackTextureConfig_PadPixels;
+        apArg1->PackTextureConfig_TextureWidth = fontPackParams->PackTextureConfig_TextureWidth;
+        apArg1->PackTextureConfig_TextureHeight = fontPackParams->PackTextureConfig_TextureHeight;
     }
     apArg1->Packer_Width = apArg1->PackTextureConfig_TextureWidth;
     apArg1->Packer_Height = apArg1->PackTextureConfig_TextureHeight;
@@ -991,8 +991,8 @@ struct FontGlyphPacker
     void* unk18;
     uint64_t unk20;
     uint64_t unk28;
-    void* unk30;
-    void* unk38;
+    void* pImageCreator;
+    void* pLog;
     uint8_t unk40[0x20];
     uint64_t unk60;
     uint8_t unk68[0x20];
@@ -1036,10 +1036,10 @@ void Scaleform_GFx_FontGlyphPacker_dtor(FontGlyphPacker* object)
     Scaleform_ArrayPagedBase_ClearAndRelease_RectType(&object->unk88);
     Scaleform_ArrayPagedBase_ClearAndRelease_RectType(&object->unk60);
 
-    if (object->unk38)
-        Scaleform_RefCountImpl_Release(object->unk38);
-    if (object->unk30)
-        Scaleform_RefCountImpl_Release(object->unk30);
+    if (object->pLog)
+        Scaleform_RefCountImpl_Release(object->pLog);
+    if (object->pImageCreator)
+        Scaleform_RefCountImpl_Release(object->pImageCreator);
 
     Scaleform_RefCountNTSImplCore_dtor(object);
 }
@@ -1812,16 +1812,6 @@ public:
     static void Free(void* p) { Scaleform_Memory_pGlobalHeap->Free(p); }
 };
 
-class RefCountNTSImpl
-{
-public:
-    virtual ~RefCountNTSImpl();
-    void AddRef() const { ++RefCount; }
-    void Release() const;
-
-    mutable int RefCount;
-};
-
 template <class C>
 class Ptr
 {
@@ -2558,9 +2548,6 @@ namespace Scaleform {
 struct AtomicOpsRawBase
 {
 };
-struct AtomicOpsRaw_4ByteImpl : public AtomicOpsRawBase
-{
-};
 template<class O>
 struct AtomicOpsRaw_DefImpl : public O
 {
@@ -2613,12 +2600,10 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -2758,11 +2743,6 @@ class Log : public RefCountBase<Log, Stat_Default_Mem>
 };
 }
 namespace Scaleform {
-class String
-{
-};
-}
-namespace Scaleform {
 template<class C, class HashF = FixedSizeHash<C>,
          class AltHashF = HashF,
          class Allocator = AllocatorGH<C>,
@@ -2849,28 +2829,12 @@ enum GStatRenderer
 };
 }
 namespace Scaleform { namespace GFx {
-class ResourceId
-{
-};
-class Resource : public NewOverrideBase<Stat_Default_Mem>
-{
-};
+class ResourceId;
 }}
-namespace Scaleform { namespace Render { namespace Text {
-class WordWrapHelper
-{
-};
-}}}
 namespace Scaleform { namespace Render {
 class Image;
-class ImageBase : public RefCountBaseV<Image, Stat_Image_Mem>
-{
-};
 }}
 namespace Scaleform { namespace Render {
-struct ShapePosInfo
-{
-};
 enum ShapePathType
 {
     Shape_NewPath  = 1,
@@ -2884,14 +2848,6 @@ enum PathEdgeType
     Edge_CubicTo = 3,
     Edge_EndPath = 0,
     Edge_MaxCoord = 6
-};
-class ShapeDataInterface : public RefCountBase<ShapeDataInterface, StatRender_TreeCache_Mem>
-{
-};
-}}
-namespace Scaleform { namespace Render {
-class Font : public RefCountBase<Font, StatRender_Font_Mem>
-{
 };
 }}
 namespace Scaleform {
@@ -2908,11 +2864,6 @@ public:
         int     NominalSize;
         int     TextureWidth, TextureHeight;
     };
-};
-}}
-namespace Scaleform { namespace Render {
-struct TextureGlyph : public RefCountBase<TextureGlyph, Stat_Default_Mem>
-{
 };
 }}
 namespace Scaleform {
@@ -2960,9 +2911,7 @@ class ArrayPagedLH_POD :
 }
 namespace Scaleform {
 namespace GFx {
-class FontResource : public Resource
-{
-};
+class FontResource;
 }}
 namespace Scaleform { namespace Render {
 class RectPacker
@@ -3008,11 +2957,6 @@ private:
     ArrayPagedLH_POD<PackType, 4, 16, SID>  Packs;
     ArrayPagedLH_POD<NodeType, 8, 64, SID>  PackTree;
     ArrayPagedLH_POD<unsigned, 6, 64, SID>  Failed;
-};
-}}
-namespace Scaleform { namespace Render {
-class TessBase
-{
 };
 }}
 namespace Scaleform { namespace GFx {

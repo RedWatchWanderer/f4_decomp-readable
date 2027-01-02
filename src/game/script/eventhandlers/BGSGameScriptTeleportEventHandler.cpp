@@ -12,6 +12,7 @@
 #include "shared/RefCountedObject.h"
 #include "BSScript_ErrorLogger.h"
 #include "BSFixedString.h"
+#include "NewOverloads.h"
 
 // @f4 0x14146c010  game/script/eventhandlers/BGSGameScriptTeleportEventHandler.cpp:33
 namespace ns_GameScript_TeleportEventHandler_ctor {
@@ -80,6 +81,15 @@ TeleportEventHandler::TeleportEventHandler() {
 
 // @f4 0x14146c0a0  game/script/eventhandlers/BGSGameScriptTeleportEventHandler.cpp:39
 namespace ns_GameScript_TeleportEventHandler_dtor {
+namespace GameScript
+{
+struct TeleportEventHandler
+{
+    char pad0[0x10];
+    uint64_t spVM; // +0x10
+};
+}
+
 uint64_t BSTArray_Clear_BSScript_Object(uint64_t, uint8_t);
 uint64_t BSTArrayBase_dtor(uint64_t);
 uint64_t BSTArrayHeapAllocator_dtor(uint64_t);
@@ -98,17 +108,17 @@ uint64_t GameScript_TeleportEventHandler_dtor(uint64_t self)
     BSTArray_Clear_BSScript_Object((self + 0x20), 1);
     BSTArrayBase_dtor(self + 0x30);
     const uint64_t callResult3 = BSTArrayHeapAllocator_dtor(self + 0x20);
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-    if (value5 == 0) {
+    const uint64_t vm =reinterpret_cast<GameScript::TeleportEventHandler*>(self)->spVM;
+    if (vm == 0) {
         BSTSingletonSDMBase_pinstanceS_TeleportEventHandler = 0;
         return callResult3;
     }
-    const uint32_t atomicValue6 = reinterpret_cast<std::atomic<uint32_t>*>(value5 + 0x8)->fetch_sub(1) - 1;
+    const uint32_t atomicValue6 = reinterpret_cast<std::atomic<uint32_t>*>(vm + 0x8)->fetch_sub(1) - 1;
     if (atomicValue6 != 0) {
         BSTSingletonSDMBase_pinstanceS_TeleportEventHandler = 0;
         return callResult3;
     }
-    const uint64_t callResult4 = reinterpret_cast<IVirtualMachine*>(value5)->Invoke(1);
+    const uint64_t callResult4 = reinterpret_cast<IVirtualMachine*>(vm)->Invoke(1);
     BSTSingletonSDMBase_pinstanceS_TeleportEventHandler = 0;
     return callResult4;
 }
@@ -469,12 +479,6 @@ void Holder::BSScript_Internal_CachedErrorMessageImpl_lambda_4a19ab8e_dtor()
 
 // @f4 0x14146c510
 namespace ns_BSScript_Internal_CachedErrorMessageImpl_scalar_deleting_dtor_lambda_4a19ab8e {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // A lazily formatted script error message: the lambda capture and the cached text.  src: RTTI
 struct CachedErrorMessageImpl_4a19ab8e {
     const void* const* vtable;
@@ -493,10 +497,7 @@ CachedErrorMessageImpl_4a19ab8e* CachedErrorMessageImpl_4a19ab8e::ScalarDeleting
     BSFixedString_dtor(&sCachedValue);
     BSScript_ICachedErrorMessage_dtor(this);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -525,13 +526,9 @@ struct IVirtualMachine
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char GameScript_TeleportEventHandler_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_TeleportEventHandler;
 void* BSTArray_Clear_BSScript_Object(void*, unsigned char);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_dtor(void*);
 
@@ -543,20 +540,16 @@ void* GameScript_TeleportEventHandler_scalar_deleting_dtor(TeleportEventHandler*
     BSTArrayHeapAllocator_dtor(&apArg1->m20);
     if (apArg1->spVM != 0)
     {
-        IVirtualMachine* value4 = apArg1->spVM;
+        IVirtualMachine* vm = apArg1->spVM;
         if (_InterlockedDecrement((long*)&apArg1->spVM->uiRefCount) == 0)
         {
-            value4->vf0(1);
+            vm->vf0(1);
         }
     }
     BSTSingletonSDMBase_pinstanceS_TeleportEventHandler = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

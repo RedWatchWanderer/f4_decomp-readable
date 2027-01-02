@@ -49,6 +49,8 @@
 #include "layout/BSPrecisionTimer.h"
 #include "BSTArray.inl"
 #include "BSTObjectArena.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -57,7 +59,6 @@ namespace ns_BSPathSmootherPOVSearch_ctor {
 struct BSPathSmootherPOVSearch;
 
 class BSNavmesh;
-class ScrapHeap;
 class BSPathSmootherPOV;
 class IPathSmootherTracker;
 struct BSPathSmootherPOVSearch
@@ -408,20 +409,12 @@ struct IPathSmootherTracker
 extern float NiPoint3_ZERO;
 extern float NiPoint3_ZERO_y;
 extern float NiPoint3_ZERO_z;
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_GetThreadScrapHeap(void*);
-void* MemoryManager_UpdateInitState(void*, void*);
 Object* ScrapHeap_Allocate(void*, int, int);
 
 void BSPathSmootherPOVSearch::AddStartPOV()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* result2 = MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer);
-    Object* result3 = ScrapHeap_Allocate(result2, 0x40, 0x40 - 0x38);
+    void* threadScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
+    Object* result3 = ScrapHeap_Allocate(threadScrapHeap, 0x40, 0x40 - 0x38);
     Object* value4;
     if (result3 != 0)
     {
@@ -440,10 +433,10 @@ void BSPathSmootherPOVSearch::AddStartPOV()
     }
     pStartPov = (BSPathSmootherPOV*)value4;
     value4->m0 = 2;
-    BSPathSmootherPOV* value5 = pStartPov;
+    BSPathSmootherPOV* startPov = pStartPov;
     pStartPov->SphereData_Center_x = StartTriLocation_Location_x;
-    value5->SphereData_Center_y = StartTriLocation_Location_y;
-    value5->SphereData_Center_z = StartTriLocation_Location_z;
+    startPov->SphereData_Center_y = StartTriLocation_Location_y;
+    startPov->SphereData_Center_z = StartTriLocation_Location_z;
     pStartPov->SphereData_fRadius = 0;
     if (pTracker != 0)
     {
@@ -454,29 +447,6 @@ void BSPathSmootherPOVSearch::AddStartPOV()
 
 // @f4 0x1424ce500  bspathfinding/BSPathSmootherPOV.cpp:212
 namespace ns_BSPathSmootherPOVSearch_AddGoalPOV {
-extern char     MemoryManager_Instance_cbuffer[];  // MemoryManager instance
-extern uint32_t MemoryManager_Instance_uiinitFence;    // MemoryManager init state
-
-class ScrapHeap
-{
-public:
-	void* Allocate(size_t aSize, size_t aAlignment) throw();
-};
-
-class MemoryManager
-{
-public:
-	static MemoryManager& GetSingleton() throw()
-	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-	}
-	ScrapHeap* GetThreadScrapHeap() throw();
-
-protected:
-	static void UpdateInitState(char* a_instance, uint32_t* a_state) throw();
-};
 
 extern const NiPoint3 NiPoint3_ZERO;  // NiPoint3::ZERO
 
@@ -484,7 +454,7 @@ struct BSPathSmootherPOV
 {
 	BSPathSmootherPOV() : eType(0xFFFFFFFF), SphereData_Center(NiPoint3_ZERO), SphereData_fRadius(0), fCostFactor(1.0f), pAvoidNode(0) {}
 
-	static void* operator new(size_t aSize) { return MemoryManager::GetSingleton().GetThreadScrapHeap()->Allocate(aSize, 8); }
+	static void* operator new(size_t aSize) { return MemoryManager::Instance().GetThreadScrapHeap()->Allocate(aSize, 8); }
 	static void operator delete(void*) {}
 
 	uint32_t eType;        // 00
@@ -1011,10 +981,7 @@ unsigned int AddUnique_BSFastNavmeshEdgeHandle_BSScrapArrayAllocator(BSTArray<BS
 
 // @f4 0x1424d1880  bscore/BSTObjectArena.h:169
 namespace ns_BSTObjectArena_Allocate_BSPathSmootherPOVNode {
-struct BSPathSmootherPOV
-{
-    unsigned __int64 unk00;
-};
+struct BSPathSmootherPOV;
 
 enum ANGLE_DIRECTION
 {
@@ -1071,11 +1038,7 @@ template <class T, class Alloc, unsigned int Capacity>
 class BSTObjectArena : public Alloc
 {
 private:
-    struct Page
-    {
-        Page* pNext;
-        unsigned __int64 unk08;
-    };
+    struct Page;
 
     void* Reserve();
 
@@ -1106,8 +1069,6 @@ BSTObjectArena<AStarNode<BSPathSmootherPOVNode, BSPathSmootherPOVLink>, BSTObjec
 
 // @f4 0x1424d1960  bscore/bstarrayalg.inl:49
 namespace ns_ArrayPartitionRecursive_AngleSinCosArc {
-class ScrapHeap;
-
 enum ANGLE_DIRECTION : int;
 
 template <class T, class A>
@@ -1173,10 +1134,10 @@ void BSTArrayInternal_SwapElements(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void ArrayReverse_BSPathSmootherPOVLink_BSScrapArrayAllocator(BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator* arArray,uint32_t auiStart,uint32_t auiEnd)
 {
-  uint8_t value1 [96];
+  uint8_t tempBuffer [96];
   if (auiStart < auiEnd) {
     do {
-      BSTArrayInternal_SwapElements((uint64_t)auiStart * 0x60 + reinterpret_cast<int64_t>(arArray->pBuffer),(uint64_t)auiEnd * 0x60 + reinterpret_cast<int64_t>(arArray->pBuffer),(uint64_t)(value1),(uint64_t)(0x60));
+      BSTArrayInternal_SwapElements((uint64_t)auiStart * 0x60 + reinterpret_cast<int64_t>(arArray->pBuffer),(uint64_t)auiEnd * 0x60 + reinterpret_cast<int64_t>(arArray->pBuffer),(uint64_t)(tempBuffer),(uint64_t)(0x60));
       ++auiStart;
       --auiEnd;
     } while (auiStart < auiEnd);
@@ -1222,22 +1183,6 @@ void ArrayReverse_BSPathSmootherPOVNode_BSScrapArrayAllocator(EntryArray* arArra
 namespace ns_ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator {
 // src: reasoned name unknown; kept as the placeholder.
 
-class ScrapHeap
-{
-public:
-    void Deallocate(void* p);
-};
-
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;   // the engine memory manager
-extern int32_t MemoryManager_Instance_uiinitFence;         // its initialisation state
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
 // A scrap-heap array of scrap-heap blocks.
 struct BlockArray : BSScrapArrayAllocator, BSTArrayBase
 {
@@ -1251,9 +1196,7 @@ void BlockArray::ClearArray_BSPathSmootherPOV_BSScrapArrayAllocator(bool abFreeM
 {
     for (void* block : *this)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.GetThreadScrapHeap()->Deallocate(block);
+        MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(block);
     }
     if (data)
     {
@@ -1368,7 +1311,6 @@ void BSTBTreePolicy_ClearNode_BSPathSmootherPOVNode(BSTBTreePolicy* pool, BSTBTr
 // @f4 0x1424d1e70  bscore/BSTArray.inl:1352
 namespace ns_BSTArray_ConstructItems_BSPathSmootherPOVLink {
 class BSNavmeshInfo;
-class ScrapHeap;
 
 struct MeshTriangle {
     BSNavmeshInfo *mesh;
@@ -1415,8 +1357,6 @@ void BSTArray_ConstructItems_BSPathSmootherPOVLink(BSTArray_BSPathSmootherPOVLin
 
 // @f4 0x1424d21e0  bscore/BSTArray.inl:1380
 namespace ns_BSTArray_ConstructItems_AngleSinCosArc {
-class ScrapHeap;
-
 struct AngleSinCos {
     float fCos, fSin;
     AngleSinCos(const AngleSinCos& rhs) : fCos(rhs.fCos), fSin(rhs.fSin) {}
@@ -2553,7 +2493,6 @@ namespace ns_BSScrapArray_BSPathSmootherPOVLink_ctor {
 extern const unsigned char BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable[];
 
 // BSScrapArrayAllocator  // src: PDB 1.10.155
-class ScrapHeap;
 struct __declspec(align(8)) BSScrapArrayAllocator
 {
     ScrapHeap* pScrapHeap;
@@ -2614,7 +2553,6 @@ void** BSTArray_BSPathSmootherPOV_BSScrapArrayAllocator_ctor(BSTArray_BSPathSmoo
 
 // @f4 0x1424d34f0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_AngleSinCosArc_BSScrapArrayAllocator_ctor {
-class ScrapHeap;
 class BSScrapArrayAllocator
 {
 public:
@@ -3454,29 +3392,16 @@ void BSTSmallArray::BSTSmallArray_dtor_BSPathSmootherPOVNode()
 
 // @f4 0x1424d4140  bspathfinding/bspathsmootherpovdata.h:89
 namespace ns_BSPathSmootherPOV_operator_new {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-class ScrapHeap;
-
-extern ScrapHeap* MemoryManager_GetThreadScrapHeap(MemoryManager* manager);
 extern void* ScrapHeap_Allocate(ScrapHeap* heap, size_t bytes, uint32_t alignment);
 
 void* BSPathSmootherPOV_operator_new(size_t aiSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     return ScrapHeap_Allocate(heap, aiSize, 8);
 }
 }   // namespace ns_BSPathSmootherPOV_operator_new
 
 // @f4 0x1424d4190  bspathfinding/bspathsmootherpovdata.h:93
-class MemoryManager;
 
 extern MemoryManager MemoryManager_Instance_cbuffer;
 extern uint32_t MemoryManager_Instance_uiinitFence;
@@ -3489,48 +3414,28 @@ extern void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
 void BSPathSmootherPOV_operator_delete(void* apPOV)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    ScrapHeap* heap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+    ScrapHeap* heap = MemoryManager::Instance().GetThreadScrapHeap();
     ScrapHeap_Deallocate(heap, apPOV);
 }
 
 // @f4 0x1424d43a0  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_BSPathSmootherPOV_operator_call {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-void* MemoryManager_GetThreadScrapHeap(void*);
-void MemoryManager_UpdateInitState(void*, void*);
 void ScrapHeap_Deallocate(void*, void*);
 
 uint32_t BSContainer_ArrayElementDeleter_BSPathSmootherPOV_operator_call(void*, void* apThing)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    ScrapHeap_Deallocate(MemoryManager_GetThreadScrapHeap(MemoryManager_Instance_cbuffer), apThing);
+    ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), apThing);
     return BSContainer::Continue;
 }
 }   // namespace ns_BSContainer_ArrayElementDeleter_BSPathSmootherPOV_operator_call
 
 // @f4 0x1424d4420
 namespace ns_AStarNode_scalar_deleting_dtor_BSPathSmootherPOVNode {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* AStarNode_scalar_deleting_dtor_BSPathSmootherPOVNode(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3538,10 +3443,6 @@ void* AStarNode_scalar_deleting_dtor_BSPathSmootherPOVNode(void* apArg1, unsigne
 
 // @f4 0x1424d4470
 namespace ns_AStarSearch_scalar_deleting_dtor_BSPathSmootherPOVNode {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_dtor(void*, int);
 
 void* AStarSearch_scalar_deleting_dtor_BSPathSmootherPOVNode(void* apArg1, int apArg2)
@@ -3549,11 +3450,7 @@ void* AStarSearch_scalar_deleting_dtor_BSPathSmootherPOVNode(void* apArg1, int a
     AStarSearch_BSPathSmootherPOVNode_BSPathSmootherPOVLink_12_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3561,10 +3458,6 @@ void* AStarSearch_scalar_deleting_dtor_BSPathSmootherPOVNode(void* apArg1, int a
 
 // @f4 0x1424d44d0
 namespace ns_BSPathSmootherPOVSearch_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPathSmootherPOVSearch_dtor(void*, int);
 
 void* BSPathSmootherPOVSearch_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -3572,11 +3465,7 @@ void* BSPathSmootherPOVSearch_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathSmootherPOVSearch_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3728,10 +3617,7 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_BSPathSmootherPOVNode(Dest* object
 namespace ns_AStarNodeHeap_AllocateNode_BSPathSmootherPOVNode {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
 
-struct BSPathSmootherPOV
-{
-    unsigned __int64 unk00;
-};
+struct BSPathSmootherPOV;
 
 enum ANGLE_DIRECTION
 {
@@ -3788,11 +3674,7 @@ template <class T, class Alloc, unsigned int Capacity>
 class BSTObjectArena : public Alloc
 {
 private:
-    struct Page
-    {
-        Page* pNext;
-        unsigned __int64 unk08;
-    };
+    struct Page;
 
     void* Reserve();
 

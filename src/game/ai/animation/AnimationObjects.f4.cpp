@@ -18,6 +18,7 @@
 #include "Setting.h"
 #include "BSSimpleList.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <windows.h>
 #include "BSFixedString.h"
@@ -271,28 +272,6 @@ AnimationObject::~AnimationObject()
 namespace ns_AnimationObjects_QueueAnimationObject {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
-// MemoryManager::GetSingleton's storage and its initialization fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(uint64_t auiSize, uint32_t auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
-
 // The thread's current memory context.
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -454,7 +433,6 @@ enum IO_TASK_PRIORITY
 class QueuedFile
 {
 public:
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     virtual ~QueuedFile();
@@ -505,7 +483,6 @@ public:
 class AnimationObject : public SimpleAnimationGraphManagerHolder, public BSIntrusiveRefCounted
 {
 public:
-    static void* operator new(size_t stSize) { return MemoryManager::GetSingleton().Allocate(stSize, 0, false); }
     static void operator delete(void* pvMem);
 
     AnimationObject(BSPointerHandle<TESObjectREFR> ahRef, TESObjectANIO* apANIO, const BSTSmartPointer<QueuedAnimationObject>& arspQueued)
@@ -1050,7 +1027,7 @@ void AnimationObjects::ReleaseAnimationObjectForRef(
         if (pLayer) {
             pInputEnableLayer.pObject = 0;
             if (pLayer->DecRef() == 0) {
-                MemoryManager::Instance().Deallocate(pLayer, false);
+                operator delete(pLayer);
             }
         }
         iInputLayerID = 0x7FFFFFFFu;

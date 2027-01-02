@@ -7,7 +7,7 @@
 #include "BSTArray.h"
 #include <stdlib.h>
 #include <string.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <float.h>
 #include "BSFixedString.h"
 #include "BSIntrusiveRefCounted.h"
@@ -38,6 +38,7 @@
 #include "shared/SubgraphIdentifier.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "BSTScatterTable.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x1416e8770  bsanimation/AnimationFileLookupSingleton.cpp:197
 namespace ns_AnimationFileLookupSingleton_InitSDM {
@@ -58,16 +59,12 @@ void AnimationFileLookupSingleton_InitSDM()
 namespace ns_AnimationFileLookupSingleton_KillSDM {
 class AnimationFileLookupSingletonHelper {
 public:
-    virtual void Destroy(bool releaseStorage);
+    virtual ~AnimationFileLookupSingletonHelper();
 };
-extern AnimationFileLookupSingletonHelper* BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper;
 
 // src: REASONED; Runs the virtual destructor and clears the static pointer.
 void AnimationFileLookupSingleton_KillSDM() {
-    if (BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper) {
-        BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper->Destroy(false);
-        BSTSingletonSDMBase_pinstanceS_AnimationFileLookupSingletonHelper = nullptr;
-    }
+    BSTSingletonSDM<AnimationFileLookupSingletonHelper, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 }
 }   // namespace ns_AnimationFileLookupSingleton_KillSDM
 
@@ -827,10 +824,6 @@ template bool BSTDefaultScatterTable<BSFixedString, BSTArray<BSFixedString, BSTA
 
 // @f4 0x1416e9830  bscore/BSTScatterTable.h:962
 struct PoolAllocator;
-extern int MemoryManager_Instance_uiinitFence;
-extern PoolAllocator MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(PoolAllocator* allocator, int* state);
-void MemoryManager_Deallocate(PoolAllocator* allocator, void* block, int flags);
 template void BSTDefaultScatterTable<SubgraphIdentifier, BSTArray<BSFixedString, BSTArrayHeapAllocator> const*>::TableBase::KillTable(void (&)(const SubgraphIdentifier&, const BSTArray<BSFixedString, BSTArrayHeapAllocator>* const&), bool);
 
 // @f4 0x1416e98f0  bscore/BSTScatterTable.h:962
@@ -853,18 +846,13 @@ struct HashTable
     int unk00;
     uint32_t count;      // 0x04
     uint32_t limit;      // 0x08
-    uint32_t unk0C;      // 0x0C
+    uint32_t uiLastFree;      // 0x0C
     void* end;           // 0x10
     int m_version;
     BSTScatterTableEntry* buckets;   // 0x20
 };
 
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
 void BSTArray_BSFixedString_BSTArrayHeapAllocator_scalar_deleting_dtor(HeldObject* object, uint32_t flags);
-void MemoryManager_UpdateInitState(uint64_t*,int*);
-void MemoryManager_Deallocate(uint64_t*,OwnedObject*,int);
 
 // Releases every node of the table and optionally frees its bucket array.
 void BSTScatterTableBase_KillTable_SubgraphIdentifier_BSTArray_BSContainer(HashTable* table, void* aFunctor, bool abFreeMemory)
@@ -887,9 +875,7 @@ void BSTScatterTableBase_KillTable_SubgraphIdentifier_BSTArray_BSContainer(HashT
         if (abFreeMemory)
         {
             BSTScatterTableEntry* block = table->buckets;
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, (OwnedObject*)block, 0);
+            ourFree((OwnedObject*)block);
             table->count = 0;
             table->buckets = 0;
         }
@@ -899,7 +885,7 @@ void BSTScatterTableBase_KillTable_SubgraphIdentifier_BSTArray_BSContainer(HashT
         table->count = 0;
     }
     table->limit = table->count;
-    table->unk0C = table->count;
+    table->uiLastFree = table->count;
 }
 }   // namespace ns_BSTScatterTableBase_KillTable_SubgraphIdentifier_BSTArray_BSContainer
 
@@ -937,19 +923,6 @@ struct StringTable {
     void BSTScatterTableBase_KillTable_BSFixedString_BSTArray_BSContainer_HashMapDeleter(void*, bool releaseBuckets);
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* allocation, bool aligned);
-
-inline void ReleaseBuckets(BSTScatterTableEntry* buckets)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buckets, false);
-}
-
 void StringTable::BSTScatterTableBase_KillTable_BSFixedString_BSTArray_BSContainer_HashMapDeleter(void*, bool abFreeMemory)
 {
     BSTScatterTableEntry* pentry = buckets;
@@ -963,7 +936,7 @@ void StringTable::BSTScatterTableBase_KillTable_BSFixedString_BSTArray_BSContain
         }
         if (abFreeMemory)
         {
-            ReleaseBuckets(buckets);
+            ourFree(buckets);
             capacity = 0;
             buckets = 0;
         }
@@ -1067,10 +1040,6 @@ struct BSTArray_BSFixedString
     int iSize; // +0x10
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, BSTArray_BSFixedString*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSTArrayBase_dtor(void*);
 void* BSTArrayHeapAllocator_Deallocate(BSTArray_BSFixedString*);
 void* BSTArrayHeapAllocator_dtor(BSTArray_BSFixedString*);
@@ -1085,9 +1054,8 @@ BSTArray_BSFixedString* BSTArray_BSFixedString_BSTArrayHeapAllocator_scalar_dele
         if (apArg1->iSize != 0)
         {
             void* value = apArg1->pBuffer;
-            int value2 = apArg1->iSize;
             void* cur = value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             do
             {
                 BSFixedString_dtor(cur);
@@ -1104,11 +1072,7 @@ BSTArray_BSFixedString* BSTArray_BSFixedString_BSTArrayHeapAllocator_scalar_dele
     BSTArrayHeapAllocator_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1116,18 +1080,8 @@ BSTArray_BSFixedString* BSTArray_BSFixedString_BSTArrayHeapAllocator_scalar_dele
 
 // @f4 0x1416ea5e0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_SubgraphIdentifier_BSTArray {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_SubgraphIdentifier_BSTArray(void** self, uint32_t flags) {
@@ -1141,10 +1095,6 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_SubgraphIdentifier_BSTArray(void
 
 // @f4 0x1416ea630
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSTArray {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSTArray(void* apArg1, int apArg2)
@@ -1153,11 +1103,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSTArray(void* apA
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1165,22 +1111,14 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSFixedString_BSTArray(void* apA
 
 // @f4 0x1416ea690
 namespace ns_AnimationFileLookupSingletonHelper_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void AnimationFileLookupSingletonHelper_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* AnimationFileLookupSingletonHelper_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     AnimationFileLookupSingletonHelper_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -877,8 +877,8 @@ void hknpConvexPolytopeShape_allocateConvexPolytopeShape(uint64_t numVertices,ui
 {
   uint32_t calcConvexPolytopeShapeSize = (uint32_t)hknpConvexPolytopeShape_calcConvexPolytopeShapeSize();
   *shapeSizeOut = calcConvexPolytopeShapeSize;
-  int64_t value2 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value2 + 0x58))->blockAlloc(*shapeSizeOut);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(*shapeSizeOut);
 }
 }   // namespace ns_hknpConvexPolytopeShape_allocateConvexPolytopeShape
 

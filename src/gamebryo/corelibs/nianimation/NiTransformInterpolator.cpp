@@ -40,6 +40,7 @@
 #include "types/NiPosKey.h"
 #include "types/NiFloatKey.h"
 #include "shared/NiAnimationKey.h"
+#include "types/NiTransformInterpolator.h"
 
 // @f4 0x141c1fc00  gamebryo/corelibs/nianimation/NiTransformInterpolator.cpp:521
 namespace ns_NiTransformInterpolator_CreateClone {
@@ -869,56 +870,12 @@ void NiTransformInterpolator_dtor(NiTransformInterpolator* apThis)
 }   // namespace ns_NiTransformInterpolator_dtor
 
 // @f4 0x141c20c80  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiTransformData_operator_assign_NiTransformInterpolator(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<NiTransformData>& NiPointer<NiTransformData>::operator=(const NiPointer<NiTransformData>&);
+
 
 // @f4 0x141c20cc0  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiTransformData>& NiPointer<NiTransformData>::operator=(NiTransformData*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiTransformData_operator_assign_NiTransformInterpolator_2(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141c20e00
 namespace ns_NiTransformInterpolator_scalar_deleting_dtor {
@@ -1024,14 +981,12 @@ uint64_t NiTransformInterpolator_GetScaleData(uint64_t self, uint64_t uiNumKeys,
 {
     const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x38);
     if (value1 != 0) {
-        const uint16_t value2 = *reinterpret_cast<const uint16_t*>(value1 + 0x14);
-        *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(value2);
-        const uint32_t value4 = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
-        *reinterpret_cast<uint32_t*>(eType) = value4;
-        const uint8_t value6 = *reinterpret_cast<const uint8_t*>(value1 + 0x26);
-        *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(static_cast<uint32_t>(value6));
-        const uint64_t value8 = *reinterpret_cast<const uint64_t*>(value1 + 0x38);
-        return value8;
+        const uint16_t numScaleKeys = *reinterpret_cast<const uint16_t*>(value1 + 0x14);
+        *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(numScaleKeys);
+        *reinterpret_cast<uint32_t*>(eType) = *reinterpret_cast<const uint32_t*>(value1 + 0x20);
+        const uint8_t scaleSize = *reinterpret_cast<const uint8_t*>(value1 + 0x26);
+        *reinterpret_cast<uint8_t*>(ucSize) = static_cast<uint8_t>(static_cast<uint32_t>(scaleSize));
+        return *reinterpret_cast<const uint64_t*>(value1 + 0x38);
     }
     *reinterpret_cast<uint32_t*>(uiNumKeys) = static_cast<uint32_t>(value1);
     *reinterpret_cast<uint32_t*>(eType) = static_cast<uint32_t>(value1);
@@ -1067,12 +1022,7 @@ void Object::NiPointer_NiTransformData_Release(NiTransformData* apObject)
 }   // namespace ns_NiPointer_NiTransformData_Release
 
 // @f4 0x141c20fe0  gamebryo/corelibs/nianimation/NiTransformInterpolator.inl:22
-struct RefCountedObject {
-    virtual void unk00();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;
-};
+struct RefCountedObject : public NiRefObject {};
 
 struct HolderWithRef {
     uint64_t unk00;
@@ -1082,7 +1032,7 @@ struct HolderWithRef {
     uint64_t unk20;
     uint64_t unk28;
     uint64_t unk30;
-    RefCountedObject* m_spData;
+    NiPointer<RefCountedObject> m_spData;
     uint16_t m_usLastTransIdx;
     uint8_t unk42;
     uint8_t unk43;
@@ -1092,15 +1042,7 @@ struct HolderWithRef {
 
 void NiTransformInterpolator_SetTransformData(HolderWithRef* holder, RefCountedObject* pkData)
 {
-    RefCountedObject* previous = holder->m_spData;
-    if (previous != pkData)
-    {
-        if (pkData != 0)
-            _InterlockedIncrement(&pkData->m_uiRefCount);
-        holder->m_spData = pkData;
-        if (previous != 0 && _InterlockedDecrement(&previous->m_uiRefCount) == 0)
-            previous->DeleteThis();
-    }
+    holder->m_spData = pkData;
     *reinterpret_cast<uint32_t*>(&holder->unk42) = 0;
     holder->m_usLastTransIdx = 0;
 }

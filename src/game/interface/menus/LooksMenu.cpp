@@ -7,7 +7,7 @@
 #include "BSIntrusiveRefCounted.h"
 #include "BSTArray.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include <stdint.h>
 #include "BSSpinLock.h"
@@ -203,14 +203,10 @@ namespace ns_LooksMenuUtils_ResetLooksMenuUtilsOnModGameReset {
 
 extern void *LooksMenuUtils_pChargenUtils[2];          // LooksMenuUtils::pChargenUtils[2]
 extern void *BSTSingletonSDMBase_pinstanceS_BSFaceGenManager;             // BSFaceGenManager pinstanceS
-extern unsigned char MemoryManager_Instance_cbuffer[];   // MemoryManager instance buffer
-extern unsigned int MemoryManager_Instance_uiinitFence;      // MemoryManager uiinitFence
 
 void BGSChargenUtils_UnloadAllPresetTextures(void *);                       // BGSChargenUtils::UnloadAllPresetTextures
 void BSFaceGenManager_UnloadAllCachedModelMeshData(void *);                       // BSFaceGenManager::UnloadAllCachedModelMeshData
 void BGSChargenUtils_dtor(void *);                       // BGSChargenUtils::~BGSChargenUtils
-void MemoryManager_UpdateInitState(void *, void *);               // MemoryManager::UpdateInitState
-void MemoryManager_Deallocate(void *, void *, bool);         // MemoryManager::Deallocate
 
 void LooksMenuUtils_ResetLooksMenuUtilsOnModGameReset()
 {
@@ -225,18 +221,14 @@ void LooksMenuUtils_ResetLooksMenuUtilsOnModGameReset()
     if (pChargen0)
     {
         BGSChargenUtils_dtor(pChargen0);
-        if (MemoryManager_Instance_uiinitFence != 2u)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pChargen0, false);
+        operator delete(pChargen0);
     }
 
     void *pChargen1 = LooksMenuUtils_pChargenUtils[1];
     if (pChargen1)
     {
         BGSChargenUtils_dtor(pChargen1);
-        if (MemoryManager_Instance_uiinitFence != 2u)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pChargen1, false);
+        operator delete(pChargen1);
     }
 
     LooksMenuUtils_pChargenUtils[1] = LooksMenuUtils_pChargenUtils[0] = nullptr;
@@ -1204,10 +1196,10 @@ public:
 
 struct LambdaCtx
 {
-    void*              f0;      // +0x00
-    Scaleform::GFx::Value* f8;  // +0x08
-    Scaleform::GFx::Value* f10; // +0x10
-    Scaleform::GFx::Value* f18; // +0x18
+    void*              __this;      // +0x00
+    Scaleform::GFx::Value* newItemObj;  // +0x08
+    Scaleform::GFx::Value* tempVal; // +0x10
+    Scaleform::GFx::Value* rfeatureList; // +0x18
 };
 
 extern "C" void Scaleform_GFx_Movie_CreateObject(void*, void*, unsigned int, unsigned int, unsigned int);
@@ -1226,9 +1218,9 @@ bool lambda_67582782da85b69052941a80ca4e0643::operator()(char const* apText, uns
 {
     LambdaCtx* const ctx = (LambdaCtx*)this;
 
-    Scaleform_GFx_Movie_CreateObject(*(void**)((char*)ctx->f0 + 0x40), ctx->f8, 0, 0, 0);
+    Scaleform_GFx_Movie_CreateObject(*(void**)((char*)ctx->__this + 0x40), ctx->newItemObj, 0, 0, 0);
 
-    Scaleform::GFx::Value* textVal = ctx->f10;
+    Scaleform::GFx::Value* textVal = ctx->tempVal;
     unsigned int tf = textVal->Type;
     if (((tf >> 6) & 1) ? true : false)
     {
@@ -1239,10 +1231,10 @@ bool lambda_67582782da85b69052941a80ca4e0643::operator()(char const* apText, uns
     textVal->mValue.ptr = (void*)apText;
 
     {
-        Scaleform::GFx::Value* target = ctx->f8;
+        Scaleform::GFx::Value* target = ctx->newItemObj;
         unsigned int af = target->Type;
         bool isDisplayObj = ((af & 0x8f) == 0xa);
-        target->pObjectInterface->SetMember(target->mValue.ptr, "text", *ctx->f10, isDisplayObj);
+        target->pObjectInterface->SetMember(target->mValue.ptr, "text", *ctx->tempVal, isDisplayObj);
     }
 
     {
@@ -1251,7 +1243,7 @@ bool lambda_67582782da85b69052941a80ca4e0643::operator()(char const* apText, uns
         boolVal.Type = 2;
         boolVal.mValue.uc = aApplied;
 
-        Scaleform::GFx::Value* target = ctx->f8;
+        Scaleform::GFx::Value* target = ctx->newItemObj;
         unsigned int af = target->Type;
         bool isDisplayObj = ((af & 0x8f) == 0xa);
         target->pObjectInterface->SetMember(target->mValue.ptr, "applied", boolVal, isDisplayObj);
@@ -1263,8 +1255,8 @@ bool lambda_67582782da85b69052941a80ca4e0643::operator()(char const* apText, uns
         }
     }
 
-    Scaleform::GFx::Value* arr = ctx->f18;
-    return arr->pObjectInterface->PushBack(arr->mValue.ptr, *ctx->f8);
+    Scaleform::GFx::Value* arr = ctx->rfeatureList;
+    return arr->pObjectInterface->PushBack(arr->mValue.ptr, *ctx->newItemObj);
 }
 }   // namespace ns_LooksMenu_lambda_67582782_operator_call
 
@@ -1664,26 +1656,7 @@ void InsertPendingEntries(BSTScatterTableBase* list, void** aFunctor)
 
 // @f4 0x140b436d0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_a1c8c968 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -1973,19 +1946,12 @@ struct std_unique_ptr_BSGFxShaderFXTarget {
     }
 };
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool flag);
 BSGFxShaderFXTarget* BSGFxShaderFXTarget_ctor_Value_char(void* memory, void* first, void* second);
 
 // Replaces the owned object of a holder with a newly created one.
 void BSGFxObject_make_unique_ptr_Value_46(std_unique_ptr_BSGFxShaderFXTarget* arPointer, void* arParam1, void* arParam2)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0xb0, 0, false);
+    void* memory = operator new(0xb0);
     arPointer->Replace(std_unique_ptr_BSGFxShaderFXTarget(memory ? BSGFxShaderFXTarget_ctor_Value_char(memory, arParam1, arParam2) : 0));
 }
 }   // namespace ns_BSGFxObject_make_unique_ptr_Value_46
@@ -2049,7 +2015,7 @@ struct IDEvent
     InputEvent* pNext; // +0x18
     unsigned int uiTimeCode; // +0x20
     int eHandled; // +0x24
-    unsigned char m28; // +0x28
+    unsigned char strUserEvent; // +0x28
     uint8_t pad29[0x7];
     unsigned int iIDCode; // +0x30
     unsigned char bDisabled; // +0x34
@@ -2078,7 +2044,7 @@ IDEvent* IDEvent_ctor(IDEvent* apArg1)
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_ctor_2(&apArg1->m28, BSFixedString_QEmptyString_empty);
+    BSFixedString_ctor_2(&apArg1->strUserEvent, BSFixedString_QEmptyString_empty);
     apArg1->iIDCode = 0xffffffff;
     apArg1->bDisabled = 0;
     return apArg1;
@@ -2137,19 +2103,13 @@ void LooksMenu_CommitCharacterPresetChange(char*, uint32_t);
 void LooksMenuUtils_ChangePresetConfirmCallback_operator_call(char* arg0, uint8_t acButtonPressed)
 {
     if (acButtonPressed == 0) {
-        uint32_t value1 = *reinterpret_cast<uint32_t*>((arg0 + 0x18));
         char* value2 = *reinterpret_cast<char**>((arg0 + 0x10));
-        LooksMenu_CommitCharacterPresetChange(value2, value1);
+        LooksMenu_CommitCharacterPresetChange(value2, *reinterpret_cast<uint32_t*>((arg0 + 0x18)));
     }
 }
 
 // @f4 0x140b44540
 namespace ns_BSTEventSink_ChargenCharacterUpdateEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct ChargenCharacterUpdateEvent;
 
 template <class TEvent> class BSTEventSink;
@@ -2167,28 +2127,16 @@ void* ScalarDeletingDestructor(BSTEventSink<ChargenCharacterUpdateEvent>* object
 {
     object->BSTEventSink<ChargenCharacterUpdateEvent>::~BSTEventSink();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
 }   // namespace ns_BSTEventSink_ChargenCharacterUpdateEvent_scalar_deleting_dtor
 
 // @f4 0x140b44590
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_HeadPartType(void** self, uint32_t flags) {
@@ -2201,22 +2149,14 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_HeadPartType(void** self, uint32
 
 // @f4 0x140b445e0
 namespace ns_BGSChargenUtils_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSChargenUtils_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSChargenUtils_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSChargenUtils_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2224,24 +2164,11 @@ void* BGSChargenUtils_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x140b44640
 namespace ns_ButtonEvent_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 // src: RTTI (vtable ??_7InputEvent@@6B@)
 class InputEvent
 {
 public:
     virtual ~InputEvent() {}
-
-    static void operator delete(void* memory)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
-    }
 
     char pad08[0x28 - 0x8];
 };
@@ -2277,12 +2204,6 @@ void* ButtonEvent::ButtonEvent_scalar_deleting_dtor(uint32_t flags)
 
 // @f4 0x140b446b0
 namespace ns_LooksMenuUtils_ChangePresetConfirmCallback_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVIMessageBoxCallback@@)
 class IMessageBoxCallback : public BSIntrusiveRefCounted {
 public:
@@ -2303,10 +2224,7 @@ void* ScalarDeletingDestructor(LooksMenuUtils::ChangePresetConfirmCallback* obje
 {
     object->LooksMenuUtils::ChangePresetConfirmCallback::~ChangePresetConfirmCallback();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2314,12 +2232,6 @@ void* ScalarDeletingDestructor(LooksMenuUtils::ChangePresetConfirmCallback* obje
 
 // @f4 0x140b44700
 namespace ns_LooksMenuUtils_ExitConfirmCallback_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVIMessageBoxCallback@@)
 class IMessageBoxCallback : public BSIntrusiveRefCounted {
 public:
@@ -2340,10 +2252,7 @@ void* ScalarDeletingDestructor(LooksMenuUtils::ExitConfirmCallback* object, unsi
 {
     object->LooksMenuUtils::ExitConfirmCallback::~ExitConfirmCallback();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2352,21 +2261,14 @@ void* ScalarDeletingDestructor(LooksMenuUtils::ExitConfirmCallback* object, unsi
 // @f4 0x140b44750
 namespace ns_IDEvent_scalar_deleting_dtor {
 extern "C" void BSFixedString_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* InputEvent_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer;
 
 extern "C" InputEvent* IDEvent_scalar_deleting_dtor(InputEvent* self, uint32_t flags)
 {
     BSFixedString_dtor(reinterpret_cast<uint8_t*>(self) + 0x28);
     self->vtable = &InputEvent_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -2374,11 +2276,6 @@ extern "C" InputEvent* IDEvent_scalar_deleting_dtor(InputEvent* self, uint32_t f
 
 // @f4 0x140b447c0
 namespace ns_InputEvent_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVInputEvent@@)
 class InputEvent {
 public:
@@ -2391,10 +2288,7 @@ void* ScalarDeletingDestructor(InputEvent* object, unsigned int flags)
 {
     object->InputEvent::~InputEvent();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2402,11 +2296,6 @@ void* ScalarDeletingDestructor(InputEvent* object, unsigned int flags)
 
 // @f4 0x140b44810
 namespace ns_LooksInputRepeatHandler_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSInputEventUser@@)
 class BSInputEventUser {
 public:
@@ -2425,10 +2314,7 @@ void* ScalarDeletingDestructor(LooksInputRepeatHandler* object, unsigned int fla
 {
     object->LooksInputRepeatHandler::~LooksInputRepeatHandler();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2469,22 +2355,12 @@ template unsigned int BSTArray<BSTEventSink<LooksMenuEvent>*, BSTArrayHeapAlloca
 
 // @f4 0x140b449e0  bscore/BSTScatterTable.h:1665
 namespace ns_BSTScatterTableHeapAllocator_Allocate_HeadPartType {
-class MemoryManager;
 class ArrayAllocator;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t bytes, uint32_t alignment, bool aligned);
 
 void* BSTScatterTableHeapAllocator_Allocate_HeadPartType(ArrayAllocator*, uint32_t auiCount)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
     const size_t elementSize = 16;
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiCount * elementSize, 0, false);
+    return ourMalloc(auiCount * elementSize);
 }
 }   // namespace ns_BSTScatterTableHeapAllocator_Allocate_HeadPartType
 

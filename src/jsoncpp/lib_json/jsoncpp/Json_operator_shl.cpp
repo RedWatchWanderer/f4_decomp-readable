@@ -42,18 +42,6 @@ class ValueConstIterator;
 #define CPPTL_JSON_FEATURES_H_INCLUDED
 #if !defined(JSON_IS_AMALGAMATION)
 #endif
-namespace Json {
-class Features {
- public:
-  static Features all();
-  static Features strictMode();
-  Features();
-  bool allowComments_;
-  bool strictRoot_;
-  bool allowDroppedNullPlaceholders_;
-  bool allowNumericKeys_;
-};
-}
 #endif
 #ifndef CPPTL_JSON_H_INCLUDED
 #define CPPTL_JSON_H_INCLUDED
@@ -94,14 +82,7 @@ enum CommentPlacement {
   commentAfter,
   numberOfCommentPlacement
 };
-class StaticString {
- public:
-  explicit StaticString(const char* czstring) : c_str_(czstring) {}
-  operator const char*() const { return c_str_; }
-  const char* c_str() const { return c_str_; }
- private:
-  const char* c_str_;
-};
+class StaticString;
 class Value {
   friend class ValueIteratorBase;
  public:
@@ -290,12 +271,7 @@ class Value {
   void initBasic(ValueType type, bool allocated = false);
   Value& resolveReference(const char* key);
   Value& resolveReference(const char* key, const char* end);
-  struct CommentInfo {
-    CommentInfo();
-    ~CommentInfo();
-    void setComment(const char* text, size_t len);
-    char* comment_;
-  };
+  struct CommentInfo;
   union ValueHolder {
     LargestInt int_;
     LargestUInt uint_;
@@ -309,45 +285,6 @@ class Value {
   CommentInfo* comments_;
   size_t start_;
   size_t limit_;
-};
-class PathArgument {
- public:
-  friend class Path;
-  PathArgument();
-  PathArgument(ArrayIndex index);
-  PathArgument(const char* key);
-  PathArgument(const std::string& key);
- private:
-  enum Kind {
-    kindNone = 0,
-    kindIndex,
-    kindKey
-  };
-  std::string key_;
-  ArrayIndex index_;
-  Kind kind_;
-};
-class Path {
- public:
-  Path(const std::string& path,
-       const PathArgument& a1 = PathArgument(),
-       const PathArgument& a2 = PathArgument(),
-       const PathArgument& a3 = PathArgument(),
-       const PathArgument& a4 = PathArgument(),
-       const PathArgument& a5 = PathArgument());
-  const Value& resolve(const Value& root) const;
-  Value resolve(const Value& root, const Value& defaultValue) const;
-  Value& make(Value& root) const;
- private:
-  typedef std::vector<const PathArgument*> InArgs;
-  typedef std::vector<PathArgument> Args;
-  void makePath(const std::string& path, const InArgs& in);
-  void addPathInArg(const std::string& path,
-                    const InArgs& in,
-                    InArgs::const_iterator& itInArg,
-                    PathArgument::Kind kind);
-  void invalidPath(const std::string& path, int location);
-  Args args_;
 };
 class ValueIteratorBase {
  public:
@@ -467,111 +404,6 @@ namespace std {
 #if defined(JSONCPP_DISABLE_DLL_INTERFACE_WARNING)
 #endif
 namespace Json {
-class Reader {
- public:
-  typedef char Char;
-  typedef const Char* Location;
-  struct StructuredError {
-    size_t offset_start;
-    size_t offset_limit;
-    std::string message;
-  };
-  Reader();
-  Reader(const Features& features);
-  bool
-  parse(const std::string& document, Value& root, bool collectComments = true);
-  bool parse(const char* beginDoc,
-             const char* endDoc,
-             Value& root,
-             bool collectComments = true);
-  bool parse(std::istream& is, Value& root, bool collectComments = true);
-  std::string getFormatedErrorMessages() const;
-  std::string getFormattedErrorMessages() const;
-  std::vector<StructuredError> getStructuredErrors() const;
-  bool pushError(const Value& value, const std::string& message);
-  bool pushError(const Value& value, const std::string& message, const Value& extra);
-  bool good() const;
- private:
-  enum TokenType {
-    tokenEndOfStream = 0,
-    tokenObjectBegin,
-    tokenObjectEnd,
-    tokenArrayBegin,
-    tokenArrayEnd,
-    tokenString,
-    tokenNumber,
-    tokenTrue,
-    tokenFalse,
-    tokenNull,
-    tokenArraySeparator,
-    tokenMemberSeparator,
-    tokenComment,
-    tokenError
-  };
-  class Token {
-  public:
-    TokenType type_;
-    Location start_;
-    Location end_;
-  };
-  class ErrorInfo {
-  public:
-    Token token_;
-    std::string message_;
-    Location extra_;
-  };
-  typedef std::deque<ErrorInfo> Errors;
-  bool readToken(Token& token);
-  void skipSpaces();
-  bool match(Location pattern, int patternLength);
-  bool readComment();
-  bool readCStyleComment();
-  bool readCppStyleComment();
-  bool readString();
-  void readNumber();
-  bool readValue();
-  bool readObject(Token& token);
-  bool readArray(Token& token);
-  bool decodeNumber(Token& token);
-  bool decodeNumber(Token& token, Value& decoded);
-  bool decodeString(Token& token);
-  bool decodeString(Token& token, std::string& decoded);
-  bool decodeDouble(Token& token);
-  bool decodeDouble(Token& token, Value& decoded);
-  bool decodeUnicodeCodePoint(Token& token,
-                              Location& current,
-                              Location end,
-                              unsigned int& unicode);
-  bool decodeUnicodeEscapeSequence(Token& token,
-                                   Location& current,
-                                   Location end,
-                                   unsigned int& unicode);
-  bool addError(const std::string& message, Token& token, Location extra = 0);
-  bool recoverFromError(TokenType skipUntilToken);
-  bool addErrorAndRecover(const std::string& message,
-                          Token& token,
-                          TokenType skipUntilToken);
-  void skipUntilSpace();
-  Value& currentValue();
-  Char getNextChar();
-  void
-  getLocationLineAndColumn(Location location, int& line, int& column) const;
-  std::string getLocationLineAndColumn(Location location) const;
-  void addComment(Location begin, Location end, CommentPlacement placement);
-  void skipCommentTokens(Token& token);
-  typedef std::stack<Value*> Nodes;
-  Nodes nodes_;
-  Errors errors_;
-  std::string document_;
-  Location begin_;
-  Location end_;
-  Location current_;
-  Location lastValueEnd_;
-  Value* lastValue_;
-  std::string commentsBefore_;
-  Features features_;
-  bool collectComments_;
-};
 class CharReader {
  public:
   virtual ~CharReader() {}
@@ -583,17 +415,6 @@ class CharReader {
     virtual ~Factory() {}
     virtual CharReader* newCharReader() const = 0;
   };
-};
-class CharReaderBuilder : public CharReader::Factory {
- public:
-  Json::Value settings_;
-  CharReaderBuilder();
-  virtual ~CharReaderBuilder();
-  virtual CharReader* newCharReader() const;
-  bool validate(Json::Value* invalid) const;
-  Value& operator[](std::string key);
-  static void setDefaults(Json::Value* settings);
-  static void strictMode(Json::Value* settings);
 };
 bool parseFromStream(
     CharReader::Factory const&,
@@ -638,82 +459,6 @@ class StreamWriterBuilder : public StreamWriter::Factory {
   bool validate(Json::Value* invalid) const;
   Value& operator[](std::string key);
   static void setDefaults(Json::Value* settings);
-};
-class Writer {
- public:
-  virtual ~Writer();
-  virtual std::string write(const Value& root) = 0;
-};
-class FastWriter : public Writer {
- public:
-  FastWriter();
-  virtual ~FastWriter() {}
-  void enableYAMLCompatibility();
-  void dropNullPlaceholders();
-  void omitEndingLineFeed();
- public:
-  virtual std::string write(const Value& root);
- private:
-  void writeValue(const Value& value);
-  std::string document_;
-  bool yamlCompatiblityEnabled_;
-  bool dropNullPlaceholders_;
-  bool omitEndingLineFeed_;
-};
-class StyledWriter : public Writer {
- public:
-  StyledWriter();
-  virtual ~StyledWriter() {}
- public:
-  virtual std::string write(const Value& root);
- private:
-  void writeValue(const Value& value);
-  void writeArrayValue(const Value& value);
-  bool isMultineArray(const Value& value);
-  void pushValue(const std::string& value);
-  void writeIndent();
-  void writeWithIndent(const std::string& value);
-  void indent();
-  void unindent();
-  void writeCommentBeforeValue(const Value& root);
-  void writeCommentAfterValueOnSameLine(const Value& root);
-  bool hasCommentForValue(const Value& value);
-  static std::string normalizeEOL(const std::string& text);
-  typedef std::vector<std::string> ChildValues;
-  ChildValues childValues_;
-  std::string document_;
-  std::string indentString_;
-  int rightMargin_;
-  int indentSize_;
-  bool addChildValues_;
-};
-class StyledStreamWriter {
- public:
-  StyledStreamWriter(std::string indentation = "\t");
-  ~StyledStreamWriter() {}
- public:
-  void write(std::ostream& out, const Value& root);
- private:
-  void writeValue(const Value& value);
-  void writeArrayValue(const Value& value);
-  bool isMultineArray(const Value& value);
-  void pushValue(const std::string& value);
-  void writeIndent();
-  void writeWithIndent(const std::string& value);
-  void indent();
-  void unindent();
-  void writeCommentBeforeValue(const Value& root);
-  void writeCommentAfterValueOnSameLine(const Value& root);
-  bool hasCommentForValue(const Value& value);
-  static std::string normalizeEOL(const std::string& text);
-  typedef std::vector<std::string> ChildValues;
-  ChildValues childValues_;
-  std::ostream* document_;
-  std::string indentString_;
-  int rightMargin_;
-  std::string indentation_;
-  bool addChildValues_ : 1;
-  bool indented_ : 1;
 };
 #if defined(JSON_HAS_INT64)
 std::string valueToString(Int value);

@@ -9,6 +9,7 @@
 #include "types/NiNode.h"
 #include "types/NiRTTI.h"
 #include "types/NiSwitchNode.h"
+#include "NewOverloads.h"
 
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
@@ -28,29 +29,6 @@ public:
 
     MEM_CONTEXT eOldContext;
 };
-
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apManager, unsigned int* apState);
-};
-
-inline void* operator new(size_t auiSize)
-{
-    return MemoryManager::GetSingleton().Allocate(auiSize, 0, false);
-}
 
 class NiColorA
 {

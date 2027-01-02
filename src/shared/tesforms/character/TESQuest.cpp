@@ -128,6 +128,8 @@
 #include "layout/TESQuest.h"
 #include "BSTScatterTable.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
+#include "types/BGSSaveGameBuffer.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 namespace QuestStatus { struct Event; }
@@ -705,13 +707,13 @@ struct TESQuest
     virtual void GetChild();
     virtual void* QConditions();
     uint8_t pad8[0x30];
-    unsigned char m38; // +0x38
+    unsigned char InstanceDataA; // +0x38
     uint8_t pad39[0xaf];
-    unsigned char me8; // +0xe8
+    unsigned char cSWFFile; // +0xe8
     uint8_t pade9[0x17];
-    unsigned char m100; // +0x100
+    unsigned char m_listStages; // +0x100
     uint8_t pad101[0x17];
-    unsigned char m118; // +0x118
+    unsigned char m_listObjectives; // +0x118
     uint8_t pad119[0x1f];
     void* StageTable_pTableA; // +0x138
     int StageTable_uiSize; // +0x140
@@ -725,7 +727,7 @@ struct TESQuest
     int ObjectiveTable_uiAvail; // +0x168
     int ObjectiveTable_uiLastFree; // +0x16c
     uint8_t pad170[0x28];
-    unsigned char m198; // +0x198
+    unsigned char StoryManagerConditions; // +0x198
     uint8_t pad199[0x10f];
     Object2* pTextGlobalA; // +0x2a8
     uint8_t pad2b0[0x18];
@@ -764,15 +766,15 @@ void TESQuest_ClearData(TESQuest* apArg1)
 {
     void* result = apArg1->QConditions();
     TESCondition_ClearAllConditionItems(result);
-    TESCondition_ClearAllConditionItems(&apArg1->m198);
-    ClearArray_TESQuestStage_BSTArrayHeapAllocator(&apArg1->m100, 1);
+    TESCondition_ClearAllConditionItems(&apArg1->StoryManagerConditions);
+    ClearArray_TESQuestStage_BSTArrayHeapAllocator(&apArg1->m_listStages, 1);
     if (apArg1->StageTable_pTableA != BSTSmallIndexScatterTableUtil_uiInvalidTableA)
     {
         BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(apArg1->StageTable_pTableA, apArg1->StageTable_uiSize);
         apArg1->StageTable_uiAvail = apArg1->StageTable_uiSize;
         apArg1->StageTable_uiLastFree = apArg1->StageTable_uiSize - 1;
     }
-    ClearArray_BGSQuestObjective_BSTArrayHeapAllocator(&apArg1->m118, 1);
+    ClearArray_BGSQuestObjective_BSTArrayHeapAllocator(&apArg1->m_listObjectives, 1);
     if (apArg1->ObjectiveTable_pTableA != BSTSmallIndexScatterTableUtil_uiInvalidTableA)
     {
         BSTSmallIndexScatterTableUtil_InitializeToUnoccupied(apArg1->ObjectiveTable_pTableA, apArg1->ObjectiveTable_uiSize);
@@ -786,18 +788,14 @@ void TESQuest_ClearData(TESQuest* apArg1)
         Object2* value11 = apArg1->pTextGlobalA;
         if (apArg1->pTextGlobalA->m0 != 0)
         {
-            Object2* value9 = apArg1->pTextGlobalA;
+            Object2* textGlobal = apArg1->pTextGlobalA;
             BSTArrayHeapAllocator_Deallocate(apArg1->pTextGlobalA);
-            value9->iSize = 0;
-            value11 = value9;
+            textGlobal->iSize = 0;
+            value11 = textGlobal;
         }
         BSTArrayBase_dtor(&value11->iSize);
         BSTArrayHeapAllocator_dtor(value11);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value11, 0);
+        MemoryManager::Instance().Deallocate(value11, false);
         apArg1->pTextGlobalA = 0;
         value16 = value11;
     }
@@ -807,17 +805,17 @@ void TESQuest_ClearData(TESQuest* apArg1)
         BSFixedString_ctor_char(BSFixedString_QEmptyString_empty, "");
         atexit_atonexit(atexit_BSFixedString_QEmptyString_empty);
     }
-    BSFixedString_operator_assign(&apArg1->me8, BSFixedString_QEmptyString_empty);
+    BSFixedString_operator_assign(&apArg1->cSWFFile, BSFixedString_QEmptyString_empty);
     void* value22 = apArg1->pStartEventData;
     if (MemoryManager_Instance_uiinitFence != 2)
     {
-        void* value20 = apArg1->pStartEventData;
+        void* startEventData = apArg1->pStartEventData;
         MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        value22 = value20;
+        value22 = startEventData;
     }
     MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value22, 0);
     apArg1->pStartEventData = 0;
-    ClearArray_BGSQuestInstanceText_BSTArrayHeapAllocator(&apArg1->m38, 1);
+    ClearArray_BGSQuestInstanceText_BSTArrayHeapAllocator(&apArg1->InstanceDataA, 1);
 }
 }   // namespace ns_TESQuest_ClearData
 
@@ -1045,11 +1043,11 @@ bool TESQuest::LoadPartial(TESFile* apFile)
 
 // @f4 0x1405d5760  shared/tesforms/character/TESQuest.cpp:6242
 namespace ns_TESQuest_GetRevertFile {
-void TESQuest_GetQuestDataFile();
+TESFile* TESQuest_GetQuestDataFile();
 
-void TESQuest_GetRevertFile(void)
+TESFile* TESQuest_GetRevertFile(void)
 {
-    TESQuest_GetQuestDataFile();
+    return TESQuest_GetQuestDataFile();
 }
 }   // namespace ns_TESQuest_GetRevertFile
 
@@ -1550,10 +1548,7 @@ struct BSTTuple {
 
 template <class Key, class Value>
 class BSTHashMap {
-    struct Entry {
-        BSTTuple<Key, Value> value;
-        Entry* next;
-    };
+    struct Entry;
 
     unsigned int size;
     unsigned int freeCount;
@@ -2146,22 +2141,19 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
 
 void TESQuest_SetWantDormant(layout::TESQuest* self, uint64_t abVal)
 {
-    const uint16_t value91 = self->data.usFlags;
-    if (static_cast<uint8_t>(abVal) != (static_cast<uint8_t>((static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(value91)))) >> 14)) & 1)) {
+    const uint16_t flags = self->data.usFlags;
+    if (static_cast<uint8_t>(abVal) != (static_cast<uint8_t>((static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint16_t>(static_cast<uint32_t>(flags)))) >> 14)) & 1)) {
         if (static_cast<uint8_t>(abVal) != 0) {
-            self->data.usFlags = (static_cast<uint16_t>(static_cast<uint32_t>(value91)) | static_cast<uint16_t>(0x4000));
-            const uint64_t value511 = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
-            BGSStoryTeller_HandleGoDormant(value511, self);
+            self->data.usFlags = (static_cast<uint16_t>(static_cast<uint32_t>(flags)) | static_cast<uint16_t>(0x4000));
+            BGSStoryTeller_HandleGoDormant(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, self);
         } else {
             const uint8_t value651 = *reinterpret_cast<const uint8_t*>(reinterpret_cast<uint64_t>(self) + 0xf4);
             if ((value651 & 1) != 0) {
                 TESQuest_LoadAllChildData(self);
-                const uint64_t value821 = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
-                BGSStoryTeller_AddQuestToTopicArrays(value821, self);
+                BGSStoryTeller_AddQuestToTopicArrays(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller, self);
             }
             self->data.usFlags = (self->data.usFlags & static_cast<uint16_t>(0xbfff));
         }
-        const uint64_t value1091 = *reinterpret_cast<const uint64_t*>(self);
         reinterpret_cast<TESForm*>(self)->AddChange(2);
     }
 }
@@ -2327,20 +2319,17 @@ void TESQuest_SetCompleted(layout::TESQuest* self, bool abCompleted)
         uint64_t value2;
     };
     LocalHelperState1 localState1;
-    const uint16_t value61 = self->data.usFlags;
+    const uint16_t oldFlags = self->data.usFlags;
     if (abCompleted != 0) {
-        if ((static_cast<uint8_t>(static_cast<uint32_t>(value61)) & 2) == 0) {
-            self->data.usFlags = static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value61)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value61)) | 2)));
-            const uint64_t value481 = *reinterpret_cast<const uint64_t*>(self);
+        if ((static_cast<uint8_t>(static_cast<uint32_t>(oldFlags)) & 2) == 0) {
+            self->data.usFlags = static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(oldFlags)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(oldFlags)) | 2)));
             reinterpret_cast<TESForm*>(self)->AddChange(2);
             localState1.value1 = 0;
             localState1.value2 = reinterpret_cast<uint64_t>(self);
             const uint64_t callResult671 = QuestStatus_QEventSource();
             BSTEventSource_QuestStatus_Event_Notify(callResult671, reinterpret_cast<uintptr_t>(&localState1));
-            const uint64_t value851 = pPlayer;
-            PlayerCharacter_OnQuestCompleted(value851, self);
-            const uint8_t value1001 = self->data.ucQuestType;
-            if (value1001 != 6) {
+            PlayerCharacter_OnQuestCompleted(pPlayer, self);
+            if (self->data.ucQuestType != 6) {
                 localState1.value1 = 0;
                 localState1.value2 = reinterpret_cast<uint64_t>(self);
                 self->data.usFlags = (self->data.usFlags & static_cast<uint16_t>(0xf7ff));
@@ -2349,9 +2338,8 @@ void TESQuest_SetCompleted(layout::TESQuest* self, bool abCompleted)
             }
         }
     } else {
-        if ((static_cast<uint8_t>(static_cast<uint32_t>(value61)) & 2) != 0) {
-            self->data.usFlags = static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(value61)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(value61)) & static_cast<uint16_t>(0xfffd))));
-            const uint64_t value1811 = *reinterpret_cast<const uint64_t*>(self);
+        if ((static_cast<uint8_t>(static_cast<uint32_t>(oldFlags)) & 2) != 0) {
+            self->data.usFlags = static_cast<uint16_t>(((static_cast<uint64_t>(static_cast<uint32_t>(oldFlags)) & 0xffffffffffff0000ULL) | (static_cast<uint16_t>(static_cast<uint32_t>(oldFlags)) & static_cast<uint16_t>(0xfffd))));
             reinterpret_cast<DispatchInterface_b8*>(self)->AddChange(2);
         }
     }
@@ -3073,9 +3061,9 @@ bool TESQuest::IsStageDone(uint16_t ausIndex)
 // @f4 0x1405d7420  shared/tesforms/character/TESQuest.cpp:5693
 namespace ns_TESQuest_GetQuestLog {
 class TESQuestStageItem;typedef BSSimpleList<TESQuestStageItem*>List;
-extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void*MemoryManager_Allocate(size_t,unsigned,bool);void MemoryManager_Deallocate(void*,bool);};extern Heap MemoryManager_Instance_cbuffer;
-inline void Free(void*p){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(p,false);}
-inline void*Allocate(size_t n){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(n,0,false);}
+struct Heap{void MemoryManager_UpdateInitState(int*);void*MemoryManager_Allocate(size_t,unsigned,bool);void MemoryManager_Deallocate(void*,bool);};
+inline void Free(void*p){MemoryManager::Instance().Deallocate(p,false);}
+inline void*Allocate(size_t n){return MemoryManager::Instance().Allocate(n,0,false);}
 class TESQuest{public:unsigned char unknown00[0xf4];unsigned char flags;static void GetQuestLog(List*,TESQuest*,bool,bool,bool);};
 class TESQuestStageItem{public:unsigned char unknown00[0x16];bool m_bHasLogEntry;TESQuest*m_pOwner;};
 struct Player{unsigned char unknown00[0x7c8];List questLog;};extern Player*pPlayer;
@@ -3433,8 +3421,7 @@ uint32_t TESQuest_CompleteREFSceneActionFunctor_operator_call(CompleteREFSceneAc
     if ((value1 & 1) == 0) {
         return BSContainer::Continue;
     }
-    TESObjectREFR* value2 = arg1->pRef;
-    BGSScene_CompleteActionforRef(apScene, value2);
+    BGSScene_CompleteActionforRef(apScene, arg1->pRef);
     return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_CompleteREFSceneActionFunctor_operator_call
@@ -3454,8 +3441,7 @@ uint32_t TESQuest_RestartSceneActionsOnForcedAliasRefFunctor_operator_call(Resta
     if ((value1 & 1) == 0) {
         return BSContainer::Continue;
     }
-    const uint32_t value2 = arg1->iAliasID;
-    BGSScene_RestartActiveActionForAlias(apScene, value2);
+    BGSScene_RestartActiveActionForAlias(apScene, arg1->iAliasID);
     return BSContainer::Continue;
 }
 }   // namespace ns_TESQuest_RestartSceneActionsOnForcedAliasRefFunctor_operator_call
@@ -4297,30 +4283,6 @@ bool TESQuest::UpdateCurrentInstanceGlobal(TESGlobal* apGlobal)
 namespace ns_TESQuest_FreeCurrentInstanceData {
 // Frees the instance data of the quest's current instance and removes it from the quest's instance list.
 
-// The engine heap.  src: PC_PDB_2019 (MemoryManager)
-class MemoryManager {
-public:
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 // The data one quest instance keeps.
 class ArrayPair {
 public:
@@ -4596,14 +4558,14 @@ int64_t * TESQuest_GetLocAlias(int64_t self,unsigned int aiAliasID)
       value3 = *(int64_t **)(*(int64_t *)&((fields::TESQuest *)self)->pAliasesA_pBuffer + (uint64_t)uint * 8);
     }
   }
-  int64_t *value4 = nullptr;
+  int64_t *result = nullptr;
   if (value3 != nullptr) {
     value2 = (int64_t *)(uint64_t)(&((BGSBaseAlias *)value3)->QType());
     if (*value2 == BGSLocAlias_Type) {
-      value4 = value3;
+      result = value3;
     }
   }
-  return value4;
+  return result;
 }
 }   // namespace ns_TESQuest_GetLocAlias
 
@@ -4621,8 +4583,7 @@ uint32_t TESQuest_IsAliasForcedTo(uint64_t self, uint64_t auiAliasID)
     localState1.value2 = static_cast<uint32_t>(auiAliasID);
     localState1.value1 = 0;
     BSTArray_BGSBaseAlias_BSTArrayHeapAllocator_ForEach_FindForceIntoFunc((self + 0x70), reinterpret_cast<uintptr_t>(&localState1));
-    const uint8_t value12 = localState1.value1;
-    return static_cast<uint32_t>(value12);
+    return static_cast<uint32_t>(localState1.value1);
 }
 }   // namespace ns_TESQuest_IsAliasForcedTo
 
@@ -4974,17 +4935,6 @@ void TESQuest::ForceRefIntoAlias(void* auiAliasID, TESObjectREFR* apRef)
     BGSBaseAlias* value18;
     BGSBaseAlias* sub;
     Object3* result2;
-    void* result3;
-    void* result4;
-    void* result5;
-    void* result6;
-    void* result7;
-    void* result8;
-    void* result9;
-    void* result10;
-    void* result11;
-    void* result12;
-    void* result13;
     unsigned int uiindex = TESQuest_GetAliasIndex_uint(this, auiAliasID);
     if (uiindex != -1)
     {
@@ -4995,10 +4945,9 @@ void TESQuest::ForceRefIntoAlias(void* auiAliasID, TESObjectREFR* apRef)
             result2 = sub->QType();
             if (result2->m0 != BGSRefAlias_CollType)
             {
-                result3 = BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(&promotelocker);
-                result4 = BSReadWriteLock_LockForWrite(AliasAccessLock);
-                result5 = TESObjectREFR_GetHandle(apRef, &href);
-                void* value8;
+                BGSDynamicPersistenceManager_RefPromoteAutoLock_ctor(&promotelocker);
+                BSReadWriteLock_LockForWrite(AliasAccessLock);
+                TESObjectREFR_GetHandle(apRef, &href);
                 if ((*(unsigned int*)((uint8_t*)hAliasedHandlesA_pBuffer + ((unsigned __int64)uiindex * 3) * 8 + 0x10)) > 0)
                 {
                     Object4* sub2 = (Object4*)((uint8_t*)hAliasedHandlesA_pBuffer + ((unsigned __int64)uiindex * 3) * 8);
@@ -5008,8 +4957,7 @@ void TESQuest::ForceRefIntoAlias(void* auiAliasID, TESObjectREFR* apRef)
                     }
                     else
                     {
-                        value8 = sub2->m8;
-                        value9 = (Object5*)value8;
+                        value9 = (Object5*)sub2->m8;
                     }
                 }
                 else
@@ -5018,22 +4966,22 @@ void TESQuest::ForceRefIntoAlias(void* auiAliasID, TESObjectREFR* apRef)
                 }
                 if (value9->m0 != href)
                 {
-                    result6 = TESQuest_ClearAliasAtIndex(this, uiindex);
+                    TESQuest_ClearAliasAtIndex(this, uiindex);
                     tmp3 = href;
-                    result7 = TESQuest_AddAliasedRefAt(this, uiindex, &tmp3);
-                    result8 = TESQuest_AddAliasToRef(this, sub, apRef);
+                    TESQuest_AddAliasedRefAt(this, uiindex, &tmp3);
+                    TESQuest_AddAliasToRef(this, sub, apRef);
                 }
                 if (AliasAccessLock != 0)
                 {
-                    result9 = BSReadWriteLock_UnlockWrite(AliasAccessLock);
+                    BSReadWriteLock_UnlockWrite(AliasAccessLock);
                 }
-                result10 = BSReadWriteLock_LockForRead(AliasAccessLock);
-                result11 = BGSBaseAlias_UpdateLinkedAliases(sub);
+                BSReadWriteLock_LockForRead(AliasAccessLock);
+                BGSBaseAlias_UpdateLinkedAliases(sub);
                 if (AliasAccessLock != 0)
                 {
-                    result12 = BSReadWriteLock_UnlockRead(AliasAccessLock);
+                    BSReadWriteLock_UnlockRead(AliasAccessLock);
                 }
-                result13 = BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(&promotelocker);
+                BGSDynamicPersistenceManager_RefPromoteAutoLock_dtor(&promotelocker);
             }
         }
     }
@@ -5914,10 +5862,7 @@ extern "C" TESForm* TESForm_GetFormByNumericID(uint32_t id);
 extern "C" void TESObjectREFR_GetHandle(void* self, void* out);
 extern "C" void TESQuest_ForEachAliasedRef_lambda_cd9b20f1(void* self, void* args);
 
-struct TESQuest {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-};
+class TESQuest;
 
 extern "C" uint32_t TESQuest_GetFormIDAliasID(TESQuest* self, uint32_t aiFormID)
 {
@@ -5944,13 +5889,9 @@ namespace ns_TESQuest_GetAliasTestCharacter {
 class TESObjectREFR;
 
 extern __declspec(thread) int32_t etMemContextS;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern TESObjectREFR* TESQuest_pAliasTestCharacter;
 extern uint32_t TESQuest_hAliasTestCharacter;
 
-void MemoryManager_UpdateInitState(void* manager, uint32_t* initFence);
-void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t alignment, bool aligned);
 TESObjectREFR* Actor_ctor(void* memory, bool flag);
 void TESForm_SetTemporary(TESObjectREFR* form);
 uint32_t* TESObjectREFR_GetHandle(TESObjectREFR* ref, uint32_t* outHandle);
@@ -5973,11 +5914,7 @@ struct MemoryContextScope
 
 inline void* AllocateAlignedMemory(uint64_t size, uint32_t alignment)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, alignment, true);
+    return MemoryManager::Instance().Allocate(size, alignment, true);
 }
 
 class TESQuest
@@ -6358,11 +6295,6 @@ finish:
 
 // @f4 0x1405dd850  shared/tesforms/character/TESQuest.cpp:7788
 namespace ns_TESQuest_GetJournalTextForStageItem {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // A text buffer: its characters, length and capacity.
 struct DD850Text {
     char* data;          // 00
@@ -6390,10 +6322,7 @@ struct DD850Text {
                 *reinterpret_cast<uint32_t*>(&length) = 0;
             }
             if (old != data && old) {
-                if (MemoryManager_Instance_uiinitFence != 2) {
-                    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                }
-                MemoryManager_Instance_cbuffer.Deallocate(old, false);
+                MemoryManager::Instance().Deallocate(old, false);
             }
         }
     }
@@ -6990,47 +6919,54 @@ public:
     template <class Functor>
     bool SetAt(Entry* apEntries, uint32_t auiHash, const Key& arKey, const Value& arValue, Functor& arFunctor)
     {
-        if (!apEntries)
-            return false;
-        Entry* entry = &apEntries[auiHash & (this->m_capacity - 1)];
-        if (!entry->next) {
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
-            --this->m_freeCount;
-            return true;
-        }
-        Entry* iter = entry;
-        do {
-            if (iter->key == arKey) {
-                iter->value = arValue;
-                return true;
+        bool result = false;
+        if (apEntries) {
+            Entry* head = &apEntries[auiHash & (this->m_capacity - 1)];
+            if (!head->next) {
+                Entry* const next = this->m_sentinel;
+                head->key = arKey;
+                head->value = arValue;
+                head->next = next;
+                --this->m_freeCount;
+                result = true;
+            } else {
+                Entry* entry = head;
+                do {
+                    if (entry->key == arKey) {
+                        entry->value = arValue;
+                        result = true;
+                    } else {
+                        entry = entry->next;
+                    }
+                } while (!result && entry != this->m_sentinel);
+                if (!result) {
+                    entry = GetNewEntry(apEntries);
+                    if (entry) {
+                        Entry* home = &apEntries[this->CalcHash(head->key) & (this->m_capacity - 1)];
+                        if (head == home) {
+                            // the slot holds the head of this key's own chain: the new entry becomes its second
+                            Entry* const next = head->next;
+                            entry->key = arKey;
+                            entry->value = arValue;
+                            entry->next = next;
+                            head->next = entry;
+                        } else {
+                            // the slot holds an entry of another chain: that one moves to the free slot
+                            while (home->next != head)
+                                home = home->next;
+                            memcpy_s(entry, sizeof(Entry), head, sizeof(Entry));
+                            home->next = entry;
+                            Entry* const next = this->m_sentinel;
+                            head->key = arKey;
+                            head->value = arValue;
+                            head->next = next;
+                        }
+                        result = true;
+                    }
+                }
             }
-            iter = iter->next;
-        } while (iter != this->m_sentinel);
-        Entry* free = GetNewEntry(apEntries);
-        if (!free)
-            return false;
-        Entry* home = &apEntries[this->CalcHash(entry->key) & (this->m_capacity - 1)];
-        if (entry == home) {
-            Entry* next = entry->next;
-            free->key = arKey;
-            free->value = arValue;
-            free->next = next;
-            entry->next = free;
-        } else {
-            Entry* prev = home;
-            while (prev->next != entry)
-                prev = prev->next;
-            memcpy_s(free, sizeof(Entry), entry, sizeof(Entry));
-            prev->next = free;
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
         }
-        return true;
+        return result;
     }
 };
 
@@ -7155,14 +7091,6 @@ struct BranchTopicsHashMap
 // src: PC_PDB_2019
 enum DIALOGUE_TYPE
 {
-};
-
-// src: PC_PDB_2019
-struct DIALOGUE_DATA
-{
-    uint8_t cFlags;             // 00
-    uint8_t type;              // 01
-    uint16_t iSubtype;          // 02
 };
 
 // One entry of the dialogue subtype table.  src: reasoned name
@@ -7318,47 +7246,54 @@ public:
     template <class Functor>
     bool SetAt(Entry* apEntries, uint32_t auiHash, const Key& arKey, const Value& arValue, Functor& arFunctor)
     {
-        if (!apEntries)
-            return false;
-        Entry* entry = &apEntries[auiHash & (this->m_capacity - 1)];
-        if (!entry->next) {
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
-            --this->m_freeCount;
-            return true;
-        }
-        Entry* iter = entry;
-        do {
-            if (iter->key == arKey) {
-                iter->value = arValue;
-                return true;
+        bool result = false;
+        if (apEntries) {
+            Entry* head = &apEntries[auiHash & (this->m_capacity - 1)];
+            if (!head->next) {
+                Entry* const next = this->m_sentinel;
+                head->key = arKey;
+                head->value = arValue;
+                head->next = next;
+                --this->m_freeCount;
+                result = true;
+            } else {
+                Entry* entry = head;
+                do {
+                    if (entry->key == arKey) {
+                        entry->value = arValue;
+                        result = true;
+                    } else {
+                        entry = entry->next;
+                    }
+                } while (!result && entry != this->m_sentinel);
+                if (!result) {
+                    entry = GetNewEntry(apEntries);
+                    if (entry) {
+                        Entry* home = &apEntries[this->CalcHash(head->key) & (this->m_capacity - 1)];
+                        if (head == home) {
+                            // the slot holds the head of this key's own chain: the new entry becomes its second
+                            Entry* const next = head->next;
+                            entry->key = arKey;
+                            entry->value = arValue;
+                            entry->next = next;
+                            head->next = entry;
+                        } else {
+                            // the slot holds an entry of another chain: that one moves to the free slot
+                            while (home->next != head)
+                                home = home->next;
+                            memcpy_s(entry, sizeof(Entry), head, sizeof(Entry));
+                            home->next = entry;
+                            Entry* const next = this->m_sentinel;
+                            head->key = arKey;
+                            head->value = arValue;
+                            head->next = next;
+                        }
+                        result = true;
+                    }
+                }
             }
-            iter = iter->next;
-        } while (iter != this->m_sentinel);
-        Entry* free = GetNewEntry(apEntries);
-        if (!free)
-            return false;
-        Entry* home = &apEntries[this->CalcHash(entry->key) & (this->m_capacity - 1)];
-        if (entry == home) {
-            Entry* next = entry->next;
-            free->key = arKey;
-            free->value = arValue;
-            free->next = next;
-            entry->next = free;
-        } else {
-            Entry* prev = home;
-            while (prev->next != entry)
-                prev = prev->next;
-            memcpy_s(free, sizeof(Entry), entry, sizeof(Entry));
-            prev->next = free;
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
         }
-        return true;
+        return result;
     }
 };
 
@@ -7452,14 +7387,6 @@ struct BranchTopicsHashMap
 // src: PC_PDB_2019
 enum DIALOGUE_TYPE
 {
-};
-
-// src: PC_PDB_2019
-struct DIALOGUE_DATA
-{
-    uint8_t cFlags;             // 00
-    uint8_t type;              // 01
-    uint16_t iSubtype;          // 02
 };
 
 // src: PC_PDB_2019
@@ -7599,47 +7526,54 @@ public:
     template <class Functor>
     bool SetAt(Entry* apEntries, uint32_t auiHash, const Key& arKey, const Value& arValue, Functor& arFunctor)
     {
-        if (!apEntries)
-            return false;
-        Entry* entry = &apEntries[auiHash & (this->m_capacity - 1)];
-        if (!entry->next) {
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
-            --this->m_freeCount;
-            return true;
-        }
-        Entry* iter = entry;
-        do {
-            if (iter->key == arKey) {
-                iter->value = arValue;
-                return true;
+        bool result = false;
+        if (apEntries) {
+            Entry* head = &apEntries[auiHash & (this->m_capacity - 1)];
+            if (!head->next) {
+                Entry* const next = this->m_sentinel;
+                head->key = arKey;
+                head->value = arValue;
+                head->next = next;
+                --this->m_freeCount;
+                result = true;
+            } else {
+                Entry* entry = head;
+                do {
+                    if (entry->key == arKey) {
+                        entry->value = arValue;
+                        result = true;
+                    } else {
+                        entry = entry->next;
+                    }
+                } while (!result && entry != this->m_sentinel);
+                if (!result) {
+                    entry = GetNewEntry(apEntries);
+                    if (entry) {
+                        Entry* home = &apEntries[this->CalcHash(head->key) & (this->m_capacity - 1)];
+                        if (head == home) {
+                            // the slot holds the head of this key's own chain: the new entry becomes its second
+                            Entry* const next = head->next;
+                            entry->key = arKey;
+                            entry->value = arValue;
+                            entry->next = next;
+                            head->next = entry;
+                        } else {
+                            // the slot holds an entry of another chain: that one moves to the free slot
+                            while (home->next != head)
+                                home = home->next;
+                            memcpy_s(entry, sizeof(Entry), head, sizeof(Entry));
+                            home->next = entry;
+                            Entry* const next = this->m_sentinel;
+                            head->key = arKey;
+                            head->value = arValue;
+                            head->next = next;
+                        }
+                        result = true;
+                    }
+                }
             }
-            iter = iter->next;
-        } while (iter != this->m_sentinel);
-        Entry* free = GetNewEntry(apEntries);
-        if (!free)
-            return false;
-        Entry* home = &apEntries[this->CalcHash(entry->key) & (this->m_capacity - 1)];
-        if (entry == home) {
-            Entry* next = entry->next;
-            free->key = arKey;
-            free->value = arValue;
-            free->next = next;
-            entry->next = free;
-        } else {
-            Entry* prev = home;
-            while (prev->next != entry)
-                prev = prev->next;
-            memcpy_s(free, sizeof(Entry), entry, sizeof(Entry));
-            prev->next = free;
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
         }
-        return true;
+        return result;
     }
 };
 
@@ -8541,42 +8475,44 @@ template <class Traits>
 template <class F>
 bool BSTScatterTableKernel<Traits>::SetAt(Entry* table, unsigned int hash, const Key& key, const Value& value, F& functor)
 {
+    bool result = false;
     if (table) {
-        Entry* entry = GetEntry(table, hash);
-        if (entry->IsEmpty()) {
-            entry->Construct(key, value, sentinel);
+        Entry* head = GetEntry(table, hash);
+        if (head->IsEmpty()) {
+            head->Construct(key, value, sentinel);
             --freeCount;
-            return true;
-        }
-
-        Entry* current = entry;
-        do {
-            if (Traits::Hasher::Equal(current->GetKey(), key)) {
-                functor(current->GetValue());
-                current->GetValue() = value;
-                return true;
+            result = true;
+        } else {
+            Entry* entry = head;
+            do {
+                if (Traits::Hasher::Equal(entry->GetKey(), key)) {
+                    functor(entry->GetValue());
+                    entry->GetValue() = value;
+                    result = true;
+                } else {
+                    entry = entry->GetNext();
+                }
+            } while (!result && entry != sentinel);
+            if (!result) {
+                entry = GetNewEntry(table);
+                if (entry) {
+                    Entry* home = GetEntry(table, Traits::Hasher::Hash(head->GetKey()));
+                    if (head == home) {
+                        entry->Construct(key, value, head->GetNext());
+                        head->SetNext(entry);
+                    } else {
+                        while (home->GetNext() != head)
+                            home = home->GetNext();
+                        entry->Relocate(*head);
+                        home->SetNext(entry);
+                        head->Construct(key, value, sentinel);
+                    }
+                    result = true;
+                }
             }
-            current = current->GetNext();
-        } while (current != sentinel);
-
-        Entry* fresh = GetNewEntry(table);
-        if (fresh) {
-            Entry* home = GetEntry(table, Traits::Hasher::Hash(entry->GetKey()));
-            if (entry == home) {
-                fresh->Construct(key, value, entry->GetNext());
-                entry->SetNext(fresh);
-            } else {
-                while (home->GetNext() != entry)
-                    home = home->GetNext();
-                fresh->Relocate(*entry);
-                home->SetNext(fresh);
-                entry->Construct(key, value, sentinel);
-            }
-            return true;
         }
-        return false;
     }
-    return false;
+    return result;
 }
 
 template <class Traits>
@@ -9321,10 +9257,7 @@ struct BSTTuple {
 // src: reasoned names for the scatter table's allocation and bucket state
 template <class Key, class Value>
 struct BSTHashMap {
-    struct Entry {
-        BSTTuple<Key, Value> value;
-        Entry* next;
-    };
+    struct Entry;
 
     uintptr_t tableState;
     uint32_t allocatorState;
@@ -9435,11 +9368,6 @@ int TESQuest_ClearAllSaidOnceInfosFunctor_operator_call(void* apArg1, void* apTo
 // @f4 0x1405e2d30  shared/tesforms/character/TESQuest.cpp:7671
 namespace ns_TESQuest_ClearArraysFunctor_operator_call {
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 void BSTArrayHeapAllocator_Deallocate(void* allocator) throw();   // frees an array's heap buffer
 void BSTArrayBase_dtor(uint32_t* size) throw();    // the array base's destructor
 void BSTArrayHeapAllocator_dtor(void* allocator) throw();   // the heap allocator's destructor
@@ -9514,10 +9442,7 @@ uint32_t TESQuest_ClearArraysFunctor_operator_call(void* unused, BGSDialogueBran
         delete apBranch;
         if (apArray) {
             apArray->~E2D30List();
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(apArray, false);
+            MemoryManager::Instance().Deallocate(apArray, false);
         }
     }
     return BSContainer::Continue;
@@ -9727,10 +9652,9 @@ unsigned int TESQuest_lambda_cb75554c_operator_call(void*, BGSBaseAlias* apAlias
 	if ((unsigned char)(apAlias->uiFlags >> 0x14) & 1)
 	{
 	unsigned __int64 plink = apAlias->GetLinkedAlias();
-	unsigned __int64 v0 = plink;
-	if (v0)
+	if (plink)
 	{
-	BGSBaseAlias_DetachFromAlias(apAlias, v0);
+	BGSBaseAlias_DetachFromAlias(apAlias, plink);
 	}
 	}
 	BGSBaseAlias_UpdateLinkedAliases(apAlias);
@@ -9768,10 +9692,9 @@ unsigned int TESQuest_lambda_cb75554c_helper_func_cdecl(BGSBaseAlias* apAlias)
 	if ((unsigned char)(apAlias->uiFlags >> 0x14) & 1)
 	{
 	unsigned __int64 r0 = apAlias->GetLinkedAlias();
-	unsigned __int64 v0 = r0;
-	if (v0)
+	if (r0)
 	{
-	BGSBaseAlias_DetachFromAlias(apAlias, v0);
+	BGSBaseAlias_DetachFromAlias(apAlias, r0);
 	}
 	}
 	BGSBaseAlias_UpdateLinkedAliases(apAlias);
@@ -10082,7 +10005,7 @@ namespace
                 uiget = static_cast<BGSRefCollectionAlias*>(apAlias)->ucMaxInitialFillCount;
                 if (!uiget)
                     uiget = auiValidCount;
-                AllocateSufficient_TESObjectREFR(*apOutRefA, uiget < auiValidCount ? uiget : auiValidCount);
+                AllocateSufficient_TESObjectREFR(*apOutRefA, BSMIN(uiget, auiValidCount));
             }
         }
         return uiget;
@@ -10184,19 +10107,16 @@ uint64_t BGSSaveGameBuffer_ExpandBuffer(uint64_t, uint32_t);
 
 uint32_t TESQuest_lambda_cfce8604_operator_call(uint64_t self, uint64_t uiformID, uint64_t uireservecount)
 {
-    const uint32_t value151 = *reinterpret_cast<const uint32_t*>(uiformID);
-    const uint64_t value201 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(value201);
-    BGSSaveGameBuffer_SaveFormID(value231, value151, 0);
+    const uint64_t value231 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
+    BGSSaveGameBuffer_SaveFormID(value231, *reinterpret_cast<const uint32_t*>(uiformID), 0);
     const uint32_t value371 = *reinterpret_cast<const uint32_t*>(uireservecount);
-    const uint64_t value391 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value421 = *reinterpret_cast<const uint64_t*>(value391);
-    const uint32_t value451 = *reinterpret_cast<const uint32_t*>(value421 + 0x14);
+    const uint64_t value421 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
+    const uint32_t value451 = reinterpret_cast<BGSSaveGameBuffer*>(value421)->iBufferPosition;
     const uint32_t value511 = *reinterpret_cast<const uint32_t*>(value421 + 0x10);
     if (!((value451 + 4) <= value511)) {
         BGSSaveGameBuffer_ExpandBuffer(value421, (value451 + 4));
     }
-    const uint32_t value661 = *reinterpret_cast<const uint32_t*>(value421 + 0x14);
+    const uint32_t value661 = reinterpret_cast<BGSSaveGameBuffer*>(value421)->iBufferPosition;
     const uint64_t value691 = *reinterpret_cast<const uint64_t*>(value421 + 0x8);
     *reinterpret_cast<uint32_t*>(static_cast<uint64_t>(value661) + value691) = value371;
     *reinterpret_cast<uint32_t*>(value421 + 0x14) = (value451 + 4);
@@ -10323,8 +10243,8 @@ uint32_t TESQuest_lambda_8ecbb0c9_helper_func_cdecl(uint64_t apAlias)
     if (apAlias == 0) {
         return BSContainer::Continue;
     }
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(apAlias + 0x1c);
-    if ((static_cast<uint8_t>((value1 >> 0x14)) & 1) == 0) {
+    const uint32_t flags =reinterpret_cast<::BGSBaseAlias*>(apAlias)->uiFlags;
+    if ((static_cast<uint8_t>((flags >> 0x14)) & 1) == 0) {
         return BSContainer::Continue;
     }
     const uint64_t callResult1 = reinterpret_cast<BGSBaseAlias*>(apAlias)->GetLinkedAlias();
@@ -10353,8 +10273,7 @@ uint32_t TESQuest_lambda_2c04837f_operator_call(uint64_t self, uint64_t apForm)
         const uint64_t callResult1 = TESQuest_FreeAllChildData(apForm, 0);
         return BSContainer::Continue;
     }
-    const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
-    const uint64_t callResult1 = BGSStoryTeller_GetIsQuestStarted(value2);
+    const uint64_t callResult1 = BGSStoryTeller_GetIsQuestStarted(BSTSingletonSDMBase_pinstanceS_BGSStoryTeller);
     if (static_cast<uint8_t>(callResult1) != 0) {
         return BSContainer::Continue;
     }
@@ -10662,6 +10581,12 @@ uint32_t TESQuest_lambda_4b461259_helper_func_cdecl(void* apScene)
 
 // @f4 0x1405e46c0  shared/tesforms/character/TESQuest.cpp:6729
 namespace ns_TESQuest_lambda_d90fba81_operator_call {
+struct PlayerCharacter
+{
+    char pad0[0xD70];
+    void* pAllowDialogueCameraScene; // +0xD70
+};
+
 extern "C" void TESDataHandler_ReleaseForm(void* self);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 class PlayerCharacter;
@@ -10680,8 +10605,8 @@ extern "C" int TESQuest_lambda_d90fba81_operator_call(void* self, Cls* apScene, 
         TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler);
         apScene->pParentQuest = nullptr;
         void* rax = pPlayer;
-        if (rax != nullptr && *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0xd70) == apScene) {
-            *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(rax) + 0xd70) = nullptr;
+        if (rax != nullptr && reinterpret_cast<PlayerCharacter*>(rax)->pAllowDialogueCameraScene == apScene) {
+            reinterpret_cast<PlayerCharacter*>(rax)->pAllowDialogueCameraScene = nullptr;
         }
         delete reinterpret_cast<BGSScene*>(apScene);
         *abRemove = 1;
@@ -10719,10 +10644,9 @@ unsigned int TESQuest_lambda_b4b4c465_operator_call(void*, BGSBaseAlias* apAlias
 	if ((unsigned char)(apAlias->uiFlags >> 0x14) & 1)
 	{
 	unsigned __int64 r0 = apAlias->GetLinkedAlias();
-	unsigned __int64 v0 = r0;
-	if (v0)
+	if (r0)
 	{
-	BGSBaseAlias_LinkToAlias(apAlias, v0);
+	BGSBaseAlias_LinkToAlias(apAlias, r0);
 	}
 	}
 	BGSBaseAlias_UpdateLinkedAliases(apAlias);
@@ -10760,10 +10684,9 @@ unsigned int TESQuest_lambda_b4b4c465_helper_func_cdecl(BGSBaseAlias* apAlias)
 	if ((unsigned char)(apAlias->uiFlags >> 0x14) & 1)
 	{
 	unsigned __int64 r0 = apAlias->GetLinkedAlias();
-	unsigned __int64 v0 = r0;
-	if (v0)
+	if (r0)
 	{
-	BGSBaseAlias_LinkToAlias(apAlias, v0);
+	BGSBaseAlias_LinkToAlias(apAlias, r0);
 	}
 	}
 	BGSBaseAlias_UpdateLinkedAliases(apAlias);
@@ -10785,8 +10708,8 @@ uint32_t TESQuest_lambda_f52152e5_operator_call(uint64_t self, BGSScene* apScene
     if (apScene == 0) {
         return BSContainer::Continue;
     }
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(&apScene->m_uFlags);
-    if ((value1 & 1) == 0) {
+    const uint8_t flags = *reinterpret_cast<const uint8_t*>(&apScene->m_uFlags);
+    if ((flags & 1) == 0) {
         return BSContainer::Continue;
     }
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -10795,8 +10718,7 @@ uint32_t TESQuest_lambda_f52152e5_operator_call(uint64_t self, BGSScene* apScene
         const uint64_t callResult1 = BGSScene_StartOrEndScene(apScene);
         return BSContainer::Continue;
     }
-    const uint32_t value4 = apScene->uiFlags;
-    if ((static_cast<uint8_t>((value4 >> 8)) & 1) == 0) {
+    if ((static_cast<uint8_t>((apScene->uiFlags >> 8)) & 1) == 0) {
         return BSContainer::Continue;
     }
     const uint64_t callResult1 = BGSScene_StartOrEndScene(apScene);
@@ -10817,8 +10739,8 @@ uint32_t TESQuest_lambda_f52152e5_helper_func_cdecl(BGSScene* apScene)
     if (apScene == 0) {
         return BSContainer::Continue;
     }
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(&apScene->m_uFlags);
-    if ((value1 & 1) == 0) {
+    const uint8_t flags = *reinterpret_cast<const uint8_t*>(&apScene->m_uFlags);
+    if ((flags & 1) == 0) {
         return BSContainer::Continue;
     }
     const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
@@ -10827,8 +10749,7 @@ uint32_t TESQuest_lambda_f52152e5_helper_func_cdecl(BGSScene* apScene)
         const uint64_t callResult1 = BGSScene_StartOrEndScene();
         return BSContainer::Continue;
     }
-    const uint32_t value4 = apScene->uiFlags;
-    if ((static_cast<uint8_t>((value4 >> 8)) & 1) == 0) {
+    if ((static_cast<uint8_t>((apScene->uiFlags >> 8)) & 1) == 0) {
         return BSContainer::Continue;
     }
     const uint64_t callResult1 = BGSScene_StartOrEndScene();
@@ -10874,9 +10795,9 @@ uint32_t TESQuest_lambda_fc6c46d6_operator_call(void* self, TESTopic* apTopic)
 
 // @f4 0x1405e4930  shared/tesforms/character/TESQuest.cpp:7684
 namespace ns_TESQuest_lambda_fc6c46d6_helper_func_cdecl {
-struct TESForm
+struct TESTopic
 {
-  virtual ~TESForm();
+  virtual ~TESTopic();
 
   uint8_t pad[0x38];
   uint64_t pOwnerQuest;
@@ -10885,7 +10806,7 @@ struct TESForm
 extern uint64_t BSTSingletonSDMBase_pinstanceS_TESDataHandler;
 extern void TESDataHandler_ReleaseForm(uint64_t, uint64_t);
 
-uint64_t TESQuest_lambda_fc6c46d6_helper_func_cdecl(TESForm *apTopic)
+uint64_t TESQuest_lambda_fc6c46d6_helper_func_cdecl(TESTopic *apTopic)
 {
   if (apTopic) {
     TESDataHandler_ReleaseForm(BSTSingletonSDMBase_pinstanceS_TESDataHandler, (uint64_t)(apTopic));
@@ -11051,32 +10972,22 @@ uint64_t BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(BSTArray_SpecialRefDa
 
 uint32_t TESQuest_lambda_2b5bf754_operator_call(lambda_2b5bf754* self, layout::BSTTuple_BGSLocationRefType* arNewData)
 {
-    BGSLocationRefType* value151 = arNewData->First;
-    SpecialRefData* value181 = self->tempdata;
-    value181->pType = value151;
-    const uint32_t value271 = arNewData->Second;
-    SpecialRefData* value301 = self->tempdata;
-    value301->RefData.iRefID = value271;
-    FindUnloadedSpecialRefsForRefTypeVisitor* value371 = self->aVisitor;
+    self->tempdata->pType = arNewData->First;
+    self->tempdata->RefData.iRefID = arNewData->Second;
+    FindUnloadedSpecialRefsForRefTypeVisitor* visitor = self->aVisitor;
     SpecialRefData* value411 = self->tempdata;
-    const BGSLocationRefType* value441 = value371->pRefType;
-    BGSLocationRefType* value481 = value411->pType;
-    if (value481 == value441) {
-        const uint8_t value531 = value371->bAllowDestroyed;
-        const uint8_t value571 = value371->bAllowReserved;
-        const uint8_t value621 = value371->bAllowDisabled;
-        const uint8_t value671 = value371->bAllowDead;
-        const uint64_t callResult781 = TESQuest_CanRefBeAlias_SpecialRefData(value411, static_cast<uint32_t>(value671), static_cast<uint32_t>(value621), static_cast<uint32_t>(value571), static_cast<uint8_t>(static_cast<uint32_t>(value531)));
+    if (value411->pType == visitor->pRefType) {
+        const uint8_t allowDestroyed = visitor->bAllowDestroyed;
+        const uint8_t allowReserved = visitor->bAllowReserved;
+        const uint8_t allowDisabled = visitor->bAllowDisabled;
+        const uint8_t allowDead = visitor->bAllowDead;
+        const uint64_t callResult781 = TESQuest_CanRefBeAlias_SpecialRefData(value411, static_cast<uint32_t>(allowDead), static_cast<uint32_t>(allowDisabled), static_cast<uint32_t>(allowReserved), static_cast<uint8_t>(static_cast<uint32_t>(allowDestroyed)));
         if (static_cast<uint8_t>(callResult781) != 0) {
-            BSTArray_SpecialRefData* value871 = value371->pGoodDataArray;
-            BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(value871, value411);
+            BSTArray_SpecialRefData_BSTArrayHeapAllocator_Add(visitor->pGoodDataArray, value411);
         }
     }
-    const uint64_t value981 = reinterpret_cast<uint64_t>(self->eres);
-    *reinterpret_cast<uint32_t*>(value981) = 1;
-    const uint64_t value1131 = reinterpret_cast<uint64_t>(self->eres);
-    const uint32_t value1221 = *reinterpret_cast<const uint32_t*>(value1131);
-    return value1221;
+    *reinterpret_cast<uint32_t*>(self->eres) = 1;
+    return *reinterpret_cast<const uint32_t*>(self->eres);
 }
 }   // namespace ns_TESQuest_lambda_2b5bf754_operator_call
 
@@ -11438,16 +11349,13 @@ typedef uint64_t (*HelperCallback_48)(uint64_t, uint64_t, uint64_t);
 
 void TESQuest_lambda_662347f5_operator_call(uint64_t self, uint64_t arData)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self);
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(value1);
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(*reinterpret_cast<const uint64_t*>(self));
     const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-    const uint8_t value5 = *reinterpret_cast<const uint8_t*>(value3);
+    const uint8_t value5 = *reinterpret_cast<const uint8_t*>(*reinterpret_cast<const uint64_t*>(self + 0x10));
     const uint64_t callResult1 = ExtraLinkedRef_GetReferenceFromData(value4, arData, static_cast<uint32_t>(value5));
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(arData);
     const uint64_t value8 = *reinterpret_cast<const uint64_t*>(self);
     const uint64_t value9 = *reinterpret_cast<const uint64_t*>(value2 + 0x8);
-    reinterpret_cast<HelperCallback_48>(value9)(value8, value7, callResult1);
+    reinterpret_cast<HelperCallback_48>(value9)(value8, *reinterpret_cast<const uint64_t*>(arData), callResult1);
 }
 }   // namespace ns_TESQuest_lambda_662347f5_operator_call
 
@@ -12015,12 +11923,7 @@ struct ElementList {
     Element** end() const { return base.size == 0 ? 0 : static_cast<Element**>(allocator.data) + base.size; }
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BGSQuestInstanceText_dtor(Element* element);
-void MemoryManager_UpdateInitState(char* heap, int* state);
-void MemoryManager_Deallocate(char* heap, void* memory, bool aligned);
 
 // Destroys and frees every element, then optionally releases the array's storage.
 void ClearArray_BGSQuestInstanceText_BSTArrayHeapAllocator(ElementList* arArray, bool abFreeMemory)
@@ -12028,9 +11931,7 @@ void ClearArray_BGSQuestInstanceText_BSTArrayHeapAllocator(ElementList* arArray,
     for (Element* element : *arArray) {
         if (element) {
             BGSQuestInstanceText_dtor(element);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, element, false);
+            MemoryManager::Instance().Deallocate(element, false);
         }
     }
     if (arArray->allocator.data) {
@@ -12053,12 +11954,7 @@ struct ElementList {
     Element** end() const { return base.size == 0 ? 0 : static_cast<Element**>(allocator.data) + base.size; }
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BGSQuestObjective_dtor(Element* element);
-void MemoryManager_UpdateInitState(char* heap, int* state);
-void MemoryManager_Deallocate(char* heap, void* memory, bool aligned);
 
 // Destroys and frees every element, then optionally releases the array's storage.
 void ClearArray_BGSQuestObjective_BSTArrayHeapAllocator(ElementList* arArray, bool abFreeMemory)
@@ -12066,9 +11962,7 @@ void ClearArray_BGSQuestObjective_BSTArrayHeapAllocator(ElementList* arArray, bo
     for (Element* element : *arArray) {
         if (element) {
             BGSQuestObjective_dtor(element);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, element, false);
+            MemoryManager::Instance().Deallocate(element, false);
         }
     }
     if (arArray->allocator.data) {
@@ -12091,12 +11985,7 @@ struct ElementList {
     Element** end() const { return base.size == 0 ? 0 : static_cast<Element**>(allocator.data) + base.size; }
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void TESQuestStage_dtor(Element* element);
-void MemoryManager_UpdateInitState(char* heap, int* state);
-void MemoryManager_Deallocate(char* heap, void* memory, bool aligned);
 
 // Destroys and frees every element, then optionally releases the array's storage.
 void ClearArray_TESQuestStage_BSTArrayHeapAllocator(ElementList* arArray, bool abFreeMemory)
@@ -12104,9 +11993,7 @@ void ClearArray_TESQuestStage_BSTArrayHeapAllocator(ElementList* arArray, bool a
     for (Element* element : *arArray) {
         if (element) {
             TESQuestStage_dtor(element);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, element, false);
+            MemoryManager::Instance().Deallocate(element, false);
         }
     }
     if (arArray->allocator.data) {
@@ -12895,20 +12782,6 @@ template unsigned int FindFirstGreaterEqualSorted<BGSQuestObjective*, QuestObjec
 
 // @f4 0x1405e7280  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_SharedConditionCache {
-class MemoryManager {
-public:
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static void UpdateInitState(char* manager, uint32_t* state);
-
-    template <class T>
-    friend struct HeapObject;
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void BSTArrayBase_dtor(BSTArrayBase* array);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 
@@ -12917,9 +12790,7 @@ template <class T>
 struct HeapObject {
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager::UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 };
 
@@ -12999,18 +12870,6 @@ namespace ns_BSTArray_ForEach_BGSQuestInstanceText_ArrayElementDeleter {
 // empty slots are passed over. Returns 1. The array and its items are private stand-ins; MemoryManager::Deallocate is
 // bound by name.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class Item;
 
 void BGSQuestInstanceText_dtor(Item* item);
@@ -13032,7 +12891,7 @@ uint32_t BSTArray_ForEach_BGSQuestInstanceText_ArrayElementDeleter(ItemArray* it
         if (item)
         {
             BGSQuestInstanceText_dtor(item);
-            GetMemoryManager().Deallocate(item, false);
+            MemoryManager::Instance().Deallocate(item, false);
         }
     }
     return BSContainer::Continue;
@@ -13041,11 +12900,6 @@ uint32_t BSTArray_ForEach_BGSQuestInstanceText_ArrayElementDeleter(ItemArray* it
 
 // @f4 0x1405e7410  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_BGSQuestObjective {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 // Stand-in for the element type; its destructor is BGSQuestObjective_dtor.
 class Element_BGSQuestObjective_dtor
 {
@@ -13054,9 +12908,7 @@ public:
 
     static void operator delete(void* memory)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+        MemoryManager::Instance().Deallocate(memory, false);
     }
 
     char data[8];
@@ -13093,18 +12945,6 @@ namespace ns_BSTArray_ForEach_TESQuestStage {
 // empty slots are passed over. Returns 1. The array and its items are private stand-ins; MemoryManager::Deallocate is
 // bound by name.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-static inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class Item;
 
 void TESQuestStage_dtor(Item* item);
@@ -13126,7 +12966,7 @@ uint32_t BSTArray_ForEach_TESQuestStage(ItemArray* items)
         if (item)
         {
             TESQuestStage_dtor(item);
-            GetMemoryManager().Deallocate(item, false);
+            MemoryManager::Instance().Deallocate(item, false);
         }
     }
     return BSContainer::Continue;
@@ -14361,8 +14201,8 @@ int BSTArray_ForEach_lambda_efb4f767(BSTArray* apArg1, Object4* functor)
                 Object5* value9 = (Object5*)tmp;
                 TESQuest_lambda_eee2d8e3_operator_call(functor->reserver, tmp->m14);
                 NiRefObject* sub = (NiRefObject*)&value9->m20;
-                long result3 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-                if (((result3 - 1) & 0x3ff) == 0)
+                long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+                if (((oldRefCount - 1) & 0x3ff) == 0)
                 {
                     sub->DeleteThis();
                 }
@@ -14762,11 +14602,6 @@ namespace BSContainer {
 enum ForEachResult { Stop, Continue };
 }
 
-struct DIALOGUE_DATA {
-    uint8_t cFlags;
-    uint8_t type;
-    uint16_t iSubtype;
-};
 class TESTopic {
 public:
     uint8_t storage[0x30];
@@ -16114,26 +15949,7 @@ void FormRegistry::TESDataHandler_ForEachFormOfType_LocationUnloadedUniqueActorF
 
 // @f4 0x1405e9650  shared/fileio/TESDataHandler.h:413
 namespace ns_TESDataHandler_ForEachFormOfType_lambda_2c04837f {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -16491,26 +16307,7 @@ template void BSTScatterTableBase<LocationTraits>::ForEachImpl(const lambda_5b4d
 
 // @f4 0x1405e9c20  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_lambda_cfce8604 {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -16803,14 +16600,6 @@ void BSTScatterTableBase<BranchTopicTableTraits>::ForEachImpl<TESQuest::ForEachT
 // @f4 0x1405e9df0  bscore/BSTScatterTable.h:1505
 namespace ns_BSTScatterTableBase_ForEachImpl_ContainsDialogueOfSubtypeFunctor {
 struct BSTScatterTableDefaultKVStorage {};
-
-// src: RTTI
-class TESFullName {
-public:
-    virtual ~TESFullName();
-
-    const char* fullName;  // src: reasoned name
-};
 
 // src: RTTI. Field names describe dialogue topic data.
 class TESTopic : public TESForm, public TESFullName {
@@ -19607,10 +19396,9 @@ uint64_t BSRandom_UnsignedInt_uint(uint32_t);
 
 uint64_t RandomElement(layout::BSTArray_BSPointerHandle_TESObjectREFR* arArray)
 {
-    const uint32_t value1 = arArray->iSize;
-    const uint64_t callResult1 = BSRandom_UnsignedInt_uint(value1);
-    const uint64_t value3 = reinterpret_cast<uint64_t>(arArray->pBuffer);
-    return value3 + (static_cast<uint64_t>(static_cast<uint32_t>(callResult1)) * 4);
+    const uint64_t callResult1 = BSRandom_UnsignedInt_uint(arArray->iSize);
+    const uint64_t buffer = reinterpret_cast<uint64_t>(arArray->pBuffer);
+    return buffer + (static_cast<uint64_t>(static_cast<uint32_t>(callResult1)) * 4);
 }
 
 // @f4 0x1405ec330  bscore/bstarrayalg.h:409

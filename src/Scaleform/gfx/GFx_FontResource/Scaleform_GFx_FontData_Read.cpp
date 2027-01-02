@@ -95,9 +95,6 @@ namespace Scaleform {
 class SysAllocBase
 {
 };
-class SysAlloc : public SysAllocBase
-{
-};
 class SysAllocPaged : public SysAllocBase
 {
 };
@@ -149,7 +146,7 @@ public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
     static void         __stdcall Free(void *p)                    { return Scaleform_Memory_pGlobalHeap->Free(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -634,9 +631,6 @@ class HashIdentityLH
 }
 namespace Scaleform { namespace GFx {
 class   ASStringManager;
-struct ASStringNode
-{
-};
 }}
 namespace Scaleform { namespace Render {
 template <class T>
@@ -672,11 +666,6 @@ class RectData<float>
 public:
     __declspec(align(16)) float x1;
     float y1, x2, y2;
-};
-}}
-namespace Scaleform { namespace Render {
-class Color
-{
 };
 }}
 namespace Scaleform { namespace Render {

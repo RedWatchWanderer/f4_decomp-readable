@@ -677,17 +677,7 @@ public:
 template <class T, class H = BSUntypedPointerHandle<21, 5> >
 class BSPointerHandle : public H {};
 
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteSelf();   // name is a guess
-    long uiRefCount;
-};
-
-
 class TESFile;
-struct TESFileContainer { TESFile** pFiles; };
 enum ENUM_FORM_ID
 {
     CellFormType = 0x3F,   // value names reasoned: TESObjectCELL and TESWorldSpace form types
@@ -792,13 +782,6 @@ class TESWorldSpace;
 class NiCamera;
 class NiObjectNET;
 class NiNode;
-
-class TESFullName
-{
-public:
-    virtual ~TESFullName();
-    uint64_t uiUnknown08;   // meaning unknown
-};
 
 class TESObjectCELL : public TESForm, public TESFullName
 {
@@ -1637,8 +1620,8 @@ extern "C" uint32_t BSTArray_Add_BSTransformDeltaEvent(void* arr, void* graph);
 void BSAnimationGraphManager::TargetFunc(AnimationSystemUtils_GetEventSourcePointersFunctor* arFunctor) {
     MemTagGuard tag(0x73);
     LockGuard guard(&slUpdateLock);
-    for (uint32_t i = 0; i < spGraphA.iSize; ++i) {
-        void* graph = spGraphA.Data()[i];
+    for (uint32_t uigraph = 0; uigraph < spGraphA.iSize; ++uigraph) {
+        void* graph = spGraphA.Data()[uigraph];
         if (graph) {
             BSTArray_Add_BSTransformDeltaEvent(arFunctor->rEventSourceA, graph);
             arFunctor->bSuccessful = 1;

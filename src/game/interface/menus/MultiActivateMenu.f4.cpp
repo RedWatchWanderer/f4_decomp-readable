@@ -29,29 +29,11 @@
 #include "types/CompanionMenuEnabled.h"
 #include "types/BGSEntryPointFunctionDataActivateChoice.h"
 #include "enums/BSEventNotifyControl.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140b7a8a0  game/interface/menus/MultiActivateMenu.cpp:95
 namespace ns_MultiActivateManager_ctor {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-    // MemoryManager::Allocate  src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-protected:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* instance, unsigned int* state);
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator  // src: modding community (Buffout 4 PDB)
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator);
 // BSTArrayBase::BSTArrayBase  // src: PC_PDB_2019 0x141b10d00 (called by placeholder: BSTArray.h does not declare it)
@@ -114,7 +96,6 @@ public:
 class IMultiActivateUser : public BSIntrusiveRefCounted {
 public:
     virtual ~IMultiActivateUser() {}
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
 };
 // The listener for the activate choices.  src: PC_PDB_2019 (class name and bases); layout src: reasoned
 class ActivateChoiceListener : public IMultiActivateUser {
@@ -416,25 +397,6 @@ MultiActivateManager::~MultiActivateManager()
 
 // @f4 0x140b7b280  game/interface/menus/MultiActivateMenu.cpp:214
 namespace ns_MultiActivateManager_SetButtonData {
-// MemoryManager::GetSingleton's storage and its initialization fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
-
 namespace Scaleform {
 namespace GFx {
 
@@ -556,7 +518,7 @@ public:
 };
 
 
-inline void Free(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
+inline void Free(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
 template <class CharT, int MAX_LENGTH, class Policy>
 class BSStringT {
@@ -704,15 +666,6 @@ struct BSAutoWriteLock
     }
 
     BSReadWriteLock* lock;
-};
-
-class IMultiActivateUser
-{
-public:
-    virtual void V0();
-    virtual void UpdatePickRef();
-    virtual void PopulateData();
-    virtual void OnButtonRelease(uint32_t index);
 };
 
 struct Entry
@@ -999,12 +952,7 @@ enum UI_MESSAGE_TYPE {
     kMessage_Reshow = 2,
     kMessage_Hide = 3,
 };
-// The queue of messages to the menus.  src: PC_PDB_2019 (class name)
-class UIMessageQueue {
-public:
-    // src: PC_PDB_2019 (bound name)
-    void AddMessage(const BSFixedString& menu, UI_MESSAGE_TYPE type);
-};
+class UIMessageQueue;
 // The UI message queue.  src: PC_PDB_2019 (UIMessageQueue* pinstanceS)
 extern UIMessageQueue* BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
 
@@ -1310,26 +1258,6 @@ namespace ns_ActivateChoiceListener_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x140b7d0c0
 // Game/Interface/Menus/MultiActivateMenu.cpp
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // BSTArrayBase::~BSTArrayBase (protected in BSTArray.h; called through its placeholder)
 void BSTArrayBase_dtor(BSTArrayBase* pBase);
 
@@ -1391,7 +1319,7 @@ void* ActivateChoiceListener_scalar_deleting_dtor(ActivateChoiceListener* p, uns
 {
     p->ActivateChoiceListener::~ActivateChoiceListener();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_ActivateChoiceListener_scalar_deleting_dtor

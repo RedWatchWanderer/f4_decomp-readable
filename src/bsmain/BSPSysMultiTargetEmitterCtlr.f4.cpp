@@ -5,43 +5,24 @@
 #include "BSTArray.h"
 #include "NiObject.h"
 #include "types/BSMasterParticleSystem.h"
+#include "NewOverloads.h"
 
 // @f4 0x141ce50f0  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:310
 namespace ns_BSPSysMultiTargetEmitterCtlr_CreateClone {
 extern __declspec(thread) int etMemContextS;
 struct Context { int previous;Context(int value):previous(etMemContextS){etMemContextS=value;}~Context(){etMemContextS=previous;} };
 
-extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 
 extern void* BSPSysMultiTargetEmitterCtlr_vftable[];
 struct Base_NiPSysEmitterCtlr_ctor{void** vtable;char rest[0x78];Base_NiPSysEmitterCtlr_ctor();};
-struct BSPSysMultiTargetEmitterCtlr:Base_NiPSysEmitterCtlr_ctor {void* pMasterParticleSystem;unsigned short usMaxFullEmitters;BSPSysMultiTargetEmitterCtlr(){vtable=BSPSysMultiTargetEmitterCtlr_vftable;pMasterParticleSystem=0;usMaxFullEmitters=0;}static void* operator new(size_t size){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);return MemoryManager_Instance_cbuffer.MemoryManager_Allocate(size,0,false);}void NiPSysEmitterCtlr_CopyMembers(BSPSysMultiTargetEmitterCtlr*,void*);BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr_CreateClone(void*);};
+struct BSPSysMultiTargetEmitterCtlr:Base_NiPSysEmitterCtlr_ctor {void* pMasterParticleSystem;unsigned short usMaxFullEmitters;BSPSysMultiTargetEmitterCtlr(){vtable=BSPSysMultiTargetEmitterCtlr_vftable;pMasterParticleSystem=0;usMaxFullEmitters=0;}void NiPSysEmitterCtlr_CopyMembers(BSPSysMultiTargetEmitterCtlr*,void*);BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr_CreateClone(void*);};
 BSPSysMultiTargetEmitterCtlr* BSPSysMultiTargetEmitterCtlr::BSPSysMultiTargetEmitterCtlr_CreateClone(void* kCloning){Context context(0x3b);BSPSysMultiTargetEmitterCtlr* pkObject=new BSPSysMultiTargetEmitterCtlr;NiPSysEmitterCtlr_CopyMembers(pkObject,kCloning);pkObject->usMaxFullEmitters=usMaxFullEmitters;return pkObject;}
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_CreateClone
 
 // @f4 0x141ce53a0  bsmain/BSPSysMultiTargetEmitterCtlr.cpp:338
 namespace ns_BSPSysMultiTargetEmitterCtlr_CreateObject {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: PC_PDB_2019 0x141b0f450
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: PC_PDB_2019 0x141b0efd0
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -79,11 +60,7 @@ public:
 NiObject* BSPSysMultiTargetEmitterCtlr::CreateObject()
 {
     MemoryContextScope context(0x3B);
-    void* memory = GetMemoryManager().MemoryManager_Allocate(sizeof(BSPSysMultiTargetEmitterCtlr), 0, false);
-    if (memory) {
-        return new (memory) BSPSysMultiTargetEmitterCtlr;
-    }
-    return 0;
+    return new BSPSysMultiTargetEmitterCtlr;
 }
 }   // namespace ns_BSPSysMultiTargetEmitterCtlr_CreateObject
 

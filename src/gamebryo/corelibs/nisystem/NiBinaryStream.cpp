@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nisystem/NiBinaryStream in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "layout/NiBinaryStream.h"
@@ -125,10 +125,6 @@ int64_t NiBinaryStream_PutS(layout::NiBinaryStream* self,const char* pBuffer)
 }   // namespace ns_NiBinaryStream_PutS
 
 // @f4 0x141b3f2f0
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 // src: RTTI (.?AVNiBinaryStream@@)
 class NiBinaryStream {
@@ -142,10 +138,7 @@ void* ScalarDeletingDestructor(NiBinaryStream* object, unsigned int flags)
 {
     object->NiBinaryStream::~NiBinaryStream();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

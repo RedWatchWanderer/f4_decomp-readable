@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include <new>
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "Actor.h"
 #include <type_traits>
 #include "TESForm.h"
@@ -580,14 +580,14 @@ void Actor_SetSelectedSpell(uint64_t, uint64_t, uint64_t);
 uint64_t EnhanceWeaponEffect_lambda_b87a6658_operator_call(lambda_b87a6658* self,EquippedItem* arEquippedItem)
 
 {
-  uint32_t bGSEquipIndex;
+  uint32_t castingSource;
 
-  const lambda_83504d80* value1 = self->arFunctor;
-  int64_t currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment(*(uint64_t *)value1->ptargetActor,(uint64_t)(arEquippedItem->EquipIndex.uiIndex));
-  if (currentWeaponEnchantment == *(int64_t *)value1->penchantment) {
-    Actor_SetCurrentWeaponEnchantment(*(uint64_t *)value1->ptargetActor,(uint64_t)(0),(uint64_t)(arEquippedItem->EquipIndex.uiIndex));
-    bGSEquipIndex = (uint32_t)(Actor_GetMagicCastingSource_BGSEquipIndex(*(uint64_t *)value1->ptargetActor,(uint64_t)(arEquippedItem->EquipIndex.uiIndex)));
-    Actor_SetSelectedSpell(*(uint64_t *)value1->ptargetActor,(uint64_t)(bGSEquipIndex),(uint64_t)(0));
+  const lambda_83504d80* functor = self->arFunctor;
+  int64_t currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment(*(uint64_t *)functor->ptargetActor,(uint64_t)(arEquippedItem->EquipIndex.uiIndex));
+  if (currentWeaponEnchantment == *(int64_t *)functor->penchantment) {
+    Actor_SetCurrentWeaponEnchantment(*(uint64_t *)functor->ptargetActor,(uint64_t)(0),(uint64_t)(arEquippedItem->EquipIndex.uiIndex));
+    castingSource = (uint32_t)(Actor_GetMagicCastingSource_BGSEquipIndex(*(uint64_t *)functor->ptargetActor,(uint64_t)(arEquippedItem->EquipIndex.uiIndex)));
+    Actor_SetSelectedSpell(*(uint64_t *)functor->ptargetActor,(uint64_t)(castingSource),(uint64_t)(0));
   }
   return BSContainer::Continue;
 }
@@ -644,15 +644,15 @@ extern uint64_t Actor_GetCurrentWeaponEnchantment(uint64_t, uint32_t);
 
 int EnhanceWeaponEffect_lambda_56082231_operator_call(lambda_56082231* self,layout::EquippedItem* arEquippedItem)
 {
-  const lambda_af7db0ed* value1;
+  const lambda_af7db0ed* functor;
   int64_t currentWeaponEnchantment;
 
   if (static_cast<char>(arEquippedItem->Item.pObject->cFormType) == *(char *)self->aeFormType) {
-    value1 = self->arFunctor->arFunctor;
-    currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment(*(uint64_t *)value1->pcasterActor, (uint32_t)((int)reinterpret_cast<int64_t*>(arEquippedItem)[3]));
-    *value1->ballEnchanted = currentWeaponEnchantment != 0;
-    *(uint8_t *)value1->bfound = 1;
-    return *(char *)value1->ballEnchanted != '\0';
+    functor = self->arFunctor->arFunctor;
+    currentWeaponEnchantment = Actor_GetCurrentWeaponEnchantment(*(uint64_t *)functor->pcasterActor, (uint32_t)((int)reinterpret_cast<int64_t*>(arEquippedItem)[3]));
+    *functor->ballEnchanted = currentWeaponEnchantment != 0;
+    *(uint8_t *)functor->bfound = 1;
+    return *(char *)functor->ballEnchanted != '\0';
   }
   return true;
 }
@@ -1332,11 +1332,6 @@ EnhanceWeaponEffect* EnhanceWeaponEffect_ctor(EnhanceWeaponEffect* apThis, Actor
 
 // @f4 0x140d23880
 namespace ns_BSTEventSink_ActorInventoryEvent_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-void MemoryManager_Deallocate(MemoryManager*, void*, bool);
-
 struct ActorInventoryEvent;
 
 template <class Event>
@@ -1354,9 +1349,7 @@ BSTEventSink<ActorInventoryEvent>::BSTEventSink_ActorInventoryEvent_scalar_delet
     this->BSTEventSink::~BSTEventSink();
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -1364,10 +1357,6 @@ BSTEventSink<ActorInventoryEvent>::BSTEventSink_ActorInventoryEvent_scalar_delet
 
 // @f4 0x140d238d0
 namespace ns_EnhanceWeaponEffect_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct EnhanceWeaponEffect
 {
 	char pad00[0xb8];
@@ -1382,9 +1371,7 @@ EnhanceWeaponEffect* EnhanceWeaponEffect_scalar_deleting_dtor(EnhanceWeaponEffec
 	ActiveEffect_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -1586,25 +1573,24 @@ void EnhanceWeaponEffect::EnhanceWeaponEffect_ClearWeaponEnchantment()
     void* value5 = 0;
     if ((ActiveEffect_QEffectSetting(this))->data_pAssociatedForm != 0)
     {
-        void* value4 = 0;
+        void* associatedForm = 0;
         if ((ActiveEffect_QEffectSetting(this))->data_pAssociatedForm->cFormType == 0x18)
         {
             EffectSetting* result3 = ActiveEffect_QEffectSetting(this);
-            value4 = result3->data_pAssociatedForm;
-            value5 = value4;
+            associatedForm = result3->data_pAssociatedForm;
+            value5 = associatedForm;
         }
     }
-    void* value6 = this->pTarget;
     void* penchantment = value5;
-    if (value6 && value5 != 0)
+    if (this->pTarget && value5 != 0)
     {
-        Actor* result4 = MagicTarget_GetTargetAsActor(value6);
-        ptargetActor = result4;
-        if (result4 != 0)
+        Actor* targetAsActor = MagicTarget_GetTargetAsActor(this->pTarget);
+        ptargetActor = targetAsActor;
+        if (targetAsActor != 0)
         {
             tmp3.ptargetActor = &ptargetActor;
             tmp3.penchantment = &penchantment;
-            AIProcess_ForEachEquippedWeapon_lambda_83504d80(result4->pCurrentProcess, &tmp3);
+            AIProcess_ForEachEquippedWeapon_lambda_83504d80(targetAsActor->pCurrentProcess, &tmp3);
         }
     }
 }
@@ -1761,15 +1747,11 @@ layout::EffectSetting* ActiveEffect_QEffectSetting(uint64_t);
 uint64_t EnhanceWeaponEffect_GetAssociatedEnchantment(uint64_t self)
 {
     layout::EffectSetting* callResult91 = ActiveEffect_QEffectSetting(self);
-    TESForm* value141 = callResult91->data.pAssociatedForm;
-    if (value141 != 0) {
+    if (callResult91->data.pAssociatedForm != 0) {
         layout::EffectSetting* callResult241 = ActiveEffect_QEffectSetting(self);
-        TESForm* value291 = callResult241->data.pAssociatedForm;
-        const uint8_t value331 = value291->cFormType;
-        if (value331 == 0x18) {
+        if (callResult241->data.pAssociatedForm->cFormType == 0x18) {
             layout::EffectSetting* callResult421 = ActiveEffect_QEffectSetting(self);
-            TESForm* value471 = callResult421->data.pAssociatedForm;
-            return reinterpret_cast<uint64_t>(value471);
+            return reinterpret_cast<uint64_t>(callResult421->data.pAssociatedForm);
         } else {
             return static_cast<uint64_t>(0);
         }
@@ -1814,15 +1796,7 @@ struct Object3;
 struct Object4;
 struct Object5;
 
-struct Object
-{
-    uint8_t pad0[0x40];
-    void* m40;
-    uint8_t pad48[0x70];
-    void* mb8;
-    uint8_t padc0[0x60];
-    void* m120;
-};
+struct Object;
 
 struct ActorInventoryEvent
 {
@@ -2040,19 +2014,18 @@ uint8_t EnhanceWeaponEffect::SetWeaponEnchantment()
     if ((&result->data_pAssociatedForm)[0] != 0)
     {
         EffectSetting* result2 = ActiveEffect_QEffectSetting(this);
-        void* value4 = 0;
+        void* associatedForm = 0;
         if (result2->data_pAssociatedForm->cFormType == 0x18)
         {
             EffectSetting* result3 = ActiveEffect_QEffectSetting(this);
-            value4 = result3->data_pAssociatedForm;
-            value5 = value4;
+            associatedForm = result3->data_pAssociatedForm;
+            value5 = associatedForm;
         }
     }
-    void* value6 = pTarget;
     void* penchantment = value5;
-    if (value6 != 0 && value5)
+    if (pTarget != 0 && value5)
     {
-        Actor* result4 = MagicTarget_GetTargetAsActor(value6);
+        Actor* result4 = MagicTarget_GetTargetAsActor(pTarget);
         ptargetActor = result4;
         if (result4 != 0)
         {
@@ -2076,17 +2049,17 @@ uint8_t EnhanceWeaponEffect::SetWeaponEnchantment()
             if (1 == uiequipMask)
             {
                 ActorValue* result7 = BSTSingletonImplicit_ActorValue_QInstance();
-                void* value12 = result7->pWEAPON_SPEED_MULT;
+                void* wEAPON_SPEED_MULT = result7->pWEAPON_SPEED_MULT;
                 pSecondaryActorValue = 0;
-                pWhichActorValue = value12;
+                pWhichActorValue = wEAPON_SPEED_MULT;
                 return true;
             }
             ActorValue* result8 = BSTSingletonImplicit_ActorValue_QInstance();
             void* value14 = (&result8->pLEFT_WEAPON_SPEED_MULT)[0];
             ActorValue* result9 = BSTSingletonImplicit_ActorValue_QInstance();
-            void* value16 = result9->pWEAPON_SPEED_MULT;
+            void* wEAPON_SPEED_MULT2 = result9->pWEAPON_SPEED_MULT;
             pSecondaryActorValue = value14;
-            (&pWhichActorValue)[0] = value16;
+            (&pWhichActorValue)[0] = wEAPON_SPEED_MULT2;
             return true;
         }
     }

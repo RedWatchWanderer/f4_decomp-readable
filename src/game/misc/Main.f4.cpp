@@ -4,6 +4,7 @@
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "Setting.h"
 #include <stdlib.h>
@@ -40,6 +41,7 @@
 #include "types/PlayerRegionState.h"
 #include "types/ShadowSceneNode.h"
 #include "types/HUDSubtitleDisplayEvent.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x140d36e50  game/misc/Main.cpp:10141
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -584,7 +586,7 @@ void Main::Shutdown() {
     void* pFileFinder = FileFinder_pFinder;
     if (pFileFinder) {
         FileFinder_dtor(pFileFinder);
-        MemoryManager::Instance().Deallocate(pFileFinder, false);
+        operator delete(pFileFinder);
     }
     if (BSTSingletonSDMBase_pinstanceS_FOCollisionListener) {
         BSTSingletonSDMBase_pinstanceS_FOCollisionListener->~VBase();
@@ -797,15 +799,9 @@ struct ContextScope
     uint32_t old;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* heap, int* initState);
-
 static inline void* HeapAllocate(size_t size, uint32_t alignment, bool aligned)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, alignment, aligned);
+    return MemoryManager::Instance().Allocate(size, alignment, aligned);
 }
 
 struct Flags64 { void Set(uint64_t m) { bits |= m; } uint64_t bits; };
@@ -1116,8 +1112,8 @@ public:
             m_pObject->Release();
     }
     void Set(T *value) {
-        T *old = m_pObject;
-        if (old != value) {
+        if (m_pObject != value) {
+            T *old = m_pObject;
             if (value)
                 _InterlockedIncrement(&value->refCount);
             m_pObject = value;
@@ -1177,19 +1173,25 @@ bool QActorInPowerArmor(const Actor &arActor);
 template <class T, class Manager>
 class BSPointerHandleManagerInterface {
 public:
-    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &handle, NiPointer<T> &out) {
-        if (handle.value) {
-            unsigned index = handle.value & 0x1fffff;
-            unsigned age = handle.value & 0x3e00000;
-            HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-            out.Set(static_cast<T *>(entry.object));
-            if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age ||
-                (static_cast<unsigned>(out.m_pObject->refCount) >> 11) != index) {
-                out.Set(0);
+    static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> > &handle, NiPointer<T> &out)
+    {
+        const unsigned int bits = handle.value;
+        if (bits)
+        {
+            const unsigned int index = bits & 0x1fffff;
+            const unsigned int age = bits & 0x3e00000;
+            HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+            out.Set(static_cast<T*>(entry.object));
+            if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(out.m_pObject->refCount) >> 11) != index)
+            {
                 handle.value = 0;
+                out.Set(0);
             }
-        } else
+        }
+        else
+        {
             out.Set(0);
+        }
         return out.m_pObject != 0;
     }
 };
@@ -1772,16 +1774,6 @@ public:
 	explicit TESPageCache(unsigned int auiSize);
 	~TESPageCache();
 
-	static void* operator new(size_t auiSize)
-	{
-		return MemoryManager::Instance().Allocate(auiSize, 0, false);
-	}
-
-	static void operator delete(void* apMemory)
-	{
-		MemoryManager::Instance().Deallocate(apMemory, false);
-	}
-
 	BSFile::PageCache* spCache;   // 0x0 (held through a reference-counting smart pointer: its constructor 0x14012d650
 	                                  // stores it and increments the count)
 };
@@ -1917,7 +1909,6 @@ extern Main* appMain;
 extern TaskQueueInterface* TaskQueueInterface_pInstance;
 extern unsigned int uESMPageCacheMaxPageCount_uValue_str;
 extern DynamicNavmesh* BSTSingletonSDMBase_pinstanceS_DynamicNavmesh;
-extern Calendar* BSTSingletonSDMBase_pinstanceS_Calendar;
 extern TESWaterSystem* BSTSingletonSDMBase_pinstanceS_TESWaterSystem;
 extern MovementNavmeshBoundsManager* BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager;
 extern NiNode* BSParticleSystemManager_spInstance;
@@ -2016,10 +2007,7 @@ void Main::PerformGameReset()
 		BreakableFXManager::KillSDM();
 		BSTSingletonSDMBase_pinstanceS_TESDataHandler->ClearData();
 		EffectSettingCollection::Reset();
-		if (BSTSingletonSDMBase_pinstanceS_GameVM) {
-			BSTSingletonSDMBase_pinstanceS_GameVM->~GameVM();
-			BSTSingletonSDMBase_pinstanceS_GameVM = 0;
-		}
+		BSTSingletonSDM<GameVM, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 		BSTSingletonSDMBase_pinstanceS_TESDataHandler->CloseAllTES(true);
 		BSSystemFileStreamer::UncacheAll(true);
 		TESPageCache* pCache = appMain->pPageCache;
@@ -2030,14 +2018,8 @@ void Main::PerformGameReset()
 		if (uESMPageCacheMaxPageCount_uValue_str != 0) {
 			appMain->pPageCache = new TESPageCache(uESMPageCacheMaxPageCount_uValue_str);
 		}
-		if (BSTSingletonSDMBase_pinstanceS_DynamicNavmesh) {
-			BSTSingletonSDMBase_pinstanceS_DynamicNavmesh->~DynamicNavmesh();
-			BSTSingletonSDMBase_pinstanceS_DynamicNavmesh = 0;
-		}
-		if (BSTSingletonSDMBase_pinstanceS_Calendar) {
-			BSTSingletonSDMBase_pinstanceS_Calendar->~Calendar();
-			BSTSingletonSDMBase_pinstanceS_Calendar = 0;
-		}
+		BSTSingletonSDM<DynamicNavmesh, BSTSingletonSDMOpStaticBuffer>::KillSDM();
+		BSTSingletonSDM<Calendar, BSTSingletonSDMOpStaticBuffer>::KillSDM();
 		BSTSingletonSDMBase_pinstanceS_TESWaterSystem->DisableWaterSystem(true, true);
 		BSTSingletonSDMBase_pinstanceS_MovementNavmeshBoundsManager->RemoveAllPendingOperations();
 		BSParticleSystemManager_spInstance->DetachAllChildren();
@@ -2253,22 +2235,6 @@ public:
 extern Renderer_BSGraphics_gRenderer BSGraphics_gRenderer;
 
 
-class MemoryManager
-{
-public:
-    ScrapHeap* GetThreadScrapHeap();
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-    static char MemoryManager_Instance_cbuffer[];
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 extern bool BSCompoundFrustum_bAllocateFromCache;
 extern bool bPauseMenuDrawOptimization_uValue_str;
 extern bool bFreezeFrameForced;
@@ -2356,7 +2322,7 @@ void Main::DrawWorld_And_UI(bool abBackground)
     }
     BSCompoundFrustum_bAllocateFromCache = false;
     if (!abBackground)
-        MemoryManager::GetSingleton().GetThreadScrapHeap()->ClearKeepPages();
+        MemoryManager::Instance().GetThreadScrapHeap()->ClearKeepPages();
     BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->ScreenSpace_RenderMenus();
     BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer->EndRender();
 }
@@ -2373,11 +2339,6 @@ struct AllocatorContext
 
     uint32_t saved;
 };
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
 
 template <class T>
 class NiPointer
@@ -2597,9 +2558,7 @@ class PlayerCharacter : public Actor, public UnkActorSink
 public:
     void* operator new(size_t size)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0x10, true);
+        return MemoryManager::Instance().Allocate(size, 0x10, true);
     }
     void operator delete(void* memory);
 

@@ -8,6 +8,8 @@
 #include "types/BGSPackageDataNameMap.h"
 #include "types/TESPackage.h"
 #include "shared/BGSPackageDataList.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14071ff90  shared/ai/PackageDataCustom.cpp:355
 namespace ns_TESCustomPackageData_ctor_PackageDataCustom {
@@ -81,22 +83,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t size, unsigned alignment, bool alignmentRequired) throw();
-    void Deallocate(void* mem, bool alignmentRequired) throw();
-
-protected:
-    static void UpdateInitState(char* storage, unsigned* state) throw();
-};
-
 class TESForm {
 public:
     virtual ~TESForm();
@@ -126,11 +112,8 @@ public:
     BGSPackageDataNameMap() throw();
     ~BGSPackageDataNameMap() throw();
     void Copy(BGSPackageDataNameMap& arOtherMap) throw();
-    static void* operator new(size_t size) throw() {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
-    }
     static void operator delete(void* mem) throw() {
-        MemoryManager::GetSingleton().Deallocate(mem, false);
+        MemoryManager::Instance().Deallocate(mem, false);
     }
     volatile long refCount;
     char mapData[0x1c];

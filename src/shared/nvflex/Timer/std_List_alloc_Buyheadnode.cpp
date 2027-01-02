@@ -5,22 +5,10 @@
 #include "f4_common.h"
 #include <list>
 #include <utility>
+#include "NewOverloads.h"
 
 // Bethesda's memory-manager front end for operator new (inlined into the
 // target; this is its out-of-line body).  src: PC_PDB_2019 0x1400030d0
-extern "C" void MemoryManager_UpdateInitState(char* apMemoryManager, int* apiState);
-extern "C" void* MemoryManager_Allocate(char* apMemoryManager, uint64_t auiSize,
-                               unsigned int auiFlags, bool abFlag);
-extern "C" char MemoryManager_Instance_cbuffer[];   // memory-manager singleton storage
-extern "C" int MemoryManager_Instance_uiinitFence;      // its initialization state
-
-inline void* operator new(size_t auiSize)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, auiSize, 0, false);
-}
 
 // std::list<std::pair<double,double>>'s allocator base.
 // src: PC_PDB_2019 0x140273270 (std::_List_alloc<0,...>::_Buyheadnode)

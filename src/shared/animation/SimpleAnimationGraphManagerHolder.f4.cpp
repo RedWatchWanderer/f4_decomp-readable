@@ -15,23 +15,11 @@
 #include "types/QueuedChildren.h"
 #include "types/BSAnimationGraphManager.h"
 #include "types/SimpleAnimationGraphManagerHolder.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1408217b0  shared/animation/SimpleAnimationGraphManagerHolder.cpp:80
 namespace ns_SimpleAnimationGraphManagerHolder_CreateBackgroundSimpleManager_BSScrapArray {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t size, unsigned alignment, bool aligned);
-protected:
-    static void UpdateInitState(char*, unsigned*);
-};
-
 enum MEM_CONTEXT {};
 class AutoMemContext
 {
@@ -143,9 +131,6 @@ public:
                                           SimpleAnimationGraphManagerHolder* holder)
         : IAnimationGraphManagerLoadingTask(files, priority), holder(holder) {}
     virtual ~SimpleAnimationGraphManagerLoadingTask();
-    static void* operator new(size_t size) {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
-    }
 private:
     SimpleAnimationGraphManagerHolder* holder;
 };

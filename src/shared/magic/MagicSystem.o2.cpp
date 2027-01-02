@@ -22,6 +22,7 @@
 #include "layout/BGSEquipSlot.h"
 #include "layout/BSTArray_BGSEquipSlot.h"
 #include "BSTArray.inl"
+#include "NewOverloads.h"
 
 class ActorValueInfo;
 class EffectSetting;
@@ -626,14 +627,16 @@ void Char_VoidArray::BSTArray()
 // @f4 0x14007c480  shared/magic/MagicSystem.cpp:467
 namespace ns_GetMagicItemDescriptionFunctor_operator_call {
 // src: PC_PDB_2019 0x14007c480 (declaration types; members are read and written at byte offsets)
+struct GetMagicItemDescriptionFunctor
+{
+    char pad0[0x28];
+    uint8_t bHitDescription; // +0x28
+};
+
 
 extern uint8_t str_empty_11[];
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint8_t MemoryManager_Instance_uiinitFence[];
 uint8_t* BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign(uint8_t*, uint8_t*);
 void EffectItem_GetDescription(uint8_t*, uint8_t*, uint8_t*, uint8_t*, float, float);
-void MemoryManager_Deallocate(uint8_t*, uint8_t*, bool);
-void MemoryManager_UpdateInitState(uint8_t*, uint8_t*);
 
 int32_t GetMagicItemDescriptionFunctor_operator_call(uint8_t* self, uint8_t* apItem)
 {
@@ -664,7 +667,7 @@ int32_t GetMagicItemDescriptionFunctor_operator_call(uint8_t* self, uint8_t* apI
         v1 = (uint64_t)(uint32_t)*(uint16_t*)((uint8_t*)cbuf + 0x8);
     }
     if ((uint32_t)v1 != 0) {
-        if (*(self + 0x28) != (uint8_t)0x0) {
+        if (reinterpret_cast<GetMagicItemDescriptionFunctor*>(self)->bHitDescription != (uint8_t)0x0) {
             t3 = *(uint64_t*)(self + 0x10);
             assign = BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign((uint8_t*)t3, str_empty_11);
             v2 = assign;
@@ -674,17 +677,14 @@ int32_t GetMagicItemDescriptionFunctor_operator_call(uint8_t* self, uint8_t* apI
         t5 = *cbuf;
         t6 = *(uint64_t*)(self + 0x10);
         assign2 = BSStringT_char_1_DynamicMemoryManagementPol_operator_add_assign((uint8_t*)t6, (uint8_t*)((t5 != (uint64_t)0) ? t5 : (uint64_t)""));
-        *(self + 0x28) = (uint8_t)0x1;
+        reinterpret_cast<GetMagicItemDescriptionFunctor*>(self)->bHitDescription = (uint8_t)0x1;
         v3 = assign2;
     } else {
         v3 = 0;
     }
     uint64_t t8 = *cbuf;
     if (t8 != (uint64_t)0) {
-        if (*(uint32_t*)MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (uint8_t*)t8, false);
+        operator delete[]((uint8_t*)t8);
         v4 = t8;
     } else {
         v4 = (uint64_t)0;
@@ -696,11 +696,6 @@ int32_t GetMagicItemDescriptionFunctor_operator_call(uint8_t* self, uint8_t* apI
 // @f4 0x14007c590
 #pragma push_macro("MagicItemTraversalFunctor_DESTRUCTOR_DECLARED")
 namespace ns_GetMagicItemDescriptionFunctor_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
-
 #ifndef MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #define MagicItemTraversalFunctor_DESTRUCTOR_DECLARED
 #endif
@@ -709,10 +704,7 @@ MagicItemTraversalFunctor* GetMagicItemDescriptionFunctor_scalar_deleting_dtor(M
 {
     object->MagicItemTraversalFunctor::~MagicItemTraversalFunctor();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }

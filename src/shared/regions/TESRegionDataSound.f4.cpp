@@ -6,6 +6,8 @@
 #include "types/BGSMusicType.h"
 #include "types/TESRegionSound.h"
 #include "types/TESRegionData.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x14028f7d0  shared/regions/TESRegionDataSound.cpp:49
 namespace ns_TESRegionDataSound_ctor {
@@ -225,16 +227,9 @@ public:
     static void* GlobalAllocate(size_t auiSize);
 };
 
-// The engine heap and its initialization state.
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 inline void* MemoryManager::GlobalAllocate(size_t auiSize)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(auiSize, 0, false);
+    return operator new(auiSize);
 }
 
 class BGSSoundDescriptorForm;

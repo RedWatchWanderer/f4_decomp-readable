@@ -1,28 +1,10 @@
 // Functions of gamebryo/corelibs/niparticle/NiPSysModifierFloatCtlr in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <new>
+#include "NewOverloads.h"
 
 // @f4 0x141c80080  gamebryo/corelibs/niparticle/NiPSysModifierFloatCtlr.cpp:37
 // src: PC_PDB_2019 0x141c80080
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-    static MemoryManager& GetSingleton();
-protected:
-    static void UpdateInitState(char* apManager, uint32_t* apState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 class NiInterpolator;
 
@@ -30,7 +12,6 @@ class NiFloatInterpolator
 {
 public:
     NiFloatInterpolator(float fPoseValue);
-    static void* operator new(size_t uiSize) { return MemoryManager::GetSingleton().Allocate(uiSize, 0, false); }
     static void operator delete(void* p);
     char data[0x30];
 };

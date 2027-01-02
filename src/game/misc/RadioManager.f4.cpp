@@ -15,6 +15,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "shared/BSAudio.h"
 #include "shared/BSAudioManager.h"
@@ -1400,9 +1401,7 @@ struct FileID {
     unsigned int uiExt;
 };
 
-struct ID : public FileID {
-    unsigned int uiDir;
-};
+struct ID;
 }
 
 class BGSSoundOutputBase {
@@ -1833,16 +1832,16 @@ void RadioFile(unsigned int auiSceneID, TESObjectREFR& arTransmitterRef, BSSound
     BSScrapArray<ReceiverData*> activeReceiversA(ReceiverMap_at_8.GetSize());
     ObjectRefHandle htransRef = arTransmitterRef.GetHandle();
 
-    TransmitterData* ptransmitter = 0;
-    TransmitterMap.GetAt(htransRef, ptransmitter);
-    if (ptransmitter) {
-        ReceiverMap_at_8.BSTScatterTableBase_ForEachImpl_lambda_4eb2a017(CollectActiveReceivers(ptransmitter, activeReceiversA));
+    TransmitterData* ptransData = 0;
+    TransmitterMap.GetAt(htransRef, ptransData);
+    if (ptransData) {
+        ReceiverMap_at_8.BSTScatterTableBase_ForEachImpl_lambda_4eb2a017(CollectActiveReceivers(ptransData, activeReceiversA));
 
         if (activeReceiversA.QSize() > 0) {
             SceneChannel* pchannel = 0;
-            if (!ptransmitter->SceneMap.GetAt(auiSceneID, pchannel)) {
+            if (!ptransData->SceneMap.GetAt(auiSceneID, pchannel)) {
                 pchannel = SceneChannelCache_2.StaticObjectCache_SceneChannel_32_Acquire();
-                ptransmitter->SceneMap.table.SetAtCh(auiSceneID, pchannel);
+                ptransData->SceneMap.table.SetAtCh(auiSceneID, pchannel);
             }
 
             for (BSScrapArray<ReceiverData*>::iterator it = activeReceiversA.begin(), end = activeReceiversA.end(); it != end; ++it) {
@@ -2629,16 +2628,21 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& smartPointer)
 {
-    uint32_t bits = handle.handle;
-    if (bits) {
-        uint32_t index = bits & 0x1fffff;
-        uint32_t age = bits & 0x3e00000;
+    const unsigned int bits = handle.handle;
+    if (bits)
+    {
+        const unsigned int index = bits & 0x1fffff;
+        const unsigned int age = bits & 0x3e00000;
         HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
         smartPointer = static_cast<T*>(entry.object);
-        uint32_t entryBits = entry.bits;
-        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || smartPointer->QHandleIndex() != index)
+        if (!(entry.bits & 0x4000000) || (entry.bits & 0x3e00000) != age || smartPointer->QHandleIndex() != index)
+        {
+            handle.handle = 0;
             smartPointer = 0;
-    } else {
+        }
+    }
+    else
+    {
         smartPointer = 0;
     }
     return smartPointer != 0;
@@ -2910,8 +2914,8 @@ BSContainer::ForEachResult RangeVisitor::RadioManager_lambda_2b1b7881_operator_c
             float ffrequency = radioData.fFrequency;
             if (ffrequency >= BGSAudio::QPipboyRadioMinFrequency() && !(ffrequency > BGSAudio::QPipboyRadioMaxFrequency())) {
                 bool binRange = false;
-                for (TESObjectREFR* preceiver : rReceivers) {
-                    if (!preceiver->IsDisabled() && !(RadioPathSearch(*sptrans, *preceiver, radioData.fRange) > radioData.fRange)) {
+                for (TESObjectREFR* pdoorRef : rReceivers) {
+                    if (!pdoorRef->IsDisabled() && !(RadioPathSearch(*sptrans, *pdoorRef, radioData.fRange) > radioData.fRange)) {
                         binRange = true;
                         break;
                     }
@@ -2996,16 +3000,21 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T>& handle, NiPointer<T>& smartPointer)
 {
-    uint32_t bits = handle.handle;
-    if (bits) {
-        uint32_t index = bits & 0x1fffff;
-        uint32_t age = bits & 0x3e00000;
+    const unsigned int bits = handle.handle;
+    if (bits)
+    {
+        const unsigned int index = bits & 0x1fffff;
+        const unsigned int age = bits & 0x3e00000;
         HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
         smartPointer = static_cast<T*>(entry.object);
-        uint32_t entryBits = entry.bits;
-        if (!(entryBits & 0x4000000) || (entryBits & 0x3e00000) != age || smartPointer->QHandleIndex() != index)
+        if (!(entry.bits & 0x4000000) || (entry.bits & 0x3e00000) != age || smartPointer->QHandleIndex() != index)
+        {
+            handle.handle = 0;
             smartPointer = 0;
-    } else {
+        }
+    }
+    else
+    {
         smartPointer = 0;
     }
     return smartPointer != 0;
@@ -3372,8 +3381,6 @@ public:
     __forceinline long IncRef() { return _InterlockedIncrement(&uiRefCount); }
     __forceinline long DecRef() { return _InterlockedDecrement(&uiRefCount); }
     __forceinline void DeleteThis() { delete this; }
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     long uiRefCount;
     BSPathingStart Start;
@@ -3416,8 +3423,6 @@ class BSActorPathingMessageQueue : public BSIntrusiveRefCounted
 public:
     __forceinline BSActorPathingMessageQueue() {}
     __forceinline void DeleteThis() { BSActorPathingMessageQueue_scalar_deleting_dtor(this, 1); }  // the scalar deleting destructor
-    void* operator new(size_t size) { return MemoryManager::Instance().Allocate(size, 0, false); }
-    void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 
     PathingMessageArray MessagesA;
     BSSpinLock MessagesALock;
@@ -3508,17 +3513,6 @@ struct PipboyRadioManager
     PipboyRadioFlagHolder* pHolder;
 };
 
-class MemoryManager
-{
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-public:
-    void Deallocate(void* apMemory, bool abAligned);
-    friend inline void FreeGameMemory(void* apMemory);
-};
-
-extern char MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern float fRadioPathSearchInterval_uValue_str;
 extern float fRadioPathSearchFailTimeMult_uValue_str;
 extern ReceiverData* pPipboyReceiver;
@@ -3526,9 +3520,7 @@ extern PipboyRadioManager* pPlayer;
 
 inline void FreeGameMemory(void* apMemory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer)->Deallocate(apMemory, false);
+    MemoryManager::Instance().Deallocate(apMemory, false);
 }
 
 

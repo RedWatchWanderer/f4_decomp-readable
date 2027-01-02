@@ -5,6 +5,7 @@
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "BSScrapArray.h"
 #include <intrin.h>
@@ -125,12 +126,6 @@ InstructionStream::~InstructionStream()
 
 // @f4 0x14278b4e0  bsscript/BSScriptUnlinkedTypes.cpp:742
 namespace ns_BSScript_UnlinkedTypes_InstructionStream_BuildLinkedStreamAndClearSelf {
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
-
 // src: PDB 1.10.155 (enumeration, the enumerator the code passes)
 enum MEM_CONTEXT
 {
@@ -620,7 +615,7 @@ namespace BSScript
             unsigned int uiJumpTargetBitCount = functor.GetNumJumpBits();
             unsigned int uiNumInstructionBits = functor.GetNumInstructionBits();
             unsigned int uiBufferSize = ((uiNumInstructionBits + 31) >> 5) << 2;
-            void* pkBuffer = MemoryManager::Instance().Allocate(uiBufferSize, 0, false);
+            void* pkBuffer = ourMalloc(uiBufferSize);
             memset(pkBuffer, 0, uiBufferSize);
 
             BSBitWriter writer(pkBuffer, 0);
@@ -853,8 +848,6 @@ public:
 
     virtual ~IFunction() {}
 
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* apMem) { MemoryManager::Instance().Deallocate(apMem, false); }
 
     void IncRef() { _InterlockedIncrement(&iRefCount); }
     long DecRef() { return _InterlockedDecrement(&iRefCount); }
@@ -1477,7 +1470,6 @@ typedef BSScript::ErrorLogger Logger;
 bool BSScript_Internal_ReadableStringTable_ReadString(StringTable *, Store *, BSFixedString *);
 bool BSScript_Internal_ReadableStringTable_SkipString(StringTable *, Store *);
 
-struct ScrapHeap;
 struct StringArrayStorage
 {
     ScrapHeap *heap;
@@ -1508,10 +1500,6 @@ struct ScriptMemoryScope
     }
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, unsigned *);
-ScrapHeap *MemoryManager_GetThreadScrapHeap(MemoryManager *);
 void ScrapHeap_Deallocate(ScrapHeap *, void *);
 
 struct BSScript_ByteCode_Argument
@@ -1557,9 +1545,7 @@ struct InstructionStream
 
     explicit InstructionStream(unsigned n)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        pScrapHeap = MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer);
+        pScrapHeap = MemoryManager::Instance().GetThreadScrapHeap();
         uiNumInstructions = n;
         uiNumArguments = 0;
         state[0] = 0;
@@ -2584,12 +2570,6 @@ DebugInfo::~DebugInfo() {
 
 // @f4 0x1427920b0  bscore/bstarrayalg.h:114
 namespace ns_BSContainer_ArrayElementDeleter_operator_call_FunctionDebugInfo {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 struct BSTArrayBase_dtor_ : public BSTArrayBase
 {
     ~BSTArrayBase_dtor_() throw();
@@ -2610,13 +2590,6 @@ struct ScrapArrayU32
 
 struct FunctionDebugInfo
 {
-    static void operator delete(void* memory)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
-    }
-
     int eFunctionType;
     BSFixedString sObjectName;
     BSFixedString sStateName;

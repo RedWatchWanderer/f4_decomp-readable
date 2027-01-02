@@ -694,9 +694,9 @@ struct Simplifier
     void* m_boundaryPlanes_m_data; // +0x30
     int m_boundaryPlanes_m_size; // +0x38
     int m_boundaryPlanes_m_capacityAndFlags; // +0x3c
-    unsigned char m40; // +0x40
+    unsigned char m_workingGeom; // +0x40
     uint8_t pad41[0x2f];
-    unsigned char m70; // +0x70
+    unsigned char m_workingSolid; // +0x70
     uint8_t pad71[0x2f];
     unsigned char ma0; // +0xa0
 };
@@ -718,13 +718,13 @@ void* hkcdConvexCellsTree_dtor_hkcdPlanarGeometryPolygonCollection(void*);
 void hkndPlanarSimplificationImpl_Simplifier_dtor(Simplifier* apArg1)
 {
     hkcdConvexCellsTree_dtor_hkcdPlanarGeometryPolygonCollection(&apArg1->ma0);
-    hkcdPlanarSolid_dtor(&apArg1->m70);
-    hkcdPlanarGeometry_dtor(&apArg1->m40);
-    int value4 = apArg1->m_boundaryPlanes_m_capacityAndFlags;
+    hkcdPlanarSolid_dtor(&apArg1->m_workingSolid);
+    hkcdPlanarGeometry_dtor(&apArg1->m_workingGeom);
+    int oldBoundaryPlanesCapacityAndFlags = apArg1->m_boundaryPlanes_m_capacityAndFlags;
     apArg1->m_boundaryPlanes_m_size = 0;
-    if (value4 >= 0)
+    if (oldBoundaryPlanesCapacityAndFlags >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_boundaryPlanes_m_data, (value4 & 0x3fffffff) * 4);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_boundaryPlanes_m_data, (oldBoundaryPlanesCapacityAndFlags & 0x3fffffff) * 4);
     }
     apArg1->m_boundaryPlanes_m_data = 0;
     apArg1->m_boundaryPlanes_m_capacityAndFlags = 0x80000000;
@@ -736,11 +736,11 @@ void hkndPlanarSimplificationImpl_Simplifier_dtor(Simplifier* apArg1)
     }
     apArg1->m_polyGroupIds_m_data = 0;
     (&apArg1->m_polyGroupIds_m_capacityAndFlags)[0] = 0x80000000;
-    int value8 = apArg1->m_edgePolyPairs_m_capacityAndFlags;
+    int oldEdgePolyPairsCapacityAndFlags = apArg1->m_edgePolyPairs_m_capacityAndFlags;
     apArg1->m_edgePolyPairs_m_size = 0;
-    if (value8 >= 0)
+    if (oldEdgePolyPairsCapacityAndFlags >= 0)
     {
-        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_edgePolyPairs_m_data, (value8 & 0x3fffffff) * 8);
+        ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(apArg1->m_edgePolyPairs_m_data, (oldEdgePolyPairsCapacityAndFlags & 0x3fffffff) * 8);
     }
     apArg1->m_edgePolyPairs_m_capacityAndFlags = 0x80000000;
     (&apArg1->m_edgePolyPairs_m_data)[0] = 0;

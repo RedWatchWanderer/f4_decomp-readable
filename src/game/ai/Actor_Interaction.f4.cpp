@@ -12,6 +12,7 @@
 #include "NiPoint3.h"
 #include "BSTSingletonImplicit.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <new>
 #include "BSTEventSource.h"
@@ -45,18 +46,6 @@
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
 namespace ns_Actor_StopInteractingQuick {
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
-
-// src: PC_PDB_2019 0x1400030d0: the engine global allocation over its memory manager.
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PC_PDB_2019 0x140e0eaa0 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, method, parameter and enumeration names and the layouts of the stand-in
@@ -380,7 +369,7 @@ public:
             const unsigned int uiEntryAge = arHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
             arSmartPointer = static_cast<T*>(rEntry.spPointer.getPtr());
-            if (!rEntry.IsValid(uiEntryAge) || arSmartPointer->QHandleEntryIndex() != uiEntryIndex)
+            if (!rEntry.IsValid(uiEntryAge) || (arSmartPointer->m_uiRefCount >> 11) != uiEntryIndex)
             {
                 arHandle = 0;
                 arSmartPointer = 0;
@@ -416,13 +405,7 @@ class MagicTarget
 {
 public:
     struct AddTargetData;
-    struct SpellDispelData
-    {
-        const MagicItem* pSpell;   // 00
-        BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > hCaster;   // 08
-        BSTSmartPointer<ActiveEffect, ::BSTSmartPointerIntrusiveRefCount> spActiveEffect;   // 10
-        MagicTarget::SpellDispelData* pNext;   // 18
-    };
+    struct SpellDispelData;
 
     virtual ~MagicTarget();
     virtual bool AddTarget(MagicTarget::AddTargetData&);
@@ -592,17 +575,6 @@ public:
 
 
 // src: PDB 1.10.155 (the destructor, virtual slots 1 to 6 (overload groups in descending slot order), the size, 0x8)
-class BaseFormComponent
-{
-public:
-    virtual ~BaseFormComponent();
-    virtual unsigned int GetFormComponentType() const;
-    virtual void InitializeDataComponent() = 0;
-    virtual void ClearDataComponent() = 0;
-    virtual void InitComponent(TESForm*);
-    virtual void CopyComponent(BaseFormComponent*);
-    virtual void CopyComponent(BaseFormComponent*, TESForm*);
-};
 
 // src: PDB 1.10.155 (base, the destructor, the constructors, the copy assignment, virtual slots 7 to 73 (overload groups in descending slot order), the overrides declared, parameter names, static members, the size, 0x20, gaps named by their offset)
 
@@ -2421,8 +2393,6 @@ void Actor::HandleFailedInteractionPackage()
 // @f4 0x140e0fbb0  game/ai/Actor_Interaction.cpp:472
 namespace ns_Actor_CreateAndAssignInteraction {
 extern __declspec(thread) uint32_t etMemContextS;
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
@@ -2432,29 +2402,11 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-
 static __forceinline void* MemoryManagerAllocate(size_t size) throw()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
-};
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-    char formData[0x50 - 8];
-};
 
 class RefrInteraction;
 struct BSTSmartPointerIntrusiveRefCount;
@@ -2522,7 +2474,7 @@ public:
 
 namespace InteractionUtils
 {
-    const BGSKeyword* GetPassengerSeatKeyword() throw();
+    const BGSKeyword* GetPassengerMountKeyword() throw();
 }
 
 class Actor : public TESObjectREFR
@@ -2536,7 +2488,7 @@ void Actor::CreateAndAssignInteraction(Actor& arMount, BSTSmartPointer<RefrInter
 {
     ScopedMemoryContext scope(0x65);
     arspInteractionOut.reset();
-    const BGSKeyword* pPassengerKeyword = InteractionUtils::GetPassengerSeatKeyword();
+    const BGSKeyword* pPassengerKeyword = InteractionUtils::GetPassengerMountKeyword();
     if (arMount.HasKeyword(pPassengerKeyword, 0)) {
         void* pMemory = MemoryManagerAllocate(sizeof(PassengerInteraction));
         PassengerInteraction* pPassenger = pMemory ? PassengerInteraction_ctor(pMemory, this, &arMount) : 0;

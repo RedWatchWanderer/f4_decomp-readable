@@ -29,6 +29,8 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1406b1110  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSPackageDataRef_lambda_3917b636_operator_call {
@@ -913,12 +915,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<BGSPackageDataRef, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -926,10 +922,7 @@ IBSTCreator<IPackageData>* AutoRegisterCreator_BGSPackageDataRef_ScalarDeletingD
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -946,12 +939,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterFactory<BSTDerivedCreator<BGSPackageDataRef, IPackageData>, BSTCreateFactoryManager<BSFixedString, IPackageData, 256>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -959,10 +946,7 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataR
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -970,13 +954,7 @@ IBSTCreator<IPackageData>* AutoRegisterFactory_BSTDerivedCreator_BGSPackageDataR
 
 // @f4 0x1406b1f70
 namespace ns_BGSPackageDataPointerTemplate_scalar_deleting_dtor_IAITarget {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSPackageDataPointerTemplate_dtor_IAITarget(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSPackageDataPointerTemplate_scalar_deleting_dtor_IAITarget(void* object, uint32_t flags)
@@ -984,9 +962,7 @@ void* BGSPackageDataPointerTemplate_scalar_deleting_dtor_IAITarget(void* object,
     BGSPackageDataPointerTemplate_dtor_IAITarget(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1014,23 +990,14 @@ IBSTCreator<IPackageData>* BSTDerivedCreator_BGSPackageDataRef_ScalarDeletingDes
 {
     creator->IBSTCreator<IPackageData>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
 
 // @f4 0x1406b2020
 namespace ns_BGSPackageDataRef_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void BGSPackageDataPointerTemplate_dtor_IAITarget(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSPackageDataRef_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1038,9 +1005,7 @@ void* BGSPackageDataRef_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSPackageDataPointerTemplate_dtor_IAITarget(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1102,15 +1067,10 @@ template class BGSPackageDataPointerTemplate<IAITarget, PackageTarget, kPackageD
 namespace ns_BGSPackageDataPointerTemplate_Copy_IAITarget {
 extern "C" void* RTDynamicCast(void* obj, void* type, void* srcType, void* targetType, int flags);
 extern "C" void PackageTarget_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* lock, void* a);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, bool b, bool c);
 extern "C" uint8_t* PackageTarget_ctor(uint8_t* self);
 extern "C" void PackageTarget_Copy(void* self, void* src);
 extern "C" void* BGSPackageDataPointerTemplate_IAITarget;
 extern "C" void* IPackageData_RTTI_Type_Descriptor;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct Cls {
     uint8_t unk00[0x10];
@@ -1130,15 +1090,9 @@ extern "C" void BGSPackageDataPointerTemplate_Copy_IAITarget(Cls* self, void* ap
     void* rdi = self->unk10;
     if (rdi != nullptr) {
         PackageTarget_dtor(rdi);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, rdi, false);
+        MemoryManager::Instance().Deallocate(rdi, false);
     }
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, false, false);
+    void* mem = MemoryManager::Instance().Allocate(0x18, false, false);
     void* rbx = nullptr;
     if (mem != nullptr) {
         rbx = PackageTarget_ctor(static_cast<uint8_t*>(mem));
@@ -1150,12 +1104,6 @@ extern "C" void BGSPackageDataPointerTemplate_Copy_IAITarget(Cls* self, void* ap
 
 // @f4 0x1406b2220  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_BGSPackageDataRef_IPackageData_Create {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 // src: RTTI vtable ??_7BGSPackageDataRef@@6B@
 extern const void* const BGSPackageDataRef_vftable_IAIWorldLocationHandle[];
 // src: RTTI vtable ??_7BGSPackageDataRef@@6BIPackageData@@@
@@ -1174,9 +1122,7 @@ void BGSPackageDataPointerTemplate_ctor_IAITarget(BGSPackageDataRef* object);
 // src: RTTI (allocates and constructs a BGSPackageDataRef)
 void* CreateBGSPackageDataRef()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    BGSPackageDataRef* object = static_cast<BGSPackageDataRef*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(BGSPackageDataRef), 0, false));
+    BGSPackageDataRef* object = static_cast<BGSPackageDataRef*>(operator new(sizeof(BGSPackageDataRef)));
     if (object) {
         BGSPackageDataPointerTemplate_ctor_IAITarget(object);
         object->vtable = BGSPackageDataRef_vftable_IAIWorldLocationHandle;

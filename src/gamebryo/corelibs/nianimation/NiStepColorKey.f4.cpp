@@ -1,15 +1,10 @@
 // Functions of gamebryo/corelibs/nianimation/NiStepColorKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 
 // @f4 0x141c50840  gamebryo/corelibs/nianimation/NiStepColorKey.cpp:46
-extern "C" {
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-    void MemoryManager_UpdateInitState(char*, unsigned int*);
-}
 
 class NiAnimationKey
 {
@@ -37,12 +32,6 @@ class NiStepColorKey : public NiColorKey
 {
 public:
     // no user-provided ctor: implicit default ctor calls base
-    static void* operator new[](size_t uiSize)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)MemoryManager_Instance_cbuffer)->Allocate(uiSize, 0, false);
-    }
 
 protected:
     // src: PC_PDB_2019 0x141c50840

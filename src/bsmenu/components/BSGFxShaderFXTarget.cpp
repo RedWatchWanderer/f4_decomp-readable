@@ -17,12 +17,14 @@
 #include "shared/NiRect.h"
 #include "shared/UIShaderColors.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTEventSource.h"
 #include "BSTEventSink.h"
 #include "enums/BSEventNotifyControl.h"
 #include "enums/BackgroundColorTypes.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 struct ApplyColorUpdateEvent;
@@ -226,12 +228,19 @@ void BSGFxShaderFXTarget_EnableVerticalGradient_Object::BSGFxShaderFXTarget_Enab
 
 // @f4 0x1420f1d10  bsmenu/components/BSGFxShaderFXTarget.cpp:231
 namespace ns_BSGFxShaderFXTarget_SetBackgroundEnabled {
+struct BSGFxShaderFXTarget
+{
+    char pad0[0x8C];
+    int ShaderFX_EnabledStates; // +0x8C
+};
+
 uint64_t BSGFxShaderFXTarget_ApplyBackgroundColorFromType();
 
 void BSGFxShaderFXTarget_SetBackgroundEnabled(uint64_t self, uint64_t aEnabled)
 {
+    BSGFxShaderFXTarget* pThis = reinterpret_cast<BSGFxShaderFXTarget*>(self);
     if (static_cast<uint8_t>(aEnabled) != 0) {
-        *reinterpret_cast<uint32_t*>(self + 0x8c) = (*reinterpret_cast<const uint32_t*>(self + 0x8c) | 1);
+        pThis->ShaderFX_EnabledStates = (pThis->ShaderFX_EnabledStates | 1);
         const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0xac);
         if (value2 != 4) {
             BSGFxShaderFXTarget_ApplyBackgroundColorFromType();
@@ -239,7 +248,7 @@ void BSGFxShaderFXTarget_SetBackgroundEnabled(uint64_t self, uint64_t aEnabled)
         }
         return;
     }
-    *reinterpret_cast<uint32_t*>(self + 0x8c) = (*reinterpret_cast<const uint32_t*>(self + 0x8c) & 0xfffffffeu);
+    pThis->ShaderFX_EnabledStates = (pThis->ShaderFX_EnabledStates & 0xfffffffeu);
 }
 }   // namespace ns_BSGFxShaderFXTarget_SetBackgroundEnabled
 
@@ -1005,11 +1014,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -1020,9 +1029,9 @@ void* BSTObjectArena_ctor_BSGFxShaderFXTarget(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -1188,12 +1197,6 @@ void BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_dtor(RegisteredObject* sel
 
 // @f4 0x1420f38e0
 namespace ns_BSTEventSink_ApplyColorUpdateEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 struct ApplyColorUpdateEvent;
 
 // src: RTTI (BSTEventSink<ApplyColorUpdateEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -1211,9 +1214,7 @@ void* BSTEventSink<ApplyColorUpdateEvent>::BSTEventSink_ApplyColorUpdateEvent_sc
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1223,15 +1224,6 @@ void* BSTEventSink<ApplyColorUpdateEvent>::BSTEventSink_ApplyColorUpdateEvent_sc
 namespace ns_BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_scalar_deleting_dtor {
 // Deleting destructor of the global apply-color-update event source: tears down the source's sink lists, clears the
 // singleton pointer and frees the object when asked to.  src: RTTI (vtable names)
-
-struct MemoryManager
-{
-	void MemoryManager_UpdateInitState(int32_t* a_state);
-	void MemoryManager_Deallocate(void* a_memory, bool a_aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 extern void* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;  // the singleton instance
 
@@ -1282,9 +1274,7 @@ public:
 
 	static void operator delete(void* a_memory)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(a_memory, false);
+		MemoryManager::Instance().Deallocate(a_memory, false);
 	}
 
 	EventSourceData source;  // 10
@@ -1296,10 +1286,6 @@ template BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>::EventSource();
 
 // @f4 0x1420f39a0
 namespace ns_BSGFxShaderFXTarget_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSGFxShaderFXTarget_dtor(void*, int);
 
 void* BSGFxShaderFXTarget_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1307,11 +1293,7 @@ void* BSGFxShaderFXTarget_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSGFxShaderFXTarget_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1742,7 +1724,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<ApplyColorUpdateEvent >* BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -1750,10 +1731,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<ApplyColorUpdateEvent >::Proces
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent) {
-        BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_ApplyColorUpdateEvent = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<ApplyColorUpdateEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_ApplyColorUpdateEvent_ProcessEvent

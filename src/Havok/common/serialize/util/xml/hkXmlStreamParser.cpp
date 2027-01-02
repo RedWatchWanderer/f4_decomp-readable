@@ -758,7 +758,7 @@ class hkXmlLexAnalyzer {
 public:
     enum Token {
         TOKEN_START_BLOCK = 0,
-        TOKEN_OPEN = 1,
+        TOKEN_START_QBLOCK = 1,
         TOKEN_TEXT = 2,
         TOKEN_WHITESPACE = 3,
         TOKEN_END_BLOCK = 6,
@@ -774,10 +774,10 @@ public:
 class hkXmlStreamParser {
 public:
     enum Token {
-        TOKEN_END_BLOCK = 6,
-        TOKEN_OPEN = 1,
-        TOKEN_TEXT = 2,
-        TOKEN_WHITESPACE = 3,
+        TOKEN_BLOCK_START = 1,
+        TOKEN_BLOCK_START_END = 2,
+        TOKEN_BLOCK_END = 3,
+        TOKEN_ERROR = 6,
     };
 
     uint8_t m_unk00[0x48];
@@ -793,36 +793,36 @@ hkXmlStreamParser::Token hkXmlStreamParser::_parseBlock() {
     hkXmlLexAnalyzer::Token tok = m_lex.advance();
     if (tok == hkXmlLexAnalyzer::TOKEN_SLASH) {
         if (m_lex.advance() != hkXmlLexAnalyzer::TOKEN_IDENTIFIER) {
-            return TOKEN_END_BLOCK;
+            return TOKEN_ERROR;
         }
         _pushLexeme();
         return (m_lex.advance() == hkXmlLexAnalyzer::TOKEN_END_BLOCK)
-            ? TOKEN_WHITESPACE
-            : TOKEN_END_BLOCK;
+            ? TOKEN_BLOCK_END
+            : TOKEN_ERROR;
     }
     if (tok != hkXmlLexAnalyzer::TOKEN_IDENTIFIER) {
-        return TOKEN_END_BLOCK;
+        return TOKEN_ERROR;
     }
     _pushLexeme();
     tok = m_lex.advance();
     while (true) {
         if (tok == hkXmlLexAnalyzer::TOKEN_END_BLOCK) {
             _extractAttributes();
-            return TOKEN_OPEN;
+            return TOKEN_BLOCK_START;
         }
         if (tok != hkXmlLexAnalyzer::TOKEN_IDENTIFIER) {
             if (tok != hkXmlLexAnalyzer::TOKEN_SLASH) {
-                return TOKEN_END_BLOCK;
+                return TOKEN_ERROR;
             }
             hkXmlLexAnalyzer::Token t = m_lex.advance();
             _extractAttributes();
             return (t == hkXmlLexAnalyzer::TOKEN_END_BLOCK)
-                ? TOKEN_TEXT
-                : TOKEN_END_BLOCK;
+                ? TOKEN_BLOCK_START_END
+                : TOKEN_ERROR;
         }
         _pushLexeme();
         if (m_lex.advance() != hkXmlLexAnalyzer::TOKEN_EQUALS || m_lex.advance() != hkXmlLexAnalyzer::TOKEN_QUOTED_STRING) {
-            return TOKEN_END_BLOCK;
+            return TOKEN_ERROR;
         }
         _pushLexeme();
         tok = m_lex.advance();
@@ -1102,9 +1102,9 @@ class hkXmlLexAnalyzer
 public:
     enum Token
     {
-        TOKEN_OPEN_BLOCK,
+        TOKEN_START_BLOCK,
         TOKEN_START_QBLOCK,
-        TOKEN_DATA,
+        TOKEN_TEXT,
         TOKEN_WHITESPACE,
         TOKEN_COMMENT,
         TOKEN_EOF,
@@ -1138,12 +1138,12 @@ public:
     enum Token
     {
         TOKEN_QBLOCK,
-        TOKEN_OPEN_BLOCK,
-        TOKEN_OPEN_BLOCK_SELF_CLOSING,
-        TOKEN_CLOSE_BLOCK,
-        TOKEN_DATA,
+        TOKEN_BLOCK_START,
+        TOKEN_BLOCK_START_END,
+        TOKEN_BLOCK_END,
+        TOKEN_TEXT,
         TOKEN_WHITESPACE,
-        TOKEN_END_BLOCK,
+        TOKEN_ERROR,
         TOKEN_EOF
     };
 
@@ -1173,12 +1173,12 @@ hkXmlStreamParser::Token hkXmlStreamParser::_advance()
     {
         switch (lexToken)
         {
-        case hkXmlLexAnalyzer::TOKEN_OPEN_BLOCK:
+        case hkXmlLexAnalyzer::TOKEN_START_BLOCK:
             return _parseBlock();
         case hkXmlLexAnalyzer::TOKEN_START_QBLOCK:
             return _parseQBlock();
-        case hkXmlLexAnalyzer::TOKEN_DATA:
-            return TOKEN_DATA;
+        case hkXmlLexAnalyzer::TOKEN_TEXT:
+            return TOKEN_TEXT;
         case hkXmlLexAnalyzer::TOKEN_WHITESPACE:
             return TOKEN_WHITESPACE;
         case hkXmlLexAnalyzer::TOKEN_EOF:
@@ -1186,7 +1186,7 @@ hkXmlStreamParser::Token hkXmlStreamParser::_advance()
         case hkXmlLexAnalyzer::TOKEN_COMMENT:
             break;
         default:
-            return TOKEN_END_BLOCK;
+            return TOKEN_ERROR;
         }
         lexToken = m_lex.advance();
     }
@@ -1194,6 +1194,13 @@ hkXmlStreamParser::Token hkXmlStreamParser::_advance()
 }   // namespace ns_hkXmlStreamParser_advance_2
 
 // @f4 0x141942ed0  Havok/common/serialize/util/xml/hkXmlStreamParser.cpp:269
+struct hkXmlStreamParser
+{
+    char pad0[0x28];
+    int64_t m_keys_m_data; // +0x28
+    int m_keys_m_size; // +0x30
+};
+
 extern uint64_t hkOstream_operator_shl_char_2(uint64_t, uint64_t);
 extern void operator_shl(uint64_t, uint64_t);
 extern uint64_t hkXmlStreamParser_getBlockName(uint64_t, uint64_t);
@@ -1201,6 +1208,7 @@ extern void hkXmlStreamParser_getValue(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void dumpAttributes(int64_t argument1,uint64_t argument2)
 {
+  hkXmlStreamParser* parser = reinterpret_cast<hkXmlStreamParser*>(argument1);
   uint64_t value2;
   int64_t index2;
   uint8_t buffer8 [8];
@@ -1209,10 +1217,10 @@ void dumpAttributes(int64_t argument1,uint64_t argument2)
   uint64_t value1 = hkXmlStreamParser_getBlockName((uint64_t)(argument1), (uint64_t)(frame28));
   operator_shl(argument2, value1);
   int index = 0;
-  if (0 < *(int *)(argument1 + 0x30)) {
+  if (0 < parser->m_keys_m_size) {
     index2 = 0;
     do {
-      value1 = *(uint64_t *)(index2 + *(int64_t *)(argument1 + 0x28));
+      value1 = *(uint64_t *)(index2 + parser->m_keys_m_data);
       value2 = hkOstream_operator_shl_char_2(argument2, (uint64_t)(" "));
       value2 = hkOstream_operator_shl_char_2(value2, value1);
       hkOstream_operator_shl_char_2(value2, (uint64_t)("="));
@@ -1222,7 +1230,7 @@ void dumpAttributes(int64_t argument1,uint64_t argument2)
       operator_shl(argument2, (uint64_t)(frame28));
       ++index;
       index2 += 8;
-    } while (index < *(int *)(argument1 + 0x30));
+    } while (index < parser->m_keys_m_size);
   }
 }
 

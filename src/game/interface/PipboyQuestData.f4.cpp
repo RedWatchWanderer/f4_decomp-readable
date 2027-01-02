@@ -7,6 +7,7 @@
 #include "BSScrapArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new.h>
 #include <stdlib.h>
 #include <stddef.h>
@@ -608,12 +609,7 @@ class BSTScatterTableKernel
 {
 public:
     struct NoOpPreviousValueFunctor {};
-    struct Entry
-    {
-        BSTTuple<TESQuest*, unsigned __int64> key;
-        BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>* value;
-        Entry* next;
-    };
+    struct Entry;
     bool SetAt(Entry* table, unsigned int hash, const BSTTuple<TESQuest*, unsigned __int64>& key, BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>* const& value, NoOpPreviousValueFunctor& functor);
     void BSTScatterTableBase_Rehash_BGSInstancedQuestObjective();
 
@@ -694,7 +690,7 @@ private:
 // src: PC_PDB_2019 0x140c35950
 PipboyObject* PipboyQuestData::GenerateMiscQuest()
 {
-    void* storage = MemoryManager::Instance().Allocate(sizeof(BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>), 0, false);
+    void* storage = operator new(sizeof(BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>));
     BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>* questObjectives = storage ? new (storage) BSTArray<BGSInstancedQuestObjective, BSTArrayHeapAllocator>() : nullptr;
 
     unsigned int hash = HashKey(PipboyQuestData_MiscQuestKeySC);
@@ -709,32 +705,32 @@ PipboyObject* PipboyQuestData::GenerateMiscQuest()
     rnewQuestData->CreateMember<BSFixedString>(PipboyQuestData_SWFFileKeySC, BSShaderDataEmptyPath());
     // Each primitive is placement-constructed in its allocation only when one succeeded.
     {
-        PipboyPrimitiveValue<unsigned int>* value = (PipboyPrimitiveValue<unsigned int>*)MemoryManager::Instance().Allocate(sizeof(PipboyPrimitiveValue<unsigned int>), 0, false);
+        PipboyPrimitiveValue<unsigned int>* value = (PipboyPrimitiveValue<unsigned int>*)operator new(sizeof(PipboyPrimitiveValue<unsigned int>));
         value = value ? new (value) PipboyPrimitiveValue<unsigned int>(0, rnewQuestData) : nullptr;
         rnewQuestData->AddMember(PipboyQuestData_FormIDKeySC, value);
     }
     {
-        PipboyPrimitiveValue<unsigned int>* value = (PipboyPrimitiveValue<unsigned int>*)MemoryManager::Instance().Allocate(sizeof(PipboyPrimitiveValue<unsigned int>), 0, false);
+        PipboyPrimitiveValue<unsigned int>* value = (PipboyPrimitiveValue<unsigned int>*)operator new(sizeof(PipboyPrimitiveValue<unsigned int>));
         value = value ? new (value) PipboyPrimitiveValue<unsigned int>(0, rnewQuestData) : nullptr;
         rnewQuestData->AddMember(PipboyQuestData_InstanceKeySC, value);
     }
     {
-        PipboyPrimitiveValue<bool>* value = (PipboyPrimitiveValue<bool>*)MemoryManager::Instance().Allocate(sizeof(PipboyPrimitiveValue<bool>), 0, false);
+        PipboyPrimitiveValue<bool>* value = (PipboyPrimitiveValue<bool>*)operator new(sizeof(PipboyPrimitiveValue<bool>));
         value = value ? new (value) PipboyPrimitiveValue<bool>(false, rnewQuestData) : nullptr;
         rnewQuestData->AddMember(PipboyQuestData_ActiveKeySC, value);
     }
     {
-        PipboyPrimitiveValue<bool>* value = (PipboyPrimitiveValue<bool>*)MemoryManager::Instance().Allocate(sizeof(PipboyPrimitiveValue<bool>), 0, false);
+        PipboyPrimitiveValue<bool>* value = (PipboyPrimitiveValue<bool>*)operator new(sizeof(PipboyPrimitiveValue<bool>));
         value = value ? new (value) PipboyPrimitiveValue<bool>(true, rnewQuestData) : nullptr;
         rnewQuestData->AddMember(PipboyQuestData_EnableKeySC, value);
     }
     {
-        PipboyPrimitiveValue<unsigned int>* value = (PipboyPrimitiveValue<unsigned int>*)MemoryManager::Instance().Allocate(sizeof(PipboyPrimitiveValue<unsigned int>), 0, false);
+        PipboyPrimitiveValue<unsigned int>* value = (PipboyPrimitiveValue<unsigned int>*)operator new(sizeof(PipboyPrimitiveValue<unsigned int>));
         value = value ? new (value) PipboyPrimitiveValue<unsigned int>(6, rnewQuestData) : nullptr;
         rnewQuestData->AddMember(PipboyQuestData_TypeKeySC, value);
     }
     {
-        PipboyPrimitiveValue<unsigned int>* value = (PipboyPrimitiveValue<unsigned int>*)MemoryManager::Instance().Allocate(sizeof(PipboyPrimitiveValue<unsigned int>), 0, false);
+        PipboyPrimitiveValue<unsigned int>* value = (PipboyPrimitiveValue<unsigned int>*)operator new(sizeof(PipboyPrimitiveValue<unsigned int>));
         value = value ? new (value) PipboyPrimitiveValue<unsigned int>(0xffffffff, rnewQuestData) : nullptr;
         rnewQuestData->AddMember(PipboyQuestData_SortValKeySC, value);
     }
@@ -964,7 +960,6 @@ public:
         }
     }
 
-    static void operator delete(void* memory) { MemoryManager::Instance().Deallocate(memory, false); }
 };
 
 
@@ -1000,13 +995,6 @@ public:
 
 
 
-
-struct QUEST_DATA {
-    float fQuestDelayTime;  // meaning unknown
-    uint16_t usFlags;  // meaning unknown
-    uint8_t ucPriority;  // meaning unknown
-    uint8_t ucQuestType;  // meaning unknown
-};
 
 class TESGlobal;
 template <class T, int N> class BSTSmallArray;
@@ -1045,12 +1033,6 @@ extern BSTTuple<TESQuest*, unsigned __int64> PipboyQuestData_MiscQuestKeySC;
 struct PipboyValueChangedEvent;
 namespace PlayerCharacterQuestEvent { struct Event; }
 namespace TESQuestEvent { struct Event; }
-
-class BSCriticalSection {
-public:
-    RTL_CRITICAL_SECTION uiUnknown00;  // meaning unknown
-};
-
 
 class PipboyQuestData : public PipboyDataGroup,
                         public BSTEventSink<PlayerCharacterQuestEvent::Event>,
@@ -1346,9 +1328,7 @@ void PipboyQuestData::AddObjectiveToQuest(
       uiinsertionIndex = i + 1;
     }
   }
-  void *storage = MemoryManager::Instance().Allocate(sizeof(PipboyObject), 0, false);
-  PipboyObject *objectiveData =
-      storage ? new (storage) PipboyObject(apObjectiveDataArray) : 0;
+  PipboyObject *objectiveData = new PipboyObject(apObjectiveDataArray);
   apObjectiveDataArray->InsertElement(objectiveData, uiinsertionIndex);
   objectives->Insert(uiinsertionIndex, arQuestObjective);
   bool isOrObjective = false;
@@ -1376,27 +1356,6 @@ void PipboyQuestData::AddObjectiveToQuest(
 namespace ns_PipboyQuestData_SetObjectiveToPipboyData {
 // src: PC_PDB_2019 0x140c37790
 
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apInit, unsigned int* apState);
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-    void Deallocate(void* apMemory, bool abAligned);
-    static MemoryManager* GetSingleton();
-};
-
-extern "C" {
-    extern char MemoryManager_Instance_cbuffer;
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-}
-
-inline MemoryManager* MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return reinterpret_cast<MemoryManager*>(&MemoryManager_Instance_cbuffer);
-}
-
 class BSFixedStringCS {
 public:
     const char* pData;
@@ -1409,7 +1368,7 @@ class DynamicMemoryManagementPol {
 public:
     void Deallocate(CharT* apBuffer) {
         if (apBuffer) {
-            MemoryManager::GetSingleton()->Deallocate(apBuffer, false);
+            operator delete[](apBuffer);
         }
     }
 };
@@ -1504,9 +1463,6 @@ public:
     explicit PipboyValue(uint64_t auiParent);
     virtual ~PipboyValue();
 
-    static void* operator new(size_t auiSize) {
-        return MemoryManager::GetSingleton()->Allocate(auiSize, 0, false);
-    }
 };
 
 template <typename T>
@@ -1756,7 +1712,7 @@ struct BSStringT_char_1 {
     BSStringT_char_1() : pString(0), sLen(0), sMaxLen(0) {}
     ~BSStringT_char_1() {
         if (char *s = pString)
-            MemoryManager::Instance().Deallocate(s, false);
+            operator delete[](s);
     }
 };
 // GetDisplayText fills the dynamic string buffer by reference.
@@ -1781,7 +1737,7 @@ extern void PipboyObject_RemoveMember(PipboyObject *, const BSFixedString &);
 static __forceinline void SetTarget(PipboyObject &object, const int &value) {
     PipboyPrimitiveValue<int> *existing = PipboyObject_GetMember_PipboyPrimitiveValue_int(&object, PipboyQuestData_TargetIDKeySC);
     if (!existing) {
-        void *mem = MemoryManager::Instance().Allocate(sizeof(PipboyPrimitiveValue<int>), 0, false);
+        void *mem = operator new(sizeof(PipboyPrimitiveValue<int>));
         PipboyPrimitiveValue<int> *n = mem ? new (mem) PipboyPrimitiveValue<int>(&object, value) : 0;
         PipboyObject_AddMember(&object, PipboyQuestData_TargetIDKeySC, n);
     } else {
@@ -1843,8 +1799,6 @@ void PipboyQuestData::UpdateObjective(const BGSInstancedQuestObjective &arQuestO
 
 // @f4 0x140c38370  game/interface/PipboyQuestData.cpp:696
 namespace ns_PipboyQuestData_lambda_29be46f5_operator_call {
-extern char MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint64_t PipboyQuestData_ActiveKeySC;
 extern uint64_t PipboyQuestData_EnableKeySC;
 extern uint64_t PipboyQuestData_DescriptionKeySC;
@@ -1865,18 +1819,13 @@ struct PipboyObject;
 struct PipboyPrimitiveValue_bool;
 struct PipboyPrimitiveValue_BSFixedStringCS;
 
-void MemoryManager_UpdateInitState(char* buffer, uint32_t* initFence);
-void MemoryManager_Deallocate(char* buffer, void* ptr, bool aligned);
 bool TESQuest_GetActive(const TESQuest* quest);
 void TESQuest_GetCurrentJournalText(const TESQuest* quest, BSStringT_char_1* outText);
 PipboyPrimitiveValue_BSFixedStringCS* PipboyObject_GetPrimitiveMember_BSFixedStringCS_PipboyPerksMenu(PipboyObject* object, const uint64_t* memberName);
 PipboyPrimitiveValue_bool* PipboyObject_GetPrimitiveMember_bool_PipboyPerksMenu(PipboyObject* object, const uint64_t* memberName);
 
 inline void DeallocateMemory(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, false);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 struct BSStringT_char_1 {
@@ -2023,25 +1972,6 @@ int32_t PipboyQuestData_lambda_29be46f5_operator_call(const QuestUpdateClosure* 
 
 // @f4 0x140c38b30  bscore/BSTObjectArena.h:401
 namespace ns_BSTObjectArena_ForEach_PipboyObject {
-// MemoryManager::GetSingleton's storage and its initialization fence.
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-};
-
 namespace BSCRC32 {
 void GenerateCRC(uint32_t& crc, uint64_t value, uint32_t seed);
 }
@@ -2065,7 +1995,7 @@ public:
 
 inline void Free(void* memory)
 {
-    MemoryManager::GetSingleton().Deallocate(memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // The empty string.

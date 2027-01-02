@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiTextKeyExtraData in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "BSFixedString.h"
@@ -180,11 +181,7 @@ struct NiTextKeyExtraData : NiExtraData
 };
 
 extern const unsigned char NiTextKeyExtraData_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
-void MemoryManager_Deallocate(unsigned char *buffer, void *ptr, bool flag);
-void MemoryManager_UpdateInitState(unsigned char *buffer, unsigned *initFence);
 void NiExtraData_dtor(NiObject *obj);
 void NiTextKey_dtor(NiTextKey *key);
 
@@ -205,9 +202,7 @@ NiTextKeyExtraData::~NiTextKeyExtraData()
             NiTextKey_dtor(key);
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (char *)keys - 8, false);
+        operator delete[]((char *)keys - 8);
     }
 
     NiExtraData_dtor(this);
@@ -216,24 +211,6 @@ NiTextKeyExtraData::~NiTextKeyExtraData()
 
 // @f4 0x141c46e70
 namespace ns_NiTextKey_vector_deleting_dtor {
-struct MemoryManager
-{
-	void MemoryManager_UpdateInitState(int32_t* a_state) throw();  // one-time singleton setup
-	void Deallocate(void* a_block, bool a_aligned) throw();
-
-	static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the MemoryManager singleton
-extern int32_t MemoryManager_Instance_uiinitFence;        // its init state (2 = ready)
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Instance_cbuffer;
-}
-
 // src: reasoned - vector deleting destructor of a 16-byte element type (count stored 8 bytes before the array).
 struct NiTextKey
 {
@@ -255,21 +232,17 @@ void* NiTextKey::NiTextKey_vector_deleting_dtor(uint32_t a_flags)
 		while (--count >= 0)
 			(--element)->~NiTextKey();
 		if (a_flags & 1)
-			MemoryManager::GetSingleton().Deallocate(header, false);
+			MemoryManager::Instance().Deallocate(header, false);
 		return header;
 	}
 	this->~NiTextKey();
 	if (a_flags & 1)
-		MemoryManager::GetSingleton().Deallocate(this, false);
+		MemoryManager::Instance().Deallocate(this, false);
 	return this;
 }
 }   // namespace ns_NiTextKey_vector_deleting_dtor
 
 // @f4 0x141c46f60
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NiTextKeyExtraData_dtor(void*, int);
 
 void* NiTextKeyExtraData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -277,11 +250,7 @@ void* NiTextKeyExtraData_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiTextKeyExtraData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

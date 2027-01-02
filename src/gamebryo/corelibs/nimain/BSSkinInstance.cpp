@@ -351,11 +351,11 @@ void BoneData::SaveBinary(NiStream& arStream)
 
 // @f4 0x141bb2760  gamebryo/corelibs/nimain/BSSkinInstance.cpp:119
 namespace ns_BSSkin_BoneData_IsEqual {
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void BSSkin_BoneData_IsEqual(void)
+bool BSSkin_BoneData_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 }   // namespace ns_BSSkin_BoneData_IsEqual
 
@@ -1081,11 +1081,11 @@ void BSSkin_Instance_SaveBinary(Instance* node, NiStream& saver)
 
 // @f4 0x141bb2e10  gamebryo/corelibs/nimain/BSSkinInstance.cpp:877
 namespace ns_BSSkin_Instance_IsEqual {
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void BSSkin_Instance_IsEqual(void)
+bool BSSkin_Instance_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 }   // namespace ns_BSSkin_Instance_IsEqual
 
@@ -1635,7 +1635,6 @@ void Instance::SetNumBones(unsigned int auiBones)
 	unsigned __int64 u402 = spBoneData;
 	if (u402)
 	{
-	unsigned __int64 v1 = setSize;
 	BSTArray_SetSize_BSSkin(u402 + 0x10, auiBones);
 	}
 }
@@ -2565,23 +2564,23 @@ int BSSkinInstance_lambda_19fcde81_operator_call(TraversalVisitor* visitor, Trav
 int BSVisit_TraverseScenegraphAVObjects_lambda_19fcde81(TraversalNode* apAVObject, TraversalVisitor* visitor)
 {
     unsigned int i = 0;
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
-        result = BSSkinInstance_lambda_19fcde81_operator_call(visitor, apAVObject);
-        if (result == 2) {
-            result = 0;
+        econtrol = BSSkinInstance_lambda_19fcde81_operator_call(visitor, apAVObject);
+        if (econtrol == 2) {
+            econtrol = 0;
         } else {
-            TraversalChildren* pnode = apAVObject->GetChildren();
+            TraversalChildren* pnode = apAVObject->IsNode();
             if (pnode) {
                 unsigned int icount = pnode->childCount;
-                for (; i < icount && result != 1; ++i) {
+                for (; i < icount && econtrol != 1; ++i) {
                     TraversalNode* child = static_cast<TraversalNode*>(pnode->children[i]);
-                    result = BSVisit_TraverseScenegraphAVObjects_lambda_19fcde81(child, visitor);
+                    econtrol = BSVisit_TraverseScenegraphAVObjects_lambda_19fcde81(child, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphAVObjects_lambda_19fcde81
 
@@ -2769,20 +2768,11 @@ void BSTArray_dtor_BSSkin(BSTArray* array) {
 
 // @f4 0x141bb4b00  gamebryo/corelibs/nimain/nismartpointer.h:119
 namespace ns_NiPointer_BSSkin_BoneData_dtor {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
-
-void NiPointer_BSSkin_BoneData_dtor(NiRefObject** apObject)
-{
-	NiRefObject* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-		pObject->DeleteThis();
-}
+// Only the counted base of the class matters here.
+namespace BSSkin { class BoneData : public NiRefObject {}; }
 }   // namespace ns_NiPointer_BSSkin_BoneData_dtor
+template NiPointer<ns_NiPointer_BSSkin_BoneData_dtor::BSSkin::BoneData>::~NiPointer();
+
 
 // @f4 0x141bb4b80  gamebryo/corelibs/nimain/BSSkinInstance.h:129
 namespace ns_BSSkin_Instance_operator_new {
@@ -2823,58 +2813,24 @@ void BSSkin_Instance_operator_delete(void* ptr)
 }   // namespace ns_BSSkin_Instance_operator_delete
 
 // @f4 0x141bb4c10  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_BSSkin_BoneData_operator_assign {
+// Only the counted base of the class matters here.
+namespace BSSkin { class BoneData : public NiRefObject {}; }
+}   // namespace ns_NiPointer_BSSkin_BoneData_operator_assign
+template NiPointer<ns_NiPointer_BSSkin_BoneData_operator_assign::BSSkin::BoneData>&
+    NiPointer<ns_NiPointer_BSSkin_BoneData_operator_assign::BSSkin::BoneData>::operator=(
+        const NiPointer<ns_NiPointer_BSSkin_BoneData_operator_assign::BSSkin::BoneData>&);
+
 
 // @f4 0x141bb4c50  gamebryo/corelibs/nimain/nismartpointer.h:155
 namespace ns_NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance_2 {
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiRefObject {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
-
-struct NiPointer_BSSkin_BoneData {
-    NiRefObject* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-NiPointer_BSSkin_BoneData* NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance_2(NiPointer_BSSkin_BoneData* self, NiRefObject* apObject)
-{
-    NiRefObject* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
+// Only the counted base of the class matters here.
+namespace BSSkin { class BoneData : public NiRefObject {}; }
 }   // namespace ns_NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance_2
+template NiPointer<ns_NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance_2::BSSkin::BoneData>&
+    NiPointer<ns_NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance_2::BSSkin::BoneData>::operator=(
+        ns_NiPointer_BSSkin_BoneData_operator_assign_BSSkinInstance_2::BSSkin::BoneData*);
+
 
 // @f4 0x141bb4d30
 namespace ns_BSSkin_BoneData_scalar_deleting_dtor {
@@ -3071,13 +3027,13 @@ namespace ns_BSSkin_BoneData_GetRTTI {
 class NiRTTI;
 extern char BSSkin_BoneData_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class BoneData
 {
 public:
     const void* BSSkin_BoneData_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::BSSkin_BoneData_GetRTTI() const
+const void* BoneData::BSSkin_BoneData_GetRTTI() const
 {
     return &BSSkin_BoneData_ms_RTTI;
 }
@@ -3088,13 +3044,13 @@ namespace ns_BSSkin_Instance_GetRTTI {
 class NiRTTI;
 extern char BSSkin_Instance_ms_RTTI;
 
-class BGSProcedureRangeExecState
+class Instance
 {
 public:
     const void* BSSkin_Instance_GetRTTI() const;
 };
 
-const void* BGSProcedureRangeExecState::BSSkin_Instance_GetRTTI() const
+const void* Instance::BSSkin_Instance_GetRTTI() const
 {
     return &BSSkin_Instance_ms_RTTI;
 }

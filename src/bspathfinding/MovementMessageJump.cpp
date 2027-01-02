@@ -1,6 +1,6 @@
 // Functions of bspathfinding/MovementMessageJump in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSSpinLock.h"
@@ -450,12 +450,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<MovementMessageJump, MovementMessage>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -463,10 +457,7 @@ IBSTCreator<MovementMessage>* BSTDerivedCreator_MovementMessageJump_ScalarDeleti
 {
     creator->IBSTCreator<MovementMessage>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -474,11 +465,6 @@ IBSTCreator<MovementMessage>* BSTDerivedCreator_MovementMessageJump_ScalarDeleti
 
 // @f4 0x1425390c0
 namespace ns_MovementMessageJump_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // MovementMessageJump (src: RTTI)
 struct MovementMessageJump {
     const void* const* vtable;
@@ -501,9 +487,7 @@ MovementMessageJump* MovementMessageJump_ScalarDeletingDestructor(MovementMessag
     IPathFollowerAction_dtor(&object->vtableIPathFollowerAction);
     MovementMessage_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -511,11 +495,6 @@ MovementMessageJump* MovementMessageJump_ScalarDeletingDestructor(MovementMessag
 
 // @f4 0x142539140  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementMessageJump_MovementMessage_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
 struct BSIntrusiveRefCounted {
     BSIntrusiveRefCounted() : refCount(0) {}
     unsigned refCount;
@@ -528,12 +507,6 @@ public:
 
 class MovementMessageJump : public MovementMessage, public IPathFollowerAction {
 public:
-    static void* operator new(size_t size) throw()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-    }
     MovementMessageJump() : jumpState(0) {}
     virtual ~MovementMessageJump();
     unsigned jumpState;

@@ -8,7 +8,7 @@
 #include "NiPoint2.h"
 #include "NiRefObject.h"
 #include "NiTransform.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <math.h>
 #include <string.h>
@@ -204,7 +204,7 @@ NiAVObject* BSTestObjects::CreateBox(const NiPoint3& arLeftCorner, const NiPoint
         colors[7] = *apLeftColor;
     }
 
-    uint16_t* indices = static_cast<uint16_t*>(MemoryManager::Instance().Allocate(sizeof(Box_BSTestObjects_BSTestObjects_CreateBox), 0, false));
+    uint16_t* indices = static_cast<uint16_t*>(operator new[](sizeof(Box_BSTestObjects_BSTestObjects_CreateBox)));
     memcpy(indices, Box_BSTestObjects_BSTestObjects_CreateBox, sizeof(Box_BSTestObjects_BSTestObjects_CreateBox));
 
     BSTriShape* ptrishape = IRendererResourceManager_pInstance->CreateTriShape(
@@ -315,11 +315,6 @@ struct BSShaderResourceManager {
 };
 extern BSShaderResourceManager *IRendererResourceManager_pInstance;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, size_t, bool);
-
 BSTriShape *BSTestObjects_CreateTexturedBox(const NiPoint3 &arLeftCorner, const NiPoint3 &arRightCorner,
                           float afForwardDepth, float afBackwardDepth, float afUpwardHeight, float afDownwardHeight,
                           const NiColorA *apLeftColor,
@@ -377,10 +372,8 @@ BSTriShape *BSTestObjects_CreateTexturedBox(const NiPoint3 &arLeftCorner, const 
       colors[i] = *apLeftColor;
   }
 
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
   unsigned short *indices = static_cast<unsigned short *>(
-      MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Box_BSTestObjects_BSTestObjects_CreateTexturedBox), 0, false));
+      operator new[](sizeof(Box_BSTestObjects_BSTestObjects_CreateTexturedBox)));
   memcpy(indices, Box_BSTestObjects_BSTestObjects_CreateTexturedBox, sizeof(Box_BSTestObjects_BSTestObjects_CreateTexturedBox));
   BSTriShape *ptrishape = IRendererResourceManager_pInstance->methods->createShape(
       IRendererResourceManager_pInstance, 12, 8, vertices, texcoords, apLeftColor || apRightColor ? colors : 0,

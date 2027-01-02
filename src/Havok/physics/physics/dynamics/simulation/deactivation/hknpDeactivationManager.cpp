@@ -57,7 +57,7 @@ uint64_t hknpDeactivatedIsland_ctor(uint8_t* self)
     *(uint64_t *)&((fields::hknpDeactivatedIsland *)self)->m_bodyPairsWithoutCache_m_data = (uint64_t)0;
     *(uint32_t *)&((fields::hknpDeactivatedIsland *)self)->m_bodyPairsWithoutCache_m_size = 0;
     ((uint64_t*)(self + 0x4c))[0] = 0xffffffff80000000ull;
-    *(uint64_t*)(self) = (uint64_t)0;
+    reinterpret_cast<uint64_t&>(reinterpret_cast<fields::hknpDeactivatedIsland*>(self)->m_inactiveCaches_m_startBlock) = (uint64_t)0;
     *(uint32_t *)&((fields::hknpDeactivatedIsland *)self)->m_inactiveCaches_m_numElements = 0;
     *(uint16_t*)(self + 0x58) = (uint16_t)0;
     ((fields::hknpDeactivatedIsland *)self)->m_garbageIndex = (uint16_t)0xffff;
@@ -162,10 +162,6 @@ public:
 extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 // The result of a Havok operation.  src: modding community (Buffout 4 PDB)
 enum hkResultEnum { HK_SUCCESS = 0, HK_FAILURE = 1 };
-struct hkResult {
-    hkResult(hkResultEnum b) : m_enum(b) {}
-    hkResultEnum m_enum;
-};
 // The thread-local slot of the thread's memory router.  src: reasoned
 extern unsigned long hkMemoryRouter_s_memoryRouter;
 // The allocators of one thread.  src: modding community (Buffout 4 PDB)
@@ -192,62 +188,6 @@ HK_FORCE_INLINE void hkDeallocateStack(T* p, int n)
 }
 
 // The root of Havok's classes with virtual functions.  src: modding community (Buffout 4 PDB)
-class hkBaseObject {
-public:
-    virtual ~hkBaseObject() {}
-};
-
-// The base of Havok's reference-counted objects.  src: modding community (Buffout 4 PDB)
-class hkReferencedObject : public hkBaseObject {
-public:
-    // Slot order: src: reasoned (deleteThisReferencedObject is slot 3)
-    virtual ~hkReferencedObject() {}
-    virtual void* getClassType();
-    virtual void* __first_virtual_table_function__();
-    virtual void deleteThisReferencedObject() const;
-
-    // A new object holds one reference and has no size of its own until the heap gives one.  src: reasoned
-    HK_FORCE_INLINE hkReferencedObject() : m_memSizeAndRefCount(0xffff0001) {}
-
-    // Adds one reference (the count is the low 16 bits; objects with no size are static and never counted).
-    // src: reasoned
-    HK_FORCE_INLINE void addReference() const
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue + 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newValue, oldValue) != oldValue);
-        }
-    }
-
-    // Drops one reference (the count is the low 16 bits; objects with no size are static and never counted).
-    // src: reasoned
-    HK_FORCE_INLINE void removeReference() const
-    {
-        if (m_memSize != 0) {
-            long oldValue;
-            long newValue;
-            do {
-                oldValue = m_memSizeAndRefCount;
-                newValue = oldValue ^ ((oldValue ^ (oldValue - 1)) & 0xFFFF);
-            } while (_InterlockedCompareExchange(const_cast<long*>(&m_memSizeAndRefCount), newValue, oldValue) != oldValue);
-            if ((newValue & 0xFFFF) == 0) {
-                deleteThisReferencedObject();
-            }
-        }
-    }
-
-    union {
-        long m_memSizeAndRefCount;
-        struct {
-            unsigned short m_referenceCount;
-            unsigned short m_memSize;
-        };
-    };
-};
 
 // A counted reference to a Havok object.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -322,29 +262,6 @@ struct hknpBodyIdDiscriminant;
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 // src: modding community (Havok headers)
 struct hknpBodyId : public hkHandle<unsigned int, 0x7fffffff, hknpBodyIdDiscriminant> {
-};
-
-
-// Havok's string pointer (the low bit marks an owned copy).  src: modding community (Buffout 4 PDB)
-class hkStringPtr {
-public:
-    // src: PC_PDB_2019 (bound name)
-    ~hkStringPtr();
-    // src: PC_PDB_2019 (bound name)
-    hkStringPtr();
-    // src: PC_PDB_2019 (bound name)
-    hkStringPtr& operator=(const char* s);
-    const char* m_stringAndFlag;
-};
-
-// Havok's four-float vector.  src: modding community (Buffout 4 PDB)
-class hkVector4f {
-public:
-    __m128 m_quad;
-};
-
-// A counted reference to any Havok object.  src: modding community (Buffout 4 PDB)
-class hkRefVariant : public hkRefPtr<hkReferencedObject> {
 };
 
 
@@ -760,19 +677,6 @@ public:
 	struct PropertyBuffer;
 	struct ScheduledBodyChange;
 	enum ScheduledBodyFlagsEnum {};
-	struct PropertyBuffer
-	{
-		int m_bufferSize;
-		int m_propertySize;
-		hkBitField m_occupancy;
-		void* m_properties;
-	};
-	struct ScheduledBodyChange
-	{
-		hknpBodyId m_bodyId;
-		hkFlags<hknpBodyManager::ScheduledBodyFlagsEnum,unsigned short> m_scheduledBodyFlags;
-		unsigned int m_pendingAddIndex;
-	};
 	hknpWorld* m_world;
 	hknpMotionManager* m_motionManager;
 	hkArray<hknpBody,hkContainerHeapAllocator> m_bodies;
@@ -818,10 +722,6 @@ class hknpMotionManager
 {
 public:
 	struct CellData;
-	struct CellData
-	{
-		hkArray<hknpMotionId,hkContainerHeapAllocator> m_solverIdToMotionId;
-	};
 	hknpBodyManager* m_bodyManager;
 	hkArray<hknpMotion,hkContainerHeapAllocator> m_motions;
 	hkBool m_motionBufferIsUserOwned;
@@ -4011,25 +3911,7 @@ namespace ns_hknpDeactivationManager_removeInvalidBodiesScheduledForDeactivation
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 
-namespace hknpModifier
-{
-    struct ConstraintSolverCallbackInput
-    {
-        hknpConstraintId m_constraintId;   // 0x00
-        uint16_t m_immediateId;    // 0x04
-    };
-}
-
 struct _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION
-{
-    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void* OwningThread;
-    void* LockSemaphore;
-    unsigned long long SpinCount;
-};
 
 class hkCriticalSection
 {
@@ -6300,25 +6182,7 @@ namespace ns_hknpDeactivationManager_connectDeactivatedIslands {
 
 typedef hkHandle<unsigned int, 0x7fffffff, hknpConstraintIdDiscriminant> hknpConstraintId;
 
-namespace hknpModifier
-{
-    struct ConstraintSolverCallbackInput
-    {
-        hknpConstraintId m_constraintId;   // 0x00
-        uint16_t m_immediateId;    // 0x04
-    };
-}
-
 struct _RTL_CRITICAL_SECTION_DEBUG;
-struct _RTL_CRITICAL_SECTION
-{
-    _RTL_CRITICAL_SECTION_DEBUG* DebugInfo;
-    long LockCount;
-    long RecursionCount;
-    void* OwningThread;
-    void* LockSemaphore;
-    unsigned long long SpinCount;
-};
 
 class hkCriticalSection
 {
@@ -8974,8 +8838,7 @@ void hknpDeactivationStepInfo::hknpDeactivationStepInfo_addActiveBodyPairs_hknpD
 {
     hkBlockStream_hknpCollisionPair_Reader reader;
     hkBlockStreamBase_Reader_setToStartOfStream(&reader);
-    void* value2 = reader.m_currentByteLocation;
-    Object* cur = (Object*)value2;
+    Object* cur = (Object*)reader.m_currentByteLocation;
     while (cur)
     {
         hkUnionFind_addEdge(this->m0, cur->m0, (&cur->m4)[0]);
@@ -10091,8 +9954,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkUnionFind_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x18);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x18);
 }
 }   // namespace ns_hkUnionFind_operator_new
 
@@ -10103,8 +9966,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpDeactivatedIsland_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x60);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x60);
 }
 }   // namespace ns_hknpDeactivatedIsland_operator_new
 
@@ -10164,11 +10027,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpDeactivatedIsland_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x60);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x60);
   }
 }
 }   // namespace ns_hknpDeactivatedIsland_operator_delete
@@ -10180,11 +10043,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 int64_t hkUnionFind_scalar_deleting_dtor(int64_t argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x18);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x18);
   }
   return argument1;
 }
@@ -10214,7 +10077,7 @@ struct TlsData {
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    hkMemoryAllocator* unk58;
+    hkMemoryAllocator* m_heap;
 };
 
 void* hknpDeactivatedIsland_scalar_deleting_dtor(void* arg, uint32_t flags)
@@ -10222,7 +10085,7 @@ void* hknpDeactivatedIsland_scalar_deleting_dtor(void* arg, uint32_t flags)
     hknpDeactivatedIsland_dtor(arg, flags);
     if ((flags & 1) != 0 && arg != 0) {
         TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        tls->unk58->blockFree(arg, 0x60);
+        tls->m_heap->blockFree(arg, 0x60);
     }
     return arg;
 }
@@ -10509,13 +10372,13 @@ struct Target
 {
     virtual void unk00() = 0;
     virtual void unk08() = 0;
-    virtual void unk10(Holder* holder, void* third, IndexSource* first, void* fourth, void* ninth, void* tenth, void* eleventh, uint32_t twelfth) = 0;
+    virtual void destructCollisionCache(Holder* holder, void* third, IndexSource* first, void* fourth, void* ninth, void* tenth, void* eleventh, uint32_t twelfth) = 0;
 };
 
 void hknpCollisionCache_destruct(IndexSource* first, Holder* second, void* third, void* fourth, void* ninth, void* tenth, void* eleventh, uint32_t twelfth)
 {
     Target* target = second->m_modifierManager->handlers[first->m_type];
-    target->unk10(second, third, first, fourth, ninth, tenth, eleventh, twelfth);
+    target->destructCollisionCache(second, third, first, fourth, ninth, tenth, eleventh, twelfth);
 }
 
 // @f4 0x14175a4b0  Havok/common/base/container/array/hkarray.h:351
@@ -10561,7 +10424,7 @@ typedef void (*Callback6V)(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uin
 void hknpCollisionCacheUtils_moveAndConsumeChildCachesZeroJacobianPointers(int64_t cache,int64_t tl,uint64_t childCdCacheStream,uint64_t childCdCacheStreamPpu, uint64_t childCdCacheWriter)
 {
   int64_t *value1 = *(int64_t **)
-            (*(int64_t *)(tl + 0x30) + 0x5a8 + (uint64_t)((fields::hknpCollisionCache *)cache)->m_type_m_storage * 8);
+            (reinterpret_cast<int64_t&>(reinterpret_cast<hknpSimulationThreadContext*>(tl)->m_modifierManager) + 0x5a8 + (uint64_t)((fields::hknpCollisionCache *)cache)->m_type_m_storage * 8);
   if ((((fields::hknpCollisionCache *)cache)->m_type_m_storage == 1) && (2 < ((fields::hknpCollisionCache *)cache)->m_sizeDiv16)) {
     *(uint64_t *)(cache + 0x28) = 0;
     *(uint16_t *)(cache + 0x30) = 0;

@@ -3,7 +3,7 @@
 #define NIPOINT3COPY_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <atomic>
 #include <intrin.h>
 #include <emmintrin.h>
@@ -108,10 +108,10 @@ uint64_t BSGameSound_Update();
 uint8_t BSNullImplGameSound_Update(uint64_t self)
 {
     BSGameSound_Update();
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x94);
-    if ((value2 & (1u << 11)) == 0) {
-        if ((value2 & (1u << 13)) == 0) {
-            if ((value2 & (1u << 12)) == 0) {
+    const uint32_t soundTypeFlags = *reinterpret_cast<const uint32_t*>(self + 0x94);
+    if ((soundTypeFlags & (1u << 11)) == 0) {
+        if ((soundTypeFlags & (1u << 13)) == 0) {
+            if ((soundTypeFlags & (1u << 12)) == 0) {
                 *reinterpret_cast<uint32_t*>(self + 0x98) = (*reinterpret_cast<const uint32_t*>(self + 0x98) & 0xffffff7fu);
                 return 1;
             }
@@ -329,9 +329,10 @@ void BSNullImplGameSound_SetEmitterPositionImpl(uint32_t* dest, const uint32_t* 
 // @f4 0x141af5480  bsaudio/BSNullImplGameSound.cpp:82
 // src: PDB 1.10.155 name BSNullImplGameSound::GetEmitterPositionImpl; description (ours): copies the observed fields in order.
 void BSNullImplGameSound_GetEmitterPositionImpl(const uint32_t* src, uint32_t* dest) {
-    dest[0] = src[50];
-    dest[1] = src[51];
-    dest[2] = src[52];
+    NiPoint3* aPosition = reinterpret_cast<NiPoint3*>(dest);
+    reinterpret_cast<uint32_t&>(aPosition->x) = src[50];
+    reinterpret_cast<uint32_t&>(aPosition->y) = src[51];
+    reinterpret_cast<uint32_t&>(aPosition->z) = src[52];
 }
 
 // @f4 0x141af54a0
@@ -343,22 +344,14 @@ void BSNullImplGameSound_dtor(void)
 }
 
 // @f4 0x141af54b0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSGameSound_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSNullImplGameSound_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSGameSound_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

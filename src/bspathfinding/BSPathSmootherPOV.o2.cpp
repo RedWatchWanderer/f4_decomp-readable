@@ -23,11 +23,11 @@
 #include "BSTArray.inl"
 #include "shared/AStarNode.h"
 #include "BSTSmallArrayHeapAllocator.h"
+#include "MemoryManager.h"
+#include "types/BSPathingRequest.h"
 
 // @f4 0x1424cd7d0  bspathfinding/BSPathSmootherPOV.cpp:355
 namespace ns_BSPathSmootherPOVSearch_AddPOVForVert {
-class MemoryManager;
-
 class NiPoint3 {
 public:
   NiPoint3() {}
@@ -59,22 +59,7 @@ public:
   }
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern NiPoint3 NiPoint3_ZERO; // NiPoint3::ZERO
-
-class MemoryManager {
-protected:
-  static void UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-
-public:
-  ScrapHeap *GetThreadScrapHeap();
-  static MemoryManager *GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-  }
-};
 
 struct BSNavmesh {
   char pad00[0x10];
@@ -99,10 +84,6 @@ struct BSFastNavmeshTriangleHandle {
     return *this;
   }
 };
-struct BSFastNavmeshEdgeHandle {
-  BSFastNavmeshTriangleHandle Triangle;
-  int iEdgeIndex;
-};
 
 struct PathEdgeVert {
   BSFastNavmeshVertHandle Vert;
@@ -118,7 +99,7 @@ struct Sphere {
 struct BSPathSmootherPOV {
   BSPathSmootherPOV() : eType(-1), SphereData(NiPoint3_ZERO, 0.0f), fCostFactor(1.0f), pAvoidNode(0) {}
   static void *operator new(size_t aSize) {
-    return MemoryManager::GetSingleton()->GetThreadScrapHeap()->Allocate(aSize, 8);
+    return MemoryManager::Instance().GetThreadScrapHeap()->Allocate(aSize, 8);
   }
   int eType;
   Sphere SphereData;
@@ -126,11 +107,6 @@ struct BSPathSmootherPOV {
   BSFastNavmeshEdgeHandle EdgeHandle;
   float fCostFactor;
   BSPathSmootherPOV *pAvoidNode;
-};
-
-struct BSPathingRequest {
-  char pad00[0xc0];
-  float fRadius;
 };
 
 struct IPathSmootherTracker {
@@ -160,7 +136,7 @@ void BSPathSmootherPOVSearch::AddPOVForVert(const BSScrapArray<PathEdgeVert> &ar
   ppov->eType = abMakeLeftPOV ? ::BSPathSmootherPOV::POV_TYPE_LEFT_VERTEX : ::BSPathSmootherPOV::POV_TYPE_RIGHT_VERTEX;
   ppov->EdgeHandle = arVerts[aiIndex].Edge;
   ppov->SphereData.Center = rVert.Location();
-  ppov->SphereData.fRadius = rRequest.fRadius;
+  ppov->SphereData.fRadius = rRequest.ActorAttributes.fRadius;
   if (abMakeLeftPOV)
     LeftPOVs.Add(ppov);
   else
@@ -229,16 +205,6 @@ template unsigned int AngleSinCosArcArray::Add<AngleSinCos, AngleSinCos, ANGLE_D
 namespace ns_BSTArray_Add_PathEdgeVert {
 // src: PC_PDB_2019 0x1424d1760
 
-class BSNavmesh;
-
-struct BSFastNavmeshTriHandle
-{
-    BSFastNavmeshTriHandle(const BSFastNavmeshTriHandle& aSrc)
-        : pNavMesh(aSrc.pNavMesh), usTriangle(aSrc.usTriangle) {}
-
-    BSNavmesh* pNavMesh;        // 0x00
-    unsigned short usTriangle;  // 0x08
-};
 
 struct BSFastNavmeshVertHandle
 {
@@ -247,14 +213,6 @@ struct BSFastNavmeshVertHandle
 
     BSNavmesh* pNavMesh;    // 0x00
     unsigned short usVertex; // 0x08
-};
-
-struct BSFastNavmeshEdgeHandle : BSFastNavmeshTriHandle
-{
-    BSFastNavmeshEdgeHandle(const BSFastNavmeshEdgeHandle& aSrc)
-        : BSFastNavmeshTriHandle(aSrc), iEdgeIndex(aSrc.iEdgeIndex) {}
-
-    int iEdgeIndex;  // 0x10
 };
 
 struct PathEdgeVert
@@ -337,7 +295,6 @@ void AllocateSufficient_BSPathSmootherPOVNode_BSScrapArrayAllocator(Array* arArr
 // @f4 0x1424d3150  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSNavmesh_ctor {
 class BSNavmesh;
-class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -366,8 +323,6 @@ BSNavmeshPtrScrapArray* BSNavmeshPtrScrapArray::BSScrapArray(uint32_t auiReserve
 
 // @f4 0x1424d31c0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_AngleSinCosArc_ctor {
-class ScrapHeap;
-
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(BSTArrayBase* array);
 // BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
@@ -395,8 +350,6 @@ AngleSinCosArcScrapArray* AngleSinCosArcScrapArray::BSScrapArray(uint32_t auiRes
 
 // @f4 0x1424d32d0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_BSPathSmootherPOVNode_ctor {
-class ScrapHeap;
-
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(BSTArrayBase* array);
 // BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
@@ -424,8 +377,6 @@ BSPathSmootherPOVNodeScrapArray* BSPathSmootherPOVNodeScrapArray::BSScrapArray(u
 
 // @f4 0x1424d3340  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_PathEdgeVert_ctor {
-class ScrapHeap;
-
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(BSTArrayBase* array);
 // BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
@@ -453,8 +404,6 @@ PathEdgeVertScrapArray* PathEdgeVertScrapArray::BSScrapArray(uint32_t auiReserve
 
 // @f4 0x1424d33b0  bscore/BSScrapArray.inl:35
 namespace ns_BSScrapArray_StaticAvoidNode_ctor {
-class ScrapHeap;
-
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(BSTArrayBase* array);
 // BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
@@ -483,7 +432,6 @@ StaticAvoidNodeScrapArray* StaticAvoidNodeScrapArray::BSScrapArray(uint32_t auiR
 // @f4 0x1424d3480  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSNavmesh_BSScrapArrayAllocator_ctor {
 class BSNavmesh;
-class ScrapHeap;
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(BSTArrayBase* array);
@@ -512,8 +460,6 @@ BSNavmeshPtrScrapBSTArray* BSNavmeshPtrScrapBSTArray::BSTArray(uint32_t aiReserv
 
 // @f4 0x1424d3590  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_ctor {
-class ScrapHeap;
-
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(BSTArrayBase* array);
 // BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
@@ -541,8 +487,6 @@ BSPathSmootherPOVLinkScrapBSTArray* BSPathSmootherPOVLinkScrapBSTArray::BSTArray
 
 // @f4 0x1424d3600  bscore/BSTArray.inl:56
 namespace ns_BSTArray_BSPathSmootherPOVNode_BSScrapArrayAllocator_ctor {
-class ScrapHeap;
-
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(BSTArrayBase* array);
 // BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
@@ -570,8 +514,6 @@ BSPathSmootherPOVNodeScrapBSTArray* BSPathSmootherPOVNodeScrapBSTArray::BSTArray
 
 // @f4 0x1424d3670  bscore/BSTArray.inl:56
 namespace ns_BSTArray_PathEdgeVert_BSScrapArrayAllocator_ctor {
-class ScrapHeap;
-
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(BSTArrayBase* array);
 // BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
@@ -599,8 +541,6 @@ PathEdgeVertScrapBSTArray* PathEdgeVertScrapBSTArray::BSTArray(uint32_t aiReserv
 
 // @f4 0x1424d36e0  bscore/BSTArray.inl:56
 namespace ns_BSTArray_StaticAvoidNode_BSScrapArrayAllocator_ctor {
-class ScrapHeap;
-
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(BSTArrayBase* array);
 // BSTArrayBase::InitialReserve  // src: modding community (Buffout 4 PDB)
@@ -644,9 +584,9 @@ uint64_t BSTArray_ConstructItems_BSPathSmootherPOVLink(uint64_t, uint32_t, uint3
 
 uint32_t BSTArray_BSPathSmootherPOVLink_BSScrapArrayAllocator_Add(uint64_t self, uint64_t aValue)
 {
-    const uint32_t value281 = *reinterpret_cast<const uint32_t*>(self + 0x10);
+    const uint32_t allocSize = *reinterpret_cast<const uint32_t*>(self + 0x10);
     BSTArrayAllocatorFunctor<BSScrapArrayAllocator> allocatorFunctor1(reinterpret_cast<BSScrapArrayAllocator*>(self));
-    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 0x18))->AddUninitialized(allocatorFunctor1, value281, static_cast<uint32_t>(0x60));
+    const uint32_t iindex = reinterpret_cast<BSTArrayBase*>((self + 0x18))->AddUninitialized(allocatorFunctor1, allocSize, static_cast<uint32_t>(0x60));
     if (iindex != 0xffffffffu) {
         BSTArray_ConstructItems_BSPathSmootherPOVLink(self, iindex, 1, aValue);
     }

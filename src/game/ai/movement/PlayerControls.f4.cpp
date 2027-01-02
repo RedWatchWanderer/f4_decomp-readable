@@ -32,6 +32,7 @@
 #include "enums/INPUT_EVENT_TYPE.h"
 #include "enums/DIALOGUE_SUBTYPE.h"
 #include "layout/BSPointerHandle_Actor.h"
+#include "MemoryManager.h"
 
 // @f4 0x140f42a90  game/ai/movement/PlayerControls.cpp:2775
 
@@ -617,7 +618,7 @@ public:
     virtual void HandleEvent(const ButtonEvent* apEvent);
     virtual void unresolved_vfunc_9();
     virtual void unresolved_vfunc_10();
-    virtual void UpdateHeldStateActive(bool abActive);
+    virtual void SetHeldStateActive(bool abActive);
 
     char cHandlerData08[0x18];
 };
@@ -670,7 +671,7 @@ void PlayerControls::ForceReleaseHeldStateHandlers()
         {
             iter->HandleEvent(&releaseEvent);
             releaseEvent.eHandled = ::InputEvent::HR_HANDLED_CONTINUE;
-            iter->UpdateHeldStateActive(false);
+            iter->SetHeldStateActive(false);
             iter->bHeldStateActive = false;
         }
     }
@@ -1409,26 +1410,8 @@ struct MemoryAutoTag {
     }
 };
 
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* instanceBuf, unsigned int* initState);
-public:
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-    static __forceinline MemoryManager* GetSingleton();
-};
-
-extern "C" char MemoryManager_Instance_cbuffer[1];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-__forceinline MemoryManager* MemoryManager::GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
 static __forceinline void* MemoryManager_Alloc(size_t size) {
-    return MemoryManager::GetSingleton()->Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct PlayerControlsData {
@@ -2067,10 +2050,7 @@ struct TBO_InstanceData
     volatile long uiRefCount;
 };
 
-struct Item
-{
-    void* handle;
-};
+struct Item;
 
 struct BGSObjectInstance
 {

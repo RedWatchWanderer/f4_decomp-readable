@@ -15,11 +15,6 @@ typedef UInt8               UByte;
 typedef unsigned long       UInt32;
 }
 namespace Scaleform {
-struct AtomicOpsRawBase
-{
-};
-}
-namespace Scaleform {
 enum StatBasicValues
 {
     StatGroup_Default              = 0,
@@ -321,12 +316,6 @@ enum GStatRenderer
 namespace Scaleform {
 typedef void* ThreadId;
 }
-namespace Scaleform { namespace Render {
-class ThreadCommand : public RefCountBase<ThreadCommand, Stat_Default_Mem>
-{
-public:
-};
-}}
 namespace Scaleform {
 inline char* __cdecl SFstrcpy(char* dest, UPInt destsize, const char* src)
 ;
@@ -451,11 +440,7 @@ struct ImagePlane
     UByte*      pData;
     UByte*          GetScanline(unsigned y)         { ((void)0); return pData + Pitch * y; }
 };
-class Palette
-{
-protected:
-public:
-};
+class Palette;
 class ImageData
 {
 public:

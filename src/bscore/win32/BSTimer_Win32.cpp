@@ -8,12 +8,14 @@
 #include <intrin.h>
 #include "MemoryManager.h"
 #include "fields/BSTimer.h"
+#include "types/BSTimer.h"
 
 // @f4 0x141b1a0f0  bscore/win32/BSTimer_Win32.cpp:17
 extern uint64_t BSTimer_uiFrequency;
 
 void BSTimer_Init(uint64_t *self,uint32_t auiTime)
 {
+  BSTimer* pThis = reinterpret_cast<BSTimer*>(self);
   uint64_t uStackX_8;
 
   if (BSTimer_uiFrequency == 0) {
@@ -23,17 +25,17 @@ void BSTimer_Init(uint64_t *self,uint32_t auiTime)
   uStackX_8 = 0;
   QueryPerformanceCounter((LARGE_INTEGER*)(&uStackX_8));
   *self = uStackX_8;
-  *(uint32_t *)(self + 7) = 0;
+  pThis->uiDisableCounter = 0;
   self[1] = 0;
   self[2] = 0;
-  self[3] = 0;
+  pThis->uiLastTime = 0;
   if (auiTime == 0) {
     uStackX_8 = 0;
     QueryPerformanceCounter((LARGE_INTEGER*)(&uStackX_8));
-    self[4] = ((uStackX_8 - *self) * 1000) / BSTimer_uiFrequency & 0xffffffff;
+    pThis->uiFirstTime = ((uStackX_8 - *self) * 1000) / BSTimer_uiFrequency & 0xffffffff;
   }
   else {
-    self[4] = (uint64_t)auiTime;
+    pThis->uiFirstTime = (uint64_t)auiTime;
   }
   *(uint8_t *)&((fields::BSTimer *)self)->bUseGlobalTimeMultiplierTarget = 0;
 }

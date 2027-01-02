@@ -7,7 +7,7 @@
 #include <new>
 #include "BSTArray.h"
 #include "BSTEventSink.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <memory>
 #include <type_traits>
@@ -289,7 +289,6 @@ public:
 class BSGFxShaderFXTarget : public BSGFxDisplayObject, public BSTEventSink<ApplyColorUpdateEvent> {
 public:
     BSGFxShaderFXTarget(const Scaleform::GFx::Value& aVal);
-    void* operator new(size_t aSize) { return MemoryManager::Instance().Allocate(aSize, 0, false); }
 
     uint8_t pad58[0x90 - 0x58];
     BSTArray<BSGFxShaderFXTarget*, BSTArrayHeapAllocator> ShaderFXObjects;
@@ -686,12 +685,7 @@ namespace ns_HUDQuestUpdates_ctor {
 namespace Scaleform {
 namespace GFx {
 
-// A movie.  src: PC_PDB_2019 (class name)
-class Movie {
-public:
-    // Scaleform::GFx::Movie::CreateString  src: PC_PDB_2019 (bound name)
-    void CreateString(class Value* value, const char* string);
-};
+class Movie;
 
 // A value passed between the game and its Scaleform movies (0x20 bytes).  src: PC_PDB_2019 (layout)
 class Value {
@@ -798,10 +792,7 @@ public:
 // movie object at +8)
 class BSGFxDisplayObject : public BSGFxObject {
 public:
-    // How a display object is created inside its parent.  src: PC_PDB_2019 (struct name); size src: reasoned
-    struct DisplayObjectInit {
-        uint8_t pad00[0x110];
-    };
+    struct DisplayObjectInit;
 
     virtual ~BSGFxDisplayObject();
     // BSGFxDisplayObject::SetText  src: PC_PDB_2019 (bound name)
@@ -1191,26 +1182,6 @@ namespace ns_BSTValueEventSink_HUDNotificationDisplayEvent_scalar_deleting_dtor 
 // src: PC_PDB_2019 0x140a86960
 // Game/Interface/HUD/HUDQuestNotifications.cpp
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 class BSFixedStringCS
 {
 public:
@@ -1322,7 +1293,7 @@ void* BSTValueEventSink_HUDNotificationDisplayEvent_scalar_deleting_dtor(BSTValu
 {
     p->BSTValueEventSink<HUDNotificationDisplayEvent>::~BSTValueEventSink();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_BSTValueEventSink_HUDNotificationDisplayEvent_scalar_deleting_dtor
@@ -1331,26 +1302,6 @@ void* BSTValueEventSink_HUDNotificationDisplayEvent_scalar_deleting_dtor(BSTValu
 namespace ns_BSTValueEventSink_HUDObjectiveDisplayEvent_scalar_deleting_dtor {
 // src: PC_PDB_2019 0x140a86a10
 // Game/Interface/HUD/HUDQuestNotifications.cpp
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton();
-    void Deallocate(void* pvMem, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pcInstance, unsigned int* puiState);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 class BSFixedStringCS
 {
@@ -1466,7 +1417,7 @@ void* BSTValueEventSink_HUDObjectiveDisplayEvent_scalar_deleting_dtor(BSTValueEv
 {
     p->BSTValueEventSink<HUDObjectiveDisplayEvent>::~BSTValueEventSink();
     if (uiFlags & 1)
-        MemoryManager::GetSingleton().Deallocate(p, false);
+        operator delete(p);
     return p;
 }
 }   // namespace ns_BSTValueEventSink_HUDObjectiveDisplayEvent_scalar_deleting_dtor

@@ -54,9 +54,6 @@ extern bool BSScaleformManager_LoadMovie(BSScaleformManager *self, class IMenu &
                           void *aspMovie, char const *apMenuName,
                           char const *apMenuObjPath, int aeScaleMode,
                           float afBackgroundAlpha);
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
-                           unsigned int auiAlignment, bool abAlignmentRequired);
 extern void BSGFxObject_make_unique_ptr_BSGFxShaderFXTarget_Scaleform_GFx_Value(void *arPointer, void *arParam1);
 extern void BSGFxShaderFXTarget_CreateAndSetFiltersToHUD(BSGFxShaderFXTarget *self, int aeColorType,
                           float aBrightness);
@@ -174,8 +171,6 @@ extern float fLockMaxAngle_uValue_str, fPickMaxAngle_uValue_str;
 extern BSSoundHandle BSSoundHandle_NullHandle;
 extern BSScaleformManager *BSTSingletonSDMBase_pinstanceS_BSScaleformManager;
 extern UIMessageQueue *BSTSingletonSDMBase_pinstanceS_UIMessageQueue;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern unsigned LockpickingMenu_uiRotateLockRumbleID_S, LockpickingMenu_uiPickDamageRumbleID_S;
 struct ImageSpaceManager {
   char effects[0x1b0];
@@ -197,9 +192,7 @@ public:
   char state[0x140 - 12];
   NiNode(unsigned children);
   static void *operator new(size_t n) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, n, 16, true);
+    return MemoryManager::Instance().Allocate(n, 16, true);
   }
 };
 struct SoundForm {
@@ -804,9 +797,7 @@ public:
     uint8_t formType;  // 1A
 };
 
-class TESBoundObject : public TESForm
-{
-};
+class TESBoundObject;
 
 
 struct REFR_LOCK

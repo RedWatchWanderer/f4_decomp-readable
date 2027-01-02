@@ -8,6 +8,7 @@
 #include <sstream>
 #include <stdlib.h>
 #include "BSTArray_inst.h"
+#include "NewOverloads.h"
 
 // @f4 0x14292d8c0  bssystemutilities/BSDiscBootSystemUtility.cpp:28
 // BSTArrayBase::IAllocatorFunctor constructor. // src: RTTI (vtable ??_7IAllocatorFunctor@BSTArrayBase@@6B@)
@@ -97,13 +98,6 @@ BSDiscBootSystemUtility::BSDiscBootSystemUtility() : bMultilingual(false), iPare
 
 // @f4 0x14292d9c0
 namespace ns_BSDiscBootSystemUtility_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (BSDiscBootSystemUtility, vtable slot 0 is its scalar deleting destructor)
 class BSDiscBootSystemUtility
 {
@@ -117,9 +111,7 @@ void* BSDiscBootSystemUtility::BSDiscBootSystemUtility_scalar_deleting_dtor(unsi
 {
 	this->BSDiscBootSystemUtility::~BSDiscBootSystemUtility();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }

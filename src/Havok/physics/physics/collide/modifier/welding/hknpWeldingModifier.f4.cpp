@@ -54,10 +54,7 @@ class hknpMaterial {
     hkHalf m_weldingTolerance;
     char m_contactParameters[52];
 };
-struct hknpShape {
-    char m_referenceAndFlags[20];
-    float m_convexRadius;
-};
+class hknpShape;
 struct hknpTriangleShape;
 struct hknpCdBodyBase {
     const hknpBody *m_body;
@@ -395,8 +392,8 @@ struct hknpCdBodyBase
 {
     const hknpBody* m_body;
     char m_pad8[0x10];
-    const hknpShape* m_shape;
-    const hknpMaterial* m_quality;
+    const hknpShape* m_rootShape;
+    const hknpMaterial* m_material;
 };
 
 struct hknpCdBody : public hknpCdBodyBase
@@ -483,8 +480,8 @@ void hknpMotionWeldingModifier::postMeshCollideCallback(const hknpSimulationThre
     hkMonitorStream* stream = (hkMonitorStream*)TlsGetValue(hkMonitorStream_m_instance);
     stream->add("TtMotionWelding");
 
-    hkSimdFloat32 accuracyA; accuracyA.setFromHalf(cdBodyA.m_quality->m_weldingTolerance);
-    hkSimdFloat32 accuracyB; accuracyB.setFromHalf(cdBodyB.m_quality->m_weldingTolerance);
+    hkSimdFloat32 accuracyA; accuracyA.setFromHalf(cdBodyA.m_material->m_weldingTolerance);
+    hkSimdFloat32 accuracyB; accuracyB.setFromHalf(cdBodyB.m_material->m_weldingTolerance);
     hkSimdFloat32 accuracyAB; accuracyAB.setMax(accuracyA, accuracyB);
     hkSimdFloat32 motionAccuracy; motionAccuracy.setFromHalf(tl.m_materials[cdBodyB.m_body->m_materialId].m_weldingTolerance);
     hkSimdFloat32 accuracy; accuracy.setMax(accuracyAB, motionAccuracy);
@@ -509,7 +506,7 @@ void hknpMotionWeldingModifier::postMeshCollideCallback(const hknpSimulationThre
                     if (result.m_enum == HK_SUCCESS)
                     {
                         hkVector4f minDistance = g_vectorfConstants_33_m128_f32_0;
-                        hkVector4f radius; radius.setAll(cdBodyA.m_shape->m_convexRadius);
+                        hkVector4f radius; radius.setAll(cdBodyA.m_rootShape->m_convexRadius);
                         const hkSimdFloat32 dot = weldedNormal.dot<3>(manifold.m_normal);
                         hkVector4f delta;
                         delta.setAddMul(manifold.m_normal, weldedNormal, -dot);

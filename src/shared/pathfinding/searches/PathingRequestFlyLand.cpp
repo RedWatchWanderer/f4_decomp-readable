@@ -21,6 +21,7 @@
 #include "enums/BSCRC32.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "NewOverloads.h"
 
 // @f4 0x140794f40  shared/pathfinding/searches/PathingRequestFlyLand.cpp:33
 namespace ns_PathingRequestFlyLand_ctor {
@@ -32,14 +33,15 @@ extern void PathingRequestFly_ctor(void);
 
 uint64_t * PathingRequestFlyLand_ctor(uint64_t *self)
 {
+  fields::PathingRequestFlyLand* pThis = reinterpret_cast<fields::PathingRequestFlyLand*>(self);
   PathingRequestFly_ctor();
   *self = reinterpret_cast<uint64_t>(PathingRequestFlyLand_vftable);
   *(uint32_t *)(self + 0x2c) = 0;
   ((fields::PathingRequestFlyLand *)self)->GroundLocation_x = NiPoint3_ZERO;
-  *(float *)(self + 0x2d) = NiPoint3_ZERO_y;
+  pThis->GroundLocation_y = NiPoint3_ZERO_y;
   ((fields::PathingRequestFlyLand *)self)->GroundLocation_z = NiPoint3_ZERO_z;
   self[0x2e] = 0;
-  *(uint32_t *)(self + 0x2f) = 0;
+  reinterpret_cast<uint32_t&>(pThis->SphereRadius) = 0;
   ((fields::PathingRequestFlyLand *)self)->MaxSearchAttempts = 1;
   *(uint8_t *)&((fields::PathingRequestFlyLand *)self)->bSearchOverrideGoalAngle = 0;
   return self;
@@ -186,7 +188,7 @@ public:
     virtual void v08();
     virtual void v09();
     virtual void WriteUInt8(uint8_t value);
-    virtual void WriteFormID(uint32_t formID);
+    virtual void DoWriteNumericID(uint32_t formID);
 };
 
 void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(const uint32_t* handle, TESObjectREFR** result);
@@ -225,7 +227,7 @@ void PackageData::PathingRequestFlyLand_Write(BSPathingStreamWrite* stream) {
     if (held) {
         formID = held->iFormID;
     }
-    stream->WriteFormID(formID);
+    stream->DoWriteNumericID(formID);
     if (held) {
         held->DecRefCount();
     }
@@ -333,14 +335,14 @@ struct Source {
     virtual void Slot1();
     virtual void Slot2();
     virtual void Slot3();
-    virtual void* GetValue(uint32_t* value);
+    virtual void* DoRead(uint32_t* value);
 };
 
 // Read the source's value into `*areRetValue` (through a local) and pass its status back.
 void* BSPathingStreamRead_ReadEnum_LANDING_TYPE(Source* source, uint32_t* areRetValue)
 {
     uint32_t ivalue;
-    void* status = source->GetValue(&ivalue);
+    void* status = source->DoRead(&ivalue);
     *areRetValue = ivalue;
     return status;
 }
@@ -397,12 +399,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<PathingRequestFlyLand, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -410,10 +406,7 @@ IBSTCreator<BSPathingRequest>* AutoRegisterCreator_PathingRequestFlyLand_ScalarD
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -421,13 +414,7 @@ IBSTCreator<BSPathingRequest>* AutoRegisterCreator_PathingRequestFlyLand_ScalarD
 
 // @f4 0x140795880
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_PathingRequestFlyLand {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingRequest_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestFlyLand(PolymorphicObject* object, uint32_t flags)
@@ -436,12 +423,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestFlyLand(Polymorphic
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -450,13 +432,7 @@ void* AutoRegisterFactory_scalar_deleting_dtor_PathingRequestFlyLand(Polymorphic
 
 // @f4 0x1407958d0
 namespace ns_AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestFlyLand {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char IBSTCreator_BSPathingRequest_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequestFlyLand(PolymorphicObject* object, uint32_t flags)
@@ -465,12 +441,7 @@ void* AutoRegisterSmartPtrDerivedPathingType_scalar_deleting_dtor_PathingRequest
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -487,12 +458,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<PathingRequestFlyLand, BSPathingRequest>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -500,32 +465,21 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_PathingRequestFlyLand_ScalarDel
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
 
 // @f4 0x140795970
 namespace ns_PathingRequestFlyLand_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void PathingRequest_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* PathingRequestFlyLand_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     PathingRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

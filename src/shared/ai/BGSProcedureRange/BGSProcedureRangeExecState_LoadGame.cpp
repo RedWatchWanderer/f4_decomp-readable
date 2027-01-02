@@ -5,10 +5,9 @@
 #include "AITimeStamp.h"
 #include "types/BGSLoadGameBuffer.h"
 #include "BSPathingLocation.h"
+#include "NewOverloads.h"
 typedef uint64_t vfunc_t(...);
 
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 uint8_t * BSActorPathingMessageQueue_scalar_deleting_dtor(uint8_t *, uint32_t);
 bool BGSLoadGameBuffer_LoadFormID_Actor_BSUntypedPointerHandle_21_5(uint8_t *, uint8_t *);
 
@@ -20,15 +19,7 @@ uint8_t BSTArrayBase_ctor(uint8_t *);
 #include "BSSpinLock.h"
 #include <new>
 
-class MemoryManager;
 void BGSProcedureRangeExecState_LoadGame(uint8_t *self,uint8_t *a1,uint8_t *a2);
-class MemoryManager {
-    friend void ::BGSProcedureRangeExecState_LoadGame(uint8_t *self,uint8_t *a1,uint8_t *a2);
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 struct LockPart : BSSpinLock { LockPart() { owningThread = 0; lockCount = 0; } };
 struct BasePart { uint32_t size; BasePart() { BSTArrayBase_ctor((uint8_t *)this); } };
 struct RefCounted { RefCounted() : refCount(0) {} int refCount; uint32_t pad04; };
@@ -52,10 +43,7 @@ void BGSProcedureRangeExecState_LoadGame(uint8_t *self,uint8_t *apLoadGameBuffer
     (*(vfunc_t *)(*(vfunc_t **)(requestStream[0] + 0x68)))(requestStream,self + 0xa0);
     (*(vfunc_t *)(*(vfunc_t **)(requestStream[0] + 0x68)))(requestStream,self + 0xb8);
     if (((fields::BGSProcedureRangeExecState *)self)->eState - 1U <= 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            ::MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), (uint32_t *)&MemoryManager_Instance_uiinitFence);
-        }
-        v2 = ((uint8_t *)(((::MemoryManager *)((uint8_t *)&MemoryManager_Instance_cbuffer))->Allocate(0x38, 0, false)));
+        v2 = ((uint8_t *)(operator new(0x38)));
         v2 = v2 ? (uint8_t *)new (v2) Queue : 0;
         this_00 = *(uint8_t * *)&((fields::BGSProcedureRangeExecState *)self)->spMessageQueue_pPtr;
         if (v2 != this_00) {

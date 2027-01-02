@@ -11,6 +11,7 @@
 #include "Setting.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSPointerHandle.h"
 #include "BSHandleRefObject.h"
 #include "NiPointer.h"
@@ -126,15 +127,15 @@ void MemoryManager_Deallocate(uint64_t, uint64_t, uint64_t);
 void DetectionManager_Destroy(void)
 
 {
-  int64_t value1 = pDetectionManager;
+  int64_t oldDetectionManager = pDetectionManager;
   if (pDetectionManager != 0) {
     BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_dtor(pDetectionManager + 0x38);
-    BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_dtor((uint64_t)(value1 + 0x20));
-    BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_dtor((uint64_t)(value1));
+    BSTArray_NiPointer_DetectionState_BSTArrayHeapAllocator_dtor((uint64_t)(oldDetectionManager + 0x20));
+    BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_dtor((uint64_t)(oldDetectionManager));
     if (MemoryManager_Instance_uiinitFence != 2) {
       MemoryManager_UpdateInitState(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),reinterpret_cast<uintptr_t>(&MemoryManager_Instance_uiinitFence));
     }
-    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(value1),(uint64_t)(0));
+    MemoryManager_Deallocate(reinterpret_cast<uintptr_t>(MemoryManager_Instance_cbuffer),(uint64_t)(oldDetectionManager),(uint64_t)(0));
   }
   pDetectionManager = 0;
 }
@@ -962,48 +963,21 @@ void DetectionManager_dtor(DetectionManager* apThis)
 }   // namespace ns_DetectionManager_dtor
 
 // @f4 0x140f612e0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_ActorKnowledge_operator_assign_DetectionManager(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<ActorKnowledge>& NiPointer<ActorKnowledge>::operator=(const NiPointer<ActorKnowledge>&);
+
 
 // @f4 0x140f61320  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_DetectionState_operator_assign_DetectionManager(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_DetectionState_operator_assign {
+// Only the counted base of the class matters here.
+class DetectionState : public NiRefObject {};
+}   // namespace ns_NiPointer_DetectionState_operator_assign
+template NiPointer<ns_NiPointer_DetectionState_operator_assign::DetectionState>&
+    NiPointer<ns_NiPointer_DetectionState_operator_assign::DetectionState>::operator=(
+        const NiPointer<ns_NiPointer_DetectionState_operator_assign::DetectionState>&);
+
 
 // @f4 0x140f613b0
 namespace ns_NiPointer_DetectionState_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
-
 struct DetectionState {
     virtual void Destroy();
     virtual void DeleteThis();
@@ -1024,9 +998,7 @@ NiPointer_DetectionState* NiPointer_DetectionState_scalar_deleting_dtor(NiPointe
     }
 
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, holder, 0);
+        operator delete(holder);
     }
 
     return holder;
@@ -1035,10 +1007,6 @@ NiPointer_DetectionState* NiPointer_DetectionState_scalar_deleting_dtor(NiPointe
 
 // @f4 0x140f61420
 namespace ns_DetectionManager_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct Member20
 {
 	char data[0x18];
@@ -1065,9 +1033,7 @@ DetectionManager* DetectionManager_scalar_deleting_dtor(DetectionManager* apThis
 	BSTArray_NiPointer_ActorKnowledge_BSTArrayHeapAllocator_dtor(apThis);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -1570,12 +1536,12 @@ struct Object
 
 struct Object2
 {
-    ActorKnowledge* m0;
+    ActorKnowledge* m_pObject;
 };
 
 struct Object3
 {
-    Object4* m0;
+    Object4* m_pObject;
 };
 
 struct Object4
@@ -1597,20 +1563,20 @@ bool BSTPriorityQueue_Peek_NiPointer(Object* arElement, Object2* apArg1)
     {
         return false;
     }
-    Object3* value3 = arElement->HeapArray_pBuffer;
-    if (apArg1->m0 != (void*)value3->m0)
+    Object3* heapArrayBuffer = arElement->HeapArray_pBuffer;
+    if (apArg1->m_pObject != (void*)heapArrayBuffer->m_pObject)
     {
-        void* value4 = value3->m0;
-        ActorKnowledge* value5 = apArg1->m0;
-        if (value3->m0 != 0)
+        void* value4 = heapArrayBuffer->m_pObject;
+        ActorKnowledge* value5 = apArg1->m_pObject;
+        if (heapArrayBuffer->m_pObject != 0)
         {
-            void* value2 = apArg1->m0;
-            void* value6 = value3->m0;
-            _InterlockedIncrement((long*)&value3->m0->m8);
+            void* value2 = apArg1->m_pObject;
+            void* value6 = heapArrayBuffer->m_pObject;
+            _InterlockedIncrement((long*)&heapArrayBuffer->m_pObject->m8);
             value4 = value6;
             value5 = (ActorKnowledge*)value2;
         }
-        apArg1->m0 = (ActorKnowledge*)value4;
+        apArg1->m_pObject = (ActorKnowledge*)value4;
         if (value5 != 0)
         {
             long result = _InterlockedExchangeAdd((long*)&value5->m_uiRefCount, -1);
@@ -1642,12 +1608,12 @@ struct Object
 
 struct Object2
 {
-    ActorKnowledge* m0;
+    ActorKnowledge* m_pObject;
 };
 
 struct Object3
 {
-    Object4* m0;
+    Object4* m_pObject;
 };
 
 struct Object4
@@ -1670,20 +1636,20 @@ bool BSTBinaryHeap_PeekImpl_NiPointer(Object* arElement, Object2* apArg1)
     {
         return false;
     }
-    Object3* value3 = arElement->HeapArray_pBuffer;
-    if (apArg1->m0 != (void*)value3->m0)
+    Object3* heapArrayBuffer = arElement->HeapArray_pBuffer;
+    if (apArg1->m_pObject != (void*)heapArrayBuffer->m_pObject)
     {
-        void* value4 = value3->m0;
-        ActorKnowledge* value5 = apArg1->m0;
-        if (value3->m0 != 0)
+        void* value4 = heapArrayBuffer->m_pObject;
+        ActorKnowledge* value5 = apArg1->m_pObject;
+        if (heapArrayBuffer->m_pObject != 0)
         {
-            void* value2 = apArg1->m0;
-            void* value6 = value3->m0;
-            _InterlockedIncrement((long*)&value3->m0->m8);
+            void* value2 = apArg1->m_pObject;
+            void* value6 = heapArrayBuffer->m_pObject;
+            _InterlockedIncrement((long*)&heapArrayBuffer->m_pObject->m8);
             value4 = value6;
             value5 = (ActorKnowledge*)value2;
         }
-        apArg1->m0 = (ActorKnowledge*)value4;
+        apArg1->m_pObject = (ActorKnowledge*)value4;
         if (value5 != 0)
         {
             long result = _InterlockedExchangeAdd((long*)&value5->m_uiRefCount, -1);

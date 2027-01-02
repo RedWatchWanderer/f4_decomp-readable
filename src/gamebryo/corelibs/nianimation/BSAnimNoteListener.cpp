@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "NiPoint3.h"
 #include <float.h>
@@ -72,7 +73,7 @@ void NiFree_NiMemoryDefines(__int64);
 void BSAnimNoteListener_dtor(__int64 obj)
 {
     __int64 count;
-    unsigned int value2;
+    unsigned int oldReceiverSize;
     __int64 value3;
     __int64 value4;
     __int64 ptr;
@@ -80,11 +81,11 @@ void BSAnimNoteListener_dtor(__int64 obj)
     if (uiRecASize != 0) {
         count = uiRecASize;
         do {
-            value2 = *&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize;
-            if ((unsigned short)value2 == 0) {
+            oldReceiverSize = *&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize;
+            if ((unsigned short)oldReceiverSize == 0) {
                 value3 = 0;
             } else {
-                value4 = (unsigned int)(unsigned short)((unsigned short)value2 - 1);
+                value4 = (unsigned int)(unsigned short)((unsigned short)oldReceiverSize - 1);
                 ptr = *(__int64 *)&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_pBase;
                 *&((fields::BSAnimNoteListener *)obj)->ReceiverA_m_usSize = (unsigned short)value4;
                 value3 = *(__int64*)(ptr + value4 * 8);
@@ -109,11 +110,7 @@ void BSAnimNoteListener_dtor(__int64 obj)
 namespace ns_BSAnimNoteListener_Register {
 class BSAnimNoteListener;
 
-class IBSAnimNoteReceiver
-{
-public:
-    virtual ~IBSAnimNoteReceiver();
-};
+class IBSAnimNoteReceiver;
 
 namespace BSAnimNote
 {
@@ -230,7 +227,7 @@ bool BSAnimNoteListener::Register(BSAnimNote::AnimNoteType aeType, IBSAnimNoteRe
 
 // @f4 0x141c27020  gamebryo/corelibs/nianimation/BSAnimNoteListener.cpp:66
 namespace ns_BSAnimNoteListener_Unregister {
-struct IBSAnimNoteReceiver {};
+class IBSAnimNoteReceiver;
 
 namespace BSAnimNote
 {
@@ -260,13 +257,6 @@ struct BSAnimNoteListener
     bool Unregister(BSAnimNote::AnimNoteType aeType, IBSAnimNoteReceiver* apReceiver);
 };
 
-extern "C" {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-}
-
-void MemoryManager_UpdateInitState(void* pool, unsigned* initState);
-void MemoryManager_Deallocate(void* pool, void* block, bool freeBlock);
 void NiTArray_Compact(BSAnimNoteListener* array);
 
 // src: PC_PDB_2019 0x141c27020
@@ -303,9 +293,7 @@ bool BSAnimNoteListener::Unregister(BSAnimNote::AnimNoteType aeType, IBSAnimNote
             pReceiverType = ptr;
         }
 
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pReceiverType, false);
+        operator delete(pReceiverType);
         NiTArray_Compact(this);
         return true;
     }
@@ -316,10 +304,6 @@ bool BSAnimNoteListener::Unregister(BSAnimNote::AnimNoteType aeType, IBSAnimNote
 
 // @f4 0x141c27100  gamebryo/corelibs/nianimation/BSAnimNoteListener.cpp:84
 namespace ns_BSAnimNoteListener_UnregisterAll {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, uint32_t*) throw();
-
 struct BSAnimNoteListener {
     char pad0[8];
     void** ReceiverA_m_pBase;       // 0x08
@@ -352,9 +336,7 @@ bool BSAnimNoteListener::BSAnimNoteListener_UnregisterAll()
         size_t n = uiRecASize;
         do {
             void* item = Pop();
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(item, false);
+            operator delete(item);
         } while (--n);
         return true;
     }
@@ -371,24 +353,21 @@ public:
 
 void BSAnimNoteListener_Update(uint64_t self, uint64_t apNote)
 {
-    const uint16_t value231 = *reinterpret_cast<const uint16_t*>(self + 0x12);
-    if (static_cast<uint16_t>(0) >= value231) {
+    const uint16_t receiverSize = *reinterpret_cast<const uint16_t*>(self + 0x12);
+    if (static_cast<uint16_t>(0) >= receiverSize) {
         return;
     } else {
-        uint32_t loopValue1 = 0;
+        uint32_t ui = 0;
         for (;;) {
             const uint64_t value321 = *reinterpret_cast<const uint64_t*>(self + 0x8);
-            const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value321 + (static_cast<uint64_t>(loopValue1) * 8));
+            const uint64_t value361 = *reinterpret_cast<const uint64_t*>(value321 + (static_cast<uint64_t>(ui) * 8));
             const uint32_t value401 = *reinterpret_cast<const uint32_t*>(apNote + 0x10);
             const uint32_t value431 = *reinterpret_cast<const uint32_t*>(value361);
             if (value431 == value401) {
-                const uint64_t value471 = *reinterpret_cast<const uint64_t*>(value361 + 0x8);
-                const uint64_t value541 = *reinterpret_cast<const uint64_t*>(value471);
-                reinterpret_cast<DispatchInterface_39*>(value471)->Update(apNote);
+                reinterpret_cast<DispatchInterface_39*>(*reinterpret_cast<const uint64_t*>(value361 + 0x8))->Update(apNote);
             }
-            const uint16_t value601 = *reinterpret_cast<const uint16_t*>(self + 0x12);
-            loopValue1 = (loopValue1 + 1);
-            if (loopValue1 < static_cast<uint32_t>(value601)) {
+            ui = (ui + 1);
+            if (ui < static_cast<uint32_t>(*reinterpret_cast<const uint16_t*>(self + 0x12))) {
                 continue;
             } else {
                 return;
@@ -470,9 +449,6 @@ NiTPrimitiveArray_BSAnimNoteListener_BSAnimReceiverType_ptr* ConstructNiTPrimiti
 
 // @f4 0x141c27360
 namespace ns_NiTArray_scalar_deleting_dtor_BSAnimNoteListener {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_BSAnimNoteListener;
 
 struct NiTArray {
@@ -481,8 +457,6 @@ struct NiTArray {
 };
 
 void NiFree_NiMemoryDefines(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTArray_scalar_deleting_dtor_BSAnimNoteListener(NiTArray* self, uint32_t flags)
@@ -492,12 +466,7 @@ void* NiTArray_scalar_deleting_dtor_BSAnimNoteListener(NiTArray* self, uint32_t 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        operator delete(self);
     }
 
     return self;
@@ -506,9 +475,6 @@ void* NiTArray_scalar_deleting_dtor_BSAnimNoteListener(NiTArray* self, uint32_t 
 
 // @f4 0x141c273d0
 namespace ns_NiTPrimitiveArray_scalar_deleting_dtor_BSAnimNoteListener {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_vftable_BSAnimNoteListener;
 
 struct NiTPrimitiveArray_BSAnimNoteListener_BSAnimReceiverType_ptr {
@@ -517,8 +483,6 @@ struct NiTPrimitiveArray_BSAnimNoteListener_BSAnimReceiverType_ptr {
 };
 
 void NiFree_NiMemoryDefines(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTPrimitiveArray_scalar_deleting_dtor_BSAnimNoteListener(NiTPrimitiveArray_BSAnimNoteListener_BSAnimReceiverType_ptr* self, uint32_t flags)
@@ -528,12 +492,7 @@ void* NiTPrimitiveArray_scalar_deleting_dtor_BSAnimNoteListener(NiTPrimitiveArra
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        operator delete(self);
     }
 
     return self;

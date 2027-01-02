@@ -4,6 +4,7 @@
 #include <intrin.h>
 #include "types/QueuedChildren.h"
 #include "NiPointer.h"
+#include "NewOverloads.h"
 
 // @f4 0x141ca7bd0  bsmain/QueuedFiles.cpp:64
 namespace ns_QueuedFile_ctor {
@@ -123,12 +124,6 @@ inline long AtomicDecrement(volatile long* value)
 }
 
 
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 class IOTask
 {
 public:
@@ -149,12 +144,6 @@ public:
     char pad[8];
     Inner pChildrenA;    // 0x08
 
-    static void operator delete(void* memory)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
-    }
 };
 
 class QueuedFileBase_IOTask_dtor

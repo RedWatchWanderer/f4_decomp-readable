@@ -173,8 +173,7 @@ uint64_t BGSLoadGameBuffer_LoadDataEndian(BGSLoadGameBuffer*, uint64_t, uint32_t
 
 uint8_t AnimationStreamLoadGame_ReadImpl_float(layout::AnimationStreamLoadGame* self, uint64_t arfFloat)
 {
-    BGSLoadGameBuffer* value1 = self->apLoadGameBuffer;
-    BGSLoadGameBuffer_LoadDataEndian(value1, arfFloat, 4, 4);
+    BGSLoadGameBuffer_LoadDataEndian(self->apLoadGameBuffer, arfFloat, 4, 4);
     return 1;
 }
 }   // namespace ns_AnimationStreamLoadGame_ReadImpl_float
@@ -756,8 +755,7 @@ public:
 
 uint8_t AnimationStreamSaveGame_WriteImpl_SubgraphIdentifier(uint64_t self, SubgraphIdentifier* arIdentifierC)
 {
-    const uint64_t value1 = arIdentifierC->ulIdentifier;
-    uint64_t outputValue1 = value1;
+    uint64_t outputValue1 = arIdentifierC->ulIdentifier;
     reinterpret_cast<DispatchInterface_14*>(self)->WriteImpl(reinterpret_cast<uintptr_t>(&outputValue1));
     return 1;
 }

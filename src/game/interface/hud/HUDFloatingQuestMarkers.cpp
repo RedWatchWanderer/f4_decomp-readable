@@ -12,6 +12,7 @@
 #include <new>
 #include "BSScrapArray.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/ArrayCount.h"
 #include "shared/EntryManager.h"
 #include "shared/ManagedObject.h"
@@ -108,8 +109,7 @@ void HUDComponentBase_SetWidgetDisplayEnabled(HUDFloatingQuestMarkers*, unsigned
 HUDFloatingQuestMarkers* HUDFloatingQuestMarkers_ctor(HUDFloatingQuestMarkers* apThis, unsigned __int64 arFlashObject, unsigned __int64 apMemberName)
 {
 	unsigned __int64 fQMModesA = nsHUDModes_QFQMModesA();
-	unsigned __int64 v0 = fQMModesA;
-	HUDComponentBase_ctor(apThis, arFlashObject, apMemberName, v0);
+	HUDComponentBase_ctor(apThis, arFlashObject, apMemberName, fQMModesA);
 	apThis->pVtable = HUDFloatingQuestMarkers_vftable_BSGFxDisplayObject;
 	apThis->pVtable50 = HUDFloatingQuestMarkers_vftable_BSTEventSink;
 	BSTArrayHeapAllocator_ctor(&apThis->FloatingQuestMarkersA);
@@ -152,142 +152,7 @@ extern "C" void HUDFloatingQuestMarkers_UpdateDisplayObject(HUDFloatingQuestMark
 // @f4 0x140a36db0  game/interface/hud/HUDFloatingQuestMarkers.cpp:82
 namespace ns_HUDFloatingQuestMarkers_SetColor {
 namespace Scaleform {
-namespace GFx {
-
-// A value passed between the game and its Scaleform movies.  src: modding community (Buffout 4 PDB)
-class Value {
-public:
-    enum ValueType {
-        VT_Undefined = 0,
-        VT_Null = 1,
-        VT_Boolean = 2,
-        VT_Int = 3,
-        VT_UInt = 4,
-        VT_Number = 5,
-        VT_String = 6,
-        VT_StringW = 7,
-        VT_Object = 8,
-        VT_Array = 9,
-        VT_DisplayObject = 10,
-        VT_Closure = 11,
-        VTC_ManagedBit = 0x40,
-        VTC_ConvertBit = 0x80,
-        VTC_TypeMask = VTC_ConvertBit | 0x0F
-    };
-
-    // The movie side of a managed value.  src: modding community (Buffout 4 PDB)
-    class ObjectInterface {
-    public:
-        // Scaleform::GFx::Value::ObjectInterface::SetMember  // src: modding community (Buffout 4 PDB)
-        bool Scaleform_GFx_Value_ObjectInterface_SetMember(void* data, const char* name, const Value& value, bool isDisplayObject);
-        // Scaleform::GFx::Value::ObjectInterface::GetMember  // src: modding community (Buffout 4 PDB)
-        bool Scaleform_GFx_Value_ObjectInterface_GetMember(void* data, const char* name, Value* value, bool isDisplayObject);
-        // Scaleform::GFx::Value::ObjectInterface::Invoke  // src: modding community (Buffout 4 PDB)
-        bool Scaleform_GFx_Value_ObjectInterface_Invoke(void* data, Value* result, const char* name, const Value* args, uint64_t count,
-                           bool isDisplayObject);
-        // Scaleform::GFx::Value::ObjectInterface::GetElement  // src: modding community (Buffout 4 PDB)
-        bool Scaleform_GFx_Value_ObjectInterface_GetElement(void* data, uint32_t index, Value* value);
-        // Scaleform::GFx::Value::ObjectInterface::ObjectAddRef  // src: modding community (Buffout 4 PDB)
-        void Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(Value* value, void* data);
-        // Scaleform::GFx::Value::ObjectInterface::ObjectRelease  // src: modding community (Buffout 4 PDB)
-        void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(Value* value, void* data);
-    };
-
-    union ValueUnion {
-        int32_t IValue;
-        uint32_t UIValue;
-        double NValue;
-        bool BValue;
-        const char* pString;
-        const char** pStringManaged;
-        void* pData;
-    };
-
-    Value() : pObjectInterface(0), Type(VT_Undefined) {}
-    Value(bool v) : pObjectInterface(0), Type(VT_Boolean) { mValue.BValue = v; }
-    Value(int32_t v) : pObjectInterface(0), Type(VT_Int) { mValue.IValue = v; }
-    Value(uint32_t v) : pObjectInterface(0), Type(VT_UInt) { mValue.UIValue = v; }
-    Value(double v) : pObjectInterface(0), Type(VT_Number) { mValue.NValue = v; }
-    Value(const char* v) : pObjectInterface(0), Type(VT_String) { mValue.pString = v; }
-
-    ~Value()
-    {
-        if (IsManagedValue()) {
-            ReleaseManagedValue();
-        }
-        Type = VT_Undefined;
-    }
-
-    bool IsManagedValue() const { return (Type & VTC_ManagedBit) != 0; }
-    bool IsArray() const { return (Type & VTC_TypeMask) == VT_Array; }
-    bool IsNull() const { return (Type & VTC_TypeMask) == VT_Null; }
-    bool IsObject() const
-    {
-        uint32_t type = Type & VTC_TypeMask;
-        return type == VT_Object || type == VT_Array || type == VT_DisplayObject || type == VT_Closure;
-    }
-    bool IsDisplayObject() const { return (Type & VTC_TypeMask) == VT_DisplayObject; }
-    bool GetBool() const { return mValue.BValue; }
-    const char* GetString() const { return IsManagedValue() ? *mValue.pStringManaged : mValue.pString; }
-
-    void SetUndefined()
-    {
-        if (IsManagedValue()) {
-            ReleaseManagedValue();
-        }
-        Type = VT_Undefined;
-    }
-
-    void SetNumber(double v)
-    {
-        if (IsManagedValue()) {
-            ReleaseManagedValue();
-        }
-        Type = VT_Number;
-        mValue.NValue = v;
-    }
-
-    void SetBoolean(bool v)
-    {
-        if (IsManagedValue()) {
-            ReleaseManagedValue();
-        }
-        Type = VT_Boolean;
-        mValue.BValue = v;
-    }
-
-    void AcquireManagedValue(const Value& src)
-    {
-        pObjectInterface = src.pObjectInterface;
-        pObjectInterface->Scaleform_GFx_Value_ObjectInterface_ObjectAddRef(this, mValue.pData);
-    }
-    void ReleaseManagedValue()
-    {
-        pObjectInterface->Scaleform_GFx_Value_ObjectInterface_ObjectRelease(this, mValue.pData);
-        pObjectInterface = 0;
-    }
-
-    bool SetMember(const char* name, const Value& value)
-    {
-        return pObjectInterface->Scaleform_GFx_Value_ObjectInterface_SetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-    bool Invoke(const char* name, Value* result, const Value* args, uint64_t count)
-    {
-        return pObjectInterface->Scaleform_GFx_Value_ObjectInterface_Invoke(mValue.pData, result, name, args, count, IsDisplayObject());
-    }
-    bool GetElement(uint32_t index, Value* value) const { return pObjectInterface->Scaleform_GFx_Value_ObjectInterface_GetElement(mValue.pData, index, value); }
-    bool GetMember(const char* name, Value* value) const
-    {
-        return pObjectInterface->Scaleform_GFx_Value_ObjectInterface_GetMember(mValue.pData, name, value, IsDisplayObject());
-    }
-
-    ObjectInterface* pObjectInterface;
-    ValueType Type;
-    ValueUnion mValue;
-    uint64_t DataAux;  // src: reasoned (copied at +0x18)
-};
-
-}  // namespace GFx
+  // namespace GFx
 }  // namespace Scaleform
 
 // The HUD colors.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -561,15 +426,11 @@ uint32_t EntryArray::BSTArray_Add_unique_ptr_HUDFloatingQuestMarkers_QuestMarker
 // @f4 0x140a37890  bsmenu/components/BSGFxDisplayObject.h:72
 namespace ns_BSGFxDisplayObject_AddChild_HUDFloatingQuestMarkers {
 // Globals used by the function.
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;            // MemoryManager init fence
-extern "C" unsigned char MemoryManager_Instance_cbuffer[];         // MemoryManager instance
 extern "C" const unsigned char BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable[];   // allocator functor vtable
 extern "C" const unsigned char HUDFloatingQuestMarkers_QuestMarker_vftable_BSGFxDisplayObject[];   // QuestMarker display-object vtable
 extern "C" const unsigned char HUDFloatingQuestMarkers_QuestMarker_vftable_BSTEventSink[];   // QuestMarker event-sink vtable
 
 // Callees.  src: PDB 1.10.155
-void MemoryManager_UpdateInitState(unsigned char* instance, unsigned int* pFence);            // MemoryManager::UpdateInitState
-void* MemoryManager_Allocate(unsigned char* instance, uint32_t size, uint32_t align, bool zeroed);  // MemoryManager::Allocate
 void BSGFxShaderFXTarget_ctor_BSGFxDisplayObject(void* object, void* parent, const void* arInit);           // BSGFxShaderFXTarget::BSGFxShaderFXTarget
 void HUDMarkerData_ctor(void* markerData);                                        // HUDMarkerData::HUDMarkerData
 void BSFixedStringCS_ctor(void* string);                                            // BSFixedStringCS::BSFixedStringCS
@@ -594,10 +455,7 @@ struct QuestMarker {
 // BSGFxDisplayObject::AddChild<...>  src: PDB 1.10.155
 QuestMarker* BSGFxDisplayObject_AddChild_HUDFloatingQuestMarkers(void* parent, BSTArray<QuestMarker*, BSTArrayHeapAllocator>* arArray, const void* arInit)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    QuestMarker* marker = (QuestMarker*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xF8, 0, false);
+    QuestMarker* marker = (QuestMarker*)operator new(0xF8);
     if (marker != nullptr)
     {
         BSGFxShaderFXTarget_ctor_BSGFxDisplayObject(marker, parent, arInit);
@@ -804,11 +662,6 @@ struct std_unique_ptr_HUDFloatingQuestMarkers_QuestMarker {
     QuestMarker* _Myptr;
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one owned object, written out).
 // Deletes the object, and returns the holder's memory to the engine heap when bit 0 of flags is set.
 std_unique_ptr_HUDFloatingQuestMarkers_QuestMarker* std_unique_ptr_scalar_deleting_dtor_HUDFloatingQuestMarkers(std_unique_ptr_HUDFloatingQuestMarkers_QuestMarker* holder, uint32_t flags)
@@ -817,10 +670,7 @@ std_unique_ptr_HUDFloatingQuestMarkers_QuestMarker* std_unique_ptr_scalar_deleti
         delete holder->_Myptr;
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -828,11 +678,6 @@ std_unique_ptr_HUDFloatingQuestMarkers_QuestMarker* std_unique_ptr_scalar_deleti
 
 // @f4 0x140a37fe0
 namespace ns_HUDFloatingQuestMarkers_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (HUDFloatingQuestMarkers), seen only as the member destroyed at +0xf8.
 struct HUDFloatingQuestMarkers {
     char unk000[0xf8];
@@ -849,10 +694,7 @@ void* HUDFloatingQuestMarkers_scalar_deleting_dtor(HUDFloatingQuestMarkers* obje
     BSTArray_dtor_HUDFloatingQuestMarkers(object->FloatingQuestMarkersA_pBuffer);
     HUDComponentBase_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -860,11 +702,6 @@ void* HUDFloatingQuestMarkers_scalar_deleting_dtor(HUDFloatingQuestMarkers* obje
 
 // @f4 0x140a38050
 namespace ns_HUDFloatingQuestMarkers_QuestMarker_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (HUDFloatingQuestMarkers::QuestMarker), seen only as the member destroyed at +0xe8.
 struct QuestMarker {
     char unk000[0xe8];
@@ -881,10 +718,7 @@ void* HUDFloatingQuestMarkers_QuestMarker_scalar_deleting_dtor(QuestMarker* obje
     BSFixedStringCS_dtor(object->MajorFrameLabel);
     BSGFxShaderFXTarget_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

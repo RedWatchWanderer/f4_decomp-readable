@@ -3,6 +3,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include <intrin.h>
 #include "Actor.h"
@@ -198,10 +199,10 @@ uint8_t ActorUtils_PlayerCanStimpak(layout::TESObjectREFR* arActor)
   uint64_t instanceData;
   char value3;
 
-  int64_t value2 = KeywordPlayerCanStimpak_pForm;
+  int64_t form = KeywordPlayerCanStimpak_pForm;
   if (KeywordPlayerCanStimpak_pForm != 0) {
     instanceData = ExtraDataList_GetInstanceData((uint64_t)(arActor->spExtraList.pPtr));
-    value3 = (char)(reinterpret_cast<IKeywordFormBase*>(reinterpret_cast<int64_t>(arActor) + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(value2), reinterpret_cast<const TBO_InstanceData*>(instanceData)));
+    value3 = (char)(reinterpret_cast<IKeywordFormBase*>(reinterpret_cast<int64_t>(arActor) + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(form), reinterpret_cast<const TBO_InstanceData*>(instanceData)));
     if (value3 != '\0') {
       value3 = (char)(ActorUtils_IsRobot((uint64_t)(arActor)));
       if (value3 == '\0') {
@@ -222,14 +223,14 @@ uint8_t ActorUtils_IsRobot(layout::TESObjectREFR* arActor)
 
 {
   uint64_t instanceData;
-  char value3;
+  char hasKeyword;
 
   int64_t value1 = BSTSingletonImplicit_BGSDefaultObjectManager_QInstance();
   value1 = *(int64_t *)(value1 + 0x850);
   if (value1 != 0) {
     instanceData = ExtraDataList_GetInstanceData((uint64_t)(arActor->spExtraList.pPtr));
-    value3 = (char)(reinterpret_cast<IKeywordFormBase*>(reinterpret_cast<int64_t>(arActor) + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(value1), reinterpret_cast<const TBO_InstanceData*>(instanceData)));
-    if (value3 != '\0') {
+    hasKeyword = (char)(reinterpret_cast<IKeywordFormBase*>(reinterpret_cast<int64_t>(arActor) + 0x50)->HasKeyword(reinterpret_cast<const BGSKeyword*>(value1), reinterpret_cast<const TBO_InstanceData*>(instanceData)));
+    if (hasKeyword != '\0') {
       return 1;
     }
   }
@@ -564,7 +565,7 @@ public:
     virtual void LoadObjectBound();
     virtual void SavePreviewTransform();
     virtual void LoadPreviewTransform();
-    virtual bool IsRunning(); // slot 46
+    virtual bool IsBoundObject(); // slot 46
 
     uint8_t  unk08[0xC];
     uint32_t iFormID; // 0x14
@@ -583,7 +584,7 @@ struct TESObjectREFR
 bool TESObjectREFR::ActorUtils_HasRepairKits()
 {
     TESForm* prepairKit = RepairKitObject_pForm;
-    if (prepairKit && prepairKit->IsRunning() && TESObjectREFR_HasObjectId(prepairKit->iFormID, NULL))
+    if (prepairKit && prepairKit->IsBoundObject() && TESObjectREFR_HasObjectId(prepairKit->iFormID, NULL))
         return true;
     return false;
 }
@@ -592,13 +593,6 @@ bool TESObjectREFR::ActorUtils_HasRepairKits()
 // @f4 0x140ca57c0  game/misc/ActorUtils.cpp:173
 namespace ns_ActorUtils_HasHealObject {
 
-
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apData) const;
-};
 
 class TESForm
 {
@@ -747,13 +741,6 @@ namespace ns_ActorUtils_IsIncorrectHealObject {
 class TESBoundObject;
 
 
-class IKeywordFormBase
-{
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword* apKeyword, const TBO_InstanceData* apInstanceData) const;
-};
-
 class TESObjectREFR
 {
 public:
@@ -813,10 +800,9 @@ void ActorUtils_GetBodyPart3D_BGSBodyPartData(char*, char*, char*, uint8_t);
 // src: reasoned name (a short helper written out from its behaviour; its real name is not known yet).
 void ActorUtils_GetBodyPart3D_Actor(char* arActor, char* arePart, bool abCheckFirst, bool abTarget)
 {
-    char* result2 = reinterpret_cast<char*>(reinterpret_cast<Actor*>(arActor)->Get3D(abCheckFirst));
-    if (result2 != 0) {
-        char* result3 = Actor_GetBodyPartData(arActor);
-        ActorUtils_GetBodyPart3D_BGSBodyPartData(result3, result2, arePart, abTarget);
+    char* p3d = reinterpret_cast<char*>(reinterpret_cast<Actor*>(arActor)->Get3D(abCheckFirst));
+    if (p3d != 0) {
+        ActorUtils_GetBodyPart3D_BGSBodyPartData(Actor_GetBodyPartData(arActor), p3d, arePart, abTarget);
     }
 }
 }   // namespace ns_ActorUtils_GetBodyPart3D_Actor
@@ -1210,12 +1196,6 @@ namespace ns_ActorUtils_ChangeAnimFlavor {
 class Actor;
 class AIProcess;
 
-
-class IKeywordFormBase {
-public:
-    virtual ~IKeywordFormBase();
-    virtual bool HasKeyword(const BGSKeyword *apKeyword, const TBO_InstanceData *apData) const;
-};
 
 enum ArchetypePendingChangeType : unsigned char {};
 
@@ -1839,21 +1819,17 @@ namespace ns_ActorUtils_lambda_006c0694_operator_call {
 uint32_t ActorUtils_lambda_006c0694_operator_call(char* self, char* apKeyword)
 {
     if (apKeyword != 0) {
-        char* result2 = (char *)((BGSKeyword *)apKeyword)->GetFormEditorID();
-        if (result2 != 0) {
+        char* formEditorID = (char *)((BGSKeyword *)apKeyword)->GetFormEditorID();
+        if (formEditorID != 0) {
             char* value3 = *reinterpret_cast<char**>(self);
-            char* value4 = *reinterpret_cast<char**>((value3 + 0x50));
             uint8_t result5 = (*reinterpret_cast<uint8_t (***)(char*, char*, uint32_t)>((value3 + 0x50)))[1]((value3 + 0x50), apKeyword, 0);
             if (result5 != 0) {
-                char* value6 = *reinterpret_cast<char**>((self + 0x8));
-                *reinterpret_cast<char**>(value6) = apKeyword;
+                *reinterpret_cast<char**>(*reinterpret_cast<char**>((self + 0x8))) = apKeyword;
             }
         }
     }
-    char* value9 = *reinterpret_cast<char**>((self + 0x8));
-    char* value10 = *reinterpret_cast<char**>(value9);
-    bool value11 = value10 == 0;
-    return value11;
+    char* value10 = *reinterpret_cast<char**>(*reinterpret_cast<char**>((self + 0x8)));
+    return value10 == 0;
 }
 }   // namespace ns_ActorUtils_lambda_006c0694_operator_call
 
@@ -1913,7 +1889,6 @@ uint32_t ActorUtils_lambda_27bc849b_operator_call(char* self, char* arData, void
     char* value1 = *reinterpret_cast<char**>(self);
     float value2 = *reinterpret_cast<float*>((arData + 0x8));
     char* value3 = *reinterpret_cast<char**>(arData);
-    char* value4 = *reinterpret_cast<char**>((value1 + 0x58));
     (*reinterpret_cast<void (***)(char*, char*, float, void*)>((value1 + 0x58)))[5]((value1 + 0x58), value3, value2, arg3);
     return 1;
 }
@@ -1921,6 +1896,12 @@ uint32_t ActorUtils_lambda_27bc849b_operator_call(char* self, char* arData, void
 
 // @f4 0x140ca7600  game/misc/ActorUtils.cpp:662
 namespace ns_ActorUtils_lambda_f91bca49_operator_call {
+struct EquippedItem
+{
+    char pad0[0x10];
+    void* pEquipSlot; // +0x10
+};
+
 extern "C" bool BGSEquipSlot_ConditionRequired(void* self, void* arg);
 extern "C" void ActorEquipManager_UnequipSlot(void* a, void* b, void* c, bool d, bool e);
 extern "C" void* BSTSingletonSDMBase_pinstanceS_ActorEquipManager;
@@ -1932,7 +1913,7 @@ struct Cls {
 
 extern "C" uint32_t ActorUtils_lambda_f91bca49_operator_call(Cls* self, void* arEquippedItem)
 {
-    void* rdi = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(arEquippedItem) + 0x10);
+    void* rdi = reinterpret_cast<EquippedItem*>(arEquippedItem)->pEquipSlot;
     void* rdx = self->arCondition;
     if (BGSEquipSlot_ConditionRequired(rdi, rdx)) {
         ActorEquipManager_UnequipSlot(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, self->arActor, rdi, true, false);
@@ -3878,8 +3859,7 @@ char* DamageResistanceCollector_ctor(DamageResistanceCollector* self, Actor* arA
 {
     self->pCondition = reinterpret_cast<const ActorValueInfo*>(arInfo);
     self->fTotalResistance = 0.0f;
-    AIProcess* value1 = arActor->pCurrentProcess;
-    if (value1 != 0) {
+    if (arActor->pCurrentProcess != 0) {
         TESObjectREFR_ForEachEquippedItem_DamageResistanceCollector(reinterpret_cast<char*>(arActor), self);
     }
     return reinterpret_cast<char*>(self);
@@ -4140,17 +4120,17 @@ BSContainer::ForEachResult ResistanceCollection::operator()(TESForm const* apFor
     {
         ScatterTable* table = &resistances;
         BGSDamageType const* const pdamageType = reinterpret_cast<BGSDamageType const*>(apForm);
-        int resistance = 0;
+        int ivalue = 0;
         {
             unsigned int hash;
             BSCRC32::GenerateCRC(hash, reinterpret_cast<uint64_t>(apForm), 0);
 
             BSTScatterTableEntry_BGSDamageType_ptr_int const* found = table->GetAt(table->entries, hash, apForm);
             if (found)
-                resistance = found->Value;
+                ivalue = found->Value;
         }
 
-        const int value = resistance + static_cast<int>(auiValue);
+        const int value = ivalue + static_cast<int>(auiValue);
         const unsigned int insertHash = Hash(apForm);
         table->SetAt(insertHash, pdamageType, value);
     }
@@ -4161,18 +4141,8 @@ BSContainer::ForEachResult ResistanceCollection::operator()(TESForm const* apFor
 
 // @f4 0x140ca9cc0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BGSDamageType {
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSDamageType(void** self, uint32_t flags) {
@@ -4190,7 +4160,6 @@ template void BSTObjectArena<BSTTuple<ActorValueInfo const&, float>, BSTObjectAr
 // @f4 0x140ca9f00  bscore/BSTObjectArena.h:346
 namespace ns_BSTObjectArena_ClearFront_ActorValueInfo {
 // The page allocator of an object arena: pages from the scrap heap.  src: modding community (Buffout 4 PDB)
-class ScrapHeap;
 class BSTObjectArenaScrapAlloc {
 public:
     // BSTObjectArenaScrapAlloc::Deallocate  // src: modding community (Buffout 4 PDB)
@@ -4260,10 +4229,6 @@ void BSTObjectArena<BSTTupleActorValueInfoFloatItem, BSTObjectArenaScrapAlloc, 3
 
 // @f4 0x140ca9f90  shared/tesforms/character/BGSEquipSlot.h:67
 class ActorValueInfo;
-namespace BSContainer {
-    enum ForEachResult { kStop, kContinue };
-}
-
 // src: PC_PDB_2019 (class name).  Reasoned layout: only the members this function reads.
 class BGSEquipSlot {
 public:
@@ -4283,7 +4248,7 @@ struct CheckSlotFunctor {
 struct ConditionSlotFunctor {
     BSContainer::ForEachResult operator()(const BGSEquipSlot* apSlot) const
     {
-        return apSlot->pConditionActorValue != apCondition ? BSContainer::kContinue : BSContainer::kStop;
+        return apSlot->pConditionActorValue != apCondition ? BSContainer::Continue : BSContainer::Stop;
     }
     const ActorValueInfo* const& apCondition;
 };
@@ -4293,12 +4258,12 @@ extern BSContainer::ForEachResult BGSEquipSlot_ForEachBaseSlot_lambda_e417bb30_l
 
 inline BSContainer::ForEachResult ForEachParent(const BSTArray<BGSEquipSlot*, BSTArrayHeapAllocator>& arSlots, const CheckSlotFunctor& arCheck, const ConditionSlotFunctor& arVisit)
 {
-    BSContainer::ForEachResult eResult = BSContainer::kContinue;
+    BSContainer::ForEachResult eResult = BSContainer::Continue;
     BGSEquipSlot* const* ppSlot = arSlots.size == 0 ? nullptr : static_cast<BGSEquipSlot* const*>(arSlots.data);
     BGSEquipSlot* const* ppEnd = arSlots.size == 0 ? nullptr : static_cast<BGSEquipSlot* const*>(arSlots.data) + arSlots.size;
     for (; ppSlot != ppEnd; ++ppSlot) {
         eResult = BGSEquipSlot_ForEachBaseSlot_lambda_e417bb30_lambda_821a44ef(*ppSlot, arCheck, arVisit);
-        if (eResult != BSContainer::kContinue) {
+        if (eResult != BSContainer::Continue) {
             break;
         }
     }
@@ -4309,7 +4274,7 @@ inline BSContainer::ForEachResult ForEachBaseSlot(const BGSEquipSlot* apSlot, co
 {
     if (apSlot->ParentSlotA.size != 0) {
         if (!arCheck(apSlot)) {
-            return BSContainer::kContinue;
+            return BSContainer::Continue;
         }
         return ForEachParent(apSlot->ParentSlotA, arCheck, arVisit);
     }
@@ -4320,7 +4285,7 @@ inline BSContainer::ForEachResult ForEachBaseSlot(const BGSEquipSlot* apSlot, co
 bool BGSEquipSlot::ConditionRequired(const ActorValueInfo* apActorValue) const {
     const ConditionSlotFunctor kVisit = {apActorValue};
     const CheckSlotFunctor kCheck = {};
-    return ForEachBaseSlot(this, kCheck, kVisit) == BSContainer::kStop;
+    return ForEachBaseSlot(this, kCheck, kVisit) == BSContainer::Stop;
 }
 
 // @f4 0x140caa040  bscore/BSTArray.inl:1313
@@ -4458,11 +4423,11 @@ HashEntry* BSTScatterTableKernel_GetNewEntry_BGSDamageType(HashTable* table, Has
     const uint32_t freeCount = table->freeCount;
     if (freeCount != 0)
     {
-        const uint32_t mask = table->capacity - 1;
+        const uint32_t uimask = table->capacity - 1;
         size_t cursor = table->freeCursor;
         do
         {
-            const uint32_t index = static_cast<uint32_t>(cursor - 1) & mask;
+            const uint32_t index = static_cast<uint32_t>(cursor - 1) & uimask;
             cursor = index;
             table->freeCursor = static_cast<uint32_t>(cursor);
             HashEntry* pentry = &apTable[index];

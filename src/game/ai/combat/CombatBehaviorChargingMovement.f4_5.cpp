@@ -4,7 +4,7 @@
 #include "f4_common.h"
 #include <math.h>
 #include <xmmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include "TESForm.h"
@@ -43,14 +43,14 @@ public:
       ptr->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(reinterpret_cast<long *>(&value->m_uiRefCount));
-      ptr = value;
-      if (old)
-        old->Release();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              _InterlockedIncrement(reinterpret_cast<long *>(&value->m_uiRefCount));
+          ptr = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -155,7 +155,7 @@ class CombatPath : public CombatObject {
 public:
   virtual void Update();
   virtual void Stop();
-  virtual void Begin();
+  virtual void Start();
   struct RequestMethods {
     void *pathMethods[17];
     CombatPathParameters *(*GetParameters)(CombatPath *);
@@ -174,9 +174,6 @@ class CombatDisableAimController : public CombatObject {
   char controllerData[0x30];
 public:
   CombatDisableAimController(void *, unsigned int, CommandOptions);
-  static void *operator new(size_t size) throw() {
-    return MemoryManager::Instance().Allocate(size, 0, false);
-  }
 };
 template <class T> class CombatFlagsT {
 public:
@@ -240,7 +237,7 @@ void CombatBehaviorSprintAway::Enter() {
       CombatPathParameters *parameters = path->GetParameters();
       CombatPath *currentPath = spPath.ptr;
       parameters->fNormalizedSpeed = speed;
-      currentPath->Begin();
+      currentPath->Start();
       spAimController.Set(new CombatDisableAimController(CombatBehaviorController_pCurrentThread->pController->pCombatController, CombatAimController::CRITICAL, CommandFlag(0)));
       CombatBehaviorContextChargingMovement *ctx = CombatBehaviorContextChild_GetContext_CombatBehaviorContextChargingMovement(this);
       ctx->hMoveTarget = GetHandle(sptarget.pObject);

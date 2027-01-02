@@ -2,29 +2,10 @@
 #include <windows.h>
 #include <d3d11.h>
 #include <new>
+#include "NewOverloads.h"
 
-extern char MemoryManager_Instance_cbuffer[];          // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // uiinitFence
 extern ID3D11Device* BSGraphics_pDevice;   // the renderer's D3D11 device, real symbol unknown
 
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t uiSize, unsigned int uiAlignment, bool bAligned);
-    void Deallocate(void* pMemory, bool bAligned);
-
-protected:
-    static void UpdateInitState(char* pBuffer, unsigned int* pFence);
-};
-
-inline void* operator new(size_t uiSize) { return MemoryManager::GetSingleton().Allocate(uiSize, 0, false); }
-inline void operator delete(void* pMemory) { MemoryManager::GetSingleton().Deallocate(pMemory, false); }
 
 class BSThread
 {
@@ -273,7 +254,7 @@ BSD3DResourceCreator::BSD3DResourceCreator()
     TextureCache.Init(4096);
     DeferredTextureCopyCache.Init(4096);
 
-    pEventFlagsA = static_cast<BSEventFlag*>(MemoryManager::GetSingleton().Allocate(sizeof(BSEventFlag) * 4096, 0, false));
+    pEventFlagsA = static_cast<BSEventFlag*>(ourMalloc(sizeof(BSEventFlag) * 4096));
     for (unsigned int i = 0; i < 4096; ++i)
         new (&pEventFlagsA[i]) BSEventFlag(true);
 

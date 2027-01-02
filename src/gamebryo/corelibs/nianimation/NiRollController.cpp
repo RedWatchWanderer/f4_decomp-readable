@@ -16,6 +16,8 @@
 #include "types/NiUpdateData.h"
 #include "types/NiFloatData.h"
 #include "types/NiRTTI.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c44060  gamebryo/corelibs/nianimation/NiRollController.cpp:49
 namespace ns_NiRollController_CreateClone {
@@ -155,11 +157,11 @@ void NiRollController_SaveBinary(void)
 }
 
 // @f4 0x141c44190  gamebryo/corelibs/nianimation/NiRollController.cpp:84
-void NiFloatController_IsEqual();
+bool NiFloatController_IsEqual();
 
-void NiRollController_IsEqual(void)
+bool NiRollController_IsEqual(void)
 {
-    NiFloatController_IsEqual();
+    return NiFloatController_IsEqual();
 }
 
 // @f4 0x141c441a0  gamebryo/corelibs/nianimation/NiRollController.cpp:61
@@ -405,7 +407,6 @@ NiRollController* NiRollController_ctor(NiRollController* controller, NiFloatDat
 // @f4 0x141c444d0
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiFloatController_dtor(void*, int);
 
@@ -414,11 +415,7 @@ void* NiFloatController_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiFloatController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -426,7 +423,6 @@ void* NiFloatController_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x141c44530
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiFloatController_dtor(void*, int);
 
@@ -435,11 +431,7 @@ void* NiRollController_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiFloatController_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

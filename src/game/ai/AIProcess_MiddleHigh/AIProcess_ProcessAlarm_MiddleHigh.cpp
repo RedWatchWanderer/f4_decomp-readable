@@ -28,14 +28,7 @@ public:
 };
 
 // src: PC_PDB_2019 0x14072a210
-class PackageTarget
-{
-public:
-private:
-    ReferenceHandle GetTargReference() const;
-
-    friend void AIProcess_ProcessAlarm_MiddleHigh(AIProcess*, Actor*);
-};
+class PackageTarget;
 
 // src: PDB 1.10.155
 class TESPackage : public TESForm

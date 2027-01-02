@@ -36,6 +36,7 @@
 #include "shared/Viewport.h"
 #include "NiPointer.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObjectNET.h"
 #include "shared/NiFrustum.h"
 #include "shared/Point3.h"
@@ -72,6 +73,7 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "types/BSShadowFrustumLight.h"
 
 // @f4 0x14284d120  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -222,7 +224,7 @@ public:
     uint64_t unk138;
     uint64_t unk140;
     uint64_t unk148;
-    void* unk150;
+    void* pPortalGraphEntry;
 };
 
 
@@ -255,7 +257,7 @@ void DrawWorld::Shutdown()
     DrawWorld_spCombatDebugAccum = 0;
     DrawWorld_spLookAtDebugAccum = 0;
     DrawWorld_spScreenSplatterAccum = 0;
-    DrawWorld_pDrawWorldGeomListCullProc1->unk150 = 0;
+    DrawWorld_pDrawWorldGeomListCullProc1->pPortalGraphEntry = 0;
     if (DrawWorld_pDrawWorldGeomListCullProc0)
         DrawWorld_pDrawWorldGeomListCullProc0->Unk18(1);
     if (DrawWorld_pDrawWorldGeomListCullProc1)
@@ -753,9 +755,9 @@ namespace BSPreCulledObjects
     typedef BSTObjectArena<ObjectRecord, BSTObjectArenaScrapAlloc, 512> VisibilityObjects;
 
     bool QEnabled();
-    VisibilityIDs& QPreCulledShadowIDs();
+    VisibilityIDs& QPreCulledIDs();
     VisibilityObjects* QPreCulledObjects();
-    VisibilityIDs& QPreCulledRainIDs();
+    VisibilityIDs& QPreCulledShadowIDs();
     VisibilityObjects* QPreCulledShadowObjects();
 }
 
@@ -801,9 +803,9 @@ namespace DrawWorld
             farPlane = cameraDistance;
         NiDirectionalLight* pdirlight = DrawWorld_pShadowSceneNode->sunLight->light;
         BSPrecomputedVisibility::MultiCellVisibilityData* visibility = BSTSingletonSDMBase_pinstanceS_MultiCellVisibilityData;
-        visibility->DoQuery(DrawWorld_pVisCamera, BSPreCulledObjects::QPreCulledShadowIDs(),
+        visibility->DoQuery(DrawWorld_pVisCamera, BSPreCulledObjects::QPreCulledIDs(),
                             BSPreCulledObjects::QPreCulledObjects(), DrawWorld_bShadows,
-                            pdirlight->worldDirection, farPlane, BSPreCulledObjects::QPreCulledRainIDs(),
+                            pdirlight->worldDirection, farPlane, BSPreCulledObjects::QPreCulledShadowIDs(),
                             BSPreCulledObjects::QPreCulledShadowObjects(), DrawWorld_bRainOcclusion,
                             DrawWorld_kRainDirection, DrawWorld_fRainDistance, BSPreCulledObjects_QPreCulledRainIDs(), BSPreCulledObjects_QPreCulledRainObjects());
     }
@@ -1050,45 +1052,35 @@ void DrawWorld_AccumulateSunShadowLight()
         if (static_cast<uint8_t>(callResult2) == 0) {
             return;
         }
-        const uint8_t value3 = DrawWorld_bShadows;
-        if (value3 == 0) {
+        if (DrawWorld_bShadows == 0) {
             return;
         }
-        const uint64_t value4 = BSShaderManager_St;
-        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value4 + 0x208);
+        const uint64_t value5 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St + 0x208);
         BSShadowDirectionalLight_AccumulateFromLists(value5, reinterpret_cast<uintptr_t>(DrawWorld_kCullingGroup));
         return;
     }
-    const uint8_t value2 = DrawWorld_bShadows;
-    if (value2 == 0) {
+    if (DrawWorld_bShadows == 0) {
         const uint64_t callResult2 = CullingJob_QBatchEnabled();
         if (static_cast<uint8_t>(callResult2) == 0) {
             return;
         }
-        const uint8_t value4 = DrawWorld_bShadows;
-        if (value4 == 0) {
+        if (DrawWorld_bShadows == 0) {
             return;
         }
-        const uint64_t value5 = BSShaderManager_St;
-        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5 + 0x208);
+        const uint64_t value6 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St + 0x208);
         BSShadowDirectionalLight_AccumulateFromLists(value6, reinterpret_cast<uintptr_t>(DrawWorld_kCullingGroup));
         return;
     }
-    const uint64_t value3 = BSShaderManager_St;
-    const uint64_t value4 = DrawWorld_pVisCamera;
-    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(value3 + 0x208);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(value5);
-    const uint64_t callResult2 = reinterpret_cast<BSShadowLight*>(value5)->UpdateCamerasI(value4);
+    const uint64_t value5 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St + 0x208);
+    const uint64_t callResult2 = reinterpret_cast<BSShadowLight*>(value5)->UpdateCamerasI(DrawWorld_pVisCamera);
     const uint64_t callResult3 = CullingJob_QBatchEnabled();
     if (static_cast<uint8_t>(callResult3) == 0) {
         return;
     }
-    const uint8_t value9 = DrawWorld_bShadows;
-    if (value9 == 0) {
+    if (DrawWorld_bShadows == 0) {
         return;
     }
-    const uint64_t value10 = BSShaderManager_St;
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value10 + 0x208);
+    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(BSShaderManager_St + 0x208);
     BSShadowDirectionalLight_AccumulateFromLists(value11, reinterpret_cast<uintptr_t>(DrawWorld_kCullingGroup));
 }
 }   // namespace ns_DrawWorld_AccumulateSunShadowLight
@@ -1442,18 +1434,14 @@ extern uint64_t BSShaderManager_spCamera;
 
 void DrawWorld_DeferredPrePassLODAndBlendedDecals()
 {
-    const uint64_t value1 = DrawWorld_pCamera;
-    const uint64_t value2 = DrawWorld_spDrawWorldAccum;
-    BSShaderManager_spCamera = value1;
-    BSShaderAccumulator_RenderOpaqueDecals(value2);
-    const uint64_t value5 = DrawWorld_spDrawWorldAccum;
-    BSShaderAccumulator_RenderGeometryGroup(value5, 0, 0);
+    const uint64_t drawWorldAccum = DrawWorld_spDrawWorldAccum;
+    BSShaderManager_spCamera = DrawWorld_pCamera;
+    BSShaderAccumulator_RenderOpaqueDecals(drawWorldAccum);
+    BSShaderAccumulator_RenderGeometryGroup(DrawWorld_spDrawWorldAccum, 0, 0);
     const uint64_t callResult3 = BSDistantObjectInstanceRenderer_QInstance();
     BSDistantObjectInstanceRenderer_Render(callResult3);
-    const uint64_t value9 = DrawWorld_spDrawWorldAccum;
-    BSShaderAccumulator_RenderGeometryGroup(value9, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1), 0);
-    const uint64_t value11 = DrawWorld_spDrawWorldAccum;
-    BSShaderAccumulator_RenderBlendedDecals(value11);
+    BSShaderAccumulator_RenderGeometryGroup(DrawWorld_spDrawWorldAccum, static_cast<uint32_t>(static_cast<uint64_t>(0) + 0x1), 0);
+    BSShaderAccumulator_RenderBlendedDecals(DrawWorld_spDrawWorldAccum);
 }
 }   // namespace ns_DrawWorld_DeferredPrePassLODAndBlendedDecals
 
@@ -4039,26 +4027,7 @@ BSContainer::ForEachResult NiNode::ForEachChild(const DrawWorldFilterFunctor& aF
 
 // @f4 0x1428580f0  gamebryo/corelibs/nimain/NiNode.inl:64
 namespace ns_NiNode_ForEachChild_lambda_e531183c {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -4465,21 +4434,21 @@ struct BSGeometry {
 
 int BSVisit_TraverseScenegraphGeometries_lambda_e46435fb(NiAVObject* apAVObject, void* visitor)
 {
-    int result = 0;
+    int econtrol = 0;
     if (apAVObject) {
         if (BSGeometry* pgeom = apAVObject->IsGeometry()) {
             pgeom->m_kWorld_m_Translate = pgeom->m_kWorld_m_Translate - NiTransform_PlayerAdjust;
         } else if (Node* pnode = apAVObject->IsNode()) {
             uint32_t icount = pnode->m_kChildren_m_usSize;
             for (uint32_t i = 0; i < icount; ++i) {
-                if (result == 1)
+                if (econtrol == 1)
                     break;
                 NiAVObject* child = pnode->m_kChildren_m_pBase[i];
-                result = BSVisit_TraverseScenegraphGeometries_lambda_e46435fb(child, visitor);
+                econtrol = BSVisit_TraverseScenegraphGeometries_lambda_e46435fb(child, visitor);
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphGeometries_lambda_e46435fb
 
@@ -4692,57 +4661,15 @@ void BSTArray_BSCullingGroup_BSTAlignedHeapArrayAllocator_16_Allocator_dtor(void
 
 // @f4 0x142858cf0  bsmain/BSCullingProcess.h:192
 namespace ns_BSCullingGroup_operator_delete {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void BSCullingGroup_operator_delete(void* ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, ptr, true);
+    MemoryManager::Instance().Deallocate(ptr, true);
 }
 }   // namespace ns_BSCullingGroup_operator_delete
 
 // @f4 0x142858d30  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct BSShadowFrustumLight {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSShadowFrustumLight>& NiPointer<BSShadowFrustumLight>::operator=(BSShadowFrustumLight*);
 
-struct RefCell42a {
-    BSShadowFrustumLight* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSShadowFrustumLight_operator_assign(RefCell42a* self, BSShadowFrustumLight* apObject)
-{
-    BSShadowFrustumLight* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x142858db0  bscore/BSTArray.inl:462
 // src: REASONED returns the address of the indexed entry using the observed byte stride.
@@ -4834,14 +4761,7 @@ Object& Object::BSTArrayIterator_BSCullingGroup_operator_inc()
 namespace ns_NiPointer_BSShadowFrustumLight_vector_deleting_dtor {
 // src: PC_PDB_2019 0x14282c700
 
-extern "C" char MemoryManager_Instance_cbuffer[];        // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;      // uiinitFence
-
-struct NiTexture
-{
-    void** vtbl;
-    volatile long m_uiRefCount;
-};
+class NiTexture;
 
 struct NiPointer
 {
@@ -4858,9 +4778,7 @@ public:
 
     static void FreeBlock(void* block)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(block, false);
+        ::MemoryManager::Instance().Deallocate(block, false);
     }
 };
 
@@ -4894,10 +4812,6 @@ void* NiPointer_BSShadowFrustumLight_vector_deleting_dtor(NiPointer* self, unsig
 
 // @f4 0x142858fb0
 namespace ns_BSGeometryListCullingProcess_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSGeometryListCullingProcess_dtor(void*, int);
 
 void* BSGeometryListCullingProcess_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -4905,11 +4819,7 @@ void* BSGeometryListCullingProcess_scalar_deleting_dtor(void* apArg1, int apArg2
     BSGeometryListCullingProcess_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4917,12 +4827,6 @@ void* BSGeometryListCullingProcess_scalar_deleting_dtor(void* apArg1, int apArg2
 
 // @f4 0x142859010
 namespace ns_BSImagespaceShaderCopyParam_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // src: RTTI (ImageSpaceEffectParam, vtable slot 0 is its scalar deleting destructor)
 class ImageSpaceEffectParam
 {
@@ -4936,9 +4840,7 @@ void* ImageSpaceEffectParam::BSImagespaceShaderCopyParam_scalar_deleting_dtor(un
 {
 	this->ImageSpaceEffectParam::~ImageSpaceEffectParam();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -6197,7 +6099,7 @@ struct NiRefObject;
 
 struct Object
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* m_pObject; // +0x0
 };
 
 struct NiRefObject
@@ -6223,15 +6125,14 @@ void atexit_DrawWorld_Additional1stPersonGeom()
         if (DrawWorld_Additional1stPersonGeom_iSize != 0)
         {
             void* value = DrawWorld_Additional1stPersonGeom;
-            int value2 = DrawWorld_Additional1stPersonGeom_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)DrawWorld_Additional1stPersonGeom_iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value5 = cur->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->DeleteThis();
@@ -6290,7 +6191,7 @@ struct NiRefObject;
 
 struct Object
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* m_pObject; // +0x0
 };
 
 struct NiRefObject
@@ -6316,15 +6217,14 @@ void atexit_DrawWorld_kAccumNonShadowA()
         if (DrawWorld_kAccumNonShadowA_iSize != 0)
         {
             void* value = DrawWorld_kAccumNonShadowA;
-            int value2 = DrawWorld_kAccumNonShadowA_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)DrawWorld_kAccumNonShadowA_iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value5 = cur->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->DeleteThis();
@@ -6351,7 +6251,7 @@ struct NiRefObject;
 
 struct Object
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* m_pObject; // +0x0
 };
 
 struct NiRefObject
@@ -6377,15 +6277,14 @@ void atexit_DrawWorld_kAccumOneA()
         if (DrawWorld_kAccumOneA_iSize != 0)
         {
             void* value = DrawWorld_kAccumOneA;
-            int value2 = DrawWorld_kAccumOneA_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)DrawWorld_kAccumOneA_iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value5 = cur->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->DeleteThis();
@@ -6412,7 +6311,7 @@ struct NiRefObject;
 
 struct Object
 {
-    NiRefObject* m0; // +0x0
+    NiRefObject* m_pObject; // +0x0
 };
 
 struct NiRefObject
@@ -6438,15 +6337,14 @@ void atexit_DrawWorld_kAccumTwoA()
         if (DrawWorld_kAccumTwoA_iSize != 0)
         {
             void* value = DrawWorld_kAccumTwoA;
-            int value2 = DrawWorld_kAccumTwoA_iSize;
             Object* cur = (Object*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)DrawWorld_kAccumTwoA_iSize;
             do
             {
-                if (cur->m0 != 0)
+                if (cur->m_pObject != 0)
                 {
-                    NiRefObject* value5 = cur->m0;
-                    long count0 = _InterlockedDecrement((long*)&cur->m0->m_uiRefCount);
+                    NiRefObject* value5 = cur->m_pObject;
+                    long count0 = _InterlockedDecrement((long*)&cur->m_pObject->m_uiRefCount);
                     if (count0 == 0)
                     {
                         value5->DeleteThis();

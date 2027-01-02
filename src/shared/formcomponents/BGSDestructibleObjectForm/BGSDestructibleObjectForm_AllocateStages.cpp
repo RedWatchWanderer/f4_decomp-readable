@@ -4,22 +4,10 @@
 #include "types/BGSModelMaterialSwap.h"
 #include "types/BGSDestructibleObjectForm.h"
 #include "types/DestructibleObjectStage.h"
+#include "NewOverloads.h"
 
 struct BSStringPoolEntry;  // src: PDB 1.10.155
 struct BGSExplosion;       // src: PDB 1.10.155
-
-extern unsigned char MemoryManager_Instance_cbuffer[];  // MemoryManager cbuffer
-extern unsigned MemoryManager_Instance_uiinitFence;         // MemoryManager init fence
-
-void MemoryManager_UpdateInitState(void* buffer, unsigned* fence);                    // MemoryManager::UpdateInitState  // src: PDB 1.10.155
-void* MemoryManager_Allocate(void* buffer, size_t size, unsigned int align, bool zeroed); // MemoryManager::Allocate  // src: PDB 1.10.155
-
-inline void* operator new[](size_t size)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
-}
 
 
 void BSFixedString_ctor(BSFixedString* self);  // BSFixedString::BSFixedString  // src: PDB 1.10.155
@@ -35,10 +23,7 @@ DestructibleObjectStage**BGSDestructibleObjectForm::AllocateStages(unsigned __in
 
     for (unsigned int i = 0; i < acStagesCount; ++i)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        DestructibleObjectStage* stage = (DestructibleObjectStage*)MemoryManager_Allocate(
-            MemoryManager_Instance_cbuffer, sizeof(DestructibleObjectStage), 0, false);
+        DestructibleObjectStage* stage = (DestructibleObjectStage*)operator new(sizeof(DestructibleObjectStage));
         if (stage != nullptr)
         {
             stage->cModelDamageStage = 0;

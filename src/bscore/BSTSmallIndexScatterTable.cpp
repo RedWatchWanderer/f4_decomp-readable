@@ -7,6 +7,7 @@
 #include <Windows.h>
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141b16950  bscore/BSTSmallIndexScatterTable.cpp:79
 // Rounds value up to the next power of two (a power of two is returned unchanged).  src: reasoned name
@@ -35,25 +36,17 @@ namespace ns_BSTSmallIndexScatterTableUtil_ResizeTable {
 // BSTSmallIndexScatterTableUtil::ResizeTable: grow the index table to the next power of two (at least 2), or clear
 // the existing one when it is already big enough. Returns the table's size.
 
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager singleton storage (cbuffer)
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its init state (uiinitFence)
 extern unsigned int BSTSmallIndexScatterTableUtil_uiInvalidTableA[];  // the shared empty table every new scatter table starts with
 
 // The engine heap.  src: PC_PDB_2019
 class MemoryManager {
 public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
 
     void Deallocate(void* apMemory, bool abAligned);
 
     static void Free(void* apMemory)
     {
-        GetSingleton().Deallocate(apMemory, false);
+        ourFree(apMemory);
     }
 
 protected:
@@ -118,7 +111,6 @@ uint32_t* BSTSmallIndexScatterTableUtil_NewTable(uint32_t auiSize)
 
 // @f4 0x141b16b20  bscore/BSTSmallIndexScatterTable.cpp:44
 extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" uint32_t MemoryManager_Instance_uiinitFence;
 extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" char BSTSmallIndexScatterTableUtil_uiInvalidTableA;
@@ -128,8 +120,5 @@ extern "C" void BSTSmallIndexScatterTableUtil_DeleteTable(void* apTable)
     if (apTable == &BSTSmallIndexScatterTableUtil_uiInvalidTableA) {
         return;
     }
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apTable, false);
+    ourFree(apTable);
 }

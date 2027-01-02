@@ -4,7 +4,7 @@
 #include <new>
 #include <string.h>
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiAVObject.h"
 #include "NiPointer.h"
 #include "shared/BSTScatterTableDefaultKVStorage.h"
@@ -35,10 +35,6 @@ public:
 
 
 extern void BSCRC32_GenerateCRC_uint64(unsigned int &aiCRC, unsigned __int64 auiData, unsigned int aInitialValue);
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern BSTempEffectWeaponBlood *BSTempEffectWeaponBlood_ctor(void *self, float afBloodAmount, NiAVObject *apWeapon3D);
 
 
@@ -160,9 +156,7 @@ BSTempEffectWeaponBlood *BSTempEffectWeaponBlood::GetEffectForWeapon(NiAVObject 
   MemoryContext context(0x5c);
   NiPointer<BSTempEffectWeaponBlood> peffect;
   if (!BSTempEffectWeaponBlood_EffectMap_at_8.GetAt(apWeapon3D, peffect)) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState((char *)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void *mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x40, 0, false);
+    void *mem = operator new(0x40);
     if (mem)
       peffect = BSTempEffectWeaponBlood_ctor(mem, fWeaponBloodLifetime_uValue_str, apWeapon3D);
     BSTempEffectWeaponBlood_EffectMap_at_8.SetAt(apWeapon3D, peffect);

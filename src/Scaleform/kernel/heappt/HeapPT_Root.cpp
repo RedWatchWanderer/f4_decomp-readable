@@ -11,11 +11,11 @@ struct Object2;
 struct HeapRoot
 {
     uint8_t pad0[0x168];
-    unsigned char m168; // +0x168
+    unsigned char AllocStarter; // +0x168
     uint8_t pad169[0xc7];
-    unsigned char m230; // +0x230
+    unsigned char AllocBookkeeper; // +0x230
     uint8_t pad231[0x657];
-    unsigned char m888; // +0x888
+    unsigned char RootLock; // +0x888
     uint8_t pad889[0x27];
     void* pArenas; // +0x8b0
     void* NumArenas; // +0x8b8
@@ -23,7 +23,7 @@ struct HeapRoot
 
 struct Object2
 {
-    void* m0; // +0x0
+    void* pStarter; // +0x0
 };
 
 extern Object2* Scaleform_HeapPT_GlobalPageTable;
@@ -36,12 +36,12 @@ void Scaleform_HeapPT_Bookkeeper_ctor(void*, void*, int);
 void* Scaleform_HeapPT_HeapRoot_ctor(HeapRoot* apArg1)
 {
     Scaleform_HeapPT_SysAllocWrapper_ctor(apArg1);
-    Scaleform_HeapPT_Starter_ctor(&apArg1->m168, apArg1, 0x8000, 0x2000);
-    Scaleform_HeapPT_Bookkeeper_ctor(&apArg1->m230, apArg1, 0x8000);
-    Scaleform_Lock_ctor(&apArg1->m888, 0);
+    Scaleform_HeapPT_Starter_ctor(&apArg1->AllocStarter, apArg1, 0x8000, 0x2000);
+    Scaleform_HeapPT_Bookkeeper_ctor(&apArg1->AllocBookkeeper, apArg1, 0x8000);
+    Scaleform_Lock_ctor(&apArg1->RootLock, 0);
     apArg1->pArenas = 0;
     apArg1->NumArenas = 0;
-    Scaleform_HeapPT_GlobalPageTable->m0 = &apArg1->m168;
+    Scaleform_HeapPT_GlobalPageTable->pStarter = &apArg1->AllocStarter;
     Scaleform_HeapPT_GlobalRoot = apArg1;
     return apArg1;
 }
@@ -248,8 +248,8 @@ void Scaleform_HeapPT_SysAllocGranulator_AllocSysDirect(SysAllocGranulator* allo
 
 void Scaleform_HeapPT_SysAllocWrapper_AllocSysDirect(int64_t self,int64_t size)
 {
-  uint64_t value1 = *(uint64_t *)(self + 0x150);
-  int64_t value2 = ((size - 1 + value1) / value1) * value1;
+  uint64_t sysGranularity = *(uint64_t *)(self + 0x150);
+  int64_t value2 = ((size - 1 + sysGranularity) / sysGranularity) * sysGranularity;
   *(int64_t *)(self + 0x160) += value2;
                      (*(Scaleform::SysAllocPaged **)(self + 0x140))->Alloc((uint64_t)(value2), *(uint64_t *)(self + 0x158));
 }
@@ -407,8 +407,8 @@ void Scaleform_HeapPT_SysAllocGranulator_FreeSysDirect(int64_t self,uint64_t ptr
 
 void Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect(int64_t self,uint64_t ptr,int64_t size)
 {
-  uint64_t value1 = *(uint64_t *)(self + 0x150);
-  int64_t value2 = ((size - 1 + value1) / value1) * value1;
+  uint64_t sysGranularity = *(uint64_t *)(self + 0x150);
+  int64_t value2 = ((size - 1 + sysGranularity) / sysGranularity) * sysGranularity;
   *(int64_t *)(self + 0x160) -= value2;
                      (*(Scaleform::SysAllocPaged **)(self + 0x140))->Free((void *)ptr, (uint64_t)(value2), *(uint64_t *)(self + 0x158));
 }
@@ -472,17 +472,17 @@ public:
     uint64_t unk130;
     uint64_t unk138;
     uint64_t unk140;
-    SysAllocPaged* pSrcAlloc;      // 148
+    SysAllocPaged* pSysAlloc;      // 148
     uint64_t unk150;
     uint64_t unk158;
-    size_t SysDirectFootprint;     // 160
+    size_t UsedSpace;     // 160
 };
 }}
 
 // src: PC_PDB_2019 0x1422f4200
 bool Scaleform::HeapPT::SysAllocWrapper::FreeSysDirect(void* ptr, size_t size, size_t alignment) {
-    SysDirectFootprint -= size;
-    return pSrcAlloc->FreeSysDirect(ptr, size, alignment);
+    UsedSpace -= size;
+    return pSysAlloc->FreeSysDirect(ptr, size, alignment);
 }
 }   // namespace ns_Scaleform_HeapPT_SysAllocWrapper_FreeSysDirect_HeapPT_Root_2
 
@@ -817,6 +817,18 @@ unsigned __int64 Scaleform_HeapPT_SysAllocGranulator_GetSize(SysAllocGranulator*
 }   // namespace ns_Scaleform_HeapPT_SysAllocGranulator_GetSize
 
 // @f4 0x1422f43e0  Scaleform/kernel/heappt/HeapPT_Root.cpp:380
+namespace Scaleform
+{
+namespace HeapPT
+{
+struct HeapRoot
+{
+    char pad0[0x8B0];
+    int64_t pArenas; // +0x8B0
+};
+}
+}
+
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(uint8_t *);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(uint8_t *);
 
@@ -827,7 +839,7 @@ uint8_t * Scaleform_HeapPT_HeapRoot_GetSysAlloc(uint8_t *self,uint64_t arena)
     w_lpCriticalSection.v = self + 0x888;
     EnterCriticalSection(w_lpCriticalSection.v);
     if (arena != 0) {
-        self = *(uint8_t **)(*(int64_t *)(self + 0x8b0) - 8 + arena * 8);
+        self = *(uint8_t **)(reinterpret_cast<Scaleform::HeapPT::HeapRoot*>(self)->pArenas - 8 + arena * 8);
     }
     LeaveCriticalSection(w_lpCriticalSection.v);
     return self;

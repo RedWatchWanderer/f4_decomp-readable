@@ -24,7 +24,7 @@ struct hclUpdateSomeVertexFramesOperator
     void* m0;
     uint32_t m_memSizeAndRefCount;
     uint8_t padc[0x4];
-    uint8_t m10;
+    uint8_t m_name;
     uint8_t pad11[0x7];
     int m_type;
     uint8_t pad1c[0x4];
@@ -66,7 +66,7 @@ void* hclUpdateSomeVertexFramesOperator_ctor(hclUpdateSomeVertexFramesOperator* 
 {
     apArg1->m_memSizeAndRefCount = 0xffff0001u;
     apArg1->m0 = hclOperator_vftable;
-    hkStringPtr_ctor_char(&apArg1->m10, 0);
+    hkStringPtr_ctor_char(&apArg1->m_name, 0);
     apArg1->m_type = 0xd;
     apArg1->m0 = hclUpdateSomeVertexFramesOperator_vftable;
     (&apArg1->m_involvedTriangles_m_capacityAndFlags)[0] = 0x80000000u;
@@ -100,7 +100,7 @@ void* hclUpdateSomeVertexFramesOperator_ctor(hclUpdateSomeVertexFramesOperator* 
     (&apArg1->m_updateNormals)[0] = 1;
     (&apArg1->m_updateTangents)[0] = 1;
     apArg1->m_updateBiTangents = 1;
-    hkStringPtr_operator_assign_char(&apArg1->m10, "Update Some Vertex Frames");
+    hkStringPtr_operator_assign_char(&apArg1->m_name, "Update Some Vertex Frames");
     return apArg1;
 }
 }   // namespace ns_hclUpdateSomeVertexFramesOperator_ctor_hclUpdateSomeVertexFramesOperatorCpu

@@ -231,7 +231,7 @@ void ActorPackage_NullOut(uint8_t* self)
     }
     uint32_t t6 = ((fields::ActorPackage *)self)->PackageLock_uiLockCount;
     if ((t6 + 0xffffffffu) == 0) {
-        *(uint32_t*)(self) = 0;
+        reinterpret_cast<fields::ActorPackage*>(self)->PackageLock_OwningThread = 0;
         _mm_mfence();
         _InterlockedCompareExchange((long*)(self + 0x4), 0, (int32_t)t6);
         return;
@@ -423,9 +423,7 @@ struct TESPackage {
     int32_t ePROCEDURE_TYPE;          // 0xc0
 };
 
-struct ActorPackageData {
-    void** vtable;
-};
+class ActorPackageData;
 
 
 struct ActorPackage {
@@ -595,12 +593,10 @@ uint64_t TESPackage_QMaxSpeed(TESPackage*);
 
 void ActorPackage_ResetFlagsFromBasePackage(ActorPackage* self)
 {
-    TESPackage* value1 = self->pPackage;
-    const uint32_t value2 = value1->PackData.iPackFlags;
-    self->iModifiedPackageFlag = value2;
-    const uint16_t value4 = value1->PackData.iFOBehaviorFlags;
-    self->iModifiedInterruptFlag = static_cast<uint16_t>(static_cast<uint32_t>(value4));
-    const uint64_t callResult1 = TESPackage_QMaxSpeed(value1);
+    TESPackage* package = self->pPackage;
+    self->iModifiedPackageFlag = package->PackData.iPackFlags;
+    self->iModifiedInterruptFlag = static_cast<uint16_t>(static_cast<uint32_t>(package->PackData.iFOBehaviorFlags));
+    const uint64_t callResult1 = TESPackage_QMaxSpeed(package);
     self->ucPreferredSpeed = static_cast<uint8_t>(callResult1);
 }
 

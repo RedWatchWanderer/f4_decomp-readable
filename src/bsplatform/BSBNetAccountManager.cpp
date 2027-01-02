@@ -13,7 +13,7 @@
 #include <intrin.h>
 #include <stdint.h>
 #include "BSSpinLock.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <vector>
 #include <type_traits>
 #include <typeinfo>
@@ -51,16 +51,12 @@ namespace ns_BSPlatform_BSBNetAccountManager_CreateQuickAccountAsync {
 
 extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void*);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable[];
 }
 
-extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
 extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
 extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
@@ -260,10 +256,6 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
-    __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
-    }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
@@ -373,16 +365,12 @@ namespace ns_BSPlatform_BSBNetAccountManager_GetUnacceptedLegalDocumentsListAsyn
 
 extern "C" {
 __declspec(dllimport) int64_t __cdecl _Xtime_get_ticks();
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void*);
 extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);
 extern void* BSPlatform_BSAsyncRequestBase_vftable[];
 extern void* BSPlatform_BSAsyncRequest_vftable_BSLegalDocument[];
 }
 
-extern void MemoryManager_UpdateInitState(void* mgr, uint32_t* state);
-extern void* MemoryManager_Allocate(void* mgr, size_t size, uint32_t align, bool aligned);
 extern void bnet_AsyncOperationProxy_ctor(void* dstOp, void* srcOp);
 extern void BSFixedString_ctor(void* str);
 extern bool BSPlatform_BSBethesdaPlatform_AddRequest(void* platform, uint64_t reqId, void* req);
@@ -521,10 +509,6 @@ struct BSAsyncRequestBase {
 
 struct BSAsyncRequest : public BSAsyncRequestBase {
     LocalFn kCallback;
-    __forceinline void* operator new(size_t sz) {
-        if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sz, 0, false);
-    }
     void operator delete(void* p);
     LocalFn&& SetVtbl(LocalFn&& arCb) { vtbl = BSPlatform_BSAsyncRequest_vftable_BSLegalDocument; return std::move(arCb); }
     BSAsyncRequest(const AsyncOp& arOp, LocalFn&& arCb)
@@ -1178,12 +1162,8 @@ void BSBNetAccountManager_lambda_fb41d256_operator_call(void *object, uint32_t a
 // @f4 0x1425b7b30  VC/functional:673
 namespace ns_std_function_ctor_lambda_fb41d256 {
 extern "C" {
-    extern char MemoryManager_Instance_cbuffer[];
-    extern unsigned int MemoryManager_Instance_uiinitFence;
     extern char std_Func_impl_vftable_lambda_fb41d256[];
 }
-void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* fence);
-void* MemoryManager_Allocate(void* cbuffer, unsigned long long size, unsigned int align, bool flag);
 
 struct Lambda { void* f[3]; };
 struct FuncImpl { void* vtbl; void* f[3]; };
@@ -1201,9 +1181,7 @@ struct FuncClass : FuncBase {
 // src: PC_PDB_2019 0x1425b7b30
 FuncClass::FuncClass(Lambda&& func)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    FuncImpl* impl = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, 0, false);
+    FuncImpl* impl = (FuncImpl*)operator new(0x28);
     if (!impl)
         std::_Xbad_alloc();
     impl->vtbl = &std_Func_impl_vftable_lambda_fb41d256;
@@ -2223,12 +2201,6 @@ namespace ns_bnet_CallbackFactory_Create_CallbackBind_Callback_bool_BSBNetAccoun
 
 // bnet's allocation function.
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
-
-namespace bnet_std {
-struct void_t
-{
-};
-}
 
 namespace bnet {
 
@@ -3715,12 +3687,6 @@ namespace ns_bnet_impl_Memory_New_CallbackBind_Callback_bool_BSBNetAccountManage
 // bnet's allocation function.
 extern void* (*bnet_impl_Memory_s_allocator)(size_t size);
 
-namespace bnet_std {
-struct void_t
-{
-};
-}
-
 namespace bnet {
 
 class HttpResponseInfo;
@@ -3769,20 +3735,7 @@ public:
     static __forceinline T* New(A1 arg1) { return new (bnet_impl_Memory_s_allocator(sizeof(T))) T(arg1); }
 };
 
-class UniquePtrFactory
-{
-public:
-    template <class T>
-    static UniquePtr<T> Create(T* p);
-};
 }
-
-class CallbackFactory
-{
-public:
-    template <class T, class A1>
-    static UniquePtr<T> Create(A1 a1);
-};
 
 }
 
@@ -4515,10 +4468,6 @@ namespace ns_std_Allocate_lambda_fb41d256 {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -4530,10 +4479,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_lambda_fb41d256(size_t _Count)
@@ -4554,10 +4500,6 @@ namespace ns_std_Allocate_BSEntitlement {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -4573,10 +4515,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_BSEntitlement(size_t _Count)
@@ -4597,10 +4536,6 @@ namespace ns_std_Allocate_BSBNetAccountManager_BSLegalDocument {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -4616,10 +4551,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_BSBNetAccountManager_BSLegalDocument(size_t _Count)
@@ -4640,10 +4572,6 @@ namespace ns_std_Allocate_Bind_BSBNetAccountManager {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -4657,21 +4585,18 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 Item* std_Allocate_Bind_BSBNetAccountManager(size_t _Count)
 {
-    void* block = 0;
+    void* _Ptr = 0;
     if (_Count == 0) {
     } else if (static_cast<size_t>(-1) / sizeof(Item) < _Count ||
-               (block = HeapAllocate(_Count * sizeof(Item))) == 0) {
+               (_Ptr = HeapAllocate(_Count * sizeof(Item))) == 0) {
         std::_Xbad_alloc();
     }
-    return static_cast<Item*>(block);
+    return static_cast<Item*>(_Ptr);
 }
 }   // namespace ns_std_Allocate_Bind_BSBNetAccountManager
 
@@ -4729,11 +4654,7 @@ void Callback::operator()(const int& status, void* unused, const char* const& fi
 // @f4 0x1425ba1d0  VC/functional:516
 namespace ns_std_Func_class_Do_alloc_BSEntitlement {
 extern "C" {
-    extern uint32_t MemoryManager_Instance_uiinitFence;
-    extern uint8_t MemoryManager_Instance_cbuffer[];
     extern const void* std_Func_impl_vftable_BSEntitlement[];
-    void MemoryManager_UpdateInitState(void* a, void* b);
-    void* MemoryManager_Allocate(void* a, int sz, int b, int c);
 }
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -4764,10 +4685,7 @@ struct Host {
 };
 
 void std_Func_class_Do_alloc_BSEntitlement(Host* self, Src* _Val) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Node* n = (Node*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x48, 0, 0);
+    Node* n = (Node*)operator new(0x48);
     if (!n) {
         std::_Xbad_alloc();
     }
@@ -4857,12 +4775,7 @@ namespace ns_std_Func_class_Do_alloc_Pmf_wrap_BSBNetAccountManager {
 // std::function<void(BNetResult, unsigned __int64, BNetResult*)> out of a
 // bind object and stores it in the function object's _Impl slot.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern int MemoryManager_Instance_cbuffer;
 extern void* std_Func_impl_vftable_Pmf_wrap_BSBNetAccountManager;
-
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, unsigned __int64 size, unsigned int alignment, bool flag);
 
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -4895,9 +4808,7 @@ struct FunctionObject {
 
 void std_Func_class_Do_alloc_Pmf_wrap_BSBNetAccountManager(FunctionObject* target, BoundCall* _Val)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CallImpl* impl = (CallImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
+    CallImpl* impl = (CallImpl*)operator new(0x38);
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_Pmf_wrap_BSBNetAccountManager;
@@ -4910,7 +4821,6 @@ void std_Func_class_Do_alloc_Pmf_wrap_BSBNetAccountManager(FunctionObject* targe
 
 // @f4 0x1425ba570  VC/functional:516
 namespace ns_std_Func_class_Reset_BSEntitlement_BSBNetAccountManager {
-struct MemoryManager;
 struct EntitlementList;
 struct CallbackOperations;
 enum class BNetResult : int32_t;
@@ -4935,18 +4845,11 @@ struct EntitlementCallback
           resultOutput(source.resultOutput), accountManager(source.accountManager) {}
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const CallbackOperations std_Func_impl_vftable_BSEntitlement;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 inline void* AllocateCallback(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    void* memory = operator new(size);
     if (!memory)
         std::_Xbad_alloc();
     return memory;
@@ -5053,12 +4956,7 @@ namespace ns_std_Func_class_Reset_Bind_BSBNetAccountManager {
 // std::function<void(BNetResult, unsigned __int64, BNetResult*)> out of a
 // bind object and stores it in the function object's _Impl slot.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern int MemoryManager_Instance_cbuffer;
 extern void* std_Func_impl_vftable_Pmf_wrap_BSBNetAccountManager;
-
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, unsigned __int64 size, unsigned int alignment, bool flag);
 
 namespace std {
 __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -5091,9 +4989,7 @@ struct std__Func_class {
 
 void std_Func_class_Reset_Bind_BSBNetAccountManager(std__Func_class* target, BoundCall* _Val)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    CallImpl* impl = (CallImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
+    CallImpl* impl = (CallImpl*)operator new(0x38);
     if (!impl)
         std::_Xbad_alloc();
     impl->vtable = &std_Func_impl_vftable_Pmf_wrap_BSBNetAccountManager;
@@ -5107,11 +5003,7 @@ void std_Func_class_Reset_Bind_BSBNetAccountManager(std__Func_class* target, Bou
 // @f4 0x1425ba7b0  VC/functional:516
 namespace ns_std_Func_class_Reset_alloc_BSEntitlement {
 extern "C" {
-    extern uint32_t MemoryManager_Instance_uiinitFence;
-    extern uint8_t MemoryManager_Instance_cbuffer[];
     extern const void* std_Func_impl_vftable_BSEntitlement[];
-    void MemoryManager_UpdateInitState(void* a, void* b);
-    void* MemoryManager_Allocate(void* a, int sz, int b, int c);
 }
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -5142,10 +5034,7 @@ struct Host {
 };
 
 void std_Func_class_Reset_alloc_BSEntitlement(Host* self, Src* _Val) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Node* n = (Node*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x48, 0, 0);
+    Node* n = (Node*)operator new(0x48);
     if (!n) {
         std::_Xbad_alloc();
     }
@@ -5161,11 +5050,7 @@ void std_Func_class_Reset_alloc_BSEntitlement(Host* self, Src* _Val) {
 // @f4 0x1425ba840  VC/functional:516
 namespace ns_std_Func_class_Reset_alloc_BSLegalDocument {
 extern "C" {
-    extern uint32_t MemoryManager_Instance_uiinitFence;
-    extern uint8_t MemoryManager_Instance_cbuffer[];
     extern const void* std_Func_impl_vftable_BSBNetAccountManager_BSLegalDocument[];
-    void MemoryManager_UpdateInitState(void* a, void* b);
-    void* MemoryManager_Allocate(void* a, int sz, int b, int c);
 }
 namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
@@ -5196,10 +5081,7 @@ struct Host {
 };
 
 void std_Func_class_Reset_alloc_BSLegalDocument(Host* self, Src* _Val) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    Node* n = (Node*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x48, 0, 0);
+    Node* n = (Node*)operator new(0x48);
     if (!n) {
         std::_Xbad_alloc();
     }
@@ -5214,7 +5096,6 @@ void std_Func_class_Reset_alloc_BSLegalDocument(Host* self, Src* _Val) {
 
 // @f4 0x1425ba8d0  VC/functional:516
 namespace ns_std_Func_class_Reset_alloc_Bind_BSBNetAccountManager {
-struct MemoryManager;
 struct EntitlementList;
 struct CallbackOperations;
 enum class BNetResult : int32_t;
@@ -5236,18 +5117,11 @@ struct AccountCallback
           resultOutput(source.resultOutput), accountManager(source.accountManager) {}
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 extern const CallbackOperations std_Func_impl_vftable_Pmf_wrap_BSBNetAccountManager;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 inline void* AllocateCallback(size_t size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
+    void* memory = operator new(size);
     if (!memory)
         std::_Xbad_alloc();
     return memory;
@@ -8439,32 +8313,11 @@ void std_Func_class_dtor_BSBNetAccountManager(std__Func_class* self)
 
 // @f4 0x1425be180  VC/functional:637
 namespace ns_std_function_dtor_BSPlatform_char {
-struct std_function
-{
-    void *unk00;
-    void *unk08;
-    void *unk10;
-    RefStub *_Impl;
-
-    // src: reasoned name - releases the stored reference twice, clearing it after each release.
-    void std_function_dtor_BSPlatform_char();
-};
-
-void std_function::std_function_dtor_BSPlatform_char()
-{
-    RefStub *held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-
-    held = this->_Impl;
-    if (held != 0) {
-        held->Release(held != (RefStub *)this);
-        this->_Impl = 0;
-    }
-}
+namespace BSPlatform { enum BNetResult : int; }
 }   // namespace ns_std_function_dtor_BSPlatform_char
+template std::function<void(ns_std_function_dtor_BSPlatform_char::BSPlatform::BNetResult, unsigned __int64,
+    const char*, const char*)>::~function();
+
 
 // @f4 0x1425be1d0  VC/vector:899
 namespace ns_std_vector_int_bnet_impl_StdAllocator_int_dtor {
@@ -8591,12 +8444,6 @@ AccountQuickCreationInfo::~AccountQuickCreationInfo() {
 
 // @f4 0x1425be300
 namespace ns_BSPlatform_BSEntitlement_dtor {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
-
 struct BSStringT
 {
     ~BSStringT()
@@ -8604,9 +8451,7 @@ struct BSStringT
         char* p = pString;
         if (p)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
+            operator delete[](p);
             pString = 0;
         }
     }
@@ -8760,14 +8605,14 @@ struct System {
     void* m_serverMessage_m_dynamicBuffer__Mylast;
     void* m_serverMessage_m_dynamicBuffer__Myend;
     uint8_t unk30[0x108];
-    void* unk138;
+    void* m_additionalInformation;
     void* m_additionalInformation_m_dynamicBuffer__Mylast;
     void* m_additionalInformation_m_dynamicBuffer__Myend;
 };
 
 extern "C" void bnet_AccountAuthenticationStatus_System_dtor(System* self)
 {
-    void* rbx = &self->unk138;
+    void* rbx = &self->m_additionalInformation;
     void* rdi = self;
     if (*reinterpret_cast<void**>(rbx) != nullptr) {
         reinterpret_cast<void(*)(void*)>(imp_Orphan_all_Container_base0_std_QEAAXXZ)(rbx);
@@ -9080,22 +8925,12 @@ void* bnet_impl_detail_FixedString_operator_add_assign_char_1024(void* apThis)
 // @f4 0x1425bead0
 namespace ns_BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSEntitlement {
 class AsyncRequest;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence; // 2 once the memory manager is initialised
 
 void BSPlatform_BSAsyncRequest_dtor_BSEntitlement(AsyncRequest* model);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, uint32_t options);
 
 inline void ReleaseMemory(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-    {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, 0);
+    operator delete(memory);
 }
 
 class AsyncRequest
@@ -9118,10 +8953,6 @@ AsyncRequest* AsyncRequest::BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSEnt
 
 // @f4 0x1425beb30
 namespace ns_BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSLegalDocument {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPlatform_BSAsyncRequest_dtor_BSLegalDocument(void*, int);
 
 void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSLegalDocument(void* apArg1, int apArg2)
@@ -9129,11 +8960,7 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSLegalDocument(void* apArg
     BSPlatform_BSAsyncRequest_dtor_BSLegalDocument(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -9141,13 +8968,6 @@ void* BSPlatform_BSAsyncRequest_scalar_deleting_dtor_BSLegalDocument(void* apArg
 
 // @f4 0x1425beb90
 namespace ns_bnet_Callback_scalar_deleting_dtor_LegalDocument {
-extern "C" {
-    extern int MemoryManager_Instance_uiinitFence;
-    extern void* MemoryManager_Instance_cbuffer;
-    void MemoryManager_UpdateInitState(void* mgr, int* state);
-    void MemoryManager_Deallocate(void* mgr, void* p, int zero);
-}
-
 struct Callback : public CallbackBase {
     virtual ~Callback() {
         if (m_fn) {
@@ -9161,10 +8981,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, 0);
+        operator delete(p);
     }
     return p;
 }
@@ -9172,14 +8989,6 @@ void* scalar_dtor(Callback* p, unsigned int flags) {
 
 // @f4 0x1425bec20
 namespace ns_bnet_Callback_scalar_deleting_dtor_Vector {
-extern "C" {
-    extern int MemoryManager_Instance_uiinitFence;
-    extern void* MemoryManager_Instance_cbuffer;
-    void MemoryManager_UpdateInitState(void* mgr, int* state);
-    void MemoryManager_Deallocate(void* mgr, void* p, int zero);
-}
-
-
 struct Callback : public CallbackBase {
     virtual ~Callback() {
         if (m_fn) {
@@ -9193,10 +9002,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, 0);
+        operator delete(p);
     }
     return p;
 }
@@ -9204,14 +9010,6 @@ void* scalar_dtor(Callback* p, unsigned int flags) {
 
 // @f4 0x1425becb0
 namespace ns_bnet_Callback_scalar_deleting_dtor_AccountLinkingResult {
-extern "C" {
-    extern int MemoryManager_Instance_uiinitFence;
-    extern void* MemoryManager_Instance_cbuffer;
-    void MemoryManager_UpdateInitState(void* mgr, int* state);
-    void MemoryManager_Deallocate(void* mgr, void* p, int zero);
-}
-
-
 struct Callback : public CallbackBase {
     virtual ~Callback() {
         if (m_fn) {
@@ -9225,10 +9023,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, 0);
+        operator delete(p);
     }
     return p;
 }
@@ -9236,12 +9031,6 @@ void* scalar_dtor(Callback* p, unsigned int flags) {
 
 // @f4 0x1425bed40
 namespace ns_bnet_Callback_scalar_deleting_dtor_AccountResult {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 namespace bnet {
 
 enum BNetError { BNetError_None };
@@ -9280,13 +9069,6 @@ class BaseCallback
 {
 public:
     virtual ~BaseCallback() {}
-
-    static void operator delete(void* memory)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
-    }
 
     uint64_t m_operationId;     // 0x08
     bool m_dataSet;             // 0x10
@@ -9326,18 +9108,11 @@ template class Callback<UniquePtr<AccountResult>, AccountAuthenticationStatus>;
 // @f4 0x1425bedf0
 namespace ns_bnet_Callback_bool_bnet_HttpResponseInfo_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t bnet_BaseCallback_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* bnet_Callback_bool_bnet_HttpResponseInfo_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -9352,18 +9127,11 @@ void* bnet_Callback_bool_bnet_HttpResponseInfo_scalar_deleting_dtor(void** self,
 // @f4 0x1425bee40
 namespace ns_bnet_CallbackBind_scalar_deleting_dtor_bnet_std_BSBNetAccountManager {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t bnet_BaseCallback_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* bnet_CallbackBind_scalar_deleting_dtor_bnet_std_void_t(void** self, uint32_t flags) {
@@ -9377,14 +9145,6 @@ void* bnet_CallbackBind_scalar_deleting_dtor_bnet_std_void_t(void** self, uint32
 
 // @f4 0x1425bee90
 namespace ns_bnet_CallbackBind_scalar_deleting_dtor_LegalDocument_5 {
-extern "C" {
-    extern int MemoryManager_Instance_uiinitFence;
-    extern void* MemoryManager_Instance_cbuffer;
-    void MemoryManager_UpdateInitState(void* mgr, int* state);
-    void MemoryManager_Deallocate(void* mgr, void* p, int zero);
-}
-
-
 struct Callback : public CallbackBase {
     virtual ~Callback() {
         if (m_fn) {
@@ -9398,10 +9158,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, 0);
+        operator delete(p);
     }
     return p;
 }
@@ -9409,14 +9166,6 @@ void* scalar_dtor(Callback* p, unsigned int flags) {
 
 // @f4 0x1425bef20
 namespace ns_bnet_CallbackBind_scalar_deleting_dtor_Vector {
-extern "C" {
-    extern int MemoryManager_Instance_uiinitFence;
-    extern void* MemoryManager_Instance_cbuffer;
-    void MemoryManager_UpdateInitState(void* mgr, int* state);
-    void MemoryManager_Deallocate(void* mgr, void* p, int zero);
-}
-
-
 struct Callback : public CallbackBase {
     virtual ~Callback() {
         if (m_fn) {
@@ -9430,10 +9179,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, 0);
+        operator delete(p);
     }
     return p;
 }
@@ -9441,14 +9187,6 @@ void* scalar_dtor(Callback* p, unsigned int flags) {
 
 // @f4 0x1425befb0
 namespace ns_bnet_CallbackBind_scalar_deleting_dtor_AccountLinkingResult {
-extern "C" {
-    extern int MemoryManager_Instance_uiinitFence;
-    extern void* MemoryManager_Instance_cbuffer;
-    void MemoryManager_UpdateInitState(void* mgr, int* state);
-    void MemoryManager_Deallocate(void* mgr, void* p, int zero);
-}
-
-
 struct Callback : public CallbackBase {
     virtual ~Callback() {
         if (m_fn) {
@@ -9462,10 +9200,7 @@ struct Callback : public CallbackBase {
 void* scalar_dtor(Callback* p, unsigned int flags) {
     p->Callback::~Callback();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, 0);
+        operator delete(p);
     }
     return p;
 }
@@ -9474,12 +9209,6 @@ void* scalar_dtor(Callback* p, unsigned int flags) {
 // @f4 0x1425bf040
 namespace ns_bnet_CallbackBind_scalar_deleting_dtor_AccountResult {
 // solved-twin starting_draft (f4decomp maintainers), ported by TW-twin-1 (kylechoidev)
-
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
 
 namespace bnet {
 
@@ -9519,13 +9248,6 @@ class BaseCallback
 {
 public:
     virtual ~BaseCallback() {}
-
-    static void operator delete(void* memory)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
-    }
 
     uint64_t m_operationId;     // 0x08
     bool m_dataSet;             // 0x10
@@ -9573,10 +9295,7 @@ void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* bnet_CallbackBind_scalar_deleting_dtor_bool(void** self, uint32_t flags) {
@@ -9590,18 +9309,11 @@ void* bnet_CallbackBind_scalar_deleting_dtor_bool(void** self, uint32_t flags) {
 // @f4 0x1425bf140
 namespace ns_std_Func_base_scalar_deleting_dtor_BSEntitlement {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSEntitlement[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* std_Func_base_scalar_deleting_dtor_BSEntitlement(void** self, uint32_t flags) {
@@ -9616,18 +9328,11 @@ void* std_Func_base_scalar_deleting_dtor_BSEntitlement(void** self, uint32_t fla
 // @f4 0x1425bf190
 namespace ns_std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSBNetAccountManager {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_17[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSTArray_BSBNetAccountManager(void** self, uint32_t flags) {
@@ -9643,12 +9348,8 @@ void* std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_BSTArray_B
 namespace ns_std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_char_BSBNetAccountManager {
 // Extern declarations from DECLS.txt and matching known functions
 extern unsigned char std_Func_base_vftable_BSPlatform_BNetResult_uint64_16[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 // Matching declarations from pack.json callees
-extern "C" void __fastcall MemoryManager_Deallocate(unsigned char* cbuffer, void* ptr, int a3);
-extern "C" void __fastcall MemoryManager_UpdateInitState(unsigned char* cbuffer, unsigned* uinitFence);
 
 // std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_char_BSBNetAccountManager: 79 bytes, scalar deleting destructor for std::_Func_base<...>, vtable slot 5
 // thiscall: this in rcx, second arg in rdx (low byte tested) // src: PDB 1.10.155
@@ -9662,13 +9363,9 @@ void* __thiscall std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64
         return thisptr;
     }
 
-    // if MemoryManager_Instance_uiinitFence != 2, call UpdateInitState first
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState((unsigned char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     // then call Deallocate
-    MemoryManager_Deallocate((unsigned char*)&MemoryManager_Instance_cbuffer, thisptr, 0);
+    operator delete(thisptr);
     return thisptr;
 }
 }   // namespace ns_std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64_char_BSBNetAccountManager
@@ -9676,18 +9373,11 @@ void* __thiscall std_Func_base_scalar_deleting_dtor_BSPlatform_BNetResult_uint64
 // @f4 0x1425bf230
 namespace ns_std_Func_impl_scalar_deleting_dtor_lambda_fb41d256 {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_16[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_lambda_fb41d256(void** self, uint32_t flags) {
@@ -9702,18 +9392,11 @@ void* std_Func_impl_scalar_deleting_dtor_lambda_fb41d256(void** self, uint32_t f
 // @f4 0x1425bf280
 namespace ns_std_Func_impl_scalar_deleting_dtor_BSEntitlement {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSEntitlement[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_BSEntitlement(void** self, uint32_t flags) {
@@ -9728,18 +9411,11 @@ void* std_Func_impl_scalar_deleting_dtor_BSEntitlement(void** self, uint32_t fla
 // @f4 0x1425bf2d0
 namespace ns_std_Func_impl_scalar_deleting_dtor_BSBNetAccountManager_BSLegalDocument {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_17[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_BSBNetAccountManager_BSLegalDocument(void** self, uint32_t flags) {
@@ -9754,18 +9430,11 @@ void* std_Func_impl_scalar_deleting_dtor_BSBNetAccountManager_BSLegalDocument(vo
 // @f4 0x1425bf320
 namespace ns_std_Func_impl_scalar_deleting_dtor_Pmf_wrap_BSBNetAccountManager {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t std_Func_base_vftable_BSPlatform_BNetResult_uint64_11[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* std_Func_impl_scalar_deleting_dtor_Pmf_wrap_BSBNetAccountManager(void** self, uint32_t flags) {
@@ -9779,15 +9448,9 @@ void* std_Func_impl_scalar_deleting_dtor_Pmf_wrap_BSBNetAccountManager(void** se
 
 // @f4 0x1425bf370
 namespace ns_BSPlatform_BSEntitlement_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
 // Destructor of the entitlement object. // src: PDB 1.10.155
 extern "C" void BSPlatform_BSEntitlement_dtor(void* self);
-// Brings the memory manager's init state up to date if needed. // src: PDB 1.10.155
-extern "C" void MemoryManager_UpdateInitState(void* buffer, unsigned* fence);
 // Frees a block through the global allocator. // src: PDB 1.10.155
-extern "C" void MemoryManager_Deallocate(void* buffer, void* self, bool release);
 
 // BSPlatform::BSEntitlement::`scalar deleting destructor' // src: PDB 1.10.155
 void* BSPlatform_BSEntitlement_scalar_deleting_dtor(void* self, int flags)
@@ -9795,9 +9458,7 @@ void* BSPlatform_BSEntitlement_scalar_deleting_dtor(void* self, int flags)
     BSPlatform_BSEntitlement_dtor(self);
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
@@ -9805,17 +9466,17 @@ void* BSPlatform_BSEntitlement_scalar_deleting_dtor(void* self, int flags)
 
 // @f4 0x1425bf3d0
 namespace ns_bnet_ExternalAuthInfo_scalar_deleting_dtor {
-extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void*);extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);extern void* bnet_ExternalAuthInfo_vftable[];extern int MemoryManager_Instance_uiinitFence;struct Allocator{void MemoryManager_UpdateInitState(int*);void MemoryManager_Deallocate(void*,bool);};extern Allocator MemoryManager_Instance_cbuffer;struct Buffer{void* data;void* last;void* end;~Buffer(){if(data){imp_Orphan_all_Container_base0_std_QEAAXXZ(this);bnet_impl_detail_ToValue_ctor_helper(data);data=0;last=0;end=0;}}};struct ExternalAuthInfo{void* vtable;void* field8;Buffer m_payload_m_dynamicBuffer;~ExternalAuthInfo(){vtable=bnet_ExternalAuthInfo_vftable;}ExternalAuthInfo* bnet_ExternalAuthInfo_scalar_deleting_dtor(unsigned);};ExternalAuthInfo* ExternalAuthInfo::bnet_ExternalAuthInfo_scalar_deleting_dtor(unsigned flags){this->~ExternalAuthInfo();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.MemoryManager_Deallocate(this,false);}return this;}
+extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(void*);extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);extern void* bnet_ExternalAuthInfo_vftable[];struct Buffer{void* data;void* last;void* end;~Buffer(){if(data){imp_Orphan_all_Container_base0_std_QEAAXXZ(this);bnet_impl_detail_ToValue_ctor_helper(data);data=0;last=0;end=0;}}};struct ExternalAuthInfo{void* vtable;void* field8;Buffer m_payload_m_dynamicBuffer;~ExternalAuthInfo(){vtable=bnet_ExternalAuthInfo_vftable;}ExternalAuthInfo* bnet_ExternalAuthInfo_scalar_deleting_dtor(unsigned);};ExternalAuthInfo* ExternalAuthInfo::bnet_ExternalAuthInfo_scalar_deleting_dtor(unsigned flags){this->~ExternalAuthInfo();if(flags&1){operator delete(this);}return this;}
 }   // namespace ns_bnet_ExternalAuthInfo_scalar_deleting_dtor
 
 // @f4 0x1425bf460
 namespace ns_bnet_SteamExternalAuthInfo_scalar_deleting_dtor {
 // src: RTTI bnet::ExternalAuthInfo; F03 owned-vector deleting destructor reference.
 struct std_vector_char_bnet__impl_StdAllocator_char;extern void (*imp_Orphan_all_Container_base0_std_QEAAXXZ)(std_vector_char_bnet__impl_StdAllocator_char*);extern void (*bnet_impl_detail_ToValue_ctor_helper)(void*);extern const unsigned char bnet_ExternalAuthInfo_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
+
 struct std_vector_char_bnet__impl_StdAllocator_char{void* _Myfirst;void* _Mylast;void* _Myend;void clear(){if(_Myfirst){imp_Orphan_all_Container_base0_std_QEAAXXZ(this);bnet_impl_detail_ToValue_ctor_helper(_Myfirst);_Myfirst=0;_Mylast=0;_Myend=0;}}};
 struct SteamExternalAuthInfo{const void* vptr;void* field8;std_vector_char_bnet__impl_StdAllocator_char m_payload_m_dynamicBuffer;SteamExternalAuthInfo* bnet_SteamExternalAuthInfo_scalar_deleting_dtor(unsigned);};
-SteamExternalAuthInfo* SteamExternalAuthInfo::bnet_SteamExternalAuthInfo_scalar_deleting_dtor(unsigned flags){vptr=bnet_ExternalAuthInfo_vftable;m_payload_m_dynamicBuffer.clear();if(flags&1){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);MemoryManager_Instance_cbuffer.Deallocate(this,false);}return this;}
+SteamExternalAuthInfo* SteamExternalAuthInfo::bnet_SteamExternalAuthInfo_scalar_deleting_dtor(unsigned flags){vptr=bnet_ExternalAuthInfo_vftable;m_payload_m_dynamicBuffer.clear();if(flags&1){operator delete(this);}return this;}
 }   // namespace ns_bnet_SteamExternalAuthInfo_scalar_deleting_dtor
 
 // @f4 0x1425bf4f0  bscore/BSTArray.inl:602
@@ -12907,9 +12568,6 @@ void BSTArrayInternal_SwapItems_BSPlatform_BSLegalDocument_64_Swap(void* apItem1
 
 // @f4 0x1425c16d0  VC/functional:239
 namespace ns_std_Func_impl_Copy_lambda_fb41d256 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -12929,9 +12587,7 @@ Object* std_Func_impl_Copy_lambda_fb41d256(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+		_Where = operator new(0x28);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -12946,9 +12602,6 @@ Object* std_Func_impl_Copy_lambda_fb41d256(Object* apThis, void* _Where)
 
 // @f4 0x1425c1750  VC/functional:239
 namespace ns_std_Func_impl_Copy_BSEntitlement {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -12970,9 +12623,7 @@ Object* std_Func_impl_Copy_BSEntitlement(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
+		_Where = operator new(0x48);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -12988,9 +12639,6 @@ Object* std_Func_impl_Copy_BSEntitlement(Object* apThis, void* _Where)
 
 // @f4 0x1425c17e0  VC/functional:239
 namespace ns_std_Func_impl_Copy_BSBNetAccountManager_BSLegalDocument {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -13012,9 +12660,7 @@ Object* std_Func_impl_Copy_BSBNetAccountManager_BSLegalDocument(Object* apThis, 
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
+		_Where = operator new(0x48);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -13030,9 +12676,6 @@ Object* std_Func_impl_Copy_BSBNetAccountManager_BSLegalDocument(Object* apThis, 
 
 // @f4 0x1425c1870  VC/functional:239
 namespace ns_std_Func_impl_Copy_Pmf_wrap_BSBNetAccountManager {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -13053,9 +12696,7 @@ Object* std_Func_impl_Copy_Pmf_wrap_BSBNetAccountManager(Object* apThis, void* _
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
+		_Where = operator new(0x38);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -13074,20 +12715,12 @@ namespace ns_std_Func_impl_Delete_this_lambda_fb41d256 {
 // _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block through
 // the MemoryManager).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 struct MemoryManagerAllocator
 {
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        operator delete(block);
     }
 };
 
@@ -13119,20 +12752,12 @@ namespace ns_std_Func_impl_Delete_this_BSEntitlement {
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block
 // through the MemoryManager).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 struct MemoryManagerAllocator
 {
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        operator delete(block);
     }
 };
 
@@ -13164,20 +12789,12 @@ namespace ns_std_Func_impl_Delete_this_BSBNetAccountManager_BSLegalDocument {
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block
 // through the MemoryManager).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 struct MemoryManagerAllocator
 {
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        operator delete(block);
     }
 };
 
@@ -13209,20 +12826,12 @@ namespace ns_std_Func_impl_Delete_this_Pmf_wrap_BSBNetAccountManager {
 // virtual slot 4: _Delete_this (VS2012 <functional>: destroy through the virtual destructor, then free the block
 // through the MemoryManager).
 
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool alignedBlock);
-
 struct MemoryManagerAllocator
 {
     template <class T> void destroy(T* object) { object->~T(); }
     void deallocate(void* block, size_t)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+        operator delete(block);
     }
 };
 
@@ -13364,16 +12973,16 @@ void std__Func_impl::std_Func_impl_Do_call_Pmf_wrap_BSBNetAccountManager(BSPlatf
 
 // @f4 0x1425c1b50  VC/functional:516
 namespace ns_std_Func_class_Empty_BSEntitlement {
-class NiRefObject {
+class std___Func_class {
 public:
     bool std_Func_class_Empty_BSEntitlement();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
 
-bool NiRefObject::std_Func_class_Empty_BSEntitlement()
+bool std___Func_class::std_Func_class_Empty_BSEntitlement()
 {
     return _Impl == 0;
 }
@@ -13381,16 +12990,16 @@ bool NiRefObject::std_Func_class_Empty_BSEntitlement()
 
 // @f4 0x1425c1b60  VC/functional:516
 namespace ns_std_Func_class_Empty_BSLegalDocument {
-class NiRefObject {
+class std___Func_class {
 public:
     bool std_Func_class_Empty_BSLegalDocument();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
 
-bool NiRefObject::std_Func_class_Empty_BSLegalDocument()
+bool std___Func_class::std_Func_class_Empty_BSLegalDocument()
 {
     return _Impl == 0;
 }
@@ -13398,16 +13007,16 @@ bool NiRefObject::std_Func_class_Empty_BSLegalDocument()
 
 // @f4 0x1425c1b70  VC/functional:516
 namespace ns_std_Func_class_Empty_char {
-class NiRefObject {
+class std___Func_class {
 public:
     bool std_Func_class_Empty_char();
 
-    void* vtable;
+    void* unk00;
     uint8_t pad8[0x10];
     void* _Impl;
 };
 
-bool NiRefObject::std_Func_class_Empty_char()
+bool std___Func_class::std_Func_class_Empty_char()
 {
     return _Impl == 0;
 }
@@ -13760,16 +13369,16 @@ struct std_vector_int_bnet__impl_StdAllocator_int
 
 uint64_t std_vector_int_bnet_impl_StdAllocator_int_Grow_to(const std_vector_int_bnet__impl_StdAllocator_int* buffer, uint64_t _Count)
 {
-    uint64_t capacity = buffer->_Myend - buffer->_Myfirst;
-    uint64_t half = capacity >> 1;
+    uint64_t _Capacity = buffer->_Myend - buffer->_Myfirst;
+    uint64_t half = _Capacity >> 1;
     uint64_t limit = 0x3fffffffffffffffULL - half;
-    if (limit < capacity)
-        capacity = 0;
+    if (limit < _Capacity)
+        _Capacity = 0;
     else
-        capacity += half;
-    if (capacity < _Count)
-        capacity = _Count;
-    return capacity;
+        _Capacity += half;
+    if (_Capacity < _Count)
+        _Capacity = _Count;
+    return _Capacity;
 }
 }   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_Grow_to
 
@@ -13801,9 +13410,6 @@ bool std__Func_class::std_Func_class_Local_BSBNetAccountManager()
 
 // @f4 0x1425c1e60  VC/functional:239
 namespace ns_std_Func_impl_Move_lambda_fb41d256 {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -13823,9 +13429,7 @@ Object* std_Func_impl_Move_lambda_fb41d256(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+		_Where = operator new(0x28);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -13840,9 +13444,6 @@ Object* std_Func_impl_Move_lambda_fb41d256(Object* apThis, void* _Where)
 
 // @f4 0x1425c1ee0  VC/functional:239
 namespace ns_std_Func_impl_Move_BSEntitlement {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -13864,9 +13465,7 @@ Object* std_Func_impl_Move_BSEntitlement(Object* apThis, void* _Where)
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x48, 0, false);
+		_Where = operator new(0x48);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -13889,12 +13488,7 @@ namespace std {
     __declspec(dllimport) __declspec(noreturn) void __cdecl _Xbad_alloc();
 }
 
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 extern char std_Func_impl_vftable_BSBNetAccountManager_BSLegalDocument;
-
-void MemoryManager_UpdateInitState(void* a, void* b);
-void* MemoryManager_Allocate(void* a, uint32_t size, uint32_t b, uint32_t c);
 
 struct FuncImpl {
     void* vtable;
@@ -13910,10 +13504,7 @@ struct FuncImpl {
 
 FuncImpl* std_Func_impl_Move_BSBNetAccountManager_BSLegalDocument(FuncImpl* self, FuncImpl* _Where) {
     if (!_Where) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        _Where = (FuncImpl*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x48, 0, 0);
+        _Where = (FuncImpl*)operator new(0x48);
         if (!_Where) std::_Xbad_alloc();
     }
     _Where->vtable = &std_Func_impl_vftable_BSBNetAccountManager_BSLegalDocument;
@@ -13927,9 +13518,6 @@ FuncImpl* std_Func_impl_Move_BSBNetAccountManager_BSLegalDocument(FuncImpl* self
 
 // @f4 0x1425c2000  VC/functional:239
 namespace ns_std_Func_impl_Move_Pmf_wrap_BSBNetAccountManager {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
 namespace std
 {
 	__declspec(noreturn) __declspec(dllimport) void __cdecl _Xbad_alloc();
@@ -13950,9 +13538,7 @@ Object* std_Func_impl_Move_Pmf_wrap_BSBNetAccountManager(Object* apThis, void* _
 {
 	if (!_Where)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		_Where = MemoryManager_Instance_cbuffer.Allocate(0x38, 0, false);
+		_Where = operator new(0x38);
 		if (!_Where)
 			std::_Xbad_alloc();
 	}
@@ -14011,12 +13597,12 @@ void std_vector_int_bnet__impl_StdAllocator_int::std_vector_int_bnet_impl_StdAll
         throw;
     }
 
-    const size_t size = _Mylast - _Myfirst;
+    const size_t _Size = _Mylast - _Myfirst;
     if (_Myfirst)
         bnet_impl_detail_ToValue_ctor_helper(_Myfirst);
     _Orphan_all();
     _Myend = storage + count;
-    _Mylast = storage + size;
+    _Mylast = storage + _Size;
     _Myfirst = storage;
 }
 }   // namespace ns_std_vector_int_bnet_impl_StdAllocator_int_Reallocate
@@ -14266,10 +13852,6 @@ namespace ns_std_allocator_allocate_lambda_fb41d256 {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t unk00;  // 00
     uint64_t eresult;  // 08
@@ -14281,10 +13863,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -14310,10 +13889,6 @@ namespace ns_std_allocator_allocate_BSEntitlement {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -14329,10 +13904,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -14358,10 +13930,6 @@ namespace ns_std_allocator_allocate_BSBNetAccountManager_BSLegalDocument {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -14377,10 +13945,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.
@@ -14406,10 +13971,6 @@ namespace ns_std_allocator_allocate_Bind_BSBNetAccountManager {
 // overflows or the heap has no room, returns null for a count of zero.
 // src: reasoned (the shape of an STL allocator's allocate over the engine heap)
 
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap
-extern int32_t MemoryManager_Instance_uiinitFence;        // the heap start-up state: 2 once it is ready
-void MemoryManager_UpdateInitState(MemoryManager* a_heap, int32_t* a_state);  // starts the heap on first use
-
 struct Item {
     uint64_t unk00;  // 00
     uint64_t unk08;  // 08
@@ -14423,10 +13984,7 @@ struct Item {
 // The engine's allocation: start the heap if needed, then take the block from it.
 inline void* HeapAllocate(size_t a_size)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer.Allocate(a_size, 0, false);
+    return operator new(a_size);
 }
 
 // The allocator object; this function does not use it.

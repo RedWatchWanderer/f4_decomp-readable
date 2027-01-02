@@ -371,16 +371,16 @@ extern __m128 hkIntVector_setConvertF32toS32_two31;
 
 __int64 hkMeshVertexBufferUtil_setElementVectorArray_Buffer(__int64 obj, Buffer* obj2, __int64 obj3, int value)
 {
-    unsigned int value2 = obj2->m_element.m_dataType.m_storage;
+    unsigned int dataType = obj2->m_element.m_dataType.m_storage;
     __int64 cursor = obj3;
-    if (value2 != 8) {
-        if (value2 != 10) {
+    if (dataType != 8) {
+        if (dataType != 10) {
             *(int*)obj = 1;
             return obj;
         }
-        unsigned int value3 = obj2->m_element.m_numValues;
-        unsigned int value4 = value3 << 2;
-        if ((int)value3 > 4) {
+        unsigned int numValues = obj2->m_element.m_numValues;
+        unsigned int value4 = numValues << 2;
+        if ((int)numValues > 4) {
             hkMeshVertexBufferUtil_stridedZero((void*)(reinterpret_cast<__int64>(obj2->m_start) + 16), obj2->m_stride, (int)(value4 - 16), value);
         }
         hkMeshVertexBufferUtil_stridedCopy((void const*)cursor, 16, obj2->m_start, obj2->m_stride, (int)value4, value);
@@ -1800,7 +1800,7 @@ namespace ns_hkMeshVertexBufferUtil_bufferIsSkinnable {
 // src: PC_PDB_2019 0x1420031f0
 extern "C" void hkVertexFormat_ctor_hkMeshVertexBuffer(void* self);
 extern "C" int hkVertexFormat_findElementIndex(void* self, int usage, int start);
-struct hkMeshVertexBuffer { void* vtable; };
+class hkMeshVertexBuffer;
 bool hkMeshVertexBufferUtil_bufferIsSkinnable(hkMeshVertexBuffer* vertexBuffer)
 {
     uint8_t vertexFmt[0x110];
@@ -2008,8 +2008,8 @@ uint64_t hkMeshVertexBufferUtil_cloneBuffer(int64_t *meshSystem,int64_t *srcVb)
 
   hkVertexFormat_ctor_hkMeshVertexBuffer((uint64_t)(vFmt));
   reinterpret_cast<hkMeshVertexBuffer*>(srcVb)->getVertexFormat((uint64_t)(vFmt));
-  uint32_t value1 = (uint32_t)(reinterpret_cast<hkMeshVertexBuffer*>(srcVb)->getNumVertices());
-  uint64_t value2 = (uint64_t)((hkMeshSystem *)meshSystem)->createVertexBuffer(*(const hkVertexFormat *)vFmt, value1);
+  uint32_t numVertices = (uint32_t)(reinterpret_cast<hkMeshVertexBuffer*>(srcVb)->getNumVertices());
+  uint64_t value2 = (uint64_t)((hkMeshSystem *)meshSystem)->createVertexBuffer(*(const hkVertexFormat *)vFmt, numVertices);
   hkMeshVertexBufferUtil_convert((uint64_t)(srcVb), value2);
   return value2;
 }

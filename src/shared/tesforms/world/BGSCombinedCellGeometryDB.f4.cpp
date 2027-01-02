@@ -497,26 +497,6 @@ BSResource::ErrorCode RequestPreload(unsigned aFormID, int aCellX, int aCellY, T
 
 // @f4 0x14035e120  shared/tesforms/world/BGSCombinedCellGeometryDB.cpp:1354
 namespace ns_BGSCombinedCellGeometryDB_CDX_BatchRequest {
-class MemoryManager {
-public:
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-protected:
-    static void UpdateInitState(char* buffer, uint32_t* fence);
-public:
-    static MemoryManager& GetSingleton();
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
-
-
 class BSAutoReadLock {
 public:
     BSAutoReadLock(BSReadWriteLock* apLock) : pLock(apLock) { pLock->LockForRead(); }
@@ -701,7 +681,7 @@ bool BGSCombinedCellGeometryDB::CDX::BatchRequest(const CDXInfoKey& aCellKey, IO
     const bool bresult = GetHasDataForCell(aCellKey, cursor);
     if (bresult) {
         PsgBatchIter iter(Tr, cursor, aCellKey, BSStaticTriShapeDB_ExtC);
-        void* pMemory = MemoryManager::GetSingleton().Allocate(sizeof(BSStaticTriShapeDB::QueuedHandles), 0, false);
+        void* pMemory = MemoryManager::Instance().Allocate(sizeof(BSStaticTriShapeDB::QueuedHandles), 0, false);
         NiPointer<BSStaticTriShapeDB::QueuedHandles> spHandles(pMemory ? new (pMemory) BSStaticTriShapeDB::QueuedHandles(aePriority, apLoadTask) : 0);
         spHandles->BatchRequest(iter, true);
         spHandles->QueueMe();
@@ -3008,10 +2988,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -3159,10 +3136,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -3618,10 +3592,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -3769,10 +3740,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;

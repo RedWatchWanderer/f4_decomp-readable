@@ -7,6 +7,7 @@
 #include <intrin.h>
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <math.h>
 #include <new>
 #include "Setting.h"
@@ -388,7 +389,7 @@ BSGeometry* BSShaderUtil::GenerateEllipsoid(const NiPoint3& aRadius)
     BSTriShape* ptrishape = BSGraphics::Utility::CreateTriShape(triangles, ptrilist, vertices, pVertex, 0, 0, 0, 0,
                                                            0, 0, 0, 0, 0, 0, 0, false);
     NiAlphaProperty* palph =
-        static_cast<NiAlphaProperty*>(MemoryManager::Instance().Allocate(sizeof(NiAlphaProperty), 0, false));
+        static_cast<NiAlphaProperty*>(operator new(sizeof(NiAlphaProperty)));
     if (palph)
     {
         NiObjectNET_ctor(palph);
@@ -402,7 +403,7 @@ BSGeometry* BSShaderUtil::GenerateEllipsoid(const NiPoint3& aRadius)
     palph->flags.flags = (palph->flags.flags & ~0x1e) | 12;
     palph->flags.flags = (palph->flags.flags & ~0x1e0) | 0xe0;
     ptrishape->methods->AttachProperty(ptrishape, palph);
-    void* storage = MemoryManager::Instance().Allocate(0x88, 0, false);
+    void* storage = operator new(0x88);
     BSEffectShaderProperty* property = storage ? BSEffectShaderProperty_ctor(storage) : 0;
     property->SetFlag(3, true);
     property->SetFlag(31, true);
@@ -745,10 +746,6 @@ struct NiBinaryExtraData {
 extern const char NiBinaryExtraData_vftable[], BSEffectShaderProperty_ms_RTTI[], BSLightingShaderProperty_ms_RTTI[];
 extern BSFixedString UndoTintExtraTag;
 extern NiPointer<RefObject> BSGraphics_gState_pDefaultTextureBlack_m_pObject, BSGraphics_gState_pDefaultTextureNormalMap_m_pObject;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(void *, size_t, unsigned, bool);
 extern void *operator_new(size_t);
 extern void NiExtraData_ctor(NiBinaryExtraData *);
 extern NiBinaryExtraData *NiObjectNET_GetExtraData(BSGeometry *, const BSFixedString &);
@@ -763,11 +760,6 @@ __forceinline NiBinaryExtraData::NiBinaryExtraData(BSShaderProperty *property) {
   m_uiSize = 0;
   m_pcBinaryData = property;
   vtable = NiBinaryExtraData_vftable;
-}
-static inline void *allocateObject(size_t size) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
 }
 class BSShaderUtil {
 public:
@@ -784,7 +776,7 @@ void BSShaderUtil::TintGeometry(BSGeometry *apGeom, const NiColorA &arColor,
   if (!pundoextra) {
     if (pprop)
       pprop->inc();
-    pundoextra = new (allocateObject(sizeof(NiBinaryExtraData)))
+    pundoextra = new (operator new(sizeof(NiBinaryExtraData)))
         NiBinaryExtraData(pprop);
     NiObjectNET_AddExtraData(apGeom, UndoTintExtraTag, pundoextra);
     BSShaderProperty *pnewprop;
@@ -801,7 +793,7 @@ void BSShaderUtil::TintGeometry(BSGeometry *apGeom, const NiColorA &arColor,
       mat.strTextureFilename = BSFixedString(buf);
       BSShaderProperty_SetMaterial(pnewprop, &mat, false);
     } else {
-      pnewprop = new (allocateObject(sizeof(BSLightingShaderProperty)))
+      pnewprop = new (operator new(sizeof(BSLightingShaderProperty)))
           BSLightingShaderProperty;
       if (!pnewprop->material->uiUniqueCode)
         BSShaderProperty_SetMaterial(pnewprop, pnewprop->material, true);
@@ -832,11 +824,6 @@ void BSShaderUtil::TintGeometry(BSGeometry *apGeom, const NiColorA &arColor,
 
 // @f4 0x142822560  bsshader/BSShaderUtil.cpp:4073
 namespace ns_BSShaderUtil_AddNoLightingPropertyRecurse {
-extern char MemoryManager_Instance_cbuffer;   // cbuffer
-extern int MemoryManager_Instance_uiinitFence;    // uiinitFence
-
-void MemoryManager_UpdateInitState(void* manager, int* state);   // MemoryManager::UpdateInitState
-
 class NiNode;
 class BSGeometry;
 
@@ -891,9 +878,7 @@ void BSShaderUtil::AddNoLightingPropertyRecurse(NiAVObject* apObject)
     BSGeometry* pgeom = apObject->IsGeometry();
     if (pgeom && !pgeom->shaderProperty)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x88, 0, false);
+        void* memory = operator new(0x88);
         BSEffectShaderProperty* pshaderProperty = memory ? new (memory) BSEffectShaderProperty() : 0;
         pgeom->AttachProperty((NiShadeProperty*)pshaderProperty);
     }

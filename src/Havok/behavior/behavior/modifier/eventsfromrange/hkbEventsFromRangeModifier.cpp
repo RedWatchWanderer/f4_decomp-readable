@@ -367,10 +367,7 @@ public:
   int m_id;
   hkbEventPayload *m_payload;
 };
-class hkbEventQueue {
-public:
-  void enqueue(const hkbEvent &);
-};
+class hkbEventQueue;
 extern void hkQueue_hkbEvent_enqueue(void *, const hkbEvent &);
 class hkbCharacter {
 public:
@@ -503,6 +500,12 @@ bool hkbEventsFromRangeModifier::isValid(const hkbCharacter* character, hkString
 
 // @f4 0x141ed43f0  Havok/behavior/behavior/modifier/eventsfromrange/hkbEventsFromRangeModifier.cpp:154
 namespace ns_hkbEventsFromRangeModifier_cloneNode {
+struct hkMemoryRouter
+{
+    char pad0[0x58];
+    hkMemoryAllocator* m_heap; // +0x58
+};
+
 extern uint32_t hkMemoryRouter_s_memoryRouter;
 extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 extern void hkbEventsFromRangeModifier_ctor_2(uint64_t, uint64_t);
@@ -510,7 +513,7 @@ extern void hkbEventsFromRangeModifier_ctor_2(uint64_t, uint64_t);
 void hkbEventsFromRangeModifier_cloneNode(uint64_t self)
 {
   int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-  value1 = (uint64_t)(*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x78);
+  value1 = (uint64_t)(reinterpret_cast<hkMemoryRouter*>(value1)->m_heap)->blockAlloc(0x78);
   if (value1 == 0) {
     return;
   }
@@ -733,13 +736,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
 
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
-
 struct ThreadData
 {
     unsigned char unknown000[0x58];
@@ -824,9 +820,9 @@ void* hkbEventRangeData_operator_assign(hkbEventRangeData* apArg1, hkbEventRange
     void* value3 = apArg2->m_event_m_payload;
     if (apArg2->m_event_m_payload != 0)
     {
-        void* value2 = apArg2->m_event_m_payload;
+        void* payload = apArg2->m_event_m_payload;
         HkAddReference(apArg2->m_event_m_payload);
-        value3 = value2;
+        value3 = payload;
     }
     if (apArg1->m_event_m_payload != 0)
     {

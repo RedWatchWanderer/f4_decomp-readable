@@ -20,6 +20,10 @@
 #include "types/Sky.h"
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
+#include "types/BGSTerrainManager.h"
+#include "types/TES.h"
+#include "types/TESObjectCELL.h"
+#include "types/TESWorldSpace.h"
 
 // @f4 0x140d55d60  game/misc/SceneGraph.cpp:44
 namespace ns_SceneGraph_ctor {
@@ -35,8 +39,7 @@ uint64_t SceneGraph_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(SceneGraph_vftable);
     *reinterpret_cast<uint64_t*>(self + 0x160) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint16_t*>(self + 0x168) = static_cast<uint16_t>(0);
-    const float value5 = fDefaultFOV_uValue_str;
-    BSShaderUtil_SetCameraFOV_BSSceneGraph(self, value5, 1, 0, static_cast<uint8_t>(0));
+    BSShaderUtil_SetCameraFOV_BSSceneGraph(self, fDefaultFOV_uValue_str, 1, 0, static_cast<uint8_t>(0));
     return self;
 }
 }   // namespace ns_SceneGraph_ctor
@@ -59,35 +62,6 @@ float SceneGraph::GetNearDistance()
 
 // @f4 0x140d55e60  game/misc/SceneGraph.cpp:103
 namespace ns_SceneGraph_GetFarDistance {
-class TESObjectCELL
-{
-public:
-    float GetDataClipDist();
-};
-
-class BGSTerrainManager
-{
-public:
-    char cPad[0x10];
-    BGSTerrainNode* pRootNode;
-};
-
-class TESWorldSpace
-{
-public:
-    BGSTerrainManager* GetTerrainManager(bool abCreate);
-};
-
-
-class TES
-{
-public:
-    TESWorldSpace* GetWorldSpace() const;
-    char cPad[0x58];
-    TESObjectCELL* pInteriorCell;
-    char cPad60[0x38];
-    Sky* pSky;
-};
 
 extern TES* tes;
 // BSSceneGraph's fNoLODFarDistance INI settings (value members): Max, Min, Pct.
@@ -95,32 +69,16 @@ extern float BSSceneGraph_fNoLODFarDistanceMax_uValue_str;
 extern float BSSceneGraph_fNoLODFarDistanceMin_uValue_str;
 extern float BSSceneGraph_fNoLODFarDistancePct_uValue_str;
 
-class BSSceneGraph
-{
-public:
-    virtual float GetFarDistance();
-    char cPad[0x150];
-    bool bMenuMode;
-    char cPad159[7];
-};
-
-class SceneGraph : public BSSceneGraph
-{
-public:
-    virtual float GetFarDistance();
-    float fCustomNearDistance;
-    float fCustomFarDistance;
-    bool bCustomNearDistanceActive;
-    bool bCustomFarDistanceActive;
-};
+}   // namespace ns_SceneGraph_GetFarDistance
 
 // src: PC_PDB_2019 0x140d55e60
 float SceneGraph::GetFarDistance()
 {
+    using namespace ns_SceneGraph_GetFarDistance;
     float ffar; // Q14: one return (if/else chain) keeps the original register choice
     if (bCustomFarDistanceActive)
         ffar = fCustomFarDistance;
-    else if (bMenuMode)
+    else if (bMenuSceneGraph)
         ffar = 20480.0f;
     else
     {
@@ -146,7 +104,7 @@ float SceneGraph::GetFarDistance()
     }
     return ffar;
 }
-}   // namespace ns_SceneGraph_GetFarDistance
+
 
 // @f4 0x140d55f70  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_SceneGraph_lambda_5c167222_operator_call {
@@ -253,11 +211,7 @@ struct SceneGraph
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char SceneGraph_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, unsigned char);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSSceneGraph_dtor(SceneGraph*, int);
 
 void* SceneGraph_scalar_deleting_dtor(SceneGraph* apArg1, int apArg2)
@@ -266,11 +220,7 @@ void* SceneGraph_scalar_deleting_dtor(SceneGraph* apArg1, int apArg2)
     BSSceneGraph_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }

@@ -10,6 +10,9 @@
 #include "types/NiTCBPosKey.h"
 #include "types/NiPosKey.h"
 #include "shared/NiBinaryStream.h"
+#include "fields/NiStream.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c52d50  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:20
 
@@ -184,14 +187,15 @@ public:
 
 void NiTCBPosKey_SaveBinary(uint64_t stream, uint64_t pkKey)
 {
+    fields::NiStream* pNiStream = reinterpret_cast<fields::NiStream*>(stream);
     NiPosKey_SaveBinary();
-    const uint64_t value2 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
-    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(value2)->DoWrite(pkKey + 0x10, 4);
-    *reinterpret_cast<uint64_t*>(value2 + 0x8) = (*reinterpret_cast<const uint64_t*>(value2 + 0x8) + callResult2);
-    const uint64_t value6 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    const uint64_t ostr = reinterpret_cast<const uint64_t&>(pNiStream->m_pkOstr);
+    const uint64_t callResult2 = reinterpret_cast<NiBinaryStream*>(ostr)->DoWrite(pkKey + 0x10, 4);
+    *reinterpret_cast<uint64_t*>(ostr + 0x8) = (*reinterpret_cast<const uint64_t*>(ostr + 0x8) + callResult2);
+    const uint64_t value6 = reinterpret_cast<const uint64_t&>(pNiStream->m_pkOstr);
     const uint64_t callResult3 = reinterpret_cast<DispatchInterface_4f*>(value6)->DoWrite(pkKey + 0x14, 4);
     *reinterpret_cast<uint64_t*>(value6 + 0x8) = (*reinterpret_cast<const uint64_t*>(value6 + 0x8) + callResult3);
-    const uint64_t value10 = *reinterpret_cast<const uint64_t*>(stream + 0x3a0);
+    const uint64_t value10 = reinterpret_cast<const uint64_t&>(pNiStream->m_pkOstr);
     const uint64_t callResult4 = reinterpret_cast<DispatchInterface_6d*>(value10)->DoWrite(pkKey + 0x18, 4);
     *reinterpret_cast<uint64_t*>(value10 + 0x8) = (*reinterpret_cast<const uint64_t*>(value10 + 0x8) + callResult4);
 }
@@ -255,21 +259,13 @@ void NiTCBPosKey::Copy(NiAnimationKey* pkNewKey, const NiAnimationKey* pkOrigKey
 
 
 // @f4 0x141c53300  gamebryo/corelibs/nianimation/NiTCBPosKey.cpp:76
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void NiTCBPosKey_DeleteArray(void* apArg1)
 {
     if (apArg1 != 0)
     {
         void* rbx = reinterpret_cast<void*>(reinterpret_cast<uintptr_t>(apArg1) - 4);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, rbx, 0);
+        operator delete[](rbx);
     }
 }
 
@@ -401,9 +397,9 @@ void NiTCBPosKey::CalculateDVals(const NiPoint3& ptSub1, const NiPoint3& ptPlus1
 
     float opb = 1.0f + m_fBias;
     float omb = 1.0f - m_fBias;
-    float tension = (1.0f - this->m_fTension) * 0.5f;
-    float homtopc = (1.0f + m_fContinuity) * tension;
-    float homtomc = (1.0f - m_fContinuity) * tension;
+    float homt = (1.0f - this->m_fTension) * 0.5f;
+    float homtopc = (1.0f + m_fContinuity) * homt;
+    float homtomc = (1.0f - m_fContinuity) * homt;
 
     m_DS = diff1 * (homtomc * opb) + diff2 * (homtopc * omb);
     m_DD = diff1 * (homtopc * opb) + diff2 * (homtomc * omb);
@@ -428,10 +424,6 @@ void* NiTCBPosKeyautoloader_ctor(NiTCBPosKeyautoloader* apArg1)
 }   // namespace ns_NiTCBPosKeyautoloader_ctor
 
 // @f4 0x141c53f30
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* NiTCBPosKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
@@ -439,21 +431,13 @@ void* NiTCBPosKey_vector_deleting_dtor(void* apArg1, unsigned char apArg2)
     {
         if ((apArg2 & 1) != 0)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, (void*)((uintptr_t)apArg1 - 4), 0);
+            MemoryManager::Instance().Deallocate((void*)((uintptr_t)apArg1 - 4), false);
         }
         return (void*)((uintptr_t)apArg1 - 4);
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }

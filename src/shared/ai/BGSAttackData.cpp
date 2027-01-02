@@ -7,6 +7,7 @@
 #include "BSFixedString.h"
 #include "NiPoint3.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
@@ -283,8 +284,8 @@ bool BGSAttackData_GetAttackClipData_char(const char* apProjectName,uint8_t *arC
                 v2 = (uint32_t *)BSTInterpolatorData_NiPoint3_GetZeroItem(clipData.f1 + 8);
             }
             *(uint32_t *)arClipTranslation = *v2;
-            *(uint32_t *)(arClipTranslation + 4) = v2[1];
-            *(uint32_t *)(arClipTranslation + 8) = v2[2];
+            reinterpret_cast<uint32_t&>(reinterpret_cast<NiPoint3*>(arClipTranslation)->y) = v2[1];
+            reinterpret_cast<uint32_t&>(reinterpret_cast<NiPoint3*>(arClipTranslation)->z) = v2[2];
             ((BoundAnimationData *)(clipData.f1))->GetTranslationAtTime(fhitFrameEventTime[0], *(NiPoint3 *)(arHitFrameTranslation));
             return true;
         }
@@ -473,8 +474,8 @@ struct BGSAttackDataMap
 struct Object2
 {
     uint8_t pad0[0x8];
-    NiRefObject* m8;
-    void* m10;
+    NiRefObject* Value;
+    void* pNext;
 };
 
 struct NiRefObject
@@ -501,11 +502,11 @@ void BGSAttackDataMap::BGSAttackDataMap_Clear()
             do
             {
                 --cur2;
-                if (cur->m10)
+                if (cur->pNext)
                 {
                     BSTScatterTableKernel_NoOpFunctor_BGSAttackData(cur, 8u + ((uint8_t*)cur));
-                    value6 = (&cur->m8)[0];
-                    cur->m10 = 0;
+                    value6 = (&cur->Value)[0];
+                    cur->pNext = 0;
                     if (value6)
                     {
                         int count0 = _InterlockedDecrement((long*)&value6->m_uiRefCount);
@@ -531,17 +532,6 @@ void BGSAttackDataMap::BGSAttackDataMap_Clear()
 
 // @f4 0x1406a3ef0  shared/ai/BGSAttackData.cpp:290
 namespace ns_BGSAttackDataMap_Load {
-void MemoryManager_UpdateInitState(MemoryManager* apInstance, uint32_t* apState);     // UpdateInitState: creates the singleton
-extern MemoryManager MemoryManager_Instance_cbuffer;                                   // the memory manager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence;                                        // its initialization state (2 = ready)
-
-__forceinline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: PC_PDB_2019 (CHUNK_ID values)
 enum CHUNK_ID {
     CHUNK_ATKD = 0x444b5441,
@@ -650,7 +640,7 @@ void BGSAttackDataMap::Load(TESForm* apOwner, TESFile* apFile)
 {
     switch (apFile->GetTESChunk()) {
     case CHUNK_ATKD: {
-        void* pMemory = GetMemoryManager().Allocate(sizeof(BGSAttackData), 0, false);
+        void* pMemory = operator new(sizeof(BGSAttackData));
         BGSAttackData* pData = pMemory ? ((BGSAttackData*)pMemory)->BGSAttackData_ctor() : 0;
         NiPointer<BGSAttackData> spattackData(pData);
         plastAttackData = pData;
@@ -1035,8 +1025,7 @@ bool TESForm_InitItemTT_BGSEquipSlot(uint64_t apData, uint64_t auiID, uint64_t a
         if (apOwner != 0) {
             const uint64_t callResult351 = TESForm_GetFile(apOwner, (static_cast<uint32_t>(auiID) | 0xffffffffu));
             TESForm_AddCompileIndex(auiID, callResult351);
-            const uint32_t value511 = *reinterpret_cast<const uint32_t*>(auiID);
-            const uint64_t callResult531 = TESForm_GetFormByNumericID(value511);
+            const uint64_t callResult531 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(auiID));
             const uint64_t callResult851 = RTDynamicCast(callResult531, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSEquipSlot_RTTI_Type_Descriptor), 0);
             *reinterpret_cast<uint64_t*>(apData) = callResult851;
             bresult = callResult851 != 0;
@@ -1087,56 +1076,12 @@ extern "C" void BGSAttackData_dtor(void* self)
 template const BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, BSTScatterTableDefaultKVStorage>& BSTScatterTableEntry<BSFixedString, NiPointer<BGSAttackData>, BSTScatterTableDefaultKVStorage>::operator=(const BSTScatterTableEntry&);
 
 // @f4 0x1406a5b00  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_BGSAttackData_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+template NiPointer<BGSAttackData>& NiPointer<BGSAttackData>::operator=(const NiPointer<BGSAttackData>&);
+
 
 // @f4 0x1406a5b40  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct RefCounted42a {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BGSAttackData>& NiPointer<BGSAttackData>::operator=(BGSAttackData*);
 
-struct RefCell42a {
-    RefCounted42a* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BGSAttackData_operator_assign_2(RefCell42a* self, RefCounted42a* apObject)
-{
-    RefCounted42a* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x1406a5c10  shared/formcomponents/TESForm.h:1147
 namespace ns_TESForm_DefaultFormIDResolver_BGSEquipSlot_operator_call {
@@ -1171,10 +1116,6 @@ struct BGSAttackData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BGSAttackData(BSTScatterTableEntry_BSFixedString_NiPointer_BGSAttackData* apArg1, int apArg2)
@@ -1191,11 +1132,7 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BGSAttackData(BSTScatterTableEnt
     BSFixedString_dtor(apArg1);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1213,12 +1150,8 @@ struct BGSAttackData
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* BSFixedString_dtor(void*, int);
 
 void* BGSAttackData_scalar_deleting_dtor(BGSAttackData* apArg1, int apArg2)
@@ -1228,11 +1161,7 @@ void* BGSAttackData_scalar_deleting_dtor(BGSAttackData* apArg1, int apArg2)
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1250,15 +1179,11 @@ struct BGSAttackDataMap
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern int NiRefObject_ms_uiObjects;
 extern unsigned char NiRefObject_vftable[];
 extern unsigned char BGSAttackDataMap_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* BGSAttackDataMap_Clear(BGSAttackDataMap*, int);
 void* BSTScatterTableBase_dtor_BGSAttackData(void*);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSAttackDataMap_scalar_deleting_dtor(BGSAttackDataMap* apArg1, int apArg2)
 {
@@ -1269,11 +1194,7 @@ void* BGSAttackDataMap_scalar_deleting_dtor(BGSAttackDataMap* apArg1, int apArg2
     _InterlockedDecrement((long*)&NiRefObject_ms_uiObjects);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -1,7 +1,7 @@
 // Functions of shared/regions/TESRegionGrassObjectList in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include <stdint.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSSimpleList.h"
 #include "BSTArray.h"
@@ -60,29 +60,14 @@ uint8_t TESRegionGrassObjectList_Add(int64_t self,int64_t apObject)
 // @f4 0x1402915f0  shared/regions/TESRegionGrassObjectList.cpp:59
 namespace ns_TESRegionGrassObjectList_AddTailSimple {
 class TESRegionGrassObject;
-extern MemoryManager MemoryManager_Instance_cbuffer;extern int MemoryManager_Instance_uiinitFence;void MemoryManager_UpdateInitState(MemoryManager*,int*);
+
 struct BSSimpleList_TESRegionGrassObject_ptr {void* m_item;BSSimpleList_TESRegionGrassObject_ptr* m_pkNext;BSSimpleList_TESRegionGrassObject_ptr(void* value):m_item(value),m_pkNext(0){}};
 struct TESRegionGrassObjectList {void* field0;BSSimpleList_TESRegionGrassObject_ptr head;int field18;unsigned int iCount;void TESRegionGrassObjectList_AddTailSimple(void*);};
-void TESRegionGrassObjectList::TESRegionGrassObjectList_AddTailSimple(void* apObject){if(apObject){BSSimpleList_TESRegionGrassObject_ptr* tail=&head;while(tail->m_pkNext)tail=tail->m_pkNext;if(tail->m_item){if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);void* storage=MemoryManager_Instance_cbuffer.Allocate(sizeof(BSSimpleList_TESRegionGrassObject_ptr),0,false);BSSimpleList_TESRegionGrassObject_ptr* node=storage?new(storage)BSSimpleList_TESRegionGrassObject_ptr(apObject):0;tail->m_pkNext=node;}else tail->m_item=apObject;}++iCount;}
+void TESRegionGrassObjectList::TESRegionGrassObjectList_AddTailSimple(void* apObject){if(apObject){BSSimpleList_TESRegionGrassObject_ptr* tail=&head;while(tail->m_pkNext)tail=tail->m_pkNext;if(tail->m_item){void* storage=operator new(sizeof(BSSimpleList_TESRegionGrassObject_ptr));BSSimpleList_TESRegionGrassObject_ptr* node=storage?new(storage)BSSimpleList_TESRegionGrassObject_ptr(apObject):0;tail->m_pkNext=node;}else tail->m_item=apObject;}++iCount;}
 }   // namespace ns_TESRegionGrassObjectList_AddTailSimple
 
 // @f4 0x1402916c0  shared/regions/TESRegionGrassObjectList.cpp:70
 namespace ns_TESRegionGrassObjectList_RemoveTOL_TESRegionGrassObject {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-class MemoryManager {
-public:
-  static MemoryManager &GetSingleton() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-  }
-  void Deallocate(void *mem, bool alignmentRequired) throw();
-
-protected:
-  static void UpdateInitState(char *storage, unsigned *state) throw();
-};
-
 class TESForm {
 public:
   virtual ~TESForm();
@@ -103,9 +88,6 @@ public:
   TESRegionGrassObject *m_item;
   BSSimpleList<TESRegionGrassObject *> *m_pkNext;
   ~BSSimpleList() throw() { RemoveAll(0, 0); }
-  static void operator delete(void *mem) {
-    MemoryManager::GetSingleton().Deallocate(mem, false);
-  }
   void RemoveAll(void (*apDeallocateFn)(BSSimpleList<TESRegionGrassObject *> *, void *),
                  void *apArg) throw();
   __forceinline void Remove(TESRegionGrassObject *const &item) {
@@ -150,14 +132,14 @@ bool TESRegionGrassObjectList::RemoveTOL(TESRegionGrassObject *apObject) {
   if (!apObject)
     return false;
   if (apObject->GetObjectA()) {
-    TESRegionGrassObject *pFound =
+    TESRegionGrassObject *premove =
         Find(apObject->GetObjectA()->formID,
              apObject->GetParentTexture() ? apObject->GetParentTexture()->formID : -1);
-    if (pFound) {
-      Remove(pFound);
+    if (premove) {
+      Remove(premove);
       --iCount;
       if (bOwnsTESRegionGrassObjectMemory)
-        delete pFound;
+        delete premove;
       return true;
     }
   }
@@ -184,15 +166,9 @@ namespace ns_TESRegionGrassObjectList_Clear {
 // is 0 afterwards. The queue, its nodes and items are private stand-ins in own words; MemoryManager::Deallocate is
 // bound by name.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;   // the main heap
-extern int32_t MemoryManager_Instance_uiinitFence;         // its initialization state
-void MemoryManager_UpdateInitState(MemoryManager* heap, int32_t* state);   // initializes the heap
-
 inline void FreeMemory(void* pointer)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(pointer, false);
+    operator delete(pointer);
 }
 
 
@@ -236,13 +212,13 @@ struct TESRegionGrassObjectList
 
 void TESRegionGrassObjectList::TESRegionGrassObjectList_Clear()
 {
-    TESRegionGrassObject* item = m_item;
-    while (item)
+    TESRegionGrassObject* premove = m_item;
+    while (premove)
     {
         PopFront();
         if (bOwnsTESRegionGrassObjectMemory)
-            delete item;
-        item = m_item;
+            delete premove;
+        premove = m_item;
     }
     iCount = 0;
 }
@@ -264,10 +240,6 @@ namespace ns_TESRegionGrassObjectList_Copy {
 // src: Reasoned name for the list's node type.
 typedef BSSimpleList<TESRegionGrassObject*> GrassObjectNode;
 
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-
 // src: PC_PDB_2019 class layout and members.
 class TESRegionGrassObjectList : public GrassObjectNode {
 public:
@@ -279,11 +251,6 @@ public:
           iCount(0)
     {
         bOwnsTESRegionGrassObjectMemory = ownsObjectMemory;
-    }
-
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     static void operator delete(void* memory);
@@ -321,11 +288,11 @@ TESRegionGrassObjectList* TESRegionGrassObjectList::Copy(TESRegionGrassObjectLis
         }
 
         if (destination->bOwnsTESRegionGrassObjectMemory) {
-            TESRegionGrassObject* copy = grassObject->Copy(nullptr);
-            if (copy && !destination->FindNode(copy)) {
-                destination->AddTailSimple(copy);
+            TESRegionGrassObject* pobjCopy = grassObject->Copy(nullptr);
+            if (pobjCopy && !destination->FindNode(pobjCopy)) {
+                destination->AddTailSimple(pobjCopy);
             } else {
-                delete copy;
+                delete pobjCopy;
             }
         } else if (!destination->FindNode(grassObject)) {
             destination->AddTailSimple(grassObject);
@@ -427,9 +394,7 @@ void BSSimpleList_TESRegionGrassObject_dtor(ListNode* list)
         ListNode* node = list->next;
         if (node) {
             BSSimpleList_TESRegionGrassObject_dtor(node);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, 0);
+            operator delete(node);
         }
         list->next = next;
     }
@@ -438,10 +403,6 @@ void BSSimpleList_TESRegionGrassObject_dtor(ListNode* list)
 
 // @f4 0x140291cf0
 namespace ns_BSSimpleList_TESRegionGrassObject_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern BSSpinLock MemoryManager_Instance_cbuffer;
-extern void MemoryManager_UpdateInitState(BSSpinLock*, int*);
-extern void MemoryManager_Deallocate(BSSpinLock*, void*, int);
 extern void BSSimpleList_TESRegionGrassObject_RemoveAll(void*, int, int);
 
 // Stand-in (Q5 flagged until include/ has the class).
@@ -456,10 +417,7 @@ Cls* Cls::BSSimpleList_TESRegionGrassObject_scalar_deleting_dtor(int flags)
 {
     BSSimpleList_TESRegionGrassObject_RemoveAll(this, 0, 0);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
     return this;
 }
@@ -467,10 +425,6 @@ Cls* Cls::BSSimpleList_TESRegionGrassObject_scalar_deleting_dtor(int flags)
 
 // @f4 0x140291d50
 namespace ns_TESRegionGrassObjectList_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* apManager, int* apState);
-
 struct Member8
 {
 	char data[0x8];
@@ -492,9 +446,7 @@ TESRegionGrassObjectList* TESRegionGrassObjectList_scalar_deleting_dtor(TESRegio
 	BSSimpleList_TESRegionGrassObject_dtor(&apThis->k8);
 	if (auiFlags & 1)
 	{
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Instance_cbuffer.Deallocate(apThis, false);
+		operator delete(apThis);
 	}
 	return apThis;
 }
@@ -502,12 +454,6 @@ TESRegionGrassObjectList* TESRegionGrassObjectList_scalar_deleting_dtor(TESRegio
 
 // @f4 0x140291dc0  bscore/BSSimpleList.inl:237
 namespace ns_BSSimpleList_TESRegionGrassObject_AddTail {
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, size_t size, uint32_t alignment, bool aligned);
-
 // BSSimpleList<T*> node: the item and the next node.
 struct BSSimpleList_TESRegionGrassObject_ptr {
     explicit BSSimpleList_TESRegionGrassObject_ptr(void* const& value)
@@ -542,11 +488,7 @@ void BSSimpleList_TESRegionGrassObject_ptr::BSSimpleList_TESRegionGrassObject_Ad
             pkCur->m_pkNext = apAllocateFn(item, apArg);
             return;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(BSSimpleList_TESRegionGrassObject_ptr), 0, false);
+        void* memory = operator new(sizeof(BSSimpleList_TESRegionGrassObject_ptr));
         pkCur->m_pkNext = memory ? new (memory) BSSimpleList_TESRegionGrassObject_ptr(item) : NULL;
         return;
     }
@@ -633,18 +575,8 @@ struct BSSimpleList_TESRegionGrassObject_ptr   // the members used here
     BSSimpleList_TESRegionGrassObject_ptr* m_pkNext;   // 0x08
 };
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void BSSimpleList_TESRegionGrassObject_RemoveAll(BSSimpleList_TESRegionGrassObject_ptr* self, void (*apDeallocateFn)(void*, void*), void* apArg) {
@@ -675,10 +607,6 @@ namespace ns_BSSimpleList_TESRegionGrassObject_RemoveHead {
 struct BSSimpleList_TESRegionGrassObject_ptr { void* m_item; BSSimpleList_TESRegionGrassObject_ptr* m_pkNext; };
 struct List { void* m_item; BSSimpleList_TESRegionGrassObject_ptr* m_pkNext; };
 struct Cache;
-extern int MemoryManager_Instance_uiinitFence;
-extern Cache MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(Cache* cache, int* state);
-void MemoryManager_Deallocate(Cache* cache, void* entry, int flag);
 void BSSimpleList_TESRegionGrassObject_RemoveAll(BSSimpleList_TESRegionGrassObject_ptr* node, int a2, int a3);
 // Unlinks the head node, invoking the callback or else destroying and caching it.
 void BSSimpleList_TESRegionGrassObject_RemoveHead(List* list, void (*apDeallocateFn)(BSSimpleList_TESRegionGrassObject_ptr*, void*), void* apArg)
@@ -693,9 +621,7 @@ void BSSimpleList_TESRegionGrassObject_RemoveHead(List* list, void (*apDeallocat
             return;
         }
         BSSimpleList_TESRegionGrassObject_RemoveAll(pkNext, 0, 0);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, pkNext, 0);
+        operator delete(pkNext);
     } else {
         list->m_item = 0;
     }

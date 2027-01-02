@@ -175,11 +175,7 @@ private:
 // src: reasoned names for the combat event delegate table
 template <class Key, class Value>
 class BSTHashMap {
-    struct Entry {
-        Key key;
-        Value value;
-        Entry* next;
-    };
+    struct Entry;
 
     uint64_t generation;
     uint32_t size;
@@ -189,13 +185,6 @@ class BSTHashMap {
     const Entry* sentinel;
     void* allocator;
     Entry* entries;
-};
-
-class CombatEventSource {
-    BSTHashMap<unsigned, CombatDelegateBase*> delegateMap;
-    BSSpinLock eventLock;
-    unsigned dispatchDepth;
-    bool delegatesChanged;
 };
 
 template <class T>
@@ -481,12 +470,12 @@ TESTopicInfo* CombatDialogueManager::FindDialogue(
                 const float fdistanceMult = topicData && topicData->pDistanceMultSetting ? topicData->pDistanceMultSetting->uValue.f : 1.0f;
                 const BGSSoundOutput* poutputModel = static_cast<BGSSoundOutput*>(
                     BGSDefaultObjectManager::QInstance().defaultObjects[BGSDefaultObjectManager::kDialogueSoundOutput]);
-                const float baseDistance = poutputModel && poutputModel->pAttenuation
+                const float fmaxDistance = poutputModel && poutputModel->pAttenuation
                     ? poutputModel->pAttenuation->GetMaxDistance()
                     : FLT_MAX;
                 const float distanceSquared = CombatUtilities::CalculateDistanceSquared(speaker, BSAudioManager_GetListenerPosition(BSAudioManager_QInstance()));
                 BGSStoryTeller* pStoryTeller = BSTSingletonSDMBase_pinstanceS_BGSStoryTeller;
-                const float maxDistance = baseDistance * fdistanceMult;
+                const float maxDistance = fmaxDistance * fdistanceMult;
 
                 result = distanceSquared > maxDistance * maxDistance
                     ? nullptr

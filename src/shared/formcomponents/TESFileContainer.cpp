@@ -9,6 +9,7 @@
 #include "BSTArray.h"
 #include <new>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <intrin.h>
 #include "layout/BSStaticArray_TESFile.h"
@@ -21,10 +22,8 @@ extern uint64_t ArrayA;
 
 uint64_t TESFileArray_GetFileArrayByIndex(uint64_t aucIndex)
 {
-    const uint32_t value1 = ArrayA_iSize;
-    if (!(static_cast<uint32_t>(static_cast<uint8_t>(aucIndex)) >= value1)) {
-        const uint64_t value2 = ArrayA;
-        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(aucIndex))) * 8));
+    if (!(static_cast<uint32_t>(static_cast<uint8_t>(aucIndex)) >= ArrayA_iSize)) {
+        const uint64_t value3 = *reinterpret_cast<const uint64_t*>(ArrayA + (static_cast<uint64_t>(static_cast<uint32_t>(static_cast<uint8_t>(aucIndex))) * 8));
         return value3;
     }
     return static_cast<uint64_t>(0);
@@ -59,11 +58,6 @@ uint32_t TESFileArray_GetIndexOf(void* object)
 // @f4 0x1401509d0  shared/formcomponents/TESFileContainer.cpp:50
 namespace ns_TESFileArray_Add {
 class TESFile;
-class MemoryManager;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-extern void MemoryManager_UpdateInitState(char *, unsigned *);
-extern void *MemoryManager_Allocate(MemoryManager *, size_t, unsigned, bool);
 struct FilePool : BSTArrayHeapAllocator, BSTArrayBase {};
 extern FilePool ArrayA;
 
@@ -77,11 +71,6 @@ class TESFileArray : public BSStaticArray<TESFile *> {
   TESFileArray(const BSStaticArray<TESFile *> &arArray, TESFile *apFile) throw();
 
 public:
-  static void *operator new(size_t aSize) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), aSize, 0, false);
-  }
   static void operator delete(void *) throw();
 
 protected:
@@ -297,17 +286,6 @@ bool TESFileArray::WouldEqual(const TESFileArray& arArray, TESFile* apLast) cons
 
 // @f4 0x140151330  shared/formcomponents/TESFileContainer.cpp:369
 namespace ns_TESFileContainer_KillAll {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-inline MemoryManager& GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 struct OwnedBuffer {
     void* data;
 };
@@ -326,10 +304,10 @@ void TESFileContainer_KillAll() {
         if (buffer) {
             void* data = buffer->data;
             if (data) {
-                GetMemoryManager().Deallocate(data, false);
+                MemoryManager::Instance().Deallocate(data, false);
                 buffer->data = 0;
             }
-            GetMemoryManager().Deallocate(buffer, false);
+            MemoryManager::Instance().Deallocate(buffer, false);
         }
     }
     if (ArrayA.allocator.data) {
@@ -466,21 +444,13 @@ extern "C" TESFileTempArray* TESFileTempArray_ctor(TESFileTempArray* self, uint3
 }   // namespace ns_TESFileTempArray_ctor
 
 // @f4 0x140151630  bscore/bsstaticarray.h:136
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BSStaticArray_TESFile_dtor(layout::BSStaticArray_TESFile* apArg1)
 {
     void* obj = apArg1->pElements;
     if (obj != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        ourFree(obj);
         apArg1->pElements = nullptr;
     }
 }
@@ -493,21 +463,12 @@ namespace ns_TESFileArray_dtor {
 class TESFile;
 struct TESFileArray { TESFile** pElements; };   // the members used here
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void TESFileArray_dtor(TESFileArray* apArg1)
 {
     void* obj = apArg1->pElements;
     if (obj != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        ourFree(obj);
         apArg1->pElements = nullptr;
     }
 }
@@ -515,11 +476,6 @@ void TESFileArray_dtor(TESFileArray* apArg1)
 
 // @f4 0x140151790
 namespace ns_TESFileArray_scalar_deleting_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-
 struct TESFileArray {
     void* pElements;
 };
@@ -528,17 +484,11 @@ extern "C" TESFileArray* TESFileArray_scalar_deleting_dtor(TESFileArray* self, u
 {
     void* node = self->pElements;
     if (node != nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, node, false);
+        MemoryManager::Instance().Deallocate(node, false);
         self->pElements = nullptr;
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        MemoryManager::Instance().Deallocate(self, false);
     }
     return self;
 }
@@ -552,11 +502,6 @@ template unsigned int BSTArray<TESFileArray const*, BSTArrayHeapAllocator>::AddU
 
 // @f4 0x1401518d0  bscore/bsstaticarray.h:78
 namespace ns_BSStaticArray_TESFile_AllocateElements {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, uint32_t align, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 struct BSStaticArray_TESFile_ptr
 {
     void* pElements;
@@ -568,10 +513,7 @@ extern "C" void BSStaticArray_TESFile_AllocateElements(BSStaticArray_TESFile_ptr
     uint32_t count = self->uiNumElements;
     if (count != 0) {
         uint64_t uisize = static_cast<uint64_t>(count) << 3;
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        self->pElements = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, uisize, 0, false);
+        self->pElements = ourMalloc(uisize);
     } else {
         self->pElements = nullptr;
     }
@@ -582,21 +524,13 @@ extern "C" void BSStaticArray_TESFile_AllocateElements(BSStaticArray_TESFile_ptr
 template void BSTArray<TESFileArray const*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140151980  bscore/bsstaticarray.h:95
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void BSStaticArray_TESFile_DeallocateElements(layout::BSStaticArray_TESFile* apArg1)
 {
     void* obj = apArg1->pElements;
     if (obj != nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, obj, 0);
+        ourFree(obj);
         apArg1->pElements = nullptr;
     }
 }
@@ -614,12 +548,6 @@ void* BSStaticArray_TESFile_QBase(layout::BSStaticArray_TESFile* object)
 
 // @f4 0x140151a10  bscore/bsstaticarray.h:142
 namespace ns_BSStaticArray_TESFile_SetSize {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 struct BSStaticArray_TESFile_ptr
 {
     void* pElements;     // 0x00
@@ -636,9 +564,7 @@ void BSStaticArray_TESFile_ptr::BSStaticArray_TESFile_SetSize(int aiNumElements)
         void* old = pElements;
         if (old)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, old, false);
+            ourFree(old);
             pElements = 0;
         }
         uiNumElements = aiNumElements;

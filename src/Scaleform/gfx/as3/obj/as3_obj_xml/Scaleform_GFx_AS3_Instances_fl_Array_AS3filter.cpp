@@ -54,12 +54,10 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
+class MemoryHeap;
 }
 namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -827,12 +825,6 @@ class GASRefCountBase : public GASRefCountBaseType
 }}}
 namespace Scaleform { namespace GFx { namespace AS3
 {
-class SlotInfo
-{
-};
-}}}
-namespace Scaleform { namespace GFx { namespace AS3
-{
 enum BuiltinTraitsType
 {
     Traits_Unknown,
@@ -843,14 +835,9 @@ enum BuiltinTraitsType
     Traits_String,
     Traits_Namespace,
     Traits_Array,
-    Traits_ByteArray,
     Traits_Date,
     Traits_Function,
     Traits_Dictionary,
-    Traits_Vector_int,
-    Traits_Vector_uint,
-    Traits_Vector_double,
-    Traits_Vector_String,
     Traits_Vector_object,
     Traits_QName,
     Traits_XML,
@@ -897,9 +884,7 @@ public:
 protected:
     bool IsException() const;
 protected:
-    struct UserDataHolder : public NewOverrideBase<StatMV_VM_Instance_Mem>
-    {
-    };
+    struct UserDataHolder;
 private:
     SPtr<Traits>    pTraits;
     DynAttrsType    DynAttrs;
@@ -1005,9 +990,7 @@ protected:
 class ValueStack : public VSBase
 {
 public:
-    struct Page
-    {
-    };
+    struct Page;
 private:
     Page*   pCurrentPage;
     Page*   pReserved;
@@ -1023,9 +1006,7 @@ protected:
 class ValueRegisterFile : public VRFBase
 {
 public:
-    struct Page
-    {
-    };
+    struct Page;
 private:
     UInt16      MaxAllocatedPageSize;
     Page*       pCurrentPage;

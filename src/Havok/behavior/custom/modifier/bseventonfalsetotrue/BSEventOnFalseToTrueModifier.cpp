@@ -155,11 +155,11 @@ struct Object4;
 
 struct Object
 {
-    Object2* m0;
+    Object2* m_character;
     int8_t pad8[0x8];
-    Object3* m10;
+    Object3* m_behavior;
     uint8_t pad18[0x8u];
-    void* __restrict m20;
+    void* __restrict m_eventQueue;
 };
 
 struct Object2
@@ -193,7 +193,7 @@ struct Object4
     bool pad72[0x6];
     int32_t m_EventToSend2_m_id;
     bool pad7c[0x4];
-    void* __restrict m80;
+    void* __restrict m_EventToSend2_m_payload;
     unsigned char m_bEnableEvent3;
     unsigned char m_bVariableToTest3;
     uint8_t pad8a[0x6];
@@ -218,15 +218,15 @@ void* hkQueue_hkbEvent_enqueue(void*, void*);
 void BSEventOnFalseToTrueModifier_update(Object4* apArg1, Object* __restrict apArg2)
 {
     StackObj20 tmp;
-    void* value = apArg2->m20;
-    if (apArg2->m20 == 0)
+    void* value = apArg2->m_eventQueue;
+    if (apArg2->m_eventQueue == 0)
     {
-        value = apArg2->m0->mb8;
+        value = apArg2->m_character->mb8;
     }
-    Object3* value2 = apArg2->m10;
-    if (apArg2->m10 != 0)
+    Object3* value2 = apArg2->m_behavior;
+    if (apArg2->m_behavior != 0)
     {
-        value2 = (Object3*)apArg2->m10->mf0;
+        value2 = (Object3*)apArg2->m_behavior->mf0;
     }
     if (0 != value)
     {
@@ -248,7 +248,7 @@ void BSEventOnFalseToTrueModifier_update(Object4* apArg1, Object* __restrict apA
         {
             tmp.m_id = apArg1->m_EventToSend2_m_id;
             tmp.m_sender = apArg1;
-            tmp.m_payload = (apArg1->m80);
+            tmp.m_payload = (apArg1->m_EventToSend2_m_payload);
             if (value2 != 0)
             {
                 tmp.m_id = (value2->vf4(((&apArg1->m_EventToSend2_m_id)[0])));
@@ -257,13 +257,13 @@ void BSEventOnFalseToTrueModifier_update(Object4* apArg1, Object* __restrict apA
         }
         if (((apArg1->m_bSlot3ActivatedLastFrame == 0 && 0 != apArg1->m_bEnableEvent3) && apArg1->m_bVariableToTest3) && apArg1->m_EventToSend3_m_id != -1)
         {
-            int value12 = apArg1->m_EventToSend3_m_id;
+            int eventToSend3Id = apArg1->m_EventToSend3_m_id;
             tmp.m_id = (&apArg1->m_EventToSend3_m_id)[0];
             tmp.m_sender = apArg1;
             tmp.m_payload = (apArg1->m_EventToSend3_m_payload);
             if (value2 != 0)
             {
-                tmp.m_id = (value2->vf4(value12));
+                tmp.m_id = (value2->vf4(eventToSend3Id));
             }
             hkQueue_hkbEvent_enqueue(value, &tmp);
         }

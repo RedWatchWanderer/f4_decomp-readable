@@ -423,13 +423,13 @@ extern uint64_t hkSimpleLocalFrameTypeInfo_m_cleanupLoadedObjectFunction;
 
 uint64_t init_hkSimpleLocalFrameTypeInfo(uint64_t arg1, uint64_t arg2, uint64_t arg3, uint64_t arg4)
 {
-    const uint64_t value1 = getVtablehkSimpleLocalFrame(arg1, arg2, arg3, arg4);
+    const uint64_t vtablehkSimpleLocalFrame = getVtablehkSimpleLocalFrame(arg1, arg2, arg3, arg4);
     hkSimpleLocalFrameTypeInfo_m_size = 0x80;
     hkSimpleLocalFrameTypeInfo = reinterpret_cast<uintptr_t>("hkSimpleLocalFrame");
-    hkSimpleLocalFrameTypeInfo_m_vtable = value1;
+    hkSimpleLocalFrameTypeInfo_m_vtable = vtablehkSimpleLocalFrame;
     hkSimpleLocalFrameTypeInfo_m_scopedName = reinterpret_cast<uintptr_t>("!hkSimpleLocalFrame");
     hkSimpleLocalFrameTypeInfo_m_finishLoadedObjectFunction = reinterpret_cast<uintptr_t>(finishLoadedObjecthkSimpleLocalFrame);
     hkSimpleLocalFrameTypeInfo_m_cleanupLoadedObjectFunction = reinterpret_cast<uintptr_t>(cleanupLoadedObjecthkSimpleLocalFrame);
-    return value1;
+    return vtablehkSimpleLocalFrame;
 }
 }   // namespace ns_init_hkSimpleLocalFrameTypeInfo

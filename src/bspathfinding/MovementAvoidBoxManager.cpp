@@ -1,7 +1,7 @@
 // Functions of bspathfinding/MovementAvoidBoxManager in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include <cstdint>
@@ -208,10 +208,10 @@ bool MovementAvoidBoxManager::RemoveOperation(uint32_t aiSenderID)
         if (ops[i].senderID == aiSenderID)
             found = i;
     }
-    bool result = found != 0xffffffff;
-    if (result)
+    bool bfound = found != 0xffffffff;
+    if (bfound)
         ops.Remove(found, 1);
-    return result;
+    return bfound;
 }
 }   // namespace ns_MovementAvoidBoxManager_RemoveOperation
 
@@ -271,11 +271,7 @@ public:
     float fZAngle;                                          // +0x38
 };
 
-class MovementAvoidBoxResultSignal
-{
-public:
-    unsigned char m_pad_0000[24];
-};
+class MovementAvoidBoxResultSignal;
 
 class MovementAvoidBoxOperation
 {
@@ -452,10 +448,6 @@ extern "C" MovementAvoidBoxResultSignal_Result* MovementAvoidBoxResultSignal_Res
 }   // namespace ns_MovementAvoidBoxResultSignal_Result_operator_assign
 
 // @f4 0x1425319a0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPathingLocation_dtor(void*, int);
 
 void* MovementAvoidBoxOperation_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -463,11 +455,7 @@ void* MovementAvoidBoxOperation_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathingLocation_dtor((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

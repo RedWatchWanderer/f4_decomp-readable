@@ -1,7 +1,9 @@
 // Functions of facegen/binaryFile in the original source (src: PDB 1.10.155).
+#define _HAS_EXCEPTIONS 0   // the library functions of the game are the ones without exception handling
 #include "f4_common.h"
 #include <stdio.h>
 #include <sstream>
+#include "NewOverloads.h"
 
 // @f4 0x14292e470  facegen/binaryFile.cpp:155
 // src: PC_PDB_2019 0x14292e470

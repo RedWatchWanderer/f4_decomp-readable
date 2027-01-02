@@ -282,9 +282,7 @@ namespace ns_hkMemoryAllocator_bufAlloc_hkMatrix4f {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 struct hkaSkeletonMapperData {
-    struct SimpleMapping {
-        uint8_t unknown000[1];
-    };
+    struct SimpleMapping;
 };
 
 
@@ -363,9 +361,7 @@ namespace ns_hkMemoryAllocator_bufAlloc_hkTransformf {
 // src: PDB 1.10.155 (names and layouts of this function and its classes)
 
 struct hkaSkeletonMapperData {
-    struct SimpleMapping {
-        uint8_t unknown000[1];
-    };
+    struct SimpleMapping;
 };
 
 
@@ -403,8 +399,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkMemHeapBlockAlloc_char(uint32_t n)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(n);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(n);
 }
 }   // namespace ns_hkMemHeapBlockAlloc_char
 
@@ -1404,12 +1400,6 @@ struct Object;
 extern unsigned char hkContainerTempAllocator_s_alloc[];
 void hkArrayUtil_reserveMore(void*, Object*, int);
 
-
-struct hkDataObjectImpl
-{
-    virtual void vf0();
-    virtual hkDataObject_Handle getHandle();
-};
 
 struct hkDataObject
 {

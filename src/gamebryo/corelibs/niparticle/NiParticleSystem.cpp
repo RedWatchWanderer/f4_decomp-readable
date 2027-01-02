@@ -31,6 +31,7 @@
 #include "types/NiProperty.h"
 #include "types/NiUpdateData.h"
 #include "layout/NiPointer_NiProperty.h"
+#include "types/NiPSysModifier.h"
 
 // @f4 0x141c56ec0  gamebryo/corelibs/niparticle/NiParticleSystem.cpp:402
 namespace ns_NiParticleSystem_CreateClone {
@@ -266,9 +267,9 @@ void NiParticleSystem_SaveBinary(Writer* self, Serializer* serializer)
 {
     NiParticles_SaveBinary(self);
 
-    uint8_t flag = self->m_bWorldSpace;
+    uint8_t bWorldSpace = self->m_bWorldSpace;
     Stream* stream = serializer->m_pkOstr;
-    stream->m_uiAbsoluteCurrentPos += stream->vtable->DoWrite(stream, &flag, 1);
+    stream->m_uiAbsoluteCurrentPos += stream->vtable->DoWrite(stream, &bWorldSpace, 1);
 
     uint32_t value = self->m_kModifierList_m_kAllocator;
     stream = serializer->m_pkOstr;
@@ -624,9 +625,8 @@ uint64_t BSGeometry_UpdateDownwardPass(uint64_t, NiUpdateData*, uint32_t);
 
 void NiParticleSystem_UpdateDownwardPass(NiParticleSystem* self, NiUpdateData* UpdateData, uint32_t uFlags)
 {
-    const uint32_t value181 = UpdateData->Flags;
-    if ((static_cast<uint8_t>((value181 >> 1)) & 1) != 0) {
-        UpdateData->Flags = (value181 | (1u << 16));
+    if ((static_cast<uint8_t>((UpdateData->Flags >> 1)) & 1) != 0) {
+        UpdateData->Flags = (UpdateData->Flags | (1u << 16));
     } else {
         NiParticleSystem_UpdateSystemTransform(self, UpdateData);
         BSGeometry_UpdateDownwardPass(reinterpret_cast<uint64_t>(self), UpdateData, uFlags);
@@ -1613,20 +1613,11 @@ NiTPointerListBase* NiTPointerListBase_ctor(NiTPointerListBase* apThis)
 
 // @f4 0x141c58350  gamebryo/corelibs/nimain/nismartpointer.h:119
 namespace ns_NiPointer_NiPSysModifier_dtor {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
-
-void NiPointer_NiPSysModifier_dtor(NiRefObject** apObject)
-{
-	NiRefObject* pObject = *apObject;
-	if (pObject && _InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-		pObject->DeleteThis();
-}
+// Only the counted base of the class matters here.
+class NiPSysModifier : public NiRefObject {};
 }   // namespace ns_NiPointer_NiPSysModifier_dtor
+template NiPointer<ns_NiPointer_NiPSysModifier_dtor::NiPSysModifier>::~NiPointer();
+
 
 // @f4 0x141c58370  gamebryo/corelibs/nimain/nitlistbase.inl:27
 // Does nothing (an empty override or callback).
@@ -1721,63 +1712,21 @@ void NiParticleSystem::NiParticleSystem_dtor()
 }   // namespace ns_NiParticleSystem_dtor
 
 // @f4 0x141c583d0  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiPSysModifier_operator_assign_NiParticleSystem(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_NiPSysModifier_operator_assign {
+// Only the counted base of the class matters here.
+class NiPSysModifier : public NiRefObject {};
+}   // namespace ns_NiPointer_NiPSysModifier_operator_assign
+template NiPointer<ns_NiPointer_NiPSysModifier_operator_assign::NiPSysModifier>&
+    NiPointer<ns_NiPointer_NiPSysModifier_operator_assign::NiPSysModifier>::operator=(
+        const NiPointer<ns_NiPointer_NiPSysModifier_operator_assign::NiPSysModifier>&);
+
 
 // @f4 0x141c58410  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct NiPSysModifier {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<NiPSysModifier>& NiPointer<NiPSysModifier>::operator=(NiPSysModifier*);
 
-struct RefCell42a {
-    NiPSysModifier* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_NiPSysModifier_operator_assign_NiParticleSystem_2(RefCell42a* self, NiPSysModifier* apObject)
-{
-    NiPSysModifier* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x141c58450
 namespace ns_NiParticleSystem_scalar_deleting_dtor {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-
 struct ParticleSystemBase_NiParticles_dtor {
     ~ParticleSystemBase_NiParticles_dtor() throw();
     char reserved[0x170];
@@ -1791,10 +1740,7 @@ struct ParticleState_NiTPointerListBase_RemoveAll_NiPSysModifier {
 // src: RTTI
 struct NiParticleSystem : ParticleSystemBase_NiParticles_dtor {
     static void operator delete(void* memory) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(memory, true);
+        MemoryManager::Instance().Deallocate(memory, true);
     }
 
     void* NiParticleSystem_scalar_deleting_dtor(unsigned int flags);
@@ -1833,26 +1779,23 @@ void NiTPointerListBase_AddHead_NiPSysModifier(NiTPointerListBase* typed1, uint6
 {
     const uint64_t pkNode = BSPointerAllocator_Allocate((reinterpret_cast<uintptr_t>(typed1) + 16));
     const uint64_t value381 = *reinterpret_cast<const uint64_t*>(pkNode + 0x10);
-    const uint64_t value421 = *reinterpret_cast<const uint64_t*>(element);
-    if (value381 != value421) {
-        if (value421 != 0) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value421)->value);
+    const uint64_t niPSysModifier = *reinterpret_cast<const uint64_t*>(element);
+    if (value381 != niPSysModifier) {
+        if (niPSysModifier != 0) {
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(niPSysModifier)->value);
         }
-        *reinterpret_cast<uint64_t*>(pkNode + 0x10) = value421;
+        *reinterpret_cast<uint64_t*>(pkNode + 0x10) = niPSysModifier;
         if (value381 != 0) {
             const uint32_t atomicValue681 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value381)->value));
             if (atomicValue681 == 0) {
-                const uint64_t value741 = *reinterpret_cast<const uint64_t*>(value381);
                 reinterpret_cast<NiRefObject*>(value381)->DeleteThis();
             }
         }
     }
     *reinterpret_cast<uint64_t*>(pkNode + 0x8) = 0;
-    const uint64_t value881 = typed1->m_pkHead;
-    *reinterpret_cast<uint64_t*>(pkNode) = value881;
-    const uint64_t value941 = typed1->m_pkHead;
-    if (value941 != 0) {
-        *reinterpret_cast<uint64_t*>(value941 + 0x8) = pkNode;
+    *reinterpret_cast<uint64_t*>(pkNode) = typed1->m_pkHead;
+    if (typed1->m_pkHead != 0) {
+        *reinterpret_cast<uint64_t*>(typed1->m_pkHead + 0x8) = pkNode;
     } else {
         typed1->m_pkTail = pkNode;
     }
@@ -2072,23 +2015,21 @@ uint64_t NiTPointerListBase_InsertBefore(NiTPointerListBase* typed1, uint64_t kP
 {
     const uint64_t pkNode = BSPointerAllocator_Allocate((reinterpret_cast<uintptr_t>(typed1) + 16));
     const uint64_t value361 = *reinterpret_cast<const uint64_t*>(pkNode + 0x10);
-    const uint64_t value431 = *reinterpret_cast<const uint64_t*>(element);
-    if (value361 != value431) {
-        if (value431 != 0) {
-            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value431)->value);
+    const uint64_t niPSysModifier = *reinterpret_cast<const uint64_t*>(element);
+    if (value361 != niPSysModifier) {
+        if (niPSysModifier != 0) {
+            _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(niPSysModifier)->value);
         }
-        *reinterpret_cast<uint64_t*>(pkNode + 0x10) = value431;
+        *reinterpret_cast<uint64_t*>(pkNode + 0x10) = niPSysModifier;
         if (value361 != 0) {
             const uint32_t atomicValue691 = static_cast<uint32_t>(_InterlockedDecrement(&reinterpret_cast<InterlockedWord4At8*>(value361)->value));
             if (atomicValue691 == 0) {
-                const uint64_t value751 = *reinterpret_cast<const uint64_t*>(value361);
                 reinterpret_cast<NiRefObject*>(value361)->DeleteThis();
             }
         }
     }
     *reinterpret_cast<uint64_t*>(pkNode) = kPos;
-    const uint64_t value841 = *reinterpret_cast<const uint64_t*>(kPos + 0x8);
-    *reinterpret_cast<uint64_t*>(pkNode + 0x8) = value841;
+    *reinterpret_cast<uint64_t*>(pkNode + 0x8) = *reinterpret_cast<const uint64_t*>(kPos + 0x8);
     const uint64_t value921 = *reinterpret_cast<const uint64_t*>(kPos + 0x8);
     if (value921 != 0) {
         *reinterpret_cast<uint64_t*>(value921) = pkNode;

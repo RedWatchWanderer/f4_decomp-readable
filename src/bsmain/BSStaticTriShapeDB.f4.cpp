@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include "BSReadWriteLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include "BSTArray.h"
 #include <utility>
@@ -19,6 +20,7 @@
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
 #include "shared/BSSystemFile.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141c815d0  bsmain/BSStaticTriShapeDB.cpp:126
 namespace ns_BSStaticTriShapeDB_DBTraits_Create {
@@ -1581,8 +1583,8 @@ void QueuedHandles::BatchRequest(IBatchRequestIter& aIter, bool abCreateSRV)
             {
                 if ((uiNewStart >= uiStart && uiNewStart <= uiEnd) || (uiNewEnd >= uiStart && uiNewEnd <= uiEnd) || (uiStart >= uiNewStart && uiStart <= uiNewEnd) || (uiEnd >= uiNewStart && uiEnd <= uiNewEnd))
                 {
-                    uiStart = uiNewStart < uiStart ? uiNewStart : uiStart;
-                    uiEnd = uiNewEnd > uiEnd ? uiNewEnd : uiEnd;
+                    uiStart = BSMIN(uiNewStart, uiStart);
+                    uiEnd = BSMAX(uiNewEnd, uiEnd);
                 }
                 else
                 {
@@ -1863,7 +1865,7 @@ Builder::Builder(const BSResource::ID& arID, BSSystemFile&& amSourceFile, bool a
 
     MemoryManager::AutoScrapBuffer b(static_cast<uint64_t>(batchReadCount) * sizeof(FileRecord), 8);
     uint32_t remain = kHeader.uiCount;
-    uint32_t uiBatch = (remain < batchReadCount) ? remain : batchReadCount;
+    uint32_t uiBatch = BSMIN(remain, batchReadCount);
     while (remain != 0) {
         if (!amSourceFile.IsGood()) {
             break;
@@ -1873,7 +1875,7 @@ Builder::Builder(const BSResource::ID& arID, BSSystemFile&& amSourceFile, bool a
             for (uint32_t i = 0; i < uiBatch; ++i) {
                 uint32_t uiDataSize = pRecs[i].IndexCount * 2u;
                 uiDataSize += pRecs[i].VertexCount * static_cast<uint32_t>((static_cast<uint64_t>(pRecs[i].VertexDescLow) << 2) & 0x3cull);
-                DataListElem* pElem = static_cast<DataListElem*>(MemoryManager::Instance().Allocate(static_cast<uint64_t>(uiDataSize) + 0x28, 0, false));
+                DataListElem* pElem = static_cast<DataListElem*>(ourMalloc(static_cast<uint64_t>(uiDataSize) + 0x28));
                 pElem->pNext = 0;
                 pElem->Psg = pRecs[i];
                 pElem->FileOffset = pRecs[0].Offset;
@@ -1988,11 +1990,7 @@ extern BSGraphics::Renderer BSGraphics_gRenderer;   // the renderer
 
 namespace BSStaticTriShapeDB
 {
-    struct ShapeID
-    {
-        unsigned int FileID;
-        unsigned int Offset;
-    };
+    struct ShapeID;
 
     class Builder
     {
@@ -2484,30 +2482,10 @@ void lambda_d4be7055fa439260259132f8bd5d18e8::operator()(unsigned int aEntryCoun
 
 // @f4 0x141c86c80  bsmain/BSStaticTriShapeDB.cpp:508
 namespace ns_BSStaticTriShapeDB_CsgStream_ctor {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager uiinitFence
-
-// src: PC_PDB_2019 (member names)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool alignedBlock);
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence);
-};
-
 // Heap allocation through the engine's memory manager.
 inline void* MemoryAllocate(size_t size)
 {
-    return MemoryManager::GetSingleton().Allocate(size, 0, false);
+    return ourMalloc(size);
 }
 
 // src: PC_PDB_2019 (class name)
@@ -3525,10 +3503,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -3681,10 +3656,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;

@@ -7,7 +7,7 @@
 #include <stdlib.h>
 #include <windows.h>
 #include "types/ScrapHeap.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
 #include "shared/BSEventFlag.h"
 #include "types/BSComputeShader.h"
 #include "types/BSMeshCombinerUtility.h"
@@ -15,27 +15,15 @@
 
 // @f4 0x14285a090  bsshader/BSMeshCombinerUtility.cpp:17
 
-void* MemoryManager_Allocate(void* pool, size_t size, size_t alignment, bool flag);
-void MemoryManager_UpdateInitState(void* pool, void* flag);
-void* MemoryManager_GetThreadScrapHeap(void* pool);
 void* ScrapHeap_Allocate(void* allocator, size_t size, size_t alignment);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 // Allocates sixteen-byte aligned memory: small sizes come from the pool's allocator, large ones directly from the pool.
 void*BSMeshCombinerUtility::TryScrapAlloc(uint32_t auiSize)
 {
     if (auiSize < 0x100000) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return ScrapHeap_Allocate(MemoryManager_GetThreadScrapHeap(&MemoryManager_Instance_cbuffer), auiSize, 16);
+        return ScrapHeap_Allocate(MemoryManager::Instance().GetThreadScrapHeap(), auiSize, 16);
     }
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, auiSize, 16, true);
+    return MemoryManager::Instance().Allocate(auiSize, 16, true);
 }
 
 
@@ -43,26 +31,15 @@ void*BSMeshCombinerUtility::TryScrapAlloc(uint32_t auiSize)
 namespace ns_BSMeshCombinerUtility_TryScrapFree {
 
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 bool ScrapHeap_IsHeapOf(ScrapHeap* heap, void* block);
 void ScrapHeap_Deallocate(ScrapHeap* heap, void* block);
 
-inline MemoryManager* GetManager()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return &MemoryManager_Instance_cbuffer;
-}
-
 void BSMeshCombinerUtility_TryScrapFree(void* apMem)
 {
-	if (ScrapHeap_IsHeapOf(GetManager()->GetThreadScrapHeap(), apMem))
-		ScrapHeap_Deallocate(GetManager()->GetThreadScrapHeap(), apMem);
+	if (ScrapHeap_IsHeapOf(MemoryManager::Instance().GetThreadScrapHeap(), apMem))
+		ScrapHeap_Deallocate(MemoryManager::Instance().GetThreadScrapHeap(), apMem);
 	else
-		GetManager()->Deallocate(apMem, true);
+		MemoryManager::Instance().Deallocate(apMem, true);
 }
 }   // namespace ns_BSMeshCombinerUtility_TryScrapFree
 
@@ -79,19 +56,7 @@ namespace BSGraphics
 
 	class VertexBuffer;
 
-	class StructuredBuffer
-	{
-	public:
-		ID3D11Buffer*              pBuffer;
-		ID3D11ShaderResourceView*  pShaderResource;
-		ID3D11UnorderedAccessView* pUnorderedAccess;
-		ID3D11Buffer*              pReadBackBuffer;
-		ID3D11Query*               pQuery;
-		BSEventFlag*               pRequestEventToWait;
-		unsigned int               PendingRequests;
-		unsigned int               uiElements;
-		unsigned int               uiRefCount;
-	};
+	class StructuredBuffer;
 
 	// Per-thread render context (class name from the symbol map, Context::Context at 0x141d09960).
 	// Only the first field is used here.

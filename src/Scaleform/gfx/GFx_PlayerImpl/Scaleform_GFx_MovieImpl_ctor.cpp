@@ -151,7 +151,7 @@ public:
     static void* __stdcall AllocInHeap(MemoryHeap* heap, UPInt size)                                       { return heap->Alloc(size); }
     static MemoryHeap*  __stdcall GetHeapByAddress(const void* p)  { return Scaleform_Memory_pGlobalHeap->GetAllocHeap(p); }
 };
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 template<int Stat>
 class NewOverrideBase
@@ -496,9 +496,7 @@ class Event : public Waitable, public AcquireInterface
 typedef void* ThreadId;
 }
 namespace Scaleform { namespace Render {
-class ThreadCommandQueue
-{
-};
+class ThreadCommandQueue;
 }}
 namespace Scaleform {
 class Log : public RefCountBase<Log, Stat_Default_Mem>
@@ -738,9 +736,7 @@ public:
 class KeyboardState : public RefCountBase<KeyboardState, Stat_Default_Mem>
 {
 public:
-    class IListener
-    {
-    };
+    class IListener;
 protected:
     IListener*          pListener;
     class KeyQueue
@@ -1280,9 +1276,7 @@ class Value : public ListNode<Value>
 {
     friend class MovieImpl;
 protected:
-    class ObjectInterface : public NewOverrideBase<StatMV_Other_Mem>
-    {
-    };
+    class ObjectInterface;
 };
 class ExternalInterface : public State
 {

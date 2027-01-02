@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "shared/ImageSpaceEffect.h"
 #include "shared/ImageSpaceEffectParam.h"
-#include "types/MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/BSGraphics.h"
 
 // @f4 0x1428719a0  bsshader/ImageSpaceEffectScalableAmbientObscurance.cpp:35
@@ -112,11 +112,6 @@ ImageSpaceEffectScalableAmbientObscurance::~ImageSpaceEffectScalableAmbientObscu
 
 // @f4 0x142871c70  bsshader/ImageSpaceEffectScalableAmbientObscurance.cpp:129
 namespace ns_ImageSpaceEffectScalableAmbientObscurance_Setup {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int* state);
-void* MemoryManager_Allocate(MemoryManager*, size_t size, unsigned alignment, bool aligned);
-
 struct ShaderPass;
 struct ShaderBase {
     char shaderState[0x118];
@@ -170,9 +165,7 @@ void ImageSpaceEffect_SetEffect(ImageSpaceEffectScalableAmbientObscurance*, unsi
 
 
 static inline ShaderPass* NewShaderPass() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x90, 0, false);
+    void* storage = operator new(0x90);
     return storage ? ImageSpaceShaderParam_ctor(storage) : 0;
 }
 
@@ -184,11 +177,6 @@ struct ImageSpaceTexture {
     int iRenderTarget, iDepthBuffer, iStencilBuffer;
     unsigned iFilterMode, iClampMode;
     bool AcquiredTarget;
-    static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer,&MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer,size,0,false);
-    }
     ImageSpaceTexture() : bForceAniso(false), pTexture(0), iRenderTarget(-1), iDepthBuffer(-1), iStencilBuffer(-1),
                      iFilterMode(0), iClampMode(0), AcquiredTarget(false) {}
 };
@@ -450,7 +438,7 @@ static inline void SetDimensions(ImageSpaceEffectParam* pass, int index, uint32_
 bool ImageSpaceEffectScalableAmbientObscurance::UpdateParams(ImageSpaceEffectParam*)
 {
     const CameraFrustum& frustum = BSShaderManager_spCamera->frustum;
-    const float nearPlane = frustum.nearPlane, ffar = frustum.farPlane;
+    const float fnear = frustum.nearPlane, ffar = frustum.farPlane;
     const uint32_t width = uint32_t(BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiWidth * BSGraphics_gRenderTargetManager_fDynamicWidthRatio);
     const uint32_t height = uint32_t(BSGraphics_gRenderTargetManager_pRenderTargetDataA_1_uiHeight * BSGraphics_gRenderTargetManager_fDynamicHeightRatio);
     const uint32_t minifyStep1Width = width >> 1, minifyStep1Height = height >> 1;
@@ -461,7 +449,7 @@ bool ImageSpaceEffectScalableAmbientObscurance::UpdateParams(ImageSpaceEffectPar
     const float yScale = 2.0f / (frustum.top - frustum.bottom);
 
     ImageSpaceEffectParam* pparam = effectParamList.data[0];
-    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, ffar * nearPlane, nearPlane - ffar,
+    ImageSpaceShaderParam_SetPixelConstant_2(pparam, 0, ffar * fnear, fnear - ffar,
                   ffar, 0);
     ImageSpaceShaderParam_SetPixelConstant_2(pparam, 1, float(width), float(height), 0, 0);
     SetDimensions(effectParamList.data[1], 0, minifyStep1Width, minifyStep1Height);
@@ -497,10 +485,6 @@ bool ImageSpaceEffectScalableAmbientObscurance_IsActive(const ImageSpaceEffectSc
 }   // namespace ns_ImageSpaceEffectScalableAmbientObscurance_IsActive
 
 // @f4 0x142873570
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void ImageSpaceEffectScalableAmbientObscurance_dtor(void*, int);
 
 void* ImageSpaceEffectScalableAmbientObscurance_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -508,11 +492,7 @@ void* ImageSpaceEffectScalableAmbientObscurance_scalar_deleting_dtor(void* apArg
     ImageSpaceEffectScalableAmbientObscurance_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

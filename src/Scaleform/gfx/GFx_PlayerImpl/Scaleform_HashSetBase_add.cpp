@@ -6,35 +6,6 @@ namespace Scaleform {
 template <class T, int SID> struct AllocatorLH {};
 template <class T, int SID> struct AllocatorGH {};
 
-class String {
-protected:
-    struct NoInit {};
-    __forceinline String(NoInit) {}
-public:
-    uintptr_t HeapTypeBits;
-    String(const String& src);
-    void operator=(const String& src);
-    struct NoCaseHashFunctor {};
-};
-
-class StringLH : public String {
-private:
-    void CopyConstructHelper(const String& src);
-public:
-    __forceinline StringLH(const String& src) : String(NoInit()) {
-        CopyConstructHelper(src);
-    }
-    __forceinline StringLH(const StringLH& src) : String(NoInit()) {
-        CopyConstructHelper(src);
-    }
-    __forceinline void operator=(const String& src) {
-        String::operator=(src);
-    }
-    __forceinline void operator=(const StringLH& src) {
-        String::operator=(src);
-    }
-};
-
 template <class T>
 class IdentityHash {
 public:

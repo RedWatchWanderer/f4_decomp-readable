@@ -745,7 +745,7 @@ struct hkbNamedStringEventPayload
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    unsigned char m_name; // +0x10
     uint8_t pad11[0x7];
     void* m_data; // +0x18
 };
@@ -756,7 +756,7 @@ void hkStringPtr_dtor(void*);
 void* hkbNamedStringEventPayload_dtor(hkbNamedStringEventPayload* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m_data);
-    hkStringPtr_dtor(&apArg1->m10);
+    hkStringPtr_dtor(&apArg1->m_name);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -972,8 +972,8 @@ void* hkbNamedIntEventPayload_VectorDeletingDestructor(hkbNamedIntEventPayload* 
         {
             value2 = self->m_memSize;
         }
-        hkMemoryRouter* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m_heap->blockFree(self, value2);
+        hkMemoryRouter* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m_heap->blockFree(self, value2);
         value5 = value2;
     }
     return self;
@@ -1025,8 +1025,8 @@ void* hkbNamedRealEventPayload_scalar_deleting_dtor(hkbNamedRealEventPayload* ap
         {
             value2 = apArg1->ma;
         }
-        Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(apArg1, value2);
+        Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, value2);
         value5 = value2;
     }
     return apArg1;

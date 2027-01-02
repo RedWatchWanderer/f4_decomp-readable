@@ -7,6 +7,7 @@
 #include "shared/IFormFactory.h"
 #include "ENUM_FORM_ID.h"
 #include "enums/OBJECT_TYPE.h"
+#include "NewOverloads.h"
 
 // @f4 0x14038d330  shared/tesforms/world/BGSLocationRefType.cpp:21
 namespace ns_BGSLocationRefType_ctor {
@@ -94,21 +95,15 @@ ConcreteFormFactory<BGSLocationRefType, 5>::~ConcreteFormFactory()
 
 // @f4 0x14038d460
 namespace ns_ConcreteFormFactory_BGSLocationRefType_5_scalar_deleting_dtor {
-struct MemoryManager;
-
 struct FormFactory
 {
     const void* const* vtable;
 };
 
 extern const void* const ConcreteFormFactory_BGSLocationRefType_5_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 void IFormFactory_dtor(FormFactory* factory);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 FormFactory* ConcreteFormFactory_BGSLocationRefType_5_scalar_deleting_dtor(FormFactory* factory, uint32_t deletionFlags)
 {
@@ -118,11 +113,7 @@ FormFactory* ConcreteFormFactory_BGSLocationRefType_5_scalar_deleting_dtor(FormF
     IFormFactory_dtor(factory);
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -131,10 +122,6 @@ FormFactory* ConcreteFormFactory_BGSLocationRefType_5_scalar_deleting_dtor(FormF
 // @f4 0x14038d4d0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_BGSLocationRefType_5_72_7_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -156,10 +143,7 @@ ConcreteFormFactory<BGSLocationRefType, 5>* ConcreteObjectFormFactory_BGSLocatio
 {
     object->ConcreteFormFactory<BGSLocationRefType, 5>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -170,10 +154,6 @@ ConcreteFormFactory<BGSLocationRefType, 5>* ConcreteObjectFormFactory_BGSLocatio
 void BGSKeyword_ClearData(void* object);
 extern const void* const BGSLocationRefType_vftable[];
 void BGSKeyword_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BGSLocationRefType; REASONED destroys the object and conditionally releases its storage.
 void* DeleteBGSLocationRefType(void* object, uint32_t flags) {
@@ -181,22 +161,13 @@ void* DeleteBGSLocationRefType(void* object, uint32_t flags) {
     BGSKeyword_ClearData(object);
     BGSKeyword_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
 
 // @f4 0x14038d5b0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSLocationRefType_5_Create {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 // Stand-in for BGSKeyword (src: base of BGSLocationRefType); its constructor is BGSKeyword_ctor.
 class TESForm
 {
@@ -204,12 +175,6 @@ public:
     TESForm() throw();
     virtual ~TESForm();
 
-    static void* operator new(size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-    }
     static void operator delete(void* memory);
 
     char pad08[0x1A - 0x8];

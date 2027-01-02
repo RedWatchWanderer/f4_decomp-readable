@@ -38,8 +38,10 @@
 #include "layout/BSTSmartPointer_ExtraDataList.h"
 #include "layout/TES.h"
 #include "layout/TESObjectCELL.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.inl"
+#include "types/TESObjectCELL.h"
+#include "types/BSDistantObjectInstanceRenderer.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -265,10 +267,9 @@ unsigned int BGSTerrainManager::GetNormalTextureForPoint(unsigned __int64 aPoint
 	if (u102)
 	{
 	unsigned __int64 pchunk = BGSTerrainNode_GetChunkForPoint(u102, aPoint, 0);
-	unsigned __int64 v1 = pchunk;
-	if (v1)
+	if (pchunk)
 	{
-	return BGSTerrainChunk_GetTexture(v1, BGSTerrainChunk::CHUNK_TEXTURE_NORMAL);
+	return BGSTerrainChunk_GetTexture(pchunk, BGSTerrainChunk::CHUNK_TEXTURE_NORMAL);
 
 	}
 	}
@@ -398,19 +399,19 @@ void BGSTerrainManager::UpdateTreeLOD(TESObjectCELL* apUpdateCell)
     if (!apUpdateCell)
         return;
 
-    float x;
+    float fx;
     float fy;
     uint32_t iy;
     Local ix;
 
-    TESObjectCELL_GetWorldXandY(apUpdateCell, &x, &fy);
+    TESObjectCELL_GetWorldXandY(apUpdateCell, &fx, &fy);
 
     void* manager = pRootNode;
 
-    x += HALF_CELL_WIDTH_FLOAT;
+    fx += HALF_CELL_WIDTH_FLOAT;
     fy += HALF_CELL_WIDTH_FLOAT;
 
-    ix.point.x = x;
+    ix.point.x = fx;
     ix.point.y = fy;
     ix.point.z = 0.0f;
 
@@ -446,11 +447,6 @@ struct BSCullingProcess
 	char pad00[0x18];
 	NiCamera* m_pkCamera;
 	char pad20[0x180];
-};
-
-struct NiFrustum
-{
-	char data[0x8];
 };
 
 struct NiCamera
@@ -498,13 +494,13 @@ void BGSTerrainManager_Show()
 {
     BGSTerrainChunk_AttachWater(1);
     const uint64_t callResult2 = BSDistantObjectInstanceRenderer_QInstance();
-    *reinterpret_cast<uint8_t*>(callResult2 + 0x70) = 1;
-    const uint64_t value4 = BGSTerrainManager_pActiveManager;
-    if (value4 == 0) {
+    reinterpret_cast<BSDistantObjectInstanceRenderer*>(callResult2)->bEnabled = 1;
+    const uint64_t activeManager = BGSTerrainManager_pActiveManager;
+    if (activeManager == 0) {
         BGSTerrainManager_bUpgradeLODTextures = 1;
         return;
     }
-    BGSTerrainManager_SetupActiveCullState(value4);
+    BGSTerrainManager_SetupActiveCullState(activeManager);
     BGSTerrainManager_bUpgradeLODTextures = 1;
 }
 }   // namespace ns_BGSTerrainManager_Show
@@ -633,19 +629,16 @@ BSDistantObjectInstanceRenderer* BSDistantObjectInstanceRenderer_QInstance();
 
 void BGSTerrainManager_Hide()
 {
-	NiAVObject* v0 = BGSTerrainManager_spLODObjectRoot;
-	if (v0)
+	if (BGSTerrainManager_spLODObjectRoot)
 	{
-	v0->SetAppCulled(1);
+	BGSTerrainManager_spLODObjectRoot->SetAppCulled(1);
 	}
-	Type* v1 = BGSTerrainManager_spLODLandRoot;
-	if (v1)
+	if (BGSTerrainManager_spLODLandRoot)
 	{
-	v1->SetAppCulled(1);
+	BGSTerrainManager_spLODLandRoot->SetAppCulled(1);
 	}
 	BGSTerrainChunk_AttachWater(0);
 	BSDistantObjectInstanceRenderer* instance = BSDistantObjectInstanceRenderer_QInstance();
-	BSDistantObjectInstanceRenderer* v2 = instance;
 	instance->bEnabled = 0;
 	BGSTerrainManager_bDegradeLODTextures = 1;
 }
@@ -657,14 +650,19 @@ extern uint64_t BGSTerrainManager_pUpdateManager;
 
 bool BGSTerrainManager_QPendingLoads()
 {
-    const uint64_t value1 = BGSTerrainManager_pUpdateManager;
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(value1 + 0x10);
+    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(BGSTerrainManager_pUpdateManager + 0x10);
     return value2 > 0;
 }
 }   // namespace ns_BGSTerrainManager_QPendingLoads
 
 // @f4 0x1407c2770  shared/distantterrain/BGSTerrainManager.cpp:659
 namespace ns_BGSTerrainManager_GetCurrentWorldHasLOD {
+struct BGSTerrainManager
+{
+    char pad0[0x3D];
+    char bHasLOD; // +0x3D
+};
+
 class TES;
 extern TES* tes;
 uint64_t TES_GetWorldSpace(uint64_t);
@@ -680,7 +678,7 @@ uint8_t BGSTerrainManager_GetCurrentWorldHasLOD(void)
     terrainManager = TESWorldSpace_GetTerrainManager((uint64_t)(value2),(uint64_t)(0));
     if (terrainManager != 0) {
       value2 = TESWorldSpace_GetTerrainManager((uint64_t)(value2),(uint64_t)(0));
-      if (*(char *)(value2 + 0x3d) != '\0') {
+      if (reinterpret_cast<BGSTerrainManager*>(value2)->bHasLOD != '\0') {
         return 1;
       }
     }
@@ -697,18 +695,16 @@ extern uint8_t BSSubIndexTriShape_bDisableSegmentedTriShapes;
 
 void BGSTerrainManager_SetMapMode(uint64_t self, uint64_t abValue)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x3d);
-    if (value1 != 0) {
+    const uint8_t hasLOD = *reinterpret_cast<const uint8_t*>(self + 0x3d);
+    if (hasLOD != 0) {
         *reinterpret_cast<uint8_t*>(self) = static_cast<uint8_t>(abValue);
         if (static_cast<uint8_t>(abValue) != 0) {
             BSSubIndexTriShape_bDisableSegmentedTriShapes = 1;
-            const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-            BGSTerrainNode_SetMapMode(value4);
+            BGSTerrainNode_SetMapMode(*reinterpret_cast<const uint64_t*>(self + 0x10));
             return;
         }
         BSSubIndexTriShape_bDisableSegmentedTriShapes = 0;
-        const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x10);
-        BGSTerrainNode_LeaveMapMode(value4);
+        BGSTerrainNode_LeaveMapMode(*reinterpret_cast<const uint64_t*>(self + 0x10));
         return;
     }
 }
@@ -735,7 +731,6 @@ void BGSTerrainManager::LoadMap()
 	unsigned __int64 u102 = pRootNode;
 	if (u102)
 	{
-	unsigned __int64 v1 = allocateStaticData;
 	BGSTerrainNode_LoadMapData(u102);
 	return;
 	}
@@ -904,38 +899,35 @@ void BGSTerrainManager::BGSTerrainManager_RecomputeQuickCullData(const NiCamera*
     float slope = tanf(Main_spWorldRoot->fieldOfView * DEG_TO_RAD_BGSTerrainManager * 0.5f);
     const Vector3 worldPosition = apCamera->position.xyz();
     const Vector3 worldDirection = apCamera->forward.xyz();
-    float nearWidth = slope * nearPlane;
-    float farWidth = slope * farPlane;
+    float fonear = slope * nearPlane;
+    float fofar = slope * farPlane;
     NiPoint2 pos2d(worldPosition);
     NiPoint2 right2d(apCamera->right.x, apCamera->right.y);
     NiPoint2 dir2d(worldDirection);
     NiPoint2 posnear = pos2d + dir2d * nearPlane;
     NiPoint2 posfar = pos2d + dir2d * farPlane;
-    CullData_FrustNearLeft = posnear + right2d * nearWidth;
-    CullData_FrustNearRight = posnear + right2d * -nearWidth;
-    CullData_FrustFarRight = posfar + right2d * farWidth;
-    CullData_FrustFarLeft = posfar + right2d * -farWidth;
+    CullData_FrustNearLeft = posnear + right2d * fonear;
+    CullData_FrustNearRight = posnear + right2d * -fonear;
+    CullData_FrustFarRight = posfar + right2d * fofar;
+    CullData_FrustFarLeft = posfar + right2d * -fofar;
 }
 }   // namespace ns_BGSTerrainManager_RecomputeQuickCullData
 
 // @f4 0x1407c2d50  shared/distantterrain/BGSTerrainManager.cpp:915
 void BGSTerrainManager_SetCullState(uint64_t self, uint64_t arCullState)
 {
-    const uint8_t value1 = *reinterpret_cast<const uint8_t*>(self + 0x3a);
-    if (value1 != 0) {
-        const uint32_t value2 = *reinterpret_cast<const uint32_t*>(arCullState);
-        *reinterpret_cast<uint32_t*>(self + 0x35) = value2;
+    const uint8_t oldCullActive = *reinterpret_cast<const uint8_t*>(self + 0x3a);
+    if (oldCullActive != 0) {
+        *reinterpret_cast<uint32_t*>(self + 0x35) = *reinterpret_cast<const uint32_t*>(arCullState);
         const uint8_t value4 = *reinterpret_cast<const uint8_t*>(arCullState + 0x4);
         *reinterpret_cast<uint8_t*>(self + 0x3a) = 1;
         *reinterpret_cast<uint8_t*>(self + 0x39) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
         return;
     }
-    const uint32_t value2 = *reinterpret_cast<const uint32_t*>(self + 0x35);
-    *reinterpret_cast<uint32_t*>(self + 0x30) = value2;
-    const uint8_t value4 = *reinterpret_cast<const uint8_t*>(self + 0x39);
-    *reinterpret_cast<uint8_t*>(self + 0x34) = static_cast<uint8_t>(static_cast<uint32_t>(value4));
-    const uint32_t value6 = *reinterpret_cast<const uint32_t*>(arCullState);
-    *reinterpret_cast<uint32_t*>(self + 0x35) = value6;
+    *reinterpret_cast<uint32_t*>(self + 0x30) = *reinterpret_cast<const uint32_t*>(self + 0x35);
+    const uint8_t oldCullInstanced = *reinterpret_cast<const uint8_t*>(self + 0x39);
+    *reinterpret_cast<uint8_t*>(self + 0x34) = static_cast<uint8_t>(static_cast<uint32_t>(oldCullInstanced));
+    *reinterpret_cast<uint32_t*>(self + 0x35) = *reinterpret_cast<const uint32_t*>(arCullState);
     const uint8_t value8 = *reinterpret_cast<const uint8_t*>(arCullState + 0x4);
     *reinterpret_cast<uint8_t*>(self + 0x3a) = 1;
     *reinterpret_cast<uint8_t*>(self + 0x39) = static_cast<uint8_t>(static_cast<uint32_t>(value8));
@@ -966,7 +958,6 @@ void BGSTerrainManager::RestoreCullState()
 	ActiveCullState_bCullInstanced = SavedCullState_bCullInstanced;
 	unsigned char u342 = SavedCullState_bCullInstanced;
 	unsigned __int64 setupActiveCullState = BGSTerrainManager_SetupActiveCullState();
-	unsigned __int64 v1 = setupActiveCullState;
 	bCullActive = 0;
 }
 }   // namespace ns_BGSTerrainManager_RestoreCullState
@@ -1053,7 +1044,7 @@ void* ResolveEffectiveObjectReference(layout::TESObjectCELL* apCurrentCell)
         layout::TESObjectCELL* state = apCurrentCell;
         pworld = 0;
         if (!(*reinterpret_cast<char*>(&state->sCellFlags) & 1))
-            pworld = *reinterpret_cast<void**>(reinterpret_cast<char*>(state) + 0xc8);
+            pworld = reinterpret_cast<void*&>(reinterpret_cast<TESObjectCELL*>(state)->pWorldSpace);
         if (!pworld)
             pworld = ExtraDataList_GetInteriorLODWorldSpace(state->spExtraList.pPtr);
     } else {
@@ -1257,10 +1248,6 @@ void BGSTerrainManager::SetClipVolume(BGSPrimitive *apVolume, const NiPoint3 &aC
 // @f4 0x1407c3940  shared/distantterrain/BGSTerrainManager.cpp:965
 namespace ns_BGSTerrainManager_InitChildNodeBuffer {
 // src: PC_PDB_2019 0x1407c3940
-extern "C" void MemoryManager_UpdateInitState(void*, void*);
-extern "C" void* MemoryManager_Allocate(void*, uint64_t, uint32_t, bool);
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void* MemoryManager_Instance_cbuffer;
 
 struct BGSTerrainManager {
     uint8_t pad[0x20];
@@ -1289,8 +1276,7 @@ uint8_t* BGSTerrainManager::InitChildNodeBuffer()
     }
     uiTotalChildNodes = uitotal;
     uint32_t bytes = uitotal * 5 * 16;
-    if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    uint8_t* pbuffer = (uint8_t*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
+    uint8_t* pbuffer = (uint8_t*)ourMalloc(bytes);
     pChildNodeBufferStart = pbuffer;
     pChildNodeBufferCurr = pbuffer + 0x50;
     pChildNodeBufferEnd = pbuffer + bytes;
@@ -1331,7 +1317,7 @@ void BGSTerrainManager::FreeEntries()
             ++p;
         } while (p < pend);
         void* block = pChildNodeBufferStart;
-        MemoryManager::Instance().Deallocate(block, false);
+        ourFree(block);
         pChildNodeBufferCurr = 0;
         pChildNodeBufferEnd = 0;
         pChildNodeBufferStart = 0;
@@ -1590,12 +1576,9 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
 void BGSTerrainManager_RunUpdate(uint64_t self, BGSTerrainNode* apNode, uint64_t aViewPos, uint64_t apCurrentCell, uint64_t abUpdateVisibility)
 {
     BGSTerrainNode_Update(reinterpret_cast<uint64_t>(apNode), aViewPos, apCurrentCell, (static_cast<uint8_t>(abUpdateVisibility) != 0) ? 0xa7 : 0x87);
-    const uint64_t value2 = BSTSingletonSDMBase_pinstanceS_BGSBtrDB;
-    reinterpret_cast<DispatchInterface_42*>(value2)->FlushReleases();
-    const uint64_t value5 = BSTSingletonSDMBase_pinstanceS_BGSBttDB;
-    reinterpret_cast<DispatchInterface_4f*>(value5)->FlushReleases();
-    const uint64_t value8 = BSTSingletonSDMBase_pinstanceS_BGSBtoDB;
-    reinterpret_cast<DispatchInterface_5c*>(value8)->FlushReleases();
+    reinterpret_cast<DispatchInterface_42*>(BSTSingletonSDMBase_pinstanceS_BGSBtrDB)->FlushReleases();
+    reinterpret_cast<DispatchInterface_4f*>(BSTSingletonSDMBase_pinstanceS_BGSBttDB)->FlushReleases();
+    reinterpret_cast<DispatchInterface_5c*>(BSTSingletonSDMBase_pinstanceS_BGSBtoDB)->FlushReleases();
     BGSTerrainManager_SetupActiveCullState(self);
     apNode->uiNodeState = (apNode->uiNodeState & 0xffffefffu);
 }
@@ -1611,13 +1594,11 @@ extern uint64_t tes;
 
 void BGSTerrainManager_RunUpdate_CellGridShift(uint64_t self, uint64_t apNode, uint64_t aViewPos, uint64_t apCurrentCell)
 {
-    const uint8_t value1 = BGSTerrainManager_bLoadScreen;
-    if (value1 != 0) {
+    if (BGSTerrainManager_bLoadScreen != 0) {
         return;
     }
     BGSTerrainNode_Update(apNode, aViewPos, apCurrentCell, 0xe2);
-    const uint64_t value3 = tes;
-    TES_InitDistantTextureBlending(value3);
+    TES_InitDistantTextureBlending(tes);
 }
 }   // namespace ns_BGSTerrainManager_RunUpdate_CellGridShift
 
@@ -1627,8 +1608,7 @@ uint64_t BGSTerrainNode_UpdateFade(BGSTerrainNode*);
 uint32_t BGSTerrainManager_lambda_03b557a2_operator_call(uint64_t self, BGSTerrainNode* apNode, uint64_t arRemove)
 {
     BGSTerrainNode_UpdateFade(apNode);
-    const uint32_t value2 = apNode->uiNodeState;
-    *reinterpret_cast<uint8_t*>(arRemove) = static_cast<uint8_t>((value2 & 0x38000) == 0);
+    *reinterpret_cast<uint8_t*>(arRemove) = static_cast<uint8_t>((apNode->uiNodeState & 0x38000) == 0);
     return 1;
 }
 
@@ -1639,8 +1619,7 @@ uint64_t BGSTerrainNode_UpdateFade();
 uint32_t BGSTerrainManager_lambda_03b557a2_helper_func_cdecl(BGSTerrainNode* apNode, uint64_t arRemove)
 {
     BGSTerrainNode_UpdateFade();
-    const uint32_t value2 = apNode->uiNodeState;
-    *reinterpret_cast<uint8_t*>(arRemove) = static_cast<uint8_t>((value2 & 0x38000) == 0);
+    *reinterpret_cast<uint8_t*>(arRemove) = static_cast<uint8_t>((apNode->uiNodeState & 0x38000) == 0);
     return BSContainer::Continue;
 }
 }   // namespace ns_BGSTerrainManager_lambda_03b557a2_helper_func_cdecl
@@ -2046,35 +2025,22 @@ void BGSTerrainUpdateManager_dtor(BGSTerrainUpdateManager* self)
 }   // namespace ns_BGSTerrainUpdateManager_dtor
 
 // @f4 0x1407c4710
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BGSTerrainNode_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BGSTerrainNode_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BGSTerrainNode_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 
 // @f4 0x1407c4770
 namespace ns_BGSTerrainUpdateManager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct BGSTerrainUpdateManager {
@@ -2093,9 +2059,7 @@ void* BGSTerrainUpdateManager_scalar_deleting_dtor(BGSTerrainUpdateManager* obje
     BSTArrayBase_dtor(&object->PendingUpdates_iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -2103,10 +2067,6 @@ void* BGSTerrainUpdateManager_scalar_deleting_dtor(BGSTerrainUpdateManager* obje
 
 // @f4 0x1407c47f0
 namespace ns_BSDistantObjectInstanceRenderer_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSDistantObjectInstanceRenderer_dtor(void*, int);
 
 void* BSDistantObjectInstanceRenderer_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -2114,11 +2074,7 @@ void* BSDistantObjectInstanceRenderer_scalar_deleting_dtor(void* apArg1, int apA
     BSDistantObjectInstanceRenderer_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2146,12 +2102,8 @@ namespace ns_BSDistantObjectInstanceRenderer_KillSDM {
 // src: reasoned name — global guard object in the shutdown path.
 extern "C" {
     extern void* BSDistantObjectInstanceRenderer_pInstance;
-    extern int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
 
     void BSDistantObjectInstanceRenderer_dtor(void* p);
-    void MemoryManager_UpdateInitState(void* a, const int* b);
-    void MemoryManager_Deallocate(void* a, void* b, int c);
 }
 
 void BSDistantObjectInstanceRenderer_KillSDM(void)
@@ -2159,9 +2111,7 @@ void BSDistantObjectInstanceRenderer_KillSDM(void)
     void* p = BSDistantObjectInstanceRenderer_pInstance;
     if (!p) return;
     BSDistantObjectInstanceRenderer_dtor(p);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, 0);
+    operator delete(p);
 }
 }   // namespace ns_BSDistantObjectInstanceRenderer_KillSDM
 

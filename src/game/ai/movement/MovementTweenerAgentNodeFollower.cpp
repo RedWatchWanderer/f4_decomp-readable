@@ -4,7 +4,7 @@
 #include <intrin.h>
 #include "BSTArray.h"
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "shared/ManagedObject.h"
 #include "shared/TwoPointers.h"
@@ -155,11 +155,11 @@ void MovementTweenerAgentNodeFollower_dtor(MovementTweenerAgentNodeFollower* apA
     }
     if (apArg1->spNodeToFollow != 0)
     {
-        NiAVObject* value2 = apArg1->spNodeToFollow;
+        NiAVObject* oldNodeToFollow = apArg1->spNodeToFollow;
         long count0 = _InterlockedDecrement((long*)&apArg1->spNodeToFollow->m_uiRefCount);
         if (count0 == 0)
         {
-            value2->DeleteThis();
+            oldNodeToFollow->DeleteThis();
         }
     }
     apArg1->m20 = ITweenerNodeFollowerSetup_vftable;
@@ -189,12 +189,6 @@ struct NiRefObject
 struct Actor : TESForm
 {
     NiRefObject references;
-};
-
-struct IMovementState
-{
-    virtual void Release() = 0;
-    virtual uint32_t DoGetNumericID() = 0;
 };
 
 struct BSPointerHandle_Actor
@@ -522,11 +516,6 @@ AutoRegisterMovementAgentCreator<MovementTweenerAgentNodeFollower>::AutoRegister
 
 // @f4 0x140f3f760
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_MovementTweenerAgentNodeFollower {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSFixedString;
 
 class MovementAgent;
@@ -577,10 +566,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementTweenerAgentNodeFollo
 {
     object->AutoRegisterCreator<MovementTweenerAgentNodeFollower, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -588,11 +574,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<MovementTweenerAgentNodeFollo
 
 // @f4 0x140f3f7b0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementTweenerAgentNodeFollower {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSFixedString;
 
 class MovementAgent;
@@ -634,10 +615,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementTwe
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MovementTweenerAgentNodeFollower, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -645,11 +623,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementTwe
 
 // @f4 0x140f3f800
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementTweenerAgentNodeFollower {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSFixedString;
 
 class MovementAgent;
@@ -709,10 +682,7 @@ void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementTweenerA
 {
     object->AutoRegisterMovementAgentCreator<MovementTweenerAgentNodeFollower>::~AutoRegisterMovementAgentCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -720,11 +690,6 @@ void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementTweenerA
 
 // @f4 0x140f3f850
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementTweenerAgentNodeFollower {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementAgent;
 
 class MovementTweenerAgentNodeFollower;
@@ -753,10 +718,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementTweenerAgentNodeFollowe
 {
     object->BSTDerivedCreator<MovementTweenerAgentNodeFollower, MovementAgent>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -764,13 +726,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementTweenerAgentNodeFollowe
 
 // @f4 0x140f3f8a0
 namespace ns_ITweenerNodeFollowerSetup_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -787,19 +742,13 @@ void* ITweenerNodeFollowerSetup::ITweenerNodeFollowerSetup_scalar_deleting_dtor(
 {
 	this->ITweenerNodeFollowerSetup::~ITweenerNodeFollowerSetup();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
 }   // namespace ns_ITweenerNodeFollowerSetup_scalar_deleting_dtor
 
 // @f4 0x140f3f900
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
 
 class MovementTweenerAgentNodeFollower;
 
@@ -811,22 +760,13 @@ void* ScalarDeletingDestructor(MovementTweenerAgentNodeFollower* object, unsigne
 {
     MovementTweenerAgentNodeFollower_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
 
 // @f4 0x140f3f960  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_MovementTweenerAgentNodeFollower_MovementAgent_Create {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager*, int*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
 class __declspec(novtable) MovementAgent {
 public:
     virtual ~MovementAgent();
@@ -874,9 +814,7 @@ template <>
 // src: PC_PDB_2019 0x140f3f960
 MovementAgent* BSTDerivedCreator<MovementTweenerAgentNodeFollower, MovementAgent>::Create() const
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(MovementTweenerAgentNodeFollower), 0, false);
+    void* storage = operator new(sizeof(MovementTweenerAgentNodeFollower));
     return new (storage) MovementTweenerAgentNodeFollower;
 }
 }   // namespace ns_BSTDerivedCreator_MovementTweenerAgentNodeFollower_MovementAgent_Create

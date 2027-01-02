@@ -6,6 +6,7 @@
 #include "AITimer.h"
 #include "AITimeStamp.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <type_traits>
 #include <stdint.h>
 #include <new>
@@ -53,6 +54,9 @@
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
+#include "fields/CombatManager.h"
+#include "shared/bscoremath.h"
+#include "fields/CombatGroup.h"
 
 // @f4 0x141083fd0  bsmain/BSModelDB.h:365
 // Private stand-in (Q5 debt): a two-pointer record.
@@ -175,7 +179,7 @@ uint64_t CombatManager_dtor(uint64_t self)
 {
     CombatManager_ClearData();
     CombatMathUtilities_Shutdown();
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(self + 0x10);
+    const uint64_t value3 = reinterpret_cast<const uint64_t&>(reinterpret_cast<fields::CombatManager*>(self)->CombatGroups_m_pBase);
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_vftable);
     const uint64_t callResult3 = NiFree_NiMemoryDefines(value3);
     BSTSingletonSDMBase_pinstanceS_CombatManager = 0;
@@ -650,9 +654,9 @@ extern uint64_t BSTSingletonSDMBase_pinstanceS_CombatManager;
 
 void CombatManager_QueueCombatJobs(uint64_t self, uint64_t arJobList)
 {
-    const uint64_t value1 = BSTSingletonSDMBase_pinstanceS_CombatManager;
+    const uint64_t combatManager = BSTSingletonSDMBase_pinstanceS_CombatManager;
     uint64_t outputValue1 = arJobList;
-    CombatManager_ForEachCombatant_lambda_0170166f(value1, reinterpret_cast<uintptr_t>(&outputValue1));
+    CombatManager_ForEachCombatant_lambda_0170166f(combatManager, reinterpret_cast<uintptr_t>(&outputValue1));
 }
 }   // namespace ns_CombatManager_QueueCombatJobs
 
@@ -755,12 +759,11 @@ float CombatManager::GetTargetLostPercentage(Actor* apTarget) const
         if (pgroup && !pgroup->GetTargetLost(apTarget))
         {
             float fgroupLastKnownTime = pgroup->GetTargetLastKnownTime(apTarget);
-            if (flastKnownTime >= fgroupLastKnownTime)
-                flastKnownTime = fgroupLastKnownTime;
+            flastKnownTime = BSMIN(flastKnownTime, fgroupLastKnownTime);
         }
     }
     float fResult = flastKnownTime / fCombatDetectionLostTimeLimit_uValue_str;
-    return fResult >= 1.0f ? 1.0f : fResult;
+    return BSMIN(fResult, 1.0f);
 }
 }   // namespace ns_CombatManager_GetTargetLostPercentage
 
@@ -788,8 +791,7 @@ float CombatManager::GetStealthPoints(Actor* apTarget)
         if (pgroup != nullptr)
         {
             float fgroupStealthPoints = pgroup->GetTargetStealthPoints(apTarget);
-            if (fstealthPoints >= fgroupStealthPoints)
-                fstealthPoints = fgroupStealthPoints;
+            fstealthPoints = BSMIN(fstealthPoints, fgroupStealthPoints);
         }
     }
     return fstealthPoints;
@@ -855,7 +857,7 @@ bool CombatManager_GetWantToHelpTarget(uint64_t self, uint64_t apActor, int64_t 
   if (l6 == 0) {
     return 0;
   }
-  uint32_t itargetCount = *(uint32_t *)(l6 + 0x18);
+  uint32_t itargetCount = reinterpret_cast<fields::CombatGroup*>(l6)->TargetArray_iSize;
   uint32_t i = 0;
   if (itargetCount != 0) {
     index = 0;
@@ -1174,10 +1176,7 @@ public:
     __declspec(noalias) static bool GetSmartPointer(BSPointerHandle<T, BSUntypedPointerHandle<21, 5> >& handle, NiPointer<T>& out);
 };
 
-struct TargetEntry {
-    BSPointerHandle<Actor, BSUntypedPointerHandle<21, 5> > handle;
-    char pad[0xd0 - 4];
-};
+class TargetEntry;
 
 struct TargetArray {
     char pad0[8];
@@ -1555,8 +1554,7 @@ unsigned int CombatManager_lambda_0170166f_operator_call(Object* apThis, unsigne
 
 // @f4 0x141087420  game/ai/combat/CombatManager.cpp:643
 namespace ns_CalculatePlayerCombatStrength {
-class CombatGroup {
-};
+class CombatGroup;
 
 struct MemberStrengthCapture {
     const bool& rbDetectedOnly;
@@ -1654,15 +1652,12 @@ unsigned int CombatManager_lambda_f5130914_operator_call(Object* apThis, unsigne
 	}
 	float fmemberHealth = TESObjectREFR_GetHealth(apMember);
 	Type3_10* p102 = apThis->arfGroupCombatStrength;
-	float v1 = fmemberHealth + apThis->ftotalMemberHealth->f0;
-	apThis->ftotalMemberHealth->f0 = v1;
+	apThis->ftotalMemberHealth->f0 = fmemberHealth + apThis->ftotalMemberHealth->f0;
 	float calculateCombatStrength = Actor_CalculateCombatStrength(apMember, pPlayer);
-	float v2 = calculateCombatStrength + p102->f0;
-	p102->f0 = v2;
+	p102->f0 = calculateCombatStrength + p102->f0;
 	Type4_18* p182 = apThis->arfPlayerCombatStrength;
 	float calculateCombatStrength2 = Actor_CalculateCombatStrength(pPlayer, apMember);
-	float v4 = (calculateCombatStrength2 * fmemberHealth) + p182->f0;
-	p182->f0 = v4;
+	p182->f0 = (calculateCombatStrength2 * fmemberHealth) + p182->f0;
 	return BSContainer::Continue;
 }
 }   // namespace ns_CombatManager_lambda_f5130914_operator_call
@@ -1909,51 +1904,42 @@ int CombatManager_ForEachCombatant_lambda_0170166f(__int64 self, __int64 arFunct
     __int64 v1014;
     unsigned int v1015;
     __int64 v1016;
-    __int64 v1018;
     __int64 v1019;
     unsigned int v1020;
     int v_lh0;
     __int64 v1035;
-    __int64 v1036;
-    __int64 v1037;
     __int64 actorHandle;
-    __int64 v1051;
+    __int64 jobList;
     unsigned int v1053;
-    unsigned int v1054;
     __int64 v1068;
     unsigned int interlockedDecrement;
-    unsigned int v1086;
-    unsigned int v1090;
+    unsigned int combatGroupsSize;
     __int64 v_lh2;
     __int64 t4;
     __int64 t14;
     unsigned int t16;
     v1008 = (unsigned int)0;
     v1011 = (unsigned int)(v1008);
-    if ((unsigned short)(v1008) < *(unsigned short*)((char*)(self) + 26)) {
+    if ((unsigned short)(v1008) < reinterpret_cast<fields::CombatManager*>(self)->CombatGroups_m_usSize) {
         do {
-            v1012 = *(__int64*)((char*)(self) + 16);
+            v1012 = reinterpret_cast<__int64&>(reinterpret_cast<fields::CombatManager*>(self)->CombatGroups_m_pBase);
             v1013 = v1011;
             v1014 = *(__int64*)((char*)(v1012) + (v1013)*8);
             if (v1014 != (__int64)0) {
                 v1015 = (unsigned int)(v1008);
-                if ((unsigned int)*(int*)((char*)(v1014) + 48) > v1015) {
+                if ((unsigned int)reinterpret_cast<fields::CombatGroup*>(v1014)->MemberArray_iSize > v1015) {
                     do {
                         v1016 = v1015;
                         t4 = v1016 << 1;
-                        v1018 = v1016 + t4;
                         v1019 = *(__int64*)((char*)(v1014) + 32);
-                        v1020 = (unsigned int)(*(int*)((char*)(v1019) + (v1018)*8));
+                        v1020 = (unsigned int)(*(int*)((char*)(v1019) + (v1016 + t4)*8));
                         v_lh0 = (int)(v1020);
                         v1035 = GetSmartPointer((uint32_t)v_lh0);
                         if (v1035 != (__int64)0) {
-                            v1036 = (__int64)&v_lh2;
-                            v1037 = v1035;
-                            actorHandle = Actor_GetActorHandle(v1037, v1036);
-                            v1051 = *(__int64*)((char*)(arFunctor));
+                            actorHandle = Actor_GetActorHandle(v1035, (__int64)&v_lh2);
+                            jobList = *(__int64*)((char*)(arFunctor));
                             v1053 = (unsigned int)(*(int*)((char*)(actorHandle)));
-                            v1054 = (unsigned int)0;
-                            BSJobs_JobList_AddJob(v1051, CombatUpdateJob, (int)(v1053), (int)(v1054));
+                            BSJobs_JobList_AddJob(jobList, CombatUpdateJob, (int)(v1053), (int)(0));
                             v1068 = v1035 + (__int64)32;
                             t14 = (__int64)&*(int*)((char*)(v1068) + 8);
                             interlockedDecrement = (int)_InterlockedDecrement((long*)(t14));
@@ -1964,15 +1950,14 @@ int CombatManager_ForEachCombatant_lambda_0170166f(__int64 self, __int64 arFunct
                             }
                         }
                         v1015 = v1015 + (unsigned int)1;
-                    } while (v1015 < (unsigned int)*(int*)((char*)(v1014) + 48));
+                    } while (v1015 < (unsigned int)reinterpret_cast<fields::CombatGroup*>(v1014)->MemberArray_iSize);
                 }
             }
-            v1086 = (unsigned int)(((CombatManager*)self)->CombatGroups_m_usSize);
+            combatGroupsSize = (unsigned int)(((CombatManager*)self)->CombatGroups_m_usSize);
             v1011 = v1011 + (unsigned int)1;
-        } while (v1011 < v1086);
+        } while (v1011 < combatGroupsSize);
     }
-    v1090 = (unsigned int)(1);
-    return (int)(v1090);
+    return (int)(1);
 }
 }   // namespace ns_CombatManager_ForEachCombatant_lambda_0170166f
 
@@ -2004,69 +1989,57 @@ static inline int64_t GetSmartPointer(uint32_t handle)
 int CombatManager_ForEachCombatant_lambda_9b696e3c(__int64 self)
 {
     __int64 v1007;
-    __int64 v1008;
     unsigned int i;
     __int64 v1010;
     __int64 v1011;
     __int64 v1012;
     unsigned int v1013;
     __int64 v1014;
-    __int64 v1016;
     __int64 v1017;
     unsigned int v1018;
     int v_lh0;
-    __int64 v1024;
     __int64 v1033;
     __int64 v1034;
-    unsigned int v1035;
     unsigned int interlockedDecrement;
-    __int64 v1038;
-    unsigned int v1052;
-    unsigned int v1055;
+    unsigned int combatGroupsSize;
     __int64 t4;
     __int64 t8;
     unsigned int t10;
     v1007 = (unsigned int)0;
-    v1008 = self;
     i = (unsigned int)(v1007);
     if ((unsigned short)(v1007) < *(unsigned short*)((char*)(self) + 26)) {
         do {
-            v1010 = *(__int64*)((char*)(v1008) + 16);
+            v1010 = *(__int64*)((char*)(self) + 16);
             v1011 = i;
             v1012 = *(__int64*)((char*)(v1010) + (v1011)*8);
             if (v1012 != (__int64)0) {
                 v1013 = (unsigned int)(v1007);
-                if ((unsigned int)*(int*)((char*)(v1012) + 48) > v1013) {
+                if ((unsigned int)reinterpret_cast<fields::CombatGroup*>(v1012)->MemberArray_iSize > v1013) {
                     do {
                         v1014 = v1013;
                         t4 = v1014 << 1;
-                        v1016 = v1014 + t4;
                         v1017 = *(__int64*)((char*)(v1012) + 32);
-                        v1018 = (unsigned int)(*(int*)((char*)(v1017) + (v1016)*8));
+                        v1018 = (unsigned int)(*(int*)((char*)(v1017) + (v1014 + t4)*8));
                         v_lh0 = (int)(v1018);
-                        v1024 = GetSmartPointer((uint32_t)v_lh0);
-                        v1033 = v1024;
+                        v1033 = GetSmartPointer((uint32_t)v_lh0);
                         if (v1033 != (__int64)0) {
                             v1034 = v1033 + (__int64)32;
-                            v1035 = (unsigned int)(-1);
                             t8 = (__int64)&*(int*)((char*)(v1034) + 8);
                             interlockedDecrement = (int)_InterlockedDecrement((long*)(t8));
                             t10 = interlockedDecrement & (unsigned int)1023;
                             if (t10 == (unsigned int)0) {
-                                v1038 = *(__int64*)((char*)(v1034));
                                 ((NiRefObject*)(v1034))->DeleteThis();
                             }
                         }
                         v1013 = v1013 + (unsigned int)1;
-                    } while (v1013 < (unsigned int)*(int*)((char*)(v1012) + 48));
+                    } while (v1013 < (unsigned int)reinterpret_cast<fields::CombatGroup*>(v1012)->MemberArray_iSize);
                 }
             }
-            v1052 = (unsigned int)(*(unsigned short*)((char*)(v1008) + 26));
+            combatGroupsSize = (unsigned int)(*(unsigned short*)((char*)(self) + 26));
             i = i + (unsigned int)1;
-        } while (i < v1052);
+        } while (i < combatGroupsSize);
     }
-    v1055 = (unsigned int)(1);
-    return (int)(v1055);
+    return (int)(1);
 }
 }   // namespace ns_CombatManager_ForEachCombatant_lambda_9b696e3c
 
@@ -2451,17 +2424,12 @@ unsigned __int64 BSTScatterTableBase_dtor_CombatMagicEffectData(void*);
 void CombatMagicEffectDataManager_dtor(CombatMagicEffectDataManager* apThis)
 {
 	unsigned __int64 k102 = BSTScatterTableBase_dtor_CombatMagicEffectData(&apThis->k10);
-	unsigned __int64 v0 = k102;
 	BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager = 0;
 }
 }   // namespace ns_CombatMagicEffectDataManager_dtor
 
 // @f4 0x141088a80
 namespace ns_BSTHashMap_scalar_deleting_dtor_Actor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTScatterTableBase_dtor_int64(void*, int);
 
 void* BSTHashMap_scalar_deleting_dtor_Actor(void* apArg1, int apArg2)
@@ -2469,11 +2437,7 @@ void* BSTHashMap_scalar_deleting_dtor_Actor(void* apArg1, int apArg2)
     BSTScatterTableBase_dtor_int64((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2481,26 +2445,6 @@ void* BSTHashMap_scalar_deleting_dtor_Actor(void* apArg1, int apArg2)
 
 // @f4 0x141088ae0
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_int64 {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Deallocate  // src: modding community (Buffout 4 PDB)
-    void MemoryManager_Deallocate(void* block, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
 // BSTScatterTableEntry<BSPointerHandle<Actor,BSUntypedPointerHandle<21,5>>, __int64>: one slot of the hash table.
 struct BSTScatterTableEntry {
     uint32_t Key;
@@ -2516,7 +2460,7 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 {
     pNext = nullptr;
     if (flags & 1) {
-        GetMemoryManager().MemoryManager_Deallocate(this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2524,9 +2468,6 @@ BSTScatterTableEntry* BSTScatterTableEntry::BSTScatterTableEntry_scalar_deleting
 
 // @f4 0x141088b30
 namespace ns_NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_vftable;
 
 struct NiTArray_CombatGroup_ptr_NiTMallocInterface_CombatGroup {
@@ -2535,8 +2476,6 @@ struct NiTArray_CombatGroup_ptr_NiTMallocInterface_CombatGroup {
 };
 
 void NiFree_NiMemoryDefines(void* memory);
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Resets the vtable, frees the item block, then frees the object itself when the low flag bit is set.
 void* NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_scalar_deleting_dtor(NiTArray_CombatGroup_ptr_NiTMallocInterface_CombatGroup* self, uint32_t flags)
@@ -2546,12 +2485,7 @@ void* NiTArray_CombatGroup_NiTMallocInterface_CombatGroup_scalar_deleting_dtor(N
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, 0);
+        operator delete(self);
     }
 
     return self;
@@ -2575,13 +2509,6 @@ public:
 // The array's block is released with the engine's global allocator.
 void NiFree(void* p);
 
-// A lazily initialized, shared bookkeeping object and its initialization guard.
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" char MemoryManager_Instance_cbuffer[];
-
-extern "C" void MemoryManager_UpdateInitState(void* object, void* guard);
-extern "C" void MemoryManager_Deallocate(void* object, void* array, int count);
-
 // src: RTTI — NiTArray<CombatGroup*, NiTMallocInterface<CombatGroup*>>.
 template <class T, class Allocator>
 NiTArray<T, Allocator>::NiTArray(unsigned int destroy) {
@@ -2589,10 +2516,7 @@ NiTArray<T, Allocator>::NiTArray(unsigned int destroy) {
     // additional bookkeeping pass over the array.
     NiFree(m_pBase);
     if (destroy & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
 }
 
@@ -2601,22 +2525,14 @@ template class NiTArray<CombatGroup*, NiTMallocInterface<CombatGroup*> >;
 
 // @f4 0x141088c10
 namespace ns_CombatCoverMap_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatCoverMap_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatCoverMap_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CombatCoverMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2624,22 +2540,14 @@ void* CombatCoverMap_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141088c70
 namespace ns_CombatDebugManager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_CombatDebugManager;
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatDebugManager_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     BSTSingletonSDMBase_pinstanceS_CombatDebugManager = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2647,22 +2555,14 @@ void* CombatDebugManager_scalar_deleting_dtor(void* apArg1, unsigned char apArg2
 
 // @f4 0x141088cc0
 namespace ns_CombatDialogueManager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_CombatDialogueManager;
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatDialogueManager_scalar_deleting_dtor(void* apArg1, unsigned char apArg2)
 {
     BSTSingletonSDMBase_pinstanceS_CombatDialogueManager = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2671,23 +2571,15 @@ void* CombatDialogueManager_scalar_deleting_dtor(void* apArg1, unsigned char apA
 // @f4 0x141088d10
 namespace ns_CombatGroup_scalar_deleting_dtor {
 struct CombatObject;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void CombatGroup_dtor(CombatObject* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 CombatObject* CombatGroup_scalar_deleting_dtor(CombatObject* object, unsigned flags)
 {
     CombatGroup_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2695,12 +2587,6 @@ CombatObject* CombatGroup_scalar_deleting_dtor(CombatObject* object, unsigned fl
 
 // @f4 0x141088d70
 namespace ns_CombatMagicEffectDataManager_scalar_deleting_dtor {
-// The global heap and its singleton state (2 = initialised).
-extern char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void MemoryManager_Deallocate(void* heap, void* block, bool aligned);
-
 // The singleton pointer.
 extern void* BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager;
 
@@ -2721,11 +2607,7 @@ CombatMagicEffectDataManager* CombatMagicEffectDataManager::CombatMagicEffectDat
     BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager = NULL;
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, this, false);
+        operator delete(this);
     }
     return this;
 }
@@ -2733,22 +2615,14 @@ CombatMagicEffectDataManager* CombatMagicEffectDataManager::CombatMagicEffectDat
 
 // @f4 0x141088de0
 namespace ns_CombatPathManager_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatPathManager_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatPathManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CombatPathManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2756,22 +2630,14 @@ void* CombatPathManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141088e40
 namespace ns_CombatPositionMap_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatPositionMap_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatPositionMap_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CombatPositionMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2779,22 +2645,14 @@ void* CombatPositionMap_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141088ea0
 namespace ns_CombatTargetMap_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatTargetMap_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatTargetMap_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CombatTargetMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2802,22 +2660,14 @@ void* CombatTargetMap_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141088f00
 namespace ns_CombatThreatMap_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void CombatThreatMap_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* CombatThreatMap_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     CombatThreatMap_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3017,7 +2867,6 @@ unsigned __int64 BSTScatterTableBase_dtor_CombatMagicEffectData(void*);
 void BSTSingletonSDMOpStaticBuffer_CombatMagicEffectDataManager_Destroy(CombatMagicEffectDataManager* apPtr)
 {
 	unsigned __int64 k102 = BSTScatterTableBase_dtor_CombatMagicEffectData(&apPtr->k10);
-	unsigned __int64 v0 = k102;
 	BSTSingletonSDMBase_pinstanceS_CombatMagicEffectDataManager = 0;
 }
 }   // namespace ns_BSTSingletonSDMOpStaticBuffer_CombatMagicEffectDataManager_Destroy

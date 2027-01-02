@@ -4,7 +4,7 @@
 #include "BSTArray.h"
 #include <intrin.h>
 #include "BSSimpleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiAVObject.h"
 #include "BSHandleRefObject.h"
 
@@ -12,11 +12,6 @@
 #pragma push_macro("V16")
 #pragma push_macro("V4")
 namespace ns_TESObjectCELL_GetDestructibleObjectList {
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager instance
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager init fence
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence) throw();
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired) throw();
-
 extern __declspec(thread) unsigned int etMemContextS;   // thread memory context
 
 class MemoryContext {
@@ -25,12 +20,6 @@ public:
   ~MemoryContext() throw() { etMemContextS = previous; }
   unsigned int previous;
 };
-
-static inline void *MemAlloc(unsigned __int64 aSize) throw() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Allocate(reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer), aSize, 0, false);
-}
 
 
 #define V4(n) virtual void v##n##0(); virtual void v##n##1(); virtual void v##n##2(); virtual void v##n##3();
@@ -85,13 +74,13 @@ static __forceinline RefList *InitRefList(RefList *apNode, TESObjectREFR *apItem
 }
 
 static __forceinline RefList *NewRefList(TESObjectREFR *apItem) throw() {
-  void *pMem = MemAlloc(sizeof(RefList));
+  void *pMem = operator new(sizeof(RefList));
   return pMem ? InitRefList(static_cast<RefList *>(pMem), apItem) : 0;
 }
 
 static __forceinline void AddHead(RefList *apList, TESObjectREFR *apItem) throw() {
   if (apList->m_item) {
-    void *pMem = MemAlloc(sizeof(RefList));
+    void *pMem = operator new(sizeof(RefList));
     RefList *pNode = pMem ? InitRefList(static_cast<RefList *>(pMem), apList->m_item) : 0;
     pNode->m_pkNext = apList->m_pkNext;
     apList->m_pkNext = pNode;

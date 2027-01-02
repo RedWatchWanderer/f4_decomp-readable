@@ -182,11 +182,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbRigidBodySetup_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x20);
   }
 }
 }   // namespace ns_hkbRigidBodySetup_operator_delete
@@ -219,7 +219,7 @@ struct hkMemoryAllocator;
 struct hkbCharacterControllerSetup
 {
     uint8_t pad0[0x10];
-    unsigned char m10; // +0x10
+    unsigned char m_rigidBodySetup_m_shapeSetup_m_fileName; // +0x10
     uint8_t pad11[0xf];
     hkReferencedObject* m_controllerCinfo; // +0x20
 };
@@ -267,11 +267,11 @@ hkbCharacterControllerSetup* hkbCharacterControllerSetup_scalar_deleting_dtor(hk
         HkRemoveReference(apArg1->m_controllerCinfo);
     }
     apArg1->m_controllerCinfo = 0;
-    hkStringPtr_dtor(&apArg1->m10);
+    hkStringPtr_dtor(&apArg1->m_rigidBodySetup_m_shapeSetup_m_fileName);
     if ((apArg2 & 1) != 0)
     {
-        Object2* result2 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        result2->m58->blockFree(apArg1, 0x28);
+        Object2* memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        memoryRouter->m58->blockFree(apArg1, 0x28);
     }
     return apArg1;
 }
@@ -288,13 +288,6 @@ struct hkbRigidBodySetup
     uint64_t unk00;
     uint64_t unk08;
     uint64_t m_shapeSetup_m_fileName;
-};
-
-struct hkMemoryAllocator
-{
-    virtual void unk00();
-    virtual void blockAlloc();
-    virtual void blockFree(hkbRigidBodySetup* arg, uint32_t size);
 };
 
 struct ThreadContext

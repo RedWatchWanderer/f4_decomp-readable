@@ -672,9 +672,9 @@ void NiLookAtController::SetAxis(unsigned short eAxis)
 // src: PDB 1.10.155 name NiTFlags::SetBit; description (ours): sets or clears the bits selected by the caller.
 void NiTFlags_unsigned_short_NiLookAtController_SetBit(uint16_t* fields, bool abTF, uint16_t aMask) {
     if (abTF) {
-        fields[0] |= aMask;
+        reinterpret_cast<NiTFlags<unsigned short,NiLookAtController>*>(fields)->Flags |= aMask;
     } else {
-        fields[0] &= ~aMask;
+        reinterpret_cast<NiTFlags<unsigned short,NiLookAtController>*>(fields)->Flags &= ~aMask;
     }
 }
 

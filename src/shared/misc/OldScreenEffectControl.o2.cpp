@@ -38,10 +38,10 @@ extern unsigned __int64 NiPoint2_ZERO;
 
 OldScreenEffectControl* OldScreenEffectControl_ctor(OldScreenEffectControl* apThis)
 {
-	unsigned __int64 v0 = NiPoint2_ZERO;
+	unsigned __int64 zero = NiPoint2_ZERO;
 	apThis->fBrightness = 0x3f800000;
 	apThis->fVScanState = 0xbf800000;
-	apThis->UVOffset = v0;
+	apThis->UVOffset = zero;
 	apThis->fVScanRate = 0x40000000;
 	apThis->fBurstAmount = 0;
 	apThis->u44 = 0;

@@ -5,6 +5,8 @@
 #include <intrin.h>
 #include "BSScrapArray.h"
 #include "types/BGSLocationRefType.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 class ScrapHeap;
 class BGSLocation;
@@ -23,28 +25,6 @@ public:
         return static_cast<const T*>(this->data)[auiIndex];
     }
 };
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* apBuf, unsigned int* apState);
-public:
-    char mgrStorage[0x480];
-
-    void Deallocate(void* apMem, bool abAligned);
-    static MemoryManager& GetSingleton();
-};
-
-extern "C" {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-}
-
-__forceinline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 struct BSIntrusiveRefCounted {
     volatile long uiRefCount;
@@ -182,11 +162,6 @@ private:
 class Array : public BSIntrusiveRefCounted {
 public:
     ~Array();
-
-    static void operator delete(void* apPtr)
-    {
-        MemoryManager::GetSingleton().Deallocate(apPtr, false);
-    }
 
     TypeInfo ElementType;
     BSSpinLock ElementsLock;

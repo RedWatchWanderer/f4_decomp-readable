@@ -60,6 +60,7 @@
 #include "enums/bhkPickData_COLLECTOR_TYPE.h"
 #include "types/hkcdRayQueryFlags.h"
 #include "types/hknpCollisionQueryType.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140d72ae0  game/ai/Actor.cpp:17934
 namespace ns_Actor_IsOnMovingObject {
@@ -798,10 +799,10 @@ struct hknpRayCastQuery : hknpCollisionQuery {
 class hknpCollisionQueryCollector : public hkBaseObject {
 public:
   hknpCollisionQueryCollector() : m_hints(0) {}
-  virtual void addHit(const hknpCollisionResult &);
+  virtual void reset() = 0;
+  virtual void addHit(const hknpCollisionResult &) = 0;
   unsigned m_hints;
   hkSimdFloat32 m_earlyOutThreshold;
-  virtual void reset() = 0;
 };
 class hknpAllHitsCollector : public hknpCollisionQueryCollector {
 public:
@@ -811,8 +812,8 @@ public:
   __forceinline hknpAllHitsCollector() { reset(); }
   ~hknpAllHitsCollector() { reset(); }
   void reset() {
-    m_hits.clear();
     m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+    m_hits.clear();
   }
 };
 
@@ -959,7 +960,7 @@ float Actor::GetVATSAreaFree(TESObjectREFR *apTarget, float afAngle) {
   if (BSTSingletonSDMBase_pinstanceS_VATS->mode) {
     float minimum = location.z + fVATSSmartCameraCheckHeightMin_uValue_str;
     float raised = fromPos.z + fVATSSmartCameraCheckHeightOffset_uValue_str;
-    fromPos.z = raised > minimum ? raised : minimum;
+    fromPos.z = BSMAX(raised, minimum);
   } else
     fromPos.z += fDialogueSmartCameraCheckHeightOffset_uValue_str;
   NiPoint3A direction;
@@ -1909,11 +1910,11 @@ void Actor::StopCurrentDialogue(bool abForce)
                     const ResolvedReference& headingTarget = GetHeadingTarget().get();
                     if (TESObjectREFR* headingReference = headingTarget.pointer)
                     {
-                        Actor* other = headingReference->AsActor();
-                        if (other && other->pCurrentProcess && other != pPlayer)
+                        Actor* ptarget = headingReference->AsActor();
+                        if (ptarget && ptarget->pCurrentProcess && ptarget != pPlayer)
                         {
-                            other->pCurrentProcess->SetLastGreeted(ObjectRefHandle());
-                            other->pCurrentProcess->ClearActionHeadTrackTarget(other, true);
+                            ptarget->pCurrentProcess->SetLastGreeted(ObjectRefHandle());
+                            ptarget->pCurrentProcess->ClearActionHeadTrackTarget(ptarget, true);
                         }
                     }
                     pCurrentProcess->ClearActionHeadTrackTarget(this, true);
@@ -2287,7 +2288,6 @@ public:
 
 
 class TESFileArray;
-struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
 
 class TESObjectCELL;
@@ -2411,6 +2411,9 @@ bool Actor::SetAnimationGraphManagerImpl(const BSTSmartPointer<BSAnimationGraphM
 }   // namespace ns_Actor_SetAnimationGraphManagerImpl
 
 // @f4 0x140dc49c0  game/ai/Actor.cpp:37058
+class ActionQueue;
+class ActorState;
+class BGSAnimationSequencer;
 namespace ns_Actor_PollDefaultArchetypeChange {
 class Actor;
 class AIProcess;
@@ -2473,6 +2476,9 @@ public:
     };
 
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
 protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apRef, BGSAction* apAction, TESObjectREFR* apTargetRef,
@@ -2529,6 +2535,9 @@ public:
     {
     }
     virtual ~TESActionData() {}
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
     virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 };

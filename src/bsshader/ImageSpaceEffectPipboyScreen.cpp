@@ -9,6 +9,7 @@
 #include "types/ImageSpaceEffectParam.h"
 #include "enums/BSGraphics.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "NewOverloads.h"
 
 // @f4 0x142895e70  bsshader/ImageSpaceEffectPipboyScreen.cpp:37
 namespace ns_ImageSpaceEffectPipboyScreen_ctor {
@@ -88,11 +89,7 @@ struct NiRefObject
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char ImageSpaceEffectPipboyScreen_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* ImageSpaceTexture_dtor(void*);
 void ImageSpaceEffect_dtor(void*);
 
@@ -120,11 +117,7 @@ void ImageSpaceEffectPipboyScreen_dtor(ImageSpaceEffectPipboyScreen* apArg1)
     {
         void* pscanlines = apArg1->pTextures_m_pBase->m10;
         ImageSpaceTexture_dtor(apArg1->pTextures_m_pBase->m10);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pscanlines, 0);
+        operator delete(pscanlines);
         value7 = pscanlines;
     }
     void* value12 = apArg1->pTextures_m_pBase->m18;
@@ -132,28 +125,24 @@ void ImageSpaceEffectPipboyScreen_dtor(ImageSpaceEffectPipboyScreen* apArg1)
     {
         void* pvscan = apArg1->pTextures_m_pBase->m18;
         ImageSpaceTexture_dtor(apArg1->pTextures_m_pBase->m18);
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pvscan, 0);
+        operator delete(pvscan);
         value12 = pvscan;
     }
     if (apArg1->spVScanTexture != 0)
     {
-        NiTexture* value13 = apArg1->spVScanTexture;
+        NiTexture* oldVScanTexture = apArg1->spVScanTexture;
         long count0 = _InterlockedDecrement((long*)&apArg1->spVScanTexture->m_uiRefCount);
         if (count0 == 0)
         {
-            value13->DeleteThis();
+            oldVScanTexture->DeleteThis();
         }
     }
     if (apArg1->spScanlineTexture != 0)
     {
-        NiRefObject* value15 = apArg1->spScanlineTexture;
+        NiRefObject* oldScanlineTexture = apArg1->spScanlineTexture;
         if (_InterlockedDecrement((long*)&apArg1->spScanlineTexture->m_uiRefCount) == 0)
         {
-            value15->DeleteThis();
+            oldScanlineTexture->DeleteThis();
         }
     }
     ImageSpaceEffect_dtor(apArg1);
@@ -282,13 +271,8 @@ bool ImageSpaceEffectPipboyScreen_lambda_bf49088c_helper_func_cdecl(void* apArg)
 // @f4 0x1428965b0
 namespace ns_ImageSpaceEffectPipboyScreen_scalar_deleting_dtor {
 struct ImageSpaceEffectPipboyScreen;
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void ImageSpaceEffectPipboyScreen_dtor(ImageSpaceEffectPipboyScreen* effect);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 ImageSpaceEffectPipboyScreen* ImageSpaceEffectPipboyScreen_scalar_deleting_dtor(ImageSpaceEffectPipboyScreen* effect, uint32_t deletionFlags)
 {
@@ -296,11 +280,7 @@ ImageSpaceEffectPipboyScreen* ImageSpaceEffectPipboyScreen_scalar_deleting_dtor(
     const uint32_t freeStorage = 1;
     if (deletionFlags & freeStorage)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, effect, false);
+        operator delete(effect);
     }
     return effect;
 }
@@ -308,10 +288,6 @@ ImageSpaceEffectPipboyScreen* ImageSpaceEffectPipboyScreen_scalar_deleting_dtor(
 
 // @f4 0x142896610
 namespace ns_ImageSpaceTexture_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void ImageSpaceTexture_dtor(void*, int);
 
 void* ImageSpaceTexture_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -319,11 +295,7 @@ void* ImageSpaceTexture_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceTexture_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

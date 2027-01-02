@@ -105,29 +105,6 @@ namespace hclNSObjectSpaceDeformer
 			}
 		};
 
-		struct VertexData
-		{
-			hkVector4f m_blendValue;
-		};
-	};
-
-	struct SIMDComponent : public BaseComponent
-	{
-		const hclVectorBuffer& m_vectorBuffer;
-
-		__forceinline SIMDComponent(const hclVectorBuffer& vecBuf, hkUint16, hkUint16)
-			: m_vectorBuffer(vecBuf)
-		{
-		}
-
-		__forceinline void store(hkUint16 vertexIndex, BaseComponent::BlendData& data) const
-		{
-			hkVector4f* ptr = reinterpret_cast<hkVector4f*>(
-				reinterpret_cast<char*>(m_vectorBuffer.m_bufferStart) + static_cast<hkUlong>(vertexIndex) * m_vectorBuffer.m_stride);
-			*ptr = data.m_component;
-		}
-
-		__forceinline void nextBatch() {}
 	};
 
 	struct FloatComponent : public BaseComponent
@@ -231,17 +208,6 @@ public:
 		static __forceinline const hkPackedVector3* getNormal(const LocalBlockP*) { return 0; }
 		static __forceinline const hkPackedVector3* getTangent(const LocalBlockP*) { return 0; }
 		static __forceinline const hkPackedVector3* getBiTangent(const LocalBlockP*) { return 0; }
-	};
-
-	struct LocalBlockPNTB
-	{
-		hkPackedVector3 m_localPosition[16];
-		hkPackedVector3 m_localNormal[16];
-		hkPackedVector3 m_localTangent[16];
-		hkPackedVector3 m_localBiTangent[16];
-		static __forceinline const hkPackedVector3* getNormal(const LocalBlockPNTB* b) { return b->m_localNormal; }
-		static __forceinline const hkPackedVector3* getTangent(const LocalBlockPNTB* b) { return b->m_localTangent; }
-		static __forceinline const hkPackedVector3* getBiTangent(const LocalBlockPNTB* b) { return b->m_localBiTangent; }
 	};
 
 	template <typename LocalBlock, typename BlockData, typename PositionComponent, typename NormalComponent, typename TangentComponent, typename BiTangentComponent>
@@ -637,10 +603,6 @@ namespace hclNSObjectSpaceDeformer
 			}
 		};
 
-		struct VertexData
-		{
-			hkVector4f m_blendValue;
-		};
 	};
 
 	struct SIMDComponent : public BaseComponent
@@ -661,26 +623,6 @@ namespace hclNSObjectSpaceDeformer
 
 		__forceinline void nextBatch() {}
 	};
-
-	struct FloatComponent : public BaseComponent
-	{
-		const hclVectorBuffer& m_vectorBuffer;
-
-		__forceinline FloatComponent(const hclVectorBuffer& vecBuf, hkUint16, hkUint16)
-			: m_vectorBuffer(vecBuf)
-		{
-		}
-
-		__forceinline void store(hkUint16 vertexIndex, BaseComponent::BlendData& data) const
-		{
-			hkFloat32* ptr = hkAddByteOffset(static_cast<hkFloat32*>(m_vectorBuffer.m_bufferStart), vertexIndex * m_vectorBuffer.m_stride);
-			hkVector4f v = data.m_component;
-			v.store<3, HK_IO_BYTE_ALIGNED>(ptr);
-		}
-
-		__forceinline void nextBatch() {}
-	};
-
 
 	struct IgnoreComponent : public BaseComponent
 	{
@@ -762,17 +704,6 @@ public:
 		static __forceinline const hkPackedVector3* getNormal(const LocalBlockP*) { return 0; }
 		static __forceinline const hkPackedVector3* getTangent(const LocalBlockP*) { return 0; }
 		static __forceinline const hkPackedVector3* getBiTangent(const LocalBlockP*) { return 0; }
-	};
-
-	struct LocalBlockPNTB
-	{
-		hkPackedVector3 m_localPosition[16];
-		hkPackedVector3 m_localNormal[16];
-		hkPackedVector3 m_localTangent[16];
-		hkPackedVector3 m_localBiTangent[16];
-		static __forceinline const hkPackedVector3* getNormal(const LocalBlockPNTB* b) { return b->m_localNormal; }
-		static __forceinline const hkPackedVector3* getTangent(const LocalBlockPNTB* b) { return b->m_localTangent; }
-		static __forceinline const hkPackedVector3* getBiTangent(const LocalBlockPNTB* b) { return b->m_localBiTangent; }
 	};
 
 	template <typename LocalBlock, typename BlockData, typename PositionComponent, typename NormalComponent, typename TangentComponent, typename BiTangentComponent>
@@ -1164,29 +1095,6 @@ namespace hclNSObjectSpaceDeformer
 			}
 		};
 
-		struct VertexData
-		{
-			hkVector4f m_blendValue;
-		};
-	};
-
-	struct SIMDComponent : public BaseComponent
-	{
-		const hclVectorBuffer& m_vectorBuffer;
-
-		__forceinline SIMDComponent(const hclVectorBuffer& vecBuf, hkUint16, hkUint16)
-			: m_vectorBuffer(vecBuf)
-		{
-		}
-
-		__forceinline void store(hkUint16 vertexIndex, BaseComponent::BlendData& data) const
-		{
-			hkVector4f* ptr = reinterpret_cast<hkVector4f*>(
-				reinterpret_cast<char*>(m_vectorBuffer.m_bufferStart) + static_cast<hkUlong>(vertexIndex) * m_vectorBuffer.m_stride);
-			*ptr = data.m_component;
-		}
-
-		__forceinline void nextBatch() {}
 	};
 
 	struct FloatComponent : public BaseComponent
@@ -1226,16 +1134,6 @@ namespace hclNSObjectSpaceDeformer
 
 		__forceinline void store(hkUint16, BlendData&) const {}
 		__forceinline void nextBatch() {}
-	};
-
-	struct PackedBlockData
-	{
-		const hkPackedVector3* m_currentPacked;
-
-		__forceinline PackedBlockData(const hkPackedVector3* currentPacked) : m_currentPacked(currentPacked) {}
-		__forceinline void next() { m_currentPacked++; }
-		__forceinline void unpack(IgnoreComponent::BlendData&) {}
-		__forceinline void unpack(BaseComponent::BlendData& data) { m_currentPacked->unpack(data.m_component); }
 	};
 
 	struct UnpackedBlockData
@@ -1292,38 +1190,12 @@ public:
 		hkUint16 m_boneIndices[16];
 	};
 
-	struct LocalBlockP
-	{
-		hkPackedVector3 m_localPosition[16];
-		static __forceinline const hkPackedVector3* getNormal(const LocalBlockP*) { return 0; }
-		static __forceinline const hkPackedVector3* getTangent(const LocalBlockP*) { return 0; }
-		static __forceinline const hkPackedVector3* getBiTangent(const LocalBlockP*) { return 0; }
-	};
-
-	struct LocalBlockPN
-	{
-		hkPackedVector3 m_localPosition[16];
-		hkPackedVector3 m_localNormal[16];
-		static __forceinline const hkPackedVector3* getNormal(const LocalBlockPN* b) { return b->m_localNormal; }
-		static __forceinline const hkPackedVector3* getTangent(const LocalBlockPN*) { return 0; }
-		static __forceinline const hkPackedVector3* getBiTangent(const LocalBlockPN*) { return 0; }
-	};
-
 	struct LocalBlockUnpackedP
 	{
 		hkVector4f m_localPosition[16];
 		static __forceinline const hkVector4f* getNormal(const LocalBlockUnpackedP*) { return 0; }
 		static __forceinline const hkVector4f* getTangent(const LocalBlockUnpackedP*) { return 0; }
 		static __forceinline const hkVector4f* getBiTangent(const LocalBlockUnpackedP*) { return 0; }
-	};
-
-	struct LocalBlockUnpackedPN
-	{
-		hkVector4f m_localPosition[16];
-		hkVector4f m_localNormal[16];
-		static __forceinline const hkVector4f* getNormal(const LocalBlockUnpackedPN* b) { return b->m_localNormal; }
-		static __forceinline const hkVector4f* getTangent(const LocalBlockUnpackedPN*) { return 0; }
-		static __forceinline const hkVector4f* getBiTangent(const LocalBlockUnpackedPN*) { return 0; }
 	};
 
 	struct LocalBlockPNTB
@@ -1726,10 +1598,6 @@ namespace hclNSObjectSpaceDeformer
 			}
 		};
 
-		struct VertexData
-		{
-			hkVector4f m_blendValue;
-		};
 	};
 
 	struct SIMDComponent : public BaseComponent
@@ -1751,26 +1619,6 @@ namespace hclNSObjectSpaceDeformer
 		__forceinline void nextBatch() {}
 	};
 
-	struct FloatComponent : public BaseComponent
-	{
-		const hclVectorBuffer& m_vectorBuffer;
-
-		__forceinline FloatComponent(const hclVectorBuffer& vecBuf, hkUint16, hkUint16)
-			: m_vectorBuffer(vecBuf)
-		{
-		}
-
-		__forceinline void store(hkUint16 vertexIndex, BaseComponent::BlendData& data) const
-		{
-			const hclVectorBuffer& buffer = m_vectorBuffer;
-			hkFloat32* ptr = hkAddByteOffset(static_cast<hkFloat32*>(buffer.m_bufferStart), vertexIndex * buffer.m_stride);
-			data.m_component.store<3, HK_IO_BYTE_ALIGNED>(ptr);
-		}
-
-		__forceinline void nextBatch() {}
-	};
-
-
 	struct IgnoreComponent : public BaseComponent
 	{
 		struct BlendData
@@ -1788,16 +1636,6 @@ namespace hclNSObjectSpaceDeformer
 
 		__forceinline void store(hkUint16, BlendData&) const {}
 		__forceinline void nextBatch() {}
-	};
-
-	struct PackedBlockData
-	{
-		const hkPackedVector3* m_currentPacked;
-
-		__forceinline PackedBlockData(const hkPackedVector3* currentPacked) : m_currentPacked(currentPacked) {}
-		__forceinline void next() { m_currentPacked++; }
-		__forceinline void unpack(IgnoreComponent::BlendData&) {}
-		__forceinline void unpack(BaseComponent::BlendData& data) { m_currentPacked->unpack(data.m_component); }
 	};
 
 	struct UnpackedBlockData
@@ -1854,38 +1692,12 @@ public:
 		hkUint16 m_boneIndices[16];
 	};
 
-	struct LocalBlockP
-	{
-		hkPackedVector3 m_localPosition[16];
-		static __forceinline const hkPackedVector3* getNormal(const LocalBlockP*) { return 0; }
-		static __forceinline const hkPackedVector3* getTangent(const LocalBlockP*) { return 0; }
-		static __forceinline const hkPackedVector3* getBiTangent(const LocalBlockP*) { return 0; }
-	};
-
-	struct LocalBlockPN
-	{
-		hkPackedVector3 m_localPosition[16];
-		hkPackedVector3 m_localNormal[16];
-		static __forceinline const hkPackedVector3* getNormal(const LocalBlockPN* b) { return b->m_localNormal; }
-		static __forceinline const hkPackedVector3* getTangent(const LocalBlockPN*) { return 0; }
-		static __forceinline const hkPackedVector3* getBiTangent(const LocalBlockPN*) { return 0; }
-	};
-
 	struct LocalBlockUnpackedP
 	{
 		hkVector4f m_localPosition[16];
 		static __forceinline const hkVector4f* getNormal(const LocalBlockUnpackedP*) { return 0; }
 		static __forceinline const hkVector4f* getTangent(const LocalBlockUnpackedP*) { return 0; }
 		static __forceinline const hkVector4f* getBiTangent(const LocalBlockUnpackedP*) { return 0; }
-	};
-
-	struct LocalBlockUnpackedPN
-	{
-		hkVector4f m_localPosition[16];
-		hkVector4f m_localNormal[16];
-		static __forceinline const hkVector4f* getNormal(const LocalBlockUnpackedPN* b) { return b->m_localNormal; }
-		static __forceinline const hkVector4f* getTangent(const LocalBlockUnpackedPN*) { return 0; }
-		static __forceinline const hkVector4f* getBiTangent(const LocalBlockUnpackedPN*) { return 0; }
 	};
 
 	struct LocalBlockPNTB

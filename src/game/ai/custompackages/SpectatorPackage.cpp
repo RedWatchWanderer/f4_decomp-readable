@@ -229,10 +229,10 @@ void SpectatorThreatInfo_dtor(SpectatorThreatInfo* apArg1)
     }
     if (apArg1->spDebugGeometry != 0)
     {
-        NiAVObject* value2 = apArg1->spDebugGeometry;
+        NiAVObject* oldDebugGeometry = apArg1->spDebugGeometry;
         if (_InterlockedDecrement((long*)&apArg1->spDebugGeometry->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldDebugGeometry->DeleteThis();
         }
     }
 }
@@ -338,8 +338,8 @@ void SpectatorThreatInfo::SetupThreatFromActorToCombatTarget(Actor* aSource)
     if (value9 != 0)
     {
         NiRefObject* sub = (NiRefObject*)&value9->m20;
-        long result7 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-        if (((result7 - 1) & 0x3ff) == 0)
+        long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+        if (((oldRefCount - 1) & 0x3ff) == 0)
         {
             sub->DeleteThis();
         }
@@ -416,14 +416,14 @@ public:
       ptr->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
-      ptr = value;
-      if (old)
-        old->Release();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              _InterlockedIncrement(reinterpret_cast<long*>(&value->m_uiRefCount));
+          ptr = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -877,7 +877,7 @@ struct SpectatorPackage
 {
     void* m0;
     uint8_t pad8[0xe8];
-    unsigned char mf0;
+    unsigned char ThreatInfoList;
     uint8_t padf1[0xf];
     unsigned char m100;
     uint8_t pad101[0x7];
@@ -994,9 +994,9 @@ void SpectatorPackage_dtor(SpectatorPackage* apArg1)
             value->DeleteThis();
         }
     }
-    BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_Clear(&apArg1->mf0, 1);
+    BSTArray_SpectatorThreatInfo_BSTArrayHeapAllocator_Clear(&apArg1->ThreatInfoList, 1);
     BSTArrayBase_dtor(&apArg1->m100);
-    BSTArrayHeapAllocator_dtor(&apArg1->mf0);
+    BSTArrayHeapAllocator_dtor(&apArg1->ThreatInfoList);
     TESPackage_dtor(apArg1);
 }
 }   // namespace ns_SpectatorPackage_dtor

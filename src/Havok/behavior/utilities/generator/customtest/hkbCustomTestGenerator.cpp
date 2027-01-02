@@ -196,7 +196,6 @@ void* hkbCustomTestGeneratorBoneTypes_ctor_hkFinishLoadedObjectFlag(hkbCustomTes
 
 // @f4 0x141f4b2b0  Havok/behavior/utilities/generator/customtest/hkbCustomTestGenerator.cpp:167
 namespace ns_hkbCustomTestGeneratorAnnotatedTypes_ctor {
-struct hkStringPtr { char pad00[0x8]; };   // the members used here
 struct hkbCustomTestGeneratorAnnotatedTypes   // the members used here
 {
     char pad00[0x5c0];
@@ -960,23 +959,24 @@ extern void hkbReferencePoseGenerator_ctor(void);
 
 uint64_t * hkbCustomTestGeneratorSimpleTypes_ctor_2(uint64_t *self)
 {
+  fields::hkbCustomTestGeneratorSimpleTypes* pThis = reinterpret_cast<fields::hkbCustomTestGeneratorSimpleTypes*>(self);
   hkbReferencePoseGenerator_ctor();
-  self[0x13] = 0;
-  self[0x14] = 0;
+  pThis->m_simpleTypeHkInt64 = 0;
+  pThis->m_simpleTypeHkUint64 = 0;
   *(uint16_t *)((int64_t)self + 0xa9) = 0;
-  self[0x16] = 0;
+  reinterpret_cast<uint64_t&>(pThis->m_simpleTypeCString) = 0;
   *self = reinterpret_cast<uint64_t>(hkbCustomTestGeneratorSimpleTypes_vftable);
   hkStringPtr_ctor((uint64_t)(self + 0x17));
-  *(uint8_t *)(self + 0x18) = 0;
+  pThis->m_simpleTypeHkInt8 = 0;
   *(uint16_t *)&((fields::hkbCustomTestGeneratorSimpleTypes *)self)->m_simpleTypeHkInt16 = 0;
   *(uint32_t *)&((fields::hkbCustomTestGeneratorSimpleTypes *)self)->m_simpleTypeHkInt32 = 0;
-  *(uint8_t *)(self + 0x19) = 0;
+  pThis->m_simpleTypeHkUint8 = 0;
   ((fields::hkbCustomTestGeneratorSimpleTypes *)self)->m_simpleTypeHkUint16 = 0;
   *(uint64_t *)((int64_t)self + 0xcc) = 0;
-  *(uint8_t *)(self + 0x1d) = 0;
+  pThis->m_simpleTypeHkInt8Clamp = 0;
   *(uint16_t *)&((fields::hkbCustomTestGeneratorSimpleTypes *)self)->m_simpleTypeHkInt16Clamp = 0;
   *(uint32_t *)&((fields::hkbCustomTestGeneratorSimpleTypes *)self)->m_simpleTypeHkInt32Clamp = 0;
-  *(uint8_t *)(self + 0x1e) = 0;
+  pThis->m_simpleTypeHkUint8Clamp = 0;
   ((fields::hkbCustomTestGeneratorSimpleTypes *)self)->m_simpleTypeHkUint16Clamp = 0;
   *(uint64_t *)((int64_t)self + 0xf4) = 0;
   return self;
@@ -985,14 +985,6 @@ uint64_t * hkbCustomTestGeneratorSimpleTypes_ctor_2(uint64_t *self)
 // @f4 0x141f4c030  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hkbCustomIdSelector_hkContainerHeapAllocator_dtor {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f4c030)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
@@ -1256,15 +1248,15 @@ struct hkbCustomTestGenerator;
 struct hkbCustomTestGenerator
 {
     uint8_t pad0[0x5c8];
-    unsigned char m5c8; // +0x5c8
+    unsigned char m_annotatedTypeHkStringPtrFilename; // +0x5c8
     uint8_t pad5c9[0xf];
-    unsigned char m5d8; // +0x5d8
+    unsigned char m_annotatedTypeHkStringPtrScript; // +0x5d8
     uint8_t pad5d9[0xf];
-    unsigned char m5e8; // +0x5e8
+    unsigned char m_annotatedTypeHkStringPtrBoneAttachment; // +0x5e8
     uint8_t pad5e9[0xf];
-    unsigned char m5f8; // +0x5f8
+    unsigned char m_annotatedTypeHkStringPtrLocalFrame; // +0x5f8
     uint8_t pad5f9[0x57];
-    unsigned char m650; // +0x650
+    unsigned char m_annotatedHiddenTypeHkStringPtr1; // +0x650
     uint8_t pad651[0xf];
     void* m_annotatedHiddenTypeHkStringPtr2; // +0x660
 };
@@ -1275,11 +1267,11 @@ void hkbCustomTestGeneratorBoneTypes_dtor(void*);
 void hkbCustomTestGenerator_dtor(hkbCustomTestGenerator* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m_annotatedHiddenTypeHkStringPtr2);
-    hkStringPtr_dtor(&apArg1->m650);
-    hkStringPtr_dtor(&apArg1->m5f8);
-    hkStringPtr_dtor(&apArg1->m5e8);
-    hkStringPtr_dtor(&apArg1->m5d8);
-    hkStringPtr_dtor(&apArg1->m5c8);
+    hkStringPtr_dtor(&apArg1->m_annotatedHiddenTypeHkStringPtr1);
+    hkStringPtr_dtor(&apArg1->m_annotatedTypeHkStringPtrLocalFrame);
+    hkStringPtr_dtor(&apArg1->m_annotatedTypeHkStringPtrBoneAttachment);
+    hkStringPtr_dtor(&apArg1->m_annotatedTypeHkStringPtrScript);
+    hkStringPtr_dtor(&apArg1->m_annotatedTypeHkStringPtrFilename);
     hkbCustomTestGeneratorBoneTypes_dtor(apArg1);
 }
 }   // namespace ns_hkbCustomTestGenerator_dtor
@@ -1291,15 +1283,15 @@ struct hkbCustomTestGeneratorAnnotatedTypes;
 struct hkbCustomTestGeneratorAnnotatedTypes
 {
     uint8_t pad0[0x5c8];
-    unsigned char m5c8; // +0x5c8
+    unsigned char m_annotatedTypeHkStringPtrFilename; // +0x5c8
     uint8_t pad5c9[0xf];
-    unsigned char m5d8; // +0x5d8
+    unsigned char m_annotatedTypeHkStringPtrScript; // +0x5d8
     uint8_t pad5d9[0xf];
-    unsigned char m5e8; // +0x5e8
+    unsigned char m_annotatedTypeHkStringPtrBoneAttachment; // +0x5e8
     uint8_t pad5e9[0xf];
-    unsigned char m5f8; // +0x5f8
+    unsigned char m_annotatedTypeHkStringPtrLocalFrame; // +0x5f8
     uint8_t pad5f9[0x57];
-    unsigned char m650; // +0x650
+    unsigned char m_annotatedHiddenTypeHkStringPtr1; // +0x650
     uint8_t pad651[0xf];
     void* m_annotatedHiddenTypeHkStringPtr2; // +0x660
 };
@@ -1310,11 +1302,11 @@ void hkbCustomTestGeneratorBoneTypes_dtor(void*);
 void hkbCustomTestGeneratorAnnotatedTypes_dtor(hkbCustomTestGeneratorAnnotatedTypes* apArg1)
 {
     hkStringPtr_dtor(&apArg1->m_annotatedHiddenTypeHkStringPtr2);
-    hkStringPtr_dtor(&apArg1->m650);
-    hkStringPtr_dtor(&apArg1->m5f8);
-    hkStringPtr_dtor(&apArg1->m5e8);
-    hkStringPtr_dtor(&apArg1->m5d8);
-    hkStringPtr_dtor(&apArg1->m5c8);
+    hkStringPtr_dtor(&apArg1->m_annotatedHiddenTypeHkStringPtr1);
+    hkStringPtr_dtor(&apArg1->m_annotatedTypeHkStringPtrLocalFrame);
+    hkStringPtr_dtor(&apArg1->m_annotatedTypeHkStringPtrBoneAttachment);
+    hkStringPtr_dtor(&apArg1->m_annotatedTypeHkStringPtrScript);
+    hkStringPtr_dtor(&apArg1->m_annotatedTypeHkStringPtrFilename);
     hkbCustomTestGeneratorBoneTypes_dtor(apArg1);
 }
 }   // namespace ns_hkbCustomTestGeneratorAnnotatedTypes_dtor
@@ -1398,13 +1390,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -2137,6 +2122,47 @@ hkbBindable& hkbBindable::operator=(const hkbBindable& other)
 
 // @f4 0x141f4db10
 namespace ns_hkbCustomTestGeneratorComplexTypes_operator_assign {
+struct hkbCustomTestGeneratorComplexTypes
+{
+    char pad0[0x100];
+    int64_t m_complexTypeHkObjectPtr; // +0x100
+    uint8_t m_complexHiddenTypeCopyStart; // +0x108
+    char pad109[0x27];
+    uint8_t m_complexTypeEnumHkInt8; // +0x130
+    char pad131[0x1];
+    uint16_t m_complexTypeEnumHkInt16; // +0x132
+    uint32_t m_complexTypeEnumHkInt32; // +0x134
+    uint8_t m_complexTypeEnumHkUint8; // +0x138
+    char pad139[0x1];
+    uint16_t m_complexTypeEnumHkUint16; // +0x13A
+    uint32_t m_complexTypeEnumHkUint32; // +0x13C
+    uint8_t m_complexTypeEnumHkInt8InvalidCheck; // +0x140
+    char pad141[0x1];
+    uint16_t m_complexTypeEnumHkInt16InvalidCheck; // +0x142
+    uint32_t m_complexTypeEnumHkInt32InvalidCheck; // +0x144
+    uint8_t m_complexTypeEnumHkUint8InvalidCheck; // +0x148
+    char pad149[0x1];
+    uint16_t m_complexTypeEnumHkUint16InvalidCheck; // +0x14A
+    uint32_t m_complexTypeEnumHkUint32InvalidCheck; // +0x14C
+    uint8_t m_complexTypeFlagsHkInt8; // +0x150
+    char pad151[0x1];
+    uint16_t m_complexTypeFlagsHkInt16; // +0x152
+    uint32_t m_complexTypeFlagsHkInt32; // +0x154
+    uint8_t m_complexTypeFlagsHkUint8; // +0x158
+    char pad159[0x1];
+    uint16_t m_complexTypeFlagsHkUint16; // +0x15A
+    uint32_t m_complexTypeFlagsHkUint32; // +0x15C
+    uint8_t m_complexTypeFlagsHkInt8InvalidCheck; // +0x160
+    char pad161[0x1];
+    uint16_t m_complexTypeFlagsHkInt16InvalidCheck; // +0x162
+    uint32_t m_complexTypeFlagsHkInt32InvalidCheck; // +0x164
+    uint8_t m_complexTypeFlagsHkUint8InvalidCheck; // +0x168
+    char pad169[0x1];
+    uint16_t m_complexTypeFlagsHkUint16InvalidCheck; // +0x16A
+    uint32_t m_complexTypeFlagsHkUint32InvalidCheck; // +0x16C
+    uint8_t m_complexHiddenTypeCopyEnd; // +0x170
+};
+
 typedef void (*Callback1V)(void *);
 extern void hkbCustomTestGeneratorSimpleTypes_operator_assign(void);
 struct __declspec(align(16)) Pair32 { uint64_t first; uint64_t second; uint64_t third; uint64_t fourth; };
@@ -2150,54 +2176,56 @@ struct hkReferencedObject {
 
 int64_t hkbCustomTestGeneratorComplexTypes_operator_assign(int64_t argument1,int64_t argument2)
 {
+  hkbCustomTestGeneratorComplexTypes* pHkbCustomTestGeneratorComplexTypes = reinterpret_cast<hkbCustomTestGeneratorComplexTypes*>(argument2);
+  hkbCustomTestGeneratorComplexTypes* pHkbCustomTestGeneratorComplexTypes2 = reinterpret_cast<hkbCustomTestGeneratorComplexTypes*>(argument1);
   uint32_t value1;
   uint32_t value5;
 
   hkbCustomTestGeneratorSimpleTypes_operator_assign();
-  int64_t value2 = *(int64_t *)(argument2 + 0x100);
-  if ((value2 != 0) && (*(short *)(value2 + 10) != 0)) {
+  int64_t complexTypeHkObjectPtr = pHkbCustomTestGeneratorComplexTypes->m_complexTypeHkObjectPtr;
+  if ((complexTypeHkObjectPtr != 0) && (*(short *)(complexTypeHkObjectPtr + 10) != 0)) {
     do {
-      value1 = *(uint32_t *)(value2 + 8);
-    } while (_InterlockedCompareExchange((long *)((uint32_t *)(value2 + 8)), (long)((value1 + 1 ^ value1) & 0xffff ^ value1), (long)(value1)) != (long)(value1));
+      value1 = *(uint32_t *)(complexTypeHkObjectPtr + 8);
+    } while (_InterlockedCompareExchange((long *)((uint32_t *)(complexTypeHkObjectPtr + 8)), (long)((value1 + 1 ^ value1) & 0xffff ^ value1), (long)(value1)) != (long)(value1));
   }
-  int64_t *value3 = *(int64_t **)(argument1 + 0x100);
-  if ((value3 != nullptr) && (*(short *)((int64_t)value3 + 10) != 0)) {
+  int64_t *complexTypeHkObjectPtr2 = reinterpret_cast<int64_t *&>(pHkbCustomTestGeneratorComplexTypes2->m_complexTypeHkObjectPtr);
+  if ((complexTypeHkObjectPtr2 != nullptr) && (*(short *)((int64_t)complexTypeHkObjectPtr2 + 10) != 0)) {
     do {
-      value1 = *(uint32_t *)(value3 + 1);
+      value1 = *(uint32_t *)(complexTypeHkObjectPtr2 + 1);
       value5 = (value1 - 1 ^ value1) & 0xffff ^ value1;
-    } while (_InterlockedCompareExchange((long *)((uint32_t *)(value3 + 1)), (long)(value5), (long)(value1)) != (long)(value1));
+    } while (_InterlockedCompareExchange((long *)((uint32_t *)(complexTypeHkObjectPtr2 + 1)), (long)(value5), (long)(value1)) != (long)(value1));
     if ((short)value5 == 0) {
-      reinterpret_cast<hkReferencedObject*>(value3)->deleteThisReferencedObject();
+      reinterpret_cast<hkReferencedObject*>(complexTypeHkObjectPtr2)->deleteThisReferencedObject();
     }
   }
-  *(uint64_t *)(argument1 + 0x100) = *(uint64_t *)(argument2 + 0x100);
-  *(uint8_t *)(argument1 + 0x108) = *(uint8_t *)(argument2 + 0x108);
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeHkObjectPtr = pHkbCustomTestGeneratorComplexTypes->m_complexTypeHkObjectPtr;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexHiddenTypeCopyStart = pHkbCustomTestGeneratorComplexTypes->m_complexHiddenTypeCopyStart;
   *(Pair32 *)(argument1 + 0x110) = *(Pair32 *)(argument2 + 0x110);
-  *(uint8_t *)(argument1 + 0x130) = *(uint8_t *)(argument2 + 0x130);
-  *(uint16_t *)(argument1 + 0x132) = *(uint16_t *)(argument2 + 0x132);
-  *(uint32_t *)(argument1 + 0x134) = *(uint32_t *)(argument2 + 0x134);
-  *(uint8_t *)(argument1 + 0x138) = *(uint8_t *)(argument2 + 0x138);
-  *(uint16_t *)(argument1 + 0x13a) = *(uint16_t *)(argument2 + 0x13a);
-  *(uint32_t *)(argument1 + 0x13c) = *(uint32_t *)(argument2 + 0x13c);
-  *(uint8_t *)(argument1 + 0x140) = *(uint8_t *)(argument2 + 0x140);
-  *(uint16_t *)(argument1 + 0x142) = *(uint16_t *)(argument2 + 0x142);
-  *(uint32_t *)(argument1 + 0x144) = *(uint32_t *)(argument2 + 0x144);
-  *(uint8_t *)(argument1 + 0x148) = *(uint8_t *)(argument2 + 0x148);
-  *(uint16_t *)(argument1 + 0x14a) = *(uint16_t *)(argument2 + 0x14a);
-  *(uint32_t *)(argument1 + 0x14c) = *(uint32_t *)(argument2 + 0x14c);
-  *(uint8_t *)(argument1 + 0x150) = *(uint8_t *)(argument2 + 0x150);
-  *(uint16_t *)(argument1 + 0x152) = *(uint16_t *)(argument2 + 0x152);
-  *(uint32_t *)(argument1 + 0x154) = *(uint32_t *)(argument2 + 0x154);
-  *(uint8_t *)(argument1 + 0x158) = *(uint8_t *)(argument2 + 0x158);
-  *(uint16_t *)(argument1 + 0x15a) = *(uint16_t *)(argument2 + 0x15a);
-  *(uint32_t *)(argument1 + 0x15c) = *(uint32_t *)(argument2 + 0x15c);
-  *(uint8_t *)(argument1 + 0x160) = *(uint8_t *)(argument2 + 0x160);
-  *(uint16_t *)(argument1 + 0x162) = *(uint16_t *)(argument2 + 0x162);
-  *(uint32_t *)(argument1 + 0x164) = *(uint32_t *)(argument2 + 0x164);
-  *(uint8_t *)(argument1 + 0x168) = *(uint8_t *)(argument2 + 0x168);
-  *(uint16_t *)(argument1 + 0x16a) = *(uint16_t *)(argument2 + 0x16a);
-  *(uint32_t *)(argument1 + 0x16c) = *(uint32_t *)(argument2 + 0x16c);
-  *(uint8_t *)(argument1 + 0x170) = *(uint8_t *)(argument2 + 0x170);
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkInt8 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkInt8;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkInt16 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkInt16;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkInt32 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkInt32;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkUint8 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkUint8;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkUint16 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkUint16;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkUint32 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkUint32;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkInt8InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkInt8InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkInt16InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkInt16InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkInt32InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkInt32InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkUint8InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkUint8InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkUint16InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkUint16InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeEnumHkUint32InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeEnumHkUint32InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkInt8 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkInt8;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkInt16 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkInt16;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkInt32 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkInt32;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkUint8 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkUint8;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkUint16 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkUint16;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkUint32 = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkUint32;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkInt8InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkInt8InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkInt16InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkInt16InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkInt32InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkInt32InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkUint8InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkUint8InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkUint16InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkUint16InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexTypeFlagsHkUint32InvalidCheck = pHkbCustomTestGeneratorComplexTypes->m_complexTypeFlagsHkUint32InvalidCheck;
+  pHkbCustomTestGeneratorComplexTypes2->m_complexHiddenTypeCopyEnd = pHkbCustomTestGeneratorComplexTypes->m_complexHiddenTypeCopyEnd;
   return argument1;
 }
 }   // namespace ns_hkbCustomTestGeneratorComplexTypes_operator_assign
@@ -2242,7 +2270,6 @@ void* hkbCustomTestGeneratorHiddenTypes_operator_assign(hkbCustomTestGeneratorHi
 namespace ns_hkbCustomTestGeneratorSimpleTypes_operator_assign {
 class hkaSkeleton;
 struct hkBool { char m_bool; };   // the members used here
-struct hkStringPtr { char pad00[0x8]; };   // the members used here
 struct hkbCustomTestGeneratorSimpleTypes   // the members used here
 {
     char pad00[0x88];
@@ -2337,7 +2364,6 @@ namespace ns_hkbGenerator_operator_assign {
 class hkbGeneratorSyncInfo;
 struct hkbNodeInfo;
 struct hkEnum_hkbNodeType_unsigned_char { unsigned char m_storage; };   // the members used here
-struct hkStringPtr { char pad00[0x8]; };   // the members used here
 struct hkbGeneratorPartitionInfo   // the members used here
 {
     unsigned int m_boneMask[8];   // 0x00
@@ -2412,7 +2438,7 @@ struct hkbNode
 {
     uint8_t pad0[0x30];
     void* m_userData; // +0x30
-    unsigned char m38; // +0x38
+    unsigned char m_name; // +0x38
     uint8_t pad39[0x7];
     unsigned short m_id; // +0x40
     unsigned char m_cloneState; // +0x42
@@ -2428,7 +2454,7 @@ void* hkbNode_operator_assign(hkbNode* apArg1, Object* apArg2)
 {
     hkbBindable_operator_assign(apArg1, apArg2);
     apArg1->m_userData = apArg2->m_userData;
-    hkStringPtr_operator_assign(&apArg1->m38, &apArg2->m38);
+    hkStringPtr_operator_assign(&apArg1->m_name, &apArg2->m38);
     apArg1->m_id = apArg2->m_id;
     apArg1->m_cloneState = apArg2->m_cloneState;
     apArg1->m_type = apArg2->m_type;
@@ -3193,14 +3219,6 @@ void hkArrayBase::clear() {
 namespace ns_hkArray_hkbCustomIdSelector_hkContainerHeapAllocator_clearAndDeallocate {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f4fc90)
 
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
-
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 
 struct Elem {
@@ -3643,9 +3661,7 @@ struct hkRefPtr {
     }
 };
 
-struct hkMemoryAllocator {
-    void* vtbl;
-};
+class hkMemoryAllocator;
 
 extern "C" void hkArrayUtil_reserve(hkResult* outRes, hkMemoryAllocator& alloc, void* arr, int32_t numElem, int32_t sizeElem);
 
@@ -3764,9 +3780,7 @@ struct hkRefPtr {
     }
 };
 
-struct hkMemoryAllocator {
-    void* vtbl;
-};
+class hkMemoryAllocator;
 
 extern "C" void hkArrayUtil_reserve(hkResult* outRes, hkMemoryAllocator& alloc, void* arr, int32_t numElem, int32_t sizeElem);
 

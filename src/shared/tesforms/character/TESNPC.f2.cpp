@@ -6,7 +6,7 @@
 #include <string.h>
 #include "TESObjectREFR.h"
 #include <float.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include <new>
 #include <cmath>
@@ -26,8 +26,15 @@
 #include "types/TESRace.h"
 #include "types/BGSAttackDataMap.h"
 #include "enums/BSContainer.h"
+#include "fields/TESNPC.h"
 
 // @f4 0x1405b4500  shared/tesforms/character/TESNPC.cpp:5991
+struct TESNPC
+{
+    char pad0[0x2F8];
+    __int64 pMorphSliderValues; // +0x2F8
+};
+
 extern unsigned char BSTScatterTableKernel_deadbeef_uint_float[];
 extern unsigned char MemoryManager_Instance_cbuffer[];
 extern unsigned char MemoryManager_Instance_uiinitFence[];
@@ -41,29 +48,20 @@ extern "C" __declspec(dllimport) int __cdecl memcpy_s(void* dest, unsigned __int
 void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
 {
     struct { __int64 q[2]; } lframe;
-    float v1004;
     unsigned int v1005;
-    __int64 v1006;
-    unsigned int v1022;
     __int64 v1023;
-    unsigned int v1024;
     unsigned int v1025;
     __int64 v1030;
     __int64 v1039;
     __int64 v1040;
-    __int64 v1041;
-    __int64 v1042;
-    unsigned int v1043;
-    unsigned int v1044;
     __int64 v1045;
     unsigned int v1059;
     __int64 v1060;
     __int64 v1061;
     __int64 v1062;
-    unsigned int v1063;
     __int64 v1064;
     __int64 v1065;
-    unsigned char noOpPreviousValueFunctor;
+    unsigned char inserted;
     __int64 v1079;
     __int64 v1093;
     __int64 v1094;
@@ -72,11 +70,11 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
     unsigned int v1097;
     __int64 v1098;
     unsigned char v1103;
-    __int64 v1115;
+    __int64 morphSliderValues;
     __int64 v1116;
     unsigned int v1117;
-    __int64 v1131;
-    unsigned int v1132;
+    __int64 table;
+    unsigned int size;
     union { __int64 v1133; unsigned char pad_1[16]; };
     __int64 v1134;
     __int64 v1135;
@@ -85,26 +83,22 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
     __int64 v1138;
     __int64 v1139;
     __int64 v1143;
-    __int64 v1144;
+    __int64 terminator;
     unsigned int v1148;
     __int64 v1149;
     unsigned int v1150;
     __int64 v_lh3;
     if ((unsigned int)(auiSliderID) < (unsigned int)(-1)) {
         afValue = afValue;
-        v1004 = (float)0;
         v1005 = ((unsigned int)(auiSliderID));
-        v1006 = self;
-        if (afValue != v1004) {
-            if (*(__int64*)((char*)(self) + 760) == (__int64)0) {
+        if (afValue != (float)0) {
+            if (reinterpret_cast<__int64&>(reinterpret_cast<fields::TESNPC*>(self)->pMorphSliderValues) == (__int64)0) {
                 if (*(int*)MemoryManager_Instance_uiinitFence != 2) {
                     MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, MemoryManager_Instance_uiinitFence);
                 }
-                v1022 = (unsigned int)0;
                 v1023 = (__int64)MemoryManager_Instance_cbuffer;
-                v1024 = (unsigned int)0;
-                v1025 = v1022 + (unsigned int)48;
-                v1030 = (__int64)MemoryManager_Allocate((void *)(v1023), (int)(v1025), (int)(v1024), (int)(v1022));
+                v1025 = (unsigned int)0 + (unsigned int)48;
+                v1030 = (__int64)MemoryManager_Allocate((void *)(v1023), (int)(v1025), (int)(0), (int)(0));
                 v1039 = (unsigned int)0;
                 if (v1030 != (__int64)0) {
                     v1040 = (__int64)BSTScatterTableKernel_deadbeef_uint_float;
@@ -115,23 +109,18 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
                 } else {
                     v1030 = v1039;
                 }
-                *(__int64*)((char*)(v1006) + 760) = v1030;
+                reinterpret_cast<TESNPC*>(self)->pMorphSliderValues = v1030;
             }
-            v1041 = *(__int64*)((char*)(v1006) + 760);
-            v1042 = (__int64)&lframe;
-            v1043 = (unsigned int)0;
-            v1044 = v1005;
-            v1045 = v1041 + (__int64)8;
-            BSCRC32_GenerateCRC_2((void *)(v1042), (int)(v1044), (int)(v1043));
+            v1045 = reinterpret_cast<TESNPC*>(self)->pMorphSliderValues + (__int64)8;
+            BSCRC32_GenerateCRC_2((void *)(&lframe), (int)(v1005), (int)(0));
             v1059 = (unsigned int)(*(int*)((char*)((__int64)&lframe)));
             v1060 = *(__int64*)((char*)(v1045) + 32);
             v1061 = (__int64)&v_lh3;
             v1062 = (__int64)&auiSliderID;
-            v1063 = v1059;
             v1064 = (__int64)&afValue;
             v1065 = v1045;
-            noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1065, v1060, (int)(v1063), v1062, v1064, v1061);
-            while (!noOpPreviousValueFunctor) {
+            inserted = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1065, v1060, (int)(v1059), v1062, v1064, v1061);
+            while (!inserted) {
                 v1079 = v1045;
                 BSTScatterTableBase_Rehash_uint_float(v1079);
                 v1093 = *(__int64*)((char*)(v1045) + 32);
@@ -140,22 +129,22 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
                 v1096 = (__int64)&auiSliderID;
                 v1097 = v1059;
                 v1098 = v1045;
-                noOpPreviousValueFunctor = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1098, v1093, (int)(v1097), v1096, v1095, v1094);
+                inserted = BSTScatterTableKernel_SetAt_float_NoOpPreviousValueFunctor(v1098, v1093, (int)(v1097), v1096, v1095, v1094);
             }
         } else {
-        v1115 = *(__int64*)((char*)(self) + 760);
-        if (v1115 != (__int64)0) {
+        morphSliderValues = reinterpret_cast<__int64&>(reinterpret_cast<fields::TESNPC *>(self)->pMorphSliderValues);
+        if (morphSliderValues != (__int64)0) {
             v1116 = (__int64)&auiSliderID;
             v1117 = (unsigned int)0;
             BSCRC32_GenerateCRC_2((void *)(v1116), auiSliderID, (int)(v1117));
-            v1131 = *(__int64*)((char*)(v1115) + 40);
-            if (v1131 != (__int64)0) {
-                v1132 = (unsigned int)(*(int*)((char*)(v1115) + 12));
+            table = *(__int64*)((char*)(morphSliderValues) + 40);
+            if (table != (__int64)0) {
+                size = (unsigned int)(*(int*)((char*)(morphSliderValues) + 12));
                 v1133 = (unsigned int)(auiSliderID);
-                v1134 = v1132 - (unsigned int)1;
+                v1134 = size - (unsigned int)1;
                 v1135 = v1134 & v1133;
                 v1136 = v1135 << (unsigned char)4;
-                v1137 = v1136 + v1131;
+                v1137 = v1136 + table;
                 if (*(__int64*)((char*)(v1137) + 8) != (__int64)0) {
                     v1138 = (unsigned int)0;
                     v1139 = (unsigned int)(v1138);
@@ -163,17 +152,17 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
                     if (*(int*)((char*)(v1137)) != (int)(v1005)) {
                         v1139 = v1137;
                         v1137 = *(__int64*)((char*)(v1137) + 8);
-                        if (v1137 != *(__int64*)((char*)(v1115) + 24)) goto LocalL;
+                        if (v1137 != *(__int64*)((char*)(morphSliderValues) + 24)) goto LocalL;
                         return;
                     } else {
                       v1143 = *(__int64*)((char*)(v1137) + 8);
-                      v1144 = *(__int64*)((char*)(v1115) + 24);
-                      if (v1143 == v1144) {
+                      terminator = *(__int64*)((char*)(morphSliderValues) + 24);
+                      if (v1143 == terminator) {
                           if (v1139 != (__int64)0) {
-                              *(__int64*)((char*)(v1139) + 8) = v1144;
+                              *(__int64*)((char*)(v1139) + 8) = terminator;
                           }
                           *(__int64*)((char*)(v1137) + 8) = v1138;
-                          *(int*)((char*)(v1115) + 16) += 1;
+                          *(int*)((char*)(morphSliderValues) + 16) += 1;
                           return;
                       }
                       v1148 = (unsigned int)(16);
@@ -182,7 +171,7 @@ void TESNPC_SetMorphSliderValue(__int64 self, int auiSliderID, float afValue)
                       v1150 = v1148;
                       memcpy_s((void*)(v1137), (unsigned __int64)(v1150), (const void*)(v1149), (unsigned __int64)(v1148));
                       *(__int64*)((char*)(v1143) + 8) = v1138;
-                      *(int*)((char*)(v1115) + 16) += 1;
+                      *(int*)((char*)(morphSliderValues) + 16) += 1;
                     }
                 }
             }
@@ -325,47 +314,54 @@ public:
     template <class Functor>
     bool SetAt(Entry* apEntries, uint32_t auiHash, const Key& arKey, const Value& arValue, Functor& arFunctor)
     {
-        if (!apEntries)
-            return false;
-        Entry* entry = &apEntries[auiHash & (this->m_capacity - 1)];
-        if (!entry->next) {
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
-            --this->m_freeCount;
-            return true;
-        }
-        Entry* iter = entry;
-        do {
-            if (iter->key == arKey) {
-                iter->value = arValue;
-                return true;
+        bool result = false;
+        if (apEntries) {
+            Entry* head = &apEntries[auiHash & (this->m_capacity - 1)];
+            if (!head->next) {
+                Entry* const next = this->m_sentinel;
+                head->key = arKey;
+                head->value = arValue;
+                head->next = next;
+                --this->m_freeCount;
+                result = true;
+            } else {
+                Entry* entry = head;
+                do {
+                    if (entry->key == arKey) {
+                        entry->value = arValue;
+                        result = true;
+                    } else {
+                        entry = entry->next;
+                    }
+                } while (!result && entry != this->m_sentinel);
+                if (!result) {
+                    entry = GetNewEntry(apEntries);
+                    if (entry) {
+                        Entry* home = &apEntries[this->CalcHash(head->key) & (this->m_capacity - 1)];
+                        if (head == home) {
+                            // the slot holds the head of this key's own chain: the new entry becomes its second
+                            Entry* const next = head->next;
+                            entry->key = arKey;
+                            entry->value = arValue;
+                            entry->next = next;
+                            head->next = entry;
+                        } else {
+                            // the slot holds an entry of another chain: that one moves to the free slot
+                            while (home->next != head)
+                                home = home->next;
+                            memcpy_s(entry, sizeof(Entry), head, sizeof(Entry));
+                            home->next = entry;
+                            Entry* const next = this->m_sentinel;
+                            head->key = arKey;
+                            head->value = arValue;
+                            head->next = next;
+                        }
+                        result = true;
+                    }
+                }
             }
-            iter = iter->next;
-        } while (iter != this->m_sentinel);
-        Entry* free = GetNewEntry(apEntries);
-        if (!free)
-            return false;
-        Entry* home = &apEntries[this->CalcHash(entry->key) & (this->m_capacity - 1)];
-        if (entry == home) {
-            Entry* next = entry->next;
-            free->key = arKey;
-            free->value = arValue;
-            free->next = next;
-            entry->next = free;
-        } else {
-            Entry* prev = home;
-            while (prev->next != entry)
-                prev = prev->next;
-            memcpy_s(free, sizeof(Entry), entry, sizeof(Entry));
-            prev->next = free;
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
         }
-        return true;
+        return result;
     }
 };
 
@@ -703,11 +699,6 @@ const NiPoint3& TESNPC::GetWeight(const TESObjectREFR& arRef, NiPoint3& arkWeigh
 
 // @f4 0x1405bc9f0  shared/tesforms/character/TESNPC.cpp:4766
 namespace ns_TESNPC_Revert {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // The pending model data (+0x1B8): its node at +0xA0.
 
 // The object being updated.
@@ -783,10 +774,7 @@ void TESNPC_Revert(TESNPC* object, BGSLoadFormBuffer* apLoadGameBuffer)
     if (C9F0Became(apLoadGameBuffer, 11)) {
         void* cache = object->pHeadRelatedData;
         if (cache) {
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(cache, false);
+            operator delete(cache);
             object->pHeadRelatedData = NULL;
         }
         cresetFlags |= 8;
@@ -810,18 +798,6 @@ void TESNPC_Revert(TESNPC* object, BGSLoadFormBuffer* apLoadGameBuffer)
 // @f4 0x1405bfec0  shared/tesforms/character/TESNPC.cpp:7090
 namespace ns_TESNPC_SetBodyMorphRegionValue {
 // src: PC_PDB_2019 0x1405bfec0
-
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(char* apManager, uint32_t* apState);
-
-inline MemoryManager& GetMemoryManager()
-{
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState((char*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	return MemoryManager_Instance_cbuffer;
-}
 
 struct BSTArrayHeapAllocatorParts : BSTArrayHeapAllocator
 {
@@ -849,8 +825,6 @@ public:
 		static_cast<BSTArrayHeapAllocatorParts*>(static_cast<Allocator*>(this))->BSTArrayHeapAllocator_dtor();
 	}
 
-	void* operator new(size_t aSize) { return GetMemoryManager().Allocate(aSize, 0, false); }
-	void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
 
 	void AddDefault(uint32_t auiCount)
 	{
@@ -905,7 +879,7 @@ void TESNPC::SetBodyMorphRegionValue(BGSCharacterMorph::BODY_MORPH_REGION aeRegi
 			if (pArray)
 			{
 				pArray->~BSTArray();
-				GetMemoryManager().Deallocate(pArray, false);
+				operator delete(pArray);
 			}
 			pMorphRegionSliderValuesA = 0;
 		}
@@ -1052,21 +1026,21 @@ void BSFixedString_dtor(uint8_t *);
 
 uint64_t TESNPC_lambda_7372973e_operator_call(uint64_t *self,uint32_t auiID,float afValue)
 {
-    uint32_t v1;
-    char *v3;
-    float v4;
+    uint32_t length;
+    char *morphName;
+    float morphSliderValue;
     uint64_t home_8;
 
-    uint8_t *v2 = ((uint8_t *)(((TESRace *)(*(uint8_t **)*self))->GetMorphPreset(auiID)));
-    if (v2 != nullptr) {
-        v4 = ((TESNPC *)(self[1]))->GetMorphSliderValue(*(uint32_t *)(v2 + 0x1c));
-        BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray (BSTSingletonSDMBase_pinstanceS_BSFaceGenManager,(uint8_t *)self[2], *(uint8_t **)self[3],(uint8_t *)self[1],v2 + 8, v4);
+    uint8_t *morphPreset = ((uint8_t *)(((TESRace *)(*(uint8_t **)*self))->GetMorphPreset(auiID)));
+    if (morphPreset != nullptr) {
+        morphSliderValue = ((TESNPC *)(self[1]))->GetMorphSliderValue(*(uint32_t *)(morphPreset + 0x1c));
+        BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray (BSTSingletonSDMBase_pinstanceS_BSFaceGenManager,(uint8_t *)self[2], *(uint8_t **)self[3],(uint8_t *)self[1],morphPreset + 8, morphSliderValue);
     }
     else {
-        v3 = ((char *)(((TESNPC *)(self[1]))->GetMorphNameForSlider(auiID, afValue)));
-        BSFixedString_ctor_char((uint8_t *)(&home_8),v3);
-        v1 = ((BSFixedString *)((uint8_t *)(&home_8)))->QLength();
-        if (v1 != 0) {
+        morphName = ((char *)(((TESNPC *)(self[1]))->GetMorphNameForSlider(auiID, afValue)));
+        BSFixedString_ctor_char((uint8_t *)(&home_8),morphName);
+        length = ((BSFixedString *)((uint8_t *)(&home_8)))->QLength();
+        if (length != 0) {
             BSFaceGenManager_ApplyCharGenMorphToHead_BSScrapArray (BSTSingletonSDMBase_pinstanceS_BSFaceGenManager,(uint8_t *)self[2], *(uint8_t **)self[3],(uint8_t *)self[1],(uint8_t *)(&home_8),fabs(afValue));
         }
         BSFixedString_dtor((uint8_t *)(&home_8));

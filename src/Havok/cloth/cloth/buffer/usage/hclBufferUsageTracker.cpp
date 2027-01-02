@@ -374,6 +374,12 @@ uint64_t hclBufferUsageTracker::getClothData() const
 }   // namespace ns_hclBufferUsageTracker_getClothData
 
 // @f4 0x141fb0870  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:184
+struct hclBufferUsage
+{
+    char pad0[0x4];
+    uint8_t m_trianglesRead; // +0x4
+};
+
 struct hclBufferUsageTracker;
 extern "C" bool* hclBufferUsageTracker_isRead(hclBufferUsageTracker*, bool*, int, int);
 extern "C" bool* hclBufferUsageTracker_isReadBeforeWrite(hclBufferUsageTracker*, bool*, int, int);
@@ -399,7 +405,7 @@ void hclBufferUsageTracker_getBufferUsageResult(hclBufferUsageTracker* table, in
         *entry = flags;
     }
 
-    output[4] = *hclBufferUsageTracker_areTrianglesRead(table, &first, mode);
+    reinterpret_cast<hclBufferUsage*>(output)->m_trianglesRead = *hclBufferUsageTracker_areTrianglesRead(table, &first, mode);
 }
 
 // @f4 0x141fb0950  Havok/cloth/cloth/buffer/usage/hclBufferUsageTracker.cpp:123

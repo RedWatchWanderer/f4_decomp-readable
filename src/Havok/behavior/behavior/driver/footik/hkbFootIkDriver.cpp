@@ -270,16 +270,16 @@ namespace ns_hkbFootIkDriver_getErrorOutTranslation {
 
 class hkbFootIkDriver {
 public:
-    void getAlignWithGroundRotation(hkQuaternionf& alignWithGroundRotation) const;
+    void getErrorOutTranslation(hkQuaternionf& alignWithGroundRotation) const;
 
     uint8_t pad00[0x20];                        // hkReferencedObject, m_internalLegData
     hkVector4f m_errorOutTranslation;
     hkQuaternionf m_alignWithGroundRotation;
 };
 
-// Copies out the vector stored at 0x20. The symbol names this getAlignWithGroundRotation, but the code reads the
+// Copies out the vector stored at 0x20. The symbol names this getErrorOutTranslation, but the code reads the
 // field the layout calls m_errorOutTranslation; the next function (0x1417262b0) reads m_alignWithGroundRotation.
-void hkbFootIkDriver::getAlignWithGroundRotation(hkQuaternionf& errorOutTranslation) const
+void hkbFootIkDriver::getErrorOutTranslation(hkQuaternionf& errorOutTranslation) const
 {
     errorOutTranslation.m_vec.m_quad = m_errorOutTranslation.m_quad;
 }
@@ -821,7 +821,6 @@ struct hkArrayUtil {
     static void _reserveMore(hkMemoryAllocator& alloc, void* array, int sizeElem);
 };
 struct hkContainerHeapAllocator { static hkMemoryAllocator& get() { return hkContainerHeapAllocator_s_alloc; } };   // hkContainerTempAllocator::s_alloc
-struct hkContainerTempAllocator { static hkMemoryAllocator& get() { return hkContainerTempAllocator_s_alloc; } };
 template <typename T>
 class hkArrayBase {
 public:
@@ -936,13 +935,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {

@@ -9,6 +9,7 @@
 #include <stdint.h>
 #include "shared/BSFixedString_dtor_.h"
 #include "types/BSIOStreamTraits.h"
+#include "NewOverloads.h"
 
 // @f4 0x141cc5880  bsmain/BSIOStream.cpp:17
 namespace ns_BSIOStreamTraits_ctor_char {
@@ -37,11 +38,7 @@ ErrorCode GetOrCreateStream(char const* name,
 }
 
 namespace BSResource {
-class Location {
-public:
-    void** vtbl;
-    bool bMounted;
-};
+class Location;
 }
 
 namespace BSResource {
@@ -358,12 +355,6 @@ extern "C" int32_t BSIOStreamTraits_Seek(Self* self, int32_t index, int32_t mode
 
 // @f4 0x141cc60c0  bsmain/BSIOStream.cpp:89
 namespace ns_BSOStream_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 struct Stream
 {
     virtual ~Stream();
@@ -682,12 +673,6 @@ void BSIOStreamTraits_dtor(RefCountedHolder *self)
 
 // @f4 0x141cc63f0
 namespace ns_BSTIOStream_TIStream_BSIOStreamTraits_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 struct Stream
 {
     virtual ~Stream();
@@ -725,12 +710,6 @@ namespace BSTIOStream
     {
     public:
         virtual ~TIStream() throw() {}
-        static void operator delete(void* memory) throw()
-        {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
-        }
         void* BSTIOStream_TIStream_BSIOStreamTraits_scalar_deleting_dtor(uint32_t flags) throw();
 
         StreamPtr_141cc63f0 spStream;    // 0x08
@@ -752,12 +731,6 @@ namespace BSTIOStream
 
 // @f4 0x141cc6490
 namespace ns_BSTIOStream_TOStream_BSIOStreamTraits_scalar_deleting_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void MemoryManager_Deallocate(void* manager, void* memory, bool aligned);
-
 struct Stream
 {
     virtual ~Stream();
@@ -795,12 +768,6 @@ namespace BSTIOStream
     {
     public:
         virtual ~TOStream() throw() {}
-        static void operator delete(void* memory) throw()
-        {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
-        }
         void* BSTIOStream_TOStream_BSIOStreamTraits_scalar_deleting_dtor(uint32_t flags) throw();
 
         StreamPtr_141cc6490 spStream;    // 0x08
@@ -821,10 +788,6 @@ namespace BSTIOStream
 }   // namespace ns_BSTIOStream_TOStream_BSIOStreamTraits_scalar_deleting_dtor
 
 // @f4 0x141cc6530
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSIStream_dtor(void*, int);
 
 void* BSIStream_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -832,20 +795,12 @@ void* BSIStream_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSIStream_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 
 // @f4 0x141cc6590
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSOStream_dtor(void*, int);
 
 void* BSOStream_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -853,11 +808,7 @@ void* BSOStream_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSOStream_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

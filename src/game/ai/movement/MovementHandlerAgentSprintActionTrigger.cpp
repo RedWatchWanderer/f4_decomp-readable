@@ -1,7 +1,7 @@
 // Functions of game/ai/movement/MovementHandlerAgentSprintActionTrigger in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "BSIntrusiveRefCounted.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <intrin.h>
 #include "BSTArray.h"
@@ -369,9 +369,8 @@ void MovementHandlerAgentSprintActionTrigger_Activate(MovementHandlerAgentSprint
 {
 	Local8 kLocal8;
 	unsigned int r0 = apThis->pMovementState->DoGetNumericID();
-	unsigned int v0 = r0;
 	apThis->MyID = r0;
-	TESForm* pform = TESForm_GetFormByNumericID(v0);
+	TESForm* pform = TESForm_GetFormByNumericID(r0);
 	if (pform)
 	{
 	if (pform->cFormType == 0x41)
@@ -547,7 +546,7 @@ public:
     virtual void DoRead(bool* value);
     virtual void v11(); virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
     virtual void v16(); virtual void v17(); virtual void v18();
-    virtual uint32_t GetVersion();
+    virtual uint32_t GetDynamicDataVersionNumber();
 };
 
 // src: RTTI (.?AVMovementHandlerAgentSprintActionTrigger@@); fields from this function
@@ -567,7 +566,7 @@ void MovementHandlerAgentSprintActionTrigger_LoadGame(SprintActionTriggerLoadVie
         arStream->ReadUInt32(&value);
         agent->eState = value;
         arStream->DoRead(&agent->bWantSprinting);
-        if (arStream->GetVersion() < 0x24) {
+        if (arStream->GetDynamicDataVersionNumber() < 0x24) {
             arStream->DoRead(reinterpret_cast<bool*>(&value));   // the old flag, read into the spent value and dropped
         }
     }
@@ -828,23 +827,15 @@ struct MovementAgentCreator
 {
     const void* vtable;
 };
-struct MemoryManager;
 
 extern const void* const IBSTCreator_MovementAgent_vftable[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
 
 MovementAgentCreator* AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAgentSprintActionTrigger(MovementAgentCreator* creator, uint32_t deleteFlags)
 {
     creator->vtable = IBSTCreator_MovementAgent_vftable;
     if (deleteFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, creator, false);
+        operator delete(creator);
     }
     return creator;
 }
@@ -852,11 +843,6 @@ MovementAgentCreator* AutoRegisterCreator_scalar_deleting_dtor_MovementHandlerAg
 
 // @f4 0x140f3a470
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_MovementHandlerAgentSprintActionTrigger {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSFixedString;
 
 class MovementAgent;
@@ -898,10 +884,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementHan
 {
     object->AutoRegisterFactory<BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger, MovementAgent>, BSTCreateFactoryManager<BSFixedString, MovementAgent, 64>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -909,11 +892,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<MovementHan
 
 // @f4 0x140f3a4c0
 namespace ns_AutoRegisterMovementAgentCreator_scalar_deleting_dtor_MovementHandlerAgentSprintActionTrigger {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSFixedString;
 
 class MovementAgent;
@@ -973,10 +951,7 @@ void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementHandlerA
 {
     object->AutoRegisterMovementAgentCreator<MovementHandlerAgentSprintActionTrigger>::~AutoRegisterMovementAgentCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -984,11 +959,6 @@ void* ScalarDeletingDestructor(AutoRegisterMovementAgentCreator<MovementHandlerA
 
 // @f4 0x140f3a510
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_MovementHandlerAgentSprintActionTrigger {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class MovementAgent;
 
 class MovementHandlerAgentSprintActionTrigger;
@@ -1017,10 +987,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementHandlerAgentSprintActio
 {
     object->BSTDerivedCreator<MovementHandlerAgentSprintActionTrigger, MovementAgent>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1028,13 +995,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<MovementHandlerAgentSprintActio
 
 // @f4 0x140f3a560
 namespace ns_IMovementSetSprinting_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void IMovementInterface_dtor(void* object);
 
@@ -1051,9 +1011,7 @@ void* IMovementSetSprinting::IMovementSetSprinting_scalar_deleting_dtor(unsigned
 {
 	this->IMovementSetSprinting::~IMovementSetSprinting();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1061,11 +1019,6 @@ void* IMovementSetSprinting::IMovementSetSprinting_scalar_deleting_dtor(unsigned
 
 // @f4 0x140f3a5c0
 namespace ns_MovementHandlerAgentSprintActionTrigger_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initFlag);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // MovementHandlerAgentSprintActionTrigger (src: RTTI)
 struct MovementHandlerAgentSprintActionTrigger {
     const void* const* vtable;
@@ -1092,9 +1045,7 @@ MovementHandlerAgentSprintActionTrigger* MovementHandlerAgentSprintActionTrigger
     IMovementInterface_dtor(&object->vtable20);
     MovementHandlerAgent_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1102,12 +1053,6 @@ MovementHandlerAgentSprintActionTrigger* MovementHandlerAgentSprintActionTrigger
 
 // @f4 0x140f3a650  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_MovementHandlerAgentSprintActionTrigger {
-extern int MemoryManager_Instance_uiinitFence;       // memory manager init state
-extern uint8_t MemoryManager_Instance_cbuffer[]; // memory manager
-
-void MemoryManager_UpdateInitState(void* manager, int* initState);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 // src: RTTI vtable ??_7MovementHandlerAgentSprintActionTrigger@@6B@
 extern const void* const MovementHandlerAgentSprintActionTrigger_vftable_MovementAgent[];
 // src: RTTI vtable ??_7MovementHandlerAgentSprintActionTrigger@@6BIMovementHandlerAgent@@@
@@ -1134,9 +1079,7 @@ void MovementHandlerAgent_ctor(MovementHandlerAgentSprintActionTrigger* object);
 // src: RTTI (allocates and constructs a MovementHandlerAgentSprintActionTrigger)
 MovementHandlerAgentSprintActionTrigger* CreateMovementHandlerAgentSprintActionTrigger()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MovementHandlerAgentSprintActionTrigger* object = static_cast<MovementHandlerAgentSprintActionTrigger*>(MemoryManager_Allocate(MemoryManager_Instance_cbuffer, sizeof(MovementHandlerAgentSprintActionTrigger), 0, false));
+    MovementHandlerAgentSprintActionTrigger* object = static_cast<MovementHandlerAgentSprintActionTrigger*>(operator new(sizeof(MovementHandlerAgentSprintActionTrigger)));
     if (object) {
         MovementHandlerAgent_ctor(object);
         object->vtable = MovementHandlerAgentSprintActionTrigger_vftable_MovementAgent;
@@ -1176,8 +1119,8 @@ struct TargetVtbl {
 
 bool IMovementQueryPathFollowing_FindClosestPointOnPath_MovementHandlerAgentSprintActionTrigger(TargetVtbl* self, void* arLocation, void* arRetPointOnPath, void* arRetTangent)
 {
-    float zero = 0.0f;
-    return self->FindClosestPointOnPath(arLocation, &zero, arRetPointOnPath, arRetTangent);
+    float fignore = 0.0f;
+    return self->FindClosestPointOnPath(arLocation, &fignore, arRetPointOnPath, arRetTangent);
 }
 
 // @f4 0x140f3a740  game/ai/movement/MovementHandlerAgentSprintActionTrigger.cpp:284

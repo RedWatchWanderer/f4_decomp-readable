@@ -2,26 +2,40 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "Setting.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stddef.h>
 #include <new>
 #include "NiPointer.h"
 #include "shared/NiQuaternion.h"
 #include "types/NiCloningProcess.h"
+class BSDynamicTriShape;
+class BSFadeNode;
+class BSGeometry;
+class BSLines;
+class BSMultiBoundNode;
+class BSSegmentedTriShape;
+class BSSubIndexTriShape;
+class BSTriShape;
+class NiCloningProcess;
+class NiGeometry;
+class NiLight;
+class NiNode;
+class NiObject;
+class NiParticleSystem;
+class NiParticles;
+class NiRTTI;
+class NiSwitchNode;
+class NiTriBasedGeom;
+class NiTriShape;
+class NiTriStrips;
+class bhkBlendCollisionObject;
+class bhkLimitedHingeConstraint;
+class bhkNPCollisionObject;
+class bhkNiCollisionObject;
+class bhkRigidBody;
 
 // @f4 0x141c49400  gamebryo/corelibs/nianimation/BSRotAccumTransfInterpolator.cpp:120
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-// MemoryManager::UpdateInitState (protected static in the game)
-void MemoryManager_UpdateInitState(MemoryManager* apManager, unsigned int* apInitState);
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 
 // Sets the thread's memory context for the allocations made while it is in scope.
 class MemoryContextScope
@@ -44,8 +58,6 @@ public:
         if (_InterlockedDecrement(&m_uiRefCount) == 0)
             DeleteThis();
     }
-    void* operator new(size_t auiSize) { return GetMemoryManager().Allocate(auiSize, 0, false); }
-    void operator delete(void* apMemory) { GetMemoryManager().Deallocate(apMemory, false); }
     long m_uiRefCount;
 };
 
@@ -53,6 +65,30 @@ public:
 class NiObject : public NiRefObject
 {
 public:
+    virtual const NiRTTI* GetRTTI() const;
+    virtual const NiNode* IsNode() const;
+    virtual NiNode* IsNode();
+    virtual NiSwitchNode* IsSwitchNode();
+    virtual BSFadeNode* IsFadeNode();
+    virtual BSMultiBoundNode* IsMultiBoundNode();
+    virtual BSGeometry* IsGeometry();
+    virtual NiTriStrips* IsTriStrips();
+    virtual BSTriShape* IsTriShape();
+    virtual BSDynamicTriShape* IsDynamicTriShape();
+    virtual BSSegmentedTriShape* IsSegmentedTriShape();
+    virtual BSSubIndexTriShape* IsSubIndexTriShape();
+    virtual NiGeometry* IsNiGeometry();
+    virtual NiTriBasedGeom* IsNiTriBasedGeom();
+    virtual NiTriShape* IsNiTriShape();
+    virtual NiParticles* IsParticlesGeom();
+    virtual NiParticleSystem* IsParticleSystem();
+    virtual BSLines* IsLinesGeom();
+    virtual NiLight* IsLight();
+    virtual bhkNiCollisionObject* IsBhkNiCollisionObject();
+    virtual bhkBlendCollisionObject* IsBhkBlendCollisionObject();
+    virtual bhkRigidBody* IsBhkRigidBody() const;
+    virtual bhkLimitedHingeConstraint* IsBhkLimitedHingeConstraint();
+    virtual bhkNPCollisionObject* IsbhkNPCollisionObject();
     virtual NiObject* CreateClone(NiCloningProcess& arCloning);
 };
 
@@ -65,6 +101,8 @@ struct NiRefData;
 class NiTransformInterpolator : public NiObject
 {
 public:
+    virtual const NiRTTI* GetRTTI() const;
+    virtual NiObject* CreateClone(NiCloningProcess&);
     NiTransformInterpolator(NiRefData* apData);
     void CopyMembers(NiTransformInterpolator* apDest, NiCloningProcess& arCloning);
     char cUnk10[0x38];
@@ -74,6 +112,7 @@ class BSRotAccumTransfInterpolator : public NiTransformInterpolator
 {
 public:
     BSRotAccumTransfInterpolator() : NiTransformInterpolator(0), m_kRotation(NiQuaternion_IDENTITY) {}
+    virtual const NiRTTI* GetRTTI() const;
     virtual NiObject* CreateClone(NiCloningProcess& arCloning);
     void CopyMembers(BSRotAccumTransfInterpolator* apDest, NiCloningProcess& arCloning)
     {

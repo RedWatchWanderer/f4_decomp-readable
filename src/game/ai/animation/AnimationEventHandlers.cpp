@@ -5,7 +5,7 @@
 #include <intrin.h>
 #include "BSFixedString.h"
 #include "TESForm.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
 #include <stdint.h>
@@ -1474,12 +1474,11 @@ unsigned char MagicCaster_ReleaseCast(Result0*, unsigned int, unsigned char);
 unsigned char LeftHandSpellFireHandler_executeHandler(void*, Actor* arActor)
 {
 	Result0* r0 = arActor->GetMagicCaster(0);
-	Result0* v0 = r0;
-	if (v0)
+	if (r0)
 	{
-	if (v0->u28)
+	if (r0->u28)
 	{
-	unsigned char releaseCast = MagicCaster_ReleaseCast(v0, 0, 1);
+	unsigned char releaseCast = MagicCaster_ReleaseCast(r0, 0, 1);
 	unsigned __int64 v1 = releaseCast;
 	if ((unsigned char)v1)
 	{
@@ -1638,12 +1637,11 @@ unsigned char MagicCaster_ReleaseCast(Result0*, unsigned int, unsigned char);
 unsigned char RightHandSpellFireHandler_executeHandler(void*, Actor* arActor)
 {
 	Result0* r0 = arActor->GetMagicCaster(1);
-	Result0* v0 = r0;
-	if (v0)
+	if (r0)
 	{
-	if (v0->u28)
+	if (r0->u28)
 	{
-	unsigned char releaseCast = MagicCaster_ReleaseCast(v0, 0, 1);
+	unsigned char releaseCast = MagicCaster_ReleaseCast(r0, 0, 1);
 	unsigned __int64 v1 = releaseCast;
 	if ((unsigned char)v1)
 	{
@@ -2772,15 +2770,15 @@ public:
       m_pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) throw() {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->DecRefCount();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->DecRefCount();
+      }
+      return *this;
   }
   T *operator->() const throw() { return m_pObject; }
   operator T *() const throw() { return m_pObject; }
@@ -2890,7 +2888,7 @@ struct BSTSmartPointer_BSInputEnableLayer {
   ~BSTSmartPointer_BSInputEnableLayer() throw() {
     BSInputEnableLayer *layer = pPtr;
     if (layer && !BSInputEnableLayer_DecRef(layer))
-      MemoryManager::Instance().Deallocate(layer, false);
+      operator delete(layer);
   }
 };
 class SitWaitMenu {
@@ -3691,8 +3689,7 @@ extern uint64_t TaskQueueInterface_pInstance;
 
 uint8_t FlightTakeOffHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
-    const uint64_t value1 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueActorSetFlyState(value1, arActor, FLY_STATE_TAKEOFF);
+    TaskQueueInterface_QueueActorSetFlyState(TaskQueueInterface_pInstance, arActor, FLY_STATE_TAKEOFF);
     return 1;
 }
 
@@ -3704,8 +3701,7 @@ extern uint64_t TaskQueueInterface_pInstance;
 
 uint8_t FlightCruisingHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
-    const uint64_t value1 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueActorSetFlyState(value1, arActor, 2);
+    TaskQueueInterface_QueueActorSetFlyState(TaskQueueInterface_pInstance, arActor, 2);
     return 1;
 }
 }   // namespace ns_FlightCruisingHandler_executeHandler
@@ -3718,8 +3714,7 @@ extern uint64_t TaskQueueInterface_pInstance;
 
 uint8_t FlightHoveringHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
-    const uint64_t value1 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueActorSetFlyState(value1, arActor, 3);
+    TaskQueueInterface_QueueActorSetFlyState(TaskQueueInterface_pInstance, arActor, 3);
     return 1;
 }
 }   // namespace ns_FlightHoveringHandler_executeHandler
@@ -3732,8 +3727,7 @@ extern uint64_t TaskQueueInterface_pInstance;
 
 uint8_t FlightLandingHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
-    const uint64_t value1 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueActorSetFlyState(value1, arActor, 4);
+    TaskQueueInterface_QueueActorSetFlyState(TaskQueueInterface_pInstance, arActor, 4);
     return 1;
 }
 }   // namespace ns_FlightLandingHandler_executeHandler
@@ -3746,8 +3740,7 @@ extern uint64_t TaskQueueInterface_pInstance;
 
 uint8_t FlightPerchingHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
-    const uint64_t value1 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueActorSetFlyState(value1, arActor, 5);
+    TaskQueueInterface_QueueActorSetFlyState(TaskQueueInterface_pInstance, arActor, 5);
     return 1;
 }
 }   // namespace ns_FlightPerchingHandler_executeHandler
@@ -3793,10 +3786,8 @@ extern uint64_t TaskQueueInterface_pInstance;
 
 uint8_t FlightActionHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
-    const uint64_t value1 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueHavokCollisionGroupChangeForFlyActionRequest(value1, arActor, 1);
-    const uint64_t value3 = TaskQueueInterface_pInstance;
-    TaskQueueInterface_QueueActorSetFlyState(value3, arActor, 6);
+    TaskQueueInterface_QueueHavokCollisionGroupChangeForFlyActionRequest(TaskQueueInterface_pInstance, arActor, 1);
+    TaskQueueInterface_QueueActorSetFlyState(TaskQueueInterface_pInstance, arActor, 6);
     return 1;
 }
 }   // namespace ns_FlightActionHandler_executeHandler
@@ -5147,7 +5138,7 @@ bool PairedStopHandler_executeHandler(uint8_t *self,uint8_t *arActor,uint8_t *a2
 
     int v2 = ((ActorState *)(arActor + 0x128))->DoGetSitSleepState();
     if (v2 != 2) goto LocalLAB;
-    this_00 = *(uint8_t **)(arActor + 0x300);
+    this_00 = reinterpret_cast<uint8_t *&>(reinterpret_cast<Actor*>(arActor)->pCurrentProcess);
     if (this_00 != nullptr) {
         v2 = Actor_GetProcessLevel(arActor);
         if (1 < v2) goto LAB;
@@ -5159,8 +5150,8 @@ LAB:
     }
     RefrInteraction::BeginInteractionFinalize(*(TESObjectREFR *)(arActor));
 LocalLAB:
-    uint8_t *v1 = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
-    BGSSynchronizedAnimationManager_RemoveScenesContainingReference(v1,(uint8_t)((TESObjectREFR_GetHandle(arActor,(uint8_t *)(&home_10)))));
+    uint8_t *synchronizedAnimationManager = BSTSingletonSDMBase_pinstanceS_BGSSynchronizedAnimationManager;
+    BGSSynchronizedAnimationManager_RemoveScenesContainingReference(synchronizedAnimationManager,(uint8_t)((TESObjectREFR_GetHandle(arActor,(uint8_t *)(&home_10)))));
     return true;
 }
 }   // namespace ns_PairedStopHandler_executeHandler
@@ -5806,6 +5797,12 @@ uint8_t EnableCharacterPitchHandler_executeHandler(uint64_t self, uint64_t arAct
 
 // @f4 0x140f6e090  game/ai/animation/AnimationEventHandlers.cpp:3037
 namespace ns_DisableCharacterPitchHandler_executeHandler {
+struct bhkCharacterController
+{
+    char pad0[0x334];
+    uint32_t fPitchAngle; // +0x334
+};
+
 uint64_t Actor_GetCharController(uint64_t);
 
 uint8_t DisableCharacterPitchHandler_executeHandler(uint64_t self, uint64_t arActor)
@@ -5815,7 +5812,7 @@ uint8_t DisableCharacterPitchHandler_executeHandler(uint64_t self, uint64_t arAc
         return 1;
     }
     *reinterpret_cast<uint32_t*>(pcon + 0x300) = (*reinterpret_cast<const uint32_t*>(pcon + 0x300) & 0xfdffffffu);
-    *reinterpret_cast<uint32_t*>(pcon + 0x334) = 0;
+    reinterpret_cast<bhkCharacterController*>(pcon)->fPitchAngle = 0;
     return 1;
 }
 }   // namespace ns_DisableCharacterPitchHandler_executeHandler
@@ -7552,9 +7549,9 @@ uint64_t AIProcess_TransitionToExpression(uint64_t);
 
 uint8_t FaceEmotionalIdleHandler_executeHandler(uint64_t self, uint64_t arActor)
 {
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(arActor + 0x300);
-    if (value1 != 0) {
-        AIProcess_TransitionToExpression(value1);
+    const uint64_t pprocess = *reinterpret_cast<const uint64_t*>(arActor + 0x300);
+    if (pprocess != 0) {
+        AIProcess_TransitionToExpression(pprocess);
         return 1;
     }
     return 0;
@@ -7562,6 +7559,12 @@ uint8_t FaceEmotionalIdleHandler_executeHandler(uint64_t self, uint64_t arActor)
 
 // @f4 0x140f6f270  game/ai/animation/AnimationEventHandlers.cpp:3644
 namespace ns_UseStealthBoyHandler_executeHandler {
+struct PipboyManager
+{
+    char pad0[0x1B0];
+    __int64 pItemAnimOnClose; // +0x1B0
+};
+
 struct TBO_InstanceData {
     virtual void Unk_00(int);
 };
@@ -7606,7 +7609,7 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 arActo
         value2 = ((TESForm *)ptr)->IsBoundObject();
         if ((unsigned char)value2 != 0) {
             if (value3 != 0) {
-                if (TESObjectREFR_HasObjectId(value3, (unsigned int)*(int*)(ptr + 0x14), 0) != 0) {
+                if (TESObjectREFR_HasObjectId(value3, (unsigned int)reinterpret_cast<TESForm*>(ptr)->iFormID, 0) != 0) {
                     BGSObjectInstance_ctor_TESForm((__int64)&locals, ptr, 0);
                     equipObject = ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, value3, (__int64)&locals, 0, 1, 0, 0, 1, 1, 0, 0);
                     ptr2 = locals.second;
@@ -7620,7 +7623,7 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 arActo
                     return result;
                 }
             }
-            ptr3 = TESObjectREFR_HasObjectId(arActor, (unsigned int)*(int*)(ptr + 0x14), 0);
+            ptr3 = TESObjectREFR_HasObjectId(arActor, (unsigned int)reinterpret_cast<TESForm*>(ptr)->iFormID, 0);
             if ((unsigned char)ptr3 != 0) {
                 BGSObjectInstance_ctor_TESForm((__int64)&locals.third, ptr, 0);
                 ptr3 = ActorEquipManager_EquipObject(BSTSingletonSDMBase_pinstanceS_ActorEquipManager, arActor, (__int64)&locals.third, 0, 1, 0, 0, 1, 1, 0, 0);
@@ -7634,7 +7637,7 @@ unsigned char UseStealthBoyHandler_executeHandler(__int64 unused, __int64 arActo
             }
             if (arActor == TESObjectREFR_pPlayerRefr) {
                 ptr3 = BSTSingletonSDMBase_pinstanceS_PipboyManager;
-                *(__int64*)(ptr3 + 0x1b0) = 0;
+                reinterpret_cast<PipboyManager*>(ptr3)->pItemAnimOnClose = 0;
             }
             result = 1;
             return result;
@@ -7684,7 +7687,7 @@ bool AwakeSoundFadeHandler::executeHandler(Actor& arActor, BSFixedString const& 
         unsigned short uFadeTime = 0;
         float fvolumePercent = 1.0f;
         const char* p = arPayload.QString();
-        const char* pTok = arPayload.QString();
+        const char* pcurParam = arPayload.QString();
         int iField = 0;
         char ptmpBuf[260];
 
@@ -7694,11 +7697,11 @@ bool AwakeSoundFadeHandler::executeHandler(Actor& arActor, BSFixedString const& 
 
             char curr = *p++;
             if ((curr & 0xDF) == 0) {
-                unsigned int uiLen = (unsigned int)(p - pTok);
-                if (uiLen > 0x103)
-                    uiLen = 0x103;
-                strncpy_s(ptmpBuf, (size_t)uiLen + 1, pTok, uiLen);
-                ptmpBuf[uiLen] = 0;
+                unsigned int uilen = (unsigned int)(p - pcurParam);
+                if (uilen > 0x103)
+                    uilen = 0x103;
+                strncpy_s(ptmpBuf, (size_t)uilen + 1, pcurParam, uilen);
+                ptmpBuf[uilen] = 0;
                 if (iField == 0) {
                     fvolumePercent = (float)atof(ptmpBuf);
                     iField = 1;
@@ -7706,7 +7709,7 @@ bool AwakeSoundFadeHandler::executeHandler(Actor& arActor, BSFixedString const& 
                     bfoundParams = true;
                     uFadeTime = (unsigned short)atoi(ptmpBuf);
                 }
-                pTok = p;
+                pcurParam = p;
             }
         } while (!bfoundParams);
 
@@ -8821,11 +8824,6 @@ struct Object;
 struct BGSEquipIndex;
 struct TBO_InstanceData;
 
-struct Object
-{
-    int m0;
-};
-
 struct BGSEquipIndex
 {
     int uiIndex;
@@ -8865,9 +8863,7 @@ void* GetEquipIndexFromPayload(BGSEquipIndex* apArg1, void* arActor, void* arPay
     }
     else
     {
-        void* result4 = BSFixedString_QString(arPayload);
-        int result5 = imp_atoi(result4);
-        tmp = result5;
+        tmp = imp_atoi(BSFixedString_QString(arPayload));
         value6 = &tmp;
         value7 = 0;
     }
@@ -9106,12 +9102,11 @@ unsigned char MagicCaster_ReleaseCast(Result0*, unsigned int, unsigned char);
 unsigned char MagicEventHelper_ReleaseCastForActor(Actor& arActor, Arg1* areSource)
 {
 	Result0* pcaster = arActor.GetMagicCaster(areSource->u0);
-	Result0* v0 = pcaster;
-	if (v0)
+	if (pcaster)
 	{
-	if (v0->u28)
+	if (pcaster->u28)
 	{
-	unsigned char releaseCast = MagicCaster_ReleaseCast(v0, 0, 1);
+	unsigned char releaseCast = MagicCaster_ReleaseCast(pcaster, 0, 1);
 	unsigned __int64 v1 = releaseCast;
 	if ((unsigned char)v1)
 	{

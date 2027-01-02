@@ -1,5 +1,8 @@
 // Functions of bsanimation/BSAnimationGraphManager in the original source (src: PDB 1.10.155).
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSSpinLock.h"
 #include "BSTArray.h"
@@ -41,6 +44,8 @@
 #include "shared/BSTTuple.h"
 #include "BSTSmartPointer.h"
 #include "BSTObjectArena.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141607a50  bsanimation/BSAnimationGraphManager.cpp:60
 namespace ns_BSAnimationGraphManager_ctor {
@@ -500,7 +505,6 @@ extern __declspec(thread) int etMemContextS; struct Smc_etMemContextS { int save
 { bool r_ret1;
     struct { __int64 rz_v; } v1009;
 
-    __int64 v1011;
     __int64 rz_v2;
     unsigned __int64 v1013;
     __int64 v_l72;
@@ -509,30 +513,21 @@ extern __declspec(thread) int etMemContextS; struct Smc_etMemContextS { int save
     bool v1029;
 
     unsigned int v1034;
-    unsigned int v1035;
 
-    __int64 v1037;
 
-    __int64 v1040;
+    __int64 ptrAndFlagsStorage;
     __int64 v1041;
     __int64 v1042;
-    __int64 v1043;
-    __int64 v1044;
     unsigned int processGraphEvent;
-    __int64 v1060;
-    __int64 v1062;
     __int64 v1063;
 
     U_v1061 v1061;
     struct { __int64 rz_v; } v1065;
-    unsigned int v1066;
     ;
     __int64 rz_v3;
     __int64 v1082;
     __int64 v1083;
     __int64 v1084;
-    __int64 v1085;
-    __int64 v1086;
     unsigned int v1100;
     unsigned int v1101;
 
@@ -554,7 +549,6 @@ extern __declspec(thread) int etMemContextS; struct Smc_etMemContextS { int save
     v1009.rz_v = self + (__int64)208;
 
     v1013 = (unsigned int)0;
-    v1011 = self;
     rz_v2 = v1009.rz_v;
     v_l72 = v1009.rz_v;
     BSSpinLock_Lock(rz_v2, (int)(v1013));
@@ -562,48 +556,40 @@ extern __declspec(thread) int etMemContextS; struct Smc_etMemContextS { int save
     v1028 = (unsigned int)0;
 
         v1034 = (unsigned int)(2496);
-        v1035 = (unsigned int)0;
-        v1029 = false; for (BSAnimationGraphManager_DependentManagerSmartPtr curr : *(BSTArray_BSAnimationGraphManager_DependentManagerSmartPtr*)((char*)(v1011) + 88)) {
-            v1037 = (__int64)(curr.uiPtrAndFlagsStorage);
+        v1029 = false; for (BSAnimationGraphManager_DependentManagerSmartPtr curr : *(BSTArray_BSAnimationGraphManager_DependentManagerSmartPtr*)((char*)(self) + 88)) {
 
-            v1040 = (__int64)(curr.uiPtrAndFlagsStorage);
-            v1041 = v1040;
+            ptrAndFlagsStorage = (__int64)(curr.uiPtrAndFlagsStorage);
+            v1041 = ptrAndFlagsStorage;
 
             v1042 = v1041 & (__int64)(-2);
             if (v1042 != (__int64)0) {
-                v1043 = arEventC;
-                v1044 = v1042;
-                processGraphEvent = (int)BSAnimationGraphManager_ProcessGraphEvent(v1044, v1043);
+                processGraphEvent = (int)BSAnimationGraphManager_ProcessGraphEvent(v1042, arEventC);
                 if (processGraphEvent != (unsigned int)0) {
-                    v1060 = (__int64)(curr.uiPtrAndFlagsStorage);
-                    v1062 = v1034;
-                    v1063 = v1060 & (__int64)(-2);
+                    v1063 = (__int64)(curr.uiPtrAndFlagsStorage) & (__int64)(-2);
                     Smc_etMemContextS smc_v1064(115);
                     v1065.rz_v = v1063 + (__int64)200;
-                    v1066 = (unsigned int)0;
 
                     rz_v3 = v1065.rz_v;
 
                     v1029 = true;
-                    BSSpinLock_Lock(rz_v3, (int)(v1066));
+                    BSSpinLock_Lock(rz_v3, (int)(0));
                     v1082 = (unsigned int)(*(int*)((char*)(v1063) + 216));
                     if ((unsigned int)(v1082) < (unsigned int)*(int*)((char*)(v1063) + 80)) {
                         t18 = *(int*)((char*)(v1063) + 64) & (-2147483647 - 1);
                         v1083 = (t18 != 0) ? (v1063 + (__int64)72) : *(__int64*)((char*)(v1063) + 72);
 
                         v1084 = *(__int64*)((char*)(v1083) + (v1082)*8);
-                        struct { } v_lh0; v1085 = (__int64)&v_lh0;
-                        v1086 = v1084 + (__int64)16;
-                        BSTEventSource_BSActiveGraphIfInactiveEvent_Notify(v1086, v1085);
+                        struct { } v_lh0; 
+                        BSTEventSource_BSActiveGraphIfInactiveEvent_Notify(v1084 + (__int64)16, (__int64)&v_lh0);
                     }
                     if (v1065.rz_v != (__int64)0) {
                         v1100 = (unsigned int)(*(int*)((char*)(v1065.rz_v) + 4));
                         v1101 = v1100 + (unsigned int)(-1);
                         if (v1101 == (unsigned int)0) {
-                            *(int*)((char*)(v1065.rz_v)) = (int)(v1035);
+                            *(int*)((char*)(v1065.rz_v)) = (int)(0);
                             _mm_mfence();
                             t24 = (__int64)&*(int*)((char*)(v1065.rz_v) + 4);
-                            v_w_rax = (int)_InterlockedCompareExchange((long*)(t24), (long)((int)(v1035)), (long)((int)(v1100)));
+                            v_w_rax = (int)_InterlockedCompareExchange((long*)(t24), (long)((int)(0)), (long)((int)(v1100)));
                             goto LocalL;
                         }
                         t28 = (__int64)&*(int*)((char*)(v1065.rz_v) + 4);
@@ -613,7 +599,7 @@ extern __declspec(thread) int etMemContextS; struct Smc_etMemContextS { int save
 
                     std::atomic_signal_fence(std::memory_order_seq_cst); v1034 = (unsigned int)(2496);
                 }
-                v1040 = (__int64)(curr.uiPtrAndFlagsStorage);
+                ptrAndFlagsStorage = (__int64)(curr.uiPtrAndFlagsStorage);
             }
         }
         v1009.rz_v = v_l72;
@@ -2054,66 +2040,29 @@ void BSTScatterTableBase::BSTScatterTableBase_dtor_BSAnimationGraphLoadScrapper(
 // @f4 0x14160c420  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSAnimationGraphManager {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct BShkbAnimationGraph {
+struct BShkbAnimationGraph : public BSIntrusiveRefCounted {
     virtual ~BShkbAnimationGraph();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_BShkbAnimationGraph {
-    BShkbAnimationGraph* pPtr;
-
-    BSTSmartPointer_BShkbAnimationGraph* BSTSmartPointer_operator_assign_BSAnimationGraphManager(const BSTSmartPointer_BShkbAnimationGraph& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_BShkbAnimationGraph* BSTSmartPointer_BShkbAnimationGraph::BSTSmartPointer_operator_assign_BSAnimationGraphManager(const BSTSmartPointer_BShkbAnimationGraph& aRhs)
-{
-    BShkbAnimationGraph* newObject = aRhs.pPtr;
-    BShkbAnimationGraph* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_BSAnimationGraphManager
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSAnimationGraphManager::BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSAnimationGraphManager::BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSAnimationGraphManager::BShkbAnimationGraph, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x14160c610
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTObjectArena_scalar_deleting_dtor_BSFixedString(void* apArg1, int apArg2)
 {
     BSTObjectArena_BSFixedString_BSTObjectArenaScrapAlloc_32_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 
 // @f4 0x14160c670
 namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSAnimationGraphLoadScrapper {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BSTScatterTableEntry_scalar_deleting_dtor_BSAnimationGraphLoadScrapper(void* apArg1, int apArg2)
@@ -2122,33 +2071,21 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_BSAnimationGraphLoadScrapper(voi
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 }   // namespace ns_BSTScatterTableEntry_scalar_deleting_dtor_BSAnimationGraphLoadScrapper
 
 // @f4 0x14160c6d0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSAnimationGraphManager_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSAnimationGraphManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSAnimationGraphManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2156,11 +2093,6 @@ void* BSAnimationGraphManager_scalar_deleting_dtor(void* apArg1, int apArg2)
 // @f4 0x14160c730
 namespace ns_BSAnimationGraphManager_DependentManagerSmartPtr_scalar_deleting_dtor {
 struct DependentManagerSmartPtr { unsigned __int64 uiPtrAndFlagsStorage; };   // the members used here
-
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 typedef void (*FUN_VTABLE_DTOR)(void*, int);
 
@@ -2181,10 +2113,7 @@ extern "C" void* BSAnimationGraphManager_DependentManagerSmartPtr_scalar_deletin
         }
     }
     if ((flags & 1) != 0) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }

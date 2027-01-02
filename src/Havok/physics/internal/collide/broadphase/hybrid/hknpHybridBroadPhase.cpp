@@ -398,12 +398,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hknpBroadPhase_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hknpBroadPhase_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -728,7 +728,7 @@ template hkResult hkArrayBase<ns_hkArrayBase_hkRadixSort_SortData32_reserve::Sor
 
 // @f4 0x14179a870  Havok/common/base/container/array/hkarray.inl:310
 namespace ns_hkArrayBase_setSize_hknpHybridBroadPhase {
-class hkMemoryAllocator {};
+class hkMemoryAllocator;
 struct hkArrayUtil {
     static hkResult _reserve(hkMemoryAllocator& alloc, void* array, int numElem, int sizeElem);
 };
@@ -1706,7 +1706,7 @@ struct Object
 
 struct Object2
 {
-    int m0; // +0x0
+    int m_value; // +0x0
 };
 
 void* hknpHybridBroadPhaseInternals_assignBodiesToTrees(void*, void*, void*, int, void*);
@@ -1718,7 +1718,7 @@ void DirtyBodyDispatcher_256_onBitSet(Object* apArg1, int bitIndex)
         if (((uint8_t*)apArg1->m_bodyIds_m_data + (__int64)apArg1->m_bodyIds_m_size * 4) != 0)
         {
             Object2* sub = (Object2*)((uint8_t*)apArg1->m_bodyIds_m_data + (__int64)apArg1->m_bodyIds_m_size * 4);
-            sub->m0 = bitIndex;
+            sub->m_value = bitIndex;
         }
         ++apArg1->m_bodyIds_m_size;
         if (apArg1->m_bodyIds_m_size == 0x100)

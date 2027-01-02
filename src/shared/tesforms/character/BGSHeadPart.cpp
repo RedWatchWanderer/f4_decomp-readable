@@ -30,6 +30,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "BSTArray.inl"
+#include "NewOverloads.h"
 
 // @f4 0x140566000  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_BGSHeadPart_lambda_3917b636_operator_call {
@@ -990,11 +991,6 @@ ConcreteFormFactory<BGSHeadPart, 15>::~ConcreteFormFactory()
 
 // @f4 0x140567350
 namespace ns_ConcreteObjectFormFactory_BGSHeadPart_15_52_5_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for BGSHeadPart (form type 0xf).
 struct BGSHeadPartFormFactory {
     const void* vtable;
@@ -1011,22 +1007,15 @@ BGSHeadPartFormFactory* ConcreteObjectFormFactory_BGSHeadPart_ScalarDeletingDest
     IFormFactory_UnregisterFormFactory(0xf);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        operator delete(factory);
     }
     return factory;
 }
 }   // namespace ns_ConcreteObjectFormFactory_BGSHeadPart_15_52_5_scalar_deleting_dtor
 
 // @f4 0x1405673c0
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 
 void BGSHeadPart_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* BGSHeadPart_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1034,22 +1023,14 @@ void* BGSHeadPart_scalar_deleting_dtor(void* object, uint32_t flags)
     BGSHeadPart_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
 
 // @f4 0x140567420
 namespace ns_TESModelTri_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESModel_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESModelTri_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1057,9 +1038,7 @@ void* TESModelTri_scalar_deleting_dtor(void* object, uint32_t flags)
     TESModel_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1076,27 +1055,6 @@ template void BSTArray<BGSHeadPart*, BSTArrayHeapAllocator>::Clear(bool);
 
 // @f4 0x140567560  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_BGSHeadPart_15_Create {
-// MemoryManager: the game's heap.
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(char* object, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer_global;  // the MemoryManager singleton
-extern uint32_t MemoryManager_Instance_uiinitFence_global;       // its init state (2 when ready)
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence_global != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer_global), &MemoryManager_Instance_uiinitFence_global);
-    }
-    return MemoryManager_Instance_cbuffer_global;
-}
-
-
 // BGSHeadPart: a form class (0x178 bytes).
 class BGSHeadPart {
 public:
@@ -1114,7 +1072,7 @@ public:
 // Allocates and constructs a new BGSHeadPart.
 TESForm* BGSHeadPartFormFactory::Create()
 {
-    void* memory = GetMemoryManager().Allocate(0x178, 0, false);  // sizeof(BGSHeadPart)
+    void* memory = operator new(0x178);  // sizeof(BGSHeadPart)
     if (memory) {
         return static_cast<BGSHeadPart*>(memory)->BGSHeadPart_ctor();
     }

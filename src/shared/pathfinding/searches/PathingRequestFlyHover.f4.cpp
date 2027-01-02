@@ -34,27 +34,11 @@ public:
     RequestArray() { BSTArrayHeapAllocator_ctor(&allocator); BSTArrayBase_ctor(&base); }
 };
 class BSPathingAvoidNodeArray;
-struct BSPathingRestrictions { RequestPointer<BSPathingAvoidNodeArray> spAvoidNodeArray; BSPathingSearchAreaRestrictions AreaRestrictions; };
 struct RequestSmallArrayAllocator {
     union { void* pHeap; unsigned int inlineActor; } data;
     unsigned int capacity;
 };
 struct RequestSmallArray { RequestSmallArrayAllocator allocator; BSTArrayBase base; };
-struct MovementActorAvoidanceParameters { RequestSmallArray Actors; unsigned int uiFlags; };
-class BSPathingRequest : public BSIntrusiveRefCounted {
-public:
-    virtual ~BSPathingRequest();
-    BSPathingStart Start;
-    BSPathingGoal Goal;
-    BSPathingRestrictions Restrictions;
-    BSPathingSearchParameters SearchParameters;
-    BSPathingActorAttributes ActorAttributes;
-    MovementActorAvoidanceParameters ActorAvoidanceParameters;
-    RequestPointer<IMovementParameters> spDefaultParameters;
-    MeanderSettingsData MeanderSettings;
-    RequestArray<BSPathingStart> OptionalStartArray;
-    bool bShouldMotionCorrectStartIdle, bRequiresPathStartIdle, bDisablePathEndIdle;
-};
 class TESIdleForm;
 class PathingRequestFly : public PathingRequest {
 public:

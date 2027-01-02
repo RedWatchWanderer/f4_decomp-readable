@@ -8,6 +8,7 @@
 #include "types/ImageSpaceModData.h"
 #include "types/ImageSpaceTexture.h"
 #include "layout/ImageSpaceManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428996a0  bsshader/ImageSpaceEffectGetHit.cpp:42
 namespace ns_ImageSpaceEffectGetHit_dtor {
@@ -164,9 +165,6 @@ void ImageSpaceEffectGetHit_dtor(ImageSpaceEffectGetHit* apArg1)
 
 // @f4 0x142899870  bsshader/ImageSpaceEffectGetHit.cpp:68
 namespace ns_ImageSpaceEffectGetHit_Setup {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
 struct InputSlots {
     void* items[4];
 };
@@ -210,9 +208,7 @@ struct ImageSpaceManager {
     Manager* pEffectList_m_pBase;
 };
 
-struct ImageSpaceShaderParam {
-    uint8_t unk00[0x90];
-};
+class ImageSpaceShaderParam;
 
 static inline void SetInput(ImageSpaceEffectGetHit* effect, uint16_t index, void* value)
 {
@@ -234,8 +230,6 @@ void NiTArray_ImageSpaceTexture_NiTMallocInterface_ImageSpaceTexture_SetSize(Tex
 void ImageSpaceEffect_SetEffectInputs(ImageSpaceEffectGetHit* effect, int slot, int input, uint32_t filter);
 void ImageSpaceEffect_SetEffect(ImageSpaceEffectGetHit* effect, int slot, void* source, void* param, int filter);
 void ImageSpaceEffect_SetEffectInputs_2(ImageSpaceEffectGetHit* effect, int slot, int inputA, int inputB, uint32_t filterA, uint32_t filterB);
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, uint32_t alignment, bool aligned);
 ImageSpaceShaderParam* ImageSpaceShaderParam_ctor(ImageSpaceShaderParam* shader);
 void ImageSpaceShaderParam_ResizeConstantGroup(ImageSpaceShaderParam* shader, int countA, int countB);
 
@@ -256,10 +250,7 @@ void ImageSpaceEffectGetHit_Setup(ImageSpaceEffectGetHit* effect, ImageSpaceMana
     ImageSpaceEffect_SetEffectInputs_2(effect, 2, 2, 3, BSGraphics::TEXTURE_FILTER_MODE_NEAREST, BSGraphics::TEXTURE_FILTER_MODE_NEAREST);
     ImageSpaceEffect_SetEffect(effect, 2, apManager->pEffectList_m_pBase->effectC0, 0, 2);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x90, 0, false);
+    void* memory = operator new(0x90);
     ImageSpaceShaderParam* pparam;
     if (memory)
         pparam = ImageSpaceShaderParam_ctor(static_cast<ImageSpaceShaderParam*>(memory));
@@ -297,7 +288,7 @@ struct ImageSpaceEffectGetHit
     uint8_t pad56[0x62];
     unsigned char mb8;
     uint8_t padb9[0x27];
-    unsigned char me0;
+    unsigned char pBufferA_1;
 };
 
 struct Object2
@@ -312,7 +303,6 @@ void ImageSpaceTexture_SetTextureRenderTarget(void*, int);
 void ImageSpaceEffectGetHit_BorrowTextures(ImageSpaceEffectGetHit* apArg1)
 {
     void* value;
-    void* value2;
     ImageSpaceTexture_SetTextureRenderTarget(&apArg1->mb8, 0x46);
     if (2 >= apArg1->pTextures_m_usSize)
     {
@@ -334,21 +324,19 @@ void ImageSpaceEffectGetHit_BorrowTextures(ImageSpaceEffectGetHit* apArg1)
     else
     if (apArg1->pTextures_m_pBase->m10 != 0)
     {
-        value2 = apArg1->pTextures_m_pBase;
         apArg1->pTextures_m_usESize += 0xffff;
     }
-    void* value3 = apArg1->pTextures_m_pBase;
     (&apArg1->pTextures_m_pBase->m10)[0] = &apArg1->mb8;
-    ImageSpaceTexture_SetTextureRenderTarget(&apArg1->me0, 0x44);
+    ImageSpaceTexture_SetTextureRenderTarget(&apArg1->pBufferA_1, 0x44);
     if (((unsigned short)(2 + 1)) >= apArg1->pTextures_m_usSize)
     {
         apArg1->pTextures_m_usSize = 4;
-        if (&apArg1->me0 != 0)
+        if (&apArg1->pBufferA_1 != 0)
         {
             ++apArg1->pTextures_m_usESize;
         }
     }
-    else if (&apArg1->me0 != 0)
+    else if (&apArg1->pBufferA_1 != 0)
     {
         if (apArg1->pTextures_m_pBase->m18 == 0)
         {
@@ -359,7 +347,7 @@ void ImageSpaceEffectGetHit_BorrowTextures(ImageSpaceEffectGetHit* apArg1)
     {
         apArg1->pTextures_m_usESize += 0xffff;
     }
-    (&apArg1->pTextures_m_pBase->m18)[0] = &apArg1->me0;
+    (&apArg1->pTextures_m_pBase->m18)[0] = &apArg1->pBufferA_1;
 }
 }   // namespace ns_ImageSpaceEffectGetHit_BorrowTextures
 
@@ -379,8 +367,7 @@ struct ImageSpaceEffectGetHit { char pad00[0x40]; NiTPrimitiveArray_ImageSpaceTe
 uint64_t ImageSpaceEffectGetHit_ReturnTextures(ImageSpaceEffectGetHit* self)
 {
     uint64_t result;
-    const uint16_t value151 = self->pTextures.m_usSize;
-    if (!(static_cast<uint16_t>(2) < value151)) {
+    if (!(static_cast<uint16_t>(2) < self->pTextures.m_usSize)) {
         self->pTextures.m_usSize = static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint64_t>(2) + 0x1));
     } else {
         const uint64_t value281 = reinterpret_cast<uint64_t>(self->pTextures.m_pBase);
@@ -391,8 +378,7 @@ uint64_t ImageSpaceEffectGetHit_ReturnTextures(ImageSpaceEffectGetHit* self)
     }
     const uint64_t value441 = reinterpret_cast<uint64_t>(self->pTextures.m_pBase);
     *reinterpret_cast<uint64_t*>(value441 + 0x10) = static_cast<uint64_t>(0);
-    const uint16_t value541 = self->pTextures.m_usSize;
-    if (!(static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint64_t>(2) + 0x1)) < value541)) {
+    if (!(static_cast<uint16_t>(static_cast<uint32_t>(static_cast<uint64_t>(2) + 0x1)) < self->pTextures.m_usSize)) {
         self->pTextures.m_usSize = 4;
         const uint64_t value701 = reinterpret_cast<uint64_t>(self->pTextures.m_pBase);
         *reinterpret_cast<uint64_t*>(value701 + 0x18) = static_cast<uint64_t>(0);
@@ -464,10 +450,10 @@ bool ImageSpaceEffectGetHit::UpdateParams(ImageSpaceEffectParam*)
 {
     ImageSpaceShaderParam* pparam = pEffectParamList_m_pBase->pShaderParam;
     float ftime = BSShaderManager_St_fTimerValues_0 * 0.00027777778f * 6.28318f;
-    float fStrength = ImageSpaceManager_pInstance->kCurrentEOFData.kModData.fDataA[5];
+    float famplitude = ImageSpaceManager_pInstance->kCurrentEOFData.kModData.fDataA[5];
     pparam->SetPixelConstant(0, 0.0f, 0.0f, ImageSpaceEffectGetHit_fBlurAmount * ImageSpaceEffectGetHit_fTriggerValue, ImageSpaceEffectGetHit_fTriggerValue);
 
-    pparam->SetPixelConstant(1, sinf(ftime) * fStrength, cosf(ftime) * fStrength, 1.0f, 1.0f);
+    pparam->SetPixelConstant(1, sinf(ftime) * famplitude, cosf(ftime) * famplitude, 1.0f, 1.0f);
 
     ImageSpaceEffectBlur_fBlurRadius = 2.0f;
     return true;
@@ -485,11 +471,7 @@ void* ImageSpaceEffectGetHit_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectGetHit_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

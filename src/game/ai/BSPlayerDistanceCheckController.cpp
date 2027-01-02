@@ -1,6 +1,6 @@
 // Functions of game/ai/BSPlayerDistanceCheckController in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include "NiRefObject.h"
 #include <stdint.h>
@@ -15,6 +15,7 @@
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
+#include "types/BSPlayerDistanceCheckController.h"
 
 // @f4 0x140e91230  bsmain/BSModelDB.h:365
 TwoPointers* BSPlayerDistanceCheckController_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -104,7 +105,6 @@ class NiTimeController : public NiObject
 public:
     NiTimeController() throw();
 
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
     void CopyMembers(NiTimeController* apDest, NiCloningProcess& kCloning);
 
     struct Flags
@@ -182,7 +182,7 @@ uint64_t * BSPlayerDistanceCheckController_ctor(uint64_t *self)
   self[9] = 0xbf800000bf800000;
   *(uint32_t *)(self + 10) = 0xbf800000;
   self[0xb] = 0;
-  *(uint16_t *)(self + 2) |= 0x100;
+  ((BSPlayerDistanceCheckController*)self)->m_uFlags.Flags |= 0x100;
   return self;
 }
 
@@ -382,13 +382,6 @@ bool BSPlayerDistanceCheckController_lambda_9ed24e1d_helper_func_cdecl(ManagedOb
 
 // @f4 0x140e91910
 namespace ns_BSPlayerDistanceCheckController_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 // The base class destructor, called on this object.
 void NiTimeController_dtor(void* object);
 
@@ -405,9 +398,7 @@ void* BSPlayerDistanceCheckController::BSPlayerDistanceCheckController_scalar_de
 {
 	this->BSPlayerDistanceCheckController::~BSPlayerDistanceCheckController();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }

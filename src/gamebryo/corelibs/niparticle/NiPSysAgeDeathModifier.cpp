@@ -9,6 +9,9 @@
 #include "types/NiPSysSpawnModifier.h"
 #include "types/NiRTTI.h"
 #include "shared/NiBinaryStream.h"
+#include "types/NiPSysAgeDeathModifier.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141c69ee0  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:104
 namespace ns_NiPSysAgeDeathModifier_CreateClone {
@@ -30,13 +33,8 @@ struct NiPSysAgeDeathModifier
 
 extern void* NiPSysAgeDeathModifier_vftable;  // NiPSysAgeDeathModifier vtable
 
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, unsigned int size, unsigned int alignment, bool aligned);
 void NiPSysModifier_ctor(void* memory);
 void NiPSysModifier_CopyMembers(void* self, void* clone, void* cloning);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
 
 struct ContextSave_NiPSysAgeDeathModifier_CreateClone
 {
@@ -48,9 +46,7 @@ struct ContextSave_NiPSysAgeDeathModifier_CreateClone
 NiObject* NiPSysAgeDeathModifier_CreateClone(NiPSysAgeDeathModifier* self, NiCloningProcess& kCloning)
 {
 	ContextSave_NiPSysAgeDeathModifier_CreateClone save(0x3E);
-	if (MemoryManager_Instance_uiinitFence != 2)
-		MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-	void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(NiPSysAgeDeathModifier), 0, false);
+	void* memory = operator new(sizeof(NiPSysAgeDeathModifier));
 	NiPSysAgeDeathModifier* clone;
 	if (memory) {
 		NiPSysModifier_ctor(memory);
@@ -129,9 +125,9 @@ void NiPSysModifier_LoadBinary(NiPSysAgeDeathModifier* self, NiStream* stream);
 void NiPSysAgeDeathModifier_LoadBinary(NiPSysAgeDeathModifier* self, NiStream& kStream)
 {
 	NiPSysModifier_LoadBinary(self, &kStream);
-	char value;
-	StreamRead(&kStream, &value, 1);
-	self->m_bSpawnOnDeath = value != 0;
+	char bSpawnOnDeath;
+	StreamRead(&kStream, &bSpawnOnDeath, 1);
+	self->m_bSpawnOnDeath = bSpawnOnDeath != 0;
 	NiStream_ReadLinkID(&kStream);
 	self->m_uiOrder = 0;
 }
@@ -177,18 +173,7 @@ void NiPSysAgeDeathModifier_RegisterStreamables(void)
 }
 
 // @f4 0x141c6a0b0  gamebryo/corelibs/niparticle/NiPSysAgeDeathModifier.cpp:167
-class OutputStream {
-public:
-    virtual void Unk00();
-    virtual void Unk01();
-    virtual void Unk02();
-    virtual void Unk03();
-    virtual void Unk04();
-    virtual void Unk05();
-    virtual uint64_t DoWrite(const void* data, uint64_t size);
-
-    uint64_t m_uiAbsoluteCurrentPos;
-};
+class OutputStream;
 
 class SaveContext {
 public:
@@ -331,9 +316,9 @@ NiPSysAgeDeathModifier_ctor_char(uint64_t *self,uint64_t pcName,uint8_t bSpawnOn
   uint64_t value1 = BSFixedString_ctor_char((uint64_t)(auStackX_8));
   NiPSysModifier_ctor_BSFixedString((uint64_t)(self),value1,(uint64_t)(0));
   BSFixedString_dtor((uint64_t)(auStackX_8));
-  *(uint8_t *)(self + 6) = bSpawnOnDeath;
+  reinterpret_cast<uint8_t&>(reinterpret_cast<NiPSysAgeDeathModifier*>(self)->m_bSpawnOnDeath) = bSpawnOnDeath;
   *self = (uint64_t)NiPSysAgeDeathModifier_vftable;
-  self[7] = pkSpawnModifier;
+  reinterpret_cast<uint64_t&>(reinterpret_cast<NiPSysAgeDeathModifier*>(self)->m_pkSpawnModifier) = pkSpawnModifier;
   return self;
 }
 
@@ -444,7 +429,6 @@ void CreateNS_NiPSysAgeDeathModifier_Create(void)
 // @f4 0x141c6a5d0
 extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
 void MemoryManager_UpdateInitState(void*, void*);
 void NiPSysModifier_dtor(void*, int);
 
@@ -453,11 +437,7 @@ void* NiPSysAgeDeathModifier_scalar_deleting_dtor(void* apArg1, int apArg2)
     NiPSysModifier_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

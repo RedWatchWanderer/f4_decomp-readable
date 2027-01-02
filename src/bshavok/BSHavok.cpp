@@ -1,10 +1,13 @@
 // Functions of bshavok/BSHavok in the original source (src: PDB 1.10.155).
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include <stdint.h>
 #include "hkPlanarPrelude.h"
 #include <string.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "BSSpinLock.h"
 #include <windows.h>
@@ -18,6 +21,9 @@
 #include "shared/NoOpPreviousValueFunctor.h"
 #include "layout/BSTTuple_bhkThreadMemoryRouter.h"
 #include "BSTScatterTable.h"
+#include "BSTSmartPointer.h"
+#include "BSIntrusiveRefCounted.h"
+#include "BSTSingletonSDM.h"
 
 // @f4 0x141dbacf0  bshavok/bshavok.cpp:110
 namespace ns_BSHavok_InitSDM {
@@ -57,10 +63,9 @@ void InitializeHavokSystem()
 // @f4 0x141dbad60  bshavok/bshavok.cpp:118
 namespace ns_BSHavok_KillSDM {
 struct HavokThreadMemorySink {
-    virtual void Destroy(uint32_t flags);
+    virtual ~HavokThreadMemorySink();
 };
 
-extern HavokThreadMemorySink* BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink;  // the current instance
 
 void bhkWorld_QuitSystem();
 
@@ -68,10 +73,7 @@ void bhkWorld_QuitSystem();
 // bhkWorld_QuitSystem.
 void BSHavok_KillSDM()
 {
-    if (BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink) {
-        BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink->Destroy(0);
-        BSTSingletonSDMBase_pinstanceS_HavokThreadMemorySink = 0;
-    }
+    BSTSingletonSDM<HavokThreadMemorySink, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     bhkWorld_QuitSystem();
 }
 }   // namespace ns_BSHavok_KillSDM
@@ -307,11 +309,6 @@ bool BSTScatterTableKernel_GetAt_BSThread(BSTScatterTableKernel* table, BSTScatt
 namespace ns_BSTScatterTableBase_KillTable_BSThread {
 struct RefCountedBlock;
 void bhkThreadMemoryRouter_dtor(RefCountedBlock*);
-void MemoryManager_Deallocate(void*,void*,bool);
-void MemoryManager_UpdateInitState(void*,int*);
-
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 struct BSTScatterTableEntry {
     void* Key;
@@ -346,9 +343,7 @@ void BSTScatterTableBase_KillTable_BSThread(BSTScatterTableBase* table, Callback
                 if (object != nullptr && _InterlockedDecrement((long*)object) == 0)
                 {
                     bhkThreadMemoryRouter_dtor((RefCountedBlock*)object);
-                    if (MemoryManager_Instance_uiinitFence != 2)
-                        MemoryManager_UpdateInitState((void*)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                    MemoryManager_Deallocate((void*)&MemoryManager_Instance_cbuffer, object, 0);
+                    operator delete(object);
                 }
             }
             ++pentry;
@@ -508,10 +503,6 @@ unsigned char BSTScatterTableBase_SetAtImpl_NoOpPreviousValueFunctor(EntryOwner*
 namespace ns_BSTScatterTableDefaultKVStorage_dtor_BSThread {
 // Releases a reference-counted object held at offset 8 and frees it when the count reaches zero.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
 struct bhkThreadMemoryRouter {
     volatile long uiRefCount;
 };
@@ -528,10 +519,7 @@ void BSTScatterTableDefaultKVStorage_dtor_BSThread(BSTScatterTableDefaultKVStora
     bhkThreadMemoryRouter* data = holder->Value_First;
     if (data && _InterlockedDecrement(&data->uiRefCount) == 0) {
         bhkThreadMemoryRouter_dtor(data);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(data, false);
+        MemoryManager::Instance().Deallocate(data, false);
     }
 }
 }   // namespace ns_BSTScatterTableDefaultKVStorage_dtor_BSThread
@@ -540,12 +528,6 @@ void BSTScatterTableDefaultKVStorage_dtor_BSThread(BSTScatterTableDefaultKVStora
 namespace ns_BSTScatterTableEntry_dtor_BSThread {
 // BSTScatterTableEntry_dtor_BSThread: clears the cached pointer and drops the shared block's reference; the last
 // reference tears down the block and returns the block to the small-block pool.
-
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 
 struct bhkThreadMemoryRouter
 {
@@ -570,10 +552,7 @@ void BSTScatterTableEntry::BSTScatterTableEntry_dtor_BSThread()
     pNext = 0;
     if (shared && _InterlockedDecrement(&shared->uiRefCount) == 0) {
         shared->bhkThreadMemoryRouter_dtor();
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, shared, 0);
+        MemoryManager::Instance().Deallocate(shared, false);
     }
 }
 }   // namespace ns_BSTScatterTableEntry_dtor_BSThread
@@ -615,8 +594,6 @@ namespace ns_BSTSmartPointer_dtor_bhkThreadMemoryRouter {
 struct RefCountedBlock;
 
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 // Intrusive reference count of the block released below.
 struct LocalRefCountedBlock
@@ -624,8 +601,6 @@ struct LocalRefCountedBlock
     volatile long uiRefCount;
 };
 void bhkThreadMemoryRouter_dtor(RefCountedBlock*);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Drops the count of the held block; the last owner runs its finaliser and
 // hands the block to the default allocator.
@@ -640,22 +615,15 @@ void BSTSmartPointer_dtor_bhkThreadMemoryRouter(LocalRefCountedBlock** slot)
 
     bhkThreadMemoryRouter_dtor((RefCountedBlock*)object);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_BSTSmartPointer_dtor_bhkThreadMemoryRouter
 
 // @f4 0x141dbba40
 namespace ns_BSTTuple_dtor_bhkThreadMemoryRouter {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void bhkThreadMemoryRouter_dtor(RefCountedBlock* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Drops the count of the held block; the last owner runs its finaliser and
 // hands the block to the default allocator.
@@ -670,10 +638,7 @@ void BSTTuple_dtor_bhkThreadMemoryRouter(RefCountedBlock** slot)
 
     bhkThreadMemoryRouter_dtor(object);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_BSTTuple_dtor_bhkThreadMemoryRouter
 
@@ -681,8 +646,6 @@ void BSTTuple_dtor_bhkThreadMemoryRouter(RefCountedBlock** slot)
 namespace ns_HavokThreadMemorySink_dtor {
 extern unsigned char HavokThreadMemorySink_vftable[];  // HavokThreadMemorySink vftable
 extern unsigned char BSTEventSink_BSThreadEvent_ThreadEvent_vftable[];  // BSTEventSink<BSThreadEvent::ThreadEvent> vftable
-extern unsigned char MemoryManager_Instance_cbuffer[];  // MemoryManager buffer
-extern unsigned MemoryManager_Instance_uiinitFence;         // MemoryManager init fence
 extern unsigned HavokThreadMemorySink_HavokThreadMemoryMap_uiSize;         // thread-memory map size
 extern unsigned HavokThreadMemorySink_HavokThreadMemoryMap_uiFree;         // thread-memory map free count
 extern unsigned HavokThreadMemorySink_HavokThreadMemoryMap_uiLastFree;         // thread-memory map last free count
@@ -695,8 +658,6 @@ extern "C" __declspec(thread) int etMemContextS;
 extern void BSThreadEvent_UnregisterSink(void* apSink);                        // BSThreadEvent::UnregisterSink
 extern void BSTScatterTableKernel_NoOpFunctor_BSThread(void* apKey, void* apValue);          // map slot functor
 extern void bhkThreadMemoryRouter_dtor(void* apRouter);                      // bhkThreadMemoryRouter::~bhkThreadMemoryRouter
-extern void MemoryManager_UpdateInitState(void* apBuffer, void* apFence);       // MemoryManager::UpdateInitState
-extern void MemoryManager_Deallocate(void* apBuffer, void* apObject, bool abZero); // MemoryManager::Deallocate
 
 // One slot of the thread-memory router map.  src: PDB 1.10.155
 struct RouterTableEntry
@@ -747,9 +708,7 @@ void HavokThreadMemorySink_dtor(HavokThreadMemorySink* self)
                         _InterlockedDecrement((long*)pRouter) == 0)
                     {
                         bhkThreadMemoryRouter_dtor(pRouter);
-                        if (MemoryManager_Instance_uiinitFence != 2)
-                            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pRouter, false);
+                        MemoryManager::Instance().Deallocate(pRouter, false);
                     }
                 }
                 ++pTable;
@@ -781,11 +740,7 @@ struct BSTSmartPointer_bhkThreadMemoryRouter {
     bhkThreadMemoryRouter* pPtr;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
 void bhkThreadMemoryRouter_dtor(bhkThreadMemoryRouter* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
 BSTSmartPointer_bhkThreadMemoryRouter* BSTSmartPointer_operator_assign_BSHavok(BSTSmartPointer_bhkThreadMemoryRouter* handle, BSTSmartPointer_bhkThreadMemoryRouter* aRhs)
@@ -798,9 +753,7 @@ BSTSmartPointer_bhkThreadMemoryRouter* BSTSmartPointer_operator_assign_BSHavok(B
         handle->pPtr = incoming;
         if (previous && _InterlockedDecrement(&previous->uiRefCount) == 0) {
             bhkThreadMemoryRouter_dtor(previous);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(previous, false);
+            MemoryManager::Instance().Deallocate(previous, false);
         }
     }
     return handle;
@@ -811,14 +764,8 @@ BSTSmartPointer_bhkThreadMemoryRouter* BSTSmartPointer_operator_assign_BSHavok(B
 namespace ns_BSTSmartPointer_operator_assign_BSHavok_2 {
 // Intrusive ref-counted smart pointer assignment (refcount at offset 0); frees the old object when its count reaches zero.
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* a_manager, int* a_state);
-
-struct bhkThreadMemoryRouter
-{
-    volatile long uiRefCount;
-};
+struct bhkThreadMemoryRouter : public BSIntrusiveRefCounted
+{};
 
 void bhkThreadMemoryRouter_dtor(bhkThreadMemoryRouter* a_object);
 
@@ -831,16 +778,10 @@ BSTSmartPointer_bhkThreadMemoryRouter* BSTSmartPointer_operator_assign_BSHavok_2
 {
     bhkThreadMemoryRouter* old = a_this->pPtr;
     if (apRhs != old) {
-        if (apRhs) {
-            _InterlockedIncrement(&apRhs->uiRefCount);
-        }
-        a_this->pPtr = apRhs;
+        a_this->pPtr = BSTSmartPointerIntrusiveRefCount<bhkThreadMemoryRouter>::Acquire(apRhs);
         if (old && _InterlockedDecrement(&old->uiRefCount) == 0) {
             bhkThreadMemoryRouter_dtor(old);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Instance_cbuffer.Deallocate(old, false);
+            MemoryManager::Instance().Deallocate(old, false);
         }
     }
     return a_this;
@@ -899,10 +840,6 @@ struct bhkThreadMemoryRouter
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 void* bhkThreadMemoryRouter_dtor(void*, int);
 
 BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_BSThread(BSTScatterTableEntry* apArg1, int apArg2)
@@ -914,20 +851,12 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_BSThread(BSTScat
         if (_InterlockedDecrement((long*)&value->uiRefCount) == 0)
         {
             bhkThreadMemoryRouter_dtor(value, apArg2);
-            if (MemoryManager_Instance_uiinitFence != 2)
-            {
-                MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, value, 0);
+            MemoryManager::Instance().Deallocate(value, false);
         }
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        MemoryManager::Instance().Deallocate(apArg1, false);
     }
     return apArg1;
 }
@@ -935,10 +864,6 @@ BSTScatterTableEntry* BSTScatterTableEntry_scalar_deleting_dtor_BSThread(BSTScat
 
 // @f4 0x141dbbe20
 namespace ns_HavokThreadMemorySink_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void HavokThreadMemorySink_dtor(void*, int);
 
 void* HavokThreadMemorySink_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -946,11 +871,7 @@ void* HavokThreadMemorySink_scalar_deleting_dtor(void* apArg1, int apArg2)
     HavokThreadMemorySink_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -958,10 +879,6 @@ void* HavokThreadMemorySink_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141dbbe80
 namespace ns_bhkThreadMemoryRouter_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkThreadMemoryRouter_dtor(void*, int);
 
 void* bhkThreadMemoryRouter_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -969,11 +886,7 @@ void* bhkThreadMemoryRouter_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkThreadMemoryRouter_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1027,11 +940,10 @@ uint64_t BSTScatterTableKernel_GetAt_BSThread(uint64_t, uint64_t, uint32_t, uint
 uint64_t BSTScatterTableBase_GetAtImpl_BSThread(uint64_t self, uint64_t aKey, uint64_t aValue)
 {
     uint32_t outputValue1;
-    const uint64_t value1 = *reinterpret_cast<const uint64_t*>(aKey);
-    BSCRC32_GenerateCRC_uint64(reinterpret_cast<uintptr_t>(&outputValue1), value1, 0);
+    BSCRC32_GenerateCRC_uint64(reinterpret_cast<uintptr_t>(&outputValue1), *reinterpret_cast<const uint64_t*>(aKey), 0);
     const uint32_t value3 = outputValue1;
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self + 0x1018);
-    const uint64_t callResult2 = BSTScatterTableKernel_GetAt_BSThread(self, value4, value3, aKey, aValue);
+    const uint64_t table = *reinterpret_cast<const uint64_t*>(self + 0x1018);
+    const uint64_t callResult2 = BSTScatterTableKernel_GetAt_BSThread(self, table, value3, aKey, aValue);
     return callResult2;
 }
 
@@ -1050,9 +962,9 @@ BSTScatterTableEntry* BSTScatterTableKernel_GetNewEntry_BSThread(HashTable* tabl
     BSTScatterTableEntry* presult = 0;
     uint32_t count = table->freeCount;
     if (count != 0) {
-        uint32_t mask = table->capacity - 1;
+        uint32_t uimask = table->capacity - 1;
         do {
-            table->freeCursor = (table->freeCursor - 1) & mask;
+            table->freeCursor = (table->freeCursor - 1) & uimask;
             BSTScatterTableEntry* pentry = &apTable[table->freeCursor];
             if (!pentry->pNext)
                 presult = pentry;
@@ -1204,28 +1116,18 @@ void BSTScatterTableBase::BSTScatterTableBase_Rehash_BSThread()
 
 // @f4 0x141dbc700  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_bhkThreadMemoryRouter_Release {
-class MemoryManager;
-
 struct bhkThreadMemoryRouter {
     volatile long uiRefCount;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void bhkThreadMemoryRouter_dtor(bhkThreadMemoryRouter* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
 void ReleaseReferencedResourceStorage(bhkThreadMemoryRouter* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         bhkThreadMemoryRouter_dtor(apPtr);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_bhkThreadMemoryRouter_Release
@@ -1317,8 +1219,7 @@ void BSTSmartPointer_operator_assign_BSHavok();
 void BSTTuple_Set(Object* apThis, BSTTuple* aRhs)
 {
 	BSTSmartPointer_operator_assign_BSHavok();
-	unsigned int v0 = aRhs->Second;
-	apThis->Second = v0;
+	apThis->Second = aRhs->Second;
 }
 }   // namespace ns_BSTTuple_Set
 

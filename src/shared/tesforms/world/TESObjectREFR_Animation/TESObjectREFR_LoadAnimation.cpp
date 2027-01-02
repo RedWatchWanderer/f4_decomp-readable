@@ -15,27 +15,9 @@
 #include "NiAVObject.h"
 #include "types/BaseExtraList.h"
 #include "enums/EXTRA_DATA_TYPE.h"
+#include "MemoryManager.h"
 
 // src: PC_PDB_2019 0x140430040
-
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer[];
-
-class MemoryManager {
-public:
-    void Deallocate(void* apMemory, bool abAligned);
-
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
 
 template <class T, int N, class Policy>
 class BSStringT {
@@ -352,7 +334,7 @@ public:
 
     void ForEachBipedObject(LoadBipedObjectsFunctor& arFunctor);
 
-    __forceinline void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
+    __forceinline void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     long iRefCount;
 };

@@ -60,36 +60,6 @@ namespace ns_computeSurfaceVelocity {
 
 
 
-class hknpMaterial
-{
-public:
-    hkStringPtr m_name;
-    hkUint32 m_isExclusive;
-    hkUint32 m_flags;
-    hkUint8 m_triggerType;
-    hkUFloat8 m_triggerManifoldTolerance;
-    hkHalf m_dynamicFriction;
-    hkHalf m_staticFriction;
-    hkHalf m_restitution;
-    hkUint8 m_frictionCombinePolicy;
-    hkUint8 m_restitutionCombinePolicy;
-    hkHalf m_weldingTolerance;
-    float m_maxContactImpulse;
-    float m_fractionOfClippedImpulseToApply;
-    hkUint8 m_massChangerCategory;
-    hkHalf m_massChangerHeavyObjectFactor;
-    hkHalf m_softContactForceFactor;
-    hkHalf m_softContactDampFactor;
-    hkUFloat8 m_softContactSeperationVelocity;
-    hkRefPtr<hknpSurfaceVelocity> m_surfaceVelocity;
-};
-
-class hknpBody
-{
-public:
-    hkTransformf m_transform;
-};
-
 struct hknpCdBodyBase
 {
     const hknpBody* m_body;
@@ -147,11 +117,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hknpSurfaceVelocityModifier_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 8);
   }
 }
 }   // namespace ns_hknpSurfaceVelocityModifier_operator_delete

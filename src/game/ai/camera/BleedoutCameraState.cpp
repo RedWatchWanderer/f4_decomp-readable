@@ -100,7 +100,7 @@ public:
 extern PlayerCharacter *pPlayer;
 
 namespace BGSBodyPartDefs {
-enum LIMB_ENUM { LIMB_NONE = 0 };
+enum LIMB_ENUM { LIMB_TORSO };
 }
 namespace ActorUtils {
 NiAVObject *GetBodyPart3D(const Actor &arActor, const BGSBodyPartDefs::LIMB_ENUM &arePart, bool abCheckFirst,
@@ -150,7 +150,7 @@ void BleedoutCameraState::Begin() {
   BSAudioManager_QInstance()->GetSoundHandleByName(ActiveSound, sDeathCameraEffect_uValue_str, 0.0f, 0x802, 0);
   ActiveSound.Play();
   pPlayer->Show1stPerson(false);
-  BGSBodyPartDefs::LIMB_ENUM part = BGSBodyPartDefs::LIMB_NONE;
+  BGSBodyPartDefs::LIMB_ENUM part = BGSBodyPartDefs::LIMB_TORSO;
   spAnimatedBone = ActorUtils::GetBodyPart3D(*pPlayer, part, false, false);
 }
 }   // namespace ns_BleedoutCameraState_Begin
@@ -158,13 +158,7 @@ void BleedoutCameraState::Begin() {
 // @f4 0x141242650  game/ai/camera/BleedoutCameraState.cpp:60
 namespace ns_BleedoutCameraState_End {
 // src: modding community (NiRefObject: reference count at 0x08)
-struct NiAVObject
-{
-    virtual ~NiAVObject();
-    virtual void DeleteThis(); // slot 1
-
-    volatile long m_uiRefCount; // 0x08
-};
+struct NiAVObject : public NiRefObject {};
 
 extern void* BSTSingletonSDMBase_pinstanceS_VATS; // the player camera
 
@@ -190,22 +184,14 @@ public:
     virtual void End(); // slot 10
 
     uint8_t                unk008[0x178];
-    NiAVObject* spAnimatedBone; // 0x180
+    NiPointer<NiAVObject> spAnimatedBone; // 0x180
     uint8_t                effect[0x10]; // 0x188
 };
 
 // Virtual slot 10: drops the target, resets the camera offset, stops the effect and resets the camera.
 void BleedoutCameraState::End()
 {
-    NiAVObject* old = spAnimatedBone;
-    if (old)
-    {
-        spAnimatedBone = NULL;
-        if (_InterlockedDecrement(&old->m_uiRefCount) == 0)
-        {
-            old->DeleteThis();
-        }
-    }
+    spAnimatedBone = 0;
     if (BSTSingletonSDMBase_pinstanceS_VATS)
     {
         VATS_SetMagicTimeSlowdown(BSTSingletonSDMBase_pinstanceS_VATS, 0.0f, 0.0f);

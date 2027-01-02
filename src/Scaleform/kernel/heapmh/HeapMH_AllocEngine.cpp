@@ -11,17 +11,9 @@
 namespace ns_Scaleform_HeapMH_AllocEngineMH_ctor {
 namespace Scaleform
 {
-class SysAlloc
-{
-public:
-    unsigned char m_pad_0000[8];
-};
+class SysAlloc;
 
-class MemoryHeapMH
-{
-public:
-    unsigned char m_pad_0000[216];
-};
+class MemoryHeapMH;
 
 namespace HeapMH
 {
@@ -289,7 +281,7 @@ namespace ns_Scaleform_HeapMH_AllocEngineMH_Free_PageMH {
 namespace Scaleform {
 namespace HeapMH {
 
-struct PageMH { char pad[0x20]; };
+struct PageMH;
 
 struct MagicHeader
 {
@@ -540,9 +532,8 @@ void Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_PageMH(Object* apThis, u
 	info->Node = 0;
 	info->UsableSize = 0;
 	unsigned __int64 k182 = Scaleform_HeapMH_AllocBitSet2MH_GetUsableSize(&apThis->k18);
-	unsigned __int64 v0 = k182;
 	info->Page = page;
-	info->UsableSize = v0;
+	info->UsableSize = k182;
 }
 }   // namespace ns_Scaleform_HeapMH_AllocEngineMH_GetPageInfoWithSize_PageMH
 
@@ -597,13 +588,7 @@ namespace HeapMH {
 
 struct NodeMH;
 
-struct PageMH
-{
-    void* pPrev;
-    void* pNext;
-    void* pHeap;
-    unsigned char* Start;
-};
+struct PageMH;
 
 struct PageInfoMH_11f650
 {
@@ -916,7 +901,7 @@ struct PageMH
 struct RootMH
 {
     uint8_t pad0[0x8];
-    unsigned char m8;
+    unsigned char RootLock;
 };
 
 extern RootMH* Scaleform_HeapMH_GlobalRootMH;
@@ -953,7 +938,7 @@ void AllocEngineMH::freePage(PageMH* page, bool globalLocked)
     }
     else
     {
-        LockGuard guard(&Scaleform_HeapMH_GlobalRootMH->m8);
+        LockGuard guard(&Scaleform_HeapMH_GlobalRootMH->RootLock);
         Scaleform_HeapMH_AllocBitSet2MH_ReleasePage(&Allocator, page->Start);
         page->pPrev->pNext = page->pNext;
         page->pNext->pPrev = page->pPrev;

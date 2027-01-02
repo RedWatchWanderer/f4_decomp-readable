@@ -13,6 +13,7 @@
 #include <new>
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include "shared/BSDataBufferHeapAllocator.h"
 #include "shared/BSTDataBuffer.h"
@@ -182,30 +183,30 @@ namespace BGSMod
         // src: PC_PDB_2019 0x14004a320
         bool Data::Compare(const Data& arData) const
         {
-            bool bDiffers = false;
+            bool bdifferent = false;
             if (uiAttachmentCount != arData.uiAttachmentCount)
-                bDiffers = true;
+                bdifferent = true;
             else if (uiPropertyModCount != arData.uiPropertyModCount)
-                bDiffers = true;
+                bdifferent = true;
             else
             {
                 unsigned int i = 0;
-                while (!bDiffers && i < uiAttachmentCount)
+                while (!bdifferent && i < uiAttachmentCount)
                 {
                     if (AttachmentA[i] == arData.AttachmentA[i])
-                        bDiffers = false;
+                        bdifferent = false;
                     else
-                        bDiffers = true;
+                        bdifferent = true;
                     ++i;
                 }
                 i = 0;
-                while (!bDiffers && i < uiPropertyModCount)
+                while (!bdifferent && i < uiPropertyModCount)
                 {
-                    bDiffers = PropertyModA[i].Compare(arData.PropertyModA[i]);
+                    bdifferent = PropertyModA[i].Compare(arData.PropertyModA[i]);
                     ++i;
                 }
             }
-            return bDiffers;
+            return bdifferent;
         }
     }
 }
@@ -884,11 +885,7 @@ namespace BGSMod
 {
 namespace Property
 {
-class BridgeI
-{
-public:
-    virtual void Unk00() = 0;
-};
+class BridgeI;
 
 class Mod
 {
@@ -3033,11 +3030,11 @@ void BSTObjectArenaScrapAllocBase_ctor(void*);
 struct Object
 {
     uint8_t pad0[0x8];
-    void* field1;
-    void* field2;
+    void* pHead;
+    void* ppTail;
     void* field3;
     void* field4;
-    void* field5;
+    void* pCurrAddPos;
     void* field6;
     int32_t field7;
 };
@@ -3048,9 +3045,9 @@ void* BSTObjectArena_ctor_Instance(void* apArg1)
     Object* obj = static_cast<Object*>(apArg1);
     obj->field3 = nullptr;
     obj->field4 = nullptr;
-    obj->field1 = nullptr;
-    obj->field2 = (uint8_t*)apArg1 + 8;
-    obj->field5 = nullptr;
+    obj->pHead = nullptr;
+    obj->ppTail = (uint8_t*)apArg1 + 8;
+    obj->pCurrAddPos = nullptr;
     obj->field6 = nullptr;
     obj->field7 = 0;
     return apArg1;
@@ -3250,12 +3247,23 @@ struct Instance {
 template unsigned int BSTArray<ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Add::Instance, BSScrapArrayAllocator>::Add(const ns_BSTArray_BGSMod_Attachment_Instance_BSScrapArrayAllocator_Add::Instance&);
 
 // @f4 0x14004e1b0  bscore/BSTObjectArena.h:176
+namespace BGSMod
+{
+namespace Attachment
+{
+struct Instance
+{
+    uint64_t pMod; // +0x0
+};
+}
+}
+
 extern "C" void* BSTObjectArena_Reserve_Instance(void*);
 struct S { char pad[0x38]; uint32_t Size; };
 uint32_t BSTObjectArena_Add_Instance(S* self, uint64_t* arElem)
 {
     uint64_t* p = (uint64_t*)BSTObjectArena_Reserve_Instance(self);
-    if (p) { p[0] = arElem[0]; p[1] = arElem[1]; }
+    if (p) { p[0] = reinterpret_cast<BGSMod::Attachment::Instance*>(arElem)->pMod; p[1] = arElem[1]; }
     return self->Size - 1;
 }
 
@@ -3488,19 +3496,12 @@ struct BSTDataBuffer_2_BSDataBufferHeapAllocator
     uint32_t uiSize;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* counter);
-
 void BSTDataBuffer_2_BSDataBufferHeapAllocator_FreeBuffer(BSTDataBuffer_2_BSDataBufferHeapAllocator* object)
 {
     void* allocation = object->pBuffer;
     if (allocation != NULL)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Instance_cbuffer.Deallocate(allocation, false);
+        ourFree(allocation);
     }
     object->pBuffer = NULL;
     object->uiSize = 0;
@@ -3810,12 +3811,6 @@ char* BSTDataBuffer<2, BSDataBufferHeapAllocator>::_AllocateBlock(unsigned char 
 
 // @f4 0x14004eb70  bsmain/bsdatabuffer.h:306
 namespace ns_BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint64_t MemoryManager_Instance_cbuffer;
-
-void MemoryManager_UpdateInitState(uint64_t* heap, int* state);
-void* MemoryManager_Allocate(uint64_t* heap, size_t size, int alignment, int flags);
-
 struct BSTDataBuffer_2_BSDataBufferHeapAllocator
 {
     uint32_t* pBuffer;
@@ -3831,10 +3826,7 @@ void BSTDataBuffer_2_BSDataBufferHeapAllocator_AllocateBuffer(BSTDataBuffer_2_BS
 
     uint32_t size = auiSize + 8;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    uint32_t* data = (uint32_t*)MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, 0);
+    uint32_t* data = (uint32_t*)ourMalloc(size);
     buffer->pBuffer = data;
 
     uint32_t* end;

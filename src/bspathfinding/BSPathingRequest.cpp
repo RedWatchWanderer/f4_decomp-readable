@@ -2,6 +2,9 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #define NIPOINT3_SPECIAL_MEMBERS
 #define NIPOINT3COPY_SPECIAL_MEMBERS
+#define BSTSMARTPOINTER_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTEDINC_SPECIAL_MEMBERS
+#define BSINTRUSIVEREFCOUNTED_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
 #include "NiPoint3.h"
@@ -23,7 +26,7 @@
 #include "shared/FactoryCreator.h"
 #include "shared/StaticObject.h"
 #include "shared/BSPathingRequest.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/BSTDerivedCreator.h"
 #include "shared/BSPathingLockData.h"
 #include "BSFixedString.h"
@@ -43,6 +46,7 @@
 #include "types/BSPathingAvoidNode.h"
 #include "layout/BSPathingRequest.h"
 #include "BSTArray.inl"
+#include "BSTSmartPointer.h"
 
 class IMovementParameters;
 
@@ -215,26 +219,26 @@ struct BSPathingRequest
     ~BSPathingRequest();
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    unsigned char m10; // +0x10
+    unsigned char Start; // +0x10
     uint8_t pad11[0x47];
-    unsigned char m58; // +0x58
+    unsigned char Goal_Location; // +0x58
     uint8_t pad59[0x3f];
     BSPathingAvoidNodeArray* Restrictions_spAvoidNodeArray_m_pObject; // +0x98
     uint8_t pada0[0x30];
     BSPathingLockData* ActorAttributes_spLockData_pPtr; // +0xd0
     uint8_t padd8[0x8];
-    unsigned char me0; // +0xe0
+    unsigned char ActorAvoidanceParameters; // +0xe0
     uint8_t pade1[0x1f];
     IMovementParameters* spDefaultParameters_pPtr; // +0x100
     uint8_t pad108[0x18];
-    unsigned char m120; // +0x120
+    unsigned char OptionalStartArray; // +0x120
 };
 
 struct Object2
 {
     void* m0; // +0x0
     uint8_t pad8[0x8];
-    int m10; // +0x10
+    int iSize; // +0x10
 };
 
 struct IMovementParameters
@@ -261,17 +265,15 @@ void* MovementActorAvoidanceParameters_dtor(void*);
 BSPathingRequest::~BSPathingRequest()
 {
     this->m0 = BSPathingRequest_vftable;
-    Object2* sub = (Object2*)&this->m120;
+    Object2* sub = (Object2*)&this->OptionalStartArray;
     void* value9 = sub->m0;
     if (sub->m0 != 0)
     {
         void* value7 = sub->m0;
-        if (sub->m10 != 0)
+        if (sub->iSize != 0)
         {
-            int value2 = sub->m10;
-            void* value3 = sub->m0;
-            void* cur = value3;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            void* cur = sub->m0;
+            unsigned __int64 cur2 = (unsigned int)sub->iSize;
             do
             {
                 BSPathingLocation_dtor(cur);
@@ -281,34 +283,34 @@ BSPathingRequest::~BSPathingRequest()
             value7 = cur;
         }
         BSTArrayHeapAllocator_Deallocate(sub);
-        sub->m10 = 0;
+        sub->iSize = 0;
         value9 = value7;
     }
-    BSTArrayBase_dtor(&sub->m10);
+    BSTArrayBase_dtor(&sub->iSize);
     BSTArrayHeapAllocator_dtor(sub);
     if (this->spDefaultParameters_pPtr != 0)
     {
-        IMovementParameters* value12 = this->spDefaultParameters_pPtr;
+        IMovementParameters* defaultParameters = this->spDefaultParameters_pPtr;
         if (_InterlockedDecrement((long*)&this->spDefaultParameters_pPtr->uiRefCount) == 0)
         {
-            value12->vf0(1);
+            defaultParameters->vf0(1);
         }
     }
-    MovementActorAvoidanceParameters_dtor(&this->me0);
+    MovementActorAvoidanceParameters_dtor(&this->ActorAvoidanceParameters);
     if (this->ActorAttributes_spLockData_pPtr != 0)
     {
-        BSPathingLockData* value15 = this->ActorAttributes_spLockData_pPtr;
+        BSPathingLockData* lockData = this->ActorAttributes_spLockData_pPtr;
         if (_InterlockedDecrement((long*)&this->ActorAttributes_spLockData_pPtr->uiRefCount) == 0)
         {
-            value15->vf0(1);
+            lockData->vf0(1);
         }
     }
     if (this->Restrictions_spAvoidNodeArray_m_pObject != 0)
     {
         BSTArrayRefCounted_BSPathingAvoidNode_BSTArrayHeapAllocator_DecRefCount(this->Restrictions_spAvoidNodeArray_m_pObject);
     }
-    BSPathingLocation_dtor(&this->m58);
-    BSPathingLocation_dtor(&this->m10);
+    BSPathingLocation_dtor(&this->Goal_Location);
+    BSPathingLocation_dtor(&this->Start);
 }
 }   // namespace ns_BSPathingRequest_dtor
 
@@ -1456,38 +1458,13 @@ void BSTArray_BSPathingStart_BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* s
 // @f4 0x1424c3460  bssystem/BSTSmartPointer.h:194
 namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest {
 // A reference-counted object; slot 0 is its deleting destructor.
-struct BSPathingLockData {
+struct BSPathingLockData : public BSIntrusiveRefCounted {
     virtual ~BSPathingLockData();
-    long uiRefCount;  // 08
 };
-
-// NiPointer / BSTSmartPointer.
-struct BSTSmartPointer_BSPathingLockData {
-    BSPathingLockData* pPtr;
-
-    BSTSmartPointer_BSPathingLockData* BSTSmartPointer_operator_assign_BSPathingRequest(const BSTSmartPointer_BSPathingLockData& other);
-};
-
-// operator=: take a reference to the other pointer's object and release the old one.
-BSTSmartPointer_BSPathingLockData* BSTSmartPointer_BSPathingLockData::BSTSmartPointer_operator_assign_BSPathingRequest(const BSTSmartPointer_BSPathingLockData& aRhs)
-{
-    BSPathingLockData* newObject = aRhs.pPtr;
-    BSPathingLockData* ptmp = pPtr;
-    if (newObject != ptmp)
-    {
-        if (newObject != NULL)
-        {
-            _InterlockedIncrement(&newObject->uiRefCount);
-        }
-        pPtr = newObject;
-        if (ptmp != NULL && _InterlockedDecrement(&ptmp->uiRefCount) == 0)
-        {
-            delete ptmp;
-        }
-    }
-    return this;
-}
 }   // namespace ns_BSTSmartPointer_operator_assign_BSPathingRequest
+template const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingRequest::BSPathingLockData, BSTSmartPointerIntrusiveRefCount>&
+    BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingRequest::BSPathingLockData, BSTSmartPointerIntrusiveRefCount>::operator=(
+        const BSTSmartPointer<ns_BSTSmartPointer_operator_assign_BSPathingRequest::BSPathingLockData, BSTSmartPointerIntrusiveRefCount>&);
 
 // @f4 0x1424c34a0  bspathfinding/BSPathingActorAttributes.h:124
 struct SharedRefCount {
@@ -1603,12 +1580,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   AutoRegisterCreator<BSPathingRequest, BSTSmartPointerPathingFactoryManager<BSPathingRequest, 64>>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1616,10 +1587,7 @@ IBSTCreator<BSPathingRequest>* AutoRegisterCreator_BSPathingRequest_ScalarDeleti
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
@@ -1628,18 +1596,10 @@ IBSTCreator<BSPathingRequest>* AutoRegisterCreator_BSPathingRequest_ScalarDeleti
 // @f4 0x1424c3670
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSPathingRequest_BSTSmartPointerPathingFactoryManager {
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    operator delete(memory);
 }
 
 // Interface for objects that create instances of T.
@@ -1711,12 +1671,6 @@ public:
     virtual ~IBSTCreator() {}
 };
 
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-
 // src: RTTI, vtable slot 0 (the scalar deleting destructor) of
 //   BSTDerivedCreator<BSPathingRequest, BSPathingRequest>
 // The derived destructor is empty, so only the IBSTCreator vtable store remains.
@@ -1724,20 +1678,13 @@ IBSTCreator<BSPathingRequest>* BSTDerivedCreator_BSPathingRequest_ScalarDeleting
 {
     creator->IBSTCreator<BSPathingRequest>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, creator, 0);
+        operator delete(creator);
     }
     return creator;
 }
 
 // @f4 0x1424c3760
 namespace ns_BSPathingRequest_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSPathingRequest_dtor(void*, int);
 
 void* BSPathingRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1745,21 +1692,13 @@ void* BSPathingRequest_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSPathingRequest_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 }   // namespace ns_BSPathingRequest_scalar_deleting_dtor
 
 // @f4 0x1424c37c0
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void IPathBuilderTracker_dtor(void*, int);
 
 void* IPathBuilderTracker_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1767,21 +1706,13 @@ void* IPathBuilderTracker_scalar_deleting_dtor(void* apArg1, int apArg2)
     IPathBuilderTracker_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
 
 // @f4 0x1424c3820
 namespace ns_NullPathBuilderTracker_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void NullPathBuilderTracker_dtor(void*, int);
 
 void* NullPathBuilderTracker_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1789,11 +1720,7 @@ void* NullPathBuilderTracker_scalar_deleting_dtor(void* apArg1, int apArg2)
     NullPathBuilderTracker_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

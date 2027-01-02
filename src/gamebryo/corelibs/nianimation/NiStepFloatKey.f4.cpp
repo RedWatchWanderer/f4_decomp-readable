@@ -1,6 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/NiStepFloatKey in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "NiPoint3.h"
@@ -8,13 +9,6 @@
 
 // @f4 0x141c50dc0  gamebryo/corelibs/nianimation/NiStepFloatKey.cpp:128
 namespace ns_NiStepFloatKey_CreateFromStream {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(char* manager, unsigned int* state) throw();
-void* MemoryManager_Allocate(void* manager, unsigned long long size, unsigned int alignment, bool aligned) throw();
-
-
 class NiAnimationKey
 {
 protected:
@@ -40,13 +34,6 @@ public:
     NiStepFloatKey() {}
     ~NiStepFloatKey() {}
 
-    static void* operator new[](size_t size) throw()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
-    }
-
     static void operator delete[](void* p) throw();
 
 protected:
@@ -65,18 +52,6 @@ NiAnimationKey* NiStepFloatKey::CreateFromStream(NiStream& stream, unsigned int 
 
 // @f4 0x141c50f40  gamebryo/corelibs/nianimation/NiStepFloatKey.cpp:72
 namespace ns_NiStepFloatKey_CreateArray {
-// The memory manager's one-time construction flag.  src: reasoned name
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-
-// The engine memory manager singleton.  src: reasoned name
-extern "C" char MemoryManager_Instance_cbuffer[];
-
-// Builds the memory manager on first use.  src: traced callee
-extern "C" void MemoryManager_UpdateInitState(void* manager, void* once);
-
-// Allocates a block through the memory manager.  src: traced callee
-extern "C" void* MemoryManager_Allocate(void* manager, uint64_t size, uint32_t align, bool flag);
-
 // One array entry: a value and a second float that the constructor leaves
 // untouched.  src: reasoned name
 struct Entry {
@@ -85,13 +60,6 @@ struct Entry {
 
     Entry() : value(-1.0f) {}
     ~Entry() {}
-
-    static void* operator new[](size_t size) throw()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(MemoryManager_Instance_cbuffer, size, 0, false);
-    }
 
     static void operator delete[](void* block) throw();
 };

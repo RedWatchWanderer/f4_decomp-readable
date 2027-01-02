@@ -2,7 +2,7 @@
 #include "f4_common.h"
 #include "NiBound.h"
 #include "NiTransform.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiObject.h"
 #include <string.h>
 
@@ -34,16 +34,7 @@ struct NiStream {
     uint32_t m_uiLastError;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager*, int*);
-
 struct NiAllocator {
-    static void* operator new[](size_t bytes) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Instance_cbuffer.Allocate(bytes, 0, false);
-    }
 };
 
 

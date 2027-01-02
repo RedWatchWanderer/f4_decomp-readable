@@ -8,6 +8,7 @@
 #include <stdint.h>
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "shared/BSTArrayIterator.h"
 #include "shared/EntryManager.h"
@@ -27,6 +28,7 @@
 #include "types/HUDInventoryChangeMessageEvent.h"
 #include "BSTArray.inl"
 #include "BSTEventSource.inl"
+#include "BSTSingletonSDM.h"
 
 struct EndLoadGameEvent;
 
@@ -123,17 +125,16 @@ struct InterlockedWord4At8 {
 
 PlayerActiveEffectData* PlayerActiveEffectData_ctor(PlayerActiveEffectData* self, BSTSmartPointer_ActiveEffect* arspEffect)
 {
-    ActiveEffect* value1 = arspEffect->pPtr;
-    self->spEffect.pPtr = value1;
-    ActiveEffect* value3 = arspEffect->pPtr;
-    if (value3 == 0) {
+    self->spEffect.pPtr = arspEffect->pPtr;
+    ActiveEffect* effect = arspEffect->pPtr;
+    if (effect == 0) {
         const uint64_t callResult1 = nsPipboyStatsData_GetEffectIconID();
         self->eEffectID = static_cast<uint32_t>(callResult1);
         const uint64_t callResult2 = nsHUDActiveEffects_CalculateIconColor(arspEffect);
         self->eColor = static_cast<uint32_t>(callResult2);
         return self;
     }
-    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(value3)->value);
+    _InterlockedIncrement(&reinterpret_cast<InterlockedWord4At8*>(effect)->value);
     const uint64_t callResult1 = nsPipboyStatsData_GetEffectIconID();
     self->eEffectID = static_cast<uint32_t>(callResult1);
     const uint64_t callResult2 = nsHUDActiveEffects_CalculateIconColor(arspEffect);
@@ -405,8 +406,8 @@ uint64_t HUDActiveEffectsModel_dtor(uint64_t self)
 {
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(HUDActiveEffectsModel_vftable_PlayerActiveEffectChanged);
     *reinterpret_cast<uint64_t*>(self + 0x8) = reinterpret_cast<uintptr_t>(HUDActiveEffectsModel_vftable_EndLoadGameEvent);
-    const uint64_t value3 = BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent;
-    if (value3 == 0) {
+    const uint64_t endLoadGameEventSource = BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent;
+    if (endLoadGameEventSource == 0) {
         const uint64_t callResult1 = PlayerActiveEffectChanged_UnregisterSink(self);
         const uint64_t callResult2 = BSTValueEventSource_PlayerActiveEffectIconsEvent_dtor(self + 0x428);
         const uint64_t callResult3 = BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_dtor(self + 0x10);
@@ -414,7 +415,7 @@ uint64_t HUDActiveEffectsModel_dtor(uint64_t self)
         *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(BSTEventSink_PlayerActiveEffectChanged_Event_vftable);
         return reinterpret_cast<uintptr_t>(BSTEventSink_PlayerActiveEffectChanged_Event_vftable);
     }
-    const uint64_t callResult1 = BSTEventSource_EndLoadGameEvent_UnregisterSink((value3 + 16), self + 0x8);
+    const uint64_t callResult1 = BSTEventSource_EndLoadGameEvent_UnregisterSink((endLoadGameEventSource + 16), self + 0x8);
     const uint64_t callResult2 = PlayerActiveEffectChanged_UnregisterSink(self);
     const uint64_t callResult3 = BSTValueEventSource_PlayerActiveEffectIconsEvent_dtor(self + 0x428);
     BSTArray_PlayerActiveEffectData_BSTSmallArrayHeapAllocator_1024_dtor(self + 0x10);
@@ -1814,12 +1815,6 @@ void BSTGlobalEvent_EventSource_EndLoadGameEvent_dtor(RegisteredObject* self)
 
 // @f4 0x140a0bf90
 namespace ns_BSTEventSink_EndLoadGameEvent_scalar_deleting_dtor {
-// The game's heap: a lazily initialised singleton (state 2 = ready).
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 struct EndLoadGameEvent;
 
 // src: RTTI (BSTEventSink<EndLoadGameEvent>, vtable slot 0 is its scalar deleting destructor)
@@ -1837,9 +1832,7 @@ void* BSTEventSink<EndLoadGameEvent>::BSTEventSink_EndLoadGameEvent_scalar_delet
 {
 	this->BSTEventSink::~BSTEventSink();
 	if (flags & 1) {
-		if (MemoryManager_Instance_uiinitFence != 2)
-			MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-		MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, false);
+		operator delete(this);
 	}
 	return this;
 }
@@ -1848,18 +1841,11 @@ void* BSTEventSink<EndLoadGameEvent>::BSTEventSink_EndLoadGameEvent_scalar_delet
 // @f4 0x140a0bfe0
 namespace ns_BSTEventSink_PlayerActiveEffectChanged_Event_scalar_deleting_dtor {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTEventSink_PlayerActiveEffectChanged_Event_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_PlayerActiveEffectChanged_Event_scalar_deleting_dtor(void** self, uint32_t flags) {
@@ -1874,18 +1860,11 @@ void* BSTEventSink_PlayerActiveEffectChanged_Event_scalar_deleting_dtor(void** s
 // @f4 0x140a0c030
 namespace ns_BSTEventSink_scalar_deleting_dtor_PlayerActiveEffectIconsEvent {
 extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
 extern uint8_t BSTEventSink_BSTValueRequestEvent_PlayerActiveEffectIconsEvent_vftable[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* BSTEventSink_scalar_deleting_dtor_PlayerActiveEffectIconsEvent(void** self, uint32_t flags) {
@@ -1899,22 +1878,14 @@ void* BSTEventSink_scalar_deleting_dtor_PlayerActiveEffectIconsEvent(void** self
 
 // @f4 0x140a0c080
 namespace ns_BSTValueEventSource_PlayerActiveEffectIconsEvent_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void BSTValueEventSource_PlayerActiveEffectIconsEvent_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* BSTValueEventSource_PlayerActiveEffectIconsEvent_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     BSTValueEventSource_PlayerActiveEffectIconsEvent_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1925,10 +1896,6 @@ namespace ns_BSTGlobalEvent_EventSource_EndLoadGameEvent_scalar_deleting_dtor {
 extern void* BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent;
 extern const void* const BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable[];
 void BSTEventSource_EndLoadGameEvent_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI EventSourceOfEndLoadGameEvent; REASONED destroys the object and conditionally releases its storage.
 void* DeleteEventSourceOfEndLoadGameEvent(void* object, uint32_t flags) {
@@ -1936,10 +1903,7 @@ void* DeleteEventSourceOfEndLoadGameEvent(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSTEventSink_BSTGlobalEvent_KillSDMEvent_vftable;
     BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent = nullptr;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1947,22 +1911,14 @@ void* DeleteEventSourceOfEndLoadGameEvent(void* object, uint32_t flags) {
 
 // @f4 0x140a0c150
 namespace ns_HUDActiveEffectsModel_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void HUDActiveEffectsModel_dtor(void*, int);
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 
 void* HUDActiveEffectsModel_scalar_deleting_dtor(void* apArg1, int apArg2)
 {
     HUDActiveEffectsModel_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1984,11 +1940,6 @@ struct PlayerActiveEffectData {
     ActiveEffect* spEffect;
 };
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // Original: PlayerActiveEffectData::scalar deleting destructor. src: reasoned name (the scalar deleting destructor of a heap-allocated holder of one intrusively counted
 // reference, written out). Drops the reference, deleting the object when it was the last, and returns the holder's
 // memory to the engine heap when bit 0 of flags is set.
@@ -1999,10 +1950,7 @@ PlayerActiveEffectData* PlayerActiveEffectData_scalar_deleting_dtor(PlayerActive
         delete object;
     }
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(holder, false);
+        operator delete(holder);
     }
     return holder;
 }
@@ -2645,7 +2593,6 @@ public:
 };
 }
 
-extern BSTGlobalEvent::EventSource<EndLoadGameEvent >* BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent_global;  // the singleton, in a static buffer
 
 // src: modding community (Buffout 4 PDB)
 template <>
@@ -2653,10 +2600,7 @@ BSEventNotifyControl BSTGlobalEvent::EventSource<EndLoadGameEvent >::ProcessEven
                                                                      BSTEventSource<KillSDMEvent>* apEventSource)
 {
     apEventSource->UnregisterSink(this);
-    if (BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent_global) {
-        BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent_global->~EventSource();
-        BSTSingletonSDMBase_pinstanceS_EndLoadGameEvent_global = nullptr;
-    }
+    BSTSingletonSDM<BSTGlobalEvent::EventSource<EndLoadGameEvent>, BSTSingletonSDMOpStaticBuffer>::KillSDM();
     return Continue;
 }
 }   // namespace ns_BSTGlobalEvent_EventSource_EndLoadGameEvent_ProcessEvent

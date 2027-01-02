@@ -13,7 +13,7 @@
 #include <intrin.h>
 #include <math.h>
 #include "BSScrapArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "shared/IPathFollowerAction.h"
 #include "shared/BSPathingActorAttributes.h"
@@ -23,6 +23,7 @@
 #include "types/BSPathingNode.h"
 #include "types/MovementMessage.h"
 #include "enums/RAYCAST_REQUEST_TYPE.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x142555720  bspathfinding/BSPathingSearchRayCast.cpp:68
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
@@ -273,7 +274,7 @@ RAYCASTPATH_RESULT BSPathingSearchRayCast::BuildPath(BSRayCastPathRequest& aRequ
         float gz = goal.z;
         float sz = start.z;
         float fzmin = (sz < gz) ? sz : gz;
-        float zMax = (sz > gz) ? sz : gz;
+        float zMax = BSMAX(sz, gz);
         // Q14: 3D center with Z midpoint (dead-stored after BoundsMin.z/BoundsMax.z overrides) matches the XMM register/schedule order in the direct bounds block
         NiPoint3 c((start.x + goal.x) * 0.5f, (start.y + goal.y) * 0.5f, (fzmin + zMax) * 0.5f);
         NiPoint3 h(maxXY * 0.5f, maxXY * 0.5f, 0.0f);
@@ -462,7 +463,7 @@ bool BSPathingSearchRayCast::RayCastRecurse(const BSPathingLocation& arStart, co
             if (t <= minStep) t = minStep;
             int j = int(t);
             NiPoint3 jumpPoint = j < s ? pathArray[j] + (pathArray[j+1] - pathArray[j]) * (t-float(j)) : NiPoint3(pathArray[j]);
-            void* memory = MemoryManager::Instance().Allocate(sizeof(MovementMessageJump),0,false);
+            void* memory = operator new(sizeof(MovementMessageJump));
             ActionPtr action(memory ? new (memory) MovementMessageJump(fMaxJump) : 0);
             BSPathingLocation jumpLocation, landingLocation;
             BSTArray_Add_576_MovementMessage(&arPathNodeArray,BSPathingLocation_ctor_NiPoint3(&jumpLocation,jumpPoint,arStart),&action);

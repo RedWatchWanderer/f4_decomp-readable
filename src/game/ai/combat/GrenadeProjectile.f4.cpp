@@ -19,7 +19,7 @@
 #include "BSTEventSink.h"
 #include "IAnimationGraphManagerHolder.h"
 #include "TESObjectREFR.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "hknpCollisionTypes.h"
 #include "NiAVObject.h"
 #include "shared/HandleManager.h"
@@ -60,11 +60,6 @@ template<class T> struct BSTArray {
     }
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence);
-extern void* MemoryManager_Allocate(MemoryManager* self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired);
-
 struct BGSDecalGroup {
     bool bPermanentGroup;
     bool bManualSaveLoad;
@@ -72,11 +67,6 @@ struct BGSDecalGroup {
     BSTArray<DECAL_CREATION_DATA*> PendingDecalsA;
 
     BGSDecalGroup() : bPermanentGroup(true), bManualSaveLoad(true) {}
-    static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 0, false);
-    }
 };
 
 class GrenadeProjectile : public Projectile {
@@ -460,17 +450,6 @@ public:
 class __declspec(align(16)) NiPoint3A : public NiPoint3
 {
 };
-
-class __declspec(align(16)) NiPoint4
-{
-public:
-    float x;
-    float y;
-    float z;
-    float w;
-};
-
-
 
 class NiAVObject;
 
@@ -1050,8 +1029,6 @@ public:
     unsigned int uiFilter;
 };
 
-struct hknpBodyIdBaseDiscriminant {};
-struct hknpMaterialIdBaseDiscriminant {};
 struct hknpCollisionQueryType { enum Enum { UNDEFINED = 0 }; };
 
 // size 0x60
@@ -1118,8 +1095,8 @@ public:
     virtual __forceinline ~hknpAllHitsCollector() { reset(); }
     virtual __forceinline void reset()
     {
-        m_hits.clear();
         m_earlyOutThreshold = hkSimdFloat32::getConstant<HK_QUADREAL_HIGH>();
+        m_hits.clear();
     }
     virtual bool hasHit() const;
     virtual int getNumHits() const;
@@ -1285,17 +1262,6 @@ void GrenadeProjectile::Handle3DLoaded()
 namespace ns_GrenadeProjectile_SetVelocityDamping {
 struct hknpMotionIdBaseDiscriminant;
 
-
-struct hknpMotionId : public hkHandle<hkUint32, 0x7fffffff, hknpMotionIdBaseDiscriminant>
-{
-    hknpMotionId() {}
-};
-
-struct hknpMotionPropertiesId
-{
-    hknpMotionPropertiesId() {}
-    hkUint16 m_value;
-};
 
 class __declspec(align(16)) hknpMotionProperties
 {

@@ -6,7 +6,7 @@
 #include <string.h>
 #include "BSTArray.h"
 #include <intrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 #include <xmmintrin.h>
 #include <emmintrin.h>
@@ -29,13 +29,13 @@ struct BSGameDataSystemUtility
     ~BSGameDataSystemUtility();
     void* m0; // +0x0
     uint8_t pad8[0x650];
-    unsigned char m658; // +0x658
+    unsigned char PatchFiles; // +0x658
     uint8_t pad659[0x1f];
     unsigned char m678; // +0x678
     uint8_t pad679[0x37];
-    unsigned char m6b0; // +0x6b0
+    unsigned char DLCArchives; // +0x6b0
     uint8_t pad6b1[0x17];
-    unsigned char m6c8; // +0x6c8
+    unsigned char DLCMasterFilesAndPlugins; // +0x6c8
 };
 
 struct Object2
@@ -96,17 +96,15 @@ BSGameDataSystemUtility::~BSGameDataSystemUtility()
         } while (((void*)(cur)) != (void*)&sub->m38);
         value4 = cur;
     }
-    Object4* sub2 = (Object4*)&this->m6c8;
+    Object4* sub2 = (Object4*)&this->DLCMasterFilesAndPlugins;
     void* value13 = sub2->m0;
     if (sub2->m0 != 0)
     {
         void* value11 = sub2->m0;
         if (sub2->m10 != 0)
         {
-            void* value6 = sub2->m0;
-            int value7 = sub2->m10;
-            void* cur2 = value6;
-            unsigned __int64 cur3 = (unsigned int)value7;
+            void* cur2 = sub2->m0;
+            unsigned __int64 cur3 = (unsigned int)sub2->m10;
             do
             {
                 BSFixedString_dtor(cur2);
@@ -121,17 +119,15 @@ BSGameDataSystemUtility::~BSGameDataSystemUtility()
     }
     BSTArrayBase_dtor(&sub2->m10);
     BSTArrayHeapAllocator_dtor(sub2);
-    Object5* sub3 = (Object5*)&this->m6b0;
+    Object5* sub3 = (Object5*)&this->DLCArchives;
     void* value24 = sub3->m0;
     if (sub3->m0 != 0)
     {
         void* value22 = sub3->m0;
         if (sub3->m10 != 0)
         {
-            void* value17 = sub3->m0;
-            int value18 = sub3->m10;
-            void* cur4 = value17;
-            unsigned __int64 cur5 = (unsigned int)value18;
+            void* cur4 = sub3->m0;
+            unsigned __int64 cur5 = (unsigned int)sub3->m10;
             do
             {
                 BSFixedString_dtor(cur4);
@@ -146,17 +142,15 @@ BSGameDataSystemUtility::~BSGameDataSystemUtility()
     }
     BSTArrayBase_dtor(&sub3->m10);
     BSTArrayHeapAllocator_dtor(sub3);
-    Object6* sub4 = (Object6*)&this->m658;
+    Object6* sub4 = (Object6*)&this->PatchFiles;
     void* value35 = sub4->m0;
     if (sub4->m0 != 0)
     {
         void* value33 = sub4->m0;
         if (sub4->m10 != 0)
         {
-            void* value28 = sub4->m0;
-            int value29 = sub4->m10;
-            void* cur6 = value28;
-            unsigned __int64 cur7 = (unsigned int)value29;
+            void* cur6 = sub4->m0;
+            unsigned __int64 cur7 = (unsigned int)sub4->m10;
             do
             {
                 BSFixedString_dtor(cur6);
@@ -235,7 +229,7 @@ public:
     virtual void Unknown04();
     virtual void Unknown05();
     virtual void Unknown06();
-    virtual void Update();
+    virtual void DoCheckSpace();
 
     uint8_t pad[1];
     uint8_t busy;
@@ -246,7 +240,7 @@ void BSGameDataSystemUtility_CheckSpace(BSGameDataSystemUtility_CheckSpace_Objec
 {
     if (!object->busy) {
         object->busy = 1;
-        object->Update();
+        object->DoCheckSpace();
         object->busy = 0;
     }
 }
@@ -675,14 +669,8 @@ int GetIndexForDLCFilename(const char* apFilename)
 }   // namespace ns_GetIndexForDLCFilename
 
 // @f4 0x14292c030
-struct MemoryManager;
 struct Object;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 void BSGameDataSystemUtility_dtor(Object* object);
 
 Object* BSGameDataSystemUtility_scalar_deleting_dtor(Object* object, uint32_t flags)
@@ -690,9 +678,7 @@ Object* BSGameDataSystemUtility_scalar_deleting_dtor(Object* object, uint32_t fl
     BSGameDataSystemUtility_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }

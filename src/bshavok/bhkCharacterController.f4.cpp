@@ -25,6 +25,7 @@
 #include "shared/SetEntry.h"
 #include "types/hknpCharacterState.h"
 #include "types/hknpCollisionQueryType.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141d96170  bshavok/bhkCharacterController.cpp:587
 #pragma push_macro("g_vectorfConstants")
@@ -971,7 +972,7 @@ bool bhkCharacterController::CheckGoodPos(const NiPoint3& arPosition, const Chec
         fRadius = spShapes[0]->m_convexRadius;
     const float fNearDistance = -0.9f * fRadius;
     const float fClearance = fNearDistance > -fGoodPosCheckDepthS_uValue_str ? fNearDistance : -fGoodPosCheckDepthS_uValue_str;
-    const float fTolerance = -fNearDistance > fGoodPosCastCheckDepthS_uValue_str ? -fNearDistance : fGoodPosCastCheckDepthS_uValue_str;
+    const float fTolerance = BSMAX(-fNearDistance, fGoodPosCastCheckDepthS_uValue_str);
     hknpBSWorld* pphysicsWorld = GetWorldImpl() ? GetWorldImpl()->spWorldNP.val() : 0;
     hknpShape* pShape = GetShape();
     if (pphysicsWorld && pShape)
@@ -1773,16 +1774,16 @@ void bhkCharacterController::RemoveCharConWorldObjFrom3D(NiAVObject &ar3d) {
     if (functor.CollisionObjectA[i])
       controllerAvObjA.append(functor.CollisionObjectA[i]->m_pkSceneObject);
 
-  NiNode *root = ar3d.IsNode();
-  BSBoneMap *boneMap =
+  NiNode *pnode3d = ar3d.IsNode();
+  BSBoneMap *pboneMap =
       static_cast<BSBoneMap *>(ar3d.GetExtraData(BSBoneMap_TagS));
   for (unsigned i = 0; i < controllerAvObjA.size; ++i) {
     unsigned index = i;
     if (controllerAvObjA[index]->m_pkParent) {
-      if (boneMap)
-        boneMap->RemoveBone(controllerAvObjA[index]->m_kName);
+      if (pboneMap)
+        pboneMap->RemoveBone(controllerAvObjA[index]->m_kName);
       BSFlattenedBoneTree::RemoveAVObjectFromScenegraph(
-          root, controllerAvObjA[index]);
+          pnode3d, controllerAvObjA[index]);
       controllerAvObjA[index]->DetachFromScenegraph();
     } else {
       controllerAvObjA[index]->m_spCollisionObject->SetSceneGraphObject(0);
@@ -1793,8 +1794,8 @@ void bhkCharacterController::RemoveCharConWorldObjFrom3D(NiAVObject &ar3d) {
         object->m_spCollisionObject->SetSceneGraphObject(object);
     }
   }
-  if (root) {
-    NiTArray<NiPointer<NiAVObject>> &children = root->m_kChildren;
+  if (pnode3d) {
+    NiTArray<NiPointer<NiAVObject>> &children = pnode3d->m_kChildren;
     children.Compact();
     while (children.m_usSize > 0) {
       if (children.m_pBase[children.m_usSize - 1] != NiPointer<NiAVObject>(0))

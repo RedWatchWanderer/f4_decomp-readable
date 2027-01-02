@@ -6,7 +6,7 @@
 #include "shared/BSShader.h"
 #include "shared/ImageSpaceEffectParam.h"
 #include "shared/NiTPrimitiveArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/BSTriShape.h"
 #include "enums/BSGraphics.h"
 
@@ -98,21 +98,11 @@ void ImageSpaceEffectScalableAmbientObscurance::Render(BSTriShape* apGeometry, I
 
 // @f4 0x142873300  bsshader/ImageSpaceEffectScalableAmbientObscurance.cpp:101
 namespace ns_ImageSpaceEffectScalableAmbientObscurance_ActivateEditorMode {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char*, unsigned*);
-extern void* MemoryManager_Allocate(MemoryManager*, size_t, unsigned, bool);
-
 class ImageSpaceShaderParam : public ImageSpaceEffectParam {
     char constantsAndTextures[0x90];
 public:
     ImageSpaceShaderParam();
     void ResizeConstantGroup(int aiVSize, int aiPSize);
-    static void* operator new(size_t size) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), size, 0, false);
-    }
 };
 
 template<class T> struct NiTPrimitiveArray {

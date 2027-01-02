@@ -34,6 +34,7 @@
 #include "layout/BSResource_RHandleType_Entry_BSAnimationDBData.h"
 #include "layout/BSResource_RHandleType_Entry_CpuBuffer.h"
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
+#include "NewOverloads.h"
 
 // @f4 0x140726450  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_PackageLocation_lambda_3917b636_operator_call {
@@ -468,20 +469,16 @@ void PackageLocation_SetLocReference(PackageLocation* self, TESObjectREFR* apRef
     uint32_t outputValue1;
     self->eLocType = PLT_REFERENCE;
     if (reinterpret_cast<uint64_t>(apRef) != 0) {
-        const uint32_t value2 = apRef->m_uiRefCount;
-        if ((value2 & 0x3ff) == 0) {
-            const uint32_t value3 = BSUntypedPointerHandle_21_5_hNull;
-            self->eObjType = value3;
+        if ((apRef->m_uiRefCount & 0x3ff) == 0) {
+            self->eObjType = BSUntypedPointerHandle_21_5_hNull;
             return;
         }
         const uint64_t callResult1 = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(reinterpret_cast<uintptr_t>(&outputValue1));
-        const uint32_t value4 = outputValue1;
-        self->eObjType = value4;
+        self->eObjType = outputValue1;
         return;
     }
     const uint64_t callResult1 = BSPointerHandleManagerInterface_TESObjectREFR_HandleManager_CreateHandle(reinterpret_cast<uintptr_t>(&outputValue1));
-    const uint32_t value3 = outputValue1;
-    self->eObjType = value3;
+    self->eObjType = outputValue1;
 }
 }   // namespace ns_PackageLocation_SetLocReference
 
@@ -1256,15 +1253,15 @@ public:
 
 bool PackageLocation::IsLocationGeneric()
 {
-    bool bGeneric = false;
+    bool bflag = false;
     switch (GetLocType())
     {
     case PLT_OBJECT:
     case PLT_TYPE:
-        bGeneric = true;
+        bflag = true;
         break;
     }
-    return bGeneric;
+    return bflag;
 }
 }   // namespace ns_PackageLocation_IsLocationGeneric
 
@@ -1751,10 +1748,6 @@ TESObjectREFR* PackageLocation::GetRunningPackageLocReference(Actor* apActor)
 
 // @f4 0x140728300  shared/ai/PackageLocation.cpp:865
 namespace ns_PackageLocation_IsRefAtLocationTrigger {
-struct TESForm {
-    uint8_t unk00[0x1a];
-    uint8_t cFormType;
-};
 
 struct Actor {
     uint8_t unk00[0xe0];
@@ -2249,10 +2242,6 @@ int PackageLocation_lambda_5be484ed_operator_call(TypeMatcher* matcher, Form** a
 // @f4 0x140728e10
 namespace ns_PackageLocation_scalar_deleting_dtor {
 extern "C" void* IAIWorldLocationHandle_vftable;
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 
 struct IAIWorldLocationHandle {
     void* vtable;
@@ -2270,10 +2259,7 @@ extern "C" IAIWorldLocationHandle* PackageLocation_scalar_deleting_dtor(IAIWorld
     self->unk18 = 0;
     self->vtable = &IAIWorldLocationHandle_vftable;
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2U) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }

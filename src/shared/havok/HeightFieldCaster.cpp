@@ -43,6 +43,8 @@
 #include "NiPointer.h"
 #include "BSTScatterTable.h"
 #include "BSTSet.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x140060f10  shared/havok/HeightFieldCaster.cpp:539
 class HeightField {
@@ -834,11 +836,6 @@ struct hknpCollisionQuery {
     hkUint8 m_pad19[7];                        // 0x19
 };
 
-struct hknpShapeKeyPath {
-    hkUint32 m_key;  // 0x00
-    hkInt32 m_size;  // 0x04
-};
-
 class hknpBody {
 public:
     hkTransformf m_transform;                 // 0x00
@@ -884,7 +881,7 @@ public:
 struct hknpShapeCastQuery : public hknpCollisionQuery {
     const hknpConvexShape* m_shape;           // 0x20
     hkUint8 m_pad28[0x18];                    // 0x28
-    hkVector4f m_ray;                         // 0x40
+    hkVector4f m_ray_m_direction;                         // 0x40
     hkUint8 m_pad50[0x10];                    // 0x50
     hkFloat32 m_maxExtraPenetration;          // 0x60
     hkFloat32 m_startFraction;                // 0x64
@@ -1327,7 +1324,7 @@ void hknpCastShapeFuncs_castShapeConvex_HeightFieldCaster(
             hitFound = true;
             break;
         }
-        curBToA.getTranslation() = query.m_ray;
+        curBToA.getTranslation() = query.m_ray_m_direction;
         hkSimdFloat32 proj = curBToA.getTranslation().dot3(hitNormal);
         if (proj >= zero) {
             break;
@@ -2238,7 +2235,7 @@ struct Object
 struct Object2
 {
     uint8_t pad0[0x8];
-    int m8; // +0x8
+    int uiActiveEntry; // +0x8
     unsigned int uiAllocatedSize; // +0xc
     uint8_t pad10[0x8];
     Object3* pAvailNodes; // +0x18
@@ -2296,15 +2293,15 @@ int BSTBTreePolicy_InsertEntry_TESObjectREFR_BSTScrapSet(Object2* arpNode, Objec
         Object4* value5;
         if (arpNode->pAvailNodes != 0)
         {
-            void* value3 = arpNode->pAvailNodes;
+            void* oldAvailNodes = arpNode->pAvailNodes;
             arpNode->pAvailNodes = (Object3*)arpNode->pAvailNodes->m30;
-            value5 = (Object4*)value3;
+            value5 = (Object4*)oldAvailNodes;
         }
         else
         {
-            void* result2 = BSTObjectArenaScrapAlloc_Allocate(arpNode, 0x80);
+            void* memory = BSTObjectArenaScrapAlloc_Allocate(arpNode, 0x80);
             arpNode->uiAllocatedSize += 6;
-            value5 = (Object4*)result2;
+            value5 = (Object4*)memory;
         }
         value5->uiUsedEntries = 1;
         value5->m30 = pnode;
@@ -2312,7 +2309,7 @@ int BSTBTreePolicy_InsertEntry_TESObjectREFR_BSTScrapSet(Object2* arpNode, Objec
         value5->m38 = accum.pNode;
         arKey->m0 = value5;
     }
-    arpNode->m8 += pvhid.uiUniqueKey;
+    arpNode->uiActiveEntry += pvhid.uiUniqueKey;
     return bresult;
 }
 }   // namespace ns_BSTBTreePolicy_InsertEntry_TESObjectREFR_BSTScrapSet
@@ -2407,14 +2404,6 @@ struct BSTScatterTableTraits
     typedef BSTScatterTableEntry<Key, Value, KeyValuePolicy> EntryType;
 };
 
-extern "C"
-{
-    void MemoryManager_UpdateInitState(char* cbuffer, unsigned int* fence);
-    void MemoryManager_Deallocate(char* cbuffer, void* ptr, bool unk);
-    extern unsigned int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
-}
-
 template <class Traits>
 class BSTScatterTableBase
 {
@@ -2440,9 +2429,7 @@ public:
             if (abFreeMemory)
             {
                 Entry* pTable = m_pTable;
-                if (MemoryManager_Instance_uiinitFence != 2)
-                    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-                MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, pTable, false);
+                ourFree(pTable);
                 m_uiCapacity = 0;
                 m_pTable = 0;
             }
@@ -2790,13 +2777,6 @@ void hknpClosestPointFuncs_getClosestPointsFlipped_HeightFieldCaster(
 namespace ns_hkAllocateStack_hkcdVertex {
 // src: PC_PDB_2019 0x140064450
 
-class hkMemoryAllocator
-{
-public:
-	virtual void* blockAlloc(int numBytes) = 0;
-	virtual void blockFree(void* p, int numBytes) = 0;
-};
-
 class hkcdVertex;
 
 template <typename T>
@@ -2851,13 +2831,6 @@ template hkcdVertex* hkAllocateStack<hkcdVertex>(int n, const char* what);
 // @f4 0x1400644a0  Havok/common/base/memory/router/hkMemoryRouter.h:385
 namespace ns_hkDeallocateStack_hkcdVertex {
 // src: PC_PDB_2019 0x1400644a0
-
-class hkMemoryAllocator
-{
-public:
-	virtual void* blockAlloc(int numBytes) = 0;
-	virtual void blockFree(void* p, int numBytes) = 0;
-};
 
 class hkcdVertex;
 
@@ -3138,12 +3111,7 @@ struct Node {
     Node* next;
 };
 
-struct Block {
-    char pad[0x30];
-    Node* slots[8];
-    char pad2[0x68 - 0x70 + 0x40];
-    unsigned int count;
-};
+struct Block;
 
 struct BSTBTreePolicy {
     void* pScrapHeap;
@@ -3196,41 +3164,13 @@ template BSTSet<TESObjectCELL const*>::TableBase::~BSTScatterTableBase();
 
 // @f4 0x1400653a0  Havok/common/base/container/array/hkarray.inl:533
 namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_dtor {
-// src: PC_PDB_2019 0x1400653a0 (twin 0x1400653a0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
+struct hknpCollisionResult
+{
+    char unknown[0x60];
 };
-
-extern "C" void* hkContainerHeapAllocator_s_alloc;
-
-struct Elem {
-    uint64_t f[12];
-};
-
-template <typename T>
-struct hkArray {
-    T* m_data;
-    int m_size;
-    int m_capacityAndFlags;
-
-    ~hkArray() {
-        m_size = 0;
-        if ((m_capacityAndFlags & 0x80000000) == 0) {
-            reinterpret_cast<hkMemoryAllocator*>(&hkContainerHeapAllocator_s_alloc)->bufFree(
-                m_data, (m_capacityAndFlags & 0x3FFFFFFF) * static_cast<int>(sizeof(T)));
-        }
-        m_data = nullptr;
-        m_capacityAndFlags = 0x80000000;
-    }
-};
-
-template struct hkArray<Elem>;
 }   // namespace ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_dtor
+template hkArray<ns_hkArray_hknpCollisionResult_hkContainerHeapAllocator_dtor::hknpCollisionResult, hkContainerHeapAllocator>::~hkArray();
+
 
 // @f4 0x140065410  Havok/common/base/container/array/hkarray.h:389
 namespace ns_hkInplaceArray_hknpCollisionResult_10_hkContainerHeapAllocator_dtor {
@@ -3534,21 +3474,12 @@ struct BSTScatterTableEntry
     void* pNext; // +0x8
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScatterTableEntry_scalar_deleting_dtor_TESObjectCELL_BSTSetKeyValuePolicy(BSTScatterTableEntry* apArg1, unsigned char apArg2)
 {
     apArg1->pNext = 0;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3556,20 +3487,11 @@ void* BSTScatterTableEntry_scalar_deleting_dtor_TESObjectCELL_BSTSetKeyValuePoli
 
 // @f4 0x140066200
 namespace ns_BSTScrapSet_Entry_scalar_deleting_dtor_TESObjectREFR {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSTScrapSet_Entry_scalar_deleting_dtor_TESObjectREFR(void* apArg1, unsigned char apArg2)
 {
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -3784,10 +3706,6 @@ void BSTBTreePolicy_EntryAccum_AdoptNodeEntry_TESObjectREFR_BSTScrapSet(int64_t 
 template BSTScatterTableEntry<TESObjectREFR*, NiPointer<TESObjectREFR>, BSTScatterTableDefaultKVStorage>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectREFR*, NiPointer<TESObjectREFR>, BSTScatterTableDefaultKVStorage>>::Allocate(unsigned int) const;
 
 // @f4 0x1400664b0  bscore/BSTScatterTable.h:1665
-extern uint8_t MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_Allocate(uint64_t, uint64_t, uint64_t, uint64_t);
-extern void MemoryManager_UpdateInitState(uint64_t, uint64_t);
 template BSTScatterTableEntry<TESObjectCELL const*, TESObjectCELL const*, BSTSetKeyValuePolicy>* BSTScatterTableHeapAllocator<BSTScatterTableEntry<TESObjectCELL const*, TESObjectCELL const*, BSTSetKeyValuePolicy>>::Allocate(unsigned int) const;
 
 // @f4 0x140066540  bscore/bstbtree.h:401
@@ -4146,33 +4064,6 @@ namespace ns_BSTScatterTableBase_Rehash_TESObjectREFR_NiPointer {
 struct BSTScatterTableDefaultKVStorage {};
 // Grows a heap-allocated scatter table to twice its size and moves every used entry into the new block.
 
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: PC_PDB_2019
 namespace BSCRC32 {
     // src: PC_PDB_2019 0x141b10830
@@ -4207,9 +4098,9 @@ template <class Entry>
 struct BSTScatterTableHeapAllocator {
     Entry* Allocate(uint32_t count)
     {
-        return static_cast<Entry*>(MemoryManager::Instance().Allocate(count * sizeof(Entry), 0, false));
+        return static_cast<Entry*>(ourMalloc(count * sizeof(Entry)));
     }
-    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+    void Deallocate(Entry* block) { ourFree(block); }
 
     uint64_t unk00;
     Entry* entries;
@@ -4300,33 +4191,6 @@ namespace ns_BSTScatterTableBase_Rehash_TESObjectCELL_BSTSetKeyValuePolicy {
 struct BSTSetKeyValuePolicy {};
 // Grows a heap-allocated scatter table to twice its size and moves every used entry into the new block.
 
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    // src: PC_PDB_2019 0x1400048a0
-    static MemoryManager& Instance();
-
-    // src: PC_PDB_2019 0x141b0efd0
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    // src: PC_PDB_2019 0x141b0f2e0
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 0x141b0f450
-    static void UpdateInitState(char* manager, uint32_t* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::Instance()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
-
 // src: PC_PDB_2019
 namespace BSCRC32 {
     // src: PC_PDB_2019 0x141b10830
@@ -4367,9 +4231,9 @@ template <class Entry>
 struct BSTScatterTableHeapAllocator {
     Entry* Allocate(uint32_t count)
     {
-        return static_cast<Entry*>(MemoryManager::Instance().Allocate(count * sizeof(Entry), 0, false));
+        return static_cast<Entry*>(ourMalloc(count * sizeof(Entry)));
     }
-    void Deallocate(Entry* block) { MemoryManager::Instance().Deallocate(block, false); }
+    void Deallocate(Entry* block) { ourFree(block); }
 
     uint64_t unk00;
     Entry* entries;

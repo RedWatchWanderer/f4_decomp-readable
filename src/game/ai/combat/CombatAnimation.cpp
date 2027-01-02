@@ -396,15 +396,15 @@ struct CombatAnimation
 	unsigned __int64 ActionData_spRef;
 	char pad10[0x8];
 	unsigned __int64 ActionData_pAction;
-    void CanExecute();
+    bool CanExecute();
 };
 
 extern unsigned __int64 BSTSingletonSDMBase_pinstanceS_TESIdleManager;
-void TESIdleManager_HasAction(unsigned __int64, unsigned __int64, unsigned __int64);
+bool TESIdleManager_HasAction(unsigned __int64, unsigned __int64, unsigned __int64);
 
-void CombatAnimation::CanExecute()
+bool CombatAnimation::CanExecute()
 {
-	TESIdleManager_HasAction(BSTSingletonSDMBase_pinstanceS_TESIdleManager, ActionData_spRef, ActionData_pAction);
+	return TESIdleManager_HasAction(BSTSingletonSDMBase_pinstanceS_TESIdleManager, ActionData_spRef, ActionData_pAction);
 }
 }   // namespace ns_CombatAnimation_CanExecute
 
@@ -457,14 +457,6 @@ namespace AnimationSystemUtils
                                   float& arfTime, bool abLast);
     void GetTranslationFromClipData(const BSScrapArray<UtilsClipData>& arClipData, float afTime, NiPoint3& arTranslation);
 }
-
-// src: PC_PDB_2019 (TESActionData, reduced)
-struct TESActionData
-{
-    void* vtable;                   // 00
-    TESObjectREFR* spRef;         // 08
-    char unk10[0x60 - 0x10];
-};
 
 // src: PC_PDB_2019 (CombatAnimation, reduced)
 class CombatAnimation
@@ -535,10 +527,7 @@ bool CombatAnimation::GetTranslation(Vector3* arTranslation)
 namespace ns_CombatAnimation_GetTranslationForDistance {
 namespace AnimationSystemUtils
 {
-    struct UtilsClipData
-    {
-        uint8_t data[16];
-    };
+    struct UtilsClipData;
 
     class BSScrapArray
     {
@@ -766,7 +755,7 @@ namespace ns_CombatAnimation_GetLength {
 struct CombatAnimation
 {
     unsigned char pad60[0x60];
-    float field60;            // 0x60
+    float ClipData;            // 0x60
 };
 
 extern "C" bool CombatAnimation_LoadClipData(void* self);
@@ -776,7 +765,7 @@ extern "C" float AnimationSystemUtils_GetAnimationEndTime(float* value);
 extern "C" float CombatAnimation_GetLength(CombatAnimation* self)
 {
     if (CombatAnimation_LoadClipData(self))
-        return AnimationSystemUtils_GetAnimationEndTime(&self->field60);
+        return AnimationSystemUtils_GetAnimationEndTime(&self->ClipData);
     return 0.0f;
 }
 }   // namespace ns_CombatAnimation_GetLength
@@ -1275,11 +1264,7 @@ extern "C" void CombatAnimation_lambda_a537aee3_operator_call(void* self, void* 
     float* f1 = *reinterpret_cast<float**>(p + 0x08);
     float* f2 = *reinterpret_cast<float**>(p + 0x10);
     float* f3 = *reinterpret_cast<float**>(p + 0x18);
-    float v3 = f3[0];
-    float v2 = f2[0];
-    float v1 = f1[0];
-    float v0 = f0[0];
-    CombatAnimation_CheckAnimation(arAnim, v0, v1, v2, v3);
+    CombatAnimation_CheckAnimation(arAnim, f0[0], f1[0], f2[0], f3[0]);
 }
 
 // @f4 0x140ffab10  bsmain/BSQueuedResourceCollection.h:216

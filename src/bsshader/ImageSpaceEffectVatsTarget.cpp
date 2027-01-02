@@ -12,6 +12,7 @@
 #include "types/ImageSpaceTexture.h"
 #include "enums/BSGraphics.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "NewOverloads.h"
 
 // @f4 0x142833a40  bsshader/ImageSpaceEffectVatsTarget.cpp:32
 struct Object
@@ -280,10 +281,6 @@ bool ImageSpaceEffectVatsTarget_lambda_2c0e1d38_helper_func_cdecl(void* aHandle)
 
 // @f4 0x142834280
 namespace ns_ImageSpaceEffectVatsTarget_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void ImageSpaceEffectVatsTarget_dtor(void*, int);
 
 void* ImageSpaceEffectVatsTarget_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -291,11 +288,7 @@ void* ImageSpaceEffectVatsTarget_scalar_deleting_dtor(void* apArg1, int apArg2)
     ImageSpaceEffectVatsTarget_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

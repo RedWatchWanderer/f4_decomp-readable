@@ -9,7 +9,7 @@
 #include <new>
 #include <stdexcept>
 #include <vector>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "BSSpinLock.h"
 #include <intrin.h>
@@ -167,19 +167,10 @@ public:
   }
 };
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence) throw();
-
 class BaseTreeData {
 public:
   long uiRefCount;
   ~BaseTreeData() throw();
-  static void operator delete(void *apMem) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer)->Deallocate(apMem, false);
-  }
 };
 class TESBoundObject {
 public:
@@ -950,6 +941,15 @@ void BSTArray_NiPointer_BSTreeNode::BSTArray_NiPointer_BSTreeNode_BSTArrayHeapAl
 // @f4 0x140698010  shared/speedtree/BSTreeManager.cpp:188
 namespace ns_UpdateSkinnedTreeAnimationsFunctor_operator_call {
 // src: PC_PDB_2019 0x140698010 (declaration types; members are read and written at byte offsets)
+struct BSTreeNode
+{
+    char pad0[0x108];
+    uint64_t m_uFlags; // +0x108
+    unsigned __int64 uiUserData; // +0x110
+    char pad118[0xB4];
+    float fRunningTime; // +0x1CC
+};
+
 
 void UpdateBranchAnimations_Impl(uint8_t*, uint8_t*, uint8_t*, uint8_t*, float);
 void NiAVObject_UpdateSelected(uint8_t*, uint8_t*);
@@ -962,17 +962,18 @@ struct Acce0_uint64_t {
 
 void UpdateSkinnedTreeAnimationsFunctor_operator_call(uint8_t* self, uint8_t* apTreeNode)
 {
+    BSTreeNode* pBSTreeNode = reinterpret_cast<BSTreeNode*>(apTreeNode);
     uint64_t UpdateData[4];
     uint64_t v0;
     uint64_t t0;
     if ((uint64_t)apTreeNode != (uint64_t)0) {
-            v0 = (*(uint64_t*)(apTreeNode + 0x110) != (uint64_t)0) ? ((const Acce0_uint64_t*)(*(uint64_t*)(apTreeNode + 0x110)))->Get() : (uint64_t)0;
+            v0 = (pBSTreeNode->uiUserData != (uint64_t)0) ? ((const Acce0_uint64_t*)(pBSTreeNode->uiUserData))->Get() : (uint64_t)0;
         if (v0 != (uint64_t)0) {
             t0 = *(uint64_t*)((uint8_t*)v0 + 0x108);
             if (t0 != (uint64_t)0) {
-                *(float*)(apTreeNode + 0x1cc) = (*(float*)(apTreeNode + 0x1cc) + *(float*)(self));
+                pBSTreeNode->fRunningTime = (pBSTreeNode->fRunningTime + *(float*)(self));
                 UpdateBranchAnimations_Impl(apTreeNode, (uint8_t*)(v0 + (uint64_t)0xd8), (uint8_t*)*(uint64_t*)((uint8_t*)t0 + 0x8), (uint8_t*)*(uint64_t*)((uint8_t*)t0 + 0x20), *(float*)((uint8_t*)*(uint64_t*)(self + 0x10) + 0x78));
-                *(uint64_t*)(apTreeNode + 0x108) = (*(uint64_t*)(apTreeNode + 0x108) | (uint64_t)0x10);
+                pBSTreeNode->m_uFlags = (pBSTreeNode->m_uFlags | (uint64_t)0x10);
                 *(float*)(UpdateData) = 0.0f;
                 *(uint64_t*)((uint8_t*)UpdateData + 0x8) = (uint64_t)0;
                 *(uint64_t*)((uint8_t*)UpdateData + 0x14) = (uint64_t)0;
@@ -989,18 +990,8 @@ void UpdateSkinnedTreeAnimationsFunctor_operator_call(uint8_t* self, uint8_t* ap
 namespace ns_NiPointer_BSTreeNode_scalar_deleting_dtor {
 struct NiPointer_BSTreeNode { BSTreeNode* m_pObject; };   // the members used here
 
-extern "C" {
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
-}
-
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    operator delete(ptr);
 }
 
 void* NiPointer_BSTreeNode_scalar_deleting_dtor(NiPointer_BSTreeNode* self, uint32_t flags) {
@@ -1017,22 +1008,15 @@ void* NiPointer_BSTreeNode_scalar_deleting_dtor(NiPointer_BSTreeNode* self, uint
 
 // @f4 0x1406981c0
 struct NiCullingProcess;
-struct MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void NiCullingProcess_dtor(NiCullingProcess* process);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 NiCullingProcess* BSFadeNodeCuller_scalar_deleting_dtor(NiCullingProcess* process, uint32_t deletionFlags)
 {
     NiCullingProcess_dtor(process);
     if (deletionFlags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, process, false);
+        operator delete(process);
     }
     return process;
 }

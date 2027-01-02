@@ -32,6 +32,7 @@
 #include "types/BGSSoundDescriptorForm.h"
 #include "types/BGSCollisionSoundEvent.h"
 #include "BSFixedString.h"
+#include "MemoryManager.h"
 
 // @f4 0x140d19120  game/misc/BGSImpactManager.cpp:1082
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
@@ -538,23 +539,7 @@ bool BGSImpactManager::CollisionSoundPlayedRecently(const CollisionSoundHistoryI
 
 // @f4 0x140d1a050  game/misc/BGSImpactManager.cpp:632
 namespace ns_BGSImpactManager_CleanCollisionSoundHistory {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern SettingT<INISettingCollection> iCollisionSoundTimeDelta;
-
-class MemoryManager {
-public:
-    void Deallocate(void* storage, bool aligned);
-
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
 
 template <class T>
 class BSTListNode {
@@ -595,7 +580,7 @@ public:
         Node* node = position.node;
         Node* next = node->pNext;
         node->Unlink();
-        MemoryManager::GetSingleton()->Deallocate(node, false);
+        MemoryManager::Instance().Deallocate(node, false);
         return Iterator(next);
     }
 
@@ -745,9 +730,9 @@ public:
     NiPointer& operator=(T* apObject)
     {
         if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();

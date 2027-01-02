@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include <new>
 #include <intrin.h>
@@ -434,8 +435,6 @@ public:
 class BSAnimNoteListener {
 public:
     BSAnimNoteListener();
-    static void* operator new(size_t stSize) { return MemoryManager::Instance().Allocate(stSize, 0, false); }
-    static void operator delete(void* pMem) { MemoryManager::Instance().Deallocate(pMem, false); }
 
     void* unk00;
     void* ReceiverA_m_pBase;
@@ -493,26 +492,13 @@ public:
     T* ptr;
 };
 
-void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 class BSAnimNoteListener
 {
 public:
     ~BSAnimNoteListener();
 
-    static void operator delete(void* block)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, block, false);
-    }
 };
 
-void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
 void BSTScatterTableBase_dtor_NiControllerSequence(void* table);
 void NiFree_NiMemoryDefines(void* data);
 

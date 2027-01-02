@@ -9,6 +9,7 @@
 #include "BSTEventSink.h"
 #include "BSTEventSource.h"
 #include "enums/BSEventNotifyControl.h"
+#include "NewOverloads.h"
 
 // @f4 0x14006c380  shared/magic/EffectArchetype.cpp:167
 namespace ns_EffectArchetypes_GetArchetypeName {
@@ -269,13 +270,7 @@ void EffectArchetypes_MainStatusHandler_dtor(EffectArchetypes::MainStatusHandler
 
 // @f4 0x14006c7c0
 namespace ns_BSTEventSink_MainStatus_StageEvent_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BSTEventSink_MainStatus_StageEvent_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BSTEventSink_MainStatus_StageEvent_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -284,12 +279,7 @@ void* BSTEventSink_MainStatus_StageEvent_scalar_deleting_dtor(PolymorphicObject*
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -302,11 +292,7 @@ void* BSTEventSink_MainStatus_StageEvent_scalar_deleting_dtor(PolymorphicObject*
 extern "C" {
     extern char EffectArchetypes_MainStatusHandler_vftable[];
     extern char BSTEventSink_MainStatus_StageEvent_vftable[];
-    extern int MemoryManager_Instance_uiinitFence;
-    extern char MemoryManager_Instance_cbuffer[];
     void MainStatus_UnregisterForStageEvents(void*);
-    void MemoryManager_UpdateInitState(void*, void*);
-    void MemoryManager_Deallocate(void*, void*, void*);
 }
 
 struct EffectArchetypes_MainStatusHandler_scalar_deleting_dtor {
@@ -321,9 +307,7 @@ EffectArchetypes_MainStatusHandler_scalar_deleting_dtor::EffectArchetypes_MainSt
     MainStatus_UnregisterForStageEvents(this);
     vptr = BSTEventSink_MainStatus_StageEvent_vftable;
     if (flag & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
 }
 

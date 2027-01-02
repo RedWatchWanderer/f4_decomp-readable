@@ -31,7 +31,7 @@ public:
 
 namespace BGSBodyPartDefs {
 enum LIMB_ENUM {
-    LIMB_NONE = 0
+    LIMB_TORSO
 };
 }
 
@@ -89,7 +89,7 @@ void BGSDismembermentManager::AddDismembermentVelocityToLimb(Actor const& arActo
         return;
     }
 
-    BGSBodyPartDefs::LIMB_ENUM limb = BGSBodyPartDefs::LIMB_NONE;
+    BGSBodyPartDefs::LIMB_ENUM limb = BGSBodyPartDefs::LIMB_TORSO;
     NiAVObject* ptorso3d = ActorUtils::GetBodyPart3D(arActor, limb, false, false);
     const NiPoint3& ractorCenter = ptorso3d ? ptorso3d->m_kWorld_m_Translate : pactor3d->m_kWorldBound_m_kCenter;
 
@@ -113,12 +113,6 @@ void BGSDismembermentManager::AddDismembermentVelocityToLimb(Actor const& arActo
 
 // @f4 0x1402b20e0  shared/tempeffects/BSDismember.cpp:313
 namespace ns_BSDismember_CloneBone {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char* apInstanceBuffer, unsigned int* apuiInitFence) throw();
-extern void* MemoryManager_Allocate(MemoryManager* self, unsigned __int64 aSize, unsigned int auiAlignment, bool abAlignmentRequired) throw();
-
-
 class NiRefObject {
 public:
     virtual ~NiRefObject();
@@ -232,9 +226,7 @@ public:
     NiNode(unsigned int uiChildArraySize) throw();
     char pad108[0x140 - 0x108];
     static void* operator new(unsigned __int64 aSize) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer), aSize, 0x10, true);
+        return MemoryManager::Instance().Allocate(aSize, 0x10, true);
     }
     static void operator delete(void*) throw();
 };

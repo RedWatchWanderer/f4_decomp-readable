@@ -5,6 +5,7 @@
 #include "TESForm.h"
 #include <string.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stddef.h>
 #include <stdint.h>
@@ -72,8 +73,6 @@ BGSListForm::BGSListForm()
 // @f4 0x1404b02d0  shared/tesforms/gameplay/BGSListForm.cpp:57
 namespace ns_BGSListForm_ClearData {
 extern __declspec(thread) uint32_t etMemContextS;   // thread memory context
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 struct ScopedMemoryContext
 {
@@ -83,8 +82,6 @@ struct ScopedMemoryContext
     uint32_t saved;
 };
 
-void MemoryManager_UpdateInitState(void* manager, int* state) throw();
-void MemoryManager_Deallocate(void* manager, void* p, bool aligned) throw();
 void BSTArrayBase_dtor(void* base) throw();
 void BSTArrayHeapAllocator_dtor(void* allocator) throw();
 
@@ -104,13 +101,6 @@ public:
             alloc.Deallocate();
             base.size = 0;
         }
-    }
-
-    static void operator delete(void* p) throw()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
     }
 
     BSTArrayHeapAllocator alloc;
@@ -608,10 +598,6 @@ void BGSListForm_SaveGame(BGSListForm* form, BGSSaveFormBuffer* apSaveGameBuffer
 
 // @f4 0x1404b0e40  shared/tesforms/gameplay/BGSListForm.cpp:385
 namespace ns_BGSListForm_LoadGame {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
 // BSTArrayHeapAllocator::BSTArrayHeapAllocator and BSTArrayBase::BSTArrayBase.  src: f4decomp_symbols.json
 void BSTArrayHeapAllocator_ctor(BSTArrayHeapAllocator* allocator) throw();
 void BSTArrayBase_ctor(BSTArrayBase* base) throw();
@@ -721,13 +707,6 @@ struct Unknown_Functor {
 
 // A BSTArray<unsigned int> on the heap allocator.
 struct Unknown_IdArray {
-    static void* operator new(size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
-    }
     static void operator delete(void* block);
 
     Unknown_IdArray()
@@ -1114,13 +1093,8 @@ ConcreteFormFactory<BGSListForm, 94>::~ConcreteFormFactory()
 
 // @f4 0x1404b13a0
 namespace ns_BSTArray_unsigned_int_BSTArrayHeapAllocator_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-
 void BSTArrayBase_dtor(void* object);
 void BSTArrayHeapAllocator_dtor(void* object);
-void MemoryManager_UpdateInitState(void* context, void* kind);
-void MemoryManager_Deallocate(void* context, void* memory, uint32_t flags);
 
 // Array object: allocator block at offset 0, element count at 0x10.
 struct BSTArray_unsigned_int {
@@ -1139,9 +1113,7 @@ void* BSTArray_unsigned_int_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_
     BSTArrayBase_dtor(&object->iSize);
     BSTArrayHeapAllocator_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1149,11 +1121,6 @@ void* BSTArray_unsigned_int_BSTArrayHeapAllocator_scalar_deleting_dtor(BSTArray_
 
 // @f4 0x1404b1420
 namespace ns_ConcreteFormFactory_BGSListForm_94_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer[];
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
-
 // The form factory for BGSListForm (form type 0x5e).
 struct BGSListFormFormFactory {
     const void* vtable;
@@ -1170,9 +1137,7 @@ BGSListFormFormFactory* BGSListFormFormFactory_DeletingDestructor(BGSListFormFor
     IFormFactory_UnregisterFormFactory(0x5e);
     IFormFactory_dtor(factory);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, factory, 0);
+        operator delete(factory);
     }
     return factory;
 }
@@ -1183,10 +1148,6 @@ namespace ns_ConcreteObjectFormFactory_BGSListForm_94_38_4_scalar_deleting_dtor 
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern const void* const ConcreteFormFactory_BGSListForm_94_vftable[];
 void IFormFactory_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI ConcreteObjectFormFactoryOfBGSListForm; REASONED destroys the object and conditionally releases its storage.
 void* DeleteConcreteObjectFormFactoryOfBGSListForm(void* object, uint32_t flags) {
@@ -1194,10 +1155,7 @@ void* DeleteConcreteObjectFormFactoryOfBGSListForm(void* object, uint32_t flags)
     IFormFactory_UnregisterFormFactory(94);
     IFormFactory_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1205,24 +1163,6 @@ void* DeleteConcreteObjectFormFactoryOfBGSListForm(void* object, uint32_t flags)
 
 // @f4 0x1404b1500
 namespace ns_BGSListForm_scalar_deleting_dtor {
-struct MemoryManager
-{
-    static MemoryManager& GetSingleton();
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t      MemoryManager_Instance_uiinitFence; // 2 once the heap is initialised
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned); // frees a block
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
-
 void BSTArrayBase_dtor(BSTArrayBase* base);               // destructor
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator); // destructor
 
@@ -1279,7 +1219,7 @@ BGSListForm* BGSListForm::BGSListForm_scalar_deleting_dtor(uint32_t flags)
     TESForm_dtor(this);
     if (flags & 1)
     {
-        MemoryManager_Deallocate(&MemoryManager::GetSingleton(), this, false);
+        operator delete(this);
     }
     return this;
 }

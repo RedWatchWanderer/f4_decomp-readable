@@ -436,8 +436,7 @@ int lambda_4dacbd488d03addc31733c2f876cb7be::operator()(unsigned aStackID, unsig
                     }
                     if (bfound)
                     {
-                        unsigned int uiDropped;   // the handle of a dropped reference, not used here
-                        r->RemoveItem(&uiDropped, &data);
+                        r->RemoveItem(*reinterpret_cast<TESObjectREFR::RemoveItemData*>(&data));
                     }
                 }
             }
@@ -457,8 +456,7 @@ int lambda_4dacbd488d03addc31733c2f876cb7be::operator()(unsigned aStackID, unsig
             RemoveItemData data2(pobj, aQuantity, 2, 0);
             if (idx != 0xffffffff)
                 data2.StackDataA.Add(idx);
-            unsigned int uiDropped;
-            destinationRef->RemoveItem(&uiDropped, &data2);
+            destinationRef->RemoveItem(*reinterpret_cast<TESObjectREFR::RemoveItemData*>(&data2));
         }
     } else if (pitem)
         amountRemainingToTrade = 0;

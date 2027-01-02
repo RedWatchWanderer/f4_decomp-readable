@@ -1,7 +1,7 @@
 // Functions of gamebryo/corelibs/nianimation/BSGrabIKNote in the original source (src: PDB 1.10.155).
 #include "f4_common.h"
 #include "NiRefObject.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <intrin.h>
 #include <stdint.h>
 #include "shared/NiBinaryStream.h"
@@ -121,32 +121,10 @@ namespace ns_BSGrabIKNote_CreateClone {
 // NiObject* BSGrabIKNote::CreateClone(NiCloningProcess& arCloneData) (Gamebryo/CoreLibs/NiAnimation/BSGrabIKNote.cpp):
 // makes a new note and copies this note's settings into it.
 
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void* Allocate(unsigned __int64 auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
-
 // src: PC_PDB_2019 (NiObject)
 class NiObject : public NiRefObject
 {
 public:
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
 
     virtual NiObject* CreateClone(NiCloningProcess& arCloneData);
 
@@ -399,13 +377,7 @@ void NiBinaryStreamLoad_BSGrabIKNote_GRABIK_STATE(NiBinaryStream* is, uint64_t a
 namespace ns_NiBinaryStreamSave_BSGrabIKNote_GRABIK_ARM {
 // The same machine code as NiBinaryStreamSave<uint>(NiBinaryStream&,uint*,uint) (0x140541140); the declarations below are named after that copy's types.
 
-// Reads and writes Gamebryo object files.  src: RTTI
-class NiStream {
-public:
-    uint8_t pad000[0x398];
-    NiBinaryStream* input;
-    NiBinaryStream* output;
-};
+class NiStream;
 
 // Raw-byte stream helpers.  src: modding community (Buffout 4 PDB)
 template <class T>
@@ -513,18 +485,18 @@ void NiBinaryStreamSave<BSGrabIKNote::GRABIK_STATE>(NiBinaryStream& os, BSGrabIK
 
 // @f4 0x141c48a60  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_BSGrabIKNote_GRABIK_ARM {
-void NiStreamLoadBinary_BSGrabIKNote_GRABIK_ARM(char* kStream, void* value)
+void NiStreamLoadBinary_BSGrabIKNote_GRABIK_ARM(NiStream* kStream, void* value)
 {
-	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
+	NiBinaryStream* pStream = kStream->m_pkIstr;
 	pStream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_BSGrabIKNote_GRABIK_ARM
 
 // @f4 0x141c48a90  gamebryo/corelibs/nimain/NiStream.inl:22
 namespace ns_NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE {
-void NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE(char* kStream, void* value)
+void NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE(NiStream* kStream, void* value)
 {
-	NiBinaryStream* pStream = *reinterpret_cast<NiBinaryStream**>(kStream + 0x398);
+	NiBinaryStream* pStream = kStream->m_pkIstr;
 	pStream->Read(value, 4);
 }
 }   // namespace ns_NiStreamLoadBinary_BSGrabIKNote_GRABIK_STATE
@@ -587,10 +559,6 @@ BSAnimNote* BSAnimNote_ctor(BSAnimNote* apThis, unsigned int aeType, float afTim
 }   // namespace ns_BSAnimNote_ctor
 
 // @f4 0x141c48b80
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSAnimNote_dtor(void*, int);
 
 void* BSGrabIKNote_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -598,11 +566,7 @@ void* BSGrabIKNote_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSAnimNote_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

@@ -12,6 +12,7 @@
 #include <stdint.h>
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSSpinLock.h"
 #include <new>
 #include <cstdint>
@@ -97,17 +98,6 @@ uint64_t CombatUtilities_CheckMeleeDistance(uint64_t arg1, uint64_t apAttacker, 
 
 // @f4 0x14112c410  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatFlankingSearchData_CombatObjectBase_Create {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
-inline MemoryManager* GetMemoryManager() {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 extern volatile long NiRefObject_ms_uiObjects;
 
 class NiRefObject {
@@ -117,7 +107,6 @@ public:
     }
     virtual ~NiRefObject();
 
-    static void* operator new(size_t size) { return GetMemoryManager()->Allocate(size, 0, false); }
     static void operator delete(void* memory);
 
     uint32_t refCount;
@@ -204,11 +193,11 @@ void CombatBehaviorTreeNodeObject1_CombatBehaviorWatchTarget_float_Enter(CombatB
 {
     int value = apThread->Stack_uiSize + 0x10;
     CombatBehaviorStack_CheckBuffer(apThread, apThread->Stack_uiSize + 0x10);
-    int value3 = apThread->Stack_uiSize;
+    int oldStackSize = apThread->Stack_uiSize;
     apThread->Stack_uiSize = value;
-    if (((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)value3)) != 0)
+    if (((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)oldStackSize)) != 0)
     {
-        CombatBehaviorWatchTarget_ctor((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)value3), apArg1->Data1, 3.402823466e+38f, 0);
+        CombatBehaviorWatchTarget_ctor((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)oldStackSize), apArg1->Data1, 3.402823466e+38f, 0);
     }
     CombatBehaviorMovementIdle_Enter((uint8_t*)apThread->Stack_pBuffer + ((unsigned __int64)(unsigned int)apThread->uiStackPosition));
 }
@@ -1238,10 +1227,11 @@ char* GetThreadScopedEntryAddress()
 // @f4 0x141130080  game/ai/combat/CombatBehaviorFlankingMovement.cpp:1231
 // src: PDB 1.10.155 name CombatPathingGoalPolicyDistract::GetGoalLocation; description (ours): copies three fields from the referenced object into the output.
 bool CombatPathingGoalPolicyDistract_GetGoalLocation(const uint32_t* const* fields, uint32_t* arGoalLocation) {
+    NiPoint3* pNiPoint3 = reinterpret_cast<NiPoint3*>(arGoalLocation);
     const uint32_t* values = fields[5];
-    arGoalLocation[0] = values[13];
-    arGoalLocation[1] = values[14];
-    arGoalLocation[2] = values[15];
+    reinterpret_cast<uint32_t&>(pNiPoint3->x) = values[13];
+    reinterpret_cast<uint32_t&>(pNiPoint3->y) = values[14];
+    reinterpret_cast<uint32_t&>(pNiPoint3->z) = values[15];
     return true;
 }
 
@@ -1483,7 +1473,7 @@ struct Cls_118 {
 
 struct Cls_58 {
     uint8_t unk00[0x58];
-    uint32_t field58;
+    uint32_t uiDirection;
 };
 
 extern "C" uint32_t CombatPathingGoalPolicyFlank_IsGoal(CombatPathingGoalPolicyFlank* self)
@@ -1502,7 +1492,7 @@ extern "C" uint32_t CombatPathingGoalPolicyFlank_IsGoal(CombatPathingGoalPolicyF
         Cls_58* r = static_cast<Cls_58*>(self->spSearchData);
         Cls_118* q = static_cast<Cls_118*>(vt->ptr118);
         uint32_t v = q->field48 & 0xF;
-        r->field58 = v;
+        r->uiDirection = v;
     }
     return eresult;
 }
@@ -2119,14 +2109,6 @@ public:
     static void CombatObjectT_Save_CombatObject(BGSSaveGameBuffer* buffer, CombatObject* object);
 };
 
-// A combat behavior's working memory: a byte stack of per-node data.  src: modding community (Buffout 4 PDB)
-class CombatBehaviorStack {
-public:
-    uint8_t* pBuffer;
-    uint32_t uiBufferSize;
-    uint32_t uiSize;
-};
-
 // One running behavior tree.  src: RTTI
 class CombatBehaviorThread {
 public:
@@ -2406,13 +2388,11 @@ struct CombatPathingSearchPolicyDistract {
 extern "C" void CombatPathingSearchPolicyDistract_Setup(CombatPathingSearchPolicyDistract* self, CombatNavmeshSearch* apSearch)
 {
     CombatPathingSearchPolicyFlank_Setup(self, apSearch);
-    void* v0 = self->pSearch;
-    void* v18 = self->spSearchData;
-    void* r8 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(v0) + 0x170);
-    void* rdx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(v0) + 0x168);
+    void* r8 = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->pSearch) + 0x170);
+    void* rdx = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(self->pSearch) + 0x168);
     rdx = reinterpret_cast<uint8_t*>(rdx) + 0x18;
     r8 = reinterpret_cast<uint8_t*>(r8) + 0x58;
-    CombatFlankingSearchData_Setup(v18, rdx, r8);
+    CombatFlankingSearchData_Setup(self->spSearchData, rdx, r8);
     CombatPathingSearchPolicyFlank_Setup(self, apSearch);
     void* rax = self->spSearchData;
     *reinterpret_cast<float*>(reinterpret_cast<uint8_t*>(rax) + 0x44) = fCombatFlankingGoalAngleNear_uValue_str;

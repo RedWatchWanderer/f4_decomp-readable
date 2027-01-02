@@ -6,29 +6,11 @@
 #include "BSSimpleList.h"
 #include "TESForm.h"
 #include <intrin.h>
+#include "NewOverloads.h"
 
 // @f4 0x140ca15d0  bscore/BSTArray.h:676
 namespace ns_BSTArray_ForEach_DialogueResponse {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void UpdateInitState(MemoryManager* manager, uint32_t* state);
-    void Deallocate(void* memory, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 namespace BSContainer {
 // What a functor tells a walk over a container.  src: modding community (Buffout 4 PDB, name); values src: reasoned
@@ -83,8 +65,6 @@ public:
 
 // One line of a dialogue topic.  src: modding community (Buffout 4 PDB, name); layout src: reasoned
 struct DialogueResponse {
-    static void operator delete(void* memory) { GetMemoryManager().Deallocate(memory, false); }
-
     BSFixedStringCS text;
     uint8_t pad08[0x10];
     BSFixedString speakerIdle;  // src: reasoned (+0x18)

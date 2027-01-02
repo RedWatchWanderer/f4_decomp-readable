@@ -1164,7 +1164,7 @@ struct TlsData
     uint64_t unk40;
     uint64_t unk48;
     uint64_t unk50;
-    void* unk58;
+    void* m_heap;
 };
 
 void* hkbHandIkDriver_InternalHandData_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1174,7 +1174,7 @@ void* hkbHandIkDriver_InternalHandData_scalar_deleting_dtor(void* object, uint32
     if ((flags & 1) != 0 && object != 0)
     {
         TlsData* tls = (TlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        ((hkMemoryAllocator*)tls->unk58)->blockFree(object, 0xf0);
+        ((hkMemoryAllocator*)tls->m_heap)->blockFree(object, 0xf0);
     }
 
     return object;

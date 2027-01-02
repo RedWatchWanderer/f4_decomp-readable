@@ -2,18 +2,11 @@
 #include "BSTArray_inst.h"
 #include "types/NavMeshInfo.h"
 #include "types/BSNavmesh.h"
+#include "types/NavMesh.h"
 
 template<class T0> struct BSTSmartPointerIntrusiveRefCount;
 template<class T0, template<class> class T1> class BSTSmartPointer;
 
-
-// A navmesh; its first 0x28 bytes are not modelled here.
-class NavMesh
-{
-public:
-    char      unk00[0x28];
-    BSNavmesh navmesh;   // 0x28
-};
 
 template<> class BSTSmartPointer<NavMesh, ::BSTSmartPointerIntrusiveRefCount>
 {
@@ -55,7 +48,7 @@ DynamicNavmesh::BuildThread::NavmeshReplacementRecord* DynamicNavmesh::BuildThre
     for (__int64 i = 0; i < iCount; ++uiIndex, ++i)
     {
         const NavmeshReplacementRecord& rRecord = static_cast<NavmeshReplacementRecord*>(CurrentNavmeshReplacementsA.data)[i];
-        if (rRecord.spOriginalNavmesh.pPtr == arspNavmesh.pPtr || rRecord.spNewNavmesh.pPtr == arspNavmesh.pPtr || rRecord.pInfo == arspNavmesh->navmesh.QNavmeshInfo())
+        if (rRecord.spOriginalNavmesh.pPtr == arspNavmesh.pPtr || rRecord.spNewNavmesh.pPtr == arspNavmesh.pPtr || rRecord.pInfo == arspNavmesh->QNavmeshInfo())
         {
             pResult = &static_cast<NavmeshReplacementRecord*>(CurrentNavmeshReplacementsA.data)[uiIndex];
             break;

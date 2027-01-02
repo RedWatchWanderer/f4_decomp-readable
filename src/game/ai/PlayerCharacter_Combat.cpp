@@ -50,6 +50,9 @@
 #include "layout/BSResource_RHandleType_Entry_NiNode.h"
 #include "layout/HandleListHead_HandleList.h"
 #include "BSTArray.inl"
+#include "types/ImageSpaceModifierInstanceDOF.h"
+#include "shared/bscoremath.h"
+#include "fields/CombatGroup.h"
 
 // @f4 0x140efaff0  bsmain/BSModelDB.h:365
 TwoPointers* PlayerCharacter_Combat_lambda_3763db3e_ctor(TwoPointers* ptr, void* first, void* second)
@@ -887,8 +890,7 @@ extern "C" void PlayerCharacter_UpdateCover(PlayerCharacter* player, float afDel
                 moveLocation = &player->CoverData.CoverLocation;
 
             float ratio = newTimer / fPlayerCoverPeekTime_uValue_str;
-            if (ratio >= 1.0f)
-                ratio = 1.0f;
+            ratio = BSMIN(ratio, 1.0f);
             __m128 scale = _mm_set1_ps(ratio);
 
             __declspec(align(16)) NiPoint3 vec;
@@ -1128,7 +1130,7 @@ struct PlayerCharacter {
     int GetNumberActorsInCombat();
 };
 
-int PlayerCharacter::GetNumberActorsInCombat() { return pCombatGroup ? *(int*)(pCombatGroup + 0x18) : 0; }
+int PlayerCharacter::GetNumberActorsInCombat() { return pCombatGroup ? reinterpret_cast<fields::CombatGroup*>(pCombatGroup)->TargetArray_iSize : 0; }
 }   // namespace ns_PlayerCharacter_GetNumberActorsInCombat
 
 // @f4 0x140efe5b0  game/ai/PlayerCharacter_Combat.cpp:1071
@@ -1774,10 +1776,8 @@ void PlayerCharacter::ClearLastOneHandItems()
         Object4* value10 = (Object4*)sub->m0;
         if (sub->m10 != 0)
         {
-            void* value2 = &sub->m0->m8;
-            int value3 = sub->m10;
-            Object4* cur = (Object4*)value2;
-            unsigned __int64 cur2 = (unsigned int)value3;
+            Object4* cur = (Object4*)&sub->m0->m8;
+            unsigned __int64 cur2 = (unsigned int)sub->m10;
             do
             {
                 if (cur->m18 != 0)
@@ -3011,7 +3011,7 @@ void CombatManager_ForEachCombatGroupMember_PlayerEvaluateCombatFunctor(__int64 
         __int64 group = arr[i];
         if (group != 0) {
             if (AcceptGroup(arFunctor, group)) {
-                for (uint32_t j = 0; j < *(uint32_t*)(group + 0x30); ++j) {
+                for (uint32_t j = 0; j < reinterpret_cast<fields::CombatGroup*>(group)->MemberArray_iSize; ++j) {
                     __int64 members = *(__int64*)(group + 0x20);
                     uint32_t handle = *(uint32_t*)(members + (__int64)j * 0x18);
                     int64_t spmember = GetSmartPointer(handle);
@@ -3082,39 +3082,9 @@ void PlayerMagnetismUtil_ActorTargetFinder_dtor(ActorTargetFinder* p) {
 }   // namespace ns_PlayerMagnetismUtil_ActorTargetFinder_dtor
 
 // @f4 0x140f00b70  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct ImageSpaceModifierInstanceDOF {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<ImageSpaceModifierInstanceDOF>&
+    NiPointer<ImageSpaceModifierInstanceDOF>::operator=(ImageSpaceModifierInstanceDOF*);
 
-struct RefCell42a {
-    ImageSpaceModifierInstanceDOF* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_ImageSpaceModifierInstanceDOF_operator_assign(RefCell42a* self, ImageSpaceModifierInstanceDOF* apObject)
-{
-    ImageSpaceModifierInstanceDOF* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x140f013a0  game/ai/PlayerCharacter_Combat.cpp:234
 namespace ns_PlayerEvaluateCombatFunctor_operator_call_CombatGroup {

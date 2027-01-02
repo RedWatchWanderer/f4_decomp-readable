@@ -64,7 +64,7 @@ public:
         Error(ErrorID id, VM& vm) throw();
         ~Error() throw() { Message->Release(); }
     };
-    void ThrowSecurityError(const Error& e) throw();
+    void ThrowRangeError(const Error& e) throw();
 };
 }}
 struct ArrayDefaultPolicy;
@@ -127,7 +127,7 @@ public:
     {
         if (V.Fixed) {
             VM* vm = (VM*)V.VMRef;
-            vm->ThrowSecurityError(VM::Error(VM::eSecurityError, *vm));
+            vm->ThrowRangeError(VM::Error(VM::eSecurityError, *vm));
         }
         if (!V.Fixed)
             ((ArrayDataValue*)&V.pData)->PushBack(v);

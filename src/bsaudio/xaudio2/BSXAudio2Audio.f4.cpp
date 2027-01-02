@@ -16,40 +16,17 @@
 #include "types/BSGameSound.h"
 #include "shared/BSTScatterTableEntry.h"
 #include "BSTSingletonImplicit.h"
+#include "NewOverloads.h"
 
 // @f4 0x141af1160  bsaudio/xaudio2/BSXAudio2Audio.cpp:894
 namespace ns_BSXAudio2Audio_GetGameSound {
 extern "C" {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 extern __declspec(thread) uint32_t etMemContextS;
 }
 
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t aSize, unsigned int aAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
 namespace BSResource {
 
-struct FileID {
-    uint32_t uiFile;
-    uint32_t uiExt;
-};
-
-struct ID : public FileID {
-    uint32_t uiDir;
-};
+struct ID;
 
 } // namespace BSResource
 
@@ -85,11 +62,7 @@ struct AutoMemContext {
 // src: PC_PDB_2019 0x141af1160
 BSGameSound* BSXAudio2Audio::GetGameSound(const BSResource::ID& arFile) {
     AutoMemContext context(0x2F);
-    void* mem = MemoryManager::GetSingleton()->Allocate(sizeof(BSXAudio2GameSound), 0, false);
-    if (mem) {
-        return new (mem) BSXAudio2GameSound(arFile);
-    }
-    return 0;
+    return new BSXAudio2GameSound(arFile);
 }
 }   // namespace ns_BSXAudio2Audio_GetGameSound
 
@@ -163,24 +136,6 @@ void BSXAudio2Audio::ReleaseSourceVoice(IXAudio2SourceVoice* apVoice)
 
 // @f4 0x141af14d0  bsaudio/xaudio2/BSXAudio2Audio.cpp:825
 namespace ns_BSXAudio2Audio_Init {
-extern "C" char MemoryManager_Instance_cbuffer[];
-extern "C" unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* state);
-
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-};
-
 enum MEM_CONTEXT { kAudioContext = 46 };
 extern __declspec(thread) MEM_CONTEXT etMemContextS;
 
@@ -200,11 +155,6 @@ private:
 class BSXAudio2AudioListener {
 public:
     BSXAudio2AudioListener();
-
-    static void* operator new(size_t size) throw()
-    {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
-    }
 
 private:
     char baseState[0x48];
@@ -481,26 +431,6 @@ void BSXAudio2Audio::ReleaseMonitor(uint32_t auiMonitorID)
 
 // @f4 0x141af1e60  bsaudio/xaudio2/BSXAudio2Audio.cpp:781
 namespace ns_BSXAudio2Audio_InitSDM {
-extern __declspec(align(8)) char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
-
 namespace BSCRC32
 {
 void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
@@ -612,7 +542,6 @@ public:
     explicit AutoRegisterFactory(typename Factory::KeyType& key) { Factory::QInstance().Register(key, this); }
     virtual ~AutoRegisterFactory();
 
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
     static void operator delete(void* memory);
 };
 

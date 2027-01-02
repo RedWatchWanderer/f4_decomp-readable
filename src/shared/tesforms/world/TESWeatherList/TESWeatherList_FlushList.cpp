@@ -1,35 +1,10 @@
 #include "f4_common.h"
 #include "BSSimpleList.h"
 #include "types/WeatherEntry.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x14048f570 (Shared/TESForms/World/TESWeatherList.cpp)
 // TESWeatherList::FlushList: frees every weather entry, then removes all list nodes.
-
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
-
-// src: PC_PDB_2019 (MemoryManager)
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
-// src: PC_PDB_2019 (global operator delete forwards to the memory manager)
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::GetSingleton().Deallocate(apMemory, false);
-}
 
 
 // BSSimpleList<WeatherEntry*>::RemoveAll(void (*)(BSSimpleList<WeatherEntry*>*, void*), void*)

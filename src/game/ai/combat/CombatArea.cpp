@@ -20,7 +20,7 @@
 #include "BSHandleRefObject.h"
 #include "TESForm.h"
 #include <xmmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <float.h>
 #include "BSFixedString.h"
@@ -168,7 +168,7 @@ struct CombatArea {
     void* unk08;
     CombatController* pCombatController;
     TESForm* pOwner;        // 18
-    uint8_t unk20[8];   // 20
+    uint8_t UpdateTimer[8];   // 20
     uint32_t ePriority;     // 28
     uint8_t bEnabled;      // 2C
     uint8_t bActive;      // 2D
@@ -185,7 +185,7 @@ void CombatArea_SaveGame(CombatArea* area, BGSSaveGameBuffer* apSaveGameBuffer)
     BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, &area->ePriority, 4, 4, 0);
     CombatAreaBaseWrite(apSaveGameBuffer, area->bEnabled);
     CombatAreaBaseWrite(apSaveGameBuffer, area->bActive);
-    AITimer_SaveGame(area->unk20, apSaveGameBuffer);
+    AITimer_SaveGame(area->UpdateTimer, apSaveGameBuffer);
 }
 }   // namespace ns_CombatArea_SaveGame
 
@@ -205,7 +205,7 @@ struct CombatArea {
     void* unk08;
     CombatController* pCombatController;        // 10 (cleared on load)
     void* pOwner;        // 18 (a form)
-    uint8_t unk20[8];   // 20
+    uint8_t UpdateTimer[8];   // 20
     uint32_t ePriority;     // 28
     uint8_t bEnabled;      // 2C
     uint8_t bActive;      // 2D
@@ -227,7 +227,7 @@ void CombatArea_LoadGame(CombatArea* area, BGSLoadGameBuffer* apLoadGameBuffer)
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &area->ePriority, 4, 4);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &area->bEnabled, 1, 1);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &area->bActive, 1, 1);
-    AITimer_LoadGame(area->unk20, apLoadGameBuffer);
+    AITimer_LoadGame(area->UpdateTimer, apLoadGameBuffer);
 }
 }   // namespace ns_CombatArea_LoadGame
 
@@ -936,7 +936,7 @@ void BGSSaveGameBuffer_SaveFormID_TESForm(BGSSaveGameBuffer* buffer, void* form,
 // src: RTTI (.?AVCombatAreaStandard@@, a CombatArea); fields from this function
 struct CombatAreaStandard {
     uint8_t unk00[0x30];
-    uint8_t unk30[0xa0];  // 30
+    uint8_t Shape[0xa0];  // 30
     TESForm* pSpace;          // D0
     float fBaseRadius;          // D8
 };
@@ -948,7 +948,7 @@ void CombatArea_SaveGame(CombatAreaStandard* area, BGSSaveGameBuffer* buffer);  
 void CombatAreaStandard_SaveGame(CombatAreaStandard* area, BGSSaveGameBuffer* apSaveGameBuffer)
 {
     CombatArea_SaveGame(area, apSaveGameBuffer);
-    CombatMathUtilities_Save_Shape(apSaveGameBuffer, area->unk30);
+    CombatMathUtilities_Save_Shape(apSaveGameBuffer, area->Shape);
     BGSSaveGameBuffer_SaveFormID_TESForm(apSaveGameBuffer, area->pSpace, 0);
     CombatAreaWrite(apSaveGameBuffer, area->fBaseRadius);
 }
@@ -966,7 +966,7 @@ void* TESForm_GetFormByNumericID(uint32_t formID);                              
 class TESForm;
 struct CombatAreaStandard {
     uint8_t unk00[0x30];
-    uint8_t unk30[0xa0];  // 30
+    uint8_t Shape[0xa0];  // 30
     void* pSpace;          // D0
     float fBaseRadius;          // D8
 };
@@ -978,7 +978,7 @@ void CombatArea_LoadGame(CombatAreaStandard* area, BGSLoadGameBuffer* buffer);  
 void CombatAreaStandard_LoadGame(CombatAreaStandard* area, BGSLoadGameBuffer* apLoadGameBuffer)
 {
     CombatArea_LoadGame(area, apLoadGameBuffer);
-    CombatMathUtilities_Load_Shape(apLoadGameBuffer, area->unk30);
+    CombatMathUtilities_Load_Shape(apLoadGameBuffer, area->Shape);
     {
         uint32_t formID = 0;
         BGSLoadGameBuffer_LoadFormID(apLoadGameBuffer, &formID);
@@ -1199,14 +1199,14 @@ struct BGSSaveGameBuffer;
 struct CombatAreaHoldPosition
 {
     uint8_t pad0[0xe8];
-    unsigned char me8; // +0xe8
+    unsigned char HoldAreaArray; // +0xe8
     int8_t pade9[0xf];
     int HoldAreaArray_iSize; // +0xf8
     uint8_t padfc[0x4];
-    unsigned char m100; // +0x100
+    unsigned char InvalidateAreaTimer; // +0x100
     uint8_t pad101[0x7];
     int iActiveAreaIndex; // +0x108
-    __forceinline CombatAreaHoldPosition(const CombatAreaHoldPosition& rhs_) { me8 = rhs_.me8; HoldAreaArray_iSize = rhs_.HoldAreaArray_iSize; m100 = rhs_.m100; iActiveAreaIndex = rhs_.iActiveAreaIndex; memcpy(pad0, rhs_.pad0, sizeof(pad0)); memcpy(pade9, rhs_.pade9, sizeof(pade9)); memcpy(padfc, rhs_.padfc, sizeof(padfc)); memcpy(pad101, rhs_.pad101, sizeof(pad101)); }
+    __forceinline CombatAreaHoldPosition(const CombatAreaHoldPosition& rhs_) { HoldAreaArray = rhs_.HoldAreaArray; HoldAreaArray_iSize = rhs_.HoldAreaArray_iSize; InvalidateAreaTimer = rhs_.InvalidateAreaTimer; iActiveAreaIndex = rhs_.iActiveAreaIndex; memcpy(pad0, rhs_.pad0, sizeof(pad0)); memcpy(pade9, rhs_.pade9, sizeof(pade9)); memcpy(padfc, rhs_.padfc, sizeof(padfc)); memcpy(pad101, rhs_.pad101, sizeof(pad101)); }
     CombatAreaHoldPosition() {}
 };
 
@@ -1272,26 +1272,26 @@ void CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGame
     __declspec(align(16)) NiPointer_TESObjectREFR tmp;
 
     CombatAreaReference_SaveGame(apArg1, apSaveGameBuffer);
-    int value2;
-    if (&apArg1->me8 != 0)
+    int holdAreaArraySize;
+    if (&apArg1->HoldAreaArray != 0)
     {
-        value2 = apArg1->HoldAreaArray_iSize;
+        holdAreaArraySize = apArg1->HoldAreaArray_iSize;
     }
     else
     {
-        value2 = 0;
+        holdAreaArraySize = 0;
     }
-    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, value2);
-    if (value2 != 0)
+    BGSSaveGameBuffer_SaveVariableSizedValue(apSaveGameBuffer, holdAreaArraySize);
+    if (holdAreaArraySize != 0)
     {
         int tmp2;
-        unsigned __int64 cur = (unsigned int)value2;
+        unsigned __int64 cur = (unsigned int)holdAreaArraySize;
 
         Object4* value13;
         __int64 cur2 = 0;
         do
         {
-            Object2* sub = (Object2*)&apArg1->me8;
+            Object2* sub = (Object2*)&apArg1->HoldAreaArray;
             auto t3 = (uint8_t*)sub->m0;
             Object3* areaData = (Object3*)(t3 + cur2);
             BGSSaveGameBuffer_SaveDataEndian(apSaveGameBuffer, (uint8_t*)sub->m0 + cur2, 4, 4, 0);
@@ -1306,8 +1306,8 @@ void CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGame
             if (value13 != 0)
             {
                 __declspec(align(16)) NiRefObject* sub2 = (NiRefObject*)&value13->m20;
-                long result8 = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
-                if ((0x3ff & (result8 - 1)) == 0)
+                long oldRefCount = _InterlockedExchangeAdd((long*)&sub2->m_uiRefCount, -1);
+                if ((0x3ff & (oldRefCount - 1)) == 0)
                 {
                     sub2->DeleteThis();
                 }
@@ -1316,7 +1316,7 @@ void CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGame
             --cur;
         } while ((cur) != 0);
     }
-    AITimer_SaveGame(&apArg1->m100, apSaveGameBuffer);
+    AITimer_SaveGame(&apArg1->InvalidateAreaTimer, apSaveGameBuffer);
     auto t1 = apSaveGameBuffer->iBufferPosition;
     int value22 = t1 + 4;
     int value23 = apArg1->iActiveAreaIndex;
@@ -1326,7 +1326,6 @@ void CombatAreaHoldPosition_SaveGame(CombatAreaHoldPosition* apArg1, BGSSaveGame
         int value20 = apArg1->iActiveAreaIndex;
         Help_1(apSaveGameBuffer, value22, value19, value23, value20);
     }
-    void* __restrict value24 = apSaveGameBuffer->Buffer;
     (*(int*)((uint8_t*)apSaveGameBuffer->Buffer + ((unsigned int)apSaveGameBuffer->iBufferPosition))) = value23;
     apSaveGameBuffer->iBufferPosition = value22;
 }
@@ -1342,7 +1341,7 @@ struct CombatAreaHoldPosition
     uint8_t pad0[0xe8];
     void* HoldAreaArray_pBuffer;
     uint8_t padf0[0x10];
-    unsigned char m100;
+    unsigned char InvalidateAreaTimer;
     uint8_t pad101[0x7];
     int32_t iActiveAreaIndex;
 };
@@ -1388,7 +1387,7 @@ void CombatAreaHoldPosition_LoadGame(CombatAreaHoldPosition* apThis, BGSLoadGame
             --remaining;
         } while (remaining != 0);
     }
-    AITimer_LoadGame((NiObject*)&apThis->m100, apLoadGameBuffer);
+    AITimer_LoadGame((NiObject*)&apThis->InvalidateAreaTimer, apLoadGameBuffer);
     BGSLoadGameBuffer_LoadDataEndian(apLoadGameBuffer, &apThis->iActiveAreaIndex, 4, 4);
 }
 }   // namespace ns_CombatAreaHoldPosition_LoadGame
@@ -2456,47 +2455,54 @@ public:
     template <class Functor>
     bool SetAt(Entry* apEntries, uint32_t auiHash, const Key& arKey, const Value& arValue, Functor& arFunctor)
     {
-        if (!apEntries)
-            return false;
-        Entry* entry = &apEntries[auiHash & (this->m_capacity - 1)];
-        if (!entry->next) {
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
-            --this->m_freeCount;
-            return true;
-        }
-        Entry* iter = entry;
-        do {
-            if (iter->key == arKey) {
-                iter->value = arValue;
-                return true;
+        bool result = false;
+        if (apEntries) {
+            Entry* head = &apEntries[auiHash & (this->m_capacity - 1)];
+            if (!head->next) {
+                Entry* const next = this->m_sentinel;
+                head->key = arKey;
+                head->value = arValue;
+                head->next = next;
+                --this->m_freeCount;
+                result = true;
+            } else {
+                Entry* entry = head;
+                do {
+                    if (entry->key == arKey) {
+                        entry->value = arValue;
+                        result = true;
+                    } else {
+                        entry = entry->next;
+                    }
+                } while (!result && entry != this->m_sentinel);
+                if (!result) {
+                    entry = GetNewEntry(apEntries);
+                    if (entry) {
+                        Entry* home = &apEntries[this->CalcHash(head->key) & (this->m_capacity - 1)];
+                        if (head == home) {
+                            // the slot holds the head of this key's own chain: the new entry becomes its second
+                            Entry* const next = head->next;
+                            entry->key = arKey;
+                            entry->value = arValue;
+                            entry->next = next;
+                            head->next = entry;
+                        } else {
+                            // the slot holds an entry of another chain: that one moves to the free slot
+                            while (home->next != head)
+                                home = home->next;
+                            memcpy_s(entry, sizeof(Entry), head, sizeof(Entry));
+                            home->next = entry;
+                            Entry* const next = this->m_sentinel;
+                            head->key = arKey;
+                            head->value = arValue;
+                            head->next = next;
+                        }
+                        result = true;
+                    }
+                }
             }
-            iter = iter->next;
-        } while (iter != this->m_sentinel);
-        Entry* free = GetNewEntry(apEntries);
-        if (!free)
-            return false;
-        Entry* home = &apEntries[this->CalcHash(entry->key) & (this->m_capacity - 1)];
-        if (entry == home) {
-            Entry* next = entry->next;
-            free->key = arKey;
-            free->value = arValue;
-            free->next = next;
-            entry->next = free;
-        } else {
-            Entry* prev = home;
-            while (prev->next != entry)
-                prev = prev->next;
-            memcpy_s(free, sizeof(Entry), entry, sizeof(Entry));
-            prev->next = free;
-            Entry* sentinel = this->m_sentinel;
-            entry->key = arKey;
-            entry->value = arValue;
-            entry->next = sentinel;
         }
-        return true;
+        return result;
     }
 };
 
@@ -2897,6 +2903,7 @@ void CombatController::NotifyGroupMembers(void* arEvent, void* apIgnoreMember) {
 // @f4 0x140fff390  game/ai/combat/CombatGroup.h:582
 namespace ns_CombatGroup_NotifyMembers_CombatHoldPositionAreaInvalidatedEvent {
 // generated by the f4d team's rule-based decompiler (v46), checked and named by kylechoidev
+struct CombatHoldPositionAreaInvalidatedEvent;
 
 struct NiPointer_Actor;
 
@@ -2966,7 +2973,7 @@ void CombatGroup::NotifyMembers(const T& arEvent, Actor* apIgnoreMember) const  
 }
 
 // Instantiate the specialization the game uses.
-template void CombatGroup::NotifyMembers<CombatSuppressiveFireRequest>(const CombatSuppressiveFireRequest& arEvent, Actor* apIgnoreMember) const;
+template void CombatGroup::NotifyMembers<CombatHoldPositionAreaInvalidatedEvent>(const CombatHoldPositionAreaInvalidatedEvent& arEvent, Actor* apIgnoreMember) const;
 }   // namespace ns_CombatGroup_NotifyMembers_CombatHoldPositionAreaInvalidatedEvent
 
 // @f4 0x140fff480  game/ai/combat/CombatBlackboard.inl:387
@@ -3513,7 +3520,7 @@ public:
         BSTScatterTableBase_SetAtImpl_CombatObjectBase_512((char*)BSTSingletonImplicit_QInstance_CombatObjectBase() + 8, key, &self);
     }
 
-    virtual void Unregister() {}
+    virtual void Unregister();
 };
 
 template class AutoRegisterFactory<CombatAreaHoldPositionCreator, CombatObjectFactoryManager>;
@@ -4058,19 +4065,13 @@ void CombatArea_lambda_7ac1b119_operator_call(char*, uint32_t*);
 // src: reasoned name (a short straight-line helper written out from its behaviour; its real name is not known yet).
 void BSTSetBase_SetForEachConstShimFunctor_lambda_7ac1b119_operator_call(char* self, char* akKey)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>(akKey);
     char* value2 = *reinterpret_cast<char**>(self);
-    uint32_t out1 = value1;
+    uint32_t out1 = *reinterpret_cast<uint32_t*>(akKey);
     CombatArea_lambda_7ac1b119_operator_call(value2, &out1);
 }
 
 // @f4 0x141000380
 namespace ns_AutoRegisterCombatObject_CombatAreaHoldPosition_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAreaHoldPosition;
 
 class CombatObjectBase;
@@ -4128,10 +4129,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatAreaHoldPosition>*
 {
     object->AutoRegisterCombatObject<CombatAreaHoldPosition>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4139,11 +4137,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatAreaHoldPosition>*
 
 // @f4 0x1410003d0
 namespace ns_AutoRegisterCombatObject_CombatAreaReference_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAreaReference;
 
 class CombatObjectBase;
@@ -4201,10 +4194,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatAreaReference>* ob
 {
     object->AutoRegisterCombatObject<CombatAreaReference>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4212,11 +4202,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatAreaReference>* ob
 
 // @f4 0x141000420
 namespace ns_AutoRegisterCombatObject_CombatAreaShape_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAreaShape;
 
 class CombatObjectBase;
@@ -4274,10 +4259,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatAreaShape>* object
 {
     object->AutoRegisterCombatObject<CombatAreaShape>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4285,11 +4267,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatAreaShape>* object
 
 // @f4 0x141000470
 namespace ns_AutoRegisterCombatObject_CombatAreaStandard_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAreaStandard;
 
 class CombatObjectBase;
@@ -4347,10 +4324,7 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatAreaStandard>* obj
 {
     object->AutoRegisterCombatObject<CombatAreaStandard>::~AutoRegisterCombatObject();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4358,11 +4332,6 @@ void* ScalarDeletingDestructor(AutoRegisterCombatObject<CombatAreaStandard>* obj
 
 // @f4 0x1410004c0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatAreaHoldPosition {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAreaHoldPosition;
 
 class CombatObjectBase;
@@ -4411,10 +4380,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatAreaHoldPosition, BSTCr
 {
     object->AutoRegisterCreator<CombatAreaHoldPosition, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4422,11 +4388,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatAreaHoldPosition, BSTCr
 
 // @f4 0x141000510
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatAreaReference {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAreaReference;
 
 class CombatObjectBase;
@@ -4475,10 +4436,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatAreaReference, BSTCreat
 {
     object->AutoRegisterCreator<CombatAreaReference, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4486,11 +4444,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatAreaReference, BSTCreat
 
 // @f4 0x141000560
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatAreaShape {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAreaShape;
 
 class CombatObjectBase;
@@ -4539,10 +4492,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatAreaShape, BSTCreateFac
 {
     object->AutoRegisterCreator<CombatAreaShape, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4550,11 +4500,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatAreaShape, BSTCreateFac
 
 // @f4 0x1410005b0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_CombatAreaStandard {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAreaStandard;
 
 class CombatObjectBase;
@@ -4603,10 +4548,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatAreaStandard, BSTCreate
 {
     object->AutoRegisterCreator<CombatAreaStandard, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4614,11 +4556,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<CombatAreaStandard, BSTCreate
 
 // @f4 0x141000600
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAreaHoldPosition {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAreaHoldPosition;
 
 class CombatObjectBase;
@@ -4658,10 +4595,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatAreaH
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatAreaHoldPosition, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4669,11 +4603,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatAreaH
 
 // @f4 0x141000650
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAreaReference {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAreaReference;
 
 class CombatObjectBase;
@@ -4713,10 +4642,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatAreaR
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatAreaReference, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4724,11 +4650,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatAreaR
 
 // @f4 0x1410006a0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAreaShape {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAreaShape;
 
 class CombatObjectBase;
@@ -4768,10 +4689,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatAreaS
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatAreaShape, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4779,11 +4697,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatAreaS
 
 // @f4 0x1410006f0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_CombatAreaStandard {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAreaStandard;
 
 class CombatObjectBase;
@@ -4823,10 +4736,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatAreaS
 {
     object->AutoRegisterFactory<BSTDerivedCreator<CombatAreaStandard, CombatObjectBase>, BSTCreateFactoryManager<unsigned int, CombatObjectBase, 512>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4834,11 +4744,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<CombatAreaS
 
 // @f4 0x141000740
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatAreaHoldPosition {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAreaHoldPosition;
 
 class CombatObjectBase;
@@ -4867,10 +4772,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatAreaHoldPosition, CombatO
 {
     object->BSTDerivedCreator<CombatAreaHoldPosition, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4878,11 +4780,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatAreaHoldPosition, CombatO
 
 // @f4 0x141000790
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatAreaReference {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAreaReference;
 
 class CombatObjectBase;
@@ -4911,10 +4808,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatAreaReference, CombatObje
 {
     object->BSTDerivedCreator<CombatAreaReference, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4922,11 +4816,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatAreaReference, CombatObje
 
 // @f4 0x1410007e0
 namespace ns_BSTDerivedCreator_CombatAreaShape_CombatObjectBase_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAreaShape;
 
 class CombatObjectBase;
@@ -4955,10 +4844,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatAreaShape, CombatObjectBa
 {
     object->BSTDerivedCreator<CombatAreaShape, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4966,11 +4852,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatAreaShape, CombatObjectBa
 
 // @f4 0x141000830
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_CombatAreaStandard {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAreaStandard;
 
 class CombatObjectBase;
@@ -4999,10 +4880,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatAreaStandard, CombatObjec
 {
     object->BSTDerivedCreator<CombatAreaStandard, CombatObjectBase>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5010,10 +4888,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<CombatAreaStandard, CombatObjec
 
 // @f4 0x141000880
 namespace ns_BSTSet_scalar_deleting_dtor_TESObjectREFR {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSTScatterTableBase_dtor_PipboyMapData(void*, int);
 
 void* BSTSet_scalar_deleting_dtor_TESObjectREFR(void* apArg1, int apArg2)
@@ -5021,11 +4895,7 @@ void* BSTSet_scalar_deleting_dtor_TESObjectREFR(void* apArg1, int apArg2)
     BSTScatterTableBase_dtor_PipboyMapData((char*)apArg1 + 8, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -5033,11 +4903,6 @@ void* BSTSet_scalar_deleting_dtor_TESObjectREFR(void* apArg1, int apArg2)
 
 // @f4 0x1410008e0
 namespace ns_CombatBlackboardKey_scalar_deleting_dtor_BSTSet_BSPointerHandle {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct BSTScatterTableDefaultHashPolicy;
 
 class TESObjectREFR;
@@ -5058,10 +4923,7 @@ void* ScalarDeletingDestructor(CombatBlackboardKey<BSTSet<BSPointerHandle<TESObj
 {
     CombatBlackboardMemberBase_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5069,11 +4931,6 @@ void* ScalarDeletingDestructor(CombatBlackboardKey<BSTSet<BSPointerHandle<TESObj
 
 // @f4 0x141000940
 namespace ns_CombatBlackboardMember_scalar_deleting_dtor_BSTSet_BSPointerHandle {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 struct BSTScatterTableDefaultHashPolicy;
 
 class CombatBlackboardMemberBase;
@@ -5096,10 +4953,7 @@ void* ScalarDeletingDestructor(CombatBlackboardMember<CombatBlackboardMemberBase
 {
     CombatBlackboardMemberBase_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5107,11 +4961,6 @@ void* ScalarDeletingDestructor(CombatBlackboardMember<CombatBlackboardMemberBase
 
 // @f4 0x1410009a0
 namespace ns_CombatAreaHoldPosition_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAreaHoldPosition;
 
 void CombatAreaHoldPosition_dtor(CombatAreaHoldPosition* object);  // CombatAreaHoldPosition's destructor
@@ -5122,10 +4971,7 @@ void* ScalarDeletingDestructor(CombatAreaHoldPosition* object, unsigned int flag
 {
     CombatAreaHoldPosition_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -5133,14 +4979,8 @@ void* ScalarDeletingDestructor(CombatAreaHoldPosition* object, unsigned int flag
 
 // @f4 0x141000a00
 namespace ns_CombatAreaReference_scalar_deleting_dtor {
-struct MemoryManager;
 class CombatArea;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager*, int32_t*);
-void MemoryManager_Deallocate(MemoryManager*, void*, uint32_t);
 void CombatObjectBase_dtor(CombatArea*);
 
 class CombatArea {
@@ -5153,10 +4993,7 @@ CombatArea* CombatArea::CombatAreaReference_scalar_deleting_dtor(uint32_t delete
 {
     this->CombatArea::~CombatArea();
     if (deleteFlags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
     return this;
 }
@@ -5165,11 +5002,7 @@ CombatArea* CombatArea::CombatAreaReference_scalar_deleting_dtor(uint32_t delete
 // @f4 0x141000a60
 namespace ns_CombatAreaStandard_scalar_deleting_dtor {
 extern const void* const CombatArea_vftable;   // CombatArea vtable
-extern int MemoryManager_Instance_uiinitFence;                 // memory manager initialisation state
-extern uint8_t MemoryManager_Instance_cbuffer[];           // memory manager
 void CombatObjectBase_dtor(void* area);           // releases the area's members
-void MemoryManager_UpdateInitState(void* pool, int* initState);
-void MemoryManager_Deallocate(void* pool, void* block, int flags);
 
 // src: RTTI CombatArea (vtable slot 0, the scalar deleting destructor)
 void* CombatArea_ScalarDeletingDestructor(const void** area, uint32_t flags)
@@ -5177,10 +5010,7 @@ void* CombatArea_ScalarDeletingDestructor(const void** area, uint32_t flags)
     *area = &CombatArea_vftable;
     CombatObjectBase_dtor(area);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, area, 0);
+        operator delete(area);
     }
     return area;
 }
@@ -5348,27 +5178,18 @@ void BSTArray_ConstructDefaultItems_CombatAreaHoldPosition(BSTArray* areas, unsi
 // @f4 0x141000cb0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatAreaHoldPosition_CombatObjectBase_Create {
 
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAreaHoldPosition;
 
 
 template <class TDerived, class TBase> struct BSTDerivedCreator;
 
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);  // MemoryManager::Allocate (public modding-community name)
 CombatObjectBase* CombatAreaHoldPosition_ctor(void* memory);  // CombatAreaHoldPosition's constructor; returns the new object
 
 // src: RTTI (slot 1 of BSTDerivedCreator<CombatAreaHoldPosition, CombatObjectBase>'s vtable, shared by the factory classes built on it). Makes a new CombatAreaHoldPosition on the
 // engine heap for this creator.
 CombatObjectBase* Create(BSTDerivedCreator<CombatAreaHoldPosition, CombatObjectBase>* creator)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x110, 0, false);
+    void* memory = operator new(0x110);
     if (memory) {
         return CombatAreaHoldPosition_ctor(memory);
     }
@@ -5378,27 +5199,7 @@ CombatObjectBase* Create(BSTDerivedCreator<CombatAreaHoldPosition, CombatObjectB
 
 // @f4 0x141000d00  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatAreaReference_CombatObjectBase_Create {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* MemoryManager_Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // BSTArrayBase::BSTArrayBase  // src: modding community (Buffout 4 PDB)
 void BSTArrayBase_ctor(void* array);
@@ -5497,19 +5298,12 @@ public:
 template <>
 CombatObjectBase* BSTDerivedCreator<CombatAreaReference, CombatObjectBase>::Create()
 {
-    void* memory = GetMemoryManager().MemoryManager_Allocate(0xE8, 0, false);  // sizeof(CombatAreaReference)
-    return memory ? new (memory) CombatAreaReference : 0;
+    return new CombatAreaReference;
 }
 }   // namespace ns_BSTDerivedCreator_CombatAreaReference_CombatObjectBase_Create
 
 // @f4 0x141000da0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatAreaShape_CombatObjectBase_Create {
-class MemoryManager;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-
 extern long NiRefObject_ms_uiObjects;
 
 class NiRefObject {
@@ -5560,10 +5354,7 @@ public:
 template<class Derived, class Base>
 // src: PC_PDB_2019 0x141000da0
 Base* BSTDerivedCreator<Derived, Base>::Create() const {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(Derived), 0, false);
+    void* storage = operator new(sizeof(Derived));
     return new (storage) Derived;
 }
 
@@ -5572,12 +5363,7 @@ template CombatObjectBase* BSTDerivedCreator<CombatAreaShape, CombatObjectBase>:
 
 // @f4 0x141000e20  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_CombatAreaStandard_CombatObjectBase_Create {
-extern int MemoryManager_Instance_uiinitFence;           // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;          // MemoryManager singleton
 extern volatile long NiRefObject_ms_uiObjects; // NiRefObject live object count
-
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool alignedBlock);
 
 class NiRefObject
 {
@@ -5585,12 +5371,6 @@ public:
     NiRefObject() : m_uiRefCount(0) { _InterlockedIncrement(&NiRefObject_ms_uiObjects); }
     virtual ~NiRefObject();
 
-    static void* operator new(size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-    }
     static void operator delete(void*);
 
     unsigned int m_uiRefCount;  // 08
@@ -5685,11 +5465,6 @@ void ConstructStringSlot(void* self, StringSlot* apObject) { if (apObject) { apO
 
 // @f4 0x141000ef0  bssystem/bstcreatefactory.h:111
 namespace ns_BSTDerivedCreator_CombatAreaHoldPosition_CombatObjectBase_Destroy {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class CombatAreaHoldPosition;
 
 

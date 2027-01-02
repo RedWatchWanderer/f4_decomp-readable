@@ -12,7 +12,7 @@
 #include "BSHandleRefObject.h"
 #include "TESObjectREFR.h"
 #include <emmintrin.h>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stddef.h>
 #include <windows.h>
 #include "shared/BGSDefaultObjectManager.h"
@@ -221,10 +221,9 @@ extern unsigned int BSUntypedPointerHandle_21_5_hNull;
 
 unsigned char RefrInteraction::IsInteractionTarget(BSPointerHandle_TESObjectREFR* arhTargetRefr)
 {
-	unsigned int v0 = arhTargetRefr->iBits;
-	if (v0 != BSUntypedPointerHandle_21_5_hNull)
+	if (arhTargetRefr->iBits != BSUntypedPointerHandle_21_5_hNull)
 	{
-	if (v0 == hTargetRefr)
+	if (arhTargetRefr->iBits == hTargetRefr)
 	{
 	return 1;
 	}
@@ -439,8 +438,8 @@ public:
 void RefrInteraction_FinishLoadGame(uint64_t self)
 {
     reinterpret_cast<DispatchInterface_c*>(self)->FinishLoadGameImpl();
-    const uint8_t value3 = *reinterpret_cast<const uint8_t*>(self + 0x18);
-    if (value3 == 0) {
+    const uint8_t synced = *reinterpret_cast<const uint8_t*>(self + 0x18);
+    if (synced == 0) {
         return;
     }
     reinterpret_cast<DispatchInterface_20*>(self)->SyncImpl();
@@ -515,9 +514,9 @@ bool RefrInteraction::GetActor(NiPointer_Actor* arspActor)
         Actor* value3 = arspActor->m_pObject;
         if (tmp != 0)
         {
-            void* value2 = arspActor->m_pObject;
+            void* actor = arspActor->m_pObject;
             _InterlockedIncrement((long*)&tmp->m28);
-            value3 = (Actor*)value2;
+            value3 = (Actor*)actor;
         }
         arspActor->m_pObject = (Actor*)tmp;
         if (value3 != 0)
@@ -599,8 +598,8 @@ template <class T> class NiPointer {
             ptr->Release();
     }
     void Set(T *value) throw() {
-        T *old = ptr;
-        if (old != value) {
+        if (ptr != value) {
+            T *old = ptr;
             if (value)
                 value->IncRefCount();
             ptr = value;
@@ -842,14 +841,14 @@ public:
       ptr->Release();
   }
   void Set(T *value) throw() {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        value->IncRefCount();
-      ptr = value;
-      if (old)
-        old->Release();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              value->IncRefCount();
+          ptr = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned I, unsigned A> class BSUntypedPointerHandle {
@@ -1283,13 +1282,12 @@ void RefrInteraction::Desync(TESObjectREFR const & arRef, bool aDeleting)
 {
     uint8_t * a1 = (uint8_t *)&arRef;
     struct { uint8_t *v; } w_self;
-    int64_t *v1;
     int64_t *spint;
 
-    int64_t v2 = *(int64_t *)(a1 + 0x100);
-    w_self.v = (uint8_t *)(v2 + 0x20);
+    int64_t extraList = *(int64_t *)(a1 + 0x100);
+    w_self.v = (uint8_t *)(extraList + 0x20);
     ((BSReadWriteLock *)(w_self.v))->LockForRead();
-    bool v3 = ((BaseExtraList *)((uint8_t *)(v2 + 8)))->HasExtra(EXTRA_ACTOR_INTERACTION);
+    bool v3 = ((BaseExtraList *)((uint8_t *)(extraList + 8)))->HasExtra(EXTRA_ACTOR_INTERACTION);
     if (w_self.v != nullptr) {
         ((BSReadWriteLock *)(w_self.v))->UnlockRead();
     }
@@ -1300,8 +1298,7 @@ void RefrInteraction::Desync(TESObjectREFR const & arRef, bool aDeleting)
             (*(void (**)(int64_t *, uint64_t, bool))(*spint + 0x50))(spint,0,aDeleting);
         }
         if (spint != nullptr) {
-            v1 = spint + 1;
-            decref_21(v1, spint);
+            decref_21(spint + 1, spint);
         }
     }
 }
@@ -1449,8 +1446,8 @@ public:
 
     NiPointer& operator=(T* apObject)
     {
-        T* pOld = m_pObject;
-        if (pOld != apObject) {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefHandle();
             m_pObject = apObject;
@@ -2302,12 +2299,6 @@ bool BSTScatterTableKernel_GetAt_RefrInteraction(BSTScatterTableKernel* table, B
 
 // @f4 0x140f1e3b0
 namespace ns_RefrInteraction_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVSyncQueueObj@@)
 class SyncQueueObj : public BSIntrusiveRefCounted {
 public:
@@ -2326,10 +2317,7 @@ void* ScalarDeletingDestructor(RefrInteraction* object, unsigned int flags)
 {
     object->RefrInteraction::~RefrInteraction();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2337,12 +2325,6 @@ void* ScalarDeletingDestructor(RefrInteraction* object, unsigned int flags)
 
 // @f4 0x140f1e400
 namespace ns_SyncQueueObj_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
-
 // src: RTTI (.?AVSyncQueueObj@@)
 class SyncQueueObj : public BSIntrusiveRefCounted {
 public:
@@ -2355,10 +2337,7 @@ void* ScalarDeletingDestructor(SyncQueueObj* object, unsigned int flags)
 {
     object->SyncQueueObj::~SyncQueueObj();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

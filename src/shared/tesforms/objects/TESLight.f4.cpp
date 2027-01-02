@@ -37,6 +37,7 @@
 #include "NiObjectNET.h"
 #include "NiAVObject.h"
 #include "enums/ENUM_LOD_MULT.h"
+#include "MemoryManager.h"
 
 // @f4 0x14031fa70  shared/tesforms/objects/TESLight.cpp:531
 namespace ns_TESObjectLIGH_ctor {
@@ -65,12 +66,6 @@ public:
     // src: PC_PDB_2019 (bound name)
     TESBoundAnimObject();
     virtual ~TESBoundAnimObject();
-};
-// A form's name.  src: PC_PDB_2019 (class name and field name)
-class TESFullName : public BaseFormComponent {
-public:
-    virtual ~TESFullName();
-    BGSLocalizedString fullName;   // +08
 };
 // A form's model with material swaps.  src: PC_PDB_2019 (class name)
 class BGSModelMaterialSwap : public BaseFormComponent {
@@ -106,22 +101,8 @@ public:
 };
 // A form's forced location reference type.  src: PC_PDB_2019 (class name)
 class BGSLocationRefType;
-class BGSForcedLocRefType : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSForcedLocRefType();
-    virtual ~BGSForcedLocRefType();
-    BGSLocationRefType* forcedType;
-};
 // A form's terminal.  src: PC_PDB_2019 (class name)
 class BGSTerminal;
-class BGSNativeTerminalForm : public BaseFormComponent {
-public:
-    // src: PC_PDB_2019 (bound name)
-    BGSNativeTerminalForm();
-    virtual ~BGSNativeTerminalForm();
-    BGSTerminal* terminal;
-};
 
 // A form's icon.  src: PC_PDB_2019 (class name); size src: reasoned (from the offsets)
 class TESIcon : public BaseFormComponent {
@@ -244,8 +225,6 @@ TESObjectLIGH::TESObjectLIGH()
 // @f4 0x140320580  shared/tesforms/objects/TESLight.cpp:570
 namespace ns_TESObjectLIGH_Clone3D {
 extern __declspec(thread) uint32_t etMemContextS;
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
 
 class MemoryContextScope
 {
@@ -253,20 +232,6 @@ public:
     MemoryContextScope(uint32_t auiContext) : uiPrevious(etMemContextS) { etMemContextS = auiContext; }
     ~MemoryContextScope() { etMemContextS = uiPrevious; }
     uint32_t uiPrevious;
-};
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, uint32_t auiAlignment, bool abAligned);
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
 };
 
 template<class K> struct BSTScatterTableDefaultHashPolicy;
@@ -366,7 +331,7 @@ class BSFadeNode : public NiNode
 {
 public:
     BSFadeNode();
-    static void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0x10, true); }
+    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0x10, true); }
     void SetLODMultType(ENUM_LOD_MULT aeType);
     uint8_t unk110[0xb0];
 };
@@ -559,9 +524,6 @@ void TESObjectLIGH::UnClone3D(TESObjectREFR* pRequester)
 
 // @f4 0x140321bf0  shared/tesforms/objects/TESLight.cpp:682
 namespace ns_TESObjectLIGH_LoadGraphics {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-
 // Cell's temporary loading data, stored in thread-local storage.  // src: PDB 1.10.155
 extern __declspec(thread) int etMemContextS;
 
@@ -631,22 +593,6 @@ struct NiNode
 };
 
 
-// TESModel  // src: PDB 1.10.155
-struct TESModel : BaseFormComponent
-{
-    virtual const char* GetModel() { return nullptr; }  // slot 7, +0x38
-
-    const char* cModel;         // BSFixedString
-    void* pTexturesA;
-    void* pMaterialsA;
-    void* pAddons;
-    unsigned char uiNumTextures;
-    unsigned char uiNumTexturesSRGB;
-    unsigned char uiNumAddons;
-    unsigned char NumMaterials;
-    unsigned char cFlags;
-};
-
 // BGSModelMaterialSwap  // src: PDB 1.10.155
 
 // Stand-in for TESBoundAnimObject and the rest of the primary base chain; the
@@ -665,8 +611,6 @@ struct TESObjectLIGH : TESBoundAnimObject, BGSModelMaterialSwap
 
 NiNode* TESObject_LoadGraphics(TESObjectLIGH* self, TESObjectREFR* apRef);  // TESObject::LoadGraphics  // src: PDB 1.10.155
 NiNode* NiNode_ctor(NiNode* self, unsigned int numChildren);     // NiNode::NiNode  // src: PDB 1.10.155
-void* MemoryManager_Allocate(void* cbuffer, unsigned __int64 size, unsigned int align, bool clear);  // MemoryManager::Allocate  // src: PDB 1.10.155
-void MemoryManager_UpdateInitState(void* cbuffer, unsigned int* fence);             // MemoryManager::UpdateInitState  // src: PDB 1.10.155
 
 // Saves the thread-local tag on construction and restores it on destruction.  // src: PDB 1.10.155
 struct Marker
@@ -689,9 +633,7 @@ NiNode* TESObjectLIGH::LoadGraphics(TESObjectREFR* apRef)
     }
     else
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x140, 0x10, true);
+        void* memory = MemoryManager::Instance().Allocate(0x140, 0x10, true);
         if (memory != nullptr)
             graphics = NiNode_ctor((NiNode*)memory, 0);
         else
@@ -703,9 +645,7 @@ NiNode* TESObjectLIGH::LoadGraphics(TESObjectREFR* apRef)
 
     if (graphics != nullptr && graphics->IsNode_2() == nullptr)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x140, 0x10, true);
+        void* memory = MemoryManager::Instance().Allocate(0x140, 0x10, true);
         NiNode* wrapper;
         if (memory != nullptr)
             wrapper = NiNode_ctor((NiNode*)memory, 0);

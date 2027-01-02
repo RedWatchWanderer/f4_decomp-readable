@@ -8,14 +8,11 @@
 #include "shared/VirtualObject.h"
 #include "shared/NiBinaryStream.h"
 #include "types/NiStream.h"
+#include "NiPointer.h"
+#include "NiRefObject.h"
 
 // @f4 0x141c1d250  gamebryo/corelibs/nianimation/NiFloatData.cpp:108
 namespace ns_NiFloatData_LoadBinary {
-class NiStream {
-public:
-    uint64_t unk000[115];
-    NiBinaryStream* m_pkIstr;
-};
 
 typedef void* (*MakeFunc_141c1d250)(NiStream*, uint32_t);
 typedef void (*FillFunc_141c1d250)(void*, uint32_t, uint8_t);
@@ -354,30 +351,27 @@ void NiFloatData::GetSequenceData(float fStartTime, float fEndTime, NiPointer_Ni
     }
     if (m_uiNumKeys != 0)
     {
-        int value2 = m_uiNumKeys;
-        void* value3 = m_pkKeys;
-        int value4 = m_eType;
         pkNewKeys = 0;
         uiNewNumKeys = 0;
-        NiAnimationKey_CopySequence(0, value4, value3, value2, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
+        NiAnimationKey_CopySequence(0, m_eType, m_pkKeys, m_uiNumKeys, fStartTime, fEndTime, &pkNewKeys, &uiNewNumKeys);
         NiFloatData_ReplaceAnim(value8, pkNewKeys, uiNewNumKeys, m_eType);
     }
     if (apArg4->m_pObject != (void*)value8)
     {
-        Object5* value10 = apArg4->m_pObject;
+        Object5* ptmp = apArg4->m_pObject;
         if (value8 != 0)
         {
             void* value9 = apArg4->m_pObject;
             _InterlockedIncrement((long*)&value8->m_uiRefCount);
-            value10 = (Object5*)value9;
+            ptmp = (Object5*)value9;
         }
         apArg4->m_pObject = (Object5*)value8;
-        if (value10 != 0)
+        if (ptmp != 0)
         {
-            long count0 = _InterlockedDecrement((long*)&value10->m_uiRefCount);
+            long count0 = _InterlockedDecrement((long*)&ptmp->m_uiRefCount);
             if (count0 == 0)
             {
-                value10->DeleteThis();
+                ptmp->DeleteThis();
             }
         }
     }
@@ -410,23 +404,6 @@ void CreateNS_NiFloatData_Create(void)
 
 // @f4 0x141c1d820  gamebryo/corelibs/nisystem/nibinaryloadsave.h:77
 namespace ns_NiBinaryStreamLoadEnum_NiAnimationKey_KeyType {
-struct NiBinaryStream
-{
-	virtual void F0();
-	virtual void F1();
-	virtual void Seek();
-	virtual void GetPosition();
-	virtual void GetBufferInfo();
-	virtual __int64 DoRead(void* apBuffer, unsigned int auiSize);
-	virtual __int64 Write(const void* apBuffer, unsigned int auiSize);
-	__int64 m_uiAbsoluteCurrentPos;
-    __int64 Read(void* apBuffer, unsigned int auiBytes)
-    {
-        const __int64 uiBytes = DoRead(apBuffer, auiBytes);
-        m_uiAbsoluteCurrentPos += uiBytes;
-        return uiBytes;
-    }
-};
 
 void NiBinaryStreamLoadEnum_NiAnimationKey_KeyType(NiBinaryStream* is, void* pValue)
 {
@@ -485,21 +462,14 @@ void NiStreamSaveEnum_NiAnimationKey_KeyType(NiStream* kStream, void* context)
 }   // namespace ns_NiStreamSaveEnum_NiAnimationKey_KeyType
 
 // @f4 0x141c1d900  gamebryo/corelibs/nimain/nismartpointer.h:143
-// src: REASONED; Retains the new reference before releasing the old one.
-OwnedRef** NiPointer_NiFloatData_operator_assign(OwnedRef** destination, OwnedRef* const* arPtr) {
-    auto next = *arPtr;
-    auto ptmp = *destination;
-    if (ptmp != next) {
-        if (next) {
-            _InterlockedIncrement(&next->referenceCount);
-        }
-        *destination = next;
-        if (ptmp && _InterlockedDecrement(&ptmp->referenceCount) == 0) {
-            ptmp->DeleteThis();
-        }
-    }
-    return destination;
-}
+namespace ns_NiPointer_NiFloatData_operator_assign {
+// Only the counted base of the class matters here.
+class NiFloatData : public NiRefObject {};
+}   // namespace ns_NiPointer_NiFloatData_operator_assign
+template NiPointer<ns_NiPointer_NiFloatData_operator_assign::NiFloatData>&
+    NiPointer<ns_NiPointer_NiFloatData_operator_assign::NiFloatData>::operator=(
+        const NiPointer<ns_NiPointer_NiFloatData_operator_assign::NiFloatData>&);
+
 
 // @f4 0x142af0a20  gamebryo/corelibs/nianimation/NiFloatData.cpp:20
 struct TypeRegistration;

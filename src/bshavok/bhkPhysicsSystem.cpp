@@ -11,6 +11,7 @@
 #include "NiRefObject.h"
 #include "hkPlanarPrelude.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <cstdint>
 #include "BSTArray.h"
 #include "BSScrapArray.h"
@@ -37,6 +38,7 @@
 #include "layout/hknpMotionId.h"
 #include "BSTArray.inl"
 #include "BSScrapArray.inl"
+#include "fields/hknpPhysicsSystemData.h"
 
 template <class L, class R> struct ArrayEqualFunctor;
 
@@ -148,11 +150,11 @@ void bhkPhysicsSystem_SaveBinary(bhkPhysicsSystem* apThis, unsigned __int64 arSt
 
 // @f4 0x141d83820  bshavok/bhkPhysicsSystem.cpp:353
 namespace ns_bhkPhysicsSystem_IsEqual {
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void bhkPhysicsSystem_IsEqual(void)
+bool bhkPhysicsSystem_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 }   // namespace ns_bhkPhysicsSystem_IsEqual
 
@@ -382,12 +384,6 @@ public:
     hkRefPtr<const hknpPhysicsSystemData> data;
     hkRefPtr<hknpWorld> world;
     hkArray<hknpBodyId> bodyIds;
-};
-
-class bhkWorld {
-public:
-    void AddPhysicsSystem(hknpPhysicsSystem& system, bool activate);
-    void RemovePhysicsSystem(hknpPhysicsSystem& system);
 };
 
 class bhkPhysicsSystem : public NiObject {
@@ -692,7 +688,7 @@ struct bhkPhysicsSystem {
     int GetNumBodies();
 };
 
-int bhkPhysicsSystem::GetNumBodies() { return spSystemData ? *(int*)(spSystemData + 0x48) : 0; }
+int bhkPhysicsSystem::GetNumBodies() { return spSystemData ? reinterpret_cast<fields::hknpPhysicsSystemData*>(spSystemData)->m_bodyCinfos_m_size : 0; }
 }   // namespace ns_bhkPhysicsSystem_GetNumBodies
 
 // @f4 0x141d84050  bshavok/bhkPhysicsSystem.cpp:600
@@ -703,7 +699,7 @@ struct bhkPhysicsSystem {
     int GetNumConstraintCinfo();
 };
 
-int bhkPhysicsSystem::GetNumConstraintCinfo() { return spSystemData ? *(int*)(spSystemData + 0x58) : 0; }
+int bhkPhysicsSystem::GetNumConstraintCinfo() { return spSystemData ? reinterpret_cast<fields::hknpPhysicsSystemData*>(spSystemData)->m_constraintCinfos_m_size : 0; }
 }   // namespace ns_bhkPhysicsSystem_GetNumConstraintCinfo
 
 // @f4 0x141d84070  bshavok/bhkPhysicsSystem.cpp:608
@@ -714,7 +710,7 @@ struct bhkPhysicsSystem {
     int GetNumMotionCinfo();
 };
 
-int bhkPhysicsSystem::GetNumMotionCinfo() { return spSystemData ? *(int*)(spSystemData + 0x38) : 0; }
+int bhkPhysicsSystem::GetNumMotionCinfo() { return spSystemData ? reinterpret_cast<fields::hknpPhysicsSystemData*>(spSystemData)->m_motionCinfos_m_size : 0; }
 }   // namespace ns_bhkPhysicsSystem_GetNumMotionCinfo
 
 // @f4 0x141d84ef0  bshavok/bhkPhysicsSystem.cpp:650
@@ -808,21 +804,16 @@ void bhkRagdollSystem_SaveBinary(bhkRagdollSystem* apThis, unsigned __int64 arSt
 
 // @f4 0x141d85010  bshavok/bhkPhysicsSystem.cpp:700
 namespace ns_bhkRagdollSystem_IsEqual {
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void bhkRagdollSystem_IsEqual(void)
+bool bhkRagdollSystem_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 }   // namespace ns_bhkRagdollSystem_IsEqual
 
 // @f4 0x141d85020  bshavok/bhkPhysicsSystem.cpp:679
 namespace ns_bhkRagdollSystem_CreateObject {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 // Stand-in for the base class of bhkRagdollSystem; its constructor is NiObject_ctor.
 class RagdollSystemBase_NiObject_ctor
 {
@@ -850,13 +841,6 @@ class bhkRagdollSystem : public RagdollSystemBase_NiObject_ctor, public RagdollL
 public:
     bhkRagdollSystem() throw() : flag(false) {}
     virtual ~bhkRagdollSystem();
-
-    static void* operator new(size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(size, 0, false);
-    }
 
     bool flag;      // 0x20
 };
@@ -1768,10 +1752,6 @@ void* hknpShapeScalingUtil_ShapePair_scalar_deleting_dtor(void* p, uint32_t flag
 
 // @f4 0x141d88330
 namespace ns_bhkPhysicsSystem_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkPhysicsSystem_dtor(void*, int);
 
 void* bhkPhysicsSystem_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1779,11 +1759,7 @@ void* bhkPhysicsSystem_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkPhysicsSystem_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -1791,10 +1767,6 @@ void* bhkPhysicsSystem_scalar_deleting_dtor(void* apArg1, int apArg2)
 
 // @f4 0x141d88390
 namespace ns_bhkRagdollSystem_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void bhkPhysicsSystem_dtor(void*, int);
 
 void* bhkRagdollSystem_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1802,11 +1774,7 @@ void* bhkRagdollSystem_scalar_deleting_dtor(void* apArg1, int apArg2)
     bhkPhysicsSystem_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

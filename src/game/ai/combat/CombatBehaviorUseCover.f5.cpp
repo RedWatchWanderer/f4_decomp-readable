@@ -45,6 +45,7 @@
 #include "enums/COVER_TYPE.h"
 #include "enums/ACTOR_STANCE.h"
 #include "types/CombatPath.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1411bb7a0  game/ai/combat/CombatBehaviorUseCover.cpp:654
 namespace ns_CombatBehaviorContextCover_ShouldMoveInCover {
@@ -574,7 +575,7 @@ public:
   virtual void vf14();
   virtual void SetAccelerationDecelerationMult();
   virtual void GetPathRequest();
-  virtual CombatPathingRequest *GetPathingRequest();
+  virtual CombatPathingRequest *GetRequest();
 };
 // The assignment takes the path returned by CreateGenericPath and its return value is unused.
 extern NiPointer<CombatPath> &NiPointer_CombatPath_operator_assign_CombatBehaviorChargingMovement_2(NiPointer<CombatPath> *self, CombatPath *apObject);
@@ -704,7 +705,7 @@ void CombatBehaviorCoverFlank::Enter() {
               plane.fDistance = targetLocation.Dot(plane.normal);
               plane.point = targetLocation;
               CombatMathUtilities::GenericShape searchArea(plane);
-              spPath->GetPathingRequest()->AddSearchArea(searchArea, 0, false);
+              spPath->GetRequest()->AddSearchArea(searchArea, 0, false);
             }
             QueuePath();
           }
@@ -805,14 +806,14 @@ public:
       ptr->Release();
   }
   void Set(T *value) {
-    T *old = ptr;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      ptr = value;
-      if (old)
-        old->Release();
-    }
+      if (ptr != value) {
+          T *old = ptr;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          ptr = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 template <unsigned IndexBits, unsigned AgeBits> class BSUntypedPointerHandle {
@@ -834,21 +835,26 @@ class HandleManager;
 template <class T, class Manager> class BSPointerHandleManagerInterface {
 public:
   static bool GetSmartPointer(
-      const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
-      NiPointer<T> &out) {
-    if (handle.value) {
-      unsigned index = handle.value & 0x1fffff;
-      unsigned age = handle.value & 0x3e00000;
-      HandleEntry &entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
-      out.Set(static_cast<T *>(entry.object));
-      if (!out.ptr || !(entry.state & 0x4000000) ||
-          (entry.state & 0x3e00000) != age ||
-          (static_cast<unsigned>(out.ptr->refCount) >> 11) != index) {
-        out.Set(0);
+        const BSPointerHandle<T, BSUntypedPointerHandle<21, 5>> &handle,
+        NiPointer<T> &out)
+  {
+      const unsigned int bits = handle.value;
+      if (bits)
+      {
+          const unsigned int index = bits & 0x1fffff;
+          const unsigned int age = bits & 0x3e00000;
+          HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+          out.Set(static_cast<T*>(entry.object));
+          if (!(entry.state & 0x4000000) || (entry.state & 0x3e00000) != age || (static_cast<unsigned int>(out.ptr->refCount) >> 11) != index)
+          {
+              out.Set(0);
+          }
       }
-    } else
-      out.Set(0);
-    return out.ptr != 0;
+      else
+      {
+          out.Set(0);
+      }
+      return out.ptr != 0;
   }
 };
 typedef BSPointerHandleManagerInterface<Actor, HandleManager> ActorManager;
@@ -889,13 +895,6 @@ public:
   virtual CombatAimController *Clone() const;
   char targetAndPriority[0x24];
   unsigned Flags;
-};
-class CombatInventory {
-public:
-  char itemsAndEquipment[0x1b0];
-  float fMaxRange, fOptimalMinRange, fOptimalMaxRange, fActorExtents;
-  char offensiveRanges[0x1c];
-  float fDetectionRange;
 };
 class CombatState;
 class CombatController {
@@ -1083,8 +1082,7 @@ void CombatBehaviorCoverRush::Enter() {
     const CombatRange *pOptimalRange = &optimalRange;
     float limit =
         pOptimalRange->fMaxRange * fCombatCoverRushOptimalRangeMult.uValue.f;
-    if (limit >= controller->pCombatInventory->fDetectionRange)
-      limit = controller->pCombatInventory->fDetectionRange;
+    limit = BSMIN(limit, controller->pCombatInventory->fDetectionRange);
     float ftargetDistanceSquared = CombatUtilities_CalculateDistanceSquared_NiPoint3(attacker, targetLocation);
     if (ftargetDistanceSquared > limit * limit) {
       const float detection = controller->pCombatInventory->fDetectionRange;
@@ -1277,23 +1275,6 @@ public:
 
     float fStartTime;
     float fTargetTime;
-};
-
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t SourceFiles_pArray;
-    uint64_t unk010;
-    uint64_t unk018;
-};
-
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
 };
 
 
@@ -1895,23 +1876,6 @@ public:
 
     float fStartTime;
     float fTargetTime;
-};
-
-
-class TESForm
-{
-public:
-    virtual ~TESForm();
-
-    uint64_t SourceFiles_pArray;
-    uint64_t unk010;
-    uint64_t unk018;
-};
-
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
 };
 
 
@@ -2768,13 +2732,6 @@ public:
 };
 
 
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
-};
-
-
 // src: PC_PDB_2019 Actor  (game/ai/actor.h)
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
@@ -3325,17 +3282,6 @@ public:
         const CombatCoverLocation* apCoverLocation, CombatCoverSearch* apSearch, float afRadius,
         BSTSmallArray<CombatConnectedCoverLocation, 16>& arArray);                 // 0x14100ce70
     static unsigned int GetCoverOffsetDirection(float afCoverOffset);              // 0x14100dab0
-};
-
-// src: PC_PDB_2019 CombatInventory  (game/ai/combat/combatinventory.h)
-class CombatInventory
-{
-public:
-    std::aligned_storage<0x1b0, 8>::type InventoryData;   // +0x000
-    float fMaxRange;                                      // +0x1b0
-    float fOptimalMinRange;                               // +0x1b4
-    float fOptimalMaxRange;                               // +0x1b8
-    float fActorExtents;                                  // +0x1bc
 };
 
 // src: PC_PDB_2019 CombatState  (game/ai/combat/combatstate.h)

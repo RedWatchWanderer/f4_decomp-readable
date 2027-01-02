@@ -73,19 +73,19 @@ BGSAIOperationsMeter* BGSAIOperationsMeter_ctor(BGSAIOperationsMeter* self)
 {
     BSTSingletonSDMBase_pinstanceS_BGSAIOperationsMeter = reinterpret_cast<uint64_t>(self);
     self->uiPathRequestsAllowedThisFrame = 0;
-    const uint32_t value3 = iPathRequestsAllowedPerFrame_uValue_str;
+    const uint32_t pathRequestsAllowedPerFrame = iPathRequestsAllowedPerFrame_uValue_str;
     self->uiPathRequestsDeniedTotal = 0;
     self->uiMaxPathRequestsAllowed = 0;
-    self->uiPathRequestsAllowedPerFrame = value3;
+    self->uiPathRequestsAllowedPerFrame = pathRequestsAllowedPerFrame;
     self->uiPathRequestsDeniedThisFrame = 0;
     self->uiEnumRefsAllowedThisFrame = 0;
-    const uint32_t value8 = iEnumRefsAllowedPerFrame_uValue_str;
+    const uint32_t enumRefsAllowedPerFrame = iEnumRefsAllowedPerFrame_uValue_str;
     self->uiEnumRefsDeniedThisFrame = 0;
     self->uiEnumRefsDeniedTotal = 0;
-    self->uiEnumRefsAllowedPerFrame = value8;
-    const uint32_t value11 = iUpdateDetectionsAllowedPerFrame_uValue_str;
+    self->uiEnumRefsAllowedPerFrame = enumRefsAllowedPerFrame;
+    const uint32_t updateDetectionsAllowedPerFrame = iUpdateDetectionsAllowedPerFrame_uValue_str;
     self->uiUpdateDetectionsAllowedThisFrame = 0;
-    self->uiUpdateDetectionsAllowedPerFrame = value11;
+    self->uiUpdateDetectionsAllowedPerFrame = updateDetectionsAllowedPerFrame;
     self->uiWanderRequestsMade = 0;
     self->uiWanderExpensiveRequestsMade = 0;
     self->uiWanderPointsTried = 0;

@@ -799,17 +799,17 @@ int64_t hkgpCgoInternal_getEdgeInfo(int64_t self,int64_t *edge)
 
   int64_t value1 = *edge;
   int64_t value4 = (int64_t)(int)edge[1];
-  int64_t value2 = *(int64_t *)
+  int64_t result = *(int64_t *)
            (*(int64_t *)&((fields::hkgpCgoInternal *)self)->m_triangles_m_data + 0x10 +
            (value4 + (int64_t)*(int *)(value1 + 0x40) * 8) * 8);
-  if ((value2 == 0) &&
+  if ((result == 0) &&
      (value3 = *(uint64_t *)(value1 + 0x28 + value4 * 8) & 0xfffffffffffffffc, value3 != 0)) {
-    value2 = *(int64_t *)
+    result = *(int64_t *)
              (*(int64_t *)&((fields::hkgpCgoInternal *)self)->m_triangles_m_data + 0x10 +
              ((uint64_t)(*(uint32_t *)(value1 + 0x28 + value4 * 8) & 3) +
              (int64_t)*(int *)(value3 + 0x40) * 8) * 8);
   }
-  return value2;
+  return result;
 }
 
 // @f4 0x1419f3b40  Havok/common/internal/geometryprocessing/collisiongeometryoptimizer/hkgpCgoInternals.cpp:1178
@@ -1125,10 +1125,6 @@ extern hkMemoryAllocator hkContainerHeapAllocator_s_alloc;
 
 namespace hkgpCgoInternal {
 
-struct HTriangle {
-    int m_data[4];
-};
-
 struct SortedArray {
     void* m_data;
     int m_size;
@@ -1392,10 +1388,7 @@ void hkAlgorithm_quickSort_hkgpCgo(HTriangle* pArr, int iSize, Less cmpLess)
 namespace ns_hkAlgorithm_quickSort_HTriangle {
 // src: PC_PDB_2019 0x1419f4ea0
 
-class HTriangle {
-public:
-    void* m_triangle;
-};
+class HTriangle;
 
 
 extern void hkAlgorithm_quickSortRecursive_hkgpCgoInternal(HTriangle* pArr, int iFirst, int iLast, Less cmpLess);
@@ -1764,8 +1757,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkgpJobQueue_Box_hkgpCgoInternal_UpdateJob_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x58);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x58);
 }
 }   // namespace ns_hkgpJobQueue_Box_hkgpCgoInternal_UpdateJob_operator_new
 
@@ -1810,11 +1803,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkgpIndexedMesh_EdgeBarrier_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 8);
   }
 }
 }   // namespace ns_hkgpIndexedMesh_EdgeBarrier_operator_delete
@@ -1991,12 +1984,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hkgpIndexedMesh_EdgeBarrier_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkgpIndexedMesh_EdgeBarrier_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 8);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 8);
   }
   return argument1;
 }
@@ -2010,12 +2003,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hkgpCgoInternal_ICollapse_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkgpIndexedMesh_IVertexRemoval_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x18);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x18);
   }
   return argument1;
 }
@@ -2471,7 +2464,6 @@ void hkSortedTree_remove_hkgpCgoInternal(hkSortedTree* apArg1, int nodeIndex)
 {
     hkSortedTree_removeNode_hkgpCgoInternal(apArg1, nodeIndex);
     (*(int*)((uint8_t*)apArg1->m_nodes_m_data + (3 * (__int64)nodeIndex) * 8 + 0x10)) = apArg1->m_free;
-    int value2 = apArg1->m_free;
     apArg1->m_free = nodeIndex;
     --apArg1->m_size;
 }
@@ -2489,13 +2481,6 @@ struct  hkSortedTreeBase
 	{
 		template <typename T>
 		static __forceinline int	compare(const T& a, const T& b) { return a < b ? -1 : (b < a ? 1 : 0); }
-	};
-
-
-	struct ComparePointers
-	{
-		template <typename T>
-		static __forceinline int	compare(const T& a, const T& b) { return (*a) < (*b) ? -1 : ((*b) < (*a) ? 1 : 0); }
 	};
 
 
@@ -2979,7 +2964,7 @@ __forceinline bool			hkSortedTree<T,COMP,INDEX,GROWTH>::checkIntegrity() const
 	return false;
 }
 
-namespace hkgpCgoInternal { struct EdgeInfo { unsigned long long x; }; }
+namespace hkgpCgoInternal { struct EdgeInfo; }
 void (hkSortedTree<hkgpCgoInternal::EdgeInfo*, hkSortedTreeBase::CompareValues, int, 10>::* g_rm)(int) = &hkSortedTree<hkgpCgoInternal::EdgeInfo*, hkSortedTreeBase::CompareValues, int, 10>::removeNode;
 }   // namespace ns_hkSortedTree_removeNode_hkgpCgoInternal
 

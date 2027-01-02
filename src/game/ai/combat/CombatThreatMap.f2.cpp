@@ -14,6 +14,7 @@
 #include "types/TESObjectCELL.h"
 #include "TESObjectREFR.h"
 #include "NiPointer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1410a6580  game/ai/combat/CombatThreatMap.cpp:298
 extern "C" float sinf_2(float x);
@@ -177,7 +178,7 @@ bool CombatThreat::CreateCollisionShape(float afStartTime, float afEndTime,
   afStartTime = afStartTime > fThreatStart ? afStartTime : fThreatStart;
   afStartTime = afStartTime < fThreatEnd ? afStartTime : fThreatEnd;
   float fDuration = afEndTime - afStartTime;
-  fDuration = fDuration < fThreatEnd ? fDuration : fThreatEnd;
+  fDuration = BSMIN(fDuration, fThreatEnd);
 
   float fLeadTime;
   float fSpeed = CachedLinearVelocity.Dot(CachedLinearVelocity) > 0.0001f ? CachedLinearVelocity.Length() : 0.0f;
@@ -190,7 +191,7 @@ bool CombatThreat::CreateCollisionShape(float afStartTime, float afEndTime,
   }
   float fOffset = fLeadTime + afStartTime;
   fDuration -= fLeadTime;
-  NiPoint3 start = CachedLinearVelocity * fOffset + ThreatLocation;
+  NiPoint3 threatLocation = CachedLinearVelocity * fOffset + ThreatLocation;
   NiPoint3 threatVector = CachedLinearVelocity * fDuration;
 
   if (fLength > 0.0f || fHeight > 0.0f) {
@@ -201,25 +202,25 @@ bool CombatThreat::CreateCollisionShape(float afStartTime, float afEndTime,
       arShape = fAngle > DEG_1_CombatThreatMap * 10.0f
                     ? CreateGenericMovingShape(
                           SweptShape<Cone>(CombatMathUtilities_ShapeT_uiShapeType_Cone,
-                                           Cone(start, end, fRadius).SetEndRadius(sinf(fAngle) * fLength + fRadius),
+                                           Cone(threatLocation, end, fRadius).SetEndRadius(sinf(fAngle) * fLength + fRadius),
                                            NiPoint3(0.0f, 0.0f, fHeight)),
                           threatVector)
                     : CreateGenericMovingShape(
-                          SweptShape<Capsule>(CombatMathUtilities_ShapeT_uiShapeType_Capsule, Capsule(start, end, fRadius),
+                          SweptShape<Capsule>(CombatMathUtilities_ShapeT_uiShapeType_Capsule, Capsule(threatLocation, end, fRadius),
                                               NiPoint3(0.0f, 0.0f, fHeight)),
                           threatVector);
     } else {
       arShape = fAngle > DEG_1_CombatThreatMap * 10.0f
-                    ? CreateGenericMovingShape(Cone(start, end, fRadius).SetEndRadius(sinf(fAngle) * fLength + fRadius), threatVector)
-                    : CreateGenericMovingShape(Capsule(start, end, fRadius), threatVector);
+                    ? CreateGenericMovingShape(Cone(threatLocation, end, fRadius).SetEndRadius(sinf(fAngle) * fLength + fRadius), threatVector)
+                    : CreateGenericMovingShape(Capsule(threatLocation, end, fRadius), threatVector);
     }
   } else if (threatVector.Dot(threatVector) > 0.0001f && fAngle > 0.0f) {
-    NiPoint3 end = start + threatVector;
+    NiPoint3 end = threatLocation + threatVector;
     arShape = fAngle > DEG_1_CombatThreatMap * 10.0f
-                  ? GenericShape(Cone(start, end, fRadius).SetEndRadius(sinf(fAngle) * sqrtf(threatVector.Dot(threatVector)) + fRadius))
-                  : GenericShape(Capsule(start, end, fRadius));
+                  ? GenericShape(Cone(threatLocation, end, fRadius).SetEndRadius(sinf(fAngle) * sqrtf(threatVector.Dot(threatVector)) + fRadius))
+                  : GenericShape(Capsule(threatLocation, end, fRadius));
   } else {
-    arShape = CreateGenericMovingShape(Sphere(start, fRadius), threatVector);
+    arShape = CreateGenericMovingShape(Sphere(threatLocation, fRadius), threatVector);
   }
   return true;
 }
@@ -318,7 +319,7 @@ struct CombatThreatMelee
 struct Sub
 {
     char pad000[0x44];
-    unsigned char m_b44;  // 0x44
+    unsigned char cCellState;  // 0x44
 };
 
 // The candidate object.  src: reasoned name
@@ -332,7 +333,7 @@ bool CombatThreatMelee_CheckValid(const CombatThreatMelee* self, TESObjectREFR* 
         Sub* sub = (Sub*)apThreat->pParentCell;
         if (sub != NULL)
         {
-            if (sub->m_b44 == 8)
+            if (sub->cCellState == 8)
             {
                 if (AITimer_fTimer < self->fEndTimeStamp)
                     return Actor_IsStartingMeleeAttack(apThreat->cFormType == ACHR_ID ? apThreat : NULL);

@@ -1,18 +1,6 @@
 #include "f4_common.h"
+#include "NewOverloads.h"
 void* operator new[](size_t);
-class MemoryManager {
-public:
-    void* Allocate(size_t, unsigned, bool);
-    void Deallocate(void*, bool);
-    static MemoryManager& Get();
-protected: static void UpdateInitState(char*, unsigned*);
-};
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-inline MemoryManager& MemoryManager::Get() {
-    if (MemoryManager_Instance_uiinitFence != 2) UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer;
-}
 enum CHUNK_ID { RDGS = 0x53474452 };
 class TESFile { public: char fileState[696]; unsigned m_actualChunkSize; CHUNK_ID GetTESChunk(); bool GetChunkData(void*,unsigned); };
 class TESRegionGrassObject {
@@ -21,7 +9,6 @@ public:
     struct REGION_GRASS_OBJECT_FILE_DATA { unsigned formID, flags; };
     TESRegionGrassObject(REGION_GRASS_OBJECT_FILE_DATA*);
     virtual ~TESRegionGrassObject(); virtual void CopyData(); virtual void* GetObjectA();
-    static void* operator new(size_t n) { return MemoryManager::Get().Allocate(n,0,false); }
 };
 class TESRegionGrassObjectList { public: void AddTailSimple(TESRegionGrassObject*); };
 class TESRegionDataGrass {
@@ -46,7 +33,7 @@ bool TESRegionDataGrass::LoadRegionDataGrass(TESFile* apFile) {
                 else delete object;
             }
         }
-        MemoryManager::Get().Deallocate(records,false);
+        operator delete[](records);
     }
     return true;
 }

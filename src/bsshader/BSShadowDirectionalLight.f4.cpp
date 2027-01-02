@@ -8,6 +8,7 @@
 #include "NiPoint3A.h"
 #include "NiRefObject.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSTArray.h"
 #include "BSSpinLock.h"
 #include "NiMatrix3.h"
@@ -213,10 +214,10 @@ BSShadowDirectionalLight::BSShadowDirectionalLight(unsigned int aiSplitCount) {
     // Match the direct base call in the original constructor.
     BSShadowLight::SetShadowMapCount(aiSplitCount);
     for(unsigned int i=0;i<shadowMapCount;++i) {
-        void* storage=MemoryManager::Instance().Allocate(0x1a0,0,false);
+        void* storage=operator new(0x1a0);
         shadowMapData[i].pCullingProcess=storage ? new(storage) BSCullingProcess(0) : 0;
         shadowMapData[i].pCullingProcess->ignorePreprocess=true;
-        storage=MemoryManager::Instance().Allocate(0x148,0,false);
+        storage=operator new(0x148);
         shadowMapData[i].pCullingProcess->pPortalGraphEntry=storage ? new(storage) BSPortalGraphEntry : 0;
         shadowMapData[i].bClearRenderTarget=(i==0);
         shadowMapData[i].bResolveRenderTarget=(i==shadowMapCount-1);
@@ -229,7 +230,7 @@ BSShadowDirectionalLight::BSShadowDirectionalLight(unsigned int aiSplitCount) {
     kLastSunVector=-NiPoint3::UNIT_Z;
     kLastViewVector=NiPoint3_UNIT_X;
     kLastViewPos=NiPoint3::ZERO;
-    void* storage=MemoryManager::Instance().Allocate(0x228,0,false);
+    void* storage=operator new(0x228);
     BSGeometryListCullingProcess* cull=storage ? new(storage) BSGeometryListCullingProcess(0) : 0;
     pFullFrustumCullProc=cull;
     cull->bRecurseToGeometry=false;

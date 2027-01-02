@@ -33,6 +33,7 @@
 #include "types/CombatAnimation.h"
 #include "enums/BSContainer.h"
 #include "NiPointer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141011200  game/ai/combat/CombatCoverUtilities.cpp:2747
 namespace ns_CombatCoverActorUtilities_CheckCoverLocation {

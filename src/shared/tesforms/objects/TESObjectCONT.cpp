@@ -38,6 +38,7 @@
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_TYPE.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "NewOverloads.h"
 
 // @f4 0x140338c10  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESObjectCONT_lambda_3917b636_operator_call {
@@ -77,6 +78,21 @@ bool TESObjectCONT_lambda_4b841932_operator_call(void* context, ManagedObject* c
 
 // @f4 0x140338cb0  shared/tesforms/objects/TESObjectCONT.cpp:97
 namespace ns_TESObjectCONT_ctor {
+struct TESObjectCONT
+{
+    char pad0[0x1A];
+    unsigned char cFormType; // +0x1A
+    char pad1B[0x115];
+    uint64_t pProperties; // +0x130
+    char pad138[0x11];
+    uint8_t Data; // +0x149
+    char pad14A[0x6];
+    uint64_t pOpenSound; // +0x150
+    uint64_t pCloseSound; // +0x158
+    uint64_t pTakeAllSound; // +0x160
+    uint64_t pContainsOnlyList; // +0x168
+};
+
 uint64_t TESBoundAnimObject_ctor();
 uint64_t TESContainer_ctor(uint64_t);
 uint64_t BGSLocalizedString_ctor(uint64_t);
@@ -105,6 +121,7 @@ extern unsigned char TESObjectCONT_vftable_BGSNativeTerminalForm[];
 
 uint64_t TESObjectCONT_ctor(uint64_t self)
 {
+    TESObjectCONT* pThis = reinterpret_cast<TESObjectCONT*>(self);
     TESBoundAnimObject_ctor();
     TESContainer_ctor(self + 0x68);
     *reinterpret_cast<uint64_t*>(self + 0x80) = reinterpret_cast<uintptr_t>(TESFullName_vftable);
@@ -116,10 +133,10 @@ uint64_t TESObjectCONT_ctor(uint64_t self)
     BGSKeywordForm_ctor(self + 0xf8);
     BGSForcedLocRefType_ctor(self + 0x118);
     *reinterpret_cast<uint64_t*>(self + 0x128) = reinterpret_cast<uintptr_t>(BGSPropertySheet_vftable);
-    *reinterpret_cast<uint64_t*>(self + 0x130) = 0;
+    pThis->pProperties = 0;
     BGSNativeTerminalForm_ctor(self + 0x138);
-    *reinterpret_cast<uint8_t*>(self + 0x1a) = 0x1f;
-    *reinterpret_cast<uint8_t*>(self + 0x149) = 0;
+    pThis->cFormType = 0x1f;
+    pThis->Data = 0;
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_TESBoundAnimObject);
     *reinterpret_cast<uint64_t*>(self + 0x68) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_TESContainer);
     *reinterpret_cast<uint64_t*>(self + 0x80) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_TESFullName);
@@ -132,10 +149,10 @@ uint64_t TESObjectCONT_ctor(uint64_t self)
     *reinterpret_cast<uint64_t*>(self + 0x118) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_BGSForcedLocRefType);
     *reinterpret_cast<uint64_t*>(self + 0x128) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_BGSPropertySheet);
     *reinterpret_cast<uint64_t*>(self + 0x138) = reinterpret_cast<uintptr_t>(TESObjectCONT_vftable_BGSNativeTerminalForm);
-    *reinterpret_cast<uint64_t*>(self + 0x150) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x158) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x160) = static_cast<uint64_t>(0);
-    *reinterpret_cast<uint64_t*>(self + 0x168) = static_cast<uint64_t>(0);
+    pThis->pOpenSound = static_cast<uint64_t>(0);
+    pThis->pCloseSound = static_cast<uint64_t>(0);
+    pThis->pTakeAllSound = static_cast<uint64_t>(0);
+    pThis->pContainsOnlyList = static_cast<uint64_t>(0);
     return self;
 }
 }   // namespace ns_TESObjectCONT_ctor
@@ -809,10 +826,10 @@ uint64_t TESObjectREFR_PlayOneShotSoundAtRef(uint64_t, uint64_t, uint64_t, uint6
 void TESObjectCONT_HandleOpenStart(uint64_t self, uint64_t apItemActivated, uint64_t arg3, uint64_t abSnap)
 {
     if (static_cast<uint8_t>(abSnap) == 0) {
-        const uint64_t value1 = *reinterpret_cast<const uint64_t*>(self + 0x60);
-        if (value1 != 0) {
+        const uint64_t openSound = *reinterpret_cast<const uint64_t*>(self + 0x60);
+        if (openSound != 0) {
             if (apItemActivated != 0) {
-                TESObjectREFR_PlayOneShotSoundAtRef(apItemActivated, value1, arg3, abSnap);
+                TESObjectREFR_PlayOneShotSoundAtRef(apItemActivated, openSound, arg3, abSnap);
                 return;
             }
             return;
@@ -1307,15 +1324,9 @@ ConcreteFormFactory<TESObjectCONT, 31>::~ConcreteFormFactory()
 // @f4 0x14033aa00
 namespace ns_ConcreteFormFactory_TESObjectCONT_31_scalar_deleting_dtor {
 class TESObjectCONT;
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void IFormFactory_UnregisterFormFactory(uint8_t formType);
 void IFormFactory_dtor(void* factory);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
 
 template <class Form, uint8_t FormType>
 class ConcreteFormFactory
@@ -1335,9 +1346,7 @@ ContainerFormFactory* ConcreteFormFactory_TESObjectCONT_31_scalar_deleting_dtor(
     factory->ContainerFormFactory::~ContainerFormFactory();
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, factory, false);
+        operator delete(factory);
     }
     return factory;
 }
@@ -1346,10 +1355,6 @@ ContainerFormFactory* ConcreteFormFactory_TESObjectCONT_31_scalar_deleting_dtor(
 // @f4 0x14033aa70
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_TESObjectCONT_31_3_3_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1371,10 +1376,7 @@ ConcreteFormFactory<TESObjectCONT, 31>* ConcreteObjectFormFactory_TESObjectCONT_
 {
     object->ConcreteFormFactory<TESObjectCONT, 31>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1383,13 +1385,7 @@ ConcreteFormFactory<TESObjectCONT, 31>* ConcreteObjectFormFactory_TESObjectCONT_
 
 // @f4 0x14033aae0
 namespace ns_TESObjectCONT_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void TESObjectCONT_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TESObjectCONT_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -1397,9 +1393,7 @@ void* TESObjectCONT_scalar_deleting_dtor(void* object, uint32_t flags)
     TESObjectCONT_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -1407,14 +1401,9 @@ void* TESObjectCONT_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x14033ab40  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectCONT_31_Create {
-class MemoryManager;
 class TESObjectCONT;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESObjectCONT* TESObjectCONT_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -1431,12 +1420,9 @@ public:
 TESObjectCONT* ConcreteFormFactory<TESObjectCONT, static_cast<ENUM_FORM_ID>(31)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x170;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESObjectCONT_ctor(storage);
     }
@@ -1547,20 +1533,20 @@ void TESObjectCONT::SetCloseSound(BGSSoundDescriptorForm* apSound) { pCloseSound
 }   // namespace ns_TESObjectCONT_SetCloseSound
 
 // @f4 0x14033ac20  shared/tesforms/objects/TESObjectCONT.h:135
-class BGSVoiceType;
+class BGSSoundDescriptorForm;
 
-class BGSTalkingActivator
+class TESObjectCONT
 {
 public:
-    void TESObjectCONT_SetOpenSound(BGSVoiceType* voiceType);
+    void TESObjectCONT_SetOpenSound(BGSSoundDescriptorForm* voiceType);
 };
 
-void BGSTalkingActivator::TESObjectCONT_SetOpenSound(BGSVoiceType* voiceType)
+void TESObjectCONT::TESObjectCONT_SetOpenSound(BGSSoundDescriptorForm* apSound)
 {
     // The voice type follows the inherited activator data.
-    BGSVoiceType*& objectVoiceType =
-        *reinterpret_cast<BGSVoiceType**>(reinterpret_cast<char*>(this) + 0x150);
-    objectVoiceType = voiceType;
+    BGSSoundDescriptorForm*& objectVoiceType =
+        *reinterpret_cast<BGSSoundDescriptorForm**>(reinterpret_cast<char*>(this) + 0x150);
+    objectVoiceType = apSound;
 }
 
 // @f4 0x14033ac30  shared/tesforms/objects/TESObjectCONT.h:147

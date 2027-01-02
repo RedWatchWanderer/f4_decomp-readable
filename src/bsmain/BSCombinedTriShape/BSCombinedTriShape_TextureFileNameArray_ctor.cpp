@@ -1,21 +1,11 @@
 #define BSFIXEDSTRING_SPECIAL_MEMBERS
 #include "f4_common.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSFixedString.h"
 
 
-extern "C" MemoryManager MemoryManager_Instance_cbuffer;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" void MemoryManager_UpdateInitState(void* apManager, int* apiState);
-
 // The engine's array allocation front end (inlined into its callers).
 // src: PC_PDB_2019 0x1400030f0 (operator new[])
-inline void* operator new[](size_t auiSize)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(auiSize, 0, false);
-}
 
 
 // src: PC_PDB_2019 (BSIntrusiveRefCounted)

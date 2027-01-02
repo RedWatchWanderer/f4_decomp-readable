@@ -189,6 +189,19 @@ Scaleform_GFx_ZLibFileImpl::Scaleform_GFx_ZLibFileImpl(File* pin) {
 
 // @f4 0x1423ffd30  Scaleform/gfx/GFx_ZLibFile.cpp:411
 namespace ns_Scaleform_GFx_ZLibFile_dtor {
+namespace Scaleform
+{
+namespace GFx
+{
+struct ZLibFileImpl
+{
+    void** pIn; // +0x0
+    char pad8[0x8];
+    unsigned int ZStream_avail_in; // +0x10
+};
+}
+}
+
 extern "C" void inflateEnd_2(void* self);
 extern "C" void Scaleform_RefCountImpl_Release(void* self);
 extern "C" void Scaleform_RefCountImplCore_dtor(void* self);
@@ -220,19 +233,19 @@ extern "C" void Scaleform_GFx_ZLibFile_dtor(ZLibFile* self)
     void* rdi = self->pImpl;
     self->vtbl = &Scaleform_GFx_ZLibFile_vftable;
     if (rdi != nullptr) {
-        if (*reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rdi) + 0x10) > 0) {
-            void** obj = *reinterpret_cast<void***>(rdi);
+        if (reinterpret_cast<Scaleform::GFx::ZLibFileImpl*>(rdi)->ZStream_avail_in > 0) {
+            void** obj = reinterpret_cast<Scaleform::GFx::ZLibFileImpl*>(rdi)->pIn;
             Vtbl* vtbl = *reinterpret_cast<Vtbl**>(obj);
             int sz = vtbl->Tell(obj);
             uint32_t count = static_cast<uint32_t>(sz) - *reinterpret_cast<uint32_t*>(reinterpret_cast<uint8_t*>(rdi) + 0x10);
-            void** obj2 = *reinterpret_cast<void***>(rdi);
+            void** obj2 = reinterpret_cast<Scaleform::GFx::ZLibFileImpl*>(rdi)->pIn;
             Vtbl* vtbl2 = *reinterpret_cast<Vtbl**>(obj2);
             vtbl2->Seek(obj2, count, nullptr);
         }
         inflateEnd_2(reinterpret_cast<uint8_t*>(self->pImpl) + 8);
         rdi = self->pImpl;
         if (rdi != nullptr) {
-            void* inner = *reinterpret_cast<void**>(rdi);
+            void* inner = reinterpret_cast<void*&>(reinterpret_cast<Scaleform::GFx::ZLibFileImpl*>(rdi)->pIn);
             if (inner != nullptr) {
                 Scaleform_RefCountImpl_Release(inner);
             }
@@ -825,13 +838,13 @@ void Scaleform_GFx_ZLibFileImpl_Reset(uint64_t self)
         *reinterpret_cast<uint32_t*>(self + 0x6c) = 1;
         return;
     }
-    const uint64_t value4 = *reinterpret_cast<const uint64_t*>(self);
-    const uint32_t value5 = *reinterpret_cast<const uint32_t*>(self + 0x60);
+    const uint64_t in = *reinterpret_cast<const uint64_t*>(self);
+    const uint32_t initialStreamPos = *reinterpret_cast<const uint32_t*>(self + 0x60);
     *reinterpret_cast<uint64_t*>(self + 0x8) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x10) = 0;
     *reinterpret_cast<uint64_t*>(self + 0x18) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x20) = 0;
-    reinterpret_cast<DispatchInterface_59*>(value4)->Seek(value5, 0);
+    reinterpret_cast<DispatchInterface_59*>(in)->Seek(initialStreamPos, 0);
     *reinterpret_cast<uint32_t*>(self + 0x64) = 0;
     *reinterpret_cast<uint64_t*>(self + 0x74) = static_cast<uint64_t>(0);
     *reinterpret_cast<uint32_t*>(self + 0x70) = 0;

@@ -14,6 +14,7 @@
 #include <xmmintrin.h>
 #include "NiObjectNET.h"
 #include "types/NiCollisionObject.h"
+#include "MemoryManager.h"
 
 // @f4 0x1428be6d0  bsshader/BSOrderedNode.cpp:133
 namespace ns_BSOrderedNode_CopyMembers {
@@ -74,12 +75,18 @@ bool BSOrderedNode_RegisterStreamables()
 }
 
 // @f4 0x1428be820  bsshader/BSOrderedNode.cpp:181
+struct NiBinaryStream
+{
+    char pad0[0x8];
+    unsigned __int64 m_uiAbsoluteCurrentPos; // +0x8
+};
+
 extern "C" void NiNode_SaveBinary(void* self, void* arg);
 extern "C" void NiBound_SaveBinary(void* self, void* arg);
 
 struct Cls {
     uint8_t unk00[0x140];
-    uint8_t field140[0x10];
+    uint8_t StaticBound[0x10];
     uint8_t field150[0x250];
 };
 
@@ -91,12 +98,12 @@ struct Cls_arg {
 extern "C" void BSOrderedNode_SaveBinary(Cls* self, Cls_arg* kStream)
 {
     NiNode_SaveBinary(self, kStream);
-    NiBound_SaveBinary(self->field140, kStream);
+    NiBound_SaveBinary(self->StaticBound, kStream);
     void* obj = kStream->m_pkOstr;
     void** vtable = *reinterpret_cast<void***>(obj);
     typedef uint64_t(__fastcall* Fn)(void*, void*, uint32_t);
     uint64_t result = reinterpret_cast<Fn>(vtable[6])(obj, self->field150, 1);
-    *reinterpret_cast<uint64_t*>(reinterpret_cast<uint8_t*>(obj) + 8) += result;
+    reinterpret_cast<NiBinaryStream*>(obj)->m_uiAbsoluteCurrentPos += result;
 }
 
 // @f4 0x1428beb80  bsshader/BSOrderedNode.cpp:66
@@ -354,20 +361,13 @@ void CreateNS_BSOrderedNode_Create(void)
 // @f4 0x1428bedf0
 extern const void* const BSOrderedNode_vftable[];
 void BSNiNode_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSOrderedNode; REASONED; destroys the object and conditionally releases its storage.
 void* DeleteBSOrderedNode(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSOrderedNode_vftable;
     BSNiNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

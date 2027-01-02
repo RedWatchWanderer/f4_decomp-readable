@@ -53,7 +53,7 @@ struct hkbScriptAssetLoader
 {
     void* m0; // +0x0
     uint8_t pad8[0x10];
-    unsigned char m18; // +0x18
+    unsigned char m_scriptEntries; // +0x18
 };
 
 extern unsigned char hkBaseObject_vftable[];
@@ -66,8 +66,8 @@ void* hkbScriptAssetLoader_dtor(hkbScriptAssetLoader* apArg1)
 {
     apArg1->m0 = hkbScriptAssetLoader_vftable;
     hkbScriptAssetLoader_clearEntries(apArg1);
-    hkStorageStringMap_clear_hkbScriptAssetLoader(&apArg1->m18);
-    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m18);
+    hkStorageStringMap_clear_hkbScriptAssetLoader(&apArg1->m_scriptEntries);
+    hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_dtor(&apArg1->m_scriptEntries);
     apArg1->m0 = hkBaseObject_vftable;
     return hkBaseObject_vftable;
 }
@@ -99,7 +99,7 @@ void hkbScriptAssetLoader::clearEntries()
     uint8_t *self = (uint8_t *)this;
     uint8_t *v1;
     uint64_t _Var2;
-    uint8_t * v3;
+    uint8_t * memoryRouter;
     char *key;
 
     uint8_t *this_00 = self + 0x18;
@@ -122,8 +122,8 @@ void hkbScriptAssetLoader::clearEntries()
         }
         *(uint64_t *)(_Var2 + 8) = 0;
         *(uint32_t *)(_Var2 + 0x14) = 0x80000000;
-        v3 = TlsGetValue(hkMemoryRouter_s_memoryRouter);
-        (*(hkMemoryAllocator **)((int64_t)v3 + 0x58))->blockFree((void *)_Var2, 0x20);
+        memoryRouter = TlsGetValue(hkMemoryRouter_s_memoryRouter);
+        (*(hkMemoryAllocator **)((int64_t)memoryRouter + 0x58))->blockFree((void *)_Var2, 0x20);
         v1 = hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_getNext(this_00,v1);
         hkCachedHashMap_hkStringMapOperations_hkContainerHeapAllocator_isValid(this_00,&home_8,v1);
     }
@@ -167,9 +167,7 @@ struct hkContainerHeapAllocator
 class hkbScriptAssetLoader
 {
 public:
-    struct ScriptEntry
-    {
-    };
+    struct ScriptEntry;
 };
 
 template<class T, class Alloc>
@@ -199,9 +197,7 @@ struct hkContainerHeapAllocator
 class hkbScriptAssetLoader
 {
 public:
-    struct ScriptEntry
-    {
-    };
+    struct ScriptEntry;
 };
 
 template<class T, class Alloc>
@@ -278,8 +274,8 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbScriptAssetLoader_ScriptEntry_operator_new(void)
 {
-  int64_t value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-                     (*(hkMemoryAllocator **)(value1 + 0x58))->blockAlloc(0x20);
+  int64_t memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+                     (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockAlloc(0x20);
 }
 }   // namespace ns_hkbScriptAssetLoader_ScriptEntry_operator_new
 
@@ -290,11 +286,11 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 void hkbScriptAssetLoader_ScriptEntry_operator_delete(int64_t p)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   if (p != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)p, 0x20);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)p, 0x20);
   }
 }
 }   // namespace ns_hkbScriptAssetLoader_ScriptEntry_operator_delete

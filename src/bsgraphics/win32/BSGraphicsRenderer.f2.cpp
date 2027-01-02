@@ -15,7 +15,8 @@
 #include "types/ID3D11Device.h"
 #include "types/ID3D11DeviceContext.h"
 #include "types/ScrapHeap.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "enums/D3D_FEATURE_LEVEL.h"
 #include "enums/DXGI_FORMAT.h"
 #include "enums/DXGI_SWAP_EFFECT.h"
@@ -324,11 +325,6 @@ struct DXGI_ADAPTER_DESC {
   _LUID AdapterLuid;
 };
 
-struct IUnknown {
-  virtual HRESULT_ __stdcall QueryInterface(const GUID_ &riid, void **ppvObject) = 0;
-  virtual unsigned long __stdcall AddRef() = 0;
-  virtual unsigned long __stdcall Release() = 0;
-};
 struct IDXGIObject : IUnknown {
   virtual HRESULT_ __stdcall SetPrivateData(const GUID_ &Name, unsigned DataSize, const void *pData) = 0;
   virtual HRESULT_ __stdcall SetPrivateDataInterface(const GUID_ &Name, const IUnknown *pUnknown) = 0;
@@ -419,17 +415,8 @@ extern Setting NVHBAO_bBackgroundAOEnable;
 extern Setting NVHBAO_fBackgroundAOViewDepth;
 extern void SettingHandlerMap_SettingUpdated(const Setting &arSetting);
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned int *apuiInitFence);
-
-static inline MemoryManager &GetMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Instance_cbuffer;
-}
-static inline void *ScrapAllocate(size_t aSize) { return GetMemoryManager().GetThreadScrapHeap()->Allocate(aSize, 8); }
-static inline void ScrapDeallocate(void *apMem) { GetMemoryManager().GetThreadScrapHeap()->Deallocate(apMem); }
+static inline void *ScrapAllocate(size_t aSize) { return MemoryManager::Instance().GetThreadScrapHeap()->Allocate(aSize, 8); }
+static inline void ScrapDeallocate(void *apMem) { MemoryManager::Instance().GetThreadScrapHeap()->Deallocate(apMem); }
 
 extern void *operator_new(size_t aSize);
 extern void operator_delete_BGSAIWorldLocation(void *apMem);
@@ -437,7 +424,6 @@ extern void NVGodrays_Initialize();
 
 struct RendererResourceList {
   RendererResourceList() : pHead(0), pTail(this), p10(0), p18(0), p20(0), p28(0), uiCount(0) {}
-  static void *operator new(size_t aSize) { return GetMemoryManager().Allocate(aSize, 0, false); }
   void *pHead;
   void *pTail;
   void *p10;
@@ -497,7 +483,7 @@ void CreateD3DAndSwapChain() {
     padapter->EnumOutputs(0, &padapterOutput);
     unsigned uinummodes = 0;
     padapterOutput->GetDisplayModeList(0x1c, 1, &uinummodes, 0);
-    DXGI_MODE_DESC *displayModeList = static_cast<DXGI_MODE_DESC *>(GetMemoryManager().GetThreadScrapHeap()->Allocate(sizeof(DXGI_MODE_DESC) * uinummodes, 8));
+    DXGI_MODE_DESC *displayModeList = static_cast<DXGI_MODE_DESC *>(MemoryManager::Instance().GetThreadScrapHeap()->Allocate(sizeof(DXGI_MODE_DESC) * uinummodes, 8));
     padapterOutput->GetDisplayModeList(0x1c, 1, &uinummodes, displayModeList);
     bool bfound = false;
     for (unsigned i = 0; i < uinummodes; ++i) {

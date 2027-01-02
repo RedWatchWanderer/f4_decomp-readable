@@ -461,8 +461,7 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
                 if (bAutoEjectHolotapeOnExit) {
                     RemoveItemData data(reinterpret_cast<TESBoundObject*>(pHolotape), 1, 4, pPlayer);
                     data.StackDataA.Add(0);
-                    ObjectRefHandle hDropped;
-                    TerminalMenuUtils_spTerminalRef->RemoveItem(&hDropped, &data);
+                    TerminalMenuUtils_spTerminalRef->RemoveItem(*reinterpret_cast<TESObjectREFR::RemoveItemData*>(&data));
                 }
             }
         }
@@ -517,8 +516,7 @@ UI_MESSAGE_RESULTS TerminalMenu::ProcessMessage(UIMessage& arMessage)
                     }
                     if (removeData.pObject) {
                         UIUtils_PlayMenuSound_char("UITerminalHolotapeIn");
-                        ObjectRefHandle hDropped;
-                        pPlayer->RemoveItem(&hDropped, &removeData);
+                        pPlayer->RemoveItem(*reinterpret_cast<TESObjectREFR::RemoveItemData*>(&removeData));
                         HolotapeMenuItemHandler_SetActiveHolotape(&TerminalMenuUtils_holotapeMenuItemHandler, reinterpret_cast<BGSNote*>(removeData.pObject));
                         bAutoEjectHolotapeOnExit = true;
                         TerminalMenu_SetMode(this, 6);

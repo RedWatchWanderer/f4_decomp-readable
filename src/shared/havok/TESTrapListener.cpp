@@ -31,7 +31,8 @@
 #include "havok_base.h"
 #include "fields/TrapEntry.h"
 #include "types/hknpEvent.h"
-#include "types/MemoryManager.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "types/hknpEventHandlerInput.h"
 #include "types/TargetEntry.h"
 #include "types/hknpEventType.h"
@@ -200,6 +201,12 @@ TESTrapListener::TESTrapListener()
 }   // namespace ns_TESTrapListener_ctor
 
 // @f4 0x140641000  shared/havok/TESTrapListener.cpp:820
+struct bhkWorld
+{
+    char pad0[0x160];
+    void* pTrapListener; // +0x160
+};
+
 extern "C" void* TESObjectCELL_GetbhkWorld(void* self);
 
 struct Cell {
@@ -214,7 +221,7 @@ extern "C" void* TESTrapListener_GetListener(Cell* self)
         if (pcell != nullptr) {
             void* pw = TESObjectCELL_GetbhkWorld(pcell);
             if (pw != nullptr) {
-                void* p = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pw) + 0x160);
+                void* p = reinterpret_cast<bhkWorld*>(pw)->pTrapListener;
                 if (p != nullptr) {
                     return reinterpret_cast<uint8_t*>(p) - 0x10;
                 }
@@ -529,11 +536,6 @@ public:
 };
 
 // src: PC_PDB_2019 0x1414b2500, 0x1414b2640
-class hknpThreadSafetyCheck {
-public:
-    void acquireReadAccess();
-    void releaseReadAccess();
-};
 
 struct hknpEventHandlerInput;
 struct hknpEvent;
@@ -1266,14 +1268,14 @@ int TESTrapListener_lambda_aa2890f4_operator_call(Object* apArg1, void* apColObj
     hknpClosestPointsQuery query;
     CFilter* result2;
     uint64_t layerFlags;
-    unsigned char result3;
+    unsigned char isDead;
     hknpBSWorld* pworld;
     hknpBodyId* result5;
     void* rsignal;
     unsigned char result7;
     hknpBody* pbody;
-    void* value10;
-    void* value12;
+    void* shape;
+    void* collisionFilter;
     void* value14;
     unsigned char result = bhkNPCollisionObject_HasInstance(apColObj);
     if (result != 0)
@@ -1281,8 +1283,8 @@ int TESTrapListener_lambda_aa2890f4_operator_call(Object* apArg1, void* apColObj
         result2 = bhkNPCollisionObject_GetCollisionFilterInfo(apColObj, &tmp);
         uint32_t layer = result2->uiFilter & 0x7f;
         layerFlags = BSTSingletonSDMBase_pinstanceS_bhkCollisionFilter->m1a0[layer];
-        result3 = apArg1->pactor->IsDead(1, layer);
-        if ((result3 != 0 && (0x100000000 & layerFlags) != 0) || (layerFlags & 0x100) != 0)
+        isDead = apArg1->pactor->IsDead(1, layer);
+        if ((isDead != 0 && (0x100000000 & layerFlags) != 0) || (layerFlags & 0x100) != 0)
         {
             pworld = bhkNPCollisionObject_AccessWorld(apColObj);
             result5 = bhkNPCollisionObject_GetBodyId(apColObj, &tmp);
@@ -1299,16 +1301,16 @@ int TESTrapListener_lambda_aa2890f4_operator_call(Object* apArg1, void* apColObj
                 query.m_filterData_m_materialId = pbody->m_materialId;
                 query.m_filterData_m_collisionFilterInfo = pbody->m_collisionFilterInfo;
                 query.m_filterData_m_userData = pbody->m_userData;
-                value10 = pbody->m_shape;
+                shape = pbody->m_shape;
                 query.m_body = pbody;
                 query.m_maxDistance = 0.0f;
-                query.m_shape = value10;
+                query.m_shape = shape;
                 {
                     ReadAccessGuard guard(pworld->m_threadSafetyCheck);
-                    value12 = pworld->m_modifierManager->m_collisionFilter;
+                    collisionFilter = pworld->m_modifierManager->m_collisionFilter;
                 }
                 value14 = apArg1->collector;
-                query.m_filter = value12;
+                query.m_filter = collisionFilter;
                 hknpWorld_getClosestPoints(pworld, &query, pbody, value14);
             }
         }
@@ -1963,8 +1965,7 @@ extern unsigned char TrapEntry_vftable[];
 
 uint64_t TrapEntry_ctor(uint64_t self, uint64_t ahRef)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(ahRef);
-    uint32_t outputValue1 = value1;
+    uint32_t outputValue1 = *reinterpret_cast<const uint32_t*>(ahRef);
     ZoneEntry_ctor(self, reinterpret_cast<uintptr_t>(&outputValue1));
     *reinterpret_cast<uint64_t*>(self) = reinterpret_cast<uintptr_t>(TrapEntry_vftable);
     return self;
@@ -2431,12 +2432,8 @@ struct TESTrapListener
 
 extern const void* TESTrapListener_vftable_BGSZoneTargetListener[];
 extern const void* TESTrapListener_vftable_bhkTrapListener[];
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void BGSZoneTargetListener_dtor(TESTrapListener* listener);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 TESTrapListener* TESTrapListener_scalar_deleting_dtor(TESTrapListener* listener, uint32_t flags)
 {
@@ -2446,9 +2443,7 @@ TESTrapListener* TESTrapListener_scalar_deleting_dtor(TESTrapListener* listener,
 
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, listener, false);
+        operator delete(listener);
     }
     return listener;
 }
@@ -2456,13 +2451,7 @@ TESTrapListener* TESTrapListener_scalar_deleting_dtor(TESTrapListener* listener,
 
 // @f4 0x1406438b0
 namespace ns_TrapEntry_scalar_deleting_dtor {
-// Engine globals for the heap hooks and the shared heap state.
-extern int MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
-
 void ZoneEntry_dtor(void* object);
-void MemoryManager_UpdateInitState(void* allocator, int* state);
-void MemoryManager_Deallocate(void* allocator, void* memory, uint32_t flags);
 
 // Deleting destructor: runs the destructor body, then frees the object when bit 0 of flags is set.
 void* TrapEntry_scalar_deleting_dtor(void* object, uint32_t flags)
@@ -2470,9 +2459,7 @@ void* TrapEntry_scalar_deleting_dtor(void* object, uint32_t flags)
     ZoneEntry_dtor(object);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
     return object;
 }
@@ -2480,20 +2467,10 @@ void* TrapEntry_scalar_deleting_dtor(void* object, uint32_t flags)
 
 // @f4 0x140643910
 namespace ns_ActiveTriggers_TrapTriggerInfo_scalar_deleting_dtor {
-struct MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* memory, bool aligned);
-
 // Returns memory to the game heap, setting the heap up first if needed.
 inline void GameHeapFree(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, memory, false);
+    operator delete(memory);
 }
 
 // Small-array block: one pointer inline (flag bit 31 set), otherwise on the heap.
@@ -2557,12 +2534,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * ActiveTriggers_hknpBSSpecificBodiesCollector_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkBaseObject_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0xa0);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0xa0);
   }
   return argument1;
 }

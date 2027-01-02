@@ -275,11 +275,20 @@ void hknpAtomSolverFunctions::computeInverseVirtualMass3D(const hkQuaternionf& r
 #pragma pop_macro("HK_DISABLE_MATH_CONSTRUCTORS")
 
 // @f4 0x1417a2e30  Havok/physics/internal/dynamics/solver/constraintatom/hknpConstraintAtomSolver.cpp:816
+struct hknpSolverStepInfo
+{
+    char pad0[0x28];
+    uint64_t m_solverInfo; // +0x28
+    char pad30[0x58];
+    int64_t m_solverSumVelocities; // +0x88
+};
+
 extern void hknpConstraintAtomSolver_solveJacobiansImpl(uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hknpConstraintAtomSolver_solveJacobians_Impl_solveJacobians(uint64_t threadContext,int64_t solverStepInfo,uint64_t solverStepRef,int64_t jacobianRange, uint64_t solverVelocityA,uint64_t solverVelocityB,int *motionIdxRangeA,int *motionIdxRangeB)
 {
-  hknpConstraintAtomSolver_solveJacobiansImpl(threadContext, *(uint64_t *)(solverStepInfo + 0x28), solverStepRef, (uint64_t)(jacobianRange), (uint64_t)(jacobianRange + 0x30), (uint64_t)((int64_t)*motionIdxRangeA * 0x20 + *(int64_t *)(solverStepInfo + 0x88)), solverVelocityA, (uint64_t)((int64_t)*motionIdxRangeB * 0x20 + *(int64_t *)(solverStepInfo + 0x88)), solverVelocityB);
+  hknpSolverStepInfo* pHknpSolverStepInfo = reinterpret_cast<hknpSolverStepInfo*>(solverStepInfo);
+  hknpConstraintAtomSolver_solveJacobiansImpl(threadContext, pHknpSolverStepInfo->m_solverInfo, solverStepRef, (uint64_t)(jacobianRange), (uint64_t)(jacobianRange + 0x30), (uint64_t)((int64_t)*motionIdxRangeA * 0x20 + pHknpSolverStepInfo->m_solverSumVelocities), solverVelocityA, (uint64_t)((int64_t)*motionIdxRangeB * 0x20 + pHknpSolverStepInfo->m_solverSumVelocities), solverVelocityB);
 }
 
 // @f4 0x1417a2eb0  Havok/common/base/math/symmetricmatrix/hksymmetricmatrix3util.inl:144

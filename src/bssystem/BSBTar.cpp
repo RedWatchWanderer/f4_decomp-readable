@@ -6,6 +6,7 @@
 #include <intrin.h>
 #include <windows.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdint.h>
 #include "BSTArray.h"
 #include "BSFixedString.h"
@@ -172,10 +173,6 @@ namespace BTar {
 
 // @f4 0x141b61e90  bssystem/BSBTar.cpp:68
 namespace ns_WriteFile {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-
-
 struct BTar_SourceFile
 {
     BSFixedString FileOnDisk;
@@ -212,9 +209,6 @@ bool BSSystemFileStorage_IsGood(const BSSystemFileStorage* file);
 uint64_t BSSystemFileStorage_GetSize(const BSSystemFileStorage* file);
 uint32_t BSSystemFileStorage_Read(BSSystemFileStorage* file, uint64_t size, const void* buffer);
 void BSSystemFileStorage_dtor(BSSystemFileStorage* file);
-void MemoryManager_UpdateInitState(void* heap, int* state);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-void MemoryManager_Deallocate(void* heap, void* buffer, bool aligned);
 
 namespace
 {
@@ -253,9 +247,7 @@ uint32_t WriteFile(BSStorage& aBTarFile, const BTar_SourceFile& aFile)
 
     if (fileSize != 0 && continueWriting == 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        buffer.p = (uint8_t*)MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0xa00000, 0, false);
+        buffer.p = (uint8_t*)operator new[](0xa00000);
         while (fileSize != 0 && continueWriting == 0)
         {
             sizeToRead = 0xa00000;
@@ -269,9 +261,7 @@ uint32_t WriteFile(BSStorage& aBTarFile, const BTar_SourceFile& aFile)
             }
             fileSize -= sizeToRead;
         }
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, buffer.p, false);
+        operator delete[](buffer.p);
     }
 
     BSSystemFileStorage_dtor(&fileToTar);
@@ -510,47 +500,23 @@ BTar_ArchiveInfo_FileInfo::BTar_ArchiveInfo_FileInfo(const BSFixedString& aName,
 // @f4 0x141b62700  VC/Memory:1555
 class MemoryManager;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_dtor(const layout::std_unique_ptr_unsigned_char_0* storage)
 {
     void* block = storage->_Myptr;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    operator delete[](block);
 }
 
 // @f4 0x141b62780  VC/Memory:1169
 namespace ns_std_default_delete_unsigned_char_0_operator_call {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_default_delete_unsigned_char_0_operator_call(void*, void* _Ptr)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, _Ptr, false);
+    operator delete[](_Ptr);
 }
 }   // namespace ns_std_default_delete_unsigned_char_0_operator_call
 
 // @f4 0x141b627c0
 namespace ns_BTar_ArchiveInfo_FileInfo_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSFixedString_dtor(void*, int);
 
 void* BTar_ArchiveInfo_FileInfo_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -558,11 +524,7 @@ void* BTar_ArchiveInfo_FileInfo_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSFixedString_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -667,21 +629,10 @@ void BSTArray_BTar_ArchiveInfo_FileInfo_BSTArrayHeapAllocator_DestructItems(BSTA
 
 // @f4 0x141b629c0  VC/Memory:1614
 namespace ns_std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_Delete {
-class MemoryManager;
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* initState);
-extern void MemoryManager_Deallocate(MemoryManager* manager, void* block, bool aligned);
-
 void std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_Delete(const layout::std_unique_ptr_unsigned_char_0* storage)
 {
     void* block = storage->_Myptr;
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    operator delete[](block);
 }
 }   // namespace ns_std_unique_ptr_unsigned_char_0_std_default_delete_unsigned_char_0_Delete

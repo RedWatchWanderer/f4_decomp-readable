@@ -28,6 +28,7 @@
 #include "types/PipboyRadioController.h"
 #include "enums/UI_MESSAGE_TYPE.h"
 #include "shared/BGSSaveLoadManager.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x140c20210  game/interface/PipboyManager.cpp:1092
 #pragma push_macro("NIPOINT2_SPECIAL_MEMBERS")
@@ -432,10 +433,7 @@ void PipboyManager::SetInputGraphVariables() {
     BSTPoint2_float_BSTPointDefaultOps_float direction = unitDirection(axis);
     angle =
         (atan2f(direction.x, direction.y) - -3.14159274f) * 0.159154937f + 0.5f;
-    if (angle > 1.0f)
-      angle = fmodf(angle, 1.0f);
-    else if (angle < 0.0f)
-      angle = fmodf(angle, 1.0f) + 1.0f;
+    BSWrap(angle, 0.0f, 1.0f);
     IAnimationGraphManagerHolder_SetGraphVariable_float(&pPlayer->graph, strZeroToOneAngle, angle);
   }
 }
@@ -467,14 +465,14 @@ protected:
 void PipboyManager::SmoothInput()
 {
     // Q14: Compute the rotation step before reading the follow speed.
-    const float step = fPipboyRotateSpeed.uValue.f * appTimer_fRealTimeDelta;
+    const float fspeedMult = fPipboyRotateSpeed.uValue.f * appTimer_fRealTimeDelta;
     const float follow = fPipboyRotateFollowSpeed.uValue.f;
     const float whole = floorf(follow);
-    const float oldWeight = whole * step;
-    const float newWeight = (follow - whole) * step;
-    const float fsmoothingMult = follow * step;
-    BSTPoint2<float> weighted = InputVector * oldWeight;
-    weighted += NewInput * newWeight;
+    const float fsmoothingMultFloor = whole * fspeedMult;
+    const float fsmoothingMultRemainder = (follow - whole) * fspeedMult;
+    const float fsmoothingMult = follow * fspeedMult;
+    BSTPoint2<float> weighted = InputVector * fsmoothingMultFloor;
+    weighted += NewInput * fsmoothingMultRemainder;
     InputVector = weighted / fsmoothingMult;
 }
 }   // namespace ns_PipboyManager_SmoothInput

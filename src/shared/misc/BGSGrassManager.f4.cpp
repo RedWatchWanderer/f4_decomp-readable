@@ -10,6 +10,7 @@
 #include "BSFixedString.h"
 #include "BSSpinLock.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "NiRefObject.h"
 #include <new>
@@ -905,7 +906,7 @@ extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern __declspec(thread) unsigned etMemContextS;
 
 static inline void freeGrassMemory(void *object) {
-    MemoryManager::Instance().Deallocate(object, false);
+    operator delete(object);
 }
 
 template <class T>
@@ -1161,8 +1162,6 @@ void BGSGrassManager::RemoveCellGrass(TESObjectCELL &arCell) {
 // @f4 0x140191b20  shared/misc/BGSGrassManager.cpp:987
 namespace ns_BGSGrassManager_Clear {
 extern __declspec(thread) int32_t etMemContextS;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 
 void GrassType_scalar_deleting_dtor(GrassType* apGrassType, unsigned int auiFlags);
@@ -1175,18 +1174,9 @@ protected:
 public:
     void Deallocate(void* apMemory, bool abAligned);
 
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
     static void Free(void* apMemory)
     {
-        GetSingleton()->Deallocate(apMemory, false);
+        ::MemoryManager::Instance().Deallocate(apMemory, false);
     }
 };
 

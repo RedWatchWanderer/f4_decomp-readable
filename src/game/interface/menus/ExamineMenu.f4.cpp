@@ -14,6 +14,7 @@
 #include <new>
 #include <memory>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "NiPoint3.h"
 #include "Setting.h"
@@ -120,23 +121,6 @@ public:
     char pad20[0x340 - 0x20];
 };
 
-extern char MemoryManager_Instance_cbuffer[];             // MemoryManager cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;       // uiinitFence
-
-class MemoryManager
-{
-public:
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *(MemoryManager*)MemoryManager_Instance_cbuffer;
-    }
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apInitFence);
-};
-
 struct BSTArrayHeapAllocator_ctor_ : BSTArrayHeapAllocator
 {
     BSTArrayHeapAllocator_ctor_();
@@ -159,7 +143,6 @@ class ExtraDataList
 {
 public:
     ExtraDataList();
-    static void* operator new(size_t auiSize) { return MemoryManager::GetSingleton().Allocate(auiSize, 0, false); }
     static void operator delete(void*);
     volatile long iRefCount;
     char pad04[0x24];
@@ -392,47 +375,6 @@ enum SIT_SLEEP_STATE {
 };
 
 // An actor's movement and stance state.  src: PC_PDB_2019 (class name and the virtual order up to slot 36)
-class ActorState {
-public:
-    virtual void VirtualSlot00();
-    virtual void VirtualSlot01();
-    virtual void VirtualSlot02();
-    virtual void VirtualSlot03();
-    virtual void VirtualSlot04();
-    virtual void VirtualSlot05();
-    virtual void VirtualSlot06();
-    virtual void VirtualSlot07();
-    virtual void VirtualSlot08();
-    virtual void VirtualSlot09();
-    virtual void VirtualSlot10();
-    virtual void VirtualSlot11();
-    virtual void VirtualSlot12();
-    virtual void VirtualSlot13();
-    virtual void VirtualSlot14();
-    virtual void VirtualSlot15();
-    virtual void VirtualSlot16();
-    virtual void VirtualSlot17();
-    virtual void VirtualSlot18();
-    virtual void VirtualSlot19();
-    virtual void VirtualSlot20();
-    virtual void VirtualSlot21();
-    virtual void VirtualSlot22();
-    virtual void VirtualSlot23();
-    virtual void VirtualSlot24();
-    virtual void VirtualSlot25();
-    virtual void VirtualSlot26();
-    virtual void VirtualSlot27();
-    virtual void VirtualSlot28();
-    virtual void VirtualSlot29();
-    virtual void VirtualSlot30();
-    virtual void VirtualSlot31();
-    virtual void VirtualSlot32();
-    virtual void VirtualSlot33();
-    virtual void VirtualSlot34();
-    virtual void VirtualSlot35();
-    // src: PC_PDB_2019 (vtable entry name)
-    virtual SIT_SLEEP_STATE DoGetSitSleepState() const;
-};
 
 // The parts of an actor before its state.  src: reasoned (the actor state at +128)
 class ActorHead {
@@ -637,18 +579,6 @@ namespace ns_ExamineMenu_Call {
 // src: PC_PDB_2019 0x140b181b0 (function name, parameter and the locals cleanedNameBuf, nameBuf, info, currentText,
 // itemArray, requiredItems, lambda, uicount, tagResult, args, selectedIndex, resetRotation, reshow, isCookingMenu, cmenuName)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
-
-// src: PC_PDB_2019 0x1400030d0: the engine's global allocation over its memory manager.
-inline void* operator new(size_t uiSize)
-{
-    return MemoryManager::Instance().Allocate(uiSize, 0, false);
-}
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 namespace Scaleform
 {
@@ -969,16 +899,10 @@ public:
     uint64_t unk020; uint64_t unk028; uint64_t unk030; uint64_t ObjectTemplate_ItemA_pBuffer; uint64_t unk040; uint64_t CustomRendererName_pData; uint64_t unk050; uint64_t PreviewTransform_pTransform; uint64_t SoundTagComponent;
 };
 
-// src: PDB 1.10.155 (the form components before the keyword form in TESObjectMISC: bases and sizes)
-class TESFullName : public BaseFormComponent { public: uint64_t unk008; };
-// src: PDB 1.10.155 (class, base, size)
-class TESIcon : public BaseFormComponent { public: uint64_t unk008; };
 // src: PDB 1.10.155 (class, base, size)
 class TESValueForm : public BaseFormComponent { public: uint64_t unk008; };
 // src: PDB 1.10.155 (class, base, size)
 class TESWeightForm : public BaseFormComponent { public: uint64_t unk008; };
-// src: PDB 1.10.155 (class, base, size)
-class TESDescription : public BaseFormComponent { public: uint64_t unk008; uint64_t unk010; uint64_t unk018; uint64_t unk020; uint64_t unk028; uint64_t unk030; };
 
 class TBO_InstanceData;
 
@@ -1000,17 +924,6 @@ public:
 
     BGSKeyword** pKeywordsA;
     unsigned int uiNumKeywords;
-};
-
-
-
-// src: PDB 1.10.155 (bases, members up to the keyword form)
-class TESObjectMISC : public TESBoundObject, public TESFullName, public BGSModelMaterialSwap, public TESIcon,
-                      public TESValueForm, public TESWeightForm, public BGSDestructibleObjectForm, public BGSMessageIcon,
-                      public BGSPickupPutdownSounds, public BGSKeywordForm, public BGSFeaturedItemMessage
-{
-public:
-    uint64_t pComponentDataA; uint64_t unk160;
 };
 
 
@@ -2092,10 +2005,7 @@ public:
 // The base of the crafting menus.  src: PC_PDB_2019 (class name); layout src: reasoned
 class WorkbenchMenuBase : public IMenu {
 public:
-    // One possible modification.  src: PC_PDB_2019 (class name); layout src: reasoned (0x38 bytes)
-    struct ModChoiceData {
-        uint8_t pad00[0x38];
-    };
+    struct ModChoiceData;
 
     // The selected modification, if any.  src: reasoned
     virtual ModChoiceData* GetCurrentModChoiceData();
@@ -2178,8 +2088,6 @@ struct Object {
 
 extern void* BSTSingletonSDMBase_pinstanceS_UI_BSTSingletonSDMOpStaticBuffer;
 extern PipboyManager* BSTSingletonSDMBase_pinstanceS_PipboyManager;
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
 extern __declspec(thread) uint32_t etMemContextS;
 
 void* InterfaceStrings_QPipboyMenu();
@@ -2188,7 +2096,6 @@ void* InventoryInterface_Handle_ctor_BGSInventoryInterface(Local* local, void* p
 void InventoryInterface_Handle_operator_assign(uint32_t* dest, void* src);
 void InventoryInterface_Handle_dtor(void* item);
 void PipboyManager_LowerPipboy(void* global, int value);
-void MemoryManager_UpdateInitState(MemoryManager* heap, int* state);
 Object* WorkbenchMenuBase_InitParams_ctor(void* memory);
 void* InterfaceStrings_QExamineMenu();
 void BSUIMessageData_SendUIPtrMessage(void* context, int flags, Object* object);
@@ -2214,9 +2121,7 @@ void ExamineMenu_ShowInspectMenu(BSPointerHandle_TESObjectREFR* ahOwner, void* a
         InventoryInterface_Handle_dtor(item);
         PipboyManager_LowerPipboy(BSTSingletonSDMBase_pinstanceS_PipboyManager, PipboyManager_LOWER_REASON::LR_INSPECT);
     } else {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Instance_cbuffer.Allocate(0x28, 0, false);
+        void* memory = operator new(0x28);
         Object* pparams = memory ? WorkbenchMenuBase_InitParams_ctor(memory) : 0;
         pparams->formId = ahOwner->iBits;
         InventoryInterface_Handle_operator_assign(&pparams->handle, ahItem);
@@ -2813,10 +2718,7 @@ namespace Scaleform {
 namespace GFx {
 class Value;
 
-class ObjectInterface {
-public:
-  virtual ~ObjectInterface();
-};
+class ObjectInterface;
 
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface *, void *, const char *, const Value &,
                    bool);
@@ -2883,7 +2785,7 @@ public:
   ~BSStringT_char_1() {
     char *buffer = pString;
     if (buffer)
-      MemoryManager::Instance().Deallocate(buffer, false);
+      operator delete[](buffer);
   }
   unsigned Length() const {
     return sLen == 0xffff ? static_cast<unsigned>(strlen(pString)) : sLen;
@@ -3824,11 +3726,6 @@ void ExamineMenu::FindMiscItemComponents(TESBoundObject* apObj)
 
 // @f4 0x140b1bda0  game/interface/menus/ExamineMenu.cpp:3583
 namespace ns_ExamineMenu_CreatePropertyModList {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager *, int *) throw();
-extern void MemoryManager_Deallocate(MemoryManager *, void *, bool) throw();
-
 class TESBoundObject;
 
 class TBO_InstanceData {
@@ -3845,9 +3742,7 @@ public:
   ~BSStringT() {
     char *buffer = pString;
     if (buffer) {
-      if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-      MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, buffer, false);
+      operator delete[](buffer);
       pString = 0;
     }
   }
@@ -4033,10 +3928,7 @@ void ExamineMenu::CreatePropertyModList(BGSObjectInstanceExtra *pmodextra,
 namespace ns_ExamineMenu_NextItemPart {
 struct Value;
 
-struct ObjectInterface {
-    void* unk00;
-    void* pMovieRoot;
-};
+struct ObjectInterface;
 
 void Scaleform_GFx_Value_ObjectInterface_ObjectRelease(ObjectInterface* objectInterface, Value* value, void* data);
 bool Scaleform_GFx_Value_ObjectInterface_SetMember(ObjectInterface* objectInterface, void* data, const char* name, const Value* value, bool isDisplayObject);
@@ -4393,10 +4285,7 @@ namespace Scaleform {
 namespace GFx {
 class Value;
 
-class ObjectInterface {
-public:
-  virtual ~ObjectInterface();
-};
+class ObjectInterface;
 
 bool Scaleform_GFx_Value_ObjectInterface_GetMember(ObjectInterface *self, void *data, const char *name,
                    Value *value, bool isDisplayObject);
@@ -4492,13 +4381,7 @@ public:
     uint32_t uiTargetIndex;
   };
 
-  class StackDataWriteFunctor {
-  public:
-    virtual void WriteDataImpl(TESBoundObject &arBaseObj, Stack &arStack) = 0;
-
-    bool bShouldSplitStacks;
-    bool bTransferEquippedToSplitStack;
-  };
+  class StackDataWriteFunctor;
 
   TESBoundObject *pObject;
   void *spStackData;
@@ -5072,30 +4955,6 @@ void ExamineMenu::HighlightWeaponPart()
 
 // @f4 0x140b1cc90  game/interface/menus/ExamineMenu.cpp:2020
 namespace ns_ExamineMenu_RecursiveWeaponTree {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // src: PC_PDB_2019 (bound names)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-    void Deallocate(void* block, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 (bound name)
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: reasoned
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 class NiNode;
 
 // A Gamebryo object with a name and extra data.  src: PC_PDB_2019 (class name); layout src: modding community
@@ -5152,8 +5011,7 @@ public:
     VatsEffectTarget(NiAVObject* apObject);
     ~VatsEffectTarget();
 
-    static void* operator new(size_t size) { return MemoryManager::GetSingleton().Allocate(size, 0, false); }
-    static void operator delete(void* block) { MemoryManager::GetSingleton().Deallocate(block, false); }
+    static void operator delete(void* block) { MemoryManager::Instance().Deallocate(block, false); }
 
     long refCount;
     uint8_t pad04[0xa4];
@@ -5234,12 +5092,6 @@ struct Unknown_Functor {
     BSTArrayHeapAllocator* allocator;
 };
 
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-// MemoryManager::UpdateInitState.  src: f4decomp_symbols.json
-void MemoryManager_UpdateInitState(MemoryManager* apManager, uint32_t* apState);
 
 class NiNode;
 
@@ -5345,20 +5197,6 @@ public:
     explicit VatsEffectTarget(NiAVObject* apObject);
     ~VatsEffectTarget();
 
-    static void* operator new(size_t auiSize)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer.Allocate(auiSize, 0, false);
-    }
-    static void operator delete(void* apBlock)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(apBlock, false);
-    }
 
     uint32_t uiRefCount;
     uint32_t unk004;
@@ -5452,29 +5290,6 @@ void ExamineMenu::RecursiveWeaponTreeReparentedOnly(NiNode* apNode, NiNode* apDe
 
 // @f4 0x140b1d660  game/interface/menus/ExamineMenu.cpp:3767
 namespace ns_ExamineMenu_CreateModdedInventoryItem {
-// The game's heap.  src: PC_PDB_2019 (class name)
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        return MemoryManager_Instance_cbuffer;
-    }
-
-    // src: PC_PDB_2019 (bound name)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-
-protected:
-    // src: PC_PDB_2019 (bound name)
-    static void UpdateInitState(char* instance, unsigned int* state);
-
-    // The singleton and its init state (2 when ready).  src: PC_PDB_2019 (cbuffer, uiinitFence)
-    static MemoryManager MemoryManager_Instance_cbuffer;
-    static unsigned int MemoryManager_Instance_uiinitFence;
-};
-
 // The counting policy of a counted pointer.  src: PC_PDB_2019 (class name)
 template <class T>
 struct BSTSmartPointerIntrusiveRefCount {
@@ -5636,8 +5451,7 @@ void ExamineMenu::CreateModdedInventoryItem()
     const InventoryUserUIInterfaceEntry& entry = InvInterface.GetEntry(GetSelectedIndex());
     const BGSInventoryItem* pitem = BSTSingletonSDMBase_pinstanceS_BGSInventoryInterface->RequestInventoryItem(entry.hInvHandle);
     if (pitem) {
-        void* memory = MemoryManager::GetSingleton().Allocate(sizeof(ExtraDataList), 0, false);
-        ExtraDataList* plist = memory ? new (memory) ExtraDataList : 0;
+        ExtraDataList* plist = new ExtraDataList;
         if (pitem->GetExtraDataAt(entry.GetFirstStack())) {
             plist->CopyList(pitem->GetExtraDataAt(entry.GetFirstStack()));
         }
@@ -5867,12 +5681,6 @@ void ExamineMenu::UpdateItemSelectList()
 namespace ns_ExamineMenu_ItemSelect {
 // src: PC_PDB_2019 0x140b1de10 (function name, parameter and locals)
 // src: PDB 1.10.155 (class, struct, member, enumerator and layout of the stand-in types; untouched ranges are gaps named by their offset)
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apMemory)
-{
-    MemoryManager::Instance().Deallocate(apMemory, false);
-}
 
 namespace Scaleform
 {
@@ -6393,8 +6201,8 @@ bool ExamineMenu::TryCreate()
             char buildQuestion[0x104];
             memset(buildQuestion, 0, sizeof(buildQuestion));
             GetBuildConfirmQuestion(buildQuestion, sizeof(buildQuestion));
-            ExamineConfirmMenu_ICallback* pCallback = new (MemoryManager::Instance().Allocate(sizeof(ExamineConfirmMenu_ICallback), 0, false)) ExamineConfirmMenu_ICallback(this);
-            ExamineConfirmMenu::InitDataBuild* pInitData = new (MemoryManager::Instance().Allocate(sizeof(ExamineConfirmMenu::InitDataBuild), 0, false)) ExamineConfirmMenu::InitDataBuild(buildQuestion, GetBuildItemName(), *GetCurrentModChoiceData()->pRequiredItems, consumedItems);
+            ExamineConfirmMenu_ICallback* pCallback = new (operator new(sizeof(ExamineConfirmMenu_ICallback))) ExamineConfirmMenu_ICallback(this);
+            ExamineConfirmMenu::InitDataBuild* pInitData = new ExamineConfirmMenu::InitDataBuild(buildQuestion, GetBuildItemName(), *GetCurrentModChoiceData()->pRequiredItems, consumedItems);
             ShowConfirmMenu(pInitData, pCallback);
         }
         else
@@ -7767,19 +7575,6 @@ public:
     uint64_t unk18;
 };
 
-class TESFullName {
-public:
-    virtual ~TESFullName();
-    virtual void GetFormComponentType();
-    virtual void InitializeDataComponent();
-    virtual void ClearDataComponent();
-    virtual void InitComponent();
-    virtual void unk28();
-    virtual void unk30();
-    virtual void GetFullNameLength();
-    virtual const char* GetFullName() const;
-};
-
 class BGSPerk : public TESForm, public TESFullName {
 };
 
@@ -7946,14 +7741,6 @@ public:
 };
 typedef BSTArray<BSTTuple<TESForm*, BGSTypedFormValuePair::SharedVal>, BSTArrayHeapAllocator> RecipeComponentArray;
 
-
-// The items of a reference.  src: PC_PDB_2019 (class name and layout)
-class BGSInventoryList {
-public:
-    uint8_t pad00[0x58];
-    BSTArray<BGSInventoryItem, BSTArrayHeapAllocator> DataA;   // +58
-    uint8_t pad70[0x10];
-};
 
 namespace Scaleform {
 namespace GFx {
@@ -9252,22 +9039,11 @@ public:
     void Get(BSStringT_char_1* out, TESForm* owner);
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-
-inline void HeapFree(void* block)
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(block, false);
-}
-
 inline BSStringT_char_1::~BSStringT_char_1()
 {
     if (pString)
     {
-        HeapFree(pString);
+        operator delete[](pString);
         pString = 0;
     }
 }
@@ -9649,10 +9425,6 @@ struct ModValue
 };
 
 struct OwnedObject;
-extern uint64_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(uint64_t* manager, int* state);
-void MemoryManager_Deallocate(uint64_t* manager, OwnedObject* block, int aligned);
 
 // src: symbol map
 class BSStringT_char_1
@@ -9664,9 +9436,7 @@ public:
         char* block = pString;
         if (block)
         {
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, reinterpret_cast<OwnedObject*>(block), 0);
+            operator delete[](reinterpret_cast<OwnedObject*>(block));
             pString = 0;
         }
     }
@@ -10495,12 +10265,6 @@ namespace ns_nsWorkbenchUtils_GiveSpareChangeToPlayer {
 
 // src: PC_PDB_2019 0x140b25af0 (function name, parameters and locals)
 // src: PDB 1.10.155 (class, struct, member, enumeration and layout of the stand-in types; untouched ranges are gaps named by their offset)
-
-// src: PC_PDB_2019 0x140003110: the engine's global release over its memory manager.
-inline void operator delete(void* apPtr)
-{
-    MemoryManager::Instance().Deallocate(apPtr, false);
-}
 
 // src: PDB 1.10.155 (enumeration BSContainer::ForEachResult)
 namespace BSContainer
@@ -11431,12 +11195,7 @@ namespace GFx {
 class Movie;
 class Value;
 
-class ObjectInterface {
-public:
-  virtual ~ObjectInterface();
-
-  Movie *pMovieRoot;
-};
+class ObjectInterface;
 
 bool Scaleform_GFx_Value_ObjectInterface_GetMember(ObjectInterface *self, void *data, const char *name,
                    Value *value, bool isDisplayObject);
@@ -12265,16 +12024,6 @@ public:
     T* pPtr;  // guess
 };
 
-
-
-class NiRefObject
-{
-public:
-    virtual ~NiRefObject();
-    virtual void DeleteThis();
-
-    long m_uiRefCount;   // +0x08
-};
 
 
 class IAnimationGraphManagerHolder
@@ -13310,9 +13059,7 @@ namespace BSContainer
 }
 
 
-class TESBoundObject : public TESObject
-{
-};
+class TESBoundObject;
 
 
 struct BSTSmartPointerIntrusiveRefCount
@@ -14503,21 +14250,6 @@ public:
 };
 } }
 
-extern char MemoryManager_Instance_cbuffer[];       // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence; // uiinitFence
-
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t, unsigned int, bool);
-protected:
-    static void UpdateInitState(char*, unsigned int*);
-};
-
 class BSExtraData {
 public:
     virtual ~BSExtraData();
@@ -14532,9 +14264,6 @@ class BGSObjectInstanceExtra : public BSExtraData {
 public:
     virtual ~BGSObjectInstanceExtra();
     BGSObjectInstanceExtra() : BSExtraData(0x35), pValues(0) {}
-    static void* operator new(size_t size) {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
-    }
     unsigned RemoveMod(const BGSMod::Attachment::Mod*, unsigned char);
     void AddMod(const BGSMod::Attachment::Mod&, unsigned char, unsigned char, bool);
     unsigned RemoveInvalidMods(const BGSAttachParentArray*);

@@ -223,32 +223,6 @@ public:
     uint8_t IsHeadingMarker[0x20];
 };
 
-// src: PDB 1.10.155 (the destructor slot and the virtual functions up to DoGetLookingHeight)
-class IMovementState
-{
-public:
-    virtual ~IMovementState();
-    virtual void DoGetNumericID();
-    virtual void DoGetPathingLocation();
-    virtual void DoGetLocation();
-    virtual void DoGetEulerAngles();
-    virtual void DoGetMovementSpeed();
-    virtual void DoGetAnimationSpeed();
-    virtual void DoGetCurrentSpeed();
-    virtual void DoGetRotationSpeed();
-    virtual void DoGetMovementRotation();
-    virtual void DoGetCurrentMaxSpeeds();
-    virtual void DoGetMovementRadius();
-    virtual void DoGetMovementWidth();
-    virtual void DoGetMovementLength();
-    virtual void DoGetMovementHeight();
-    virtual void DoGetMovementPitch();
-    virtual float DoGetLookingHeight() const = 0;
-};
-
-
-
-
 // src: PDB 1.10.155 (bases, member, GetHeading in its virtual slot, GetDesiredAimHeading)
 class Actor : public TESObjectREFR, public MagicTarget, public ActorState
 {
@@ -378,7 +352,7 @@ public:
             const unsigned int uiEntryAge = arHandle.QAge();
             const BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rentry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[uiEntryIndex];
             arSmartPointer = static_cast<T*>(rentry.spPointer.getPtr());
-            if (!rentry.IsValid(uiEntryAge) || arSmartPointer->QHandleEntryIndex() != uiEntryIndex)
+            if (!rentry.IsValid(uiEntryAge) || (arSmartPointer->m_uiRefCount >> 11) != uiEntryIndex)
             {
                 arHandle = 0;
                 arSmartPointer = 0;

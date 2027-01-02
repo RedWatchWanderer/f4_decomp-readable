@@ -346,11 +346,11 @@ void QuickHull2D(ScrapHeap* apScrapHeap, unsigned auiInCount, const BSTPoint2<in
         }
     }
     const QuickHullList& lastHull = apHull[auiPt1];
-    const unsigned newHull = auiFreeHull++;
-    apHull[newHull].uiPoint = apuiSet[uipt2];
-    apHull[newHull].uiNext = auiPt1;
+    const unsigned uipt2hull = auiFreeHull++;
+    apHull[uipt2hull].uiPoint = apuiSet[uipt2];
+    apHull[uipt2hull].uiNext = auiPt1;
     QuickHullList& firstHull = apHull[auiPt0];
-    firstHull.uiNext = newHull;
+    firstHull.uiNext = uipt2hull;
     if (auiSetCount > 1) {
         const unsigned kpt1 = lastHull.uiPoint;
         const BSTPoint2<int>& first = apIn[firstHull.uiPoint];
@@ -390,9 +390,9 @@ void QuickHull2D(ScrapHeap* apScrapHeap, unsigned auiInCount, const BSTPoint2<in
             }
         }
         if (uisetCountA)
-            QuickHull2D(apScrapHeap, auiInCount, apIn, auiFreeHull, apHull, auiPt0, newHull, klineA, uisetCountA, psetA);
+            QuickHull2D(apScrapHeap, auiInCount, apIn, auiFreeHull, apHull, auiPt0, uipt2hull, klineA, uisetCountA, psetA);
         if (uisetCountB)
-            QuickHull2D(apScrapHeap, auiInCount, apIn, auiFreeHull, apHull, newHull, auiPt1, klineB, uisetCountB, psetB);
+            QuickHull2D(apScrapHeap, auiInCount, apIn, auiFreeHull, apHull, uipt2hull, auiPt1, klineB, uisetCountB, psetB);
         apScrapHeap->Deallocate(psetA);
         apScrapHeap->Deallocate(psetB);
     }

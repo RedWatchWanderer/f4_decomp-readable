@@ -22,6 +22,7 @@
 #include "shared/CombatPathingGoalPolicy.h"
 #include "BSScrapArray.h"
 #include "enums/BSContainer.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x14117c1d0  game/ai/combat/CombatBehaviorFlowControl.inl:329
 extern "C" void AutoSetCurrentCombatBehaviorThread_ctor(void* out, void* arg);

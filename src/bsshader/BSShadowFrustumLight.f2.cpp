@@ -8,6 +8,7 @@
 #include "NiMatrix3.h"
 #include "Setting.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiRefObject.h"
 #include "NiPointer.h"
 #include <stddef.h>
@@ -102,8 +103,6 @@ class NiVisibleArray;
 class BSPortalGraphEntry {
 public:
     BSPortalGraphEntry() throw();  // Q14: Construction has no exception cleanup.
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
     uint64_t : 64;
     uint64_t : 64;
     uint64_t : 64;
@@ -151,8 +150,6 @@ public:
 class BSCullingProcess {
 public:
     BSCullingProcess(NiVisibleArray* apVisibleSet) throw();  // Q14: Construction has no exception cleanup.
-    static void* operator new(size_t uiSize) { return MemoryManager::Instance().Allocate(uiSize, 0, false); }
-    static void operator delete(void* pMemory) { MemoryManager::Instance().Deallocate(pMemory, false); }
     uint64_t : 64;
     uint64_t : 64;
     uint64_t : 64;
@@ -398,13 +395,6 @@ extern float flocalShadowMapHalveEveryXUnit_uValue_str;
 class ShadowSceneNode;
 extern ShadowSceneNode *BSShaderManager_St;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer,
-                          unsigned int *apuiInitFence) throw();
-extern void *MemoryManager_Allocate(MemoryManager *self, unsigned __int64 aSize,
-                           unsigned int auiAlignment,
-                           bool abAlignmentRequired) throw();
 extern __declspec(thread) unsigned etMemContextS;
 
 struct MemoryContext {
@@ -417,11 +407,6 @@ struct MemoryContext {
 
 class NiMemObject {
 public:
-  static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(reinterpret_cast<char *>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-  }
 };
 
 class NiRefObject : public NiMemObject {

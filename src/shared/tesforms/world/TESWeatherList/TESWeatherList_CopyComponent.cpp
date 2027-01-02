@@ -1,18 +1,13 @@
 #include "f4_common.h"
 #include "CHUNK_ID.h"
 #include "BSSimpleList.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <string.h>
 #include "TESForm.h"
 #include "types/TESWeather.h"
 // src: PC_PDB_2019 0x14048f420
 
-
-inline void* operator new(size_t aSize)
-{
-    return MemoryManager::Instance().Allocate(aSize, 0, false);
-}
 
 class TESFile;
 class TESGlobal;

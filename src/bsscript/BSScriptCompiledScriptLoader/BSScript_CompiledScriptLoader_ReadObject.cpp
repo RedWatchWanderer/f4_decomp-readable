@@ -787,12 +787,7 @@ namespace BSScript
             bool bIsConst;
         };
 
-        struct ObjStruct
-        {
-            BSTScrapHashMap<BSFixedString, ObjVariable> Variables;
-            BSTScrapHashMap<BSFixedString, ByteCode::Argument> InitialValues;
-            BSTScrapHashMap<BSFixedString, BSFixedString> DocStrings;
-        };
+        struct ObjStruct;
 
         struct Object
         {

@@ -3,6 +3,7 @@
 #include <intrin.h>
 #include <xmmintrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include "BSTArray.h"
@@ -10,6 +11,7 @@
 #include "shared/DispatchObject.h"
 #include "shared/Pointer.h"
 #include "NiRefObject.h"
+#include "NiPointer.h"
 
 // @f4 0x141bcf340  gamebryo/corelibs/nimain/NiShadeProperty.cpp:27
 namespace ns_NiShadeProperty_CreateClone {
@@ -98,11 +100,11 @@ void NiShadeProperty_SaveBinary(void)
 }
 
 // @f4 0x141bcf460  gamebryo/corelibs/nimain/NiShadeProperty.cpp:69
-void NiProperty_IsEqual();
+bool NiProperty_IsEqual();
 
-void NiShadeProperty_IsEqual(void)
+bool NiShadeProperty_IsEqual(void)
 {
-    NiProperty_IsEqual();
+    return NiProperty_IsEqual();
 }
 
 // @f4 0x141bcf470  gamebryo/corelibs/nimain/NiShadeProperty.cpp:39
@@ -119,12 +121,8 @@ struct ShadeProperty
 
 extern const char NiShadeProperty_vftable;
 extern __declspec(thread) int32_t etMemContextS;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
 
 void NiObjectNET_ctor(ShadeProperty* property);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-void* MemoryManager_Allocate(MemoryManager* manager, size_t size, uint32_t alignment, bool aligned);
 
 struct AllocationContext
 {
@@ -146,11 +144,9 @@ ShadeProperty* NiShadeProperty_CreateObject()
 {
     AllocationContext context;
     context.Enter(0x3b);
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
 
     ShadeProperty* property = static_cast<ShadeProperty*>(
-        MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, sizeof(ShadeProperty), 0, false));
+        operator new(sizeof(ShadeProperty)));
     if (property)
     {
         NiObjectNET_ctor(property);
@@ -173,11 +169,7 @@ bool NiShadeProperty_SetupGeometry(const NiShadeProperty*)
 
 // @f4 0x141bcf530  gamebryo/corelibs/nimain/NiShadeProperty.cpp:90
 namespace ns_NiShadeProperty_SDMInit {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, bool a, bool b);
 extern "C" void NiObjectNET_ctor(void* self);
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" void* MemoryManager_Instance_cbuffer;
 extern "C" void* NiShadeProperty_ms_spDefault;
 extern "C" void* NiShadeProperty_vftable;
 
@@ -188,10 +180,7 @@ struct NiObjectNET {
 
 extern "C" void NiShadeProperty_SDMInit()
 {
-    if (MemoryManager_Instance_uiinitFence != 2U) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    NiObjectNET* obj = static_cast<NiObjectNET*>(MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x28, false, false));
+    NiObjectNET* obj = static_cast<NiObjectNET*>(operator new(0x28));
     if (obj != nullptr) {
         NiObjectNET_ctor(obj);
         obj->vtbl = &NiShadeProperty_vftable;
@@ -213,24 +202,12 @@ extern "C" void NiShadeProperty_SDMInit()
 
 // @f4 0x141bcf5d0  gamebryo/corelibs/nimain/NiShadeProperty.cpp:96
 namespace ns_NiShadeProperty_SDMShutdown {
-struct NiRefObject
-{
-	virtual void* Dtor(unsigned int auiFlags);
-	virtual void DeleteThis();
-	long m_uiRefCount;
-};
 
-extern NiRefObject* NiShadeProperty_ms_spDefault;
+extern NiPointer<NiRefObject> NiShadeProperty_ms_spDefault;
 
 void NiShadeProperty_SDMShutdown()
 {
-	NiRefObject* pObject = NiShadeProperty_ms_spDefault;
-	if (pObject)
-	{
-		NiShadeProperty_ms_spDefault = 0;
-		if (_InterlockedDecrement(&pObject->m_uiRefCount) == 0)
-			pObject->DeleteThis();
-	}
+	NiShadeProperty_ms_spDefault = 0;
 }
 }   // namespace ns_NiShadeProperty_SDMShutdown
 
@@ -311,10 +288,7 @@ void* ScalarDeletingDestructor(NiShadeProperty* object, unsigned int flags)
 {
     NiObjectNET_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }

@@ -1384,6 +1384,17 @@ void hkbBehaviorClient::handleCharacterSteppedInfo(const hkbCharacterSteppedInfo
 
 // @f4 0x141f46090  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:763
 namespace ns_hkbBehaviorClient_handleCharacterSkinInfo {
+struct hkbCharacterSkinInfo
+{
+    char pad0[0x10];
+    unsigned __int64 m_characterId; // +0x10
+    int64_t m_deformableSkins_m_data; // +0x18
+    int m_deformableSkins_m_size; // +0x20
+    char pad24[0x4];
+    int64_t m_rigidSkins_m_data; // +0x28
+    int m_rigidSkins_m_size; // +0x30
+};
+
 typedef void (*Callback3V)(uint64_t, uint64_t, uint64_t);
 extern uint64_t hkContainerHeapAllocator_s_alloc;
 extern void hkError_messageWarning(uint64_t, uint64_t, uint64_t, uint64_t);
@@ -1394,12 +1405,13 @@ extern uint64_t hkbBehaviorClient_getCharacterStateById(uint64_t, uint64_t);
 
 void hkbBehaviorClient_handleCharacterSkinInfo(int64_t self,int64_t info)
 {
+  hkbCharacterSkinInfo* pHkbCharacterSkinInfo = reinterpret_cast<hkbCharacterSkinInfo*>(info);
   uint32_t value1;
   int value2;
   uint64_t *value3;
   int64_t *listeners_m_data;
   uint64_t value6;
-  int64_t value7;
+  int64_t i;
   int64_t value8;
   uint64_t *value9;
   int index;
@@ -1407,49 +1419,49 @@ void hkbBehaviorClient_handleCharacterSkinInfo(int64_t self,int64_t info)
   uint8_t ostr [32];
   uint8_t assertBuf [512];
 
-  int64_t value5 = hkbBehaviorClient_getCharacterStateById((uint64_t)(self), *(uint64_t *)(info + 0x10));
+  int64_t value5 = hkbBehaviorClient_getCharacterStateById((uint64_t)(self), pHkbCharacterSkinInfo->m_characterId);
   if (value5 != 0) {
     index = 0;
     *(uint32_t *)(value5 + 0x18) = 0;
     *(uint32_t *)(value5 + 0x28) = 0;
     value1 = *(uint32_t *)(value5 + 0x1c);
-    if ((int)(value1 & 0x3fffffff) < *(int *)(info + 0x20)) {
+    if ((int)(value1 & 0x3fffffff) < pHkbCharacterSkinInfo->m_deformableSkins_m_size) {
       if ((value1 & 0x80000000) == 0) {
         ((hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc)->bufFree(*(void **)(value5 + 0x10), (int)((value1 & 0x3fffffff) * 8));
       }
-      reqBytes = *(int *)(info + 0x20) << 3;
+      reqBytes = pHkbCharacterSkinInfo->m_deformableSkins_m_size << 3;
       value6 = (uint64_t)((hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc)->bufAlloc(reqBytes);
       *(uint64_t *)(value5 + 0x10) = value6;
       *(int *)(value5 + 0x1c) = reqBytes / 8;
     }
-    value2 = *(int *)(info + 0x20);
-    value7 = (int64_t)value2;
+    value2 = pHkbCharacterSkinInfo->m_deformableSkins_m_size;
+    i = (int64_t)value2;
     value3 = *(uint64_t **)(value5 + 0x10);
     *(int *)(value5 + 0x18) = value2;
-    value8 = *(int64_t *)(info + 0x18);
+    value8 = pHkbCharacterSkinInfo->m_deformableSkins_m_data;
     if (0 < value2) {
       value9 = value3;
       do {
         *value9 = *(uint64_t *)((value8 - (int64_t)value3) + (int64_t)value9);
-        --value7;
+        --i;
         ++value9;
-      } while (value7 != 0);
+      } while (i != 0);
     }
     value1 = *(uint32_t *)(value5 + 0x2c);
-    if ((int)(value1 & 0x3fffffff) < *(int *)(info + 0x30)) {
+    if ((int)(value1 & 0x3fffffff) < pHkbCharacterSkinInfo->m_rigidSkins_m_size) {
       if ((value1 & 0x80000000) == 0) {
         ((hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc)->bufFree(*(void **)(value5 + 0x20), (int)((value1 & 0x3fffffff) * 8));
       }
-      reqBytes = *(int *)(info + 0x30) << 3;
+      reqBytes = pHkbCharacterSkinInfo->m_rigidSkins_m_size << 3;
       value6 = (uint64_t)((hkMemoryAllocator *)&hkContainerHeapAllocator_s_alloc)->bufAlloc(reqBytes);
       *(uint64_t *)(value5 + 0x20) = value6;
       *(int *)(value5 + 0x2c) = reqBytes / 8;
     }
-    value2 = *(int *)(info + 0x30);
+    value2 = pHkbCharacterSkinInfo->m_rigidSkins_m_size;
     value8 = (int64_t)value2;
     value3 = *(uint64_t **)(value5 + 0x20);
     *(int *)(value5 + 0x28) = value2;
-    value5 = *(int64_t *)(info + 0x28);
+    value5 = pHkbCharacterSkinInfo->m_rigidSkins_m_data;
     if (0 < value2) {
       value9 = value3;
       do {
@@ -1462,7 +1474,7 @@ void hkbBehaviorClient_handleCharacterSkinInfo(int64_t self,int64_t info)
       value5 = 0;
       do {
         listeners_m_data = *(int64_t **)(value5 + *(int64_t *)&((fields::hkbBehaviorClient *)self)->m_listeners_m_data);
-        ((Callback3V)(*(uint64_t *)(*listeners_m_data + 0x38)))((uint64_t)(listeners_m_data), (uint64_t)(self), *(uint64_t *)(info + 0x10));
+        ((Callback3V)(*(uint64_t *)(*listeners_m_data + 0x38)))((uint64_t)(listeners_m_data), (uint64_t)(self), pHkbCharacterSkinInfo->m_characterId);
         ++index;
         value5 += 8;
       } while (index < ((fields::hkbBehaviorClient *)self)->m_listeners_m_size);
@@ -1556,20 +1568,28 @@ void hkbBehaviorClient::handleLinkedSymbolInfo(const hkbLinkedSymbolInfo& info)
 
 // @f4 0x141f47290  Havok/behavior/utilities/visualdebugger/client/hkbBehaviorClient.cpp:1100
 namespace ns_hkbBehaviorClient_handleCharacterSelectedInfo {
+struct hkbCharacterSelectedInfo
+{
+    char pad0[0x10];
+    unsigned __int64 m_characterId; // +0x10
+    int m_scriptDebuggingPort; // +0x18
+};
+
 typedef void (*Callback4V)(uint64_t, uint64_t, uint64_t, uint64_t);
 
 void hkbBehaviorClient_handleCharacterSelectedInfo(int64_t self,int64_t info)
 {
+  hkbCharacterSelectedInfo* pHkbCharacterSelectedInfo = reinterpret_cast<hkbCharacterSelectedInfo*>(info);
   int64_t *listeners_m_data;
   int64_t index2;
 
   int index = 0;
-  *&((fields::hkbBehaviorClient *)self)->m_selectedCharacterId = *(uint64_t *)(info + 0x10);
+  *&((fields::hkbBehaviorClient *)self)->m_selectedCharacterId = reinterpret_cast<uint64_t&>(pHkbCharacterSelectedInfo->m_characterId);
   if (0 < ((fields::hkbBehaviorClient *)self)->m_listeners_m_size) {
     index2 = 0;
     do {
       listeners_m_data = *(int64_t **)(index2 + *(int64_t *)&((fields::hkbBehaviorClient *)self)->m_listeners_m_data);
-      ((Callback4V)(*(uint64_t *)(*listeners_m_data + 0x50)))((uint64_t)(listeners_m_data), (uint64_t)(self), *(uint64_t *)(info + 0x10), (uint64_t)(*(uint32_t *)(info + 0x18)));
+      ((Callback4V)(*(uint64_t *)(*listeners_m_data + 0x50)))((uint64_t)(listeners_m_data), (uint64_t)(self), reinterpret_cast<uint64_t&>(pHkbCharacterSelectedInfo->m_characterId), (uint64_t)(reinterpret_cast<uint32_t&>(pHkbCharacterSelectedInfo->m_scriptDebuggingPort)));
       ++index;
       index2 += 8;
     } while (index < ((fields::hkbBehaviorClient *)self)->m_listeners_m_size);
@@ -1899,13 +1919,6 @@ typedef unsigned int uint32_t;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 
 extern uint32_t hkMemoryRouter_s_memoryRouter;  // the TLS slot of the thread data
-
-class hkMemoryAllocator
-{
-public:
-    virtual void FirstFunction();  // slot 0, not used here
-    virtual void blockAlloc(uint32_t value);
-};
 
 struct ThreadData
 {
@@ -2315,13 +2328,13 @@ extern void hkMapBase_clearAndDeallocate_uint64(uint64_t, uint64_t);
 
 int64_t hkPointerMap_scalar_deleting_dtor_hkReferencedObject(int64_t argument1,uint32_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   hkMapBase_clearAndDeallocate_uint64((uint64_t)(argument1), (uint64_t)(hkContainerHeapAllocator_s_alloc));
   hkMapBase_dtor_uint64((uint64_t)(argument1));
   if (((argument2 & 1) != 0) && (argument1 != 0)) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -2352,12 +2365,12 @@ extern "C" __declspec(dllimport) void * __stdcall TlsGetValue(uint32_t);
 
 uint64_t * hkRemoteObjectClientSideListener_scalar_deleting_dtor(uint64_t *argument1,uint64_t argument2)
 {
-  int64_t value1;
+  int64_t memoryRouter;
 
   *argument1 = reinterpret_cast<uint64_t>(hkRemoteObjectClientSideListener_vftable);
   if ((argument2 & 1) != 0) {
-    value1 = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
-    (*(hkMemoryAllocator **)(value1 + 0x58))->blockFree((void *)argument1, 0x10);
+    memoryRouter = (int64_t)TlsGetValue(hkMemoryRouter_s_memoryRouter);
+    (*(hkMemoryAllocator **)(memoryRouter + 0x58))->blockFree((void *)argument1, 0x10);
   }
   return argument1;
 }
@@ -2517,11 +2530,7 @@ template void hkArrayBase<ns_hkArrayBase_hkbBehaviorClientListener_pushBack::hkb
 // @f4 0x141f48860  Havok/common/base/container/array/hkarray.inl:274
 namespace ns_hkArrayBase_hkRefPtr_hkbBehaviorGraph_pushBack {
 // src: PC_PDB_2019 0x141f48860
-class hkMemoryAllocator
-{
-public:
-	virtual void Unknown00();
-};
+class hkMemoryAllocator;
 
 
 class hkbBehaviorGraph : public hkReferencedObject
@@ -2714,14 +2723,6 @@ void hkArrayBase::clear() {
 // @f4 0x141f48ac0  Havok/common/base/container/array/hkarray.h:343
 namespace ns_hkArray_clearAndDeallocate_hkbBehaviorClientListener {
 // src: PC_PDB_2019 0x140060630 (twin 0x141f48ac0)
-
-struct hkMemoryAllocator {
-    virtual void V0() = 0;
-    virtual void* bufAlloc(int numBytes) = 0;
-    virtual void blockFree() = 0;
-    virtual void V3() = 0;
-    virtual void bufFree(void* p, int numBytes) = 0;
-};
 
 extern "C" void* hkContainerHeapAllocator_s_alloc;
 

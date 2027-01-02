@@ -2,6 +2,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include <intrin.h>
 #include <stdint.h>
@@ -22,11 +23,7 @@ namespace ns_BSNiNode_CreateClone {
 class BSNiNode;
 // Engine globals and helpers used by this function.
 extern "C" {
-    extern int   MemoryManager_Instance_uiinitFence;
-    extern char  MemoryManager_Instance_cbuffer;
     extern char  BSNiNode_vftable;   // ??_7BSNiNode@@6B@  (src: RTTI)
-    void  MemoryManager_UpdateInitState(void* guard, int* state);
-    void* MemoryManager_Allocate(void* allocator, unsigned int size, unsigned int align, bool flag);
     void  NiNode_ctor(void* object, int arg);
     void  NiNode_CopyMembers(void* self, void* child, void* arg);
 }
@@ -95,10 +92,7 @@ struct NiNode {
 // BSNiNode virtual slot 26: allocate a node, initialise it and attach it.
 // src: RTTI (BSNiNode vtable slot 26)
 void* BSNiNode_CreateClone(BSNiNode* self, void* arCloneData) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x140, 0x10, true);
+    void* mem = MemoryManager::Instance().Allocate(0x140, 0x10, true);
     void* node;
     if (mem) {
         NiNode_ctor(mem, 0);
@@ -164,7 +158,7 @@ void BSNiNode::SetNewName(NiNode* apNode, const char* apAppend)
     size_t ilen;
     if (poldName) ilen = static_cast<unsigned int>(strlen(poldName)); else ilen = 0;
     size_t ilen2 = ilen + strlen(apAppend) + 1;
-    char* pnewName = static_cast<char*>(MemoryManager::Instance().Allocate(ilen2, 0, false));
+    char* pnewName = static_cast<char*>(operator new[](ilen2));
     if (poldName) strcpy_s(pnewName, ilen2, poldName);
     strcat_s(pnewName, ilen2, apAppend);
 }
@@ -173,20 +167,13 @@ void BSNiNode::SetNewName(NiNode* apNode, const char* apAppend)
 namespace ns_BSNiNode_scalar_deleting_dtor {
 extern const void* const BSNiNode_vftable[];
 void NiNode_dtor(void* object);
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void* allocator, int* initializationState);
-void MemoryManager_Deallocate(void* allocator, void* storage, bool aligned);
 
 // src: RTTI BSNiNode; REASONED; destroys the object and conditionally releases its storage.
 void* DeleteBSNiNode(void* object, uint32_t flags) {
     *static_cast<const void* const**>(object) = BSNiNode_vftable;
     NiNode_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, true);
+        MemoryManager::Instance().Deallocate(object, true);
     }
     return object;
 }

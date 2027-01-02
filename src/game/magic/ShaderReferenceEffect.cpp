@@ -10,7 +10,7 @@
 #include <stdint.h>
 #include "NiRefObject.h"
 #include "TESObjectREFR.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "shared/EntryManager.h"
 #include "shared/EntryNode.h"
 #include "shared/HandleOwner.h"
@@ -86,19 +86,19 @@ struct ShaderReferenceEffect
 {
     void* m0; // +0x0
     uint8_t pad8[0x40];
-    unsigned char m48; // +0x48
+    unsigned char Particles; // +0x48
     uint8_t pad49[0x1f];
-    unsigned char m68; // +0x68
+    unsigned char TextureRequestA; // +0x68
     uint8_t pad69[0xf];
     unsigned char m78; // +0x78
     uint8_t pad79[0x7];
-    unsigned char m80; // +0x80
+    unsigned char AddOnObjects; // +0x80
     uint8_t pad81[0x17];
-    unsigned char m98; // +0x98
+    unsigned char ModelHandlesA; // +0x98
     uint8_t pad99[0xf];
     unsigned char ma8; // +0xa8
     uint8_t pada9[0x7];
-    unsigned char mb0; // +0xb0
+    unsigned char TargetArray; // +0xb0
     uint8_t padb1[0x1f];
     Object5* spTextureShaderTexture_m_pObject; // +0xd0
     Object4* spTextureBlockOutTexture_m_pObject; // +0xd8
@@ -152,46 +152,46 @@ void ShaderReferenceEffect_dtor(ShaderReferenceEffect* apThis)
     ReferenceEffect_Detach(apThis);
     if (apThis->spLastRootNode_m_pObject != 0)
     {
-        NiRefObject* value2 = apThis->spLastRootNode_m_pObject;
+        NiRefObject* oldLastRootNode = apThis->spLastRootNode_m_pObject;
         long count0 = _InterlockedDecrement((long*)&apThis->spLastRootNode_m_pObject->m_uiRefCount);
         if (count0 == 0)
         {
-            value2->DeleteThis();
+            oldLastRootNode->DeleteThis();
         }
     }
     if (apThis->spTexturePaletteTexture_m_pObject != 0)
     {
-        NiTexture* value4 = apThis->spTexturePaletteTexture_m_pObject;
+        NiTexture* oldTexturePaletteTexture = apThis->spTexturePaletteTexture_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spTexturePaletteTexture_m_pObject->m_uiRefCount) == 0)
         {
-            value4->DeleteThis();
+            oldTexturePaletteTexture->DeleteThis();
         }
     }
     if (apThis->spTextureBlockOutTexture_m_pObject != 0)
     {
-        Object4* value6 = apThis->spTextureBlockOutTexture_m_pObject;
+        Object4* oldTextureBlockOutTexture = apThis->spTextureBlockOutTexture_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spTextureBlockOutTexture_m_pObject->m_uiRefCount) == 0)
         {
-            value6->DeleteThis();
+            oldTextureBlockOutTexture->DeleteThis();
         }
     }
     if (apThis->spTextureShaderTexture_m_pObject != 0)
     {
-        Object5* value8 = apThis->spTextureShaderTexture_m_pObject;
+        Object5* oldTextureShaderTexture = apThis->spTextureShaderTexture_m_pObject;
         if (_InterlockedDecrement((long*)&apThis->spTextureShaderTexture_m_pObject->m_uiRefCount) == 0)
         {
-            value8->DeleteThis();
+            oldTextureShaderTexture->DeleteThis();
         }
     }
-    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&apThis->mb0);
-    BSTArray_Clear_NiNode(&apThis->m98, 1);
+    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&apThis->TargetArray);
+    BSTArray_Clear_NiNode(&apThis->ModelHandlesA, 1);
     BSTArrayBase_dtor(&apThis->ma8);
-    BSTArrayHeapAllocator_dtor(&apThis->m98);
-    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&apThis->m80);
-    BSTArray_Clear_NiTexture(&apThis->m68, 1);
+    BSTArrayHeapAllocator_dtor(&apThis->ModelHandlesA);
+    BSTArray_NiPointer_NiAVObject_BSTArrayHeapAllocator_dtor(&apThis->AddOnObjects);
+    BSTArray_Clear_NiTexture(&apThis->TextureRequestA, 1);
     BSTArrayBase_dtor(&apThis->m78);
-    BSTArrayHeapAllocator_dtor(&apThis->m68);
-    BSMagicShaderParticles_dtor(&apThis->m48);
+    BSTArrayHeapAllocator_dtor(&apThis->TextureRequestA);
+    BSMagicShaderParticles_dtor(&apThis->Particles);
     ReferenceEffect_dtor(apThis);
 }
 }   // namespace ns_ShaderReferenceEffect_dtor
@@ -213,15 +213,15 @@ public:
       pObject->DecRefCount();
   }
   NiPointer &operator=(T *apObject) throw() {
-    T *pold = pObject;
-    if (pold != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      pObject = apObject;
-      if (pold)
-        pold->DecRefCount();
-    }
-    return *this;
+      if (pObject != apObject) {
+          T *pold = pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          pObject = apObject;
+          if (pold)
+              pold->DecRefCount();
+      }
+      return *this;
   }
 };
 
@@ -240,20 +240,26 @@ public:
 };
 template <class T, class Manager>
 bool BSPointerHandleManagerInterface<T, Manager>::GetSmartPointer(BSPointerHandle<T> &aHandle,
-                                                                  NiPointer<T> &spSmartPointerOut) throw() {
-  const unsigned int iBits = aHandle.uiHandle;
-  if (iBits) {
-    const unsigned int iIndex = iBits & 0x1fffff;
-    const unsigned int iAge = iBits & 0x3e00000;
-    BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry &rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[iIndex];
-    spSmartPointerOut = static_cast<T *>(rEntry.spPointer.pObject);
-    if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != iAge ||
-        (spSmartPointerOut.pObject->m_uiRefCount >> 11) != iIndex)
-      spSmartPointerOut = 0;
-  } else {
-    spSmartPointerOut = 0;
-  }
-  return spSmartPointerOut.pObject != 0;
+                                                                  NiPointer<T> &spSmartPointerOut) throw()
+{
+    const unsigned int bits = aHandle.uiHandle;
+    if (bits)
+    {
+        const unsigned int index = bits & 0x1fffff;
+        const unsigned int age = bits & 0x3e00000;
+        BSPointerHandleManager<BSUntypedPointerHandle<21, 5> >::Entry& rEntry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
+        spSmartPointerOut = static_cast<T*>(rEntry.spPointer.pObject);
+        if (!(rEntry.iHandleEntryBits & 0x4000000) || (rEntry.iHandleEntryBits & 0x3e00000) != age || (static_cast<unsigned int>(spSmartPointerOut.pObject->m_uiRefCount) >> 11) != index)
+        {
+            aHandle.uiHandle = 0;
+            spSmartPointerOut = 0;
+        }
+    }
+    else
+    {
+        spSmartPointerOut = 0;
+    }
+    return spSmartPointerOut.pObject != 0;
 }
 
 
@@ -468,7 +474,7 @@ struct ShaderReferenceEffect
     uint8_t pad8[0x30];
     int hTarget_iBits; // +0x38
     uint8_t pad3c[0xc];
-    unsigned char m48; // +0x48
+    unsigned char Particles; // +0x48
     uint8_t pad49[0xf];
     unsigned char Particles_bHasData; // +0x58
     uint8_t pad59[0x97];
@@ -481,7 +487,7 @@ struct ShaderReferenceEffect
 struct Object2
 {
     uint8_t pad0[0x10];
-    unsigned int m10; // +0x10
+    unsigned int iFormFlags; // +0x10
 };
 
 struct Object3
@@ -511,22 +517,20 @@ void ShaderReferenceEffect_Suspend(ShaderReferenceEffect* apThis)
         apThis->uiFlags |= 0x20;
         if (apThis->pEffectData != 0 && apThis->pEffectShaderData != 0)
         {
-            int value2 = apThis->hTarget_iBits;
             sptarget = 0;
-            tmp2 = value2;
+            tmp2 = apThis->hTarget_iBits;
             BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive_2(&tmp2, &sptarget);
             Object3* value9 = (Object3*)sptarget;
             if (sptarget != 0)
             {
                 void* value8 = sptarget;
-                if (((uint8_t)(sptarget->m10 >> 11) & 1) == 0)
+                if (((uint8_t)(sptarget->iFormFlags >> 11) & 1) == 0)
                 {
                     void* value7 = sptarget;
-                    if (((uint8_t)(sptarget->m10 >> 5) & 1) == 0)
+                    if (((uint8_t)(sptarget->iFormFlags >> 5) & 1) == 0)
                     {
                         void* value4 = sptarget;
-                        void* result2 = apThis->GetAttachRoot();
-                        TESEffectShader_StopEffectShader(apThis->pEffectData, result2, apThis->pEffectShaderData);
+                        TESEffectShader_StopEffectShader(apThis->pEffectData, apThis->GetAttachRoot(), apThis->pEffectShaderData);
                         value7 = value4;
                     }
                     value8 = value7;
@@ -535,13 +539,13 @@ void ShaderReferenceEffect_Suspend(ShaderReferenceEffect* apThis)
             }
             if (apThis->Particles_bHasData != 0)
             {
-                BSMagicShaderParticles_Remove(&apThis->m48);
+                BSMagicShaderParticles_Remove(&apThis->Particles);
             }
             if (value9 != 0)
             {
                 NiRefObject* sub = (NiRefObject*)&value9->m20;
-                long result5 = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
-                if (((result5 - 1) & 0x3ff) == 0)
+                long oldRefCount = _InterlockedExchangeAdd((long*)&sub->m_uiRefCount, -1);
+                if (((oldRefCount - 1) & 0x3ff) == 0)
                 {
                     sub->DeleteThis();
                 }
@@ -994,12 +998,10 @@ void ShaderReferenceEffect_ClearEffectShaderData(uint32_t*, char*, char*, char*)
 // src: PDB 1.10.155 (name); a short straight-line helper written out from its behaviour.
 void ShaderReferenceEffect_QueuedClear(char* arTask)
 {
-    uint32_t value1 = *reinterpret_cast<uint32_t*>((arTask + 0x8));
-    char* value2 = *reinterpret_cast<char**>((arTask + 0x20));
     char* value3 = *reinterpret_cast<char**>((arTask + 0x18));
     char* value4 = *reinterpret_cast<char**>((arTask + 0x10));
-    uint32_t out1 = value1;
-    ShaderReferenceEffect_ClearEffectShaderData(&out1, value4, value3, value2);
+    uint32_t out1 = *reinterpret_cast<uint32_t*>((arTask + 0x8));
+    ShaderReferenceEffect_ClearEffectShaderData(&out1, value4, value3, *reinterpret_cast<char**>((arTask + 0x20)));
 }
 
 // @f4 0x140c812d0  game/magic/ShaderReferenceEffect.cpp:778
@@ -1497,8 +1499,8 @@ extern "C" void ShaderReferenceEffect_RequestTexture(void* self, void* a, void* 
 class TESEffectShader;
 struct ShaderReferenceEffect {
     uint8_t unk00[0xd0];
-    uint8_t unk_d0[8];
-    uint8_t unk_d8[8];
+    uint8_t spTextureShaderTexture[8];
+    uint8_t spTextureBlockOutTexture[8];
     uint8_t unk_e0[0x10];
     TESEffectShader* pEffectData;
 };
@@ -1509,9 +1511,9 @@ extern "C" void ShaderReferenceEffect_RequestTextures(ShaderReferenceEffect* sel
     if ((*(reinterpret_cast<uint8_t*>(rdx) + 0xe8) & 1) != 0) {
         return;
     }
-    ShaderReferenceEffect_RequestTexture(self, reinterpret_cast<uint8_t*>(rdx) + 0xf8, self->unk_d0, 1);
+    ShaderReferenceEffect_RequestTexture(self, reinterpret_cast<uint8_t*>(rdx) + 0xf8, self->spTextureShaderTexture, 1);
     rdx = self->pEffectData;
-    ShaderReferenceEffect_RequestTexture(self, reinterpret_cast<uint8_t*>(rdx) + 0x108, self->unk_d8, 0);
+    ShaderReferenceEffect_RequestTexture(self, reinterpret_cast<uint8_t*>(rdx) + 0x108, self->spTextureBlockOutTexture, 0);
     rdx = self->pEffectData;
     ShaderReferenceEffect_RequestTexture(self, reinterpret_cast<uint8_t*>(rdx) + 0x118, self->unk_e0, 1);
 }
@@ -1591,13 +1593,7 @@ struct Handle {
 
 __declspec(noalias) void BSPointerHandleManagerInterface_GetSmartPointer_BGSAIWorldLocationPrimitive(Handle& handle, BSPointerHandleSmartPointer& result);
 
-struct NiNode {
-    virtual void unk00();
-    virtual void DeleteThis();
-    virtual void GetRTTI();
-    virtual void unk18();
-    virtual NiNode* unk20();
-};
+class NiNode;
 
 struct BSMagicShaderParticles {
     uint8_t unk00[0x10];
@@ -2332,12 +2328,8 @@ void ConcreteTempEffectFactory<ShaderReferenceEffect, 10>::ConcreteTempEffectFac
 
 // @f4 0x140c827b0
 namespace ns_BSTTuple_scalar_deleting_dtor_BSResource {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
 extern void* BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 
-void MemoryManager_UpdateInitState(void*, void*);
-void MemoryManager_Deallocate(void*, void*, int);
 unsigned char BSResource_EntryDBBaseUtil_ReleaseEntryAction(void*);
 void BSResource_EntryQueue_Push_NiTexture(void*, void*);
 
@@ -2369,11 +2361,7 @@ void* BSTTuple_scalar_deleting_dtor_BSResource(BSTTuple* apArg1, uint32_t apArg2
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2388,13 +2376,9 @@ struct Object
     void* m0; // +0x0
 };
 
-extern int MemoryManager_Instance_uiinitFence;
 extern unsigned char ITempEffectFactory_vftable[];
 extern unsigned char ConcreteTempEffectFactory_ShaderReferenceEffect_10_vftable[];
-extern unsigned char MemoryManager_Instance_cbuffer[];
 void* ITempEffectFactory_UnregisterFactory(unsigned char, int);
-void* MemoryManager_Deallocate(void*, void*, int);
-void* MemoryManager_UpdateInitState(void*, void*);
 
 void* ConcreteTempEffectFactory_ShaderReferenceEffect_10_scalar_deleting_dtor(Object* apArg1, int apArg2)
 {
@@ -2403,11 +2387,7 @@ void* ConcreteTempEffectFactory_ShaderReferenceEffect_10_scalar_deleting_dtor(Ob
     apArg1->m0 = ITempEffectFactory_vftable;
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -2415,11 +2395,6 @@ void* ConcreteTempEffectFactory_ShaderReferenceEffect_10_scalar_deleting_dtor(Ob
 
 // @f4 0x140c828d0
 namespace ns_ShaderReferenceEffect_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class ShaderReferenceEffect;
 
 void ShaderReferenceEffect_dtor(ShaderReferenceEffect* object);  // ShaderReferenceEffect's destructor
@@ -2430,10 +2405,7 @@ void* ScalarDeletingDestructor(ShaderReferenceEffect* object, unsigned int flags
 {
     ShaderReferenceEffect_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2544,14 +2516,9 @@ extern "C" void BSTArray_Clear_NiTexture(TextureArray* self, bool abFreeMemory)
 
 // @f4 0x140c82a90  shared/tempeffects/BSTempEffect.h:104
 namespace ns_ConcreteTempEffectFactory_ShaderReferenceEffect_10_Create {
-class MemoryManager;
 class ShaderReferenceEffect;
 enum class TEMP_EFFECT_TYPE : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern ShaderReferenceEffect* ShaderReferenceEffect_ctor(void* storage);
 
 template <class Effect, TEMP_EFFECT_TYPE Type>
@@ -2568,12 +2535,9 @@ public:
 ShaderReferenceEffect* ConcreteTempEffectFactory<ShaderReferenceEffect, static_cast<TEMP_EFFECT_TYPE>(10)>::Create()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t objectSize = 0x120;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, objectSize, 0, false);
+    void* storage = operator new(objectSize);
     if (storage) {
         return ShaderReferenceEffect_ctor(storage);
     }
@@ -2892,9 +2856,9 @@ void BSTArray::BSTArray_RemoveFast_BSTTuple_BSResource_RHandleType_ShaderReferen
 // src: PDB 1.10.155 name ShaderReferenceEffect::SetInterfaceEffect; description (ours): sets or clears one field bit according to the requested state.
 void ShaderReferenceEffect_SetInterfaceEffect(uint32_t* fields, bool abInterfaceEffect) {
     if (abInterfaceEffect) {
-        fields[70] |= 0x2;
+        reinterpret_cast<fields::ShaderReferenceEffect*>(fields)->uiFlags |= 0x2;
     } else {
-        fields[70] &= ~0x2;
+        reinterpret_cast<fields::ShaderReferenceEffect*>(fields)->uiFlags &= ~0x2;
     }
 }
 

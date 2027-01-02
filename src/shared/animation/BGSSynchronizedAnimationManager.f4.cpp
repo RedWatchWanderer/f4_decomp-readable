@@ -35,6 +35,7 @@
 #include "havok_base.h"
 #include "BSTAlignedHeapArrayAllocator_16.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include "Setting.h"
 #include <stdlib.h>
@@ -181,6 +182,10 @@ BGSSynchronizedAnimationInstance::BGSSynchronizedAnimationInstance(unsigned int 
 // @f4 0x14080c080  shared/animation/BGSSynchronizedAnimationManager.cpp:750
 #pragma push_macro("BSTARRAYHEAP_SPECIAL_MEMBERS")
 #pragma push_macro("BSTARRAY_SPECIAL_MEMBERS")
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 namespace ns_BGSSynchronizedAnimationInstance_dtor {
 // src: PC_PDB_2019 0x14080c080
 #define BSTARRAY_SPECIAL_MEMBERS
@@ -314,6 +319,9 @@ public:
     };
 
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
 
 protected:
     ActionInput(ACTIONPRIORITY aePriority, TESObjectREFR* apRef, BGSAction* apAction, TESObjectREFR* apTargetRef, Data aData);
@@ -348,6 +356,8 @@ public:
     {
     }
     virtual ~BGSActionData() {}
+    virtual BGSActionData* CreateCopy() const;
+    virtual bool DoIt();
 
     uint32_t uiUnknown58;   // meaning unknown
 };
@@ -360,6 +370,10 @@ public:
     {
     }
 
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 };
 
@@ -561,15 +575,15 @@ public:
       m_pObject->Release();
   }
   NiPointer &operator=(T *apObject) throw() {
-    T *pOld = m_pObject;
-    if (pOld != apObject) {
-      if (apObject)
-        apObject->IncRefCount();
-      m_pObject = apObject;
-      if (pOld)
-        pOld->Release();
-    }
-    return *this;
+      if (m_pObject != apObject) {
+          T *pOld = m_pObject;
+          if (apObject)
+              apObject->IncRefCount();
+          m_pObject = apObject;
+          if (pOld)
+              pOld->Release();
+      }
+      return *this;
   }
   T *operator->() const throw() { return m_pObject; }
   operator T *() const throw() { return m_pObject; }
@@ -778,11 +792,10 @@ public:
     }
     NiPointer& operator=(T* apObject)
     {
-        if (m_pObject != apObject)
-        {
+        if (m_pObject != apObject) {
+            T* pOld = m_pObject;
             if (apObject)
                 apObject->IncRefCount();
-            T* pOld = m_pObject;
             m_pObject = apObject;
             if (pOld)
                 pOld->DecRefCount();
@@ -820,7 +833,7 @@ typedef BSPointerHandle<TESObjectREFR> ObjectRefHandle;
 // One slot of the handle manager's table: the handle's age and in-use bits, and the object it stands for.
 struct HandleEntry
 {
-    bool IsInUse() const { return (uiBits >> 26) & 1; }
+    unsigned int IsInUse() const { return uiBits & 0x4000000; }
     unsigned int QAge() const { return uiBits & 0x3e00000; }
 
     unsigned int uiBits;
@@ -1186,7 +1199,7 @@ public:
   virtual void v3();
   virtual void v4();
   virtual void VAPrintX();
-  virtual void Print(int aiColumn, int aiType, const char *apFormat, ...);
+  virtual void PrintLine(int aiColumn, int aiType, const char *apFormat, ...);
 };
 struct NiRefObject {
   virtual ~NiRefObject();
@@ -1255,9 +1268,9 @@ void BGSSynchronizedAnimationInstance::PrintDebugText(IDebugText &arText) const 
     char pdebugTxtA[260];
     BSsprintf(pdebugTxtA, 260, "Current Number of Actors %u ( %u Needed to Update )", uiCurrentNumCharactersInScene,
               uiNumCharactersInScene);
-    arText.Print(0, 1, pdebugTxtA);
-    arText.Print(0, 1, "Sync Actor Info:");
-    arText.Print(0, 1, "---------------------------------------");
+    arText.PrintLine(0, 1, pdebugTxtA);
+    arText.PrintLine(0, 1, "Sync Actor Info:");
+    arText.PrintLine(0, 1, "---------------------------------------");
     for (CharacterData *it = CurSceneCharactersA.begin(),
                        *end = CurSceneCharactersA.end();
          it != end; ++it) {
@@ -1273,7 +1286,7 @@ void BGSSynchronizedAnimationInstance::PrintDebugText(IDebugText &arText) const 
                   spref->GetBaseFullName() ? spref->GetBaseFullName()
                                                : "No Reference Name",
                   markDiffStr);
-        arText.Print(0, 1, pdebugTxtA);
+        arText.PrintLine(0, 1, pdebugTxtA);
       }
     }
   }
@@ -4275,9 +4288,6 @@ public:
     void* EventToSceneDataLookup[6];
     unsigned EventToSceneCRC;
     explicit SyncData(const SceneEvents& events);
-    static void* operator new(size_t size) {
-        return MemoryManager::Instance().Allocate(size, 0, false);
-    }
 };
 
 struct EventWords {
@@ -4560,9 +4570,6 @@ public:
     offset.z = 0.0f;
     EventToSceneDataLookup_pTerminator = BSTScatterTableKernel_deadbeef_BGSSynchronizedAnimationManager;
     EventToSceneDataLookup_pTable = 0;
-  }
-  static void *operator new(size_t n) {
-    return MemoryManager::Instance().Allocate(n, 0, false);
   }
 };
 

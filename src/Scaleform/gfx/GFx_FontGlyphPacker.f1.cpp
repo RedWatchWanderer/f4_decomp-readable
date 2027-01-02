@@ -50,12 +50,7 @@ struct ListNode
 };
 }
 namespace Scaleform {
-class MemoryHeap : public ListNode<MemoryHeap>
-{
-};
-}
-namespace Scaleform {
-struct MemAddressStub { };
+struct MemAddressStub;
 typedef MemAddressStub* MemAddressPtr;
 }
 namespace Scaleform {
@@ -87,13 +82,7 @@ class RefCountImplCore
 public:
      virtual ~RefCountImplCore();
 };
-class RefCountNTSImplCore
-{
-};
 class RefCountImpl : public RefCountImplCore
-{
-};
-class RefCountVImpl : public RefCountImplCore
 {
 };
 template<class Base, int StatType>
@@ -189,18 +178,10 @@ namespace ContextImpl {
     using ContextImpl::Context;
 }}
 namespace Scaleform { namespace Render { namespace ContextImpl {
-class Entry
-{
-};
 class Context
 {
 };
 }}}
-namespace Scaleform { namespace Render {
-class MeshProvider
-{
-};
-}}
 namespace Scaleform {
 template<class T>
 class ConstructorPagedPOD : public ConstructorPOD<T>

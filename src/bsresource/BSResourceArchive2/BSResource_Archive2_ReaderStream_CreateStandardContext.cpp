@@ -1,6 +1,7 @@
 #include "f4_common.h"
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include "types/internal_state.h"
 #include "types/z_stream_s.h"
@@ -182,7 +183,7 @@ BSResource::ErrorCode BSResource::Archive2::ReaderStream::CreateStandardContext(
     }
     else
     {
-        pctxBuffer = MemoryManager::Instance().Allocate(totalSize, 0, false);
+        pctxBuffer = ourMalloc(totalSize);
     }
 
     pStandardCtx = pctxBuffer ? new (pctxBuffer) StandardContext(static_cast<char*>(pctxBuffer) + sizeof(StandardContext),

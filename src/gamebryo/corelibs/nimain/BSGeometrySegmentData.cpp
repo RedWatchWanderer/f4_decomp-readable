@@ -7,6 +7,7 @@
 #include <cstdint>
 #include "BSFixedString.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <new>
 #include <stdint.h>
 #include <float.h>
@@ -27,6 +28,7 @@
 #include "BSTScatterTable.h"
 #include "BSTHashMap.h"
 #include "BSTObjectArena.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x141b9a610  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:1155
 namespace ns_BSGeometrySegmentFlagData_EnableAll {
@@ -44,29 +46,19 @@ static __forceinline void Help_1(__int64& v1019, __int64& v1003, __int64& v1020,
 
 void BSGeometrySegmentFlagData_EnableAll(__int64 self)
 {
-    __int64 v1002;
-    __int64 v1003;
     __int64 v1004;
-    __int64 v1005;
     __int64 v1019;
 
-    __int64 v1022;
-    __int64 v1023;
     __int64 v_lh0;
-    v1002 = *(__int64*)BSGeometrySegmentFlagData_SegmentBoneDisabledC;
-    v1003 = self;
     v1004 = self + (__int64)48;
     __int64 v1020;
-    if (*(__int64*)((char*)(v1004)) == v1002) {
-        v1005 = (__int64)BSGeometrySegmentFlagData_SegmentBoneDefaultC;
-        BSFixedString_operator_assign(v1004, v1005);
-        Help_1(v1019, v1003, v1020, v_lh0);
+    if ((__int64)((BSFixedString*)v1004)->pData == *(__int64*)BSGeometrySegmentFlagData_SegmentBoneDisabledC) {
+        BSFixedString_operator_assign(v1004, (__int64)BSGeometrySegmentFlagData_SegmentBoneDefaultC);
+        Help_1(v1019, self, v1020, v_lh0);
         BSTScatterTableBase_ConditionalRemoveImpl_lambda_41e01226(v1019, v1020);
         return;
     } else {
-      v1022 = v1003 + (__int64)8;
-      v1023 = (__int64)&v_lh0;
-      BSTScatterTableBase_ConditionalRemoveImpl_lambda_9b87c4e2(v1022, v1023);
+      BSTScatterTableBase_ConditionalRemoveImpl_lambda_9b87c4e2(self + (__int64)8, (__int64)&v_lh0);
       return;
     }
 }
@@ -579,11 +571,11 @@ void BSGeometrySegmentData::SaveBinary(NiStream& kStream) {
 }   // namespace ns_BSGeometrySegmentData_SaveBinary
 
 // @f4 0x141b9c3d0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:686
-void NiObject_IsEqual();
+bool NiObject_IsEqual();
 
-void BSGeometrySegmentData_IsEqual(void)
+bool BSGeometrySegmentData_IsEqual(void)
 {
-    NiObject_IsEqual();
+    return NiObject_IsEqual();
 }
 
 // @f4 0x141b9c4b0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:55
@@ -632,11 +624,7 @@ struct BSTSmartPointer_BSGeometrySegmentSharedData { BSGeometrySegmentSharedData
 extern "C" void NiObject_ctor(void* self);
 extern "C" void BSGeometrySegmentData_Init(void* self, uint32_t a, uint32_t b);
 extern "C" void BSGeometrySegmentSharedData_dtor(void* self);
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void* BSGeometrySegmentData_vftable;
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct RefCounted {
     volatile long uiRefCount;
@@ -671,10 +659,7 @@ extern "C" BSGeometrySegmentData* BSGeometrySegmentData_ctor_BSTSmartPointer(BSG
     if (r != nullptr) {
         if (_InterlockedDecrement(&r->uiRefCount) == 0) {
             BSGeometrySegmentSharedData_dtor(r);
-            if (MemoryManager_Instance_uiinitFence != 2) {
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            }
-            MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, r, false);
+            MemoryManager::Instance().Deallocate(r, false);
         }
     }
     return self;
@@ -716,17 +701,11 @@ BSGeometrySegmentData* BSGeometrySegmentData_ctor_uint(BSGeometrySegmentData* se
 
 // @f4 0x141b9c620  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:144
 namespace ns_BSGeometrySegmentData_dtor {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 extern volatile long NiRefObject_ms_uiObjects;   // live NiRefObject count
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
 
 inline void Free(void* memory)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Deallocate(memory, false);
+    MemoryManager::Instance().Deallocate(memory, false);
 }
 
 // src: RTTI (vtable ??_7NiRefObject@@6B@)
@@ -772,17 +751,7 @@ BSGeometrySegmentData::~BSGeometrySegmentData() throw()
 
 // @f4 0x141b9c710  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:114
 namespace ns_BSGeometrySegmentData_CopyFrom {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
-inline MemoryManager &GetMemoryManager() {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return *reinterpret_cast<MemoryManager *>(MemoryManager_Instance_cbuffer);
-}
 struct SegmentAllocation {
-  static void *operator new[](size_t size) { return GetMemoryManager().Allocate(size,0,false); }
-  static void operator delete[](void *ptr) { GetMemoryManager().Deallocate(ptr,false); }
 };
 struct BSGeometrySegmentSharedData;
 extern void *BSTSmartPointer_operator_assign_BSGeometrySegmentData(void *self, const void *aRhs);
@@ -2576,11 +2545,7 @@ struct BSGeometrySegmentData
         unsigned char ucDisabledCount;   // 0x10
     };
 
-    struct DrawData
-    {
-        unsigned int uiStartIndex;    // 0x00
-        unsigned int uiNumPrimitives; // 0x04
-    };
+    struct DrawData;
 
     char niObjectBase[0x10];                          // 0x00 NiObject
     BSGeometrySegmentSharedData* spSharedData;        // 0x10
@@ -2705,8 +2670,8 @@ void BSGeometrySegmentData::BSGeometrySegmentData_AddSegmentToDrawDataIfEnabled(
     {
         unsigned int uistartChildArrayIndex = auiArrayIndex + 1;
         unsigned int uiendChildArrayIndex = uistartChildArrayIndex + uichildCount;
-        for (unsigned int index = uistartChildArrayIndex; index < uiendChildArrayIndex; ++index)
-            BSGeometrySegmentData_AddSegmentToDrawDataIfEnabled(index);
+        for (unsigned int uichildArrayIndex = uistartChildArrayIndex; uichildArrayIndex < uiendChildArrayIndex; ++uichildArrayIndex)
+            BSGeometrySegmentData_AddSegmentToDrawDataIfEnabled(uichildArrayIndex);
     }
 }
 }   // namespace ns_BSGeometrySegmentData_AddSegmentToDrawDataIfEnabled
@@ -2766,7 +2731,7 @@ void BSGeometrySegmentData::AddRangeToDrawData(uint32_t auiStartIndex, uint32_t 
                 if (uinewStartPrimitive >= drawStart && uinewEndPrimitive <= drawEnd) {
                     return;
                 }
-                const uint32_t firstIndex = draw.uiStartIndex < auiStartIndex ? draw.uiStartIndex : auiStartIndex;
+                const uint32_t firstIndex = BSMIN(draw.uiStartIndex, auiStartIndex);
                 const uint32_t last = uinewEndPrimitive > drawEnd ? uinewEndPrimitive : drawEnd;
                 draw.uiStartIndex = firstIndex;
                 draw.uiNumPrimitives = last - firstIndex / 3;
@@ -2907,22 +2872,7 @@ void BSGeometrySegmentData::StoreSegmentState(void* arFlagData)
 // @f4 0x141b9e210  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:63
 namespace ns_BSGeometrySegmentData_Init {
 struct HeapManager;
-extern HeapManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(HeapManager *, unsigned *);
-extern void *MemoryManager_Allocate(HeapManager *, size_t, unsigned, bool);
-extern void MemoryManager_Deallocate(HeapManager *, void *, bool);
 struct SegmentStorage {
-  static void *operator new[](size_t bytes) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, bytes, 0, false);
-  }
-  static void operator delete[](void *p) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p, false);
-  }
 };
 struct Segment : SegmentStorage {
   unsigned uiStartIndex, uiNumPrimitives, uiParentArrayIndex, uiChildCount;
@@ -2991,26 +2941,6 @@ void BSGeometrySegmentData::Init(unsigned auiNumSegments,
 
 // @f4 0x141b9e4d0  gamebryo/corelibs/nimain/BSGeometrySegmentData.cpp:627
 namespace ns_BSGeometrySegmentData_RemoveEmptySubSegments {
-class MemoryManager {
-public:
-    static MemoryManager* GetSingleton();
-    void Deallocate(void* memory, bool aligned);
-
-protected:
-    static void UpdateInitState(char* memory, unsigned int* state);
-};
-
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager* MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        UpdateInitState(reinterpret_cast<char*>(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-    }
-    return &MemoryManager_Instance_cbuffer;
-}
-
 class BSGeometrySegmentSharedData {
 public:
     struct Segment {
@@ -3096,9 +3026,9 @@ void BSGeometrySegmentData::RemoveEmptySubSegments()
 
                 for (uint32_t moved = uistartChildArrayIndex; moved < uiTotalNumSegments - 1; ++moved) {
                     const uint32_t source = moved + 1;
-                    const Segment& sourceSegment = pSegments[source];
+                    const Segment& rnextSegment = pSegments[source];
                     Segment& destinationSegment = pSegments[moved];
-                    destinationSegment = sourceSegment;
+                    destinationSegment = rnextSegment;
                     const BSGeometrySegmentSharedData::Segment& sourceShared = spSharedData->pPerSegmentSharedData[source];
                     BSGeometrySegmentSharedData::Segment& destinationShared = spSharedData->pPerSegmentSharedData[moved];
                     destinationShared = sourceShared;
@@ -3116,7 +3046,7 @@ void BSGeometrySegmentData::RemoveEmptySubSegments()
             spSharedData = 0;
             if (_InterlockedDecrement(&oldSharedData->uiRefCount) == 0) {
                 oldSharedData->~BSGeometrySegmentSharedData();
-                MemoryManager::GetSingleton()->Deallocate(oldSharedData, false);
+                MemoryManager::Instance().Deallocate(oldSharedData, false);
             }
         }
     }
@@ -3211,13 +3141,6 @@ struct Segment
     uint32_t uiChildCount;
     uint8_t ucDisabledCount;
 };
-struct BSGeometrySegmentSharedData
-{
-    void* allocator;
-    void* SSFFileName;
-    uint64_t countAndCapacity;
-    uint32_t* pSegmentStarts;
-};
 struct BSGeometrySegmentData
 {
     void* allocator;
@@ -3276,12 +3199,6 @@ struct BSGeometrySegmentData_Segment
     uint32_t uiChildCount;
     uint8_t ucDisabledCount;
     uint8_t reserved1[3];
-};
-
-struct BSGeometrySegmentSharedData
-{
-    uint8_t reserved[0x18];
-    uint32_t* pSegmentStarts; // first record of each group
 };
 
 struct BSGeometrySegmentData
@@ -4044,11 +3961,6 @@ struct Segment {
   unsigned char ucDisabledCount;
 };
 
-struct BSGeometrySegmentSharedData {
-  void *pMetadata[3];
-  unsigned *pSegmentStarts;
-};
-
 struct BSGeometrySegmentData {
   void *vtable;
   unsigned uiRefCount;
@@ -4490,12 +4402,8 @@ void NiStreamSaveBinary<uint32_t>(NiStream& arStream, uint32_t* apValue, uint32_
 // @f4 0x141b9fc70  bssystem/BSTSmartPointer.h:165
 namespace ns_BSTSmartPointer_dtor_BSGeometrySegmentSharedData {
 // Allocator instance used for the block and the lock word that guards it.
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
 
 void BSGeometrySegmentSharedData_dtor(RefCountedBlock* object);
-void MemoryManager_UpdateInitState(void* allocator, int* lockState);
-void MemoryManager_Deallocate(void* allocator, void* object, bool aligned);
 
 // Drops the count of the held block; the last owner runs its finaliser and
 // hands the block to the default allocator.
@@ -4510,49 +4418,36 @@ void BSTSmartPointer_dtor_BSGeometrySegmentSharedData(RefCountedBlock** slot)
 
     BSGeometrySegmentSharedData_dtor(object);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, false);
+    MemoryManager::Instance().Deallocate(object, false);
 }
 }   // namespace ns_BSTSmartPointer_dtor_BSGeometrySegmentSharedData
 
 // @f4 0x141b9fcd0  gamebryo/corelibs/nimain/BSGeometrySegmentData.h:124
 namespace ns_BSGeometrySegmentSharedData_dtor {
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void MemoryManager_Deallocate(void* self, void* ptr, bool flag);
 extern "C" void BSFixedString_dtor(void* self);
 extern "C" void BSTScatterTableBase_dtor_uint_BSFixedString(void* self);
-extern "C" int MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
 
 struct BSGeometrySegmentSharedData {
     uint8_t unk00[8];
-    uint8_t unk08[0x10];
+    uint8_t SSFFileName[0x10];
     void* pSegmentStarts;
     void* pPerSegmentSharedData;
     uint8_t unk28[8];
     uint8_t unk30[0x28];
-    uint8_t unk58[0x10];
+    uint8_t SegmentsEnabledData_BaseBoneName[0x10];
 };
 
 extern "C" void BSGeometrySegmentSharedData_dtor(BSGeometrySegmentSharedData* self)
 {
     void* p18 = self->pSegmentStarts;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p18, false);
+    operator delete[](p18);
 
     void* p20 = self->pPerSegmentSharedData;
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, p20, false);
+    operator delete[](p20);
 
-    BSFixedString_dtor(&self->unk58);
+    BSFixedString_dtor(&self->SegmentsEnabledData_BaseBoneName);
     BSTScatterTableBase_dtor_uint_BSFixedString(&self->unk30);
-    BSFixedString_dtor(&self->unk08);
+    BSFixedString_dtor(&self->SSFFileName);
 }
 }   // namespace ns_BSGeometrySegmentSharedData_dtor
 
@@ -4569,11 +4464,7 @@ struct BSTSmartPointer_BSGeometrySegmentSharedData {
     BSGeometrySegmentSharedData* pPtr;
 };
 
-extern int MemoryManager_Instance_uiinitFence;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-
 void BSGeometrySegmentSharedData_dtor(BSGeometrySegmentSharedData* object);
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
 
 // Reference-counted handle assignment: shares the other handle's object and releases the old one.
 BSTSmartPointer_BSGeometrySegmentSharedData* BSTSmartPointer_operator_assign_BSGeometrySegmentData(BSTSmartPointer_BSGeometrySegmentSharedData* handle, BSTSmartPointer_BSGeometrySegmentSharedData* aRhs)
@@ -4586,9 +4477,7 @@ BSTSmartPointer_BSGeometrySegmentSharedData* BSTSmartPointer_operator_assign_BSG
         handle->pPtr = incoming;
         if (previous && _InterlockedDecrement(&previous->uiRefCount) == 0) {
             BSGeometrySegmentSharedData_dtor(previous);
-            if (MemoryManager_Instance_uiinitFence != 2)
-                MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-            MemoryManager_Instance_cbuffer.Deallocate(previous, false);
+            MemoryManager::Instance().Deallocate(previous, false);
         }
     }
     return handle;
@@ -4601,14 +4490,10 @@ extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t MemoryManager_Instance_cbuffer[];
 void BSGeometrySegmentSharedData_dtor(void* ptr);
 void MemoryManager_UpdateInitState(void* heap, uint32_t* initState);
-void MemoryManager_Deallocate(void* heap, void* ptr, uint32_t flags);
 }
 
 static inline void HeapFree(void* ptr) {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, ptr, 0);
+    MemoryManager::Instance().Deallocate(ptr, false);
 }
 
 void** BSTSmartPointer_operator_assign_BSGeometrySegmentData_2(void** self, long* rhs) {
@@ -4642,11 +4527,6 @@ template bool BSTDefaultScatterTable<unsigned int, BSFixedString>::TableKernel::
 
 // @f4 0x141b9ffd0
 namespace ns_BSGeometrySegmentData_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSGeometrySegmentData;
 
 void BSGeometrySegmentData_dtor(BSGeometrySegmentData* object);  // BSGeometrySegmentData's destructor
@@ -4657,10 +4537,7 @@ void* ScalarDeletingDestructor(BSGeometrySegmentData* object, unsigned int flags
 {
     BSGeometrySegmentData_dtor(object);
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -4668,10 +4545,6 @@ void* ScalarDeletingDestructor(BSGeometrySegmentData* object, unsigned int flags
 
 // @f4 0x141ba0030
 namespace ns_BSGeometrySegmentSharedData_scalar_deleting_dtor {
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSGeometrySegmentSharedData_dtor(void*, int);
 
 void* BSGeometrySegmentSharedData_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -4679,11 +4552,7 @@ void* BSGeometrySegmentSharedData_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSGeometrySegmentSharedData_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }
@@ -4746,28 +4615,18 @@ void* BSGeometrySegmentSharedData_QSegmentsEnabledData(UnkObject* self) {
 
 // @f4 0x141ba0360  bssystem/BSTSmartPointer.h:428
 namespace ns_BSTSmartPointerIntrusiveRefCount_BSGeometrySegmentSharedData_Release {
-class MemoryManager;
-
 struct BSGeometrySegmentSharedData {
     volatile long uiRefCount;
 };
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
 void BSGeometrySegmentSharedData_dtor(BSGeometrySegmentSharedData* resource);
-void MemoryManager_UpdateInitState(MemoryManager* manager, uint32_t* state);
-void MemoryManager_Deallocate(MemoryManager* manager, void* storage, bool aligned);
 
 // src: reasoned name from destroying and freeing the resource after its last reference.
 void ReleaseReferencedResourceStorage(BSGeometrySegmentSharedData* apPtr)
 {
     if (apPtr && _InterlockedDecrement(&apPtr->uiRefCount) == 0) {
         BSGeometrySegmentSharedData_dtor(apPtr);
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, apPtr, false);
+        operator delete(apPtr);
     }
 }
 }   // namespace ns_BSTSmartPointerIntrusiveRefCount_BSGeometrySegmentSharedData_Release

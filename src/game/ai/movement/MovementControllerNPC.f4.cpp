@@ -16,7 +16,7 @@
 #include "BSTSmallArrayHeapAllocator_8.h"
 #include <intrin.h>
 #include "BSFixedString.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPoint3.h"
 #include "Actor.h"
 #include "TESObjectREFR.h"
@@ -51,7 +51,7 @@ public:
     uint8_t pad08[0x1a];
     uint8_t cFormType;
 };
-class TESIdleForm : public TESForm {};
+class TESIdleForm;
 struct IdleMovementData;
 
 class IMovementSelectIdle
@@ -136,6 +136,10 @@ bool MovementControllerNPC::RetrieveIdleData(uint32_t aIdleFormIDC, BSFixedStrin
 #pragma pop_macro("BSTARRAY_SPECIAL_MEMBERS")
 
 // @f4 0x140f28150  game/ai/movement/MovementControllerNPC.cpp:874
+class ActionQueue;
+class ActorState;
+class BGSActionData;
+class BGSAnimationSequencer;
 namespace ns_MovementControllerNPC_StopIdle {
 class TESIdleForm;
 class ActionInput {
@@ -146,6 +150,9 @@ protected:
     ActionInput(ACTIONPRIORITY, TESObjectREFR*, BGSAction*, TESObjectREFR*, Data);
 public:
     virtual ~ActionInput();
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
     TESObjectREFR* spRef;
     TESObjectREFR* spTargetRef;
     BGSAction* pAction;
@@ -167,11 +174,17 @@ public:
     BGSActionData(TESObjectREFR* ref, BGSAction* action, const Data& data)
         : ActionInput(AP_TRY, ref, action, 0, data), uiFlags(0) {}
     virtual ~BGSActionData() {}
+    virtual BGSActionData* CreateCopy() const;
+    virtual bool DoIt();
     unsigned int uiFlags;
 };
 class TESActionData : public BGSActionData {
 public:
     TESActionData(TESObjectREFR* ref, BGSAction* action, const Data& data) : BGSActionData(ref, action, data) {}
+    virtual ActorState* GetActorState() const;
+    virtual ActionQueue* GetActionQueue() const;
+    virtual BGSAnimationSequencer* GetAnimationSequencer() const;
+    virtual BGSActionData* CreateCopy() const;
     virtual bool DoIt();
 };
 class IAnimationGraphManagerHolder {
@@ -289,7 +302,7 @@ public:
 void MovementControllerNPC::SetAIDriven()
 {
     uint8_t *self = (uint8_t *)this;
-    char v2;
+    char motionDriven;
     uint8_t *v4;
 
     MemoryContextScope ctx0(0x4c);
@@ -297,8 +310,8 @@ void MovementControllerNPC::SetAIDriven()
         reinterpret_cast<IMovementSelectIdle*>((self + 0x130))->FlushIdle();
         self[0x1a1] = (uint8_t)0x0;
         v4 = self + 0x128;
-        v2 = (char)(reinterpret_cast<IMovementMotionDrivenControl*>(v4)->GetMotionDriven());
-        if (v2 != '\0') {
+        motionDriven = (char)(reinterpret_cast<IMovementMotionDrivenControl*>(v4)->GetMotionDriven());
+        if (motionDriven != '\0') {
             reinterpret_cast<IMovementMotionDrivenControl*>(v4)->SetMotionDriven();
             return;
         }
@@ -329,7 +342,7 @@ public:
 void MovementControllerNPC::SetControlsDriven()
 {
     uint8_t *self = (uint8_t *)this;
-    char v2;
+    char motionDriven;
     uint8_t *v4;
 
     MemoryContextScope ctx0(0x4c);
@@ -337,8 +350,8 @@ void MovementControllerNPC::SetControlsDriven()
         reinterpret_cast<IMovementSelectIdle*>((self + 0x130))->FlushIdle();
         self[0x1a1] = (uint8_t)0x1;
         v4 = self + 0x128;
-        v2 = (char)(reinterpret_cast<IMovementMotionDrivenControl*>(v4)->GetMotionDriven());
-        if (v2 != '\0') {
+        motionDriven = (char)(reinterpret_cast<IMovementMotionDrivenControl*>(v4)->GetMotionDriven());
+        if (motionDriven != '\0') {
             reinterpret_cast<IMovementMotionDrivenControl*>(v4)->SetMotionDriven();
             return;
         }
@@ -746,12 +759,6 @@ class MovementMessagePlayIdle : public MovementMessage {
 public:
   MovementMessagePlayIdle();
   char idleData[0xb8 - 0x10];
-  static void *operator new(size_t bytes) {
-    return MemoryManager::Instance().Allocate(bytes, 0, false);
-  }
-  static void operator delete(void *ptr) {
-    MemoryManager::Instance().Deallocate(ptr, false);
-  }
 };
 template <class T> struct BSTSmartPointerIntrusiveRefCount;
 template <class T,

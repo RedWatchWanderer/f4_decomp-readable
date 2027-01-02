@@ -5,16 +5,11 @@
 #include <string.h>
 #include "Setting.h"
 #include <new>
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x141b4ed30  bssystem/FileFinder.cpp:85
 namespace ns_FileFinder_dtor {
-extern int MemoryManager_Instance_uiinitFence;   // MemoryManager singleton init state
-extern char MemoryManager_Instance_cbuffer;  // MemoryManager singleton
-
-// MemoryManager::UpdateInitState / MemoryManager::Deallocate (src: PC_PDB_2019)
-void MemoryManager_UpdateInitState(void* singleton, int* state);
-void MemoryManager_Deallocate(void* manager, void* block, bool aligned);
-
 // BSTArrayBase / BSTArrayHeapAllocator destructors (not declared by the shared header yet).
 void BSTArrayBase_dtor(BSTArrayBase* base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
@@ -22,9 +17,7 @@ void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* allocator);
 // Frees a block from the game heap.
 inline void MemoryFree(void* block)
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, block, false);
+    MemoryManager::Instance().Deallocate(block, false);
 }
 
 // src: PC_PDB_2019 (BSTArray<T, BSTArrayHeapAllocator>)
@@ -207,25 +200,6 @@ public:
     uint32_t uiOldContext;
 };
 
-extern char MemoryManager_Instance_cbuffer[];          // the memory manager's storage
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its initialisation fence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
 template <class T, class Allocator = BSTArrayHeapAllocator>
 class BSTArray : public Allocator, public BSTArrayBase
 {
@@ -258,7 +232,7 @@ void FileFinder::_AddPath(const char* apPath)
     size_t uiLength = strlen(apPath);
     bool bslash = apPath[uiLength - 1] != '\\';
     size_t ilen = strlen(apPath) + (bslash ? 2 : 1);
-    char* pPath = static_cast<char*>(MemoryManager::GetSingleton().Allocate(ilen, 0, false));
+    char* pPath = static_cast<char*>(operator new[](ilen));
     strcpy_s(pPath, ilen, apPath);
     if (bslash)
     {

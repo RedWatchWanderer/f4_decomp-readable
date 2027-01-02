@@ -38,6 +38,9 @@
 #include "TESObjectREFR.h"
 #include "enums/BSContainer.h"
 #include "enums/OBJECT_CATEGORY_TYPE.h"
+#include "NewOverloads.h"
+#include "NiPointer.h"
+#include "types/BSLight.h"
 
 // @f4 0x14031f9d0  bsmain/BSQueuedResourceCollection.h:216
 namespace ns_TESLight_lambda_3917b636_operator_call {
@@ -205,7 +208,7 @@ namespace ns_TESObjectLIGH_InitItemImpl {
 // src: PC_PDB_2019 0x140320470
 // TESObjectLIGH::InitItemImpl
 
-class TESFile {};
+class TESFile;
 
 class TESForm {
 public:
@@ -619,7 +622,7 @@ struct Context;
 
 void BGSOpenCloseForm_HandleActivate(Actor* actor, Target* target);
 
-struct CombatController {
+struct TESObjectLIGH {
     bool TESObjectLIGH_Activate(Actor* actor, Target* target, Context* context, uint32_t flags);
     bool TESBoundObject_Activate(Actor* actor, Target* target, Context* context, uint32_t flags);
 
@@ -630,7 +633,7 @@ struct CombatController {
 };
 
 // Prepares the target and evaluates it when enabled.
-bool CombatController::TESObjectLIGH_Activate(Actor* actor, Target* target, Context* context, uint32_t flags) {
+bool TESObjectLIGH::TESObjectLIGH_Activate(Actor* actor, Target* target, Context* context, uint32_t flags) {
     BGSOpenCloseForm_HandleActivate(actor, target);
     if (!IsEnabled()) {
         return false;
@@ -1151,30 +1154,30 @@ uint32_t TESLight_lambda_94a5d1d5_operator_call(Visitor* visitor, NiNode* node);
 
 uint32_t BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(NiAVObject* ap3D, Visitor* visitor)
 {
-    uint32_t result = 0;
+    uint32_t econtrol = 0;
     if (ap3D)
     {
         NiNode* node = ap3D->IsNode();
         if (node)
         {
-            result = TESLight_lambda_94a5d1d5_operator_call(visitor, node);
-            if (result == 2)
+            econtrol = TESLight_lambda_94a5d1d5_operator_call(visitor, node);
+            if (econtrol == 2)
             {
-                result = 0;
+                econtrol = 0;
             }
             else
             {
                 uint32_t icount = node->m_kChildren.m_usSize;
-                for (uint32_t i = 0; i < icount && result != 1; ++i)
+                for (uint32_t i = 0; i < icount && econtrol != 1; ++i)
                 {
                     NiAVObject* pthing = node->m_kChildren.m_pBase[i];
                     if (pthing)
-                        result = BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(pthing, visitor);
+                        econtrol = BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5(pthing, visitor);
                 }
             }
         }
     }
-    return result;
+    return econtrol;
 }
 }   // namespace ns_BSVisit_TraverseScenegraphNodes_lambda_94a5d1d5
 
@@ -1229,39 +1232,8 @@ ConcreteFormFactory<TESObjectLIGH, 34>::~ConcreteFormFactory()
 }   // namespace ns_ConcreteFormFactory_TESObjectLIGH_34_dtor
 
 // @f4 0x140322d60  gamebryo/corelibs/nimain/nismartpointer.h:155
-// Private stand-ins (Q5 debt): reference-counted objects with the count at
-// +0x08 and the scalar-deleting entry at vft slot 1 (insights R1400: called
-// with 1 in edx to free).
-struct BSLight {
-    virtual void reset();
-    virtual void DeleteThis(unsigned long flags);
-    long m_uiRefCount;                       // 0x08
-};
+template NiPointer<BSLight>& NiPointer<BSLight>::operator=(BSLight*);
 
-struct RefCell42a {
-    BSLight* m_pObject;              // 0x00
-};
-
-// Replaces the held pointer: raises the newcomer's count, stores it, then
-// drops the predecessor, freeing it when the count reaches zero.
-RefCell42a* NiPointer_BSLight_operator_assign_TESLight(RefCell42a* self, BSLight* apObject)
-{
-    BSLight* ptmp = self->m_pObject;
-
-    if (ptmp != apObject) {
-        if (apObject != NULL) {
-            _InterlockedIncrement(&apObject->m_uiRefCount);
-        }
-        self->m_pObject = apObject;
-        if (ptmp != NULL) {
-            if (_InterlockedDecrement(&ptmp->m_uiRefCount) == 0) {
-                ptmp->DeleteThis(reinterpret_cast<unsigned long>(apObject));
-            }
-        }
-    }
-
-    return self;
-}
 
 // @f4 0x140322da0  bsmain/Setting.h:1052
 void SettingHandlerMap_SettingUpdated(void*, int);
@@ -1312,8 +1284,7 @@ extern unsigned char TESForm_RTTI_Type_Descriptor[];
 
 uint64_t TESForm_DefaultFormIDResolver_BGSLensFlare_operator_call(uint64_t self, uint64_t auiID)
 {
-    const uint32_t value1 = *reinterpret_cast<const uint32_t*>(auiID);
-    const uint64_t callResult1 = TESForm_GetFormByNumericID(value1);
+    const uint64_t callResult1 = TESForm_GetFormByNumericID(*reinterpret_cast<const uint32_t*>(auiID));
     const uint64_t callResult2 = RTDynamicCast(callResult1, 0, reinterpret_cast<uintptr_t>(TESForm_RTTI_Type_Descriptor), reinterpret_cast<uintptr_t>(BGSLensFlare_RTTI_Type_Descriptor), 0);
     return callResult2;
 }
@@ -1322,10 +1293,6 @@ uint64_t TESForm_DefaultFormIDResolver_BGSLensFlare_operator_call(uint64_t self,
 // @f4 0x140322f30
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteFormFactory_TESObjectLIGH_34_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1347,10 +1314,7 @@ ConcreteFormFactory<TESObjectLIGH, 34>* ConcreteFormFactory_TESObjectLIGH_34_sca
 {
     object->ConcreteFormFactory<TESObjectLIGH, 34>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1360,10 +1324,6 @@ ConcreteFormFactory<TESObjectLIGH, 34>* ConcreteFormFactory_TESObjectLIGH_34_sca
 // @f4 0x140322fa0
 #pragma push_macro("CONCRETE_FORM_FACTORY_DECLARED")
 namespace ns_ConcreteObjectFormFactory_TESObjectLIGH_34_6_3_scalar_deleting_dtor {
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(void* manager, uint32_t* state);
-extern void MemoryManager_Deallocate(void* manager, void* object, bool aligned);
 extern void IFormFactory_UnregisterFormFactory(uint8_t formType);
 extern void IFormFactory_dtor(void* factory);
 
@@ -1385,10 +1345,7 @@ ConcreteFormFactory<TESObjectLIGH, 34>* ConcreteObjectFormFactory_TESObjectLIGH_
 {
     object->ConcreteFormFactory<TESObjectLIGH, 34>::~ConcreteFormFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1397,13 +1354,7 @@ ConcreteFormFactory<TESObjectLIGH, 34>* ConcreteObjectFormFactory_TESObjectLIGH_
 
 // @f4 0x140323010
 namespace ns_BGSOpenCloseForm_scalar_deleting_dtor {
-// Heap singleton and its initialisation state.
-extern uint32_t MemoryManager_Instance_uiinitFence;
-extern uint8_t MemoryManager_Instance_cbuffer;
 extern char BGSOpenCloseForm_vftable;
-
-void MemoryManager_UpdateInitState(void* heap, void* state);
-void MemoryManager_Deallocate(void* heap, void* memory, uint32_t alignment);
 
 // Stores the base class vtable, then frees the object when the low flag bit is set.
 void* BGSOpenCloseForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t flags)
@@ -1412,12 +1363,7 @@ void* BGSOpenCloseForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t 
 
     if ((flags & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, object, 0);
+        operator delete(object);
     }
 
     return object;
@@ -1425,14 +1371,10 @@ void* BGSOpenCloseForm_scalar_deleting_dtor(PolymorphicObject* object, uint32_t 
 }   // namespace ns_BGSOpenCloseForm_scalar_deleting_dtor
 
 // @f4 0x140323060
-extern unsigned char MemoryManager_Instance_cbuffer[];
-extern unsigned MemoryManager_Instance_uiinitFence;
 
 struct TESObjectLIGH;  // src: PDB 1.10.155
 
 void TESObjectLIGH_dtor(TESObjectLIGH* self);                      // TESObjectLIGH::~TESObjectLIGH  // src: PDB 1.10.155
-void MemoryManager_Deallocate(void* cbuffer, void* ptr, bool shouldFree); // MemoryManager::Deallocate  // src: PDB 1.10.155
-void MemoryManager_UpdateInitState(void* cbuffer, unsigned* fence);           // MemoryManager::UpdateInitState  // src: PDB 1.10.155
 
 // TESObjectLIGH::`scalar deleting destructor' (virtual slot 0)  // src: PDB 1.10.155
 TESObjectLIGH* TESObjectLIGH_scalar_deleting_dtor(TESObjectLIGH* self, int flags)
@@ -1440,23 +1382,16 @@ TESObjectLIGH* TESObjectLIGH_scalar_deleting_dtor(TESObjectLIGH* self, int flags
     TESObjectLIGH_dtor(self);
     if (flags & 1)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, self, false);
+        operator delete(self);
     }
     return self;
 }
 
 // @f4 0x1403230c0  shared/formcomponents/TESForm.h:210
 namespace ns_ConcreteFormFactory_TESObjectLIGH_34_Create {
-class MemoryManager;
 class TESObjectLIGH;
 enum class ENUM_FORM_ID : int;
 
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
 extern TESObjectLIGH* TESObjectLIGH_ctor(void* storage);
 
 template <class Form, ENUM_FORM_ID FormID>
@@ -1473,12 +1408,9 @@ public:
 TESObjectLIGH* ConcreteFormFactory<TESObjectLIGH, static_cast<ENUM_FORM_ID>(34)>::DoCreate()
 {
     const int initialized = 2;
-    if (MemoryManager_Instance_uiinitFence != initialized) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
 
     const size_t formSize = 0x1c0;
-    void* storage = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, formSize, 0, false);
+    void* storage = operator new(formSize);
     if (storage) {
         return TESObjectLIGH_ctor(storage);
     }

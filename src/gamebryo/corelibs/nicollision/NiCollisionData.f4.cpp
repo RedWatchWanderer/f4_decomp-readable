@@ -5,38 +5,19 @@
 #include "NiPoint3.h"
 #include "types/NiCloningProcess.h"
 #include "types/NiCollisionObject.h"
+#include "NewOverloads.h"
 
 // @f4 0x141bdfec0  gamebryo/corelibs/nicollision/NiCollisionData.cpp:711
 namespace ns_NiCollisionData_CreateClone {
-extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};extern int MemoryManager_Instance_uiinitFence;struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};extern Heap MemoryManager_Instance_cbuffer;
+extern __declspec(thread) unsigned etMemContextS;struct Tag{unsigned old;Tag(unsigned v):old(etMemContextS){etMemContextS=v;}~Tag(){etMemContextS=old;}};struct Heap{void MemoryManager_UpdateInitState(int*);void* MemoryManager_Allocate(size_t,unsigned,bool);};
 // src: PC_PDB_2019 0x141bdfec0
 class NiBoundingVolume{public:virtual void LoadBinary();virtual void SaveBinary();virtual void slot2();virtual void Type();virtual void WhichObjectIntersect();virtual void UpdateWorldData();virtual void Create();virtual NiBoundingVolume*Clone();};class NiCollisionData:public NiCollisionObject{public:NiPoint3 m_kLocalVelocity,m_kWorldVelocity;int m_ePropagationMode,m_eCollisionMode;NiBoundingVolume*m_pkModelABV;NiBoundingVolume*m_pkWorldABV;void*m_pkOBBRoot;void*m_pfnCollideCallback;void*m_pvCollideCallbackData;NiPoint3*m_pkWorldVertex,*m_pkWorldNormal;bool m_bWorldVerticesNeedUpdate,m_bWorldNormalsNeedUpdate;unsigned short m_usNumVertices,m_usNumTriangles;bool m_bAuxCallbacks;void SetModelSpaceABV(NiBoundingVolume*);virtual NiObject*CreateClone(NiCloningProcess&);protected:NiCollisionData();};
-NiObject* NiCollisionData::CreateClone(NiCloningProcess&kCloning){Tag tag(0x3b);if(MemoryManager_Instance_uiinitFence!=2)MemoryManager_Instance_cbuffer.MemoryManager_UpdateInitState(&MemoryManager_Instance_uiinitFence);void*memory=MemoryManager_Instance_cbuffer.MemoryManager_Allocate(sizeof(NiCollisionData),0,false);NiCollisionData*pkObject=memory?new(memory)NiCollisionData:0;CopyMembers(pkObject,kCloning);pkObject->m_ePropagationMode=m_ePropagationMode;pkObject->m_eCollisionMode=m_eCollisionMode;if(m_pkModelABV)pkObject->SetModelSpaceABV(m_pkModelABV->Clone());return pkObject;}
+NiObject* NiCollisionData::CreateClone(NiCloningProcess&kCloning){Tag tag(0x3b);void*memory=operator new(sizeof(NiCollisionData));NiCollisionData*pkObject=memory?new(memory)NiCollisionData:0;CopyMembers(pkObject,kCloning);pkObject->m_ePropagationMode=m_ePropagationMode;pkObject->m_eCollisionMode=m_eCollisionMode;if(m_pkModelABV)pkObject->SetModelSpaceABV(m_pkModelABV->Clone());return pkObject;}
 }   // namespace ns_NiCollisionData_CreateClone
 
 // @f4 0x141be0280  gamebryo/corelibs/nicollision/NiCollisionData.cpp:747
 namespace ns_NiCollisionData_CreateObject {
-// The game's heap.  src: modding community (Buffout 4 PDB)
-class MemoryManager {
-public:
-    // MemoryManager::UpdateInitState  // src: modding community (Buffout 4 PDB)
-    static void UpdateInitState(MemoryManager* manager, uint32_t* state);
-    // MemoryManager::Allocate  // src: modding community (Buffout 4 PDB)
-    void* Allocate(size_t size, uint32_t alignment, bool aligned);
-};
-
-// The MemoryManager singleton.  src: reasoned
-extern MemoryManager MemoryManager_Instance_cbuffer;
 // Its init state (2 when ready).  src: reasoned
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& GetMemoryManager()
-{
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager::UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    return MemoryManager_Instance_cbuffer;
-}
 
 // The thread's current memory context (which pool new allocations are counted against).  src: reasoned
 extern __declspec(thread) uint32_t etMemContextS;
@@ -62,7 +43,7 @@ public:
 NiObject* NiCollisionData::CreateObject()
 {
     MemoryContextScope context(59);
-    void* memory = GetMemoryManager().Allocate(0x78, 0, false);  // sizeof(NiCollisionData)
+    void* memory = operator new(0x78);  // sizeof(NiCollisionData)
     if (memory) {
         return static_cast<NiCollisionData*>(memory)->NiCollisionData_ctor();
     }

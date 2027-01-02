@@ -15,6 +15,7 @@
 #include "BSFixedString.h"
 #include "ENUM_FORM_ID.h"
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <string.h>
 #include "Setting.h"
 #include "shared/BSTListHeapAllocator.h"
@@ -204,11 +205,6 @@ namespace ns_PipboyInventoryData_Populate {
 // its event sources, fills the Pipboy object with its default members, then
 // adds the data to the inventory event list and refreshes it.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // member names (BSFixedString)
 extern char PipboyInventoryData_UnderwearTypeKeySC;
 extern char PipboyInventoryData_InventoryComponentsKeySC;
@@ -322,9 +318,7 @@ void BSTArray_BGSInventoryItem_BSTArrayHeapAllocator_ForEach_lambda_54ba5e51(voi
 void* TESObjectREFR_HasContainer(InventorySources* sources);
 void* BGSInventoryItem_GetScratchItem();
 void TESContainer_ForEachContainerObject_lambda_3689ff35(void* manager, PendingAdd* add);
-void BGSInventoryItem_ctor_ExtraDataList(BGSInventoryItem* handle, void* source, int unk, int flag);
 void PipboyInventoryData_AddItemToData(PipboyInventoryData* data, BGSInventoryItem* handle, int unk1, int unk2);
-void BGSInventoryItem_dtor(BGSInventoryItem* handle);
 void PipboyInventoryData_PopulateComparisonInfoForSection(PipboyInventoryData* data, uint32_t kind);
 void FavoritesManager_PreloadFavoritesGeometry(void* manager);
 
@@ -364,9 +358,7 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
 
     {
         PipboyObject* object = data->rInventoryObject;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x80, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x80, 0, false);
         PipboyValue_ctor_* array;
         if (memory)
             array = PipboyArray_ctor(memory, object);
@@ -377,9 +369,7 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
     {
         uint32_t count = PipboyInventoryUtils_GetPlayerUnderwearType();
         PipboyObject* object = data->rInventoryObject;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<uint32_t>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<uint32_t>(object, count);
@@ -389,9 +379,7 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
     }
     {
         PipboyObject* object = data->rInventoryObject;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<bool>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<bool>(object, false);
@@ -401,9 +389,7 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
     }
     {
         PipboyObject* object = data->rInventoryObject;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x80, 0, false);
+        void* memory = MemoryManager::Instance().Allocate(0x80, 0, false);
         PipboyValue_ctor_* array;
         if (memory)
             array = PipboyArray_ctor(memory, object);
@@ -413,9 +399,7 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
     }
     {
         PipboyObject* object = data->rInventoryObject;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<int>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<int>(object, 0);
@@ -425,9 +409,7 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
     }
     {
         PipboyObject* object = data->rInventoryObject;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<uint32_t>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<uint32_t>(object, 0);
@@ -437,9 +419,7 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
     }
     {
         PipboyObject* object = data->rInventoryObject;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<uint32_t>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<uint32_t>(object, 0);
@@ -449,9 +429,7 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
     }
     {
         PipboyObject* object = data->rInventoryObject;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<uint32_t>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<uint32_t>(object, 0);
@@ -461,9 +439,7 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
     }
     {
         PipboyObject* object = data->rInventoryObject;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<bool>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<bool>(object, false);
@@ -473,9 +449,7 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
     }
     {
         PipboyObject* object = data->rInventoryObject;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<bool>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<bool>(object, false);
@@ -489,10 +463,8 @@ void PipboyInventoryData_Populate(PipboyInventoryData* data)
 
     if (UnarmedPlayerWeapon_DO_pForm)
     {
-        BGSInventoryItem tempUnarmed;
-        BGSInventoryItem_ctor_ExtraDataList(&tempUnarmed, UnarmedPlayerWeapon_DO_pForm, 0, 1);
+        BGSInventoryItem tempUnarmed((TESBoundObject*)UnarmedPlayerWeapon_DO_pForm, 0, 1);
         PipboyInventoryData_AddItemToData(data, &tempUnarmed, 0, 0);
-        BGSInventoryItem_dtor(&tempUnarmed);
     }
     PipboyInventoryData_PopulateComparisonInfoForSection(data, WEAP_ID);
     PipboyInventoryData_PopulateComparisonInfoForSection(data, ARMO_ID);
@@ -1367,11 +1339,6 @@ class PipboyInventoryData;
 // src: RTTI (PipboyPrimitiveValue<T>). Fills a Pipboy object with the members
 // of one form entry (id, name, counts, flags), then adds the common members.
 
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
-
 // member names (BSFixedString)
 extern char PipboyInventoryData_TextKeySC;
 extern char PipboyInventoryData_FormIDKeySC;
@@ -1459,9 +1426,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
 
     {
         int id = source->pObject->iFormID;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<int>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<int>(apData, id);
@@ -1476,9 +1441,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
     }
     {
         uint32_t count = apStack->uiCount;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<uint32_t>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<uint32_t>(apData, count);
@@ -1488,9 +1451,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
     }
     {
         uint32_t count = PipboyInventoryUtils_GetEquipState(source, apStack);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<uint32_t>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<uint32_t>(apData, count);
@@ -1500,9 +1461,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
     }
     {
         uint32_t count = PipboyInventoryUtils_GetFilterFlag(source, apStack);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<uint32_t>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<uint32_t>(apData, count);
@@ -1514,9 +1473,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
 
     {
         uint32_t count = PipboyInventoryData_GetItemIconID(source->pObject, apStack);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<uint32_t>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<uint32_t>(apData, count);
@@ -1526,9 +1483,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
     }
     {
         bool flag = FavoritesManager_CanFavorite(BSTSingletonSDMBase_pinstanceS_FavoritesManager, source->pObject);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<bool>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<bool>(apData, flag);
@@ -1538,9 +1493,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
     }
     {
         bool flag = ExtraDataList_GetLegendaryMod(apStack->spExtra) != 0;
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<bool>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<bool>(apData, flag);
@@ -1550,9 +1503,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
     }
     {
         bool flag = BGSInventoryItem_Stack_HasKeyword(apStack, PowerArmor_GetArmorKeyword(), pbaseKeywords);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<bool>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<bool>(apData, flag);
@@ -1562,9 +1513,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
     }
     {
         int id = ExtraDataList_GetQuickkeyIndex(apStack->spExtra);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<int>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<int>(apData, id);
@@ -1574,9 +1523,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
     }
     {
         bool flag = FavoritesManager_DoesItemProvideComponentForFavoritedItem(BSTSingletonSDMBase_pinstanceS_FavoritesManager, source->pObject);
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<bool>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<bool>(apData, flag);
@@ -1584,9 +1531,7 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
             value = 0;
         PipboyObject_AddMember(apData, &PipboyInventoryData_TaggedForSearchKeySC, value);
     }
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x80, 0, false);
+    void* memory = MemoryManager::Instance().Allocate(0x80, 0, false);
     PipboyValue_ctor_* array = 0;
     if (memory)
         array = PipboyArray_ctor(memory, apData);
@@ -1600,10 +1545,6 @@ void PipboyInventoryData_InitializeItem(void* owner, BGSInventoryItem* source, S
 // @f4 0x140c0f690  game/interface/PipboyInventoryData.cpp:1904
 namespace ns_PipboyInventoryData_AddItemCardInfoEntry_int {
 class PipboyInventoryData;
-extern int MemoryManager_Instance_uiinitFence;
-extern char MemoryManager_Instance_cbuffer;
-void MemoryManager_UpdateInitState(void* heap, void* initState);
-void* MemoryManager_Allocate(void* heap, uint64_t size, uint32_t alignment, bool aligned);
 
 extern char PipboyInventoryData_ValueKeySC;
 extern char PipboyInventoryData_ValueTypeKeySC;
@@ -1636,9 +1577,7 @@ uint64_t PipboyInventoryData_AddItemCardInfoEntry_int(PipboyInventoryData* self,
     uint64_t object = PipboyInventoryData_BaseAddItemCardInfoEntry(self, BSFixedStringCS_ctor_2(storage), arItemCardSection);
     BSFixedStringCS_dtor(storage);
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<int>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<int>(object, aValue);
@@ -1647,9 +1586,7 @@ uint64_t PipboyInventoryData_AddItemCardInfoEntry_int(PipboyInventoryData* self,
         PipboyObject_AddMember(object, &PipboyInventoryData_ValueKeySC, value);
     }
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        void* memory = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x20, 0, false);
+        void* memory = operator new(0x20);
         PipboyPrimitiveValue<uint32_t>* value;
         if (memory)
             value = new (memory) PipboyPrimitiveValue<uint32_t>(object, 0);
@@ -2092,25 +2029,6 @@ namespace BSCRC32 {
 void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
 }
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* state);
-};
-
-
 template <class T>
 class BSTArray {
     BSTArrayHeapAllocator allocator;
@@ -2120,11 +2038,6 @@ class BSTArray {
 class PipboyArray : public PipboyValue {
 public:
     explicit PipboyArray(PipboyValue* parent);
-
-    static void* operator new(size_t size)
-    {
-        return MemoryManager::GetSingleton()->Allocate(size, 0, false);
-    }
 
 private:
     struct AddedIdEntry {
@@ -2661,24 +2574,6 @@ void GenerateCRC(unsigned int& crc, unsigned int value, unsigned int seed);
 void GenerateCRC(unsigned int& crc, unsigned __int64 value, unsigned int seed);
 }
 
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
-class MemoryManager {
-public:
-    void Deallocate(void* block, bool aligned);
-
-    static MemoryManager* GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* state);
-};
-
 struct TableId;
 void TableId_Lookup(TableId*);
 
@@ -2907,7 +2802,7 @@ public:
     {
         Clear();
         if (Node* head = sentinel) {
-            MemoryManager::GetSingleton()->Deallocate(head, false);
+            MemoryManager::Instance().Deallocate(head, false);
             sentinel = nullptr;
         }
     }
@@ -2927,10 +2822,6 @@ class PipboyInventoryData {
         PipboyObject* object;
         InventoryInterface::Handle handle;
 
-        static void operator delete(void* storage)
-        {
-            MemoryManager::GetSingleton()->Deallocate(storage, false);
-        }
     };
 
     struct ItemEntry {
@@ -2938,7 +2829,7 @@ class PipboyInventoryData {
 
         static void operator delete(void* storage)
         {
-            MemoryManager::GetSingleton()->Deallocate(storage, false);
+            MemoryManager::Instance().Deallocate(storage, false);
         }
     };
 
@@ -3378,7 +3269,7 @@ struct BGSComponent {
   char pad[0x68 - 0x18];
   TESFullName fullName;
 };
-struct FavoritesManager {};
+class FavoritesManager;
 
 extern void BSCRC32_GenerateCRC_uint64(unsigned &aiCRC, unsigned __int64 auiData,
                           unsigned aInitialValue);
@@ -3387,7 +3278,6 @@ extern PipboyArray *PipboyObject_GetMember_PipboyArray_PipboyPerksMenu(PipboyObj
 extern PipboyObject &PipboyArray_CreateElement_PipboyObject(PipboyArray *self);
 extern void *PipboyObject_CreateMember_BSFixedStringCS(PipboyObject *self, const BSFixedString &arName,
                            const BSFixedStringCS &aValue);
-extern void MemoryManager_UpdateInitState(char *apInstanceBuffer, unsigned *apuiInitFence);
 extern void *PipboyObject_GetMember_PipboyPrimitiveValue_unsigned_int_PipboyInventoryData(PipboyObject *self, const BSFixedString &arName);
 extern void PipboyObject_AddMember(PipboyObject *self, const BSFixedString &arName,
                           PipboyValue *apMember);
@@ -3491,14 +3381,10 @@ struct PipboyInventoryData {
 
 extern BSFixedString PipboyInventoryData_InventoryComponentsKeySC, PipboyInventoryData_TextKeySC, PipboyInventoryData_CountKeySC,
     PipboyInventoryData_ComponentFormIDKeySC, PipboyInventoryData_TaggedForSearchKeySC, PipboyInventoryData_ComponentOwnersKeySC;
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern unsigned MemoryManager_Instance_uiinitFence;
 extern FavoritesManager *BSTSingletonSDMBase_pinstanceS_FavoritesManager;
 
 static inline void *AllocateValue(unsigned __int64 size) {
-  if (MemoryManager_Instance_uiinitFence != 2)
-    MemoryManager_UpdateInitState((char *)&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-  return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+  return MemoryManager::Instance().Allocate(size, 0, false);
 }
 
 struct lambda_7659d2c78939f22cee978fc47b83666e {
@@ -4159,23 +4045,6 @@ void lambda_c2c85e48c587e3423afd91b2ce165a49::operator()(
 namespace ns_BSTArray_PipboyObject_BSTArrayHeapAllocator_ForEach_lambda_88d973a9 {
 namespace BSContainer { enum ForEachResult { Stop, Continue }; }
 
-extern char MemoryManager_Instance_cbuffer[];       // cbuffer
-extern unsigned int MemoryManager_Instance_uiinitFence;  // uiinitFence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-protected:
-    static void UpdateInitState(char* storage, unsigned int* state);
-};
 class PipboyArray;
 
 class PipboyValue
@@ -4187,7 +4056,7 @@ public:
 
     static void* operator new(size_t size)
     {
-        return MemoryManager::GetSingleton().Allocate(size, 0, false);
+        return MemoryManager::Instance().Allocate(size, 0, false);
     }
 
     unsigned long long uiUnknown08;  // meaning unknown
@@ -4431,9 +4300,7 @@ struct PipboyArray : PipboyValue {
     PipboyPrimitiveUInt32** Elements_pBuffer;
 };
 
-struct PipboyObject {
-    uint64_t unk00;
-};
+class PipboyObject;
 
 namespace InventoryUserUIUtils {
     uint32_t GetNumDamagePositions();

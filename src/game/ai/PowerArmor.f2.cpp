@@ -3,6 +3,7 @@
 #include "Setting.h"
 #include <math.h>
 #include "ActorValueOwner.h"
+#include "shared/bscoremath.h"
 
 // @f4 0x1409cbf70  game/ai/PowerArmor.cpp:1705
 class TESObjectREFR;
@@ -73,10 +74,7 @@ float CalculateLimbArmorDamage(Actor& arHitActor, const HitData& arHitData,
     float fdamageAvoided =
         1.0f - powf((fPowerArmorLimbDamageFactor.uValue.f * fDamage + fPowerArmorLimbDamageBase.uValue.f) / fdenominator, fPowerArmorLimbArmorDmgReductionExp.uValue.f);
     if (ftotalResistance != 0.0f) {
-        if (fdamageAvoided > fPowerArmorLimbMaxDamageReduction.uValue.f)
-            fdamageAvoided = fPowerArmorLimbMaxDamageReduction.uValue.f;
-        else if (fdamageAvoided < fPowerArmorLimbMinDamageReduction.uValue.f)
-            fdamageAvoided = fPowerArmorLimbMinDamageReduction.uValue.f;
+        BSClamp(fdamageAvoided, fPowerArmorLimbMinDamageReduction.uValue.f, fPowerArmorLimbMaxDamageReduction.uValue.f);
         return (1.0f - fdamageAvoided) * arHitData.fTotalDamage;
     }
     return arHitData.fTotalDamage;

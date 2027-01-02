@@ -4,6 +4,7 @@
 #include "NiTransform.h"
 #include <windows.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <stdlib.h>
 #include "BSSpinLock.h"
 #include <type_traits>
@@ -880,13 +881,13 @@ bool BSShaderResourceManager::UpdateStreamingTextureToDesiredMipLevel(NiTexture*
     unsigned int& aruiOldLevel, void* apUserData0, void* apUserData1)
 {
     BSGraphics::Texture* pbsgtex = apTexture->pRendererTexture;
-    unsigned int uiDesiredLevel = apTexture->DesiredDegradeLevel;
+    unsigned int uidesiredDegradeLevel = apTexture->DesiredDegradeLevel;
     unsigned int uidegradeLevel = pbsgtex->uiDegradeLevel;
     bool bresult = false;
 
-    if (uidegradeLevel > uiDesiredLevel) {
+    if (uidegradeLevel > uidesiredDegradeLevel) {
         BSGraphics::Texture* pnewbsgtex = NULL;
-        bresult = BSGraphics_gRenderer.StreamingTextureUpgrade(pbsgtex, uiDesiredLevel,
+        bresult = BSGraphics_gRenderer.StreamingTextureUpgrade(pbsgtex, uidesiredDegradeLevel,
             ((apTexture->uiFlags >> 7) & 1) != 0, pnewbsgtex,
             (BSTextureStreamer::ChunkDesc*)apUserData0,
             *(BSTextureStreamer::ChunkReadDesc*)apUserData1);
@@ -897,13 +898,13 @@ bool BSShaderResourceManager::UpdateStreamingTextureToDesiredMipLevel(NiTexture*
         }
         if (!bresult)
             apTexture->uiFlags &= ~NiTexture::STREAMING_PENDING;
-    } else if (uidegradeLevel < uiDesiredLevel) {
-        BSGraphics::Texture* pnewbsgtex = BSGraphics_gRenderer.TextureDegrade(pbsgtex, uiDesiredLevel, false);
+    } else if (uidegradeLevel < uidesiredDegradeLevel) {
+        BSGraphics::Texture* pnewbsgtex = BSGraphics_gRenderer.TextureDegrade(pbsgtex, uidesiredDegradeLevel, false);
         if (pnewbsgtex != pbsgtex) {
             apTexture->pRendererTexture = pnewbsgtex;
             BSGraphics_gRenderer.DecRef(pbsgtex);
         }
-        bresult = pbsgtex->uiDegradeLevel == uiDesiredLevel;
+        bresult = pbsgtex->uiDegradeLevel == uidesiredDegradeLevel;
         if (!bresult)
             apTexture->uiFlags |= NiTexture::STREAMING_PENDING;
         else
@@ -956,20 +957,12 @@ void BSShaderResourceManager_DecRefVertexBuffer(void) {
 // @f4 0x1428e1580  bsshader/BSShaderResourceManager.cpp:456
 namespace ns_BSShaderResourceManager_CreateDefaultEffectShaderProperty {
 class BSShaderResourceManager;
-extern "C" void MemoryManager_UpdateInitState(void* a, void* b);
-extern "C" void* MemoryManager_Allocate(void* self, uint64_t size, bool a, bool b);
 extern "C" void* BSEffectShaderProperty_ctor(void* self);
 extern "C" void BSShaderProperty_SetFlag(void* self, uint32_t flag, uint8_t value);
 
-extern "C" uint32_t MemoryManager_Instance_uiinitFence;
-extern "C" uint8_t MemoryManager_Instance_cbuffer;
-
 extern "C" void* BSShaderResourceManager_CreateDefaultEffectShaderProperty(BSShaderResourceManager* self, bool abVertexColors, bool abSkinned)
 {
-    if (MemoryManager_Instance_uiinitFence != 2) {
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    }
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x88, false, false);
+    void* mem = operator new(0x88);
     void* pshprop;
     if (mem != nullptr) {
         pshprop = BSEffectShaderProperty_ctor(mem);
@@ -1040,20 +1033,11 @@ public:
 };
 
 extern BSGraphics::Renderer BSGraphics_gRenderer;
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
 
 class MemoryManager
 {
 public:
     void* Allocate(size_t size, unsigned int alignment, bool aligned); // src: PC_PDB_2019 0x141b0efd0
-
-    static MemoryManager* GetSingleton() // src: reasoned from the initialization fence
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
 
 protected:
     static void UpdateInitState(char* buffer, unsigned int* initFence); // src: PC_PDB_2019 0x141b0f450
@@ -1077,7 +1061,7 @@ BSMeshLODTriShape* BSShaderResourceManager::CreateMeshLODTriShape(
 {
     BSGraphics_gRenderer.IncRef(apTriShape->rendererData);
 
-    MemoryManager* memoryManager = MemoryManager::GetSingleton();
+    ::MemoryManager* memoryManager = &::MemoryManager::Instance();
     void* storage = memoryManager->Allocate(sizeof(BSMeshLODTriShape), 16, true);
     BSMeshLODTriShape* pmeshlodtrishape = storage ? new (storage) BSMeshLODTriShape(apTriShape) : nullptr;
 
@@ -1093,25 +1077,7 @@ BSMeshLODTriShape* BSShaderResourceManager::CreateMeshLODTriShape(
 
 // @f4 0x1428e1740  bsshader/BSShaderResourceManager.cpp:476
 namespace ns_BSShaderResourceManager_CreateMeshLODTriShape_uint64 {
-extern char MemoryManager_Instance_cbuffer[];
-extern unsigned int MemoryManager_Instance_uiinitFence;
-
 // src: PC_PDB_2019 0x141b0efd0
-class MemoryManager
-{
-public:
-    void* Allocate(size_t size, unsigned int alignment, bool aligned);
-
-    static MemoryManager& GetSingleton() // src: reasoned name for the shared allocator
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-protected:
-    static void UpdateInitState(char* buffer, unsigned int* initFence); // src: PC_PDB_2019 0x141b0f450
-};
 
 
 // src: RTTI
@@ -1195,7 +1161,7 @@ BSMeshLODTriShape* BSShaderResourceManager::CreateMeshLODTriShape(
     unsigned int* apLevels, unsigned int auiNumLevels, unsigned __int64 auiVertexDesc, unsigned int auiVertexCount,
     unsigned int auiTriangleCount, void* apRendererData)
 {
-    void* storage = MemoryManager::GetSingleton().Allocate(sizeof(BSMeshLODTriShape), 16, true);
+    void* storage = MemoryManager::Instance().Allocate(sizeof(BSMeshLODTriShape), 16, true);
     BSMeshLODTriShape* shape;
     if (storage)
     {
@@ -1546,10 +1512,6 @@ BSMeshLODTriShape::BSMeshLODTriShape(void* apRendererData, unsigned __int64 auiV
 }   // namespace ns_BSMeshLODTriShape_ctor_uint64
 
 // @f4 0x1428e1c50
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
 void IRendererResourceManager_dtor(void*, int);
 
 void* BSShaderResourceManager_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -1557,11 +1519,7 @@ void* BSShaderResourceManager_scalar_deleting_dtor(void* apArg1, int apArg2)
     IRendererResourceManager_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

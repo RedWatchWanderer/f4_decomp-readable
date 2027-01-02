@@ -10,7 +10,7 @@
 #include "BSTArray.h"
 #include <stdint.h>
 #include <new>
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include <math.h>
 #include "hkPlanarPrelude.h"
 #include "shared/BSIAudioEffectParameters.h"
@@ -140,13 +140,13 @@ const void* BGSProcedureRangeExecState::BSAudioEffects_BSOverdriveParams_GetName
 namespace ns_BSAudioEffects_BSOverdriveParams_GetName {
 extern char BSAudioEffects_sBSOverdriveParamsNameC;
 
-class BGSProcedureRangeExecState
+class BSOverdriveParams
 {
 public:
     const void* BSAudioEffects_BSOverdriveParams_GetName() const;
 };
 
-const void* BGSProcedureRangeExecState::BSAudioEffects_BSOverdriveParams_GetName() const
+const void* BSOverdriveParams::BSAudioEffects_BSOverdriveParams_GetName() const
 {
     return &BSAudioEffects_sBSOverdriveParamsNameC;
 }
@@ -438,22 +438,22 @@ namespace BSAudioEffects
     bool BSOverdriveParams::Deserialize(const BSStorage& arBuffer)
     {
         unsigned int uiversion = 0;
-        bool readVersion = arBuffer.Read(uiversion) == ::BSStorageDefs::NONE;
-        if (readVersion) {
+        bool bsuccess = arBuffer.Read(uiversion) == ::BSStorageDefs::NONE;
+        if (bsuccess) {
             switch (uiversion) {
             case 1:
-                readVersion = arBuffer.Read(fInGain) == ::BSStorageDefs::NONE &&
+                bsuccess = arBuffer.Read(fInGain) == ::BSStorageDefs::NONE &&
                     arBuffer.Read(fOutGain) == ::BSStorageDefs::NONE &&
                     arBuffer.Read(fHighThresh) == ::BSStorageDefs::NONE &&
                     arBuffer.Read(fLowThresh) == ::BSStorageDefs::NONE &&
                     arBuffer.GetPosition() == arBuffer.GetSize();
                 break;
             default:
-                readVersion = false;
+                bsuccess = false;
                 break;
             }
         }
-        return readVersion;
+        return bsuccess;
     }
 }
 }   // namespace ns_BSAudioEffects_BSOverdriveParams_Deserialize
@@ -466,8 +466,7 @@ float BSAudioEffects_BSStateVariableFilterParams_CalculateMaxCenterFreq(float af
     const float value41 = 2.0f;
     const float value201 = 1.0f;
     const float callResult391 = asinf_2((value201 - (value201 / (afQValue * value41))), (afQValue * value41), (value201 / (afQValue * value41)));
-    const float value441 = 0.318309873f;
-    return (callResult391 * (afSampleRate * value441));
+    return (callResult391 * (afSampleRate * 0.318309873f));
 }
 
 // @f4 0x141aec0f0  bsaudio/BSIAudioEffect.cpp:154
@@ -535,13 +534,13 @@ const void* BGSProcedureRangeExecState::BSAudioEffects_BSStateVariableFilterPara
 namespace ns_BSAudioEffects_BSStateVariableFilterParams_GetName {
 extern char BSAudioEffects_sBSStateVariableFilterParamsNameC;
 
-class BGSProcedureRangeExecState
+class BSStateVariableFilterParams
 {
 public:
     const void* BSAudioEffects_BSStateVariableFilterParams_GetName() const;
 };
 
-const void* BGSProcedureRangeExecState::BSAudioEffects_BSStateVariableFilterParams_GetName() const
+const void* BSStateVariableFilterParams::BSAudioEffects_BSStateVariableFilterParams_GetName() const
 {
     return &BSAudioEffects_sBSStateVariableFilterParamsNameC;
 }
@@ -876,26 +875,26 @@ namespace BSAudioEffects
 bool BSAudioEffects::BSStateVariableFilterParams::Deserialize(const BSStorage& arBuffer)
 {
     uint32_t uiversion = 0;
-    bool bResult = arBuffer.ReadValue(uiversion);
-    if (bResult)
+    bool bsuccess = arBuffer.ReadValue(uiversion);
+    if (bsuccess)
     {
         switch (uiversion)
         {
         case 1:
             {
-            bResult = arBuffer.ReadValue(fCenterFreq) && arBuffer.ReadValue(fQValue);
+            bsuccess = arBuffer.ReadValue(fCenterFreq) && arBuffer.ReadValue(fQValue);
             uint32_t uitemp = 0;
-            bResult = bResult && arBuffer.ReadValue(uitemp);
+            bsuccess = bsuccess && arBuffer.ReadValue(uitemp);
             eFilterMode = (FILTER_MODE)uitemp;
-            bResult = bResult && arBuffer.GetPosition() == arBuffer.GetSize();
+            bsuccess = bsuccess && arBuffer.GetPosition() == arBuffer.GetSize();
             }
             break;
         default:
-            bResult = false;
+            bsuccess = false;
             break;
         }
     }
-    return bResult;
+    return bsuccess;
 }
 }   // namespace ns_BSAudioEffects_BSStateVariableFilterParams_Deserialize
 
@@ -963,13 +962,13 @@ const void* BGSProcedureRangeExecState::BSAudioEffects_BSDelayEffectParams_GetNa
 namespace ns_BSAudioEffects_BSDelayEffectParams_GetName {
 extern char BSAudioEffects_sBSDelayEffectParamsNameC;
 
-class BGSProcedureRangeExecState
+class BSDelayEffectParams
 {
 public:
     const void* BSAudioEffects_BSDelayEffectParams_GetName() const;
 };
 
-const void* BGSProcedureRangeExecState::BSAudioEffects_BSDelayEffectParams_GetName() const
+const void* BSDelayEffectParams::BSAudioEffects_BSDelayEffectParams_GetName() const
 {
     return &BSAudioEffects_sBSDelayEffectParamsNameC;
 }
@@ -1294,19 +1293,19 @@ namespace BSAudioEffects
 bool BSAudioEffects::BSDelayEffectParams::Deserialize(const BSStorage& arBuffer)
 {
     unsigned int version = 0;
-    bool bResult = arBuffer.ReadVersion(version);
-    if (bResult) {
+    bool success = arBuffer.ReadVersion(version);
+    if (success) {
         switch (version) {
         case 1:
-            bResult = arBuffer.ReadValue(WetPct) && arBuffer.ReadValue(FeedbackPct) && arBuffer.ReadValue(DelayMS)
+            success = arBuffer.ReadValue(WetPct) && arBuffer.ReadValue(FeedbackPct) && arBuffer.ReadValue(DelayMS)
                 && arBuffer.GetPosition() == arBuffer.GetSize();
             break;
         default:
-            bResult = false;
+            success = false;
             break;
         }
     }
-    return bResult;
+    return success;
 }
 }   // namespace ns_BSAudioEffects_BSDelayEffectParams_Deserialize
 
@@ -1626,9 +1625,7 @@ namespace ns_AutoRegisterFactory_ctor_BSOverdriveParams {
 // vftable (src: RTTI): the AutoRegisterFactory.
 extern const void* const AutoRegisterFactory_vftable_BSOverdriveParams[];
 
-struct Key {
-    const void* data;
-};
+struct Key;
 
 struct FactoryManager {
     void* vftable;       // 00
@@ -1789,11 +1786,6 @@ void Anonymous_namespace_EffectIDDataPtrArray::BSTArray_EffectIDData_BSTArrayHea
 
 // @f4 0x141aed3c0
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BSDelayEffectParams {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSAudioEffects {
     class BSDelayEffectParams;
 }
@@ -1844,10 +1836,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BSAudioEffects::BSDelayEffect
 {
     object->AutoRegisterCreator<BSAudioEffects::BSDelayEffectParams, BSTCreateFactoryManager<unsigned int, BSIAudioEffectParameters, 3>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1855,11 +1844,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BSAudioEffects::BSDelayEffect
 
 // @f4 0x141aed410
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BSOverdriveParams {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSAudioEffects {
     class BSOverdriveParams;
 }
@@ -1910,10 +1894,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BSAudioEffects::BSOverdrivePa
 {
     object->AutoRegisterCreator<BSAudioEffects::BSOverdriveParams, BSTCreateFactoryManager<unsigned int, BSIAudioEffectParameters, 3>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1921,11 +1902,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BSAudioEffects::BSOverdrivePa
 
 // @f4 0x141aed460
 namespace ns_AutoRegisterCreator_scalar_deleting_dtor_BSStateVariableFilterParams {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSAudioEffects {
     class BSStateVariableFilterParams;
 }
@@ -1976,10 +1952,7 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BSAudioEffects::BSStateVariab
 {
     object->AutoRegisterCreator<BSAudioEffects::BSStateVariableFilterParams, BSTCreateFactoryManager<unsigned int, BSIAudioEffectParameters, 3>>::~AutoRegisterCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -1987,11 +1960,6 @@ void* ScalarDeletingDestructor(AutoRegisterCreator<BSAudioEffects::BSStateVariab
 
 // @f4 0x141aed4b0
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSDelayEffectParams {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSAudioEffects {
     class BSDelayEffectParams;
 }
@@ -2033,10 +2001,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BSAudioEffe
 {
     object->AutoRegisterFactory<BSTDerivedCreator<BSAudioEffects::BSDelayEffectParams, BSIAudioEffectParameters>, BSTCreateFactoryManager<unsigned int, BSIAudioEffectParameters, 3>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2044,11 +2009,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BSAudioEffe
 
 // @f4 0x141aed500
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSOverdriveParams {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSAudioEffects {
     class BSOverdriveParams;
 }
@@ -2090,10 +2050,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BSAudioEffe
 {
     object->AutoRegisterFactory<BSTDerivedCreator<BSAudioEffects::BSOverdriveParams, BSIAudioEffectParameters>, BSTCreateFactoryManager<unsigned int, BSIAudioEffectParameters, 3>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2101,11 +2058,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BSAudioEffe
 
 // @f4 0x141aed550
 namespace ns_AutoRegisterFactory_scalar_deleting_dtor_BSStateVariableFilterParams {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSAudioEffects {
     class BSStateVariableFilterParams;
 }
@@ -2147,10 +2099,7 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BSAudioEffe
 {
     object->AutoRegisterFactory<BSTDerivedCreator<BSAudioEffects::BSStateVariableFilterParams, BSIAudioEffectParameters>, BSTCreateFactoryManager<unsigned int, BSIAudioEffectParameters, 3>>::~AutoRegisterFactory();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2158,11 +2107,6 @@ void* ScalarDeletingDestructor(AutoRegisterFactory<BSTDerivedCreator<BSAudioEffe
 
 // @f4 0x141aed5a0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BSDelayEffectParams {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSAudioEffects {
     class BSDelayEffectParams;
 }
@@ -2193,10 +2137,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<BSAudioEffects::BSDelayEffectPa
 {
     object->BSTDerivedCreator<BSAudioEffects::BSDelayEffectParams, BSIAudioEffectParameters>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2204,11 +2145,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<BSAudioEffects::BSDelayEffectPa
 
 // @f4 0x141aed5f0
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BSOverdriveParams {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSAudioEffects {
     class BSOverdriveParams;
 }
@@ -2239,10 +2175,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<BSAudioEffects::BSOverdrivePara
 {
     object->BSTDerivedCreator<BSAudioEffects::BSOverdriveParams, BSIAudioEffectParameters>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2250,11 +2183,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<BSAudioEffects::BSOverdrivePara
 
 // @f4 0x141aed640
 namespace ns_BSTDerivedCreator_scalar_deleting_dtor_BSStateVariableFilterParams {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 namespace BSAudioEffects {
     class BSStateVariableFilterParams;
 }
@@ -2285,10 +2213,7 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<BSAudioEffects::BSStateVariable
 {
     object->BSTDerivedCreator<BSAudioEffects::BSStateVariableFilterParams, BSIAudioEffectParameters>::~BSTDerivedCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2296,11 +2221,6 @@ void* ScalarDeletingDestructor(BSTDerivedCreator<BSAudioEffects::BSStateVariable
 
 // @f4 0x141aed690
 namespace ns_IBSTCreator_BSIAudioEffectParameters_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 class BSIAudioEffectParameters;
 
 template <class TBase> struct IBSTCreator;
@@ -2318,10 +2238,7 @@ void* ScalarDeletingDestructor(IBSTCreator<BSIAudioEffectParameters>* object, un
 {
     object->IBSTCreator<BSIAudioEffectParameters>::~IBSTCreator();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2329,11 +2246,6 @@ void* ScalarDeletingDestructor(IBSTCreator<BSIAudioEffectParameters>* object, un
 
 // @f4 0x141aed6e0
 namespace ns_BSAudioEffects_BSDelayEffectParams_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSIAudioEffectParameters@@)
 class BSIAudioEffectParameters {
 public:
@@ -2354,10 +2266,7 @@ void* ScalarDeletingDestructor(BSAudioEffects::BSDelayEffectParams* object, unsi
 {
     object->BSAudioEffects::BSDelayEffectParams::~BSDelayEffectParams();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2365,11 +2274,6 @@ void* ScalarDeletingDestructor(BSAudioEffects::BSDelayEffectParams* object, unsi
 
 // @f4 0x141aed730
 namespace ns_BSIAudioEffectParameters_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSIAudioEffectParameters@@)
 class BSIAudioEffectParameters {
 public:
@@ -2382,10 +2286,7 @@ void* ScalarDeletingDestructor(BSIAudioEffectParameters* object, unsigned int fl
 {
     object->BSIAudioEffectParameters::~BSIAudioEffectParameters();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2393,11 +2294,6 @@ void* ScalarDeletingDestructor(BSIAudioEffectParameters* object, unsigned int fl
 
 // @f4 0x141aed780
 namespace ns_BSAudioEffects_BSOverdriveParams_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSIAudioEffectParameters@@)
 class BSIAudioEffectParameters {
 public:
@@ -2418,10 +2314,7 @@ void* ScalarDeletingDestructor(BSAudioEffects::BSOverdriveParams* object, unsign
 {
     object->BSAudioEffects::BSOverdriveParams::~BSOverdriveParams();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2429,11 +2322,6 @@ void* ScalarDeletingDestructor(BSAudioEffects::BSOverdriveParams* object, unsign
 
 // @f4 0x141aed7d0
 namespace ns_BSAudioEffects_BSStateVariableFilterParams_scalar_deleting_dtor {
-void MemoryManager_UpdateInitState(MemoryManager* manager, int* initState);  // constructs the singleton once
-
-extern MemoryManager MemoryManager_Instance_cbuffer;  // the heap manager singleton
-extern int MemoryManager_Instance_uiinitFence;            // its construction state, 2 once constructed
-
 // src: RTTI (.?AVBSIAudioEffectParameters@@)
 class BSIAudioEffectParameters {
 public:
@@ -2454,10 +2342,7 @@ void* ScalarDeletingDestructor(BSAudioEffects::BSStateVariableFilterParams* obje
 {
     object->BSAudioEffects::BSStateVariableFilterParams::~BSStateVariableFilterParams();
     if (flags & 1) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Instance_cbuffer.Deallocate(object, false);
+        operator delete(object);
     }
     return object;
 }
@@ -2527,21 +2412,10 @@ void Anonymous_namespace_EffectIDDataPtrArray::Clear(bool abFreeMemory)
 
 // @f4 0x141aed920  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BSDelayEffectParams {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-extern void MemoryManager_UpdateInitState(MemoryManager* manager, int* state);
-extern void* MemoryManager_Allocate(MemoryManager* manager, size_t size, unsigned alignment, bool alignmentRequired);
-
 namespace BSAudioEffects {
 class BSDelayEffectParams : public BSIAudioEffectParameters {
 public:
     BSDelayEffectParams() : feedback(0.0f), wetMix(0.0f), delayMS(0) {}
-    static void* operator new(size_t size) throw() {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-    }
     virtual ~BSDelayEffectParams();
 private:
     float feedback;
@@ -2585,17 +2459,10 @@ struct O {
     float f14;
 };
 
-extern unsigned char MemoryManager_Instance_cbuffer;               // MemoryManager object
-extern int MemoryManager_Instance_uiinitFence;                         // heap once-init state
-extern void MemoryManager_UpdateInitState(void* a, void* b);
-extern void* MemoryManager_Allocate(void* heap, unsigned long long size, unsigned int align, bool zero);
-
 // src: reasoned name (audio effect params factory)
 void* BSTDerivedCreator_Create_BSOverdriveParams()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* mem = MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, 0x18, 0, 0);
+    void* mem = operator new(0x18);
     if (mem)
     {
         O* p = (O*)mem;
@@ -2613,11 +2480,6 @@ void* BSTDerivedCreator_Create_BSOverdriveParams()
 
 // @f4 0x141aed9f0  bssystem/bstcreatefactory.h:110
 namespace ns_BSTDerivedCreator_Create_BSStateVariableFilterParams {
-extern char MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-
 class BSIAudioEffectParameters
 {
 public:
@@ -2649,10 +2511,7 @@ public:
 template <>
 BSIAudioEffectParameters* BSTDerivedCreator<BSAudioEffects::BSStateVariableFilterParams, BSIAudioEffectParameters>::Create()
 {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    void* memory = ((MemoryManager*)&MemoryManager_Instance_cbuffer)->Allocate(0x18, 0, false);
-    return memory ? new (memory) BSAudioEffects::BSStateVariableFilterParams() : 0;
+    return new BSAudioEffects::BSStateVariableFilterParams();
 }
 }   // namespace ns_BSTDerivedCreator_Create_BSStateVariableFilterParams
 
@@ -2704,9 +2563,9 @@ UintIBSTCreatorBSIAudioEffectParametersEntry* UintIBSTCreatorBSIAudioEffectParam
 {
     UintIBSTCreatorBSIAudioEffectParametersEntry* presult = nullptr;
     if (uiFree) {
-        uint32_t mask = capacity - 1;
+        uint32_t uimask = capacity - 1;
         do {
-            uiLastFree = (uiLastFree - 1) & mask;
+            uiLastFree = (uiLastFree - 1) & uimask;
             if (!apTable[uiLastFree].pNext) {
                 presult = &apTable[uiLastFree];
             }

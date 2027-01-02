@@ -2,35 +2,11 @@
 #include "BaseFormComponent.h"
 #include <string>
 #include "types/TESFullName.h"
+#include "NewOverloads.h"
 
 // src: PC_PDB_2019 0x14128ef00
 // Inventory3DManager lambda (Game/Interface/Inventory3DManager.cpp): folds the name of each attached mod into a
 // running hash, using the standard library's string hash.
-
-extern char MemoryManager_Instance_cbuffer[];          // MemoryManager singleton storage
-extern unsigned int MemoryManager_Instance_uiinitFence;    // its init state
-
-// The engine heap.  src: PC_PDB_2019
-class MemoryManager {
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void Deallocate(void* apMemory, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
-// The game routes the global heap operators to its own heap.  src: PC_PDB_2019
-inline void __cdecl operator delete(void* apMemory)
-{
-    MemoryManager::GetSingleton().Deallocate(apMemory, false);
-}
 
 
 

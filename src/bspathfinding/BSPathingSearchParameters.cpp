@@ -58,11 +58,11 @@ struct BSPathingSearchParameters {
     uint8_t unk01;
     uint8_t unk02;
     uint8_t unk03;
-    uint8_t unk04;
+    uint8_t fTangentSmoothingFactor;
     uint8_t unk05;
     uint8_t unk06;
     uint8_t unk07;
-    uint8_t unk08;
+    uint8_t uiRetryCount;
     uint8_t unk09;
     uint16_t uiFlags;
 };
@@ -79,9 +79,9 @@ extern "C" void BSPathingSearchParameters_Read(BSPathingSearchParameters* self, 
     typedef void (*Fn30)(void*, void*);
     reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(self);
     vtable = *reinterpret_cast<void***>(arStream);
-    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(&self->unk04);
+    reinterpret_cast<BSPathingStreamRead*>(arStream)->DoRead(&self->fTangentSmoothingFactor);
     vtable = *reinterpret_cast<void***>(arStream);
-    reinterpret_cast<Fn30>(vtable[6])(arStream, &self->unk08);
+    reinterpret_cast<Fn30>(vtable[6])(arStream, &self->uiRetryCount);
     vtable = *reinterpret_cast<void***>(arStream);
     reinterpret_cast<Fn30>(vtable[6])(arStream, &self->uiFlags);
 }

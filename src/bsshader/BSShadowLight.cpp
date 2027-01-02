@@ -15,6 +15,8 @@
 #include "types/NiAccumulator.h"
 #include "types/BSShadowLight.h"
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
+#include "MemoryManager.h"
+#include "NewOverloads.h"
 
 // @f4 0x1428c9200  bsshader/BSShadowLight.cpp:60
 namespace ns_BSShadowLight_ctor {
@@ -668,9 +670,8 @@ void BSTArray_BSShadowLight_ShadowMapData_BSTArrayHeapAllocator_dtor(BSTArray_BS
         if (apArg1->iSize != 0)
         {
             void* value = &apArg1->pBuffer->spCamera;
-            int value2 = apArg1->iSize;
             Object3* cur = (Object3*)value;
-            unsigned __int64 cur2 = (unsigned int)value2;
+            unsigned __int64 cur2 = (unsigned int)apArg1->iSize;
             do
             {
                 if (cur->m8 != 0)
@@ -747,10 +748,6 @@ void ShadowMapData::BSShadowLight_ShadowMapData_dtor()
 }   // namespace ns_BSShadowLight_ShadowMapData_dtor
 
 // @f4 0x1428c9d00
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, unsigned char);
-void MemoryManager_UpdateInitState(void*, void*);
 void BSShadowLight_dtor(void*, int);
 
 void* BSShadowLight_scalar_deleting_dtor(void* apArg1, int apArg2)
@@ -758,11 +755,7 @@ void* BSShadowLight_scalar_deleting_dtor(void* apArg1, int apArg2)
     BSShadowLight_dtor(apArg1, apArg2);
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 1);
+        MemoryManager::Instance().Deallocate(apArg1, true);
     }
     return apArg1;
 }
@@ -795,11 +788,6 @@ struct NiCamera
 };
 
 
-extern int MemoryManager_Instance_uiinitFence;
-extern unsigned char MemoryManager_Instance_cbuffer[];
-void MemoryManager_Deallocate(void*, void*, int);
-void MemoryManager_UpdateInitState(void*, void*);
-
 void* BSShadowLight_ShadowMapData_scalar_deleting_dtor(ShadowMapData* apArg1, int apArg2)
 {
     if (apArg1->spAccumulator != 0)
@@ -813,19 +801,15 @@ void* BSShadowLight_ShadowMapData_scalar_deleting_dtor(ShadowMapData* apArg1, in
     }
     if (apArg1->spCamera != 0)
     {
-        NiCamera* value2 = apArg1->spCamera;
+        NiCamera* oldCamera = apArg1->spCamera;
         if (_InterlockedDecrement((long*)&apArg1->spCamera->m_uiRefCount) == 0)
         {
-            value2->DeleteThis();
+            oldCamera->DeleteThis();
         }
     }
     if ((apArg2 & 1) != 0)
     {
-        if (MemoryManager_Instance_uiinitFence != 2)
-        {
-            MemoryManager_UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(MemoryManager_Instance_cbuffer, apArg1, 0);
+        operator delete(apArg1);
     }
     return apArg1;
 }

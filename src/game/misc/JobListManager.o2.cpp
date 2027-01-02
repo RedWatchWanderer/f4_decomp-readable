@@ -16,8 +16,15 @@
 #include "layout/BSResource_RHandleType_Entry_NiTexture.h"
 #include "layout/BSResource_RHandleType_Entry_StorageType.h"
 #include "layout/BSResource_RHandleType_Entry_TriData.h"
+#include "MemoryManager.h"
 
 // @f4 0x140cbe130  game/misc/JobListManager.cpp:1297
+struct PlayerCharacter
+{
+    char pad0[0xB8];
+    void* pParentCell; // +0xB8
+};
+
 extern "C" void* pPlayer;
 extern "C" void* TESObjectCELL_GetbhkWorld(void* self);
 extern "C" void bhkWorld_FinishClothStep(void* self);
@@ -25,7 +32,7 @@ extern "C" void BSClothJobs_Clear();
 
 extern "C" void JobListManager_FinishClothStep()
 {
-    void* pcell = *reinterpret_cast<void**>(reinterpret_cast<uint8_t*>(pPlayer) + 0xB8);
+    void* pcell = reinterpret_cast<PlayerCharacter*>(pPlayer)->pParentCell;
     if (pcell != nullptr) {
         void* pworld = TESObjectCELL_GetbhkWorld(pcell);
         if (pworld != nullptr) {
@@ -204,20 +211,16 @@ extern uint32_t JobListManager_DynamicJobListIndex;
 void JobListManager_ResetDynamicJobLists()
 {
     const uint32_t value1 = JobListManager_ActorProcessJobListIndex;
-    const uint64_t value2 = JobListManager_pJobListA;
-    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(value2 + (static_cast<uint64_t>(value1) * 8));
+    const uint64_t value3 = *reinterpret_cast<const uint64_t*>(JobListManager_pJobListA + (static_cast<uint64_t>(value1) * 8));
     BSJobs_JobList_Wait(value3);
     const uint32_t value5 = JobListManager_ActorRagdollVelocityUpdateListIndex;
-    const uint64_t value6 = JobListManager_pJobListA;
-    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(value6 + (static_cast<uint64_t>(value5) * 8));
+    const uint64_t value7 = *reinterpret_cast<const uint64_t*>(JobListManager_pJobListA + (static_cast<uint64_t>(value5) * 8));
     BSJobs_JobList_Wait(value7);
     const uint32_t value9 = JobListManager_CellAttachJobListIndex;
-    const uint64_t value10 = JobListManager_pJobListA;
-    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(value10 + (static_cast<uint64_t>(value9) * 8));
+    const uint64_t value11 = *reinterpret_cast<const uint64_t*>(JobListManager_pJobListA + (static_cast<uint64_t>(value9) * 8));
     BSJobs_JobList_Wait(value11);
     const uint32_t value13 = JobListManager_DynamicJobListIndex;
-    const uint64_t value14 = JobListManager_pJobListA;
-    const uint64_t value15 = *reinterpret_cast<const uint64_t*>(value14 + (static_cast<uint64_t>(value13) * 8));
+    const uint64_t value15 = *reinterpret_cast<const uint64_t*>(JobListManager_pJobListA + (static_cast<uint64_t>(value13) * 8));
     BSJobs_JobList_Wait(value15);
 }
 }   // namespace ns_JobListManager_ResetDynamicJobLists
@@ -231,8 +234,7 @@ extern char* appMain;
 // src: PDB 1.10.155 (name); a short helper written out from its behaviour.
 void JobListManager_AllRenderEndJob(void*)
 {
-    char* value1 = appMain;
-    Main_StartOfFrameUpdate(value1);
+    Main_StartOfFrameUpdate(appMain);
     JobListManager_ActorAndCellUpdates(0);
     uint32_t value4 = 6 - 5;
     BSThreadStagesManager_WaitOnThreadStage(value4, 6);
@@ -300,8 +302,6 @@ extern "C" __declspec(dllimport) HANDLE __stdcall CreateEventA(void* lpEventAttr
 typedef void (*JOBFUNC)(void*);
 
 extern const char JobListManager_JOBFUNC_JobListEnd[];    // "JobListEnd"  // src: PDB 1.10.155
-extern unsigned char MemoryManager_Instance_cbuffer[]; // MemoryManager instance buffer  // src: PDB 1.10.155
-extern unsigned int MemoryManager_Instance_uiinitFence;    // MemoryManager init fence  // src: PDB 1.10.155
 
 // Table markers: SigSync, Signal, Sync.  // src: PDB 1.10.155
 extern "C" void JobListManager_JOBFUNC_SigSync(void*);
@@ -331,9 +331,6 @@ enum SyncType
     SYNC_SYNCHRONIZE = 2
 };
 
-extern "C" void MemoryManager_UpdateInitState(char* buffer, unsigned int* fence); // MemoryManager::UpdateInitState
-extern "C" void* MemoryManager_Allocate(void* buffer, unsigned long long size, unsigned int alignment,
-                               bool aligned);                            // MemoryManager::Allocate
 extern "C" void BSFixedString_ctor_char(BSFixedString* name, const char* text);    // BSFixedString::BSFixedString
 extern "C" void BSFixedString_dtor(BSFixedString* name);                      // BSFixedString::~BSFixedString
 extern "C" void BSJobs_JobList_ctor(JobList* list, const BSFixedString* name,
@@ -379,10 +376,7 @@ void* JobListManager_lambda_edb63c29_operator_call(void* apJobA, const JobEntry*
     BSFixedString name;
     BSFixedString_ctor_char(&name, aPriority);
 
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState((char*)MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-
-    void* const memory = MemoryManager_Allocate(MemoryManager_Instance_cbuffer, 0x18, 0, false);
+    void* const memory = MemoryManager::Instance().Allocate(0x18, 0, false);
     JobList* list = (JobList*)memory;
     if (memory != nullptr)
     {

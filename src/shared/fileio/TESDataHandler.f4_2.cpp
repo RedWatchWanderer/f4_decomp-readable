@@ -9,6 +9,7 @@
 #include <new>
 #include "shared/TESRegionList.h"
 #include "types/TESConditionItem.h"
+#include "NewOverloads.h"
 
 // @f4 0x14010e450  shared/fileio/TESDataHandler.cpp:761
 namespace ns_TESDataHandler_dtor {
@@ -16,24 +17,6 @@ void BSTArrayBase_dtor(BSTArrayBase* apBase);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* apAllocator);
 void BSResource_UnregisterClearArchiveRegistryEventSink(void* apSink);
 void NiFree(void* apMemory);
-
-class MemoryManager {
-public:
-    void Deallocate(void* apMemory, bool abAligned);
-    static MemoryManager& GetSingleton();
-protected:
-    static void UpdateInitState(char* apBuffer, uint32_t* apFence);
-};
-
-extern char MemoryManager_Instance_cbuffer[];
-extern uint32_t MemoryManager_Instance_uiinitFence;
-
-inline MemoryManager& MemoryManager::GetSingleton()
-{
-    if (MemoryManager_Instance_uiinitFence != 2)
-        UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-}
 
 extern __declspec(thread) uint32_t etMemContextS;
 
@@ -143,7 +126,6 @@ class BGSCameraPathManager {
 public:
     ~BGSCameraPathManager();
 
-    static void operator delete(void* apMemory) { MemoryManager::GetSingleton().Deallocate(apMemory, false); }
 };
 
 extern BGSCameraPathManager* pCameraPathManager;
@@ -361,15 +343,6 @@ struct AllocationContext {
     }
     void Leave() { etMemContextS = previous; }
 };
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(void *, int32_t *);
-void *MemoryManager_Allocate(void *, size_t, uint32_t, bool);
-inline void *Allocate(size_t size) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-}
 TESForm *TESForm_GetFormByNumericID(uint32_t);
 void TESDataHandler_AddFormToDataHandler(TESDataHandler *, TESForm *);
 void *BSTSingletonImplicit_ActorValue_QInstance();
@@ -564,7 +537,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     BGSCameraPathManager_CreateDefaultPath(pCameraPathManager);
     pWaterExplosion = dynamic_cast<BGSExplosion *>(TESForm_GetFormByNumericID(0x1f5));
     if (!pWaterExplosion) {
-        void *memory = Allocate(0x148);
+        void *memory = operator new(0x148);
         pWaterExplosion = memory ? BGSExplosion_ctor(memory) : 0;
         pWaterExplosion->SetID(0x1f5);
         pWaterExplosion->SetEditorID("DefaultWaterExplosion");
@@ -579,7 +552,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pGasTrapDummyWeap = dynamic_cast<TESObjectWEAP *>(TESForm_GetFormByNumericID(0x1f6));
     if (!pGasTrapDummyWeap) {
-        void *memory = Allocate(0x300);
+        void *memory = operator new(0x300);
         pGasTrapDummyWeap = memory ? TESObjectWEAP_ctor(memory) : 0;
         pGasTrapDummyWeap->SetID(0x1f6);
         pGasTrapDummyWeap->SetEditorID("GasTrap Dummy");
@@ -594,7 +567,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pReanimateEyes = dynamic_cast<TESEyes *>(TESForm_GetFormByNumericID(0x1a));
     if (!pReanimateEyes) {
-        void *memory = Allocate(0x48);
+        void *memory = operator new(0x48);
         pReanimateEyes = memory ? TESEyes_ctor(memory) : 0;
         pReanimateEyes->SetID(0x1a);
         pReanimateEyes->SetEditorID("eyeReanimate");
@@ -609,7 +582,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pAshPile1 = dynamic_cast<TESObjectACTI *>(TESForm_GetFormByNumericID(0x1b));
     if (!pAshPile1) {
-        void *memory = Allocate(0x148);
+        void *memory = operator new(0x148);
         pAshPile1 = memory ? TESObjectACTI_ctor(memory) : 0;
         pAshPile1->SetID(0x1b);
         pAshPile1->SetEditorID("DefaultAshPile1");
@@ -624,7 +597,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pAshPile2 = dynamic_cast<TESObjectACTI *>(TESForm_GetFormByNumericID(0x22));
     if (!pAshPile2) {
-        void *memory = Allocate(0x148);
+        void *memory = operator new(0x148);
         pAshPile2 = memory ? TESObjectACTI_ctor(memory) : 0;
         pAshPile2->SetID(0x22);
         pAshPile2->SetEditorID("DefaultAshPile2");
@@ -639,7 +612,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pDefaultWater = dynamic_cast<TESWaterForm *>(TESForm_GetFormByNumericID(0x18));
     if (!pDefaultWater) {
-        void *memory = Allocate(0x228);
+        void *memory = operator new(0x228);
         pDefaultWater = memory ? TESWaterForm_ctor(memory) : 0;
         pDefaultWater->SetID(0x18);
         pDefaultWater->SetEditorID("DefaultWater");
@@ -648,7 +621,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pHorseMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x12));
     if (!pHorseMarker) {
-        void *memory = Allocate(0xe8);
+        void *memory = operator new(0xe8);
         pHorseMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
         pHorseMarker->SetID(0x12);
         pHorseMarker->SetEditorID("HorseMarker");
@@ -658,7 +631,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pLockpick = dynamic_cast<TESObjectMISC *>(TESForm_GetFormByNumericID(0xa));
     if (!pLockpick) {
-        void *memory = Allocate(0x168);
+        void *memory = operator new(0x168);
         pLockpick = memory ? TESObjectMISC_ctor(memory) : 0;
         pLockpick->SetID(0xa);
         pLockpick->SetEditorID("BobbyPin");
@@ -667,7 +640,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pDoorMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(1));
     if (!pDoorMarker) {
-        void *memory = Allocate(0xe8);
+        void *memory = operator new(0xe8);
         pDoorMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
         pDoorMarker->SetID(1);
         pDoorMarker->SetEditorID("DoorMarker");
@@ -678,7 +651,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     TESForm *defaultWorld = dynamic_cast<TESWorldSpace *>(TESForm_GetFormByNumericID(0x3c));
     if (!defaultWorld) {
-        void *memory = Allocate(0x2d0);
+        void *memory = operator new(0x2d0);
         TESForm *form = memory ? TESWorldSpace_ctor(memory) : 0;
         form->SetID(0x3c);
         form->SetEditorID("DefaultWorld");
@@ -695,7 +668,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pBoundMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x15));
     if (!pBoundMarker) {
-        void *memory = Allocate(0xe8);
+        void *memory = operator new(0xe8);
         pBoundMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
         pBoundMarker->SetID(0x15);
         pBoundMarker->SetEditorID("MultiBoundMarker");
@@ -706,7 +679,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pPlaneMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x17));
     if (!pPlaneMarker) {
-        void *memory = Allocate(0xe8);
+        void *memory = operator new(0xe8);
         pPlaneMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
         pPlaneMarker->SetID(0x17);
         pPlaneMarker->SetEditorID("PlaneMarker");
@@ -717,7 +690,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pRoomMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x1f));
     if (!pRoomMarker) {
-        void *memory = Allocate(0xe8);
+        void *memory = operator new(0xe8);
         pRoomMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
         pRoomMarker->SetID(0x1f);
         pRoomMarker->SetEditorID("RoomMarker");
@@ -728,7 +701,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pPortalMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x20));
     if (!pPortalMarker) {
-        void *memory = Allocate(0xe8);
+        void *memory = operator new(0xe8);
         pPortalMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
         pPortalMarker->SetID(0x20);
         pPortalMarker->SetEditorID("PortalMarker");
@@ -739,7 +712,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pCollisionMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x21));
     if (!pCollisionMarker) {
-        void *memory = Allocate(0xe8);
+        void *memory = operator new(0xe8);
         pCollisionMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
         pCollisionMarker->SetID(0x21);
         pCollisionMarker->SetEditorID("CollisionMarker");
@@ -750,7 +723,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pLODClipVolume = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x23));
     if (!pLODClipVolume) {
-        void *memory = Allocate(0xe8);
+        void *memory = operator new(0xe8);
         pLODClipVolume = memory ? TESObjectSTAT_ctor(memory) : 0;
         pLODClipVolume->SetID(0x23);
         pLODClipVolume->SetEditorID("LODClipVolume");
@@ -761,7 +734,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pXMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x3b));
     if (!pXMarker) {
-        void *memory = Allocate(0xe8);
+        void *memory = operator new(0xe8);
         pXMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
         pXMarker->SetID(0x3b);
         pXMarker->SetEditorID("XMarker");
@@ -772,7 +745,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pXMarkerHeading = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x34));
     if (!pXMarkerHeading) {
-        void *memory = Allocate(0xe8);
+        void *memory = operator new(0xe8);
         pXMarkerHeading = memory ? TESObjectSTAT_ctor(memory) : 0;
         pXMarkerHeading->SetID(0x34);
         pXMarkerHeading->SetEditorID("XMarkerHeading");
@@ -783,7 +756,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pCOCMarkerHeading = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x32));
     if (!pCOCMarkerHeading) {
-        void *memory = Allocate(0xe8);
+        void *memory = operator new(0xe8);
         pCOCMarkerHeading = memory ? TESObjectSTAT_ctor(memory) : 0;
         pCOCMarkerHeading->SetID(0x32);
         pCOCMarkerHeading->SetEditorID("COCMarkerHeading");
@@ -794,7 +767,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pMapMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x10));
     if (!pMapMarker) {
-        void *memory = Allocate(0xe8);
+        void *memory = operator new(0xe8);
         pMapMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
         pMapMarker->SetID(0x10);
         pMapMarker->SetEditorID("MapMarker");
@@ -805,7 +778,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pTravelMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(2));
     if (!pTravelMarker) {
-        void *memory = Allocate(0xe8);
+        void *memory = operator new(0xe8);
         pTravelMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
         pTravelMarker->SetID(2);
         pTravelMarker->SetEditorID("TravelMarker");
@@ -816,7 +789,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pNorthMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(3));
     if (!pNorthMarker) {
-        void *memory = Allocate(0xe8);
+        void *memory = operator new(0xe8);
         pNorthMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
         pNorthMarker->SetID(3);
         pNorthMarker->SetEditorID("NorthMarker");
@@ -827,7 +800,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pJailMarker = dynamic_cast<TESObjectDOOR *>(TESForm_GetFormByNumericID(4));
     if (!pJailMarker) {
-        void *memory = Allocate(0x150);
+        void *memory = operator new(0x150);
         pJailMarker = memory ? TESObjectDOOR_ctor(memory) : 0;
         pJailMarker->SetID(4);
         pJailMarker->SetEditorID("PrisonMarker");
@@ -838,7 +811,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pTempleMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(6));
     if (!pTempleMarker) {
-        void *memory = Allocate(0xe8);
+        void *memory = operator new(0xe8);
         pTempleMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
         pTempleMarker->SetID(6);
         pTempleMarker->SetEditorID("TempleMarker");
@@ -849,7 +822,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pHolyMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(5));
     if (!pHolyMarker) {
-        void *memory = Allocate(0xe8);
+        void *memory = operator new(0xe8);
         pHolyMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
         pHolyMarker->SetID(5);
         pHolyMarker->SetEditorID("DivineMarker");
@@ -860,7 +833,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pWaterCurrentMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x62));
     if (!pWaterCurrentMarker) {
-        void *memory = Allocate(0xe8);
+        void *memory = operator new(0xe8);
         pWaterCurrentMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
         pWaterCurrentMarker->SetID(0x62);
         pWaterCurrentMarker->SetEditorID("WaterCurrentMarker");
@@ -871,7 +844,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pCellWaterCurrentMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x61));
     if (!pCellWaterCurrentMarker) {
-        void *memory = Allocate(0xe8);
+        void *memory = operator new(0xe8);
         pCellWaterCurrentMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
         pCellWaterCurrentMarker->SetID(0x61);
         pCellWaterCurrentMarker->SetEditorID("CellWaterCurrentMarker");
@@ -882,7 +855,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pWaterCurrentZoneMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0xc4));
     if (!pWaterCurrentZoneMarker) {
-        void *memory = Allocate(0xe8);
+        void *memory = operator new(0xe8);
         pWaterCurrentZoneMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
         pWaterCurrentZoneMarker->SetID(0xc4);
         pWaterCurrentZoneMarker->SetEditorID("WaterCurrentZoneMarker");
@@ -893,7 +866,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pSplineEndpointMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0xc2));
     if (!pSplineEndpointMarker) {
-        void *memory = Allocate(0xe8);
+        void *memory = operator new(0xe8);
         pSplineEndpointMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
         pSplineEndpointMarker->SetID(0xc2);
         pSplineEndpointMarker->SetEditorID("SplineEndpointMarker");
@@ -904,7 +877,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pSplineLinkKeyword = dynamic_cast<BGSKeyword *>(TESForm_GetFormByNumericID(0xc1));
     if (!pSplineLinkKeyword) {
-        void *memory = Allocate(0x28);
+        void *memory = operator new(0x28);
         pSplineLinkKeyword = memory ? BGSKeyword_ctor(memory) : 0;
         pSplineLinkKeyword->SetID(0xc1);
         pSplineLinkKeyword->SetEditorID("SplineLink");
@@ -912,7 +885,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
         TESDataHandler_AddFormToDataHandler(handler, pSplineLinkKeyword);
     }
     if (!TESForm_GetFormByNumericID(0xf)) {
-        void *memory = Allocate(0x168);
+        void *memory = operator new(0x168);
         TESForm *form = memory ? TESObjectMISC_ctor(memory) : 0;
         form->SetID(0xf);
         form->SetEditorID("Caps001");
@@ -921,7 +894,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pDefLootBag = TESForm_GetFormByNumericID(0xe);
     if (!pDefLootBag) {
-        void *memory = Allocate(0x170);
+        void *memory = operator new(0x170);
         pDefLootBag = memory ? TESObjectCONT_ctor(memory) : 0;
         pDefLootBag->SetID(0xe);
         pDefLootBag->SetEditorID("LootBag");
@@ -934,7 +907,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pDefaultUnarmedWeapon = TESForm_GetFormByNumericID(0x1f4);
     if (!pDefaultUnarmedWeapon) {
-        void *memory = Allocate(0x300);
+        void *memory = operator new(0x300);
         pDefaultUnarmedWeapon = memory ? TESObjectWEAP_ctor(memory) : 0;
         pDefaultUnarmedWeapon->SetID(0x1f4);
         pDefaultUnarmedWeapon->SetEditorID("DefaultUnarmedWeapon");
@@ -944,7 +917,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
         TESDataHandler_AddFormToDataHandler(handler, pDefaultUnarmedWeapon);
     }
     if (!TESForm_GetFormByNumericID(0x28a)) {
-        void *memory = Allocate(0x20);
+        void *memory = operator new(0x20);
         TESForm *form = memory ? TESForm_ctor(memory) : 0;
         form->SetID(0x28a);
         form->SetEditorID("PapyrusPersistenceForm");
@@ -952,7 +925,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
         TESDataHandler_AddFormToDataHandler(handler, form);
     }
     if (!TESForm_GetFormByNumericID(0x28b)) {
-        void *memory = Allocate(0x20);
+        void *memory = operator new(0x20);
         TESForm *form = memory ? TESForm_ctor(memory) : 0;
         form->SetID(0x28b);
         form->SetEditorID("InventoryPersistenceForm");
@@ -960,7 +933,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
         TESDataHandler_AddFormToDataHandler(handler, form);
     }
     if (!TESForm_GetFormByNumericID(0x28c)) {
-        void *memory = Allocate(0x20);
+        void *memory = operator new(0x20);
         TESForm *form = memory ? TESForm_ctor(memory) : 0;
         form->SetID(0x28c);
         form->SetEditorID("RadioPersistenceForm");
@@ -968,7 +941,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
         TESDataHandler_AddFormToDataHandler(handler, form);
     }
     if (!TESForm_GetFormByNumericID(0x294)) {
-        void *memory = Allocate(0x20);
+        void *memory = operator new(0x20);
         TESForm *form = memory ? TESForm_ctor(memory) : 0;
         form->SetID(0x294);
         form->SetEditorID("CommandingActorPersistenceForm");
@@ -981,7 +954,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     for (int i = 0; i < 5; ++i) {
         uint32_t markerID = ifurFormID[i];
         if (!TESForm_GetFormByNumericID(markerID)) {
-            void *memory = Allocate(0xe8);
+            void *memory = operator new(0xe8);
             TESForm *form = memory ? TESObjectSTAT_ctor(memory) : 0;
             form->SetID(markerID);
             form->SetEditorID(pfurFormEdID[i]);
@@ -990,7 +963,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
         }
     }
     if (!TESForm_GetFormByNumericID(0x35)) {
-        void *memory = Allocate(0x38);
+        void *memory = operator new(0x38);
         TESForm *form = memory ? TESGlobal_ctor(memory) : 0;
         form->SetID(0x35);
         form->SetEditorID("GameYear");
@@ -1001,7 +974,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
         BSReadWriteLock_UnlockWrite(&TESForm_AllFormsEditorIDMapLock);
     }
     if (!TESForm_GetFormByNumericID(0x36)) {
-        void *memory = Allocate(0x38);
+        void *memory = operator new(0x38);
         TESForm *form = memory ? TESGlobal_ctor(memory) : 0;
         form->SetID(0x36);
         form->SetEditorID("GameMonth");
@@ -1012,7 +985,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
         BSReadWriteLock_UnlockWrite(&TESForm_AllFormsEditorIDMapLock);
     }
     if (!TESForm_GetFormByNumericID(0x37)) {
-        void *memory = Allocate(0x38);
+        void *memory = operator new(0x38);
         TESForm *form = memory ? TESGlobal_ctor(memory) : 0;
         form->SetID(0x37);
         form->SetEditorID("GameDay");
@@ -1023,7 +996,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
         BSReadWriteLock_UnlockWrite(&TESForm_AllFormsEditorIDMapLock);
     }
     if (!TESForm_GetFormByNumericID(0x38)) {
-        void *memory = Allocate(0x38);
+        void *memory = operator new(0x38);
         TESForm *form = memory ? TESGlobal_ctor(memory) : 0;
         form->SetID(0x38);
         form->SetEditorID("GameHour");
@@ -1034,7 +1007,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
         BSReadWriteLock_UnlockWrite(&TESForm_AllFormsEditorIDMapLock);
     }
     if (!TESForm_GetFormByNumericID(0x39)) {
-        void *memory = Allocate(0x38);
+        void *memory = operator new(0x38);
         TESForm *form = memory ? TESGlobal_ctor(memory) : 0;
         form->SetID(0x39);
         form->SetEditorID("GameDaysPassed");
@@ -1045,7 +1018,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
         BSReadWriteLock_UnlockWrite(&TESForm_AllFormsEditorIDMapLock);
     }
     if (!TESForm_GetFormByNumericID(0x3a)) {
-        void *memory = Allocate(0x38);
+        void *memory = operator new(0x38);
         TESForm *form = memory ? TESGlobal_ctor(memory) : 0;
         form->SetID(0x3a);
         form->SetEditorID("TimeScale");
@@ -1056,7 +1029,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
         BSReadWriteLock_UnlockWrite(&TESForm_AllFormsEditorIDMapLock);
     }
     if (!dynamic_cast<TESNPC *>(TESForm_GetFormByNumericID(7))) {
-        void *memory = Allocate(0x308);
+        void *memory = operator new(0x308);
         TESForm *form = memory ? TESNPC_ctor(memory) : 0;
         form->SetID(7);
         form->SetEditorID("Player");
@@ -1064,7 +1037,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
         TESDataHandler_AddFormToDataHandler(handler, form);
     }
     if (!TESForm_GetFormByNumericID(0x15e)) {
-        void *memory = Allocate(0xfc8);
+        void *memory = operator new(0xfc8);
         TESForm *form = memory ? TESWeather_ctor(memory) : 0;
         form->SetID(0x15e);
         form->SetEditorID("DefaultWeather");
@@ -1072,7 +1045,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
         TESDataHandler_AddFormToDataHandler(handler, form);
     }
     if (!TESForm_GetFormByNumericID(0x15f)) {
-        void *memory = Allocate(0x88);
+        void *memory = operator new(0x88);
         TESForm *form = memory ? TESClimate_ctor(memory) : 0;
         form->SetID(0x15f);
         form->SetEditorID("DefaultClimate");
@@ -1081,14 +1054,14 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     Sky_SetCurrentClimate(Sky_GetInstance(), 0, true);
     if (!TESForm_GetFormByNumericID(0x163)) {
-        void *memory = Allocate(0x48);
+        void *memory = operator new(0x48);
         TESForm *form = memory ? BGSListForm_ctor(memory) : 0;
         form->SetID(0x163);
         form->SetEditorID("HelpManualPC");
         TESDataHandler_AddFormToDataHandler(handler, form);
     }
     if (!TESForm_GetFormByNumericID(0x165)) {
-        void *memory = Allocate(0x48);
+        void *memory = operator new(0x48);
         TESForm *form = memory ? BGSListForm_ctor(memory) : 0;
         form->SetID(0x165);
         form->SetEditorID("HelpManualXBox");
@@ -1096,7 +1069,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     pLightBoxMarker = dynamic_cast<TESObjectSTAT *>(TESForm_GetFormByNumericID(0x1f7));
     if (!pLightBoxMarker) {
-        void *memory = Allocate(0xe8);
+        void *memory = operator new(0xe8);
         pLightBoxMarker = memory ? TESObjectSTAT_ctor(memory) : 0;
         pLightBoxMarker->SetID(0x1f7);
         pLightBoxMarker->SetEditorID("LightBox");
@@ -1140,7 +1113,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     for (unsigned i = 0; i < 32; ++i) {
         const char *helpName = phelpMessageEditorIDs[i];
         if (helpName) {
-            void *memory = Allocate(0x80);
+            void *memory = operator new(0x80);
             TESForm *form = memory ? BGSMessage_ctor(memory) : 0;
             form->SetID(0x168 + i);
             form->SetEditorID(helpName);
@@ -1149,7 +1122,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     }
     if (!TESForm_GetFormByNumericID(0x160)) {
         {
-            void *memory = Allocate(0x90);
+            void *memory = operator new(0x90);
             TESForm *form = memory ? TESImageSpace_ctor(memory) : 0;
             form->SetID(0x167);
             form->SetEditorID("DefaultImageSpace");
@@ -1157,7 +1130,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
             TESDataHandler_AddFormToDataHandler(handler, form);
         }
         {
-            void *memory = Allocate(0x90);
+            void *memory = operator new(0x90);
             TESForm *form = memory ? TESImageSpace_ctor(memory) : 0;
             form->SetID(0x160);
             form->SetEditorID("DefaultImageSpaceInterior");
@@ -1165,7 +1138,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
             TESDataHandler_AddFormToDataHandler(handler, form);
         }
         {
-            void *memory = Allocate(0x90);
+            void *memory = operator new(0x90);
             TESForm *form = memory ? TESImageSpace_ctor(memory) : 0;
             form->SetID(0x161);
             form->SetEditorID("DefaultImageSpaceExterior");
@@ -1174,7 +1147,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
         }
     }
     if (!TESForm_GetFormByNumericID(0x162)) {
-        void *memory = Allocate(0x2f8);
+        void *memory = operator new(0x2f8);
         TESForm *form = memory ? TESImageSpaceModifier_ctor(memory) : 0;
         TESImageSpaceModifier_SetupDefaultInterpolators(form);
         form->SetID(0x162);
@@ -1183,7 +1156,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
         TESDataHandler_AddFormToDataHandler(handler, form);
     }
     if (!TESForm_GetFormByNumericID(0x166)) {
-        void *memory = Allocate(0x2f8);
+        void *memory = operator new(0x2f8);
         TESForm *form = memory ? TESImageSpaceModifier_ctor(memory) : 0;
         TESImageSpaceModifier_SetupDefaultInterpolators(form);
         form->SetID(0x166);
@@ -1192,7 +1165,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
         TESDataHandler_AddFormToDataHandler(handler, form);
     }
     if (!TESForm_GetFormByNumericID(0x164)) {
-        void *memory = Allocate(0x2f8);
+        void *memory = operator new(0x2f8);
         TESForm *form = memory ? TESImageSpaceModifier_ctor(memory) : 0;
         TESImageSpaceModifier_SetupDefaultInterpolators(form);
         form->SetID(0x164);
@@ -1206,7 +1179,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
     BGSEncounterZone_CreateNoZone();
     pPlayCredits = TESForm_GetFormByNumericID(0x63);
     if (!pPlayCredits) {
-        void *memory = Allocate(0x38);
+        void *memory = operator new(0x38);
         pPlayCredits = memory ? TESGlobal_ctor(memory) : 0;
         pPlayCredits->SetID(0x63);
         pPlayCredits->SetEditorID("PlayCredits");
@@ -1228,7 +1201,7 @@ void InitializeDefaultForms(TESDataHandler *handler) {
         BSReadWriteLock_UnlockWrite(&TESForm_AllFormsEditorIDMapLock);
     }
     if (!TESForm_GetFormByNumericID(0x5b)) {
-        void *memory = Allocate(0x60);
+        void *memory = operator new(0x60);
         BGSStoryManagerBranchNode *node = memory ? new (memory) BGSStoryManagerBranchNode : 0;
         TESForm *form = reinterpret_cast<TESForm *>(node);
         form->SetID(0x5b);

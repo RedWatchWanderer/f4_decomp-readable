@@ -11,6 +11,7 @@
 #include "enums/BSResource.h"
 #include "enums/BSResource_EntryDBBaseUtil_LoadFromQueueAction.h"
 #include "enums/BSResource_EntryDBBaseUtil_TryFailAction.h"
+#include "NewOverloads.h"
 
 // @f4 0x142114720  bsmenu/BSScaleformFileOpener.cpp:168
 #pragma push_macro("BSFIXEDSTRING_SPECIAL_MEMBERS")
@@ -473,25 +474,6 @@ bool Streamer::ConsumeToSchedule(StreamRequest** appDeadHead) {
 // @f4 0x142117b10  bsmenu/BSScaleformFileOpener.cpp:84
 namespace ns_ScaleformFile_DBTraits_Create {
 
-extern char MemoryManager_Instance_cbuffer[];        // MemoryManager singleton storage
-extern unsigned int MemoryManager_Instance_uiinitFence;  // its init fence
-
-class MemoryManager
-{
-public:
-    static MemoryManager& GetSingleton()
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            UpdateInitState(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return *reinterpret_cast<MemoryManager*>(MemoryManager_Instance_cbuffer);
-    }
-
-    void* Allocate(size_t auiSize, unsigned int auiAlignment, bool abAligned);
-
-protected:
-    static void UpdateInitState(char* apBuffer, unsigned int* apFence);
-};
-
 // The memory contexts the game files allocations under; their names are not known here.
 enum MEM_CONTEXT
 {
@@ -612,7 +594,7 @@ namespace ScaleformFile
         {
             uint64_t ulread = 0;
             unsigned int uisize = arspStream->uiTotalSize;
-            void* pMemory = MemoryManager::GetSingleton().Allocate(uisize + sizeof(FileData), 0, false);
+            void* pMemory = ourMalloc(uisize + sizeof(FileData));
             pResult = new (pMemory) FileData(uisize, aArgs.RealPath);
             arspStream->Read(pResult->GetBuffer(), uisize, ulread);
             arspStream->Close();
@@ -916,10 +898,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;
@@ -1157,10 +1136,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;

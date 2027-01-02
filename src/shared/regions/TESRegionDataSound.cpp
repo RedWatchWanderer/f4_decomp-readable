@@ -2,7 +2,7 @@
 #define BSTARRAYHEAP_SPECIAL_MEMBERS
 #include "f4_common.h"
 #include "BSTArray.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "TESForm.h"
 #include <new>
 #include <stdint.h>
@@ -268,14 +268,8 @@ void TESRegionDataSound::InitItem(TESForm* apRegion)
 
 // @f4 0x14028fa80  shared/regions/TESRegionDataSound.cpp:192
 namespace ns_TESRegionDataSound_ClearSoundList {
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int32_t MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager* manager, int32_t* state);
-
 static inline void HeapFree(void* memory) {
-    if (MemoryManager_Instance_uiinitFence != 2)
-        MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    MemoryManager_Instance_cbuffer.Deallocate(memory, false);
+    operator delete(memory);
 }
 
 struct PointerArray : BSTArrayHeapAllocator, BSTArrayBase {
@@ -318,12 +312,6 @@ unsigned int TESRegionDataSound_GetID(const TESRegionDataSound*)
 
 // @f4 0x14028fb60  shared/regions/TESRegionDataSound.cpp:278
 namespace ns_TESRegionDataSound_Copy {
-extern char MemoryManager_Instance_cbuffer;      // the memory manager
-extern int MemoryManager_Instance_uiinitFence;       // its initialization state (2 = ready)
-
-void MemoryManager_UpdateInitState(void* manager, int* state);
-void* MemoryManager_Allocate(void* manager, size_t size, uint32_t alignment, bool aligned);
-
 // Stand-ins for the BSTArray constructors, which BSTArray.h does not declare yet (see its notes).
 class BSTArrayHeapAllocator_ctor_ : public BSTArrayHeapAllocator
 {
@@ -348,12 +336,6 @@ public:
     TESRegionData(const TESRegionData& other) throw();
     virtual ~TESRegionData();
 
-    static void* operator new(size_t size)
-    {
-        if (MemoryManager_Instance_uiinitFence != 2)
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        return MemoryManager_Allocate(&MemoryManager_Instance_cbuffer, size, 0, false);
-    }
     static void operator delete(void* memory);
 
     char pad08[0x10 - 0x8];
@@ -640,11 +622,6 @@ namespace ns_TESRegionDataSound_scalar_deleting_dtor {
 // the region sounds, destroys the sound array, runs the TESRegionData teardown, then returns the
 // object to its pool when bit 0 of a_flags asks for it.
 
-extern InstancePool MemoryManager_Instance_cbuffer;
-extern PoolState MemoryManager_Instance_uiinitFence;
-
-void MemoryManager_UpdateInitState(InstancePool* a_pool, PoolState* a_state);
-void MemoryManager_Deallocate(InstancePool* a_pool, void* a_block, int a_unk);
 void BSTArrayBase_dtor(BSTArrayBase* a_base);
 void BSTArrayHeapAllocator_dtor(BSTArrayHeapAllocator* a_allocator);
 
@@ -677,10 +654,7 @@ TESRegionDataSound* TESRegionDataSound::TESRegionDataSound_scalar_deleting_dtor(
     BSTArrayHeapAllocator_dtor(&soundsAllocator);
     TESRegionData_dtor(this);
     if (a_flags & 1) {
-        if (MemoryManager_Instance_uiinitFence.state != 2) {
-            MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-        }
-        MemoryManager_Deallocate(&MemoryManager_Instance_cbuffer, this, 0);
+        operator delete(this);
     }
     return this;
 }

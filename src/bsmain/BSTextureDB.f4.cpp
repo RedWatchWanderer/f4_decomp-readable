@@ -3,6 +3,7 @@
 #include "f4_common.h"
 #include <intrin.h>
 #include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "NiPointer_NiTexture.h"
 #include "BSFixedString.h"
 #include "NiRefObject.h"
@@ -291,7 +292,19 @@ bool BSTextureDB::DBTraits::UserWaitForEntry(BSResource::EntryBase* apEntry, uns
 
 // @f4 0x141c95d60  bsmain/BSTextureDB.cpp:192
 namespace ns_BSTextureDB_InitSDM {
-class MemoryManager;
+namespace BSTextureDB
+{
+struct TextureIDs
+{
+    char pad0[0x4];
+    unsigned int DDSID_uiExt; // +0x4
+    char pad8[0x8];
+    unsigned int DDXID_uiExt; // +0x10
+    char pad14[0x8];
+    unsigned int BTXID_uiExt; // +0x1C
+};
+}
+
 namespace BSResource {
 class IEntryDB;
 class Location;
@@ -300,17 +313,8 @@ namespace BSResource { void GetLocationRoot(BSResource::Location *&, bool); }
 namespace BSResource { void RegisterDBForExtension(unsigned int, BSResource::IEntryDB *); }
 namespace BSTextureDB { void InitNullTextures(); }
 namespace BSTextureDB { void InitSDM(); }
-class MemoryManager {
-    friend void BSTextureDB::InitSDM();
-public:
-    void * Allocate(unsigned __int64, unsigned int, bool);
-protected:
-    static void UpdateInitState(char *, unsigned int *);
-};
 
 extern uint8_t BSTextureDB_NiTextureDBForwarded_vftable;
-extern uint8_t MemoryManager_Instance_cbuffer;
-extern uint32_t MemoryManager_Instance_uiinitFence;
 extern uint8_t * BSTSingletonSDMBase_pinstanceS_BSTextureDB;
 extern uint64_t * ITextureDB_pHandler;
 extern uint64_t * BSTextureDB_pNiTextureDB;
@@ -337,20 +341,17 @@ void BSTextureDB::InitSDM()
     }
     *(uint8_t **)(BSTSingletonSDMBase_pinstanceS_BSTextureDB + 0x100) = proot;
     BSTextureDB::InitNullTextures();
-    uint8_t *v2 = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+    uint8_t *textureDB = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
     uint8_t *instance = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
-    BSResource::RegisterDBForExtension(*(uint32_t *)(instance + 4), (BSResource::IEntryDB *)(v2));
-    v2 = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+    BSResource::RegisterDBForExtension(reinterpret_cast<BSTextureDB::TextureIDs*>(instance)->DDSID_uiExt, (BSResource::IEntryDB *)(textureDB));
+    textureDB = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
     instance = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
-    BSResource::RegisterDBForExtension(*(uint32_t *)(instance + 0x10), (BSResource::IEntryDB *)(v2));
-    v2 = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
+    BSResource::RegisterDBForExtension(reinterpret_cast<BSTextureDB::TextureIDs*>(instance)->DDXID_uiExt, (BSResource::IEntryDB *)(textureDB));
+    textureDB = BSTSingletonSDMBase_pinstanceS_BSTextureDB;
     instance = BSTSingletonImplicit_BSTextureDB_TextureIDs_QInstance();
-    BSResource::RegisterDBForExtension(*(uint32_t *)(instance + 0x1c), (BSResource::IEntryDB *)(v2));
+    BSResource::RegisterDBForExtension(reinterpret_cast<BSTextureDB::TextureIDs*>(instance)->BTXID_uiExt, (BSResource::IEntryDB *)(textureDB));
     if (ITextureDB_pHandler == nullptr) {
-        if (MemoryManager_Instance_uiinitFence != 2) {
-            MemoryManager::UpdateInitState((char *)(&MemoryManager_Instance_cbuffer), &MemoryManager_Instance_uiinitFence);
-        }
-        uint64_t *p = (uint64_t *)((uint8_t *)(((MemoryManager *)(&MemoryManager_Instance_cbuffer))->Allocate(8, 0, false)));
+        uint64_t *p = (uint64_t *)((uint8_t *)(operator new(8)));
         if (p != nullptr) {
             *p = (uint64_t)(&BSTextureDB_NiTextureDBForwarded_vftable);
         }
@@ -363,9 +364,6 @@ void BSTextureDB::InitSDM()
 // @f4 0x141c961e0  bsmain/BSTextureDB.cpp:617
 namespace ns_BSTextureDB_Request_ID {
 extern "C" __declspec(dllimport) void __stdcall Sleep(unsigned long);
-extern MemoryManager MemoryManager_Instance_cbuffer;
-extern int MemoryManager_Instance_uiinitFence;
-void MemoryManager_UpdateInitState(MemoryManager *, int *);
 void *BSResource_DAP_Allocate(unsigned);
 void BSResource_DAP_Deallocate(void *);
 
@@ -416,9 +414,7 @@ public:
     UserFlags = 0;
   }
   static void *operator new(size_t size) throw() {
-    if (MemoryManager_Instance_uiinitFence != 2)
-      MemoryManager_UpdateInitState(&MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
-    return MemoryManager_Instance_cbuffer.Allocate(size, 0, false);
+    return MemoryManager::Instance().Allocate(size, 0, false);
   }
 };
 struct DAP {};
@@ -1844,10 +1840,7 @@ __declspec(dllimport) void __stdcall Sleep(unsigned long dwMilliseconds);
 
 namespace BSResource {
 
-struct Entry {
-    uint32_t pad00[3];
-    uint32_t Ctrl;
-};
+struct Entry;
 
 struct StreamRequest {
     uint64_t KeyHigh;

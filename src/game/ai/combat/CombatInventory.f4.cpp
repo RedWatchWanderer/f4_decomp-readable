@@ -10,7 +10,7 @@
 #include <intrin.h>
 #include "BSTArray_inst.h"
 #include "Actor.h"
-#include "MemoryManager.h"
+#include "NewOverloads.h"
 #include "BSScrapArray.h"
 #include <new>
 #include "NiRefObject.h"
@@ -228,14 +228,14 @@ public:
       m_pObject->Release();
   }
   void Set(T *value) throw() {
-    T *old = m_pObject;
-    if (old != value) {
-      if (value)
-        _InterlockedIncrement(&value->refCount);
-      m_pObject = value;
-      if (old)
-        old->Release();
-    }
+      if (m_pObject != value) {
+          T *old = m_pObject;
+          if (value)
+              _InterlockedIncrement(&value->refCount);
+          m_pObject = value;
+          if (old)
+              old->Release();
+      }
   }
 };
 
@@ -1494,8 +1494,6 @@ class TESObjectLIGH : public TESForm {
 
 class CombatInventoryItem {
 public:
-    static void* operator new(size_t auiSize) { return MemoryManager::Instance().Allocate(auiSize, 0, false); }
-    static void operator delete(void* apMemory) { MemoryManager::Instance().Deallocate(apMemory, false); }
 
     void* pVtable;                   // 0x0
     unsigned int uiRefCount;         // 0x8
@@ -2225,7 +2223,6 @@ public:
 };
 
 class TESFileArray;
-struct TESFileContainer { const TESFileArray* pSourceFiles; };  // member name inferred
 
 template <class Event>
 class BSTEventSink
@@ -2375,21 +2372,6 @@ class CombatInventory;
 class CombatBlackboard;
 class CombatBehaviorController;
 class TESCombatStyle;
-
-// Partial layout: the event map at +0x00 is not modelled.
-class CombatEventSource
-{
-public:
-    uint64_t uiUnknown00;  // Map (BSTHashMap), not used here
-    uint64_t uiUnknown08;
-    uint64_t uiUnknown10;
-    uint64_t Map_pTerminator;
-    uint64_t uiUnknown20;
-    uint64_t Map_pTable;
-    BSSpinLock Lock;                  // +0x30
-    unsigned int uiRegisteredEvents;  // +0x38
-    unsigned int uiModifiedCount;     // +0x3C
-};
 
 class CombatAimController;
 class CombatViewController;
@@ -2702,8 +2684,7 @@ public:
 class BSHandleRefObject : public NiRefObject {
 public:
     void Release() {
-        long count = _InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount));
-        if (!(count & 0x3ff)) DeleteThis();
+        if ((_InterlockedDecrement(reinterpret_cast<long*>(&m_uiRefCount)) & 0x3ff) == 0) DeleteThis();
     }
 };
 class Actor : public TESForm, public BSHandleRefObject {
@@ -2728,11 +2709,13 @@ template<class T> class NiPointer {
 public:
     T* m_pObject;
     void Set(T* value) {
-        T* old = m_pObject;
-        if (old != value) {
-            if (value) value->IncRefCount();
+        if (m_pObject != value) {
+            T* old = m_pObject;
+            if (value)
+                value->IncRefCount();
             m_pObject = value;
-            if (old) old->Release();
+            if (old)
+                old->Release();
         }
     }
     NiPointer() : m_pObject(0) {}
@@ -2743,16 +2726,24 @@ extern HandleEntry BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntr
 template<class T, class Manager> class BSPointerHandleManagerInterface {
 public:
     static bool GetSmartPointer(const BSPointerHandle<T, BSUntypedPointerHandle<21,5> >& handle,
-                                NiPointer<T>& out) {
-        if (handle.value) {
-            const unsigned index = handle.value & 0x1fffff;
+                                    NiPointer<T>& out)
+    {
+        const unsigned int bits = handle.value;
+        if (bits)
+        {
+            const unsigned int index = bits & 0x1fffff;
+            const unsigned int age = bits & 0x3e00000;
             const HandleEntry& entry = BSPointerHandleManager_BSUntypedPointerHandle_21_5_HandleEntries[index];
             out.Set(static_cast<T*>(entry.object));
-            if (!(entry.bits & 0x4000000) || (entry.bits & 0x3e00000) != (handle.value & 0x3e00000)
-                || (out.m_pObject->m_uiRefCount >> 11) != index)
+            if (!(entry.bits & 0x4000000) || (entry.bits & 0x3e00000) != age || (static_cast<unsigned int>(out.m_pObject->m_uiRefCount) >> 11) != index)
+            {
                 out.Set(0);
-        } else
+            }
+        }
+        else
+        {
             out.Set(0);
+        }
         return out.m_pObject != 0;
     }
 };
